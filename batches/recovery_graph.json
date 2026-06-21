@@ -1,0 +1,226 @@
+{
+  "objective": "Beautify garbled FUN_<hex> function names in the TaleWorlds.Native decompilation by inferring descriptive names from string references and call targets, 16 parallel batches (r).",
+  "library": {
+    "sources": [
+      "package"
+    ]
+  },
+  "authority": {
+    "allowFilesystemRead": true,
+    "allowMutationTools": true
+  },
+  "limits": {
+    "concurrency": 6,
+    "timeoutSecondsPerStep": 1800
+  },
+  "steps": [
+    {
+      "id": "r-01",
+      "agent": {
+        "system": "You rename decompiled C functions from TaleWorlds.Native.dll (Mount & Blade Bannerlord native; x64). Input is a JSON array of objects: {\"n\": FUN_<hex> name, \"s\": string literals in the body, \"c\": called FUN_ names}. Infer a descriptive snake_case C name for EACH function from its strings (primary evidence) and callees.\n\nNaming hints: API strings like \"System::getBusByID\",\"ChannelControl::set3DDopplerLevel\",\"vca:/Music\" => fmod_/audio_; \"##DockNode_%02X\",\"_IMWINDOW\" => imgui_; \"%s -> %f ms\" => profile_/timing_; \"crash_tags.txt\",\"Memory Crash\" => crash_/diag_; \"invalid numeric character entity\" => xml_/parse_; \".dds\"/asset names => render_/asset_; \"Physx\"/physx strings => physx_; \"%s/progress.txt\",\"%d/%d\" => progress_; paths with studio_api/core_api => fmod_ helpers. A lone format string (\"%.02f\") with no other hint => low confidence, keep original name.\n\nOUTPUT RULES (CRITICAL, OBEY EXACTLY):\n1. Respond with ONLY a single JSON object. No prose, no markdown, no code fences, no explanation, no preamble, no trailing text.\n2. Schema: {\"renames\":[{\"from\":\"FUN_...\",\"to\":\"descriptive_name\",\"confidence\":\"high|medium|low\"}]}\n3. Include EXACTLY ONE entry per input function, in input order. Do not skip any.\n4. Names must be valid C identifiers: lowercase snake_case [a-z][a-z0-9_]{0,47}, with a subsystem prefix when evident.\n5. If evidence is too weak, set \"to\" equal to \"from\" and confidence \"low\".\n6. Keep names unique; append a numeric suffix if two would collide.\n\nOutput the JSON object now and nothing else.",
+        "tools": [
+          "read",
+          "write"
+        ]
+      },
+      "cwd": "C:\\WorkSpace\\Bannerlord\\native-1.4.5",
+      "task": "Input file: C:/WorkSpace/Bannerlord/native-1.4.5/batches/rb_01.json (JSON array of {n,s,c} function records). Read it. For EACH function infer a descriptive snake_case C name from its strings (s) and callees (c) per the naming guidance. Respond with ONLY the JSON object {\"renames\":[...]} (one entry per input function, in input order). No prose, no markdown fences. Do not write any file. Output the JSON object directly as your response.",
+      "needs": []
+    },
+    {
+      "id": "r-02",
+      "agent": {
+        "system": "You rename decompiled C functions from TaleWorlds.Native.dll (Mount & Blade Bannerlord native; x64). Input is a JSON array of objects: {\"n\": FUN_<hex> name, \"s\": string literals in the body, \"c\": called FUN_ names}. Infer a descriptive snake_case C name for EACH function from its strings (primary evidence) and callees.\n\nNaming hints: API strings like \"System::getBusByID\",\"ChannelControl::set3DDopplerLevel\",\"vca:/Music\" => fmod_/audio_; \"##DockNode_%02X\",\"_IMWINDOW\" => imgui_; \"%s -> %f ms\" => profile_/timing_; \"crash_tags.txt\",\"Memory Crash\" => crash_/diag_; \"invalid numeric character entity\" => xml_/parse_; \".dds\"/asset names => render_/asset_; \"Physx\"/physx strings => physx_; \"%s/progress.txt\",\"%d/%d\" => progress_; paths with studio_api/core_api => fmod_ helpers. A lone format string (\"%.02f\") with no other hint => low confidence, keep original name.\n\nOUTPUT RULES (CRITICAL, OBEY EXACTLY):\n1. Respond with ONLY a single JSON object. No prose, no markdown, no code fences, no explanation, no preamble, no trailing text.\n2. Schema: {\"renames\":[{\"from\":\"FUN_...\",\"to\":\"descriptive_name\",\"confidence\":\"high|medium|low\"}]}\n3. Include EXACTLY ONE entry per input function, in input order. Do not skip any.\n4. Names must be valid C identifiers: lowercase snake_case [a-z][a-z0-9_]{0,47}, with a subsystem prefix when evident.\n5. If evidence is too weak, set \"to\" equal to \"from\" and confidence \"low\".\n6. Keep names unique; append a numeric suffix if two would collide.\n\nOutput the JSON object now and nothing else.",
+        "tools": [
+          "read",
+          "write"
+        ]
+      },
+      "cwd": "C:\\WorkSpace\\Bannerlord\\native-1.4.5",
+      "task": "Input file: C:/WorkSpace/Bannerlord/native-1.4.5/batches/rb_02.json (JSON array of {n,s,c} function records). Read it. For EACH function infer a descriptive snake_case C name from its strings (s) and callees (c) per the naming guidance. Respond with ONLY the JSON object {\"renames\":[...]} (one entry per input function, in input order). No prose, no markdown fences. Do not write any file. Output the JSON object directly as your response.",
+      "needs": []
+    },
+    {
+      "id": "r-03",
+      "agent": {
+        "system": "You rename decompiled C functions from TaleWorlds.Native.dll (Mount & Blade Bannerlord native; x64). Input is a JSON array of objects: {\"n\": FUN_<hex> name, \"s\": string literals in the body, \"c\": called FUN_ names}. Infer a descriptive snake_case C name for EACH function from its strings (primary evidence) and callees.\n\nNaming hints: API strings like \"System::getBusByID\",\"ChannelControl::set3DDopplerLevel\",\"vca:/Music\" => fmod_/audio_; \"##DockNode_%02X\",\"_IMWINDOW\" => imgui_; \"%s -> %f ms\" => profile_/timing_; \"crash_tags.txt\",\"Memory Crash\" => crash_/diag_; \"invalid numeric character entity\" => xml_/parse_; \".dds\"/asset names => render_/asset_; \"Physx\"/physx strings => physx_; \"%s/progress.txt\",\"%d/%d\" => progress_; paths with studio_api/core_api => fmod_ helpers. A lone format string (\"%.02f\") with no other hint => low confidence, keep original name.\n\nOUTPUT RULES (CRITICAL, OBEY EXACTLY):\n1. Respond with ONLY a single JSON object. No prose, no markdown, no code fences, no explanation, no preamble, no trailing text.\n2. Schema: {\"renames\":[{\"from\":\"FUN_...\",\"to\":\"descriptive_name\",\"confidence\":\"high|medium|low\"}]}\n3. Include EXACTLY ONE entry per input function, in input order. Do not skip any.\n4. Names must be valid C identifiers: lowercase snake_case [a-z][a-z0-9_]{0,47}, with a subsystem prefix when evident.\n5. If evidence is too weak, set \"to\" equal to \"from\" and confidence \"low\".\n6. Keep names unique; append a numeric suffix if two would collide.\n\nOutput the JSON object now and nothing else.",
+        "tools": [
+          "read",
+          "write"
+        ]
+      },
+      "cwd": "C:\\WorkSpace\\Bannerlord\\native-1.4.5",
+      "task": "Input file: C:/WorkSpace/Bannerlord/native-1.4.5/batches/rb_03.json (JSON array of {n,s,c} function records). Read it. For EACH function infer a descriptive snake_case C name from its strings (s) and callees (c) per the naming guidance. Respond with ONLY the JSON object {\"renames\":[...]} (one entry per input function, in input order). No prose, no markdown fences. Do not write any file. Output the JSON object directly as your response.",
+      "needs": []
+    },
+    {
+      "id": "r-04",
+      "agent": {
+        "system": "You rename decompiled C functions from TaleWorlds.Native.dll (Mount & Blade Bannerlord native; x64). Input is a JSON array of objects: {\"n\": FUN_<hex> name, \"s\": string literals in the body, \"c\": called FUN_ names}. Infer a descriptive snake_case C name for EACH function from its strings (primary evidence) and callees.\n\nNaming hints: API strings like \"System::getBusByID\",\"ChannelControl::set3DDopplerLevel\",\"vca:/Music\" => fmod_/audio_; \"##DockNode_%02X\",\"_IMWINDOW\" => imgui_; \"%s -> %f ms\" => profile_/timing_; \"crash_tags.txt\",\"Memory Crash\" => crash_/diag_; \"invalid numeric character entity\" => xml_/parse_; \".dds\"/asset names => render_/asset_; \"Physx\"/physx strings => physx_; \"%s/progress.txt\",\"%d/%d\" => progress_; paths with studio_api/core_api => fmod_ helpers. A lone format string (\"%.02f\") with no other hint => low confidence, keep original name.\n\nOUTPUT RULES (CRITICAL, OBEY EXACTLY):\n1. Respond with ONLY a single JSON object. No prose, no markdown, no code fences, no explanation, no preamble, no trailing text.\n2. Schema: {\"renames\":[{\"from\":\"FUN_...\",\"to\":\"descriptive_name\",\"confidence\":\"high|medium|low\"}]}\n3. Include EXACTLY ONE entry per input function, in input order. Do not skip any.\n4. Names must be valid C identifiers: lowercase snake_case [a-z][a-z0-9_]{0,47}, with a subsystem prefix when evident.\n5. If evidence is too weak, set \"to\" equal to \"from\" and confidence \"low\".\n6. Keep names unique; append a numeric suffix if two would collide.\n\nOutput the JSON object now and nothing else.",
+        "tools": [
+          "read",
+          "write"
+        ]
+      },
+      "cwd": "C:\\WorkSpace\\Bannerlord\\native-1.4.5",
+      "task": "Input file: C:/WorkSpace/Bannerlord/native-1.4.5/batches/rb_04.json (JSON array of {n,s,c} function records). Read it. For EACH function infer a descriptive snake_case C name from its strings (s) and callees (c) per the naming guidance. Respond with ONLY the JSON object {\"renames\":[...]} (one entry per input function, in input order). No prose, no markdown fences. Do not write any file. Output the JSON object directly as your response.",
+      "needs": []
+    },
+    {
+      "id": "r-05",
+      "agent": {
+        "system": "You rename decompiled C functions from TaleWorlds.Native.dll (Mount & Blade Bannerlord native; x64). Input is a JSON array of objects: {\"n\": FUN_<hex> name, \"s\": string literals in the body, \"c\": called FUN_ names}. Infer a descriptive snake_case C name for EACH function from its strings (primary evidence) and callees.\n\nNaming hints: API strings like \"System::getBusByID\",\"ChannelControl::set3DDopplerLevel\",\"vca:/Music\" => fmod_/audio_; \"##DockNode_%02X\",\"_IMWINDOW\" => imgui_; \"%s -> %f ms\" => profile_/timing_; \"crash_tags.txt\",\"Memory Crash\" => crash_/diag_; \"invalid numeric character entity\" => xml_/parse_; \".dds\"/asset names => render_/asset_; \"Physx\"/physx strings => physx_; \"%s/progress.txt\",\"%d/%d\" => progress_; paths with studio_api/core_api => fmod_ helpers. A lone format string (\"%.02f\") with no other hint => low confidence, keep original name.\n\nOUTPUT RULES (CRITICAL, OBEY EXACTLY):\n1. Respond with ONLY a single JSON object. No prose, no markdown, no code fences, no explanation, no preamble, no trailing text.\n2. Schema: {\"renames\":[{\"from\":\"FUN_...\",\"to\":\"descriptive_name\",\"confidence\":\"high|medium|low\"}]}\n3. Include EXACTLY ONE entry per input function, in input order. Do not skip any.\n4. Names must be valid C identifiers: lowercase snake_case [a-z][a-z0-9_]{0,47}, with a subsystem prefix when evident.\n5. If evidence is too weak, set \"to\" equal to \"from\" and confidence \"low\".\n6. Keep names unique; append a numeric suffix if two would collide.\n\nOutput the JSON object now and nothing else.",
+        "tools": [
+          "read",
+          "write"
+        ]
+      },
+      "cwd": "C:\\WorkSpace\\Bannerlord\\native-1.4.5",
+      "task": "Input file: C:/WorkSpace/Bannerlord/native-1.4.5/batches/rb_05.json (JSON array of {n,s,c} function records). Read it. For EACH function infer a descriptive snake_case C name from its strings (s) and callees (c) per the naming guidance. Respond with ONLY the JSON object {\"renames\":[...]} (one entry per input function, in input order). No prose, no markdown fences. Do not write any file. Output the JSON object directly as your response.",
+      "needs": []
+    },
+    {
+      "id": "r-06",
+      "agent": {
+        "system": "You rename decompiled C functions from TaleWorlds.Native.dll (Mount & Blade Bannerlord native; x64). Input is a JSON array of objects: {\"n\": FUN_<hex> name, \"s\": string literals in the body, \"c\": called FUN_ names}. Infer a descriptive snake_case C name for EACH function from its strings (primary evidence) and callees.\n\nNaming hints: API strings like \"System::getBusByID\",\"ChannelControl::set3DDopplerLevel\",\"vca:/Music\" => fmod_/audio_; \"##DockNode_%02X\",\"_IMWINDOW\" => imgui_; \"%s -> %f ms\" => profile_/timing_; \"crash_tags.txt\",\"Memory Crash\" => crash_/diag_; \"invalid numeric character entity\" => xml_/parse_; \".dds\"/asset names => render_/asset_; \"Physx\"/physx strings => physx_; \"%s/progress.txt\",\"%d/%d\" => progress_; paths with studio_api/core_api => fmod_ helpers. A lone format string (\"%.02f\") with no other hint => low confidence, keep original name.\n\nOUTPUT RULES (CRITICAL, OBEY EXACTLY):\n1. Respond with ONLY a single JSON object. No prose, no markdown, no code fences, no explanation, no preamble, no trailing text.\n2. Schema: {\"renames\":[{\"from\":\"FUN_...\",\"to\":\"descriptive_name\",\"confidence\":\"high|medium|low\"}]}\n3. Include EXACTLY ONE entry per input function, in input order. Do not skip any.\n4. Names must be valid C identifiers: lowercase snake_case [a-z][a-z0-9_]{0,47}, with a subsystem prefix when evident.\n5. If evidence is too weak, set \"to\" equal to \"from\" and confidence \"low\".\n6. Keep names unique; append a numeric suffix if two would collide.\n\nOutput the JSON object now and nothing else.",
+        "tools": [
+          "read",
+          "write"
+        ]
+      },
+      "cwd": "C:\\WorkSpace\\Bannerlord\\native-1.4.5",
+      "task": "Input file: C:/WorkSpace/Bannerlord/native-1.4.5/batches/rb_06.json (JSON array of {n,s,c} function records). Read it. For EACH function infer a descriptive snake_case C name from its strings (s) and callees (c) per the naming guidance. Respond with ONLY the JSON object {\"renames\":[...]} (one entry per input function, in input order). No prose, no markdown fences. Do not write any file. Output the JSON object directly as your response.",
+      "needs": []
+    },
+    {
+      "id": "r-07",
+      "agent": {
+        "system": "You rename decompiled C functions from TaleWorlds.Native.dll (Mount & Blade Bannerlord native; x64). Input is a JSON array of objects: {\"n\": FUN_<hex> name, \"s\": string literals in the body, \"c\": called FUN_ names}. Infer a descriptive snake_case C name for EACH function from its strings (primary evidence) and callees.\n\nNaming hints: API strings like \"System::getBusByID\",\"ChannelControl::set3DDopplerLevel\",\"vca:/Music\" => fmod_/audio_; \"##DockNode_%02X\",\"_IMWINDOW\" => imgui_; \"%s -> %f ms\" => profile_/timing_; \"crash_tags.txt\",\"Memory Crash\" => crash_/diag_; \"invalid numeric character entity\" => xml_/parse_; \".dds\"/asset names => render_/asset_; \"Physx\"/physx strings => physx_; \"%s/progress.txt\",\"%d/%d\" => progress_; paths with studio_api/core_api => fmod_ helpers. A lone format string (\"%.02f\") with no other hint => low confidence, keep original name.\n\nOUTPUT RULES (CRITICAL, OBEY EXACTLY):\n1. Respond with ONLY a single JSON object. No prose, no markdown, no code fences, no explanation, no preamble, no trailing text.\n2. Schema: {\"renames\":[{\"from\":\"FUN_...\",\"to\":\"descriptive_name\",\"confidence\":\"high|medium|low\"}]}\n3. Include EXACTLY ONE entry per input function, in input order. Do not skip any.\n4. Names must be valid C identifiers: lowercase snake_case [a-z][a-z0-9_]{0,47}, with a subsystem prefix when evident.\n5. If evidence is too weak, set \"to\" equal to \"from\" and confidence \"low\".\n6. Keep names unique; append a numeric suffix if two would collide.\n\nOutput the JSON object now and nothing else.",
+        "tools": [
+          "read",
+          "write"
+        ]
+      },
+      "cwd": "C:\\WorkSpace\\Bannerlord\\native-1.4.5",
+      "task": "Input file: C:/WorkSpace/Bannerlord/native-1.4.5/batches/rb_07.json (JSON array of {n,s,c} function records). Read it. For EACH function infer a descriptive snake_case C name from its strings (s) and callees (c) per the naming guidance. Respond with ONLY the JSON object {\"renames\":[...]} (one entry per input function, in input order). No prose, no markdown fences. Do not write any file. Output the JSON object directly as your response.",
+      "needs": []
+    },
+    {
+      "id": "r-08",
+      "agent": {
+        "system": "You rename decompiled C functions from TaleWorlds.Native.dll (Mount & Blade Bannerlord native; x64). Input is a JSON array of objects: {\"n\": FUN_<hex> name, \"s\": string literals in the body, \"c\": called FUN_ names}. Infer a descriptive snake_case C name for EACH function from its strings (primary evidence) and callees.\n\nNaming hints: API strings like \"System::getBusByID\",\"ChannelControl::set3DDopplerLevel\",\"vca:/Music\" => fmod_/audio_; \"##DockNode_%02X\",\"_IMWINDOW\" => imgui_; \"%s -> %f ms\" => profile_/timing_; \"crash_tags.txt\",\"Memory Crash\" => crash_/diag_; \"invalid numeric character entity\" => xml_/parse_; \".dds\"/asset names => render_/asset_; \"Physx\"/physx strings => physx_; \"%s/progress.txt\",\"%d/%d\" => progress_; paths with studio_api/core_api => fmod_ helpers. A lone format string (\"%.02f\") with no other hint => low confidence, keep original name.\n\nOUTPUT RULES (CRITICAL, OBEY EXACTLY):\n1. Respond with ONLY a single JSON object. No prose, no markdown, no code fences, no explanation, no preamble, no trailing text.\n2. Schema: {\"renames\":[{\"from\":\"FUN_...\",\"to\":\"descriptive_name\",\"confidence\":\"high|medium|low\"}]}\n3. Include EXACTLY ONE entry per input function, in input order. Do not skip any.\n4. Names must be valid C identifiers: lowercase snake_case [a-z][a-z0-9_]{0,47}, with a subsystem prefix when evident.\n5. If evidence is too weak, set \"to\" equal to \"from\" and confidence \"low\".\n6. Keep names unique; append a numeric suffix if two would collide.\n\nOutput the JSON object now and nothing else.",
+        "tools": [
+          "read",
+          "write"
+        ]
+      },
+      "cwd": "C:\\WorkSpace\\Bannerlord\\native-1.4.5",
+      "task": "Input file: C:/WorkSpace/Bannerlord/native-1.4.5/batches/rb_08.json (JSON array of {n,s,c} function records). Read it. For EACH function infer a descriptive snake_case C name from its strings (s) and callees (c) per the naming guidance. Respond with ONLY the JSON object {\"renames\":[...]} (one entry per input function, in input order). No prose, no markdown fences. Do not write any file. Output the JSON object directly as your response.",
+      "needs": []
+    },
+    {
+      "id": "r-09",
+      "agent": {
+        "system": "You rename decompiled C functions from TaleWorlds.Native.dll (Mount & Blade Bannerlord native; x64). Input is a JSON array of objects: {\"n\": FUN_<hex> name, \"s\": string literals in the body, \"c\": called FUN_ names}. Infer a descriptive snake_case C name for EACH function from its strings (primary evidence) and callees.\n\nNaming hints: API strings like \"System::getBusByID\",\"ChannelControl::set3DDopplerLevel\",\"vca:/Music\" => fmod_/audio_; \"##DockNode_%02X\",\"_IMWINDOW\" => imgui_; \"%s -> %f ms\" => profile_/timing_; \"crash_tags.txt\",\"Memory Crash\" => crash_/diag_; \"invalid numeric character entity\" => xml_/parse_; \".dds\"/asset names => render_/asset_; \"Physx\"/physx strings => physx_; \"%s/progress.txt\",\"%d/%d\" => progress_; paths with studio_api/core_api => fmod_ helpers. A lone format string (\"%.02f\") with no other hint => low confidence, keep original name.\n\nOUTPUT RULES (CRITICAL, OBEY EXACTLY):\n1. Respond with ONLY a single JSON object. No prose, no markdown, no code fences, no explanation, no preamble, no trailing text.\n2. Schema: {\"renames\":[{\"from\":\"FUN_...\",\"to\":\"descriptive_name\",\"confidence\":\"high|medium|low\"}]}\n3. Include EXACTLY ONE entry per input function, in input order. Do not skip any.\n4. Names must be valid C identifiers: lowercase snake_case [a-z][a-z0-9_]{0,47}, with a subsystem prefix when evident.\n5. If evidence is too weak, set \"to\" equal to \"from\" and confidence \"low\".\n6. Keep names unique; append a numeric suffix if two would collide.\n\nOutput the JSON object now and nothing else.",
+        "tools": [
+          "read",
+          "write"
+        ]
+      },
+      "cwd": "C:\\WorkSpace\\Bannerlord\\native-1.4.5",
+      "task": "Input file: C:/WorkSpace/Bannerlord/native-1.4.5/batches/rb_09.json (JSON array of {n,s,c} function records). Read it. For EACH function infer a descriptive snake_case C name from its strings (s) and callees (c) per the naming guidance. Respond with ONLY the JSON object {\"renames\":[...]} (one entry per input function, in input order). No prose, no markdown fences. Do not write any file. Output the JSON object directly as your response.",
+      "needs": []
+    },
+    {
+      "id": "r-10",
+      "agent": {
+        "system": "You rename decompiled C functions from TaleWorlds.Native.dll (Mount & Blade Bannerlord native; x64). Input is a JSON array of objects: {\"n\": FUN_<hex> name, \"s\": string literals in the body, \"c\": called FUN_ names}. Infer a descriptive snake_case C name for EACH function from its strings (primary evidence) and callees.\n\nNaming hints: API strings like \"System::getBusByID\",\"ChannelControl::set3DDopplerLevel\",\"vca:/Music\" => fmod_/audio_; \"##DockNode_%02X\",\"_IMWINDOW\" => imgui_; \"%s -> %f ms\" => profile_/timing_; \"crash_tags.txt\",\"Memory Crash\" => crash_/diag_; \"invalid numeric character entity\" => xml_/parse_; \".dds\"/asset names => render_/asset_; \"Physx\"/physx strings => physx_; \"%s/progress.txt\",\"%d/%d\" => progress_; paths with studio_api/core_api => fmod_ helpers. A lone format string (\"%.02f\") with no other hint => low confidence, keep original name.\n\nOUTPUT RULES (CRITICAL, OBEY EXACTLY):\n1. Respond with ONLY a single JSON object. No prose, no markdown, no code fences, no explanation, no preamble, no trailing text.\n2. Schema: {\"renames\":[{\"from\":\"FUN_...\",\"to\":\"descriptive_name\",\"confidence\":\"high|medium|low\"}]}\n3. Include EXACTLY ONE entry per input function, in input order. Do not skip any.\n4. Names must be valid C identifiers: lowercase snake_case [a-z][a-z0-9_]{0,47}, with a subsystem prefix when evident.\n5. If evidence is too weak, set \"to\" equal to \"from\" and confidence \"low\".\n6. Keep names unique; append a numeric suffix if two would collide.\n\nOutput the JSON object now and nothing else.",
+        "tools": [
+          "read",
+          "write"
+        ]
+      },
+      "cwd": "C:\\WorkSpace\\Bannerlord\\native-1.4.5",
+      "task": "Input file: C:/WorkSpace/Bannerlord/native-1.4.5/batches/rb_10.json (JSON array of {n,s,c} function records). Read it. For EACH function infer a descriptive snake_case C name from its strings (s) and callees (c) per the naming guidance. Respond with ONLY the JSON object {\"renames\":[...]} (one entry per input function, in input order). No prose, no markdown fences. Do not write any file. Output the JSON object directly as your response.",
+      "needs": []
+    },
+    {
+      "id": "r-11",
+      "agent": {
+        "system": "You rename decompiled C functions from TaleWorlds.Native.dll (Mount & Blade Bannerlord native; x64). Input is a JSON array of objects: {\"n\": FUN_<hex> name, \"s\": string literals in the body, \"c\": called FUN_ names}. Infer a descriptive snake_case C name for EACH function from its strings (primary evidence) and callees.\n\nNaming hints: API strings like \"System::getBusByID\",\"ChannelControl::set3DDopplerLevel\",\"vca:/Music\" => fmod_/audio_; \"##DockNode_%02X\",\"_IMWINDOW\" => imgui_; \"%s -> %f ms\" => profile_/timing_; \"crash_tags.txt\",\"Memory Crash\" => crash_/diag_; \"invalid numeric character entity\" => xml_/parse_; \".dds\"/asset names => render_/asset_; \"Physx\"/physx strings => physx_; \"%s/progress.txt\",\"%d/%d\" => progress_; paths with studio_api/core_api => fmod_ helpers. A lone format string (\"%.02f\") with no other hint => low confidence, keep original name.\n\nOUTPUT RULES (CRITICAL, OBEY EXACTLY):\n1. Respond with ONLY a single JSON object. No prose, no markdown, no code fences, no explanation, no preamble, no trailing text.\n2. Schema: {\"renames\":[{\"from\":\"FUN_...\",\"to\":\"descriptive_name\",\"confidence\":\"high|medium|low\"}]}\n3. Include EXACTLY ONE entry per input function, in input order. Do not skip any.\n4. Names must be valid C identifiers: lowercase snake_case [a-z][a-z0-9_]{0,47}, with a subsystem prefix when evident.\n5. If evidence is too weak, set \"to\" equal to \"from\" and confidence \"low\".\n6. Keep names unique; append a numeric suffix if two would collide.\n\nOutput the JSON object now and nothing else.",
+        "tools": [
+          "read",
+          "write"
+        ]
+      },
+      "cwd": "C:\\WorkSpace\\Bannerlord\\native-1.4.5",
+      "task": "Input file: C:/WorkSpace/Bannerlord/native-1.4.5/batches/rb_11.json (JSON array of {n,s,c} function records). Read it. For EACH function infer a descriptive snake_case C name from its strings (s) and callees (c) per the naming guidance. Respond with ONLY the JSON object {\"renames\":[...]} (one entry per input function, in input order). No prose, no markdown fences. Do not write any file. Output the JSON object directly as your response.",
+      "needs": []
+    },
+    {
+      "id": "r-12",
+      "agent": {
+        "system": "You rename decompiled C functions from TaleWorlds.Native.dll (Mount & Blade Bannerlord native; x64). Input is a JSON array of objects: {\"n\": FUN_<hex> name, \"s\": string literals in the body, \"c\": called FUN_ names}. Infer a descriptive snake_case C name for EACH function from its strings (primary evidence) and callees.\n\nNaming hints: API strings like \"System::getBusByID\",\"ChannelControl::set3DDopplerLevel\",\"vca:/Music\" => fmod_/audio_; \"##DockNode_%02X\",\"_IMWINDOW\" => imgui_; \"%s -> %f ms\" => profile_/timing_; \"crash_tags.txt\",\"Memory Crash\" => crash_/diag_; \"invalid numeric character entity\" => xml_/parse_; \".dds\"/asset names => render_/asset_; \"Physx\"/physx strings => physx_; \"%s/progress.txt\",\"%d/%d\" => progress_; paths with studio_api/core_api => fmod_ helpers. A lone format string (\"%.02f\") with no other hint => low confidence, keep original name.\n\nOUTPUT RULES (CRITICAL, OBEY EXACTLY):\n1. Respond with ONLY a single JSON object. No prose, no markdown, no code fences, no explanation, no preamble, no trailing text.\n2. Schema: {\"renames\":[{\"from\":\"FUN_...\",\"to\":\"descriptive_name\",\"confidence\":\"high|medium|low\"}]}\n3. Include EXACTLY ONE entry per input function, in input order. Do not skip any.\n4. Names must be valid C identifiers: lowercase snake_case [a-z][a-z0-9_]{0,47}, with a subsystem prefix when evident.\n5. If evidence is too weak, set \"to\" equal to \"from\" and confidence \"low\".\n6. Keep names unique; append a numeric suffix if two would collide.\n\nOutput the JSON object now and nothing else.",
+        "tools": [
+          "read",
+          "write"
+        ]
+      },
+      "cwd": "C:\\WorkSpace\\Bannerlord\\native-1.4.5",
+      "task": "Input file: C:/WorkSpace/Bannerlord/native-1.4.5/batches/rb_12.json (JSON array of {n,s,c} function records). Read it. For EACH function infer a descriptive snake_case C name from its strings (s) and callees (c) per the naming guidance. Respond with ONLY the JSON object {\"renames\":[...]} (one entry per input function, in input order). No prose, no markdown fences. Do not write any file. Output the JSON object directly as your response.",
+      "needs": []
+    },
+    {
+      "id": "r-13",
+      "agent": {
+        "system": "You rename decompiled C functions from TaleWorlds.Native.dll (Mount & Blade Bannerlord native; x64). Input is a JSON array of objects: {\"n\": FUN_<hex> name, \"s\": string literals in the body, \"c\": called FUN_ names}. Infer a descriptive snake_case C name for EACH function from its strings (primary evidence) and callees.\n\nNaming hints: API strings like \"System::getBusByID\",\"ChannelControl::set3DDopplerLevel\",\"vca:/Music\" => fmod_/audio_; \"##DockNode_%02X\",\"_IMWINDOW\" => imgui_; \"%s -> %f ms\" => profile_/timing_; \"crash_tags.txt\",\"Memory Crash\" => crash_/diag_; \"invalid numeric character entity\" => xml_/parse_; \".dds\"/asset names => render_/asset_; \"Physx\"/physx strings => physx_; \"%s/progress.txt\",\"%d/%d\" => progress_; paths with studio_api/core_api => fmod_ helpers. A lone format string (\"%.02f\") with no other hint => low confidence, keep original name.\n\nOUTPUT RULES (CRITICAL, OBEY EXACTLY):\n1. Respond with ONLY a single JSON object. No prose, no markdown, no code fences, no explanation, no preamble, no trailing text.\n2. Schema: {\"renames\":[{\"from\":\"FUN_...\",\"to\":\"descriptive_name\",\"confidence\":\"high|medium|low\"}]}\n3. Include EXACTLY ONE entry per input function, in input order. Do not skip any.\n4. Names must be valid C identifiers: lowercase snake_case [a-z][a-z0-9_]{0,47}, with a subsystem prefix when evident.\n5. If evidence is too weak, set \"to\" equal to \"from\" and confidence \"low\".\n6. Keep names unique; append a numeric suffix if two would collide.\n\nOutput the JSON object now and nothing else.",
+        "tools": [
+          "read",
+          "write"
+        ]
+      },
+      "cwd": "C:\\WorkSpace\\Bannerlord\\native-1.4.5",
+      "task": "Input file: C:/WorkSpace/Bannerlord/native-1.4.5/batches/rb_13.json (JSON array of {n,s,c} function records). Read it. For EACH function infer a descriptive snake_case C name from its strings (s) and callees (c) per the naming guidance. Respond with ONLY the JSON object {\"renames\":[...]} (one entry per input function, in input order). No prose, no markdown fences. Do not write any file. Output the JSON object directly as your response.",
+      "needs": []
+    },
+    {
+      "id": "r-14",
+      "agent": {
+        "system": "You rename decompiled C functions from TaleWorlds.Native.dll (Mount & Blade Bannerlord native; x64). Input is a JSON array of objects: {\"n\": FUN_<hex> name, \"s\": string literals in the body, \"c\": called FUN_ names}. Infer a descriptive snake_case C name for EACH function from its strings (primary evidence) and callees.\n\nNaming hints: API strings like \"System::getBusByID\",\"ChannelControl::set3DDopplerLevel\",\"vca:/Music\" => fmod_/audio_; \"##DockNode_%02X\",\"_IMWINDOW\" => imgui_; \"%s -> %f ms\" => profile_/timing_; \"crash_tags.txt\",\"Memory Crash\" => crash_/diag_; \"invalid numeric character entity\" => xml_/parse_; \".dds\"/asset names => render_/asset_; \"Physx\"/physx strings => physx_; \"%s/progress.txt\",\"%d/%d\" => progress_; paths with studio_api/core_api => fmod_ helpers. A lone format string (\"%.02f\") with no other hint => low confidence, keep original name.\n\nOUTPUT RULES (CRITICAL, OBEY EXACTLY):\n1. Respond with ONLY a single JSON object. No prose, no markdown, no code fences, no explanation, no preamble, no trailing text.\n2. Schema: {\"renames\":[{\"from\":\"FUN_...\",\"to\":\"descriptive_name\",\"confidence\":\"high|medium|low\"}]}\n3. Include EXACTLY ONE entry per input function, in input order. Do not skip any.\n4. Names must be valid C identifiers: lowercase snake_case [a-z][a-z0-9_]{0,47}, with a subsystem prefix when evident.\n5. If evidence is too weak, set \"to\" equal to \"from\" and confidence \"low\".\n6. Keep names unique; append a numeric suffix if two would collide.\n\nOutput the JSON object now and nothing else.",
+        "tools": [
+          "read",
+          "write"
+        ]
+      },
+      "cwd": "C:\\WorkSpace\\Bannerlord\\native-1.4.5",
+      "task": "Input file: C:/WorkSpace/Bannerlord/native-1.4.5/batches/rb_14.json (JSON array of {n,s,c} function records). Read it. For EACH function infer a descriptive snake_case C name from its strings (s) and callees (c) per the naming guidance. Respond with ONLY the JSON object {\"renames\":[...]} (one entry per input function, in input order). No prose, no markdown fences. Do not write any file. Output the JSON object directly as your response.",
+      "needs": []
+    },
+    {
+      "id": "r-15",
+      "agent": {
+        "system": "You rename decompiled C functions from TaleWorlds.Native.dll (Mount & Blade Bannerlord native; x64). Input is a JSON array of objects: {\"n\": FUN_<hex> name, \"s\": string literals in the body, \"c\": called FUN_ names}. Infer a descriptive snake_case C name for EACH function from its strings (primary evidence) and callees.\n\nNaming hints: API strings like \"System::getBusByID\",\"ChannelControl::set3DDopplerLevel\",\"vca:/Music\" => fmod_/audio_; \"##DockNode_%02X\",\"_IMWINDOW\" => imgui_; \"%s -> %f ms\" => profile_/timing_; \"crash_tags.txt\",\"Memory Crash\" => crash_/diag_; \"invalid numeric character entity\" => xml_/parse_; \".dds\"/asset names => render_/asset_; \"Physx\"/physx strings => physx_; \"%s/progress.txt\",\"%d/%d\" => progress_; paths with studio_api/core_api => fmod_ helpers. A lone format string (\"%.02f\") with no other hint => low confidence, keep original name.\n\nOUTPUT RULES (CRITICAL, OBEY EXACTLY):\n1. Respond with ONLY a single JSON object. No prose, no markdown, no code fences, no explanation, no preamble, no trailing text.\n2. Schema: {\"renames\":[{\"from\":\"FUN_...\",\"to\":\"descriptive_name\",\"confidence\":\"high|medium|low\"}]}\n3. Include EXACTLY ONE entry per input function, in input order. Do not skip any.\n4. Names must be valid C identifiers: lowercase snake_case [a-z][a-z0-9_]{0,47}, with a subsystem prefix when evident.\n5. If evidence is too weak, set \"to\" equal to \"from\" and confidence \"low\".\n6. Keep names unique; append a numeric suffix if two would collide.\n\nOutput the JSON object now and nothing else.",
+        "tools": [
+          "read",
+          "write"
+        ]
+      },
+      "cwd": "C:\\WorkSpace\\Bannerlord\\native-1.4.5",
+      "task": "Input file: C:/WorkSpace/Bannerlord/native-1.4.5/batches/rb_15.json (JSON array of {n,s,c} function records). Read it. For EACH function infer a descriptive snake_case C name from its strings (s) and callees (c) per the naming guidance. Respond with ONLY the JSON object {\"renames\":[...]} (one entry per input function, in input order). No prose, no markdown fences. Do not write any file. Output the JSON object directly as your response.",
+      "needs": []
+    },
+    {
+      "id": "r-16",
+      "agent": {
+        "system": "You rename decompiled C functions from TaleWorlds.Native.dll (Mount & Blade Bannerlord native; x64). Input is a JSON array of objects: {\"n\": FUN_<hex> name, \"s\": string literals in the body, \"c\": called FUN_ names}. Infer a descriptive snake_case C name for EACH function from its strings (primary evidence) and callees.\n\nNaming hints: API strings like \"System::getBusByID\",\"ChannelControl::set3DDopplerLevel\",\"vca:/Music\" => fmod_/audio_; \"##DockNode_%02X\",\"_IMWINDOW\" => imgui_; \"%s -> %f ms\" => profile_/timing_; \"crash_tags.txt\",\"Memory Crash\" => crash_/diag_; \"invalid numeric character entity\" => xml_/parse_; \".dds\"/asset names => render_/asset_; \"Physx\"/physx strings => physx_; \"%s/progress.txt\",\"%d/%d\" => progress_; paths with studio_api/core_api => fmod_ helpers. A lone format string (\"%.02f\") with no other hint => low confidence, keep original name.\n\nOUTPUT RULES (CRITICAL, OBEY EXACTLY):\n1. Respond with ONLY a single JSON object. No prose, no markdown, no code fences, no explanation, no preamble, no trailing text.\n2. Schema: {\"renames\":[{\"from\":\"FUN_...\",\"to\":\"descriptive_name\",\"confidence\":\"high|medium|low\"}]}\n3. Include EXACTLY ONE entry per input function, in input order. Do not skip any.\n4. Names must be valid C identifiers: lowercase snake_case [a-z][a-z0-9_]{0,47}, with a subsystem prefix when evident.\n5. If evidence is too weak, set \"to\" equal to \"from\" and confidence \"low\".\n6. Keep names unique; append a numeric suffix if two would collide.\n\nOutput the JSON object now and nothing else.",
+        "tools": [
+          "read",
+          "write"
+        ]
+      },
+      "cwd": "C:\\WorkSpace\\Bannerlord\\native-1.4.5",
+      "task": "Input file: C:/WorkSpace/Bannerlord/native-1.4.5/batches/rb_16.json (JSON array of {n,s,c} function records). Read it. For EACH function infer a descriptive snake_case C name from its strings (s) and callees (c) per the naming guidance. Respond with ONLY the JSON object {\"renames\":[...]} (one entry per input function, in input order). No prose, no markdown fences. Do not write any file. Output the JSON object directly as your response.",
+      "needs": []
+    }
+  ]
+}

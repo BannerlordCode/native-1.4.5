@@ -1,0 +1,10 @@
+# Reverse-engineering artifacts
+*.dll
+
+# Tooling / session state
+.ralph/
+.pi/
+
+# Ghidra project (build artifact, large)
+ghidra_project/
+*.log
