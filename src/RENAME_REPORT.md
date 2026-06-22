@@ -1,12 +1,12 @@
 # Rename Report — TaleWorlds.Native beautification
 
-Applied **3999** evidence-based renames (from 3999 proposed by subagents).
+Applied **5364** evidence-based renames (from 5364 proposed by subagents).
 
 | Confidence | Count |
 |---|---|
-| high | 1690 |
-| medium | 1682 |
-| low | 627 |
+| high | 2298 |
+| medium | 2306 |
+| low | 760 |
 
 Renamed functions keep a 1:1 mapping (old `FUN_<hex>` → new name) in `rename_map.json`. 
 Replacements applied as whole-word matches across `src/modules/*.c`, both `TaleWorlds.Native.h` copies, and the monolith `TaleWorlds.Native.c`.
