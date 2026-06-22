@@ -354,5 +354,5881 @@
   {
     "addr": "0x180025360",
     "module": "video_motion_est"
+  },
+  {
+    "addr": "0x180026a20",
+    "module": "video_pixel_metric"
+  },
+  {
+    "addr": "0x1800270c0",
+    "module": "video_pixel_metric"
+  },
+  {
+    "addr": "0x1800285b0",
+    "module": "image_filter"
+  },
+  {
+    "addr": "0x180028893",
+    "module": "image_filter"
+  },
+  {
+    "addr": "0x180028ade",
+    "module": "image_filter"
+  },
+  {
+    "addr": "0x180028cc5",
+    "module": "image_filter"
+  },
+  {
+    "addr": "0x180029620",
+    "module": "image_filter"
+  },
+  {
+    "addr": "0x1800296e1",
+    "module": "image_filter"
+  },
+  {
+    "addr": "0x18002acc0",
+    "module": "image_filter"
+  },
+  {
+    "addr": "0x18002c0d0",
+    "module": "image_resample"
+  },
+  {
+    "addr": "0x18002c199",
+    "module": "image_resample"
+  },
+  {
+    "addr": "0x18002c340",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002c440",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002c540",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002c640",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002c740",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002c840",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002c940",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002ca40",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002cb40",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002cc40",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002cd40",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18002ce30",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18002ce80",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18002ced0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18002cf20",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18002cf70",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18002cfc0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18002d010",
+    "module": "threading"
+  },
+  {
+    "addr": "0x18002d060",
+    "module": "threading"
+  },
+  {
+    "addr": "0x18002d0b0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x18002d100",
+    "module": "threading"
+  },
+  {
+    "addr": "0x18002d150",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002d260",
+    "module": "container"
+  },
+  {
+    "addr": "0x18002d2a0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18002d2e0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x18002d320",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002d420",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002d520",
+    "module": "threading"
+  },
+  {
+    "addr": "0x18002d5e0",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002d6e0",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002d7e0",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002d8e0",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002d9e0",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002dae0",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002dbe0",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002dce0",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002dde0",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002dee0",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002dfe0",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002e0e0",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002e1e0",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002e2e0",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002e8b0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x18002e970",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002ea70",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002eb70",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002ec70",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002ed70",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18002ee70",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18002ef70",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18002f070",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18002f170",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18002f270",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18002f370",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18002f470",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18002f570",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18002f670",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18002f770",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18002f870",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18002f970",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18002fa70",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18002fb70",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18002fc70",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18002fd70",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18002fe70",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18002ff70",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180030070",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180030170",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180030270",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180030370",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180030470",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180030570",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180030670",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180030770",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180030870",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180030970",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180030a70",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180030b70",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180030c70",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180030d70",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180030e70",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180030f70",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180032210",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180032310",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180032410",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180032510",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180032610",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180032710",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180032810",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180032910",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180032a10",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180032b10",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180032c10",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180032d10",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180032ea0",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180032fa0",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x1800330a0",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x1800331a0",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x1800332a0",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x1800333a0",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x1800334a0",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180034350",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180034450",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180034550",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180034650",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180034750",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180034850",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180034950",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180034a50",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180034b50",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180034c50",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180034d50",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180034e50",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180034f50",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180035050",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180035150",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180035250",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180035350",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x180035440",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180035540",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180035640",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180035740",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180035840",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180035940",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180035a40",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180035b40",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180035c40",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180035d40",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180035e40",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180035f40",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180036040",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180036140",
+    "module": "serialize_register"
+  },
+  {
+    "addr": "0x180036240",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180036340",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180036440",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180036540",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180036640",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180036740",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180036840",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180036880",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180036980",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180036a80",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180036b80",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180036c80",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180036d80",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180036e80",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180036f80",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180037080",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180037180",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180037280",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180037380",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180037480",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180037580",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180037680",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180037780",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180037880",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180037980",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180037a80",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180037e10",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x180037ee0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180037fe0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x1800380e0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x1800381e0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x1800382e0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x1800383e0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x1800384e0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x1800385e0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180038770",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180038870",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180038970",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180038a70",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180038b70",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180038c70",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180038d70",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180038e70",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180038f70",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180039070",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180039170",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180039790",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180039890",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180039990",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180039a90",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180039b90",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180039c90",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180039d90",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180039e90",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180039f90",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18003a090",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18003a190",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18003a290",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18003a390",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18003a490",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18003a590",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18003a690",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18003a790",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18003a890",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18003a990",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18003aa90",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18003ab90",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18003aca0",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18003ada0",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18003aea0",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18003afa0",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18003b0a0",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18003b1a0",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18003b2a0",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18003b3a0",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18003b4a0",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18003b5a0",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18003b6a0",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18003b7a0",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18003b8a0",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18003b9a0",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18003baa0",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18003bba0",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18003bca0",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x18003d250",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x18003d270",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x18003d290",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x18003d2b0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x18003d2e0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003d3e0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003d4e0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003d5e0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003d6e0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003d7e0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003d8e0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003d9e0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003dae0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003dbe0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003de00",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003df00",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003e000",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003e100",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003e200",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003e300",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003e400",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003ec30",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x18003ec90",
+    "module": "container"
+  },
+  {
+    "addr": "0x18003ed20",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x18003ef90",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003f090",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003f190",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003f290",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003f390",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003f490",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003f590",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003f690",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003f790",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003f890",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003f990",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003fa90",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003fb90",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003fc90",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003fd90",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003fe90",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18003ff90",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180040090",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180040190",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180040290",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180040390",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180040490",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180040620",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x180040640",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x180040670",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x1800406a0",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x1800406c0",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x180040710",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180040810",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180040910",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180040a10",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180040b10",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180040c10",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180040d10",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180040e10",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180040f10",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180041010",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180041430",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180041530",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180041630",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180041730",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180041830",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180041930",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180041a30",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180041b30",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180041c30",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180041d30",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180041e30",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180041f30",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180042150",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180042250",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180042360",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180042460",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180042560",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180042660",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180042760",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180042860",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180042960",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180042a60",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180042b60",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180042c60",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180042d60",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180042e60",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180042f60",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180043060",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180043160",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180043370",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180043470",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180043590",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180043690",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180043790",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180043890",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180043990",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180043a90",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180043c20",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180043c50",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180043d50",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180043e50",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180043f50",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180044050",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180044150",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180044250",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180044350",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180044450",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180044550",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180044650",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180044750",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180044850",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180044950",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180044a50",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180044b50",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180044c50",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180044d50",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180044e50",
+    "module": "asset_registry"
+  },
+  {
+    "addr": "0x180044fe0",
+    "module": "crash_dump"
+  },
+  {
+    "addr": "0x180045000",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x180045020",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180045060",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180045090",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800451a0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180045330",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800453e0",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x180045440",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x180045460",
+    "module": "cpu_dispatch"
+  },
+  {
+    "addr": "0x180045490",
+    "module": "cpu_dispatch"
+  },
+  {
+    "addr": "0x1800454e0",
+    "module": "cpu_dispatch"
+  },
+  {
+    "addr": "0x180045510",
+    "module": "cpu_dispatch"
+  },
+  {
+    "addr": "0x180045540",
+    "module": "cpu_dispatch"
+  },
+  {
+    "addr": "0x180045570",
+    "module": "cpu_dispatch"
+  },
+  {
+    "addr": "0x1800455a0",
+    "module": "cpu_dispatch"
+  },
+  {
+    "addr": "0x1800455f0",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x180045650",
+    "module": "cpu_dispatch"
+  },
+  {
+    "addr": "0x180045680",
+    "module": "cpu_dispatch"
+  },
+  {
+    "addr": "0x180045710",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x180045730",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180045790",
+    "module": "engine_loop"
+  },
+  {
+    "addr": "0x180045990",
+    "module": "engine_loop"
+  },
+  {
+    "addr": "0x180046510",
+    "module": "string_utils"
+  },
+  {
+    "addr": "0x1800468a0",
+    "module": "engine_loop"
+  },
+  {
+    "addr": "0x1800470a0",
+    "module": "engine_loop"
+  },
+  {
+    "addr": "0x1800472b0",
+    "module": "engine_loop"
+  },
+  {
+    "addr": "0x180047830",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x1800478e0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180047940",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180047ac0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180047b00",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180047be0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180047ca0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180047d00",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180047e70",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180047ea0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180047ed0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180047f70",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x180048080",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180048140",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x1800481a0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x1800481f0",
+    "module": "string_utils"
+  },
+  {
+    "addr": "0x180048210",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180048370",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x1800483f0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180048420",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180048430",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180048440",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180048470",
+    "module": "threading"
+  },
+  {
+    "addr": "0x1800484f0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180048530",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180048580",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180048590",
+    "module": "threading"
+  },
+  {
+    "addr": "0x1800485a0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x1800485b0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x1800485c0",
+    "module": "profile_timing"
+  },
+  {
+    "addr": "0x1800485e0",
+    "module": "profile_timing"
+  },
+  {
+    "addr": "0x180048600",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x180048630",
+    "module": "profile_timing"
+  },
+  {
+    "addr": "0x1800488b0",
+    "module": "profile_timing"
+  },
+  {
+    "addr": "0x180048920",
+    "module": "profile_timing"
+  },
+  {
+    "addr": "0x180048a40",
+    "module": "profile_timing"
+  },
+  {
+    "addr": "0x180049e00",
+    "module": "profile_timing"
+  },
+  {
+    "addr": "0x180049ed0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180049f00",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180049f30",
+    "module": "profile_timing"
+  },
+  {
+    "addr": "0x18004abc0",
+    "module": "profile_timing"
+  },
+  {
+    "addr": "0x18004ac30",
+    "module": "profile_timing"
+  },
+  {
+    "addr": "0x18004acd0",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18004ad00",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x18004ad40",
+    "module": "profile_timing"
+  },
+  {
+    "addr": "0x18004af10",
+    "module": "profile_timing"
+  },
+  {
+    "addr": "0x18004af20",
+    "module": "threading"
+  },
+  {
+    "addr": "0x18004af70",
+    "module": "profile_timing"
+  },
+  {
+    "addr": "0x18004b180",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18004b190",
+    "module": "profile_timing"
+  },
+  {
+    "addr": "0x18004b2c0",
+    "module": "profile_timing"
+  },
+  {
+    "addr": "0x18004b3c0",
+    "module": "profile_timing"
+  },
+  {
+    "addr": "0x18004b460",
+    "module": "profile_timing"
+  },
+  {
+    "addr": "0x18004b720",
+    "module": "threading"
+  },
+  {
+    "addr": "0x18004b7a0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x18004b7e0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x18004b800",
+    "module": "threading"
+  },
+  {
+    "addr": "0x18004b870",
+    "module": "threading"
+  },
+  {
+    "addr": "0x18004b880",
+    "module": "threading"
+  },
+  {
+    "addr": "0x18004b960",
+    "module": "threading"
+  },
+  {
+    "addr": "0x18004ba10",
+    "module": "threading"
+  },
+  {
+    "addr": "0x18004ba20",
+    "module": "threading"
+  },
+  {
+    "addr": "0x18004ba40",
+    "module": "threading"
+  },
+  {
+    "addr": "0x18004ba60",
+    "module": "threading"
+  },
+  {
+    "addr": "0x18004ba80",
+    "module": "threading"
+  },
+  {
+    "addr": "0x18004baa0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x18004bae0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x18004bb80",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18004bbc0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18004bc20",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18004bc70",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18004bde0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18004be60",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18004bf20",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18004bf80",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18004bfd0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18004c140",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18004c160",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18004c1e0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18004c280",
+    "module": "profile_timing"
+  },
+  {
+    "addr": "0x18004c360",
+    "module": "profile_timing"
+  },
+  {
+    "addr": "0x18004c380",
+    "module": "profile_timing"
+  },
+  {
+    "addr": "0x18004c3b0",
+    "module": "profile_timing"
+  },
+  {
+    "addr": "0x18004c3e0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18004c4b0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x18004c4d0",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x18004d330",
+    "module": "string_utils"
+  },
+  {
+    "addr": "0x18004d420",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x18004d5c0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x18004d620",
+    "module": "log_diag"
+  },
+  {
+    "addr": "0x18004d840",
+    "module": "threading"
+  },
+  {
+    "addr": "0x18004d890",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18004d900",
+    "module": "physics_physx"
+  },
+  {
+    "addr": "0x18004d920",
+    "module": "physics_physx"
+  },
+  {
+    "addr": "0x18004d940",
+    "module": "physics_physx"
+  },
+  {
+    "addr": "0x18004d960",
+    "module": "physics_physx"
+  },
+  {
+    "addr": "0x18004d980",
+    "module": "physics_physx"
+  },
+  {
+    "addr": "0x18004d9e0",
+    "module": "physics_physx"
+  },
+  {
+    "addr": "0x18004da30",
+    "module": "physics_physx"
+  },
+  {
+    "addr": "0x18004da60",
+    "module": "physics_physx"
+  },
+  {
+    "addr": "0x18004da70",
+    "module": "physics_physx"
+  },
+  {
+    "addr": "0x18004daa0",
+    "module": "physics_physx"
+  },
+  {
+    "addr": "0x18004dab0",
+    "module": "physics_physx"
+  },
+  {
+    "addr": "0x18004db00",
+    "module": "physics_physx"
+  },
+  {
+    "addr": "0x18004db40",
+    "module": "physics_physx"
+  },
+  {
+    "addr": "0x18004db80",
+    "module": "physics_physx"
+  },
+  {
+    "addr": "0x18004dbb0",
+    "module": "physics_physx"
+  },
+  {
+    "addr": "0x18004dbc0",
+    "module": "physics_physx"
+  },
+  {
+    "addr": "0x18004dbf0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18004dcb0",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18004dcc0",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18004dd10",
+    "module": "container"
+  },
+  {
+    "addr": "0x18004dda0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18004ddc0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18004de60",
+    "module": "container"
+  },
+  {
+    "addr": "0x18004de80",
+    "module": "container"
+  },
+  {
+    "addr": "0x18004dea0",
+    "module": "physics_particle"
+  },
+  {
+    "addr": "0x18004dfb0",
+    "module": "string_utils"
+  },
+  {
+    "addr": "0x18004e030",
+    "module": "math_vec"
+  },
+  {
+    "addr": "0x18004e040",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18004e070",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18004e0a0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18004e0e0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18004e110",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18004e140",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18004e170",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18004e1a0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18004e2c0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18004e2f0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18004e320",
+    "module": "sky_weather"
+  },
+  {
+    "addr": "0x18004e460",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18004e480",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18004e4a0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18004e540",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18004e560",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18004e580",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18004e5a0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18004e5e0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18004e600",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18004e620",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x18004e7b0",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18004e7e0",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18004e800",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x18004efd0",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18004f010",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18004f040",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18004f080",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18004f0f0",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18004f140",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18004f270",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x180051000",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x180051460",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x180052080",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800520a0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x180053300",
+    "module": "engine_loop"
+  },
+  {
+    "addr": "0x180054510",
+    "module": "container"
+  },
+  {
+    "addr": "0x180054550",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x180054590",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x180054750",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x180054870",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x1800548c0",
+    "module": "crash_dump"
+  },
+  {
+    "addr": "0x1800549d0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180054da0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x1800552f0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800558a0",
+    "module": "engine_loop"
+  },
+  {
+    "addr": "0x1800563f0",
+    "module": "string_utils"
+  },
+  {
+    "addr": "0x180057310",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x180057580",
+    "module": "scene_graph"
+  },
+  {
+    "addr": "0x180058b20",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x180059930",
+    "module": "container"
+  },
+  {
+    "addr": "0x180059950",
+    "module": "container"
+  },
+  {
+    "addr": "0x180059980",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800599a0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x1800599f0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180059a40",
+    "module": "container"
+  },
+  {
+    "addr": "0x180059a70",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005a240",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x18005a440",
+    "module": "scene_graph"
+  },
+  {
+    "addr": "0x18005a700",
+    "module": "scene_graph"
+  },
+  {
+    "addr": "0x18005a8e0",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18005ac60",
+    "module": "engine_loop"
+  },
+  {
+    "addr": "0x18005ad90",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18005af20",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005af50",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005af80",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18005afa0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005afd0",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18005b050",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005b0a0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005b1a0",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18005b240",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18005b2c0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005b320",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005b390",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005b480",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005b530",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005b620",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005b650",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005b6c0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005b810",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005b830",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005b890",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005b8b0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005b8d0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005b970",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005b990",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005ba00",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005bab0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005bb10",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005bbb0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005bc20",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x18005bd00",
+    "module": "string_utils"
+  },
+  {
+    "addr": "0x18005be80",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005c0a0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18005c160",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x18005c220",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x18005c360",
+    "module": "scene_graph"
+  },
+  {
+    "addr": "0x18005c520",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005c550",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005c570",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005c5a0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005c5c0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005c5e0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005c640",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005c720",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18005c7d0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005c850",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18005c8f0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18005c9b0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18005ca60",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18005cb20",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18005cd20",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18005cd50",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18005ce10",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005ce70",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18005cf00",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18005d080",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005d280",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18005d2e0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18005d320",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18005d380",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18005d3f0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005d410",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18005d4c0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18005d4f0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18005d560",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005d660",
+    "module": "terrain"
+  },
+  {
+    "addr": "0x18005d720",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005d830",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18005d8a0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18005d8c0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005d8f0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18005d960",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18005da20",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005db20",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18005dc30",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18005dc90",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005dcb0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18005dd10",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18005dda0",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18005ddf0",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18005de20",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18005de70",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18005dec0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18005df60",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18005e040",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18005e100",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18005e160",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18005e2e0",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18005e2f0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005e300",
+    "module": "threading"
+  },
+  {
+    "addr": "0x18005e330",
+    "module": "skeleton_anim"
+  },
+  {
+    "addr": "0x18005e650",
+    "module": "skeleton_anim"
+  },
+  {
+    "addr": "0x18005e730",
+    "module": "skeleton_anim"
+  },
+  {
+    "addr": "0x18005e780",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18005e7c0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005e870",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005e8a0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005e8e0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18005e920",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18005e970",
+    "module": "skeleton_anim"
+  },
+  {
+    "addr": "0x18005eb80",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x18005ec60",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x18005f120",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x18005f160",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x18005f2a0",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x18005f2d0",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x18005f300",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x18005f3b0",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x18005fc70",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x18005fcb0",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x18005fe80",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x18005ff10",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x18005ffc0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x1800600b0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x1800601d0",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x1800607b0",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800607e0",
+    "module": "container"
+  },
+  {
+    "addr": "0x180060910",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180060960",
+    "module": "container"
+  },
+  {
+    "addr": "0x180060980",
+    "module": "container"
+  },
+  {
+    "addr": "0x180060990",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180060a10",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180060a20",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x180060b10",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180060b60",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180060c10",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x180060c80",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180060cf0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180060d20",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x180060de0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x180060fc0",
+    "module": "random_utils"
+  },
+  {
+    "addr": "0x1800610c0",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800611a0",
+    "module": "container"
+  },
+  {
+    "addr": "0x180061340",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800614b0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180061570",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180061610",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x1800617c0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180061830",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x180061840",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x180061970",
+    "module": "threading"
+  },
+  {
+    "addr": "0x1800619e0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180061bb0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180061c10",
+    "module": "container"
+  },
+  {
+    "addr": "0x180061c80",
+    "module": "container"
+  },
+  {
+    "addr": "0x180061d30",
+    "module": "container"
+  },
+  {
+    "addr": "0x180061d50",
+    "module": "container"
+  },
+  {
+    "addr": "0x180061d80",
+    "module": "container"
+  },
+  {
+    "addr": "0x180061db0",
+    "module": "log_diag"
+  },
+  {
+    "addr": "0x180061e10",
+    "module": "container"
+  },
+  {
+    "addr": "0x180061ed0",
+    "module": "container"
+  },
+  {
+    "addr": "0x180061ee0",
+    "module": "container"
+  },
+  {
+    "addr": "0x180061ef0",
+    "module": "container"
+  },
+  {
+    "addr": "0x180061fa0",
+    "module": "container"
+  },
+  {
+    "addr": "0x180062050",
+    "module": "container"
+  },
+  {
+    "addr": "0x180062070",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800620e0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180062130",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180062140",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180062290",
+    "module": "threading"
+  },
+  {
+    "addr": "0x1800622c0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x1800626f0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180062770",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180062df0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180062ec0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180062f50",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180063000",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180063070",
+    "module": "threading"
+  },
+  {
+    "addr": "0x1800630e0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180063150",
+    "module": "threading"
+  },
+  {
+    "addr": "0x1800631e0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180063280",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180063360",
+    "module": "threading"
+  },
+  {
+    "addr": "0x1800633d0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x1800634a0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x1800635c0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x1800636c0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180063730",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180063870",
+    "module": "container"
+  },
+  {
+    "addr": "0x180063960",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180063c10",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180063e20",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180064000",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180064100",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180064120",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180064210",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180064350",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180064910",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180064d30",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180064e60",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180064f30",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180064fa0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180064fe0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x1800651c0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180065200",
+    "module": "threading"
+  },
+  {
+    "addr": "0x1800653b0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x1800653e0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x1800653f0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180065410",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180065460",
+    "module": "string_utils"
+  },
+  {
+    "addr": "0x1800654c0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x1800655d0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x1800657a0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180065830",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180065960",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180065990",
+    "module": "threading"
+  },
+  {
+    "addr": "0x1800659a0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x1800659f0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180065bd0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180065ce0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180065d50",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180065f30",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180066020",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180066040",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180066090",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180066110",
+    "module": "log_diag"
+  },
+  {
+    "addr": "0x1800663b0",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180066f00",
+    "module": "log_diag"
+  },
+  {
+    "addr": "0x1800670d0",
+    "module": "log_diag"
+  },
+  {
+    "addr": "0x180067620",
+    "module": "log_diag"
+  },
+  {
+    "addr": "0x180067650",
+    "module": "log_diag"
+  },
+  {
+    "addr": "0x180067690",
+    "module": "log_diag"
+  },
+  {
+    "addr": "0x1800676d0",
+    "module": "log_diag"
+  },
+  {
+    "addr": "0x180067700",
+    "module": "log_diag"
+  },
+  {
+    "addr": "0x180067730",
+    "module": "log_diag"
+  },
+  {
+    "addr": "0x1800687f0",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800689d0",
+    "module": "container"
+  },
+  {
+    "addr": "0x180068bd0",
+    "module": "container"
+  },
+  {
+    "addr": "0x180068d80",
+    "module": "container"
+  },
+  {
+    "addr": "0x180069080",
+    "module": "container"
+  },
+  {
+    "addr": "0x180069480",
+    "module": "container"
+  },
+  {
+    "addr": "0x180069660",
+    "module": "container"
+  },
+  {
+    "addr": "0x180069980",
+    "module": "container"
+  },
+  {
+    "addr": "0x180069cb0",
+    "module": "container"
+  },
+  {
+    "addr": "0x180069e40",
+    "module": "container"
+  },
+  {
+    "addr": "0x18006a040",
+    "module": "container"
+  },
+  {
+    "addr": "0x18006a180",
+    "module": "container"
+  },
+  {
+    "addr": "0x18006a230",
+    "module": "string_utils"
+  },
+  {
+    "addr": "0x18006a2c0",
+    "module": "log_diag"
+  },
+  {
+    "addr": "0x18006a360",
+    "module": "log_diag"
+  },
+  {
+    "addr": "0x18006a430",
+    "module": "log_diag"
+  },
+  {
+    "addr": "0x18006a460",
+    "module": "log_diag"
+  },
+  {
+    "addr": "0x18006a490",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x18006abd0",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x18006b540",
+    "module": "crash_dump"
+  },
+  {
+    "addr": "0x18006bda0",
+    "module": "string_utils"
+  },
+  {
+    "addr": "0x18006d320",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x18006e100",
+    "module": "string_utils"
+  },
+  {
+    "addr": "0x18006e120",
+    "module": "container"
+  },
+  {
+    "addr": "0x18006e2c0",
+    "module": "string_utils"
+  },
+  {
+    "addr": "0x18006e3a0",
+    "module": "string_utils"
+  },
+  {
+    "addr": "0x18006e400",
+    "module": "string_utils"
+  },
+  {
+    "addr": "0x18006e440",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18006e4e0",
+    "module": "string_utils"
+  },
+  {
+    "addr": "0x18006eb40",
+    "module": "container"
+  },
+  {
+    "addr": "0x18006eb70",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x18006f260",
+    "module": "threading"
+  },
+  {
+    "addr": "0x18006f290",
+    "module": "threading"
+  },
+  {
+    "addr": "0x18006f7f0",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x18006f980",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x18006fa10",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x18006fbc0",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x18006fdf0",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180070040",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180070220",
+    "module": "container"
+  },
+  {
+    "addr": "0x180070350",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x1800703d0",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180070490",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800704f0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180070540",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180070580",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x1800705e0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x1800707d0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180070820",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180070890",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180070900",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180070930",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180070a00",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180070a30",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180070a80",
+    "module": "container"
+  },
+  {
+    "addr": "0x180070ab0",
+    "module": "container"
+  },
+  {
+    "addr": "0x180070ac0",
+    "module": "container"
+  },
+  {
+    "addr": "0x180070b00",
+    "module": "container"
+  },
+  {
+    "addr": "0x180070c80",
+    "module": "container"
+  },
+  {
+    "addr": "0x180071020",
+    "module": "container"
+  },
+  {
+    "addr": "0x180071170",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180071240",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180071250",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180071260",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x180071270",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x1800712c0",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x1800712d0",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x180071370",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x180071380",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800713b0",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x180071400",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x180071420",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x180072920",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180072a50",
+    "module": "audio_fmod"
+  },
+  {
+    "addr": "0x180072cc0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180072d30",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180072d40",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180072df0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180072e10",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180072e90",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x180072ee0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x1800732b0",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x1800732f0",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180073310",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180073330",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180073570",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180074120",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x1800741e0",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180074310",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180074490",
+    "module": "container"
+  },
+  {
+    "addr": "0x180074640",
+    "module": "threading"
+  },
+  {
+    "addr": "0x1800749e0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180074a20",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180074a70",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180074c50",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180074da0",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180074eb0",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180074fe0",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180075020",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x1800751a0",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180075240",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180075390",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180075590",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x1800755c0",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x180075670",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180075700",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180075a20",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180075a50",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180075a60",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180075b40",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180075b90",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180075c00",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180075c20",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180075dd0",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x180075e30",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180075e40",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180075e80",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x180075ea0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180075fc0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180076160",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180076420",
+    "module": "threading"
+  },
+  {
+    "addr": "0x1800764f0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180076550",
+    "module": "threading"
+  },
+  {
+    "addr": "0x1800765b0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x1800765f0",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180076790",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180076940",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180076970",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180076af0",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x180076b30",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180076b60",
+    "module": "threading"
+  },
+  {
+    "addr": "0x180076bc0",
+    "module": "string_utils"
+  },
+  {
+    "addr": "0x180078e80",
+    "module": "log_diag"
+  },
+  {
+    "addr": "0x180079540",
+    "module": "log_diag"
+  },
+  {
+    "addr": "0x18007a2f0",
+    "module": "log_diag"
+  },
+  {
+    "addr": "0x18007a300",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x18007a310",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x18007a330",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x18007a350",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x18007a3b0",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x18007a3c0",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x18007ab60",
+    "module": "skeleton_anim"
+  },
+  {
+    "addr": "0x18007ae70",
+    "module": "skeleton_anim"
+  },
+  {
+    "addr": "0x18007af30",
+    "module": "skeleton_anim"
+  },
+  {
+    "addr": "0x18007aff0",
+    "module": "skeleton_anim"
+  },
+  {
+    "addr": "0x18007b010",
+    "module": "skeleton_anim"
+  },
+  {
+    "addr": "0x18007b5d0",
+    "module": "skeleton_anim"
+  },
+  {
+    "addr": "0x18007b9f0",
+    "module": "skeleton_anim"
+  },
+  {
+    "addr": "0x18007bb30",
+    "module": "skeleton_anim"
+  },
+  {
+    "addr": "0x18007bbd0",
+    "module": "skeleton_anim"
+  },
+  {
+    "addr": "0x18007bc00",
+    "module": "skeleton_anim"
+  },
+  {
+    "addr": "0x18007bd80",
+    "module": "skeleton_anim"
+  },
+  {
+    "addr": "0x18007be10",
+    "module": "skeleton_anim"
+  },
+  {
+    "addr": "0x18007bfc0",
+    "module": "skeleton_anim"
+  },
+  {
+    "addr": "0x18007c070",
+    "module": "skeleton_anim"
+  },
+  {
+    "addr": "0x18007c160",
+    "module": "skeleton_anim"
+  },
+  {
+    "addr": "0x18007c410",
+    "module": "skeleton_anim"
+  },
+  {
+    "addr": "0x18007c450",
+    "module": "skeleton_anim"
+  },
+  {
+    "addr": "0x18007c460",
+    "module": "skeleton_anim"
+  },
+  {
+    "addr": "0x18007c4a0",
+    "module": "skeleton_anim"
+  },
+  {
+    "addr": "0x18007c4b0",
+    "module": "skeleton_anim"
+  },
+  {
+    "addr": "0x18007c4e0",
+    "module": "skeleton_anim"
+  },
+  {
+    "addr": "0x18007c570",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x18007cac0",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x18007cb00",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x18007d010",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x18007d080",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x18007d130",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x18007d3d0",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x18007d530",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x18007d5b0",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x18007da30",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x18007de00",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x18007e1a0",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x18007e350",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x18007e460",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x18007e4c0",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x18007e5d0",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x18007eb20",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18007eb40",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x18007eb70",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x18007eef0",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x18007ef50",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18007f240",
+    "module": "container"
+  },
+  {
+    "addr": "0x18007f280",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18007f8a0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18007fca0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800801c0",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x180080410",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x180080420",
+    "module": "math_vec"
+  },
+  {
+    "addr": "0x1800804c0",
+    "module": "terrain"
+  },
+  {
+    "addr": "0x180080530",
+    "module": "terrain"
+  },
+  {
+    "addr": "0x180080c10",
+    "module": "terrain"
+  },
+  {
+    "addr": "0x180080c70",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800811a0",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x180081240",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x180081270",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x180081640",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180081730",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x180081760",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x1800817f0",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x1800818f0",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x1800833e0",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x180083400",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x180083420",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x180083480",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x180083b70",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x180083ca0",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x180083ce0",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x180083db0",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x180084a30",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x180084aa0",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x180084b20",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x180084df0",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x180086160",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x180086290",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x1800864c0",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x1800867c0",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x180086a90",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x180086b40",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x180086bc0",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x180086f80",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x180087020",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x180087290",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800874a0",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x180087560",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x180087810",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x180087850",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x180087920",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x1800879d0",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x1800879f0",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x180087aa0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x180087e80",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180087f10",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180088210",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x1800882d0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180088890",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180088b70",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x180088e10",
+    "module": "container"
+  },
+  {
+    "addr": "0x180088eb0",
+    "module": "container"
+  },
+  {
+    "addr": "0x180088fb0",
+    "module": "container"
+  },
+  {
+    "addr": "0x180089100",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180089120",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180089140",
+    "module": "container"
+  },
+  {
+    "addr": "0x180089180",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180089210",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180089340",
+    "module": "container"
+  },
+  {
+    "addr": "0x180089350",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x1800893b0",
+    "module": "asset_material"
+  },
+  {
+    "addr": "0x180089400",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180089530",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180089630",
+    "module": "container"
+  },
+  {
+    "addr": "0x180089770",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x1800897a0",
+    "module": "container"
+  },
+  {
+    "addr": "0x180089830",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800898a0",
+    "module": "container"
+  },
+  {
+    "addr": "0x180089940",
+    "module": "container"
+  },
+  {
+    "addr": "0x180089a10",
+    "module": "container"
+  },
+  {
+    "addr": "0x180089b60",
+    "module": "container"
+  },
+  {
+    "addr": "0x180089c00",
+    "module": "container"
+  },
+  {
+    "addr": "0x180089d00",
+    "module": "container"
+  },
+  {
+    "addr": "0x180089d10",
+    "module": "container"
+  },
+  {
+    "addr": "0x180089d80",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008a320",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18008b0f0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008b1c0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008b3d0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008b3f0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008b600",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008b7d0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008b820",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18008b9a0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008bb00",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18008bc80",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18008be00",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18008bf80",
+    "module": "asset_material"
+  },
+  {
+    "addr": "0x18008c050",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008c1b0",
+    "module": "scene_graph"
+  },
+  {
+    "addr": "0x18008c250",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008c2a0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008c2e0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008c310",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008c360",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008c3a0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008c440",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008c570",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008c6d0",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18008c700",
+    "module": "string_utils"
+  },
+  {
+    "addr": "0x18008c7b0",
+    "module": "string_utils"
+  },
+  {
+    "addr": "0x18008c800",
+    "module": "physics_particle"
+  },
+  {
+    "addr": "0x18008c980",
+    "module": "physics_particle"
+  },
+  {
+    "addr": "0x18008cb00",
+    "module": "physics_particle"
+  },
+  {
+    "addr": "0x18008cc80",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008cd00",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008cd70",
+    "module": "scene_graph"
+  },
+  {
+    "addr": "0x18008cde0",
+    "module": "physics_particle"
+  },
+  {
+    "addr": "0x18008ce30",
+    "module": "physics_particle"
+  },
+  {
+    "addr": "0x18008ce80",
+    "module": "physics_particle"
+  },
+  {
+    "addr": "0x18008ced0",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18008cf20",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18008cf70",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18008cfc0",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18008d0b0",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18008d0c0",
+    "module": "string_utils"
+  },
+  {
+    "addr": "0x18008d0d0",
+    "module": "math_vec"
+  },
+  {
+    "addr": "0x18008d1a0",
+    "module": "math_vec"
+  },
+  {
+    "addr": "0x18008d240",
+    "module": "threading"
+  },
+  {
+    "addr": "0x18008d280",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18008d2f0",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x18008d360",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x18008d3e0",
+    "module": "render_dx12"
+  },
+  {
+    "addr": "0x18008d570",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008d580",
+    "module": "render_dx12"
+  },
+  {
+    "addr": "0x18008d710",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18008d720",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18008d730",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18008d760",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18008d780",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008d790",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008d820",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18008d850",
+    "module": "math_matrix"
+  },
+  {
+    "addr": "0x18008dbd0",
+    "module": "math_vec"
+  },
+  {
+    "addr": "0x18008dc30",
+    "module": "math_matrix"
+  },
+  {
+    "addr": "0x18008ddc0",
+    "module": "math_vec"
+  },
+  {
+    "addr": "0x18008ddf0",
+    "module": "math_matrix"
+  },
+  {
+    "addr": "0x18008e000",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008e020",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008e0f0",
+    "module": "math_vec"
+  },
+  {
+    "addr": "0x18008e120",
+    "module": "math_vec"
+  },
+  {
+    "addr": "0x18008e1a0",
+    "module": "math_matrix"
+  },
+  {
+    "addr": "0x18008e310",
+    "module": "math_matrix"
+  },
+  {
+    "addr": "0x18008e3a0",
+    "module": "math_matrix"
+  },
+  {
+    "addr": "0x18008e6f0",
+    "module": "scene_graph"
+  },
+  {
+    "addr": "0x18008e740",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008e7f0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008e890",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x18008ea60",
+    "module": "math_vec"
+  },
+  {
+    "addr": "0x18008ead0",
+    "module": "skeleton_anim"
+  },
+  {
+    "addr": "0x18008eb10",
+    "module": "scene_graph"
+  },
+  {
+    "addr": "0x18008eb50",
+    "module": "math_vec"
+  },
+  {
+    "addr": "0x18008eb80",
+    "module": "math_matrix"
+  },
+  {
+    "addr": "0x18008ecd0",
+    "module": "math_matrix"
+  },
+  {
+    "addr": "0x18008ee20",
+    "module": "math_matrix"
+  },
+  {
+    "addr": "0x18008ef70",
+    "module": "math_vec"
+  },
+  {
+    "addr": "0x18008efb0",
+    "module": "math_vec"
+  },
+  {
+    "addr": "0x18008eff0",
+    "module": "scene_graph"
+  },
+  {
+    "addr": "0x18008f010",
+    "module": "scene_graph"
+  },
+  {
+    "addr": "0x18008f030",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008f0c0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008f120",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008f1b0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008f210",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008f290",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008f2f0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008f350",
+    "module": "math_matrix"
+  },
+  {
+    "addr": "0x18008f3d0",
+    "module": "math_vec"
+  },
+  {
+    "addr": "0x18008f420",
+    "module": "math_matrix"
+  },
+  {
+    "addr": "0x18008f4f0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008f540",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008f670",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18008f710",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008f730",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x18008f750",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18008f770",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x18008f7f0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18008f800",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18008f870",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18008f8d0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18008f8f0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18008f940",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18008f9b0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18008f9d0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18008fa30",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18008faa0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18008fad0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18008fb40",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18008fb60",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18008fbd0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18008fbf0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18008fc00",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18008fc70",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18008fc90",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18008fca0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18008fd10",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18008fd30",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18008fd40",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18008fdb0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18008fdd0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18008fe40",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18008fe60",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18008ff80",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x1800900a0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x1800900c0",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800900f0",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800903b0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180090570",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x1800907d0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180090860",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180090920",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180090b40",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180092910",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180092a40",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180092c20",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180092c90",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180092f10",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180094020",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x1800940d0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180094ef0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180095030",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180095bd0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180095c10",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x1800966d0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180096c40",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180096d50",
+    "module": "container"
+  },
+  {
+    "addr": "0x180096de0",
+    "module": "container"
+  },
+  {
+    "addr": "0x180096f00",
+    "module": "container"
+  },
+  {
+    "addr": "0x180096f30",
+    "module": "container"
+  },
+  {
+    "addr": "0x180096f70",
+    "module": "container"
+  },
+  {
+    "addr": "0x180096fd0",
+    "module": "container"
+  },
+  {
+    "addr": "0x180097030",
+    "module": "container"
+  },
+  {
+    "addr": "0x180097090",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x1800970a0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180097120",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180097180",
+    "module": "container"
+  },
+  {
+    "addr": "0x180097220",
+    "module": "container"
+  },
+  {
+    "addr": "0x180097320",
+    "module": "container"
+  },
+  {
+    "addr": "0x180097340",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800973e0",
+    "module": "container"
+  },
+  {
+    "addr": "0x180097490",
+    "module": "container"
+  },
+  {
+    "addr": "0x180097590",
+    "module": "container"
+  },
+  {
+    "addr": "0x180097640",
+    "module": "container"
+  },
+  {
+    "addr": "0x180097790",
+    "module": "container"
+  },
+  {
+    "addr": "0x180097930",
+    "module": "container"
+  },
+  {
+    "addr": "0x180097ac0",
+    "module": "container"
+  },
+  {
+    "addr": "0x180097d20",
+    "module": "container"
+  },
+  {
+    "addr": "0x180097e70",
+    "module": "container"
+  },
+  {
+    "addr": "0x180097f20",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800981e0",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800982d0",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800983c0",
+    "module": "container"
+  },
+  {
+    "addr": "0x180098410",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x180098480",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800985a0",
+    "module": "container"
+  },
+  {
+    "addr": "0x180098600",
+    "module": "container"
+  },
+  {
+    "addr": "0x180098680",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800986d0",
+    "module": "container"
+  },
+  {
+    "addr": "0x180098720",
+    "module": "container"
+  },
+  {
+    "addr": "0x180098760",
+    "module": "container"
+  },
+  {
+    "addr": "0x180098800",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180098870",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800988c0",
+    "module": "container"
+  },
+  {
+    "addr": "0x180098b40",
+    "module": "container"
+  },
+  {
+    "addr": "0x180098e50",
+    "module": "container"
+  },
+  {
+    "addr": "0x180098ec0",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800991b0",
+    "module": "container"
+  },
+  {
+    "addr": "0x180099420",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800995f0",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800997f0",
+    "module": "container"
+  },
+  {
+    "addr": "0x180099940",
+    "module": "container"
+  },
+  {
+    "addr": "0x180099af0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180099bb0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180099c10",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x180099d80",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180099da0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180099e10",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180099e30",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x180099e40",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x18009a100",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18009a1a0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18009a270",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18009a2a0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18009a370",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18009a490",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18009a910",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18009abd0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18009c620",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18009c740",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18009c7a0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18009c920",
+    "module": "scene_graph"
+  },
+  {
+    "addr": "0x18009c9b0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18009d5a0",
+    "module": "scene_graph"
+  },
+  {
+    "addr": "0x18009d610",
+    "module": "ui_input"
+  },
+  {
+    "addr": "0x18009d790",
+    "module": "engine_loop"
+  },
+  {
+    "addr": "0x18009d7f0",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x18009d980",
+    "module": "engine_init"
+  },
+  {
+    "addr": "0x18009da50",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18009db50",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18009dcf0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18009df70",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18009e010",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18009e080",
+    "module": "math_matrix"
+  },
+  {
+    "addr": "0x18009e630",
+    "module": "math_matrix"
+  },
+  {
+    "addr": "0x18009ea40",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18009ea90",
+    "module": "string_utils"
+  },
+  {
+    "addr": "0x18009eb80",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18009ec60",
+    "module": "asset_material"
+  },
+  {
+    "addr": "0x18009ec90",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x18009edd0",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x18009eed0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18009ef50",
+    "module": "asset_material"
+  },
+  {
+    "addr": "0x18009f050",
+    "module": "asset_mesh"
+  },
+  {
+    "addr": "0x18009f1d0",
+    "module": "container"
+  },
+  {
+    "addr": "0x18009f290",
+    "module": "container"
+  },
+  {
+    "addr": "0x18009f2a0",
+    "module": "imgui_widgets"
+  },
+  {
+    "addr": "0x18009f370",
+    "module": "container"
+  },
+  {
+    "addr": "0x18009f3d0",
+    "module": "profile_timing"
+  },
+  {
+    "addr": "0x18009f670",
+    "module": "profile_timing"
+  },
+  {
+    "addr": "0x18009f900",
+    "module": "profile_timing"
+  },
+  {
+    "addr": "0x18009ff10",
+    "module": "profile_timing"
+  },
+  {
+    "addr": "0x1800a0110",
+    "module": "profile_timing"
+  },
+  {
+    "addr": "0x1800a0a20",
+    "module": "profile_timing"
+  },
+  {
+    "addr": "0x1800a28d0",
+    "module": "profile_timing"
+  },
+  {
+    "addr": "0x1800a2970",
+    "module": "debug_draw"
+  },
+  {
+    "addr": "0x1800a3430",
+    "module": "imgui_widgets"
+  },
+  {
+    "addr": "0x1800a3f60",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a3f90",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800a41b0",
+    "module": "imgui_widgets"
+  },
+  {
+    "addr": "0x1800a42a0",
+    "module": "imgui_widgets"
+  },
+  {
+    "addr": "0x1800a49d0",
+    "module": "profile_timing"
+  },
+  {
+    "addr": "0x1800a5060",
+    "module": "profile_timing"
+  },
+  {
+    "addr": "0x1800a51a0",
+    "module": "profile_timing"
+  },
+  {
+    "addr": "0x1800a5250",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800a5570",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800a56f0",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a57f0",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a58f0",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a5ad0",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a5cb0",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a5db0",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a5eb0",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a5f20",
+    "module": "string_utils"
+  },
+  {
+    "addr": "0x1800a5f70",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800a60c0",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a6350",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a64a0",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a6730",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a69c0",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a6b10",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a6c70",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a6d50",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a6f20",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a7020",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a71f0",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a72f0",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a73d0",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a74b0",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a7550",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a76a0",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a77b0",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a7900",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a7a40",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a7ba0",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a7cb0",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a7d00",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a7f00",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a80e0",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a83a0",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a8640",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a87b0",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a8910",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a8b10",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800a8cf0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800a8d70",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800a8df0",
+    "module": "shader_compile"
+  },
+  {
+    "addr": "0x1800a8ef0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800a8f00",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800a8fa0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800a8fd0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800a9050",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x1800a90b0",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x1800a9190",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x1800a91cc",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x1800a91e0",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x1800a9220",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x1800a9240",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x1800a9260",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x1800a9350",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x1800a9450",
+    "module": "string_utils"
+  },
+  {
+    "addr": "0x1800a95a0",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x1800a9860",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x1800a9970",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x1800a9a50",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x1800a9b30",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x1800a9c10",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x1800a9c70",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x1800a9d00",
+    "module": "std_exception"
+  },
+  {
+    "addr": "0x1800a9d30",
+    "module": "std_exception"
+  },
+  {
+    "addr": "0x1800a9d90",
+    "module": "std_exception"
+  },
+  {
+    "addr": "0x1800a9de0",
+    "module": "std_locale"
+  },
+  {
+    "addr": "0x1800a9e00",
+    "module": "std_locale"
+  },
+  {
+    "addr": "0x1800a9f00",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x1800a9f50",
+    "module": "std_locale"
+  },
+  {
+    "addr": "0x1800a9f90",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x1800aa010",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x1800aa090",
+    "module": "xml_parser"
+  },
+  {
+    "addr": "0x1800aa470",
+    "module": "xml_parser"
+  },
+  {
+    "addr": "0x1800aa6d0",
+    "module": "xml_parser"
+  },
+  {
+    "addr": "0x1800aa780",
+    "module": "xml_parser"
+  },
+  {
+    "addr": "0x1800aa9d0",
+    "module": "xml_parser"
+  },
+  {
+    "addr": "0x1800aac50",
+    "module": "xml_parser"
+  },
+  {
+    "addr": "0x1800aae30",
+    "module": "xml_parser"
+  },
+  {
+    "addr": "0x1800ab060",
+    "module": "xml_parser"
+  },
+  {
+    "addr": "0x1800ab080",
+    "module": "xml_parser"
+  },
+  {
+    "addr": "0x1800ab280",
+    "module": "iostream"
+  },
+  {
+    "addr": "0x1800ab440",
+    "module": "iostream"
+  },
+  {
+    "addr": "0x1800ab4f0",
+    "module": "iostream"
+  },
+  {
+    "addr": "0x1800ab550",
+    "module": "iostream"
+  },
+  {
+    "addr": "0x1800ab590",
+    "module": "iostream"
+  },
+  {
+    "addr": "0x1800ab740",
+    "module": "xml_parser"
+  },
+  {
+    "addr": "0x1800abae0",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x1800abc80",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x1800abd50",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x1800abdf0",
+    "module": "file_io"
+  },
+  {
+    "addr": "0x1800abe70",
+    "module": "crash_dump"
+  },
+  {
+    "addr": "0x1800abea0",
+    "module": "crash_dump"
+  },
+  {
+    "addr": "0x1800abf10",
+    "module": "crash_dump"
+  },
+  {
+    "addr": "0x1800ac210",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800ac250",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x1800ac2e0",
+    "module": "fixed_string"
+  },
+  {
+    "addr": "0x1800ac340",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800ac490",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800ac510",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800ac660",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800ad530",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800ad5e0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800ad7f0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800adba0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800ae540",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800ae910",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800afee0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800b08d0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800b0910",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800b0ca0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800b0d50",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800b0f70",
+    "module": "shader_compile"
+  },
+  {
+    "addr": "0x1800b1ff0",
+    "module": "shader_compile"
+  },
+  {
+    "addr": "0x1800b4e40",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800b58f0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800b5900",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800b5960",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800b59a0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800b59c0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800b5c40",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800b5e90",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800b5f10",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800b5fd0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800b70f0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800b72c0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800b7e60",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800b80c0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800b80d0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800b8290",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800b82b0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800b8320",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800b8380",
+    "module": "shader_compile"
+  },
+  {
+    "addr": "0x1800b83e0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800b8480",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800b86f0",
+    "module": "shader_compile"
+  },
+  {
+    "addr": "0x1800b8760",
+    "module": "threading"
+  },
+  {
+    "addr": "0x1800b8810",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800b8910",
+    "module": "threading"
+  },
+  {
+    "addr": "0x1800b8950",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800b8980",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x1800b89c0",
+    "module": "shader_compile"
+  },
+  {
+    "addr": "0x1800b8b00",
+    "module": "math_vec"
+  },
+  {
+    "addr": "0x1800b8b80",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800b8ba0",
+    "module": "asset_texture"
+  },
+  {
+    "addr": "0x1800b8d70",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x1800b8db0",
+    "module": "render_dx12"
+  },
+  {
+    "addr": "0x1800b8e80",
+    "module": "string_utils"
+  },
+  {
+    "addr": "0x1800b8f30",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x1800b8f50",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x1800b8f80",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x1800b8fb0",
+    "module": "container"
+  },
+  {
+    "addr": "0x1800b8ff0",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x1800b90e0",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x1800b91c0",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x1800b9200",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x1800b92e0",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x1800b9a60",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x1800ba930",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x1800bb0f0",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x1800bb920",
+    "module": "config_opts"
+  },
+  {
+    "addr": "0x1800bb9b0",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x1800bba20",
+    "module": "asset_load"
+  },
+  {
+    "addr": "0x1800bbba0",
+    "module": "render_dx12"
+  },
+  {
+    "addr": "0x1800bc3a0",
+    "module": "render_dx12"
+  },
+  {
+    "addr": "0x1800bcec0",
+    "module": "memory_alloc"
+  },
+  {
+    "addr": "0x1800bcef0",
+    "module": "render_dx12"
+  },
+  {
+    "addr": "0x1800bd5c0",
+    "module": "render_dx12"
+  },
+  {
+    "addr": "0x1800bdc30",
+    "module": "render_dx12"
   }
 ]

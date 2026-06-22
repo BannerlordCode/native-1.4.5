@@ -445,6 +445,6211 @@
     "confidence": "high"
   },
   {
+    "from": "FUN_180026a20",
+    "to": "bipred_ssd_mmx",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800270c0",
+    "to": "bipred_ssd_sse2",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800285b0",
+    "to": "deblock_smooth_filter",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180028893",
+    "to": "local_variance_noise_reduce",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180028ade",
+    "to": "local_variance_noise_reduce_h",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180028cc5",
+    "to": "film_grain_noise_add",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180029620",
+    "to": "color_matrix_transform_block",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800296e1",
+    "to": "idct_add_block",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18002acc0",
+    "to": "deblock_edge_filter",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002c0d0",
+    "to": "resample_scanline_16",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002c199",
+    "to": "resample_scanline_8",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002c340",
+    "to": "register_resource_type_ade300",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18002c440",
+    "to": "register_type_mesh_vertex_stream",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002c540",
+    "to": "register_type_cloth_cook",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002c640",
+    "to": "register_type_cloth_map",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002c740",
+    "to": "register_type_metamesh_editmode_misc",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002c840",
+    "to": "register_type_physics_sphere_static_cook",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002c940",
+    "to": "register_type_physics_sphere_dynamic_cook",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002ca40",
+    "to": "register_type_thumbnail_2d",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002cb40",
+    "to": "register_type_animation_definition",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002cc40",
+    "to": "register_type_particle_effect",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002cd40",
+    "to": "init_global_varstring",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002ce30",
+    "to": "init_global_conststring_1024_a",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002ce80",
+    "to": "init_global_conststring_1024_b",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002ced0",
+    "to": "init_global_conststring_32",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002cf20",
+    "to": "init_global_conststring_64",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002cf70",
+    "to": "init_global_conststring_1024_c",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002cfc0",
+    "to": "init_global_conststring_1024_d",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002d010",
+    "to": "init_global_mutex_condvar_1",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002d060",
+    "to": "init_global_mutex_condvar_2",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002d0b0",
+    "to": "init_global_mutex_condvar_3",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002d100",
+    "to": "init_global_mutex_condvar_4",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002d150",
+    "to": "register_type_vector_field_vector_data",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002d260",
+    "to": "construct_static_array_0370",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002d2a0",
+    "to": "construct_static_array_0490",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002d2e0",
+    "to": "init_global_semaphore",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002d320",
+    "to": "register_type_skeleton_definition",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002d420",
+    "to": "register_type_user_data",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002d520",
+    "to": "init_global_mutex_05b0",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002d5e0",
+    "to": "register_type_texture_source_header",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002d6e0",
+    "to": "register_type_texture_import_settings",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002d7e0",
+    "to": "register_type_texture_pixel_data",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002d8e0",
+    "to": "register_type_source_file_info",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002d9e0",
+    "to": "register_type_procedural_pixel_data",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002dae0",
+    "to": "register_type_procedural_source_info",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002dbe0",
+    "to": "register_type_lowres_mipchain",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002dce0",
+    "to": "register_type_morph_animation_definition",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002dde0",
+    "to": "register_type_physics_sphere_description",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002dee0",
+    "to": "register_type_skeleton_definition_2",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002dfe0",
+    "to": "register_type_user_data_2",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002e0e0",
+    "to": "register_type_vector_field_vector_data_2",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002e1e0",
+    "to": "register_type_fbx_import_settings",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002e2e0",
+    "to": "register_type_metamesh_import_settings",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002e8b0",
+    "to": "init_global_mutex_0610",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002e970",
+    "to": "register_type_texture_source_header_2",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002ea70",
+    "to": "register_type_texture_import_settings_2",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002eb70",
+    "to": "register_type_texture_pixel_data_2",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002ec70",
+    "to": "register_type_source_file_info_2",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002ed70",
+    "to": "register_type_procedural_pixel_data_2",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002ee70",
+    "to": "register_procedural_source_info",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002ef70",
+    "to": "register_lowres_mipchain",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002f070",
+    "to": "register_texture_source_header",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002f170",
+    "to": "register_texture_import_settings",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002f270",
+    "to": "register_texture_pixel_data",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002f370",
+    "to": "register_source_file_info",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002f470",
+    "to": "register_procedural_pixel_data",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002f570",
+    "to": "register_procedural_source_info_2",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002f670",
+    "to": "register_lowres_mipchain_2",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002f770",
+    "to": "register_vector_field_vector_data",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002f870",
+    "to": "register_physics_sphere_desc",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002f970",
+    "to": "register_texture_source_header_2",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002fa70",
+    "to": "register_texture_import_settings_2",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002fb70",
+    "to": "register_texture_pixel_data_2",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002fc70",
+    "to": "register_source_file_info_2",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002fd70",
+    "to": "register_procedural_pixel_data_2",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002fe70",
+    "to": "register_procedural_source_info_3",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18002ff70",
+    "to": "register_lowres_mipchain_3",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180030070",
+    "to": "register_texture_source_header_3",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180030170",
+    "to": "register_texture_import_settings_3",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180030270",
+    "to": "register_texture_pixel_data_3",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180030370",
+    "to": "register_source_file_info_3",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180030470",
+    "to": "register_procedural_pixel_data_3",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180030570",
+    "to": "register_procedural_source_info_4",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180030670",
+    "to": "register_lowres_mipchain_4",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180030770",
+    "to": "register_vector_field_vector_data_2",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180030870",
+    "to": "register_physics_sphere_desc_2",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180030970",
+    "to": "register_texture_source_header_4",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180030a70",
+    "to": "register_texture_import_settings_4",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180030b70",
+    "to": "register_texture_pixel_data_4",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180030c70",
+    "to": "register_source_file_info_4",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180030d70",
+    "to": "register_procedural_pixel_data_4",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180030e70",
+    "to": "register_procedural_source_info_5",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180030f70",
+    "to": "register_lowres_mipchain_5",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180032210",
+    "to": "register_physics_sphere_desc_3",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180032310",
+    "to": "register_skeleton_definition",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180032410",
+    "to": "register_user_data",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180032510",
+    "to": "register_skeleton_definition_2",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180032610",
+    "to": "register_user_data_2",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180032710",
+    "to": "register_texture_source_header_5",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180032810",
+    "to": "register_texture_import_settings_5",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180032910",
+    "to": "register_texture_pixel_data_5",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180032a10",
+    "to": "register_source_file_info_field",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180032b10",
+    "to": "register_procedural_pixel_data_field",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180032c10",
+    "to": "register_procedural_source_info_field",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180032d10",
+    "to": "register_lowres_mipchain_field",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180032ea0",
+    "to": "register_texture_source_header_field",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180032fa0",
+    "to": "register_texture_import_settings_field",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800330a0",
+    "to": "register_texture_pixel_data_field",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180034350",
+    "to": "register_fbx_import_settings_field",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180034450",
+    "to": "register_metamesh_import_settings_field",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180035350",
+    "to": "generate_filter_kernel_table",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180035440",
+    "to": "register_physics_sphere_desc_field",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180035540",
+    "to": "register_morph_anim_def_field",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180035640",
+    "to": "register_skeleton_definition_field",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180035740",
+    "to": "register_user_data_field",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180036240",
+    "to": "register_texture_import_settings_type",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180036340",
+    "to": "register_texture_pixel_data_type",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180036440",
+    "to": "register_source_file_info_type",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180036540",
+    "to": "register_procedural_pixel_data_type",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180036640",
+    "to": "register_procedural_source_info_type",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180036740",
+    "to": "register_lowres_mipchain_type",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180036840",
+    "to": "init_three_registry_entries",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180036880",
+    "to": "register_morph_animation_definition_type",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180036980",
+    "to": "register_physics_sphere_description_type",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180036a80",
+    "to": "register_fbx_import_settings_type",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180036b80",
+    "to": "register_metamesh_import_settings_type",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180036c80",
+    "to": "register_vector_field_vector_data_type",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180036d80",
+    "to": "register_texture_source_header_type",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180037e10",
+    "to": "clear_global_state_and_register_atexit",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180038770",
+    "to": "register_asset_type_ade300",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180038870",
+    "to": "register_mesh_vertex_stream_type",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180038970",
+    "to": "register_cloth_cook_type",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180038a70",
+    "to": "register_cloth_map_type",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180038b70",
+    "to": "register_metamesh_editmode_misc_type",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180038c70",
+    "to": "register_physics_sphere_static_cook_type",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180038d70",
+    "to": "register_physics_sphere_dyn_cook_type",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180038e70",
+    "to": "register_thumbnail_2d_type",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180038f70",
+    "to": "register_animation_definition",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180039070",
+    "to": "register_particle_effect",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180039170",
+    "to": "register_physics_sphere_description",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18003b3a0",
+    "to": "register_type_descriptor",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18003b4a0",
+    "to": "register_mesh_vertex_stream",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18003b5a0",
+    "to": "register_cloth_cook",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18003b6a0",
+    "to": "register_cloth_map",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18003b7a0",
+    "to": "register_metamesh_editmode_misc",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18003b8a0",
+    "to": "register_physics_sphere_static_cook",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18003b9a0",
+    "to": "register_physics_sphere_dynamic_cook",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18003baa0",
+    "to": "register_thumbnail_2d",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18003bba0",
+    "to": "register_animation_definition_2",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18003bca0",
+    "to": "register_particle_effect_2",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18003d250",
+    "to": "register_atexit_cleanup_1",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18003d270",
+    "to": "register_atexit_cleanup_2",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18003d290",
+    "to": "register_atexit_cleanup_3",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18003d2b0",
+    "to": "init_global_mutex",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18003d2e0",
+    "to": "register_resource_type_entry",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18003ec30",
+    "to": "init_static_data",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18003ec90",
+    "to": "init_list_head",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18003ed20",
+    "to": "init_mutex_and_string",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180040620",
+    "to": "init_subsystem",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180040640",
+    "to": "enable_feature_flag",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180040670",
+    "to": "disable_feature_flag",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800406a0",
+    "to": "register_atexit_cleanup",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1800406c0",
+    "to": "init_static_object",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180040c10",
+    "to": "register_phys_sphere_static_cook_type",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180040d10",
+    "to": "register_phys_sphere_dynamic_cook_type",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180040f10",
+    "to": "register_animation_definition_type",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180041010",
+    "to": "register_particle_effect_type",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180041430",
+    "to": "register_shortened_opt_anim_type",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180041530",
+    "to": "register_optimized_animation_type",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180042360",
+    "to": "register_phys_sphere_desc_type",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180042560",
+    "to": "register_skeleton_definition_type",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180042660",
+    "to": "register_user_data_type",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180043160",
+    "to": "init_asset_loader_state",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180043c20",
+    "to": "init_mutex_da53d0",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180044950",
+    "to": "register_phys_sphere_dyn_cook_type",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180044d50",
+    "to": "register_shortened_opt_anim_type_2",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180044e50",
+    "to": "register_optimized_animation_type_2",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180044fe0",
+    "to": "cache_current_process_handle",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180045000",
+    "to": "init_core_subsystem",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180045020",
+    "to": "init_mutex_da5430",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180045060",
+    "to": "init_mutex_da5480",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180045090",
+    "to": "init_static_list_da54d0",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800451a0",
+    "to": "init_thread_local_string",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180045330",
+    "to": "init_static_list_da5518",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800453e0",
+    "to": "init_static_table_13",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180045440",
+    "to": "init_static_singleton_17e60",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180045460",
+    "to": "select_kernel_dispatch_17ee8",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180045490",
+    "to": "select_kernel_dispatch_17ef0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1800454e0",
+    "to": "select_kernel_dispatch_18930",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180045510",
+    "to": "select_kernel_dispatch_199a0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180045540",
+    "to": "select_kernel_dispatch_1c100",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180045570",
+    "to": "select_kernel_dispatch_37570",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1800455a0",
+    "to": "select_kernel_dispatch_3c640",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1800455f0",
+    "to": "init_static_array_16",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180045650",
+    "to": "select_kernel_dispatch_59ed8",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180045680",
+    "to": "select_kernel_dispatch_59ee0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180045710",
+    "to": "init_static_singleton_5a920",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180045730",
+    "to": "init_mutex_d8d5f0",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180045790",
+    "to": "engine_advance_frame",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180045990",
+    "to": "rgl_frame_move_task_dtor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180046510",
+    "to": "rgl_string_base_dtor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800468a0",
+    "to": "engine_shutdown",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800470a0",
+    "to": "engine_main_loop",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800472b0",
+    "to": "engine_finalize_shutdown",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180047830",
+    "to": "refcounted_release",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800478e0",
+    "to": "rgl_const_string_4096_assign_n",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180047940",
+    "to": "rgl_const_string_4096_replace",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180047ac0",
+    "to": "rgl_const_string_4096_dtor",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180047b00",
+    "to": "rgl_async_file_read_mgr_dtor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180047be0",
+    "to": "rgl_const_string_1024_dtor",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180047ca0",
+    "to": "rgl_const_string_1024_assign_n",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180047d00",
+    "to": "rgl_const_string_1024_replace",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180047e70",
+    "to": "semaphore_release",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180047ea0",
+    "to": "lock_guard_release",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180047ed0",
+    "to": "event_wait_reset",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180047f70",
+    "to": "stub_return_false",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180048080",
+    "to": "rgl_const_string_32_dtor",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180048140",
+    "to": "rgl_const_string_32_assign_n",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800481a0",
+    "to": "rgl_const_string_32_ctor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800481f0",
+    "to": "rgl_string_base_c_str",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180048210",
+    "to": "const_string32_replace",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180048370",
+    "to": "const_string32_init_from_cstr",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800483f0",
+    "to": "string_base_destroy",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180048430",
+    "to": "string_base_set_vtable",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180048440",
+    "to": "mutex_unlock_checked",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180048470",
+    "to": "concurrent_task_signal_cancel",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800484f0",
+    "to": "concurrent_unwaitable_task_set_vtables",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180048530",
+    "to": "concurrent_unwaitable_task_destroy",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180048590",
+    "to": "task_cancel_flag_get",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800485a0",
+    "to": "task_cancel_flag_test_and_set",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800485b0",
+    "to": "task_cancel_flag_test_and_reset",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800485c0",
+    "to": "profile_scene_vector_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800485e0",
+    "to": "profile_string_vector_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180048600",
+    "to": "free_if_nonnull",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180048630",
+    "to": "profile_scene_vector_add",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800488b0",
+    "to": "profile_scene_entry_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180048920",
+    "to": "profile_scene_vector_find",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180048a40",
+    "to": "profile_start_scene_benchmark",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180049e00",
+    "to": "profile_scene_entry_copy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180049ed0",
+    "to": "string_base_reset_vtable",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180049f30",
+    "to": "profile_scene_metric_set",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18004ad00",
+    "to": "file_stream_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004ad40",
+    "to": "profile_scene_entry_copy_construct",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18004af20",
+    "to": "concurrent_task_base_destroy",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18004af70",
+    "to": "profile_metric_tree_find_or_insert",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004b180",
+    "to": "engine_allocator_free",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004b190",
+    "to": "profile_metric_tree_node_alloc",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004b2c0",
+    "to": "profile_metric_tree_clone",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004b3c0",
+    "to": "profile_metric_tree_node_copy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004b460",
+    "to": "profile_scene_vector_move_entries",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004b720",
+    "to": "concurrent_task_base_finalize",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18004b7e0",
+    "to": "concurrent_task_cancel",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18004b800",
+    "to": "concurrent_task_set_state",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004b870",
+    "to": "concurrent_task_reset",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004b880",
+    "to": "concurrent_task_wait_timed",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18004b960",
+    "to": "concurrent_task_wait",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18004ba10",
+    "to": "concurrent_task_wait_wrapper",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004ba20",
+    "to": "condvar_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004ba60",
+    "to": "mutex_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004baa0",
+    "to": "mutex_condvar_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004bae0",
+    "to": "concurrent_task_base_init",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18004bbc0",
+    "to": "const_string128_assign_n",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004bc20",
+    "to": "const_string128_init",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18004bc70",
+    "to": "const_string128_replace",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18004bde0",
+    "to": "const_string128_init_from_string",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18004bf20",
+    "to": "const_string64_assign_n",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004bf80",
+    "to": "const_string64_init",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18004bfd0",
+    "to": "const_string64_replace",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18004c140",
+    "to": "fixed_string_clear",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004c160",
+    "to": "const_string64_init_from_cstr",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18004c1e0",
+    "to": "dual_varstring_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004c280",
+    "to": "profile_metric_tree_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004c360",
+    "to": "profile_metric_tree_clear",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004c3e0",
+    "to": "varstring_destroy",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18004c4d0",
+    "to": "engine_config_load",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004d330",
+    "to": "build_testautomation_path",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18004d420",
+    "to": "engine_config_save",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004d5c0",
+    "to": "is_main_or_render_thread",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004d620",
+    "to": "build_rgl_log_filename",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18004d840",
+    "to": "set_render_thread_id",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004d890",
+    "to": "const_string32_init_from_string",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18004d900",
+    "to": "physx_error_callback_set_vtable",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004d920",
+    "to": "physx_deletion_listener_set_vtable",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004d940",
+    "to": "physx_callback_list_destroy",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18004d980",
+    "to": "physx_callback_tree_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004d9e0",
+    "to": "physx_callback_node_destroy_recursive",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004da30",
+    "to": "physx_deletion_listener_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004da70",
+    "to": "physx_error_callback_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004dab0",
+    "to": "physx_allocator_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004db00",
+    "to": "physx_allocator_allocate",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18004db40",
+    "to": "physx_allocator_deallocate",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18004db80",
+    "to": "physx_allocator_callback_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004dbb0",
+    "to": "physx_allocator_ctor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18004dbc0",
+    "to": "rgl_physx_allocator_ctor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18004dbf0",
+    "to": "fixed_string_append_vformat",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18004dcb0",
+    "to": "ptr_holder_init_null",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18004dcc0",
+    "to": "smart_ptr_triple_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004dd10",
+    "to": "struct_vector_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004ddc0",
+    "to": "hashmap_clear",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18004dea0",
+    "to": "gpu_particle_system_ctor",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004dfb0",
+    "to": "get_stdio_options_ptr",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004e030",
+    "to": "set_int_pair",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18004e040",
+    "to": "string_member_format_op",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18004e0a0",
+    "to": "set_render_context_and_unlock",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004e0e0",
+    "to": "string_member_assign_op",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18004e140",
+    "to": "render_member_dispatch",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18004e1a0",
+    "to": "clear_var_string_vector",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004e2c0",
+    "to": "string_member_append_op",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18004e320",
+    "to": "atmosphere_state_ctor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18004e4a0",
+    "to": "linked_hashmap_dtor",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004e5a0",
+    "to": "small_string_ctor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18004e620",
+    "to": "set_application_path",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004e7b0",
+    "to": "release_member_buffer",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004e800",
+    "to": "set_secondary_path_buffer",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004efd0",
+    "to": "refcounted_buffer_release",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004f010",
+    "to": "smart_ptr_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004f080",
+    "to": "ftl_object_deallocate",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18004f0f0",
+    "to": "ftl_object_destruct",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18004f140",
+    "to": "compute_lod_distance_table",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18004f270",
+    "to": "app_window_dtor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180051000",
+    "to": "sync_display_mode_options",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180051460",
+    "to": "apply_display_mode_settings",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180052080",
+    "to": "render_resource_manager_dtor",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180053300",
+    "to": "engine_frame_update",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180054510",
+    "to": "holder_string_ctor",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180054590",
+    "to": "copy_render_frame_state",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180054750",
+    "to": "name_registry_contains",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180054870",
+    "to": "get_engine_module_path",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800548c0",
+    "to": "build_crash_dump_dir_path",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800549d0",
+    "to": "enumerate_modules_validate_dlc",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180054da0",
+    "to": "collect_module_names",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800552f0",
+    "to": "compute_dynamic_resolution_scale",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800558a0",
+    "to": "engine_interface_update_frame",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800563f0",
+    "to": "build_string_with_separators",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180057310",
+    "to": "is_module_native_check",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180057580",
+    "to": "scene_load_from_map_string",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180058b20",
+    "to": "engine_set_resize_event",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180059930",
+    "to": "vector_destruct_0x48_thunk",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180059950",
+    "to": "container_destruct_thunk_c850",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180059980",
+    "to": "hashmap_clear_release_thunk",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1800599a0",
+    "to": "rgl_var_string_pair_init",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800599f0",
+    "to": "rgl_var_string_pair_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180059a40",
+    "to": "container_destruct_thunk_c850_b",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180059a70",
+    "to": "hashmap_clear_release_thunk_b",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18005a240",
+    "to": "engine_force_terminate",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005a440",
+    "to": "scene_tree_merge_duplicates",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005a700",
+    "to": "scene_tree_destroy_recursive",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005a8e0",
+    "to": "scalar_deleting_destructor",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005ac60",
+    "to": "engine_interface_end_frame",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18005ad90",
+    "to": "resource_create_by_name",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18005af20",
+    "to": "intrusive_list_head_init_3",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18005af50",
+    "to": "intrusive_list_head_init_3_b",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18005af80",
+    "to": "memory_pool_clear_thunk",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18005afa0",
+    "to": "container_head_init_10",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18005afd0",
+    "to": "memory_pool_init",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005b050",
+    "to": "smart_ptr_swap_release",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005b0a0",
+    "to": "smart_ptr_assign_addref",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005b1a0",
+    "to": "memory_pool_clear",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005b240",
+    "to": "rgl_const_string16_init",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005b2c0",
+    "to": "vector_destruct_elements_0x20",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005b320",
+    "to": "vector_destruct_args_0x58",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005b390",
+    "to": "vector_push_uint",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005b480",
+    "to": "vector_reserve_16byte",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005b530",
+    "to": "vector_push_16byte",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005b620",
+    "to": "shared_ptr_release",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005b650",
+    "to": "linked_list_clear",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005b6c0",
+    "to": "vector_resize_zero_8byte",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005b810",
+    "to": "container_destruct_thunk_c850_c",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18005b830",
+    "to": "vector_destruct_0x48",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005b890",
+    "to": "container_destruct_thunk_c8f0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18005b8b0",
+    "to": "container_destruct_thunk_c9b0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18005b8d0",
+    "to": "hashmap_clear_plain",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005b970",
+    "to": "container_destruct_thunk_ca60",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18005b990",
+    "to": "vector_destruct_0x358",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005ba00",
+    "to": "hashmap_clear_release",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005bab0",
+    "to": "vector_destruct_0x18",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005bb10",
+    "to": "hashmap_clear_simple",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005bbb0",
+    "to": "vector_release_pointers",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005bc20",
+    "to": "engine_globals_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005bd00",
+    "to": "string_split_by_delimiters",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005be80",
+    "to": "hashmap_find_or_insert",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005c0a0",
+    "to": "string_pair_deleting_destructor",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005c160",
+    "to": "app_window_winapi_destructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005c220",
+    "to": "engine_interface_destructor",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18005c360",
+    "to": "scene_node_destructor",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18005c520",
+    "to": "container_destruct_thunk_cd50",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18005c550",
+    "to": "linked_list_clear_thunk",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18005c570",
+    "to": "container_destruct_thunk_cd50_b",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18005c5a0",
+    "to": "linked_list_clear_thunk_b",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18005c5c0",
+    "to": "container_destruct_thunk_cd50_c",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18005c5e0",
+    "to": "linked_list_clear_callback",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005c640",
+    "to": "tree_map_find_by_string",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005c720",
+    "to": "var_string_move_assign",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18005c7d0",
+    "to": "hashtable_clear",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005c850",
+    "to": "string_base_list_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005c8f0",
+    "to": "var_string_list_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005c9b0",
+    "to": "var_string_list_destroy_b",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005ca60",
+    "to": "var_string_list_destroy_c",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005cb20",
+    "to": "var_string_vector_push_back",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005cd20",
+    "to": "call_held_object_release",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18005cd50",
+    "to": "var_string_list_destroy_d",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005ce10",
+    "to": "tree_destroy_recursive",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005ce70",
+    "to": "var_string_holder_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005cf00",
+    "to": "float_block_pool_alloc",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005d080",
+    "to": "vector_insert_pointers",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005d280",
+    "to": "string_vector_and_holder_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005d2e0",
+    "to": "string_member_release",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005d320",
+    "to": "var_string_field_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005d380",
+    "to": "var_string_field_destroy_b",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005d3f0",
+    "to": "vector_destroy_call",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18005d410",
+    "to": "string_registry_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005d4c0",
+    "to": "string_list_destroy_call",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18005d4f0",
+    "to": "string_list_destroy_call_b",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18005d560",
+    "to": "invoke_first_virtual",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18005d660",
+    "to": "granite_terrain_init",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005d720",
+    "to": "string_map_find_node",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005d830",
+    "to": "string_struct_vector_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005d8a0",
+    "to": "string_list_destroy_call_c",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18005d8c0",
+    "to": "copy_int_elements",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005d8f0",
+    "to": "var_string_field_destroy_c",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005d960",
+    "to": "var_string_list_destroy_e",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005da20",
+    "to": "hashtable_rehash",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005db20",
+    "to": "string_struct_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005dc30",
+    "to": "var_string_field_destroy_d",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005dc90",
+    "to": "vector_destroy_call_b",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18005dcb0",
+    "to": "string_struct_vector_destroy_b",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005dd10",
+    "to": "var_string_pair_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005dda0",
+    "to": "float_block_destructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005ddf0",
+    "to": "refcounted_object_init",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005de20",
+    "to": "refcounted_object_destructor",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005de70",
+    "to": "free_list_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005dec0",
+    "to": "var_string_move_range",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005df60",
+    "to": "var_string_vector_push_back_b",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005e040",
+    "to": "rgl_string_base_destructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005e100",
+    "to": "fixed_string_set_buffer",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005e160",
+    "to": "fixed_string_replace",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005e2e0",
+    "to": "pool_allocator_free",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005e2f0",
+    "to": "init_pointer_field",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18005e300",
+    "to": "atomic_state_set",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005e330",
+    "to": "anim_manager_buffer_alloc",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005e650",
+    "to": "anim_memory_manager_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005e730",
+    "to": "anim_memory_manager_finalize",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005e780",
+    "to": "free_member_buffer",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18005e7c0",
+    "to": "hashtable_clear_b",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005e870",
+    "to": "hashtable_destroy",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005e8a0",
+    "to": "hashtable_destroy_b",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005e8e0",
+    "to": "hashtable_destroy_c",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005e920",
+    "to": "memory_block_deleting_destructor",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18005e970",
+    "to": "anim_memory_manager_constructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005eb80",
+    "to": "editor_config_destructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005ec60",
+    "to": "editor_config_constructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005f120",
+    "to": "dev_config_deleting_destructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005f160",
+    "to": "dev_config_destructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005f2a0",
+    "to": "config_field_invoke_deleter",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005f2d0",
+    "to": "config_field_invoke_deleter_b",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005f300",
+    "to": "config_field_destroy",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005f3b0",
+    "to": "dev_config_constructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005fc70",
+    "to": "user_config_deleting_destructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005fcb0",
+    "to": "user_config_destructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005fe80",
+    "to": "config_field_init",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18005ff10",
+    "to": "config_field_destructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18005ffc0",
+    "to": "varstring_array6_ctor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800600b0",
+    "to": "varstring_array6_dtor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800601d0",
+    "to": "rgl_user_config_ctor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800607b0",
+    "to": "array_slot_init_0x24",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1800607e0",
+    "to": "array_0x400_blocks_ctor",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180060910",
+    "to": "varstring_copy_from_config",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180060960",
+    "to": "triple16_copy_ctor",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180060980",
+    "to": "get_field_0xa8",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180060990",
+    "to": "rgl_concurrent_unwaitable_task_dtor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180060a10",
+    "to": "task_dispatch_virtual",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180060a20",
+    "to": "rgl_render_thread_simple_task_ctor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180060b10",
+    "to": "varstring_field_dtor",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180060b60",
+    "to": "varstring_array_clear",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180060c10",
+    "to": "config_apply_pending_values",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180060c80",
+    "to": "task_object_dtor",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180060cf0",
+    "to": "task_execute_and_release",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180060d20",
+    "to": "rgl_render_thread_block_task_ctor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180060de0",
+    "to": "render_thread_run_blocking",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180060fc0",
+    "to": "random_seed_generate",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800610c0",
+    "to": "int_keyed_map_insert_node",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800611a0",
+    "to": "int_keyed_map_lower_bound_insert",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180061340",
+    "to": "int_keyed_map_emplace",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800614b0",
+    "to": "varstring_pair_move_ctor",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180061570",
+    "to": "varstring_pair_dtor",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180061610",
+    "to": "config_string_set",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800617c0",
+    "to": "rgl_concurrent_task_with_string_dtor",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180061830",
+    "to": "render_thread_dispatch_message",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180061840",
+    "to": "rgl_render_thread_task_ctor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180061970",
+    "to": "thread_safe_get_counter",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800619e0",
+    "to": "sum_thread_pool_counters",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180061bb0",
+    "to": "varstring_move_assign",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180061c10",
+    "to": "varstring_node_free",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180061c80",
+    "to": "tree_nodes_recursive_free",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180061d30",
+    "to": "tree_delete_wrapper",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180061d50",
+    "to": "tree_delete_wrapper_2",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180061d80",
+    "to": "tree_delete_wrapper_3",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180061db0",
+    "to": "stdout_vfprintf",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180061e10",
+    "to": "array_copy_ctor_0x20",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180061ed0",
+    "to": "pointer_init_null",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180061ee0",
+    "to": "get_ptr_offset_0xc",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180061ef0",
+    "to": "string_linked_list_find",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180061fa0",
+    "to": "string_linked_list_find_len",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180062050",
+    "to": "array_delete_all_thunk",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180062070",
+    "to": "array_delete_all_and_free",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800620e0",
+    "to": "rgl_delete_later_tick_task_dtor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180062130",
+    "to": "delete_later_tick_process",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180062140",
+    "to": "thread_pool_ctor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180062290",
+    "to": "close_handle_field",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800622c0",
+    "to": "thread_pool_dtor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800626f0",
+    "to": "thread_pool_suspend_all",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180062770",
+    "to": "thread_pool_resume_all",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180062df0",
+    "to": "thread_pool_submit_task",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180062ec0",
+    "to": "thread_pool_submit_bg_task",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180062f50",
+    "to": "thread_pool_submit_batch",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180063000",
+    "to": "dispatch_main_queue_task",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180063070",
+    "to": "dispatch_render_queue_task",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800630e0",
+    "to": "dispatch_worker_queue_task",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180063150",
+    "to": "thread_pool_submit_persistent_task",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800631e0",
+    "to": "rgl_persistent_bg_thread_create",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180063280",
+    "to": "thread_pool_unregister_thread",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180063360",
+    "to": "thread_exit_cleanup",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1800633d0",
+    "to": "worker_thread_run_loop",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800634a0",
+    "to": "thread_wait_helping_queue",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800635c0",
+    "to": "find_current_thread_context",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800636c0",
+    "to": "thread_mark_ready_timestamp",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180063730",
+    "to": "task_queue_ctor",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180063870",
+    "to": "vector_push_back",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180063960",
+    "to": "get_or_create_implicit_producer",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180063c10",
+    "to": "producer_acquire",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180063e20",
+    "to": "producer_enqueue",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180064000",
+    "to": "explicit_producer_enqueue",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180064100",
+    "to": "producer_tail_rollback",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180064120",
+    "to": "producer_grow_block_index",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180064210",
+    "to": "producer_grow_block_order",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180064350",
+    "to": "producer_enqueue_bulk",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180064910",
+    "to": "explicit_producer_enqueue_bulk",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180064d30",
+    "to": "block_pool_acquire",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180064e60",
+    "to": "explicit_producer_acquire_tail",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180064f30",
+    "to": "block_pool_release_chain",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180064fa0",
+    "to": "explicit_producer_delete_dtor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180064fe0",
+    "to": "explicit_producer_destruct",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800651c0",
+    "to": "implicit_producer_delete_dtor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180065200",
+    "to": "implicit_producer_destruct",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800653b0",
+    "to": "producer_base_delete_dtor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800653e0",
+    "to": "producer_base_destruct",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800653f0",
+    "to": "worker_thread_scalar_destruct",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180065410",
+    "to": "worker_thread_deleting_destruct",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180065460",
+    "to": "vsnprintf_format_buffer",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800654c0",
+    "to": "worker_thread_run_loop",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800655d0",
+    "to": "worker_pop_and_execute",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800657a0",
+    "to": "worker_wait_dequeue_task",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180065830",
+    "to": "consumer_token_advance",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180065960",
+    "to": "release_slot_element",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800659a0",
+    "to": "block_pool_release",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800659f0",
+    "to": "dequeue_from_producer",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180065bd0",
+    "to": "consumer_dequeue_dispatch",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180065ce0",
+    "to": "worker_try_dequeue_task",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180065d50",
+    "to": "task_ring_push_back",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180065f30",
+    "to": "worker_submit_task",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180066020",
+    "to": "handle_close",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180066040",
+    "to": "output_text_stream_destruct",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180066090",
+    "to": "output_text_stream_delete",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180066110",
+    "to": "log_dispatch_to_streams",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800663b0",
+    "to": "is_file_newer",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180066f00",
+    "to": "logger_reopen_log_file",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800670d0",
+    "to": "logger_close_log_file",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180067620",
+    "to": "log_message",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180067650",
+    "to": "log_message_default",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180067690",
+    "to": "log_message_level",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800676d0",
+    "to": "log_message_thunk",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180067700",
+    "to": "log_message_masked",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180067730",
+    "to": "logger_flush",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800687f0",
+    "to": "sort_varstring_range",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800689d0",
+    "to": "sort_string_value_range",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180068bd0",
+    "to": "insertion_sort_varstring",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180068d80",
+    "to": "introsort_partition_varstring",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180069080",
+    "to": "introsort_partition_string_value",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180069480",
+    "to": "insertion_sort_string_value",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180069660",
+    "to": "heapsort_varstring",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180069980",
+    "to": "heapsort_string_value",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180069cb0",
+    "to": "heap_adjust_varstring",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180069e40",
+    "to": "heap_adjust_string_value",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18006a040",
+    "to": "swap_varstring_elements",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18006a180",
+    "to": "find_varstring_in_vector",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18006a230",
+    "to": "string_format_vsnprintf",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18006a2c0",
+    "to": "logger_task_destruct",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18006a360",
+    "to": "logger_task_construct",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18006a430",
+    "to": "functor_set_invoker",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18006a460",
+    "to": "functor_set_guard",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18006a490",
+    "to": "path_resolve_and_store",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18006abd0",
+    "to": "find_latest_save_file",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18006b540",
+    "to": "enumerate_process_modules",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18006bda0",
+    "to": "string_split_into_vector",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18006d320",
+    "to": "config_write_options_file",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18006e120",
+    "to": "vector_varstring_push_move",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18006e2c0",
+    "to": "string_find_substring",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18006e3a0",
+    "to": "basic_string_deallocate",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18006e400",
+    "to": "basic_string_deallocate_thunk",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18006e440",
+    "to": "allocate_aligned_32",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18006e4e0",
+    "to": "basic_string_assign_grow",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18006eb40",
+    "to": "stored_callback_invoke",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18006eb70",
+    "to": "async_read_complete_decompress",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18006f260",
+    "to": "mutex_destroy_in_situ",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18006f7f0",
+    "to": "async_io_request_copy_assign",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18006f980",
+    "to": "async_file_record_release",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18006fa10",
+    "to": "async_io_reclaim_completed",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18006fbc0",
+    "to": "async_request_hash_insert",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18006fdf0",
+    "to": "async_io_dequeue_completed",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180070040",
+    "to": "async_io_queue_pop_one",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180070220",
+    "to": "callable_polymorphic_dispatch",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180070350",
+    "to": "const_string_256_init",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800703d0",
+    "to": "async_io_request_init_empty",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180070490",
+    "to": "callable_move_construct",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800704f0",
+    "to": "string_base_destructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180070580",
+    "to": "const_string_256_assign",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800705e0",
+    "to": "const_string_replace",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800707d0",
+    "to": "string_base_subobject_destructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180070820",
+    "to": "async_request_chain_find",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180070890",
+    "to": "async_io_request_destruct",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180070900",
+    "to": "string_base_reset_vftable",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180070930",
+    "to": "async_io_release_node_blocks",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180070a00",
+    "to": "const_string_256_copy_path",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180070a30",
+    "to": "concurrent_task_base_destructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180070a80",
+    "to": "moodycamel_producer_base_destructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180070ab0",
+    "to": "moodycamel_producer_base_reset",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180070ac0",
+    "to": "moodycamel_implicit_producer_destructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180070b00",
+    "to": "moodycamel_implicit_producer_destruct",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180070c80",
+    "to": "moodycamel_get_implicit_producer",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180071020",
+    "to": "moodycamel_enqueue",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180071170",
+    "to": "simple_task_unwaitable_construct",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800712d0",
+    "to": "singleton_lazy_init",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800713b0",
+    "to": "object_destructor_forward",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180071400",
+    "to": "platform_dispatch_callback",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180071420",
+    "to": "initialization_task_destructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180072920",
+    "to": "string_array_destructor",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180072a50",
+    "to": "sound_manager_binder_dispatch",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180072cc0",
+    "to": "task_with_callback_destructor",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180072d30",
+    "to": "task_virtual_invoke",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180072d40",
+    "to": "simple_task_construct",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180072df0",
+    "to": "simple_task_destruct_thunk",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180072e10",
+    "to": "task_vector_destruct_all",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180072e90",
+    "to": "final_cleanup_task_destructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180072ee0",
+    "to": "varstring_member_destructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800732b0",
+    "to": "async_file_read_manager_destructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800732f0",
+    "to": "async_request_hash_clear_thunk",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180073330",
+    "to": "async_read_allocate_buffers",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180073570",
+    "to": "async_file_read_manager_destruct",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180074120",
+    "to": "async_request_hashmap_clear",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800741e0",
+    "to": "async_request_vector_push_back",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180074310",
+    "to": "async_io_request_copy_construct",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180074490",
+    "to": "moodycamel_request_producer_destruct",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180074640",
+    "to": "moodycamel_producer_get_or_create",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800749e0",
+    "to": "moodycamel_producer_deleting_destructor",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180074a20",
+    "to": "asyncio_slot_freelist_push",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180074a70",
+    "to": "asyncio_consume_from_producers",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180074c50",
+    "to": "asyncio_producer_enqueue",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180074da0",
+    "to": "asyncio_producer_dequeue",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180074eb0",
+    "to": "asyncio_slot_pool_alloc",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180074fe0",
+    "to": "asyncio_slot_mark_done",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180075020",
+    "to": "asyncio_producer_consume",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800751a0",
+    "to": "asyncio_slot_pool_release",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180075240",
+    "to": "asyncio_request_copy",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180075390",
+    "to": "asyncio_request_array_construct",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180075590",
+    "to": "compressor_interface_destructor",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800755c0",
+    "to": "freelist_allocator_best_fit_alloc",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180075670",
+    "to": "asyncio_scheduler_destructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180075700",
+    "to": "asyncio_slot_pool_array_init",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180075a20",
+    "to": "moodycamel_producer_destructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180075a50",
+    "to": "moodycamel_producer_set_vftable",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180075a60",
+    "to": "asyncio_destroy_producers_and_pool",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180075b40",
+    "to": "asyncio_scheduler_destroy_partial",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180075b90",
+    "to": "asyncio_request_array_destroy",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180075c00",
+    "to": "asyncio_request_array_destroy_thunk",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180075c20",
+    "to": "asyncio_scheduler_construct",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180075dd0",
+    "to": "node_pool_alloc",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180075e30",
+    "to": "compressor_interface_set_vftable",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180075ea0",
+    "to": "task_scheduler_init_queues",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180075fc0",
+    "to": "task_scheduler_drain_ready_queue",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180076160",
+    "to": "task_scheduler_drain_all_and_wait",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180076420",
+    "to": "task_scheduler_enqueue_background",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800764f0",
+    "to": "mutex_get_protected_field",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180076550",
+    "to": "mutex_protected_list_destructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800765b0",
+    "to": "intrusive_list_free_nodes",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800765f0",
+    "to": "task_list_drain_destroy",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180076790",
+    "to": "task_list_drain_ready",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180076940",
+    "to": "intrusive_list_free",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180076970",
+    "to": "task_list_drain_poll_ready",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180076af0",
+    "to": "object_destructor_delete",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180076b30",
+    "to": "task_release_subobject",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180076b60",
+    "to": "task_node_destroy_children",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180076bc0",
+    "to": "varstring_construct",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180078e80",
+    "to": "assert_failure_report",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180079540",
+    "to": "notification_assert_report",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18007a2f0",
+    "to": "log_flush",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18007a300",
+    "to": "engine_get_flag",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18007a310",
+    "to": "engine_is_mode_flag_set",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18007a330",
+    "to": "library_is_active",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18007a350",
+    "to": "engine_synchronize",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18007a3b0",
+    "to": "engine_forward_arg",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18007a3c0",
+    "to": "engine_get_device_string",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18007ab60",
+    "to": "asset_metadata_is_empty",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18007ae70",
+    "to": "skeleton_anim_reencode",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18007af30",
+    "to": "skeleton_anim_data_destroy",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18007aff0",
+    "to": "skeleton_anim_clear_static",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18007b010",
+    "to": "skeleton_anim_data_serialize",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18007b5d0",
+    "to": "skeleton_anim_data_deserialize",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18007b9f0",
+    "to": "asset_metadata_deserialize",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18007bb30",
+    "to": "skeleton_anim_metadata_create",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18007bbd0",
+    "to": "skeleton_anim_sync_flag",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18007bc00",
+    "to": "skeleton_anim_create",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18007bd80",
+    "to": "skeleton_anim_release",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18007be10",
+    "to": "asset_metadata_serialize",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18007bfc0",
+    "to": "skeleton_anim_vector_clear",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18007c070",
+    "to": "skeleton_anim_vector_resize",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18007c160",
+    "to": "skeleton_anim_vector_reserve",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18007c410",
+    "to": "asset_metadata_clear",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18007c450",
+    "to": "asset_metadata_get_self",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18007c460",
+    "to": "asset_metadata_scalar_destruct",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18007c4a0",
+    "to": "asset_metadata_destruct",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18007c4b0",
+    "to": "skeleton_anim_metadata_scalar_destruct",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18007c4e0",
+    "to": "asset_metadata_get_typeid",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18007c570",
+    "to": "mesh_construct",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18007cac0",
+    "to": "mesh_scalar_destruct",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18007cb00",
+    "to": "mesh_collect_geometry",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18007d010",
+    "to": "mesh_map_lookup",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18007d080",
+    "to": "mesh_set_transform",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18007d130",
+    "to": "mesh_destruct",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18007d3d0",
+    "to": "mesh_set_edit_data",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18007d530",
+    "to": "mesh_get_index_buffer_size",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18007d5b0",
+    "to": "mesh_compute_bounds",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18007da30",
+    "to": "mesh_evaluate_morph",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18007de00",
+    "to": "mesh_clone",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18007e1a0",
+    "to": "mesh_refresh_resources",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18007e350",
+    "to": "mesh_set_material",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18007e460",
+    "to": "mesh_add_ref",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18007e4c0",
+    "to": "mesh_release",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18007e5d0",
+    "to": "mesh_has_clip_planes",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18007eb20",
+    "to": "const_string_destructor",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18007eb40",
+    "to": "destruct_release_member",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18007eb70",
+    "to": "mesh_update_material_layers",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18007eef0",
+    "to": "mesh_set_double_sided_flag",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18007ef50",
+    "to": "mesh_collect_render_instances",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18007f240",
+    "to": "destruct_free_buffer",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18007f280",
+    "to": "mesh_render_submit",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18007f8a0",
+    "to": "mesh_build_render_instance",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18007fca0",
+    "to": "mesh_render_submit_alt",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800801c0",
+    "to": "mesh_update_material_state",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180080420",
+    "to": "normalize_blend_weights_4",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800804c0",
+    "to": "terrain_layer_instance_destruct",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180080530",
+    "to": "terrain_layer_instance_init",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180080c10",
+    "to": "terrain_layer_copy_buffers",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180080c70",
+    "to": "write_matrix4_to_buffer",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800811a0",
+    "to": "mesh_cache_mesh_stats",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180081240",
+    "to": "mesh_find_root",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180081270",
+    "to": "render_instance_update_transform",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180081640",
+    "to": "get_default_const_string128",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180081730",
+    "to": "mesh_get_root_resource",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180081760",
+    "to": "mesh_wait_and_clear_edits",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800817f0",
+    "to": "mesh_validate_positions",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800818f0",
+    "to": "mesh_compute_normals_and_weld",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180083420",
+    "to": "mesh_ensure_render_buffers",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180083480",
+    "to": "mesh_prepare_gpu_buffers",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180083b70",
+    "to": "mesh_upload_render_buffers_task",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180083ca0",
+    "to": "mesh_buffer_pair_release",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180083ce0",
+    "to": "mesh_init_lod_buffer_array",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180083db0",
+    "to": "mesh_lod_buffer_element_destruct",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180084a30",
+    "to": "mesh_buffer_pair_copy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180084aa0",
+    "to": "mesh_ensure_render_buffers_forced",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180084b20",
+    "to": "mesh_commit_render_buffers",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180084df0",
+    "to": "mesh_fill_vertex_stream",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180086160",
+    "to": "mesh_fill_index_buffer",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180086290",
+    "to": "mesh_build_vertex_buffers",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800864c0",
+    "to": "mesh_deserialize_from_buffer",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800867c0",
+    "to": "mesh_serialize_to_buffer",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180086a90",
+    "to": "mesh_set_edit_data_blob",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180086b40",
+    "to": "mesh_resize_edit_data_array",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180086bc0",
+    "to": "mesh_set_edit_mode",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180086f80",
+    "to": "mesh_release_edit_data",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180087020",
+    "to": "paged_buffer_sync_frame",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180087290",
+    "to": "paged_buffer_write",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1800874a0",
+    "to": "mesh_edit_data_construct",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180087560",
+    "to": "mesh_edit_data_destruct",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180087810",
+    "to": "mesh_edit_op_finalize",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180087850",
+    "to": "mesh_end_static_edit_operation",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180087920",
+    "to": "mesh_begin_edit_operation",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800879d0",
+    "to": "mesh_end_edit_operation",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1800879f0",
+    "to": "mesh_release_edit_lock",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180087aa0",
+    "to": "paged_buffer_fill_index_pattern",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180087e80",
+    "to": "resource_dump_entry_create",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180087f10",
+    "to": "resource_serialize_mesh_data",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180088210",
+    "to": "resource_block_copy_transfer",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800882d0",
+    "to": "resource_serialize_block",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180088890",
+    "to": "resource_deserialize_block",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180088b70",
+    "to": "refcounted_destroy_deferred_wait",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180088e10",
+    "to": "paged_array_set_elements_64byte",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180088eb0",
+    "to": "paged_pool_alloc_range_64byte",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180088fb0",
+    "to": "paged_pool_alloc_range_8byte",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180089100",
+    "to": "resource_handle_reset_thunk",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180089120",
+    "to": "resource_handle_reset_thunk_2",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180089140",
+    "to": "object_ptr_pair_destroy",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180089180",
+    "to": "deserialize_array_16byte",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180089210",
+    "to": "serialize_array_vec4_w1",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180089340",
+    "to": "object_ptr_is_valid",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180089350",
+    "to": "refcounted_ptr_assign",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800893b0",
+    "to": "cloth_constraint_set_destroy",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180089400",
+    "to": "resource_handle_release_slot",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180089530",
+    "to": "resource_handle_release_slot_2",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180089630",
+    "to": "vector_resize_16byte",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180089770",
+    "to": "object_ptr_delete_null",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800897a0",
+    "to": "vector_push_back_92byte",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180089830",
+    "to": "vector_ptr_destroy_32byte",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800898a0",
+    "to": "vector_resize_32byte",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180089940",
+    "to": "vector_push_back_subvector",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180089a10",
+    "to": "vector_resize_4byte",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180089b60",
+    "to": "vector_string_destroy",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180089c00",
+    "to": "paged_pool_push_16byte",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180089d00",
+    "to": "object_ptr_is_null",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180089d10",
+    "to": "vector_ptr_clear_32byte",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180089d80",
+    "to": "delegate_clone",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008a320",
+    "to": "serialize_resource_ref",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008b0f0",
+    "to": "vector_polymorphic_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008b1c0",
+    "to": "vector_grow_32byte",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008b3d0",
+    "to": "vector_init_32byte",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008b3f0",
+    "to": "vector_reserve_32byte",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008b600",
+    "to": "vector_emplace_subvector",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008b7d0",
+    "to": "range_ptr_destroy_32byte",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008b820",
+    "to": "memory_pool_acquire_uchar",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008b9a0",
+    "to": "vector_assign_range_32byte",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008bb00",
+    "to": "memory_pool_acquire_uint",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008bc80",
+    "to": "memory_pool_acquire_ushort",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008be00",
+    "to": "memory_pool_acquire_cloth_constraint",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008bf80",
+    "to": "cloth_resource_set_state",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008c050",
+    "to": "polymorphic_lifecycle_dispatch",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008c1b0",
+    "to": "node_set_component_block",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18008c250",
+    "to": "function_manager_lambda_16605b84",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008c2a0",
+    "to": "function_manager_lambda_cea9c676",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008c2e0",
+    "to": "invoke_refcounted_callable",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18008c310",
+    "to": "function_manager_lambda_8df2fba0",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008c360",
+    "to": "function_manager_lambda_5d042344",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008c3a0",
+    "to": "invoke_refcounted_callable_two_captures",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18008c440",
+    "to": "function_manager_lambda_efc7edd8",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008c570",
+    "to": "function_manager_lambda_31b83e05",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008c6d0",
+    "to": "scoped_ptr_reset",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18008c700",
+    "to": "copy_conststring_array_alloc",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008c7b0",
+    "to": "copy_conststring_array_construct",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18008c800",
+    "to": "cloth_constraint_pool_alloc",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008c980",
+    "to": "cloth_cook_constraint_set_pool_alloc",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008cb00",
+    "to": "cloth_dummy_particle_set_pool_alloc",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008cd00",
+    "to": "hashtable_alloc_bucket_array",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008cd70",
+    "to": "node_all_channels_inactive",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18008cde0",
+    "to": "cloth_constraint_block_dtor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008ce30",
+    "to": "cloth_dummy_particle_set_block_dtor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008ce80",
+    "to": "cloth_constraint_set_block_dtor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008ced0",
+    "to": "memory_block_uint_dtor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008cf20",
+    "to": "memory_block_ushort_dtor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008cf70",
+    "to": "memory_block_uchar_dtor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008cfc0",
+    "to": "release_refcounted_member_array",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18008d0b0",
+    "to": "smart_ptr_get",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18008d0c0",
+    "to": "xor_decode_value4",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18008d0d0",
+    "to": "vec4_normalize",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008d1a0",
+    "to": "float_to_half",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008d240",
+    "to": "init_atomic_flag_object",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18008d280",
+    "to": "ftlobject_with_ref_dtor",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18008d2f0",
+    "to": "mesh_vertex_buffer_data_dtor",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008d360",
+    "to": "mesh_vertex_buffer_data_ctor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008d3e0",
+    "to": "mesh_index_buffer_gpu_holder_dtor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008d570",
+    "to": "vector_empty_offset_0x10",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18008d580",
+    "to": "mesh_vertex_buffer_gpu_holder_dtor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008d710",
+    "to": "refcounted_addref",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008d720",
+    "to": "refcount_atomic_inc",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008d730",
+    "to": "refcounted_release_set_freed",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18008d760",
+    "to": "resource_mark_freed",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18008d780",
+    "to": "vector_empty_offset_0x14",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18008d790",
+    "to": "vector_grow_16byte",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008d820",
+    "to": "intrusive_ptr_copy_assign",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008d850",
+    "to": "matrix4_inverse",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008dbd0",
+    "to": "vec3_cross",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008dc30",
+    "to": "matrix3_orthonormalize",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008ddc0",
+    "to": "vec3_add",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008ddf0",
+    "to": "build_transform_matrix",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008e000",
+    "to": "init_struct_sentinel",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18008e020",
+    "to": "init_struct_array_sentinel",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18008e0f0",
+    "to": "vec3_length",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008e120",
+    "to": "basis_is_left_handed",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008e1a0",
+    "to": "matrix3_extract_scale",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008e310",
+    "to": "matrix3_scale_rows",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008e3a0",
+    "to": "build_matrix_from_transform",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008e6f0",
+    "to": "node_chain_check_range",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18008e740",
+    "to": "struct_array_destroy",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18008e7f0",
+    "to": "array_alloc_init_0x50",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008e890",
+    "to": "mesh_data_deep_copy",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18008ea60",
+    "to": "vec3_cross_set_max",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008ead0",
+    "to": "skeleton_matrix_at",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18008eb10",
+    "to": "find_ancestor_with_component",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18008eb50",
+    "to": "vec3_scale_set_max",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008eb80",
+    "to": "matrix_rotate_axis_1",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18008ecd0",
+    "to": "matrix_rotate_axis_2",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18008ee20",
+    "to": "matrix_rotate_axis_3",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18008ef70",
+    "to": "vec3_min",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008efb0",
+    "to": "vec3_max",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008eff0",
+    "to": "find_ancestor_flag_0x20",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008f010",
+    "to": "find_last_in_chain",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008f030",
+    "to": "vector_grow_0x14",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008f0c0",
+    "to": "vector_assign_0x14",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008f120",
+    "to": "vector_grow_0xc",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008f1b0",
+    "to": "vector_assign_0xc",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008f210",
+    "to": "vector_grow_0x5c",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008f290",
+    "to": "vector_assign_0x5c",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008f2f0",
+    "to": "vector_assign_0x10",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008f350",
+    "to": "matrix3_scale",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008f3d0",
+    "to": "vec3_near_equal",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008f420",
+    "to": "matrix_is_identity",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008f4f0",
+    "to": "move_range_0x18",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008f540",
+    "to": "vector_push_back_0x18",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008f670",
+    "to": "rgl_varstring_dtor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008f730",
+    "to": "guid_pair_release",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18008f750",
+    "to": "guid_pair_default_init",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18008f770",
+    "to": "const_string_128_init_cstr",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008f7f0",
+    "to": "value_swap",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008f800",
+    "to": "asset_item_metamesh_create",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008f870",
+    "to": "asset_item_geometry_file_create",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008f8d0",
+    "to": "asset_type_id_geometry_file",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008f8f0",
+    "to": "asset_item_geometry_file_dtor",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008f940",
+    "to": "asset_item_shader_create",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008f9b0",
+    "to": "asset_type_id_shader",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008f9d0",
+    "to": "asset_item_shader_dtor",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008fa30",
+    "to": "asset_item_texture_create",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008faa0",
+    "to": "asset_type_id_texture",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008fad0",
+    "to": "asset_item_material_create",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008fb40",
+    "to": "asset_type_id_material",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008fb60",
+    "to": "asset_item_morph_anim_create",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008fbd0",
+    "to": "asset_type_id_morph_anim",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008fbf0",
+    "to": "asset_item_morph_anim_is_empty",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008fc00",
+    "to": "asset_item_physics_shape_create",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008fc70",
+    "to": "asset_type_id_physics_shape",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008fc90",
+    "to": "asset_item_physics_shape_is_empty",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008fca0",
+    "to": "asset_item_skeleton_create",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008fd10",
+    "to": "asset_type_id_skeleton",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008fd30",
+    "to": "asset_item_skeleton_is_empty",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008fd40",
+    "to": "asset_item_pvf_create",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008fdb0",
+    "to": "asset_type_id_pvf",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008fdd0",
+    "to": "asset_item_gpu_particle_create",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008fe40",
+    "to": "asset_type_id_gpu_particle",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18008fe60",
+    "to": "asset_item_gpu_particle_dtor",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18008ff80",
+    "to": "asset_registry_init",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1800900a0",
+    "to": "asset_clear_string_list",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800900c0",
+    "to": "tree_insert_wrapper",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1800900f0",
+    "to": "tree_insert_wrapper_2",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1800903b0",
+    "to": "asset_collect_class_guids",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180090570",
+    "to": "asset_find_resource_by_path",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800907d0",
+    "to": "asset_find_resource_value",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180090860",
+    "to": "asset_find_item_by_guid",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180090920",
+    "to": "asset_find_item_by_name",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180090b40",
+    "to": "asset_resolve_module_path",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180092910",
+    "to": "asset_name_is_unique",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180092a40",
+    "to": "asset_get_resource_or_load",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180092c20",
+    "to": "composite_resource_destruct",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180092c90",
+    "to": "asset_rebuild_directory_list",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180092f10",
+    "to": "rglstring_clear",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180094020",
+    "to": "asset_init_all_items",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1800940d0",
+    "to": "asset_find_package_by_index",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180094ef0",
+    "to": "asset_count_files_recursive",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180095030",
+    "to": "asset_propagate_load_priority",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180095bd0",
+    "to": "resource_dispatch_destruct",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180095c10",
+    "to": "asset_read_file_range",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800966d0",
+    "to": "asset_collect_sort_dependencies",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180096c40",
+    "to": "asset_sort_items_by_name",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180096d50",
+    "to": "singleton_get_instance",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180096de0",
+    "to": "singleton_list_reset",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180096f00",
+    "to": "singleton_free",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180096f30",
+    "to": "singleton_node_construct",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180096f70",
+    "to": "singleton_list_clear",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180096fd0",
+    "to": "linked_list_node_splice",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180097030",
+    "to": "linked_list_node_splice_2",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180097090",
+    "to": "memory_free",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800970a0",
+    "to": "const_string_512_init_from_string",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180097120",
+    "to": "rglstring_array_clear",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180097180",
+    "to": "guid_tree_find",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180097220",
+    "to": "string_tree_find",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180097320",
+    "to": "guid_tree_insert_wrapper",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180097340",
+    "to": "guid_tree_find_2",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800973e0",
+    "to": "guid_tree_find_or_insert",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180097490",
+    "to": "guid_tree_insert",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180097590",
+    "to": "map_tree_destroy_nodes",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180097640",
+    "to": "map_find_or_insert_large",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180097790",
+    "to": "map_find_or_insert_small",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180097930",
+    "to": "vector_resize_elems",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180097ac0",
+    "to": "vector_realloc_string_elems",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180097d20",
+    "to": "map_node_create_large",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180097e70",
+    "to": "map_node_create_small",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180097f20",
+    "to": "vector_insert_tree_range",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800981e0",
+    "to": "insertion_sort_pairs",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800982d0",
+    "to": "insertion_sort_ptrs",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800983c0",
+    "to": "struct_pair_field_destroy",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180098410",
+    "to": "buffer_stream_write",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180098480",
+    "to": "function_control_target_op",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800985a0",
+    "to": "function_invoke_checked",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180098600",
+    "to": "function_control_copy_pair",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180098720",
+    "to": "function_control_copy_vtable",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180098760",
+    "to": "function_copy_callable",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180098800",
+    "to": "var_string_destroy",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180098870",
+    "to": "tree_flatten_to_array",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800988c0",
+    "to": "introsort_pairs",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180098b40",
+    "to": "introsort_ptrs",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180098e50",
+    "to": "map_head_init_with_key",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180098ec0",
+    "to": "map_checked_lookup",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800991b0",
+    "to": "tree_head_node_alloc",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180099420",
+    "to": "map_insert_or_find",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800995f0",
+    "to": "sort_median_of_three",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800997f0",
+    "to": "heap_sift_down_ptrs",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180099940",
+    "to": "heap_sift_down_pairs",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180099bb0",
+    "to": "fixed_string_assign_buffer",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180099d80",
+    "to": "particle_asset_info_get",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180099da0",
+    "to": "asset_particle_item_create",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_180099e10",
+    "to": "skeleton_anim_asset_info_get",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180099e30",
+    "to": "asset_item_is_empty",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_180099e40",
+    "to": "asset_skeleton_anim_item_create",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18009a100",
+    "to": "message_line_mesh_destroy",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18009a1a0",
+    "to": "matte_mesh_destroy",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18009a270",
+    "to": "overlay_array_destroy",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18009a2a0",
+    "to": "message_line_manager_reset",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18009a370",
+    "to": "message_line_fade_update",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18009a490",
+    "to": "message_line_render_draw",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18009a910",
+    "to": "matte_mesh_release_resources",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18009abd0",
+    "to": "render_overlay_manager_init",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18009c620",
+    "to": "render_set_resolution",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18009c740",
+    "to": "render_set_fullscreen_flag",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18009c7a0",
+    "to": "project_world_to_screen",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18009c920",
+    "to": "reset_entities_frame_flag",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18009c9b0",
+    "to": "gather_visible_renderables",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18009d5a0",
+    "to": "get_entity_at_index",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18009d610",
+    "to": "enqueue_pointer_warp",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18009d790",
+    "to": "set_speed_factor",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18009d7f0",
+    "to": "show_global_loading_screen",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18009d980",
+    "to": "hide_global_loading_screen",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18009da50",
+    "to": "compute_viewport_aspect",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18009db50",
+    "to": "render_item_vector_push",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18009dcf0",
+    "to": "render_item_string_vector_push",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18009df70",
+    "to": "render_item_move_construct",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18009e010",
+    "to": "render_item_copy_construct",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18009e630",
+    "to": "matrix4_multiply",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18009ea40",
+    "to": "unpack_color_xyz",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18009ea90",
+    "to": "set_object_name",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18009eb80",
+    "to": "camera_init_defaults",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18009ec60",
+    "to": "set_renderable_material",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18009ec90",
+    "to": "mesh_operation_wrapper",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18009edd0",
+    "to": "find_mesh_resource",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18009eed0",
+    "to": "set_color_rgba",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18009ef50",
+    "to": "find_material_resource",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18009f050",
+    "to": "mesh_merger_check_skinning_wrapper",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18009f1d0",
+    "to": "clear_object_vector",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18009f290",
+    "to": "init_pair_zero",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18009f2a0",
+    "to": "imgui_draw_list_init",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18009f370",
+    "to": "release_two_members",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18009f3d0",
+    "to": "profile_get_average",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18009f900",
+    "to": "profile_overlay_init",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_18009ff10",
+    "to": "profile_clear_entry",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800a0110",
+    "to": "profile_update_timing",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_18009f670",
+    "to": "profile_get_max",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800a0a20",
+    "to": "profile_entry_value_less",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800a28d0",
+    "to": "profile_int_value_less",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800a2970",
+    "to": "render_state_snapshot_clone",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1800a3430",
+    "to": "imgui_render_draw_lists",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a3f60",
+    "to": "array_destructor_invoke",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800a3f90",
+    "to": "imgui_update_ortho_projection",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800a41b0",
+    "to": "imgui_get_resource_path",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1800a42a0",
+    "to": "imgui_texture_preview_widget",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a49d0",
+    "to": "profile_build_scope_tree",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a5060",
+    "to": "profiler_data_construct",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a51a0",
+    "to": "profile_scope_average_time",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a5250",
+    "to": "render_quality_flags_snapshot",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800a5570",
+    "to": "render_apply_feature_flags",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800a56f0",
+    "to": "string_map_find_or_insert",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a57f0",
+    "to": "string_map_find_or_insert_b",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a58f0",
+    "to": "string_map_emplace_hint",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a5ad0",
+    "to": "string_map_emplace_hint_b",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a5cb0",
+    "to": "string_map_find_or_insert_c",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a5db0",
+    "to": "string_map_find_or_insert_d",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a5eb0",
+    "to": "map_int_find_or_insert",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a5f20",
+    "to": "string_pair_construct",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800a5f70",
+    "to": "gpu_buffer_create_non_pooled",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800a60c0",
+    "to": "string_map_insert_node",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a6350",
+    "to": "string_map_insert_node_b",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a64a0",
+    "to": "map_insert_hint_str_48",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a6730",
+    "to": "map_insert_hint_str_1c0",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a69c0",
+    "to": "map_insert_hint_int_28",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a6b10",
+    "to": "sort_int_by_score",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a6c70",
+    "to": "map_insert_node_str_48a",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a6d50",
+    "to": "map_emplace_str_70",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a6f20",
+    "to": "map_insert_node_str_70",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a7020",
+    "to": "map_emplace_str_60",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a71f0",
+    "to": "map_insert_node_str_60",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a72f0",
+    "to": "map_insert_node_str_48b",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a73d0",
+    "to": "map_insert_node_str_1c0",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a74b0",
+    "to": "map_insert_node_int_28",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a7550",
+    "to": "insertion_sort_ptr_by_score",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a76a0",
+    "to": "insertion_sort_int_by_score",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a77b0",
+    "to": "introsort_ptr_by_score",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a7900",
+    "to": "introsort_int_by_score",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a7a40",
+    "to": "introsort_ptr_by_double",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a7ba0",
+    "to": "introsort_float",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a7cb0",
+    "to": "insertion_sort_float",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a7d00",
+    "to": "heapsort_ptr_by_score",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a7f00",
+    "to": "heapsort_int_by_score",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a80e0",
+    "to": "heapsort_ptr_by_double",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a83a0",
+    "to": "heapsort_float",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a8640",
+    "to": "partition_ptr_by_score",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a87b0",
+    "to": "partition_int_by_score",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a8910",
+    "to": "sift_down_ptr_by_score",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a8b10",
+    "to": "sift_down_int_by_score",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a8cf0",
+    "to": "resource_desc_copy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800a8d70",
+    "to": "resource_desc_destruct",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800a8df0",
+    "to": "find_shader_warn",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a8ef0",
+    "to": "pod_init_3field",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1800a8f00",
+    "to": "resource_obj_copy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800a8fa0",
+    "to": "resource_obj_destruct",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800a8fd0",
+    "to": "resource_obj_init",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800a9050",
+    "to": "basic_filebuf_ctor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a90b0",
+    "to": "basic_filebuf_open_wide",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a9190",
+    "to": "basic_ofstream_deleting_destructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a91cc",
+    "to": "basic_ofstream_dtor_thunk",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800a91e0",
+    "to": "basic_filebuf_deleting_destructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a9220",
+    "to": "basic_filebuf_lock",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a9240",
+    "to": "basic_filebuf_unlock",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a9260",
+    "to": "basic_filebuf_pbackfail",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a9350",
+    "to": "basic_filebuf_uflow",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800a9450",
+    "to": "string_push_back_char",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a95a0",
+    "to": "basic_filebuf_underflow",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a9860",
+    "to": "basic_filebuf_xsgetn",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a9970",
+    "to": "basic_filebuf_xsputn",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a9a50",
+    "to": "basic_filebuf_seekoff",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a9b30",
+    "to": "basic_filebuf_seekpos",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a9c10",
+    "to": "basic_filebuf_setbuf",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a9c70",
+    "to": "basic_filebuf_sync",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a9d00",
+    "to": "bad_cast_destructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a9d30",
+    "to": "bad_cast_deleting_destructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a9d90",
+    "to": "bad_cast_copy_ctor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a9de0",
+    "to": "locale_facet_release",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800a9e00",
+    "to": "use_facet_codecvt",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a9f00",
+    "to": "basic_filebuf_imbue",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800a9f50",
+    "to": "locale_facet_holder_destroy",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800a9f90",
+    "to": "basic_filebuf_destructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800aa010",
+    "to": "basic_ofstream_destructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800aa090",
+    "to": "xml_serialize_element",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800aa470",
+    "to": "xml_serialize_cdata",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800aa6d0",
+    "to": "xml_find_attribute",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800aa780",
+    "to": "xml_escape_text",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800aa9d0",
+    "to": "xml_serialize_attributes",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800aac50",
+    "to": "xml_serialize_comment",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800aae30",
+    "to": "xml_serialize_doctype",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800ab060",
+    "to": "xml_node_get_content",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800ab080",
+    "to": "xml_serialize_processing_instruction",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800ab280",
+    "to": "ostream_put_char",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800ab440",
+    "to": "ostream_sentry_ctor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800ab4f0",
+    "to": "ostream_sentry_unlock",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800ab550",
+    "to": "ostream_sentry_dtor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800ab590",
+    "to": "ostream_put_cstr",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800ab740",
+    "to": "xml_node_serialize",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800abae0",
+    "to": "basic_filebuf_overflow",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800abc80",
+    "to": "basic_filebuf_sync_flush",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800abd50",
+    "to": "basic_filebuf_attach_file",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800abdf0",
+    "to": "basic_filebuf_close",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800abe70",
+    "to": "exception_dtor",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800abea0",
+    "to": "exception_scalar_deleting_dtor",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800abf10",
+    "to": "exception_copy_ctor",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800ac210",
+    "to": "intrusive_list_push_back",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800ac250",
+    "to": "varstring_pair_ctor",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800ac2e0",
+    "to": "fixed_string_equals_cstr",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800ac340",
+    "to": "gpu_device_d3d11_dtor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800ac490",
+    "to": "gpu_device_d3d11_scalar_dtor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800ac510",
+    "to": "gpu_device_d3d11_destroy_members",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800ac660",
+    "to": "clear_adapter_desc_list",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1800ad530",
+    "to": "gpu_device_present",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800ad5e0",
+    "to": "gpu_device_create_swapchain",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800ad7f0",
+    "to": "init_resource_descriptor",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1800adba0",
+    "to": "gpu_device_recreate_sampler_states",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800ae540",
+    "to": "get_texture_size_limits",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800ae910",
+    "to": "gpu_device_is_ready",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800afee0",
+    "to": "texture_desc_copy",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800b08d0",
+    "to": "gpu_device_get_immediate_context",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800b0910",
+    "to": "com_release",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800b0ca0",
+    "to": "texture_read_desc_from_resource",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800b0d50",
+    "to": "dispatch_release_to_device_thread",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800b0f70",
+    "to": "free_shader_source_buffer",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800b1ff0",
+    "to": "shader_macros_cleanup",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800b4e40",
+    "to": "gpu_device_create_texture_from_images",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800b58f0",
+    "to": "gpu_device_get_default_render_target",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800b5900",
+    "to": "gpu_device_init_render_states",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800b5960",
+    "to": "gpu_device_release_default_render_target",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800b59a0",
+    "to": "is_format_supported",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800b59c0",
+    "to": "dxgi_to_engine_format",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800b5c40",
+    "to": "engine_format_to_dxgi",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800b5e90",
+    "to": "map_filter_type_to_d3d",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800b5f10",
+    "to": "map_blend_op_to_d3d",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800b5fd0",
+    "to": "vertex_format_to_dxgi",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800b70f0",
+    "to": "gpu_device_create_sampler_states",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800b72c0",
+    "to": "gpu_device_create_depth_stencil_states",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800b7e60",
+    "to": "gpu_device_create_rasterizer_states",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800b80c0",
+    "to": "get_backbuffer_engine_format",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800b80d0",
+    "to": "gpu_device_enumerate_display_modes",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800b8290",
+    "to": "gpu_device_get_removed_reason",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800b82b0",
+    "to": "clear_adapter_desc_vector",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800b8320",
+    "to": "alloc_subresource_layout_array",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800b8380",
+    "to": "clear_shader_macro_vector",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800b83e0",
+    "to": "command_list_d3d11_scalar_dtor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800b8480",
+    "to": "adapter_desc_vector_push_back",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800b86f0",
+    "to": "shader_macro_destructor",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800b8760",
+    "to": "zero_task_context",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1800b8810",
+    "to": "device_thread_release_resources",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800b8910",
+    "to": "execute_thread_task",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800b8950",
+    "to": "gpu_device_notify_setting",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1800b8980",
+    "to": "free_optional_ptr",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800b89c0",
+    "to": "shader_target_to_name",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800b8b00",
+    "to": "half_to_float",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800b8b80",
+    "to": "vector_clear",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1800b8ba0",
+    "to": "compute_texture_mip_layout",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800b8d70",
+    "to": "resource_handle_release",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1800b8db0",
+    "to": "gpu_get_buffer_slot_address",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1800b8e80",
+    "to": "string_list_destroy_recursive",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800b8f30",
+    "to": "string_list_member_destructor_1",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1800b8f50",
+    "to": "string_list_member_destructor_2",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1800b8f80",
+    "to": "string_list_member_destructor_3",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1800b8fb0",
+    "to": "intrusive_list_init",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800b8ff0",
+    "to": "option_manager_init",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800b90e0",
+    "to": "option_file_base_init",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800b91c0",
+    "to": "option_file_scalar_deleting_dtor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800b9200",
+    "to": "option_file_base_destructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800b92e0",
+    "to": "option_file_set_state_flag",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1800b9a60",
+    "to": "option_file_parse_lines",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800ba930",
+    "to": "option_get_value_as_string",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800bb0f0",
+    "to": "option_file_collect_entries",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800bb920",
+    "to": "option_get_global_flag",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1800bb9b0",
+    "to": "rgl_resource_deleting_destructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800bba20",
+    "to": "rgl_resource_destructor",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800bbba0",
+    "to": "gpu_buffer_pool_acquire",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800bc3a0",
+    "to": "render_texture_pool_acquire",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800bcec0",
+    "to": "free_owned_pointer",
+    "confidence": "medium"
+  },
+  {
+    "from": "FUN_1800bcef0",
+    "to": "depth_texture_pool_acquire",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800bd5c0",
+    "to": "data_texture_pool_acquire",
+    "confidence": "high"
+  },
+  {
+    "from": "FUN_1800bdc30",
+    "to": "texture_pool_remove_by_name",
+    "confidence": "high"
+  },
+  {
     "from": "FUN_18002d550",
     "to": "rgl_mesh_register",
     "confidence": "high"
@@ -2213,11 +8418,6 @@
     "from": "FUN_18011f970",
     "to": "render_lock_texture",
     "confidence": "low"
-  },
-  {
-    "from": "FUN_180124d80",
-    "to": "engine_set_resize_event",
-    "confidence": "high"
   },
   {
     "from": "FUN_180125080",
