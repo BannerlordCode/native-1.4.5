@@ -4460,7 +4460,7 @@ void FUN_1807741b0(void)
   }
   _DAT_180e59808 = FUN_18078a980;
   if (bVar7) {
-    _DAT_180e59808 = FUN_180004300;
+    _DAT_180e59808 = idct8x8_simd;
   }
   _DAT_180e597c8 = FUN_180793ca0;
   if (bVar5) {
@@ -4488,7 +4488,7 @@ void FUN_1807741b0(void)
   }
   _DAT_180e596a0 = FUN_1807987a0;
   if (bVar7) {
-    _DAT_180e596a0 = FUN_1800049d0;
+    _DAT_180e596a0 = idct_8x8_add;
   }
   _DAT_180e59668 = FUN_18079aa00;
   if (bVar5) {
@@ -5841,13 +5841,13 @@ void FUN_180775dd0(longlong param_1,longlong param_2)
         if (*pcVar9 != '\0') {
           if (*pcVar9 < '\x02') {
             uVar13 = CONCAT44(uVar14,iVar3);
-            FUN_18001a59e((int)*(short *)*puVar11 * (int)*(short *)(param_2 + 0x7e0),lVar5,iVar3,
+            dc_4x4_add((int)*(short *)*puVar11 * (int)*(short *)(param_2 + 0x7e0),lVar5,iVar3,
                           lVar5,uVar13);
             uVar14 = (undefined4)((ulonglong)uVar13 >> 0x20);
             *(undefined4 *)*puVar11 = 0;
           }
           else {
-            FUN_18001a682(*puVar11,param_2 + 0x7e0,lVar5,iVar3);
+            idct_4x4_add(*puVar11,param_2 + 0x7e0,lVar5,iVar3);
           }
         }
         uVar6 = uVar6 + 1;
@@ -5879,7 +5879,7 @@ void FUN_180775dd0(longlong param_1,longlong param_2)
         }
         else {
           FUN_1807a32e0(puVar11,param_2 + 0x820);
-          FUN_18001c560(*(undefined8 *)(param_2 + 0xda8),param_2 + 0x180);
+          inverse_transform_8point(*(undefined8 *)(param_2 + 0xda8),param_2 + 0x180);
           puVar11 = (undefined8 *)*puVar11;
           *puVar11 = 0;
           puVar11[1] = 0;
@@ -6258,7 +6258,7 @@ LAB_1807767b2:
               }
               else {
                 if (0 < (int)uVar17) {
-                  FUN_18001c253(*(undefined8 *)(param_2 + 0xea8),uVar22 & 0xffffffff,
+                  deblock_chroma_edge(*(undefined8 *)(param_2 + 0xea8),uVar22 & 0xffffffff,
                                 (longlong)(int)uVar23 * 0x10 + lVar20);
                 }
                 iVar5 = local_158;
@@ -6267,7 +6267,7 @@ LAB_1807767b2:
                                 ((longlong)(int)uVar23 + 0x40) * 0x10 + lVar20);
                 }
                 if (0 < local_168) {
-                  FUN_18001c10b(*(undefined8 *)(param_2 + 0xea8),uVar22 & 0xffffffff,
+                  deblock_edge_p0q0(*(undefined8 *)(param_2 + 0xea8),uVar22 & 0xffffffff,
                                 (longlong)(int)uVar23 * 0x10 + lVar20);
                 }
                 if (iVar5 == 0) {
@@ -9254,25 +9254,25 @@ void FUN_18077a800(longlong param_1,int param_2,int param_3,int param_4,undefine
   local_28 = DAT_180cfa388 ^ (ulonglong)auStack_4e8;
   if (param_3 == 0) {
     local_4c8 = 0x20;
-    FUN_18000186c(param_1 - param_2 * 2,local_4a8,param_2,0x15);
+    simd_zero_extend_bytes_to_words(param_1 - param_2 * 2,local_4a8,param_2,0x15);
   }
   else {
     local_4b8 = &DAT_180eb0670 + (longlong)param_3 * 0x60;
     if (param_4 == 0) {
       local_4c8 = 0x10;
       local_4c0 = local_4b8;
-      FUN_1800015e7(param_1,param_2,param_5,param_6);
+      image_filter_horizontal_16_packed(param_1,param_2,param_5,param_6);
       return;
     }
     local_4c0 = (undefined *)CONCAT44(local_4c0._4_4_,0x20);
     local_4c8 = 0x15;
-    FUN_18000113a(param_1 - param_2 * 2,local_4a8,param_2,1);
+    image_filter_horizontal_16_strided(param_1 - param_2 * 2,local_4a8,param_2,1);
   }
   local_4b0 = &DAT_180eb0670 + (longlong)param_4 * 0x60;
   local_4b8 = (undefined *)CONCAT44(local_4b8._4_4_,param_6);
   local_4c0 = (undefined *)CONCAT44(local_4c0._4_4_,0x10);
   local_4c8 = 0x10;
-  FUN_1800013b1(local_468,param_5,param_6,0x20);
+  image_filter_vertical_16(local_468,param_5,param_6,0x20);
   return;
 }
 
@@ -9296,26 +9296,26 @@ void FUN_18077a940(longlong param_1,undefined8 param_2,int param_3,int param_4,u
   local_28 = DAT_180cfa388 ^ (ulonglong)auStack_298;
   if (param_3 == 0) {
     if (param_4 == 0) {
-      FUN_18001cb80(param_1,param_2,param_5,param_6);
+      copy_pixel_block_strided(param_1,param_2,param_5,param_6);
     }
     else {
       local_278 = 0x10;
       local_270 = param_4;
-      FUN_18000214a(param_1 - (int)param_2 * 2);
+      simd_color_transform_5tap_2x(param_1 - (int)param_2 * 2);
     }
   }
   else {
     local_270 = param_3;
     if (param_4 == 0) {
       local_278 = 0x10;
-      FUN_180001ea9(param_1,param_2,param_5,param_6);
+      simd_color_transform_3tap_2x(param_1,param_2,param_5,param_6);
     }
     else {
       local_278 = 0x15;
-      FUN_180001ea9(param_1 - (int)param_2 * 2,param_2,local_268,0x10);
+      simd_color_transform_3tap_2x(param_1 - (int)param_2 * 2,param_2,local_268,0x10);
       local_278 = 0x10;
       local_270 = param_4;
-      FUN_18000214a(local_268,0x10,param_5,param_6);
+      simd_color_transform_5tap_2x(local_268,0x10,param_5,param_6);
     }
   }
   return;
@@ -9345,12 +9345,12 @@ void FUN_18077aa30(longlong param_1,int param_2,int param_3,int param_4,undefine
   local_238 = &DAT_180eb0670 + (longlong)param_3 * 0x60;
   local_240 = 8;
   local_248 = 9;
-  FUN_18001c6d0(param_1 - param_2 * 2,local_228,param_2,1);
+  filter_h_6tap_bgra(param_1 - param_2 * 2,local_228,param_2,1);
   local_230 = &DAT_180eb0670 + (longlong)param_4 * 0x60;
   local_238 = (undefined *)CONCAT44(local_238._4_4_,4);
   local_240 = 4;
   local_248 = 4;
-  FUN_18001c78b(local_218,param_5,param_6,8);
+  filter_v_6tap_bgra(local_218,param_5,param_6,8);
   return;
 }
 
@@ -9404,21 +9404,21 @@ void FUN_18077ab10(undefined1 *param_1,int param_2,int param_3,int param_4,undef
     else {
       local_68 = 4;
       local_60 = param_4;
-      FUN_1800024d9((longlong)param_1 - (longlong)(param_2 * 2),param_2,param_5,param_6);
+      simd_color_transform_3tap_4byte((longlong)param_1 - (longlong)(param_2 * 2),param_2,param_5,param_6);
     }
   }
   else {
     local_60 = param_3;
     if (param_4 == 0) {
       local_68 = 4;
-      FUN_180001fda(param_1,param_2,param_5,param_6);
+      simd_color_transform_3tap_4out(param_1,param_2,param_5,param_6);
     }
     else {
       local_68 = 9;
-      FUN_180001fda((longlong)param_1 - (longlong)(param_2 * 2),param_2,local_58,4);
+      simd_color_transform_3tap_4out((longlong)param_1 - (longlong)(param_2 * 2),param_2,local_58,4);
       local_68 = 4;
       local_60 = param_4;
-      FUN_1800024d9(local_58,4,param_5,param_6);
+      simd_color_transform_3tap_4byte(local_58,4,param_5,param_6);
     }
   }
   return;
@@ -9448,24 +9448,24 @@ void FUN_18077ac90(longlong param_1,int param_2,int param_3,int param_4,undefine
   if (param_3 == 0) {
     local_240 = &DAT_180eb0670 + (longlong)param_4 * 0x60;
     local_248 = 4;
-    FUN_180001787(param_1 - param_2 * 2,param_2,param_5,param_6);
+    simd_pixel_blend_6tap(param_1 - param_2 * 2,param_2,param_5,param_6);
   }
   else {
     local_238 = &DAT_180eb0670 + (longlong)param_3 * 0x60;
     if (param_4 == 0) {
       local_248 = 4;
       local_240 = local_238;
-      FUN_1800014e1(param_1,param_2,param_5,param_6);
+      image_filter_horizontal_8_packed(param_1,param_2,param_5,param_6);
     }
     else {
       local_240._0_4_ = 0x10;
       local_248 = 9;
-      FUN_180001030(param_1 - param_2 * 2,local_228,param_2,1);
+      image_filter_horizontal_8_strided(param_1 - param_2 * 2,local_228,param_2,1);
       local_230 = &DAT_180eb0670 + (longlong)param_4 * 0x60;
       local_238 = (undefined *)CONCAT44(local_238._4_4_,param_6);
       local_240 = (undefined *)CONCAT44(local_240._4_4_,4);
       local_248 = 8;
-      FUN_1800012e2(local_208,param_5,param_6,0x10);
+      image_filter_vertical_8(local_208,param_5,param_6,0x10);
     }
   }
   return;
@@ -9491,26 +9491,26 @@ void FUN_18077add0(longlong param_1,undefined8 param_2,int param_3,int param_4,u
   local_28 = DAT_180cfa388 ^ (ulonglong)auStack_158;
   if (param_3 == 0) {
     if (param_4 == 0) {
-      FUN_18001cd0f(param_1,param_2,param_5,param_6);
+      copy_row32_strided(param_1,param_2,param_5,param_6);
     }
     else {
       local_138 = 4;
       local_130 = param_4;
-      FUN_18000236b(param_1 - (int)param_2 * 2);
+      simd_color_transform_5tap(param_1 - (int)param_2 * 2);
     }
   }
   else {
     local_130 = param_3;
     if (param_4 == 0) {
       local_138 = 4;
-      FUN_180001d30(param_1,param_2,param_5,param_6);
+      simd_color_transform_3tap_8out(param_1,param_2,param_5,param_6);
     }
     else {
       local_138 = 9;
-      FUN_180001d30(param_1 - (int)param_2 * 2,param_2,local_128,8);
+      simd_color_transform_3tap_8out(param_1 - (int)param_2 * 2,param_2,local_128,8);
       local_138 = 4;
       local_130 = param_4;
-      FUN_18000236b(local_128,8,param_5,param_6);
+      simd_color_transform_5tap(local_128,8,param_5,param_6);
     }
   }
   return;
@@ -9540,24 +9540,24 @@ void FUN_18077aec0(longlong param_1,int param_2,int param_3,int param_4,undefine
   if (param_3 == 0) {
     local_240 = &DAT_180eb0670 + (longlong)param_4 * 0x60;
     local_248 = 8;
-    FUN_180001787(param_1 - param_2 * 2,param_2,param_5,param_6);
+    simd_pixel_blend_6tap(param_1 - param_2 * 2,param_2,param_5,param_6);
   }
   else {
     local_238 = &DAT_180eb0670 + (longlong)param_3 * 0x60;
     if (param_4 == 0) {
       local_248 = 8;
       local_240 = local_238;
-      FUN_1800014e1(param_1,param_2,param_5,param_6);
+      image_filter_horizontal_8_packed(param_1,param_2,param_5,param_6);
     }
     else {
       local_240._0_4_ = 0x10;
       local_248 = 0xd;
-      FUN_180001030(param_1 - param_2 * 2,local_228,param_2,1);
+      image_filter_horizontal_8_strided(param_1 - param_2 * 2,local_228,param_2,1);
       local_230 = &DAT_180eb0670 + (longlong)param_4 * 0x60;
       local_238 = (undefined *)CONCAT44(local_238._4_4_,param_6);
       local_240 = (undefined *)CONCAT44(local_240._4_4_,8);
       local_248 = 8;
-      FUN_1800012e2(local_208,param_5,param_6,0x10);
+      image_filter_vertical_8(local_208,param_5,param_6,0x10);
     }
   }
   return;
@@ -9583,26 +9583,26 @@ void FUN_18077b000(longlong param_1,undefined8 param_2,int param_3,int param_4,u
   local_28 = DAT_180cfa388 ^ (ulonglong)auStack_158;
   if (param_3 == 0) {
     if (param_4 == 0) {
-      FUN_18001cc90(param_1,param_2,param_5,param_6);
+      copy_small_block_strided(param_1,param_2,param_5,param_6);
     }
     else {
       local_138 = 8;
       local_130 = param_4;
-      FUN_18000236b(param_1 - (int)param_2 * 2);
+      simd_color_transform_5tap(param_1 - (int)param_2 * 2);
     }
   }
   else {
     local_130 = param_3;
     if (param_4 == 0) {
       local_138 = 8;
-      FUN_180001d30(param_1,param_2,param_5,param_6);
+      simd_color_transform_3tap_8out(param_1,param_2,param_5,param_6);
     }
     else {
       local_138 = 0xd;
-      FUN_180001d30(param_1 - (int)param_2 * 2,param_2,local_128,8);
+      simd_color_transform_3tap_8out(param_1 - (int)param_2 * 2,param_2,local_128,8);
       local_138 = 8;
       local_130 = param_4;
-      FUN_18000236b(local_128,8,param_5,param_6);
+      simd_color_transform_5tap(local_128,8,param_5,param_6);
     }
   }
   return;
@@ -9626,7 +9626,7 @@ void FUN_18077b0f0(longlong param_1,undefined8 param_2,longlong param_3,undefine
       uVar1 = (ulonglong)(in_stack_00000048 >> 4);
       in_stack_00000048 = in_stack_00000048 + (in_stack_00000048 >> 4) * -0x10;
       do {
-        FUN_18001f1ba(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
+        scale_8tap_blend_16px_v(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
         param_1 = param_1 + 0x10;
         param_3 = param_3 + 0x10;
         uVar1 = uVar1 - 1;
@@ -9636,7 +9636,7 @@ void FUN_18077b0f0(longlong param_1,undefined8 param_2,longlong param_3,undefine
       uVar1 = (ulonglong)(in_stack_00000048 >> 3);
       in_stack_00000048 = in_stack_00000048 + (in_stack_00000048 >> 3) * -8;
       do {
-        FUN_18001f0f5(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
+        scale_2tap_blend_8px_row(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
         param_1 = param_1 + 8;
         param_3 = param_3 + 8;
         uVar1 = uVar1 - 1;
@@ -9646,7 +9646,7 @@ void FUN_18077b0f0(longlong param_1,undefined8 param_2,longlong param_3,undefine
       param_1 = param_1 - param_3;
       uVar1 = (ulonglong)(in_stack_00000048 >> 2);
       do {
-        FUN_18001f048(param_1 + param_3,param_2,param_3,param_4,in_stack_00000050,param_5);
+        scale_2tap_blend_4px(param_1 + param_3,param_2,param_3,param_4,in_stack_00000050,param_5);
         param_3 = param_3 + 4;
         uVar1 = uVar1 - 1;
       } while (uVar1 != 0);
@@ -9657,7 +9657,7 @@ void FUN_18077b0f0(longlong param_1,undefined8 param_2,longlong param_3,undefine
       uVar1 = (ulonglong)(in_stack_00000048 >> 4);
       in_stack_00000048 = in_stack_00000048 + (in_stack_00000048 >> 4) * -0x10;
       do {
-        FUN_18001e66c(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
+        scale_8byte_8tap_blend_dual(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
         param_1 = param_1 + 0x10;
         param_3 = param_3 + 0x10;
         uVar1 = uVar1 - 1;
@@ -9667,7 +9667,7 @@ void FUN_18077b0f0(longlong param_1,undefined8 param_2,longlong param_3,undefine
       uVar1 = (ulonglong)(in_stack_00000048 >> 3);
       in_stack_00000048 = in_stack_00000048 + (in_stack_00000048 >> 3) * -8;
       do {
-        FUN_18001e455(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
+        scale_8byte_8tap_blend(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
         param_1 = param_1 + 8;
         param_3 = param_3 + 8;
         uVar1 = uVar1 - 1;
@@ -9676,7 +9676,7 @@ void FUN_18077b0f0(longlong param_1,undefined8 param_2,longlong param_3,undefine
     if (3 < (int)in_stack_00000048) {
       uVar1 = (ulonglong)(in_stack_00000048 >> 2);
       do {
-        FUN_18001e299(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
+        scale_bgra_8tap_blend(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
         param_1 = param_1 + 4;
         param_3 = param_3 + 4;
         uVar1 = uVar1 - 1;
@@ -9763,7 +9763,7 @@ void FUN_18077b490(longlong param_1,longlong param_2,longlong param_3,undefined8
       uVar1 = (ulonglong)(param_9 >> 4);
       param_9 = param_9 + (param_9 >> 4) * -0x10;
       do {
-        FUN_18001ed22(param_1,param_2,param_3,param_4,param_10,param_7);
+        scale_8tap_blend_16px(param_1,param_2,param_3,param_4,param_10,param_7);
         param_1 = param_1 + 0x10;
         param_3 = param_3 + 0x10;
         uVar1 = uVar1 - 1;
@@ -9773,7 +9773,7 @@ void FUN_18077b490(longlong param_1,longlong param_2,longlong param_3,undefined8
       uVar1 = (ulonglong)(param_9 >> 3);
       param_9 = param_9 + (param_9 >> 3) * -8;
       do {
-        FUN_18001ec61(param_1,param_2,param_3,param_4,param_10,param_7);
+        scale_2tap_blend_8px(param_1,param_2,param_3,param_4,param_10,param_7);
         param_1 = param_1 + 8;
         param_3 = param_3 + 8;
         uVar1 = uVar1 - 1;
@@ -9783,7 +9783,7 @@ void FUN_18077b490(longlong param_1,longlong param_2,longlong param_3,undefined8
       param_1 = param_1 - param_3;
       uVar1 = (ulonglong)(param_9 >> 2);
       do {
-        FUN_18001ebb8(param_1 + param_3,param_2,param_3,param_4,param_10,param_7);
+        scale_bgra_2tap_blend(param_1 + param_3,param_2,param_3,param_4,param_10,param_7);
         param_3 = param_3 + 4;
         uVar1 = uVar1 - 1;
       } while (uVar1 != 0);
@@ -9796,7 +9796,7 @@ void FUN_18077b490(longlong param_1,longlong param_2,longlong param_3,undefined8
       param_9 = param_9 + (param_9 >> 4) * -0x10;
       param_1 = param_1 + uVar1 * 0x10;
       do {
-        FUN_18001d8f1(lVar2,param_2,param_3,param_4,param_10,param_7);
+        blur_vertical_8tap_blend_16(lVar2,param_2,param_3,param_4,param_10,param_7);
         lVar2 = lVar2 + 0x10;
         param_3 = param_3 + 0x10;
         uVar1 = uVar1 - 1;
@@ -9808,7 +9808,7 @@ void FUN_18077b490(longlong param_1,longlong param_2,longlong param_3,undefined8
       param_1 = param_1 + uVar1 * 8;
       param_9 = param_9 + (param_9 >> 3) * -8;
       do {
-        FUN_18001d6f1(lVar2,param_2,param_3,param_4,param_10,param_7);
+        blur_vertical_8tap_blend_8(lVar2,param_2,param_3,param_4,param_10,param_7);
         lVar2 = lVar2 + 8;
         param_3 = param_3 + 8;
         uVar1 = uVar1 - 1;
@@ -9818,7 +9818,7 @@ void FUN_18077b490(longlong param_1,longlong param_2,longlong param_3,undefined8
       param_1 = param_1 + param_2 * -3;
       uVar1 = (ulonglong)(param_9 >> 2);
       do {
-        FUN_18001d54c(param_1,param_2,param_3,param_4,param_10,param_7);
+        convolve_8tap_bgra_blend(param_1,param_2,param_3,param_4,param_10,param_7);
         param_1 = param_1 + 4;
         param_3 = param_3 + 4;
         uVar1 = uVar1 - 1;
@@ -9846,7 +9846,7 @@ void FUN_18077b700(longlong param_1,undefined8 param_2,longlong param_3,undefine
       uVar1 = (ulonglong)(in_stack_00000048 >> 4);
       in_stack_00000048 = in_stack_00000048 + (in_stack_00000048 >> 4) * -0x10;
       do {
-        FUN_18001ef6a(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
+        scale_8tap_store_16px(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
         param_1 = param_1 + 0x10;
         param_3 = param_3 + 0x10;
         uVar1 = uVar1 - 1;
@@ -9856,7 +9856,7 @@ void FUN_18077b700(longlong param_1,undefined8 param_2,longlong param_3,undefine
       uVar1 = (ulonglong)(in_stack_00000048 >> 3);
       in_stack_00000048 = in_stack_00000048 + (in_stack_00000048 >> 3) * -8;
       do {
-        FUN_18001eead(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
+        scale_2tap_store_8px(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
         param_1 = param_1 + 8;
         param_3 = param_3 + 8;
         uVar1 = uVar1 - 1;
@@ -9866,7 +9866,7 @@ void FUN_18077b700(longlong param_1,undefined8 param_2,longlong param_3,undefine
       param_1 = param_1 - param_3;
       uVar1 = (ulonglong)(in_stack_00000048 >> 2);
       do {
-        FUN_18001ee08(param_1 + param_3,param_2,param_3,param_4,in_stack_00000050,param_5);
+        scale_2tap_store_4px(param_1 + param_3,param_2,param_3,param_4,in_stack_00000050,param_5);
         param_3 = param_3 + 4;
         uVar1 = uVar1 - 1;
       } while (uVar1 != 0);
@@ -9877,7 +9877,7 @@ void FUN_18077b700(longlong param_1,undefined8 param_2,longlong param_3,undefine
       uVar1 = (ulonglong)(in_stack_00000048 >> 4);
       in_stack_00000048 = in_stack_00000048 + (in_stack_00000048 >> 4) * -0x10;
       do {
-        FUN_18001df9c(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
+        blur_horizontal_8tap_16(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
         param_1 = param_1 + 0x10;
         param_3 = param_3 + 0x10;
         uVar1 = uVar1 - 1;
@@ -9887,7 +9887,7 @@ void FUN_18077b700(longlong param_1,undefined8 param_2,longlong param_3,undefine
       uVar1 = (ulonglong)(in_stack_00000048 >> 3);
       in_stack_00000048 = in_stack_00000048 + (in_stack_00000048 >> 3) * -8;
       do {
-        FUN_18001dd8d(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
+        blur_horizontal_8tap_8(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
         param_1 = param_1 + 8;
         param_3 = param_3 + 8;
         uVar1 = uVar1 - 1;
@@ -9896,7 +9896,7 @@ void FUN_18077b700(longlong param_1,undefined8 param_2,longlong param_3,undefine
     if (3 < (int)in_stack_00000048) {
       uVar1 = (ulonglong)(in_stack_00000048 >> 2);
       do {
-        FUN_18001dbd9(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
+        blur_horizontal_8tap_4(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
         param_1 = param_1 + 4;
         param_3 = param_3 + 4;
         uVar1 = uVar1 - 1;
@@ -9983,7 +9983,7 @@ void FUN_18077baa0(longlong param_1,longlong param_2,longlong param_3,undefined8
       uVar1 = (ulonglong)(param_9 >> 4);
       param_9 = param_9 + (param_9 >> 4) * -0x10;
       do {
-        FUN_18001eada(param_1,param_2,param_3,param_4,param_10,param_7);
+        scale_16byte_2tap(param_1,param_2,param_3,param_4,param_10,param_7);
         param_1 = param_1 + 0x10;
         param_3 = param_3 + 0x10;
         uVar1 = uVar1 - 1;
@@ -9993,7 +9993,7 @@ void FUN_18077baa0(longlong param_1,longlong param_2,longlong param_3,undefined8
       uVar1 = (ulonglong)(param_9 >> 3);
       param_9 = param_9 + (param_9 >> 3) * -8;
       do {
-        FUN_18001ea21(param_1,param_2,param_3,param_4,param_10,param_7);
+        scale_8byte_2tap(param_1,param_2,param_3,param_4,param_10,param_7);
         param_1 = param_1 + 8;
         param_3 = param_3 + 8;
         uVar1 = uVar1 - 1;
@@ -10003,7 +10003,7 @@ void FUN_18077baa0(longlong param_1,longlong param_2,longlong param_3,undefined8
       param_1 = param_1 - param_3;
       uVar1 = (ulonglong)(param_9 >> 2);
       do {
-        FUN_18001e980(param_1 + param_3,param_2,param_3,param_4,param_10,param_7);
+        scale_bgra_2tap(param_1 + param_3,param_2,param_3,param_4,param_10,param_7);
         param_3 = param_3 + 4;
         uVar1 = uVar1 - 1;
       } while (uVar1 != 0);
@@ -10016,7 +10016,7 @@ void FUN_18077baa0(longlong param_1,longlong param_2,longlong param_3,undefined8
       param_9 = param_9 + (param_9 >> 4) * -0x10;
       param_1 = param_1 + uVar1 * 0x10;
       do {
-        FUN_18001d275(lVar2,param_2,param_3,param_4,param_10,param_7);
+        convolve_8tap_2px_x2(lVar2,param_2,param_3,param_4,param_10,param_7);
         lVar2 = lVar2 + 0x10;
         param_3 = param_3 + 0x10;
         uVar1 = uVar1 - 1;
@@ -10028,7 +10028,7 @@ void FUN_18077baa0(longlong param_1,longlong param_2,longlong param_3,undefined8
       param_1 = param_1 + uVar1 * 8;
       param_9 = param_9 + (param_9 >> 3) * -8;
       do {
-        FUN_18001d07d(lVar2,param_2,param_3,param_4,param_10,param_7);
+        convolve_8tap_2px(lVar2,param_2,param_3,param_4,param_10,param_7);
         lVar2 = lVar2 + 8;
         param_3 = param_3 + 8;
         uVar1 = uVar1 - 1;
@@ -10038,7 +10038,7 @@ void FUN_18077baa0(longlong param_1,longlong param_2,longlong param_3,undefined8
       param_1 = param_1 + param_2 * -3;
       uVar1 = (ulonglong)(param_9 >> 2);
       do {
-        FUN_18001cee0(param_1,param_2,param_3,param_4,param_10,param_7);
+        convolve_8tap_bgra(param_1,param_2,param_3,param_4,param_10,param_7);
         param_1 = param_1 + 4;
         param_3 = param_3 + 4;
         uVar1 = uVar1 - 1;
@@ -11861,7 +11861,7 @@ void FUN_18077cae0(longlong param_1,undefined8 param_2,longlong param_3,undefine
       uVar1 = (ulonglong)(in_stack_00000048 >> 4);
       in_stack_00000048 = in_stack_00000048 + (in_stack_00000048 >> 4) * -0x10;
       do {
-        FUN_180021630(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
+        downscale2x_h_rgba32_blend(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
         param_1 = param_1 + 0x10;
         param_3 = param_3 + 0x10;
         uVar1 = uVar1 - 1;
@@ -11871,7 +11871,7 @@ void FUN_18077cae0(longlong param_1,undefined8 param_2,longlong param_3,undefine
       uVar1 = (ulonglong)(in_stack_00000048 >> 3);
       in_stack_00000048 = in_stack_00000048 + (in_stack_00000048 >> 3) * -8;
       do {
-        FUN_18002157a(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
+        downscale2x_h_rgba16_blend(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
         param_1 = param_1 + 8;
         param_3 = param_3 + 8;
         uVar1 = uVar1 - 1;
@@ -11881,7 +11881,7 @@ void FUN_18077cae0(longlong param_1,undefined8 param_2,longlong param_3,undefine
       param_1 = param_1 - param_3;
       uVar1 = (ulonglong)(in_stack_00000048 >> 2);
       do {
-        FUN_1800214e6(param_1 + param_3,param_2,param_3,param_4,in_stack_00000050,param_5);
+        downscale2x_h_rgba8_blend(param_1 + param_3,param_2,param_3,param_4,in_stack_00000050,param_5);
         param_3 = param_3 + 4;
         uVar1 = uVar1 - 1;
       } while (uVar1 != 0);
@@ -11892,7 +11892,7 @@ void FUN_18077cae0(longlong param_1,undefined8 param_2,longlong param_3,undefine
       uVar1 = (ulonglong)(in_stack_00000048 >> 4);
       in_stack_00000048 = in_stack_00000048 + (in_stack_00000048 >> 4) * -0x10;
       do {
-        FUN_18001f4a0(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
+        maxfilter_4tap_blend_16px(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
         param_1 = param_1 + 0x10;
         param_3 = param_3 + 0x10;
         uVar1 = uVar1 - 1;
@@ -11902,7 +11902,7 @@ void FUN_18077cae0(longlong param_1,undefined8 param_2,longlong param_3,undefine
       uVar1 = (ulonglong)(in_stack_00000048 >> 3);
       in_stack_00000048 = in_stack_00000048 + (in_stack_00000048 >> 3) * -8;
       do {
-        FUN_18001f950(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
+        blur_3tap_bgra_blend(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
         param_1 = param_1 + 8;
         param_3 = param_3 + 8;
         uVar1 = uVar1 - 1;
@@ -11911,7 +11911,7 @@ void FUN_18077cae0(longlong param_1,undefined8 param_2,longlong param_3,undefine
     if (3 < (int)in_stack_00000048) {
       uVar1 = (ulonglong)(in_stack_00000048 >> 2);
       do {
-        FUN_18001fe40(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
+        blur_3tap_rgb_blend(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
         param_1 = param_1 + 4;
         param_3 = param_3 + 4;
         uVar1 = uVar1 - 1;
@@ -11998,7 +11998,7 @@ void FUN_18077ce80(longlong param_1,longlong param_2,longlong param_3,undefined8
       uVar1 = (ulonglong)(param_9 >> 4);
       param_9 = param_9 + (param_9 >> 4) * -0x10;
       do {
-        FUN_180021224(param_1,param_2,param_3,param_4,param_10,param_7);
+        downscale2x_v_rgba32_blend(param_1,param_2,param_3,param_4,param_10,param_7);
         param_1 = param_1 + 0x10;
         param_3 = param_3 + 0x10;
         uVar1 = uVar1 - 1;
@@ -12008,7 +12008,7 @@ void FUN_18077ce80(longlong param_1,longlong param_2,longlong param_3,undefined8
       uVar1 = (ulonglong)(param_9 >> 3);
       param_9 = param_9 + (param_9 >> 3) * -8;
       do {
-        FUN_180021172(param_1,param_2,param_3,param_4,param_10,param_7);
+        downscale2x_v_rgba16_blend(param_1,param_2,param_3,param_4,param_10,param_7);
         param_1 = param_1 + 8;
         param_3 = param_3 + 8;
         uVar1 = uVar1 - 1;
@@ -12018,7 +12018,7 @@ void FUN_18077ce80(longlong param_1,longlong param_2,longlong param_3,undefined8
       param_1 = param_1 - param_3;
       uVar1 = (ulonglong)(param_9 >> 2);
       do {
-        FUN_1800210e2(param_1 + param_3,param_2,param_3,param_4,param_10,param_7);
+        downscale2x_v_rgba8_blend(param_1 + param_3,param_2,param_3,param_4,param_10,param_7);
         param_3 = param_3 + 4;
         uVar1 = uVar1 - 1;
       } while (uVar1 != 0);
@@ -12031,7 +12031,7 @@ void FUN_18077ce80(longlong param_1,longlong param_2,longlong param_3,undefined8
       param_9 = param_9 + (param_9 >> 4) * -0x10;
       param_1 = param_1 + uVar1 * 0x10;
       do {
-        FUN_180020290(lVar2,param_2,param_3,param_4,param_10,param_7);
+        blur_8tap_bgra_blend(lVar2,param_2,param_3,param_4,param_10,param_7);
         lVar2 = lVar2 + 0x10;
         param_3 = param_3 + 0x10;
         uVar1 = uVar1 - 1;
@@ -12043,7 +12043,7 @@ void FUN_18077ce80(longlong param_1,longlong param_2,longlong param_3,undefined8
       param_1 = param_1 + uVar1 * 8;
       param_9 = param_9 + (param_9 >> 3) * -8;
       do {
-        FUN_180020730(lVar2,param_2,param_3,param_4,param_10,param_7);
+        blur_pass_8b_blend(lVar2,param_2,param_3,param_4,param_10,param_7);
         lVar2 = lVar2 + 8;
         param_3 = param_3 + 8;
         uVar1 = uVar1 - 1;
@@ -12053,7 +12053,7 @@ void FUN_18077ce80(longlong param_1,longlong param_2,longlong param_3,undefined8
       param_1 = param_1 + param_2 * -3;
       uVar1 = (ulonglong)(param_9 >> 2);
       do {
-        FUN_180020c50(param_1,param_2,param_3,param_4,param_10,param_7);
+        blur_pass_4b_blend(param_1,param_2,param_3,param_4,param_10,param_7);
         param_1 = param_1 + 4;
         param_3 = param_3 + 4;
         uVar1 = uVar1 - 1;
@@ -12081,7 +12081,7 @@ void FUN_18077d0f0(longlong param_1,undefined8 param_2,longlong param_3,undefine
       uVar1 = (ulonglong)(in_stack_00000048 >> 4);
       in_stack_00000048 = in_stack_00000048 + (in_stack_00000048 >> 4) * -0x10;
       do {
-        FUN_180021426(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
+        downscale2x_h_rgba32(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
         param_1 = param_1 + 0x10;
         param_3 = param_3 + 0x10;
         uVar1 = uVar1 - 1;
@@ -12091,7 +12091,7 @@ void FUN_18077d0f0(longlong param_1,undefined8 param_2,longlong param_3,undefine
       uVar1 = (ulonglong)(in_stack_00000048 >> 3);
       in_stack_00000048 = in_stack_00000048 + (in_stack_00000048 >> 3) * -8;
       do {
-        FUN_180021378(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
+        downscale2x_h_rgba16(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
         param_1 = param_1 + 8;
         param_3 = param_3 + 8;
         uVar1 = uVar1 - 1;
@@ -12101,7 +12101,7 @@ void FUN_18077d0f0(longlong param_1,undefined8 param_2,longlong param_3,undefine
       param_1 = param_1 - param_3;
       uVar1 = (ulonglong)(in_stack_00000048 >> 2);
       do {
-        FUN_1800212ec(param_1 + param_3,param_2,param_3,param_4,in_stack_00000050,param_5);
+        downscale2x_h_rgba8(param_1 + param_3,param_2,param_3,param_4,in_stack_00000050,param_5);
         param_3 = param_3 + 4;
         uVar1 = uVar1 - 1;
       } while (uVar1 != 0);
@@ -12112,7 +12112,7 @@ void FUN_18077d0f0(longlong param_1,undefined8 param_2,longlong param_3,undefine
       uVar1 = (ulonglong)(in_stack_00000048 >> 4);
       in_stack_00000048 = in_stack_00000048 + (in_stack_00000048 >> 4) * -0x10;
       do {
-        FUN_18001f2a0(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
+        maxfilter_4tap_store_16px(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
         param_1 = param_1 + 0x10;
         param_3 = param_3 + 0x10;
         uVar1 = uVar1 - 1;
@@ -12122,7 +12122,7 @@ void FUN_18077d0f0(longlong param_1,undefined8 param_2,longlong param_3,undefine
       uVar1 = (ulonglong)(in_stack_00000048 >> 3);
       in_stack_00000048 = in_stack_00000048 + (in_stack_00000048 >> 3) * -8;
       do {
-        FUN_18001f6a0(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
+        maxfilter_4tap_store_2row(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
         param_1 = param_1 + 8;
         param_3 = param_3 + 8;
         uVar1 = uVar1 - 1;
@@ -12131,7 +12131,7 @@ void FUN_18077d0f0(longlong param_1,undefined8 param_2,longlong param_3,undefine
     if (3 < (int)in_stack_00000048) {
       uVar1 = (ulonglong)(in_stack_00000048 >> 2);
       do {
-        FUN_18001fc20(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
+        blur_3tap_rgb(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
         param_1 = param_1 + 4;
         param_3 = param_3 + 4;
         uVar1 = uVar1 - 1;
@@ -12218,7 +12218,7 @@ void FUN_18077d490(longlong param_1,longlong param_2,longlong param_3,undefined8
       uVar1 = (ulonglong)(param_9 >> 4);
       param_9 = param_9 + (param_9 >> 4) * -0x10;
       do {
-        FUN_180021022(param_1,param_2,param_3,param_4,param_10,param_7);
+        downscale2x_v_rgba32(param_1,param_2,param_3,param_4,param_10,param_7);
         param_1 = param_1 + 0x10;
         param_3 = param_3 + 0x10;
         uVar1 = uVar1 - 1;
@@ -12228,7 +12228,7 @@ void FUN_18077d490(longlong param_1,longlong param_2,longlong param_3,undefined8
       uVar1 = (ulonglong)(param_9 >> 3);
       param_9 = param_9 + (param_9 >> 3) * -8;
       do {
-        FUN_180020f78(param_1,param_2,param_3,param_4,param_10,param_7);
+        downscale2x_v_rgba16(param_1,param_2,param_3,param_4,param_10,param_7);
         param_1 = param_1 + 8;
         param_3 = param_3 + 8;
         uVar1 = uVar1 - 1;
@@ -12238,7 +12238,7 @@ void FUN_18077d490(longlong param_1,longlong param_2,longlong param_3,undefined8
       param_1 = param_1 - param_3;
       uVar1 = (ulonglong)(param_9 >> 2);
       do {
-        FUN_180020ef0(param_1 + param_3,param_2,param_3,param_4,param_10,param_7);
+        downscale2x_v_rgba8(param_1 + param_3,param_2,param_3,param_4,param_10,param_7);
         param_3 = param_3 + 4;
         uVar1 = uVar1 - 1;
       } while (uVar1 != 0);
@@ -12251,7 +12251,7 @@ void FUN_18077d490(longlong param_1,longlong param_2,longlong param_3,undefined8
       param_9 = param_9 + (param_9 >> 4) * -0x10;
       param_1 = param_1 + uVar1 * 0x10;
       do {
-        FUN_180020080(lVar2,param_2,param_3,param_4,param_10,param_7);
+        blur_8tap_bgra(lVar2,param_2,param_3,param_4,param_10,param_7);
         lVar2 = lVar2 + 0x10;
         param_3 = param_3 + 0x10;
         uVar1 = uVar1 - 1;
@@ -12263,7 +12263,7 @@ void FUN_18077d490(longlong param_1,longlong param_2,longlong param_3,undefined8
       param_1 = param_1 + uVar1 * 8;
       param_9 = param_9 + (param_9 >> 3) * -8;
       do {
-        FUN_1800204b0(lVar2,param_2,param_3,param_4,param_10,param_7);
+        blur_pass_8b_overwrite(lVar2,param_2,param_3,param_4,param_10,param_7);
         lVar2 = lVar2 + 8;
         param_3 = param_3 + 8;
         uVar1 = uVar1 - 1;
@@ -12273,7 +12273,7 @@ void FUN_18077d490(longlong param_1,longlong param_2,longlong param_3,undefined8
       param_1 = param_1 + param_2 * -3;
       uVar1 = (ulonglong)(param_9 >> 2);
       do {
-        FUN_1800209d0(param_1,param_2,param_3,param_4,param_10,param_7);
+        blur_pass_4b_overwrite(param_1,param_2,param_3,param_4,param_10,param_7);
         param_1 = param_1 + 4;
         param_3 = param_3 + 4;
         uVar1 = uVar1 - 1;
@@ -12938,7 +12938,7 @@ void FUN_18077dcf0(longlong param_1,undefined8 param_2,longlong param_3,undefine
       uVar1 = (ulonglong)(in_stack_00000048 >> 4);
       in_stack_00000048 = in_stack_00000048 + (in_stack_00000048 >> 4) * -0x10;
       do {
-        FUN_180021426(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
+        downscale2x_h_rgba32(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
         param_1 = param_1 + 0x10;
         param_3 = param_3 + 0x10;
         uVar1 = uVar1 - 1;
@@ -12948,7 +12948,7 @@ void FUN_18077dcf0(longlong param_1,undefined8 param_2,longlong param_3,undefine
       uVar1 = (ulonglong)(in_stack_00000048 >> 3);
       in_stack_00000048 = in_stack_00000048 + (in_stack_00000048 >> 3) * -8;
       do {
-        FUN_180021378(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
+        downscale2x_h_rgba16(param_1,param_2,param_3,param_4,in_stack_00000050,param_5);
         param_1 = param_1 + 8;
         param_3 = param_3 + 8;
         uVar1 = uVar1 - 1;
@@ -12958,7 +12958,7 @@ void FUN_18077dcf0(longlong param_1,undefined8 param_2,longlong param_3,undefine
       param_1 = param_1 - param_3;
       uVar1 = (ulonglong)(in_stack_00000048 >> 2);
       do {
-        FUN_1800212ec(param_1 + param_3,param_2,param_3,param_4,in_stack_00000050,param_5);
+        downscale2x_h_rgba8(param_1 + param_3,param_2,param_3,param_4,in_stack_00000050,param_5);
         param_3 = param_3 + 4;
         uVar1 = uVar1 - 1;
       } while (uVar1 != 0);
@@ -13016,7 +13016,7 @@ void FUN_18077df20(longlong param_1,longlong param_2,longlong param_3,undefined8
       uVar1 = (ulonglong)(param_9 >> 4);
       param_9 = param_9 + (param_9 >> 4) * -0x10;
       do {
-        FUN_180021022(param_1,param_2,param_3,param_4,param_10,param_7);
+        downscale2x_v_rgba32(param_1,param_2,param_3,param_4,param_10,param_7);
         param_1 = param_1 + 0x10;
         param_3 = param_3 + 0x10;
         uVar1 = uVar1 - 1;
@@ -13026,7 +13026,7 @@ void FUN_18077df20(longlong param_1,longlong param_2,longlong param_3,undefined8
       uVar1 = (ulonglong)(param_9 >> 3);
       param_9 = param_9 + (param_9 >> 3) * -8;
       do {
-        FUN_180020f78(param_1,param_2,param_3,param_4,param_10,param_7);
+        downscale2x_v_rgba16(param_1,param_2,param_3,param_4,param_10,param_7);
         param_1 = param_1 + 8;
         param_3 = param_3 + 8;
         uVar1 = uVar1 - 1;
@@ -13036,7 +13036,7 @@ void FUN_18077df20(longlong param_1,longlong param_2,longlong param_3,undefined8
       param_1 = param_1 - param_3;
       uVar1 = (ulonglong)(param_9 >> 2);
       do {
-        FUN_180020ef0(param_1 + param_3,param_2,param_3,param_4,param_10,param_7);
+        downscale2x_v_rgba8(param_1 + param_3,param_2,param_3,param_4,param_10,param_7);
         param_3 = param_3 + 4;
         uVar1 = uVar1 - 1;
       } while (uVar1 != 0);
@@ -13071,7 +13071,7 @@ void FUN_18077df20(longlong param_1,longlong param_2,longlong param_3,undefined8
       param_1 = param_1 + param_2 * -3;
       uVar1 = (ulonglong)(param_9 >> 2);
       do {
-        FUN_1800209d0(param_1,param_2,param_3,param_4,param_10,param_7);
+        blur_pass_4b_overwrite(param_1,param_2,param_3,param_4,param_10,param_7);
         param_1 = param_1 + 4;
         param_3 = param_3 + 4;
         uVar1 = uVar1 - 1;

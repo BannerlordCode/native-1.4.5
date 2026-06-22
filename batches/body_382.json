@@ -1,0 +1,21 @@
+{
+ "batch": 382,
+ "startLine": 1399452,
+ "endLine": 1403297,
+ "funcs": [
+  {
+   "name": "FUN_18078a980",
+   "addr": "0x18078a980",
+   "start": 1399452,
+   "end": 1400070,
+   "lines": 619
+  },
+  {
+   "name": "FUN_18078ae90",
+   "addr": "0x18078ae90",
+   "start": 1400071,
+   "end": 1403297,
+   "lines": 3227
+  }
+ ]
+}

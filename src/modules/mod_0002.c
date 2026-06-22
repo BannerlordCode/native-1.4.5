@@ -2,9 +2,9 @@
 /* 250 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
 #include "../TaleWorlds.Native.h"
 
-/* FUN_18001a59e @ 0x18001a59e */
+/* dc_4x4_add @ 0x18001a59e */
 
-void FUN_18001a59e(undefined4 param_1,undefined4 *param_2,int param_3,undefined4 *param_4,
+void dc_4x4_add(undefined4 param_1,undefined4 *param_2,int param_3,undefined4 *param_4,
                   int param_5)
 
 {
@@ -129,9 +129,9 @@ void FUN_18001a59e(undefined4 param_1,undefined4 *param_2,int param_3,undefined4
 
 
 
-/* FUN_18001a630 @ 0x18001a630 */
+/* multiply_4x4 @ 0x18001a630 */
 
-void FUN_18001a630(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3)
+void multiply_4x4(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3)
 
 {
   undefined8 uVar1;
@@ -174,11 +174,11 @@ void FUN_18001a630(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3)
 
 
 
-/* FUN_18001a682 @ 0x18001a682 */
+/* idct_4x4_add @ 0x18001a682 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18001a682(undefined8 *param_1,undefined8 *param_2,undefined4 *param_3,int param_4)
+void idct_4x4_add(undefined8 *param_1,undefined8 *param_2,undefined4 *param_3,int param_4)
 
 {
   undefined4 uVar1;
@@ -416,11 +416,11 @@ void FUN_18001a682(undefined8 *param_1,undefined8 *param_2,undefined4 *param_3,i
 
 
 
-/* FUN_18001a840 @ 0x18001a840 */
+/* deblock_filter_8 @ 0x18001a840 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18001a840(longlong param_1,int param_2,undefined1 (*param_3) [16],
+void deblock_filter_8(longlong param_1,int param_2,undefined1 (*param_3) [16],
                   undefined1 (*param_4) [16],undefined1 (*param_5) [16],longlong param_6)
 
 {
@@ -951,11 +951,11 @@ void FUN_18001a840(longlong param_1,int param_2,undefined1 (*param_3) [16],
 
 
 
-/* FUN_18001ab27 @ 0x18001ab27 */
+/* deblock_filter_16 @ 0x18001ab27 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18001ab27(undefined1 (*param_1) [16],int param_2,undefined1 (*param_3) [16],
+void deblock_filter_16(undefined1 (*param_1) [16],int param_2,undefined1 (*param_3) [16],
                   undefined1 (*param_4) [16],undefined1 (*param_5) [16])
 
 {
@@ -1617,11 +1617,11 @@ void FUN_18001ab27(undefined1 (*param_1) [16],int param_2,undefined1 (*param_3) 
 
 
 
-/* FUN_18001ae53 @ 0x18001ae53 */
+/* deblock_filter_16wide_dual @ 0x18001ae53 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18001ae53(longlong param_1,int param_2,undefined1 (*param_3) [16],
+void deblock_filter_16wide_dual(longlong param_1,int param_2,undefined1 (*param_3) [16],
                   undefined1 (*param_4) [16],undefined1 (*param_5) [16],longlong param_6)
 
 {
@@ -2315,11 +2315,11 @@ void FUN_18001ae53(longlong param_1,int param_2,undefined1 (*param_3) [16],
 
 
 
-/* FUN_18001b1ed @ 0x18001b1ed */
+/* deblock_filter_8wide_dual @ 0x18001b1ed */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18001b1ed(longlong param_1,int param_2,undefined1 (*param_3) [16],
+void deblock_filter_8wide_dual(longlong param_1,int param_2,undefined1 (*param_3) [16],
                   undefined1 (*param_4) [16],undefined1 (*param_5) [16],longlong param_6)
 
 {
@@ -3502,11 +3502,11 @@ void FUN_18001b1ed(longlong param_1,int param_2,undefined1 (*param_3) [16],
 
 
 
-/* FUN_18001b646 @ 0x18001b646 */
+/* deblock_filter_8wide_single @ 0x18001b646 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18001b646(longlong param_1,int param_2,undefined1 (*param_3) [16],
+void deblock_filter_8wide_single(longlong param_1,int param_2,undefined1 (*param_3) [16],
                   undefined1 (*param_4) [16],undefined1 (*param_5) [16])
 
 {
@@ -5159,11 +5159,11 @@ void FUN_18001b646(longlong param_1,int param_2,undefined1 (*param_3) [16],
 
 
 
-/* FUN_18001bba5 @ 0x18001bba5 */
+/* deblock_luma_edge @ 0x18001bba5 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18001bba5(longlong param_1,int param_2,undefined1 (*param_3) [16],
+void deblock_luma_edge(longlong param_1,int param_2,undefined1 (*param_3) [16],
                   undefined1 (*param_4) [16],undefined1 (*param_5) [16],longlong param_6)
 
 {
@@ -6818,11 +6818,11 @@ void FUN_18001bba5(longlong param_1,int param_2,undefined1 (*param_3) [16],
 
 
 
-/* FUN_18001c10b @ 0x18001c10b */
+/* deblock_edge_p0q0 @ 0x18001c10b */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18001c10b(undefined1 (*param_1) [16],int param_2,undefined1 (*param_3) [16])
+void deblock_edge_p0q0(undefined1 (*param_1) [16],int param_2,undefined1 (*param_3) [16])
 
 {
   undefined1 auVar1 [16];
@@ -6942,11 +6942,11 @@ void FUN_18001c10b(undefined1 (*param_1) [16],int param_2,undefined1 (*param_3) 
 
 
 
-/* FUN_18001c253 @ 0x18001c253 */
+/* deblock_chroma_edge @ 0x18001c253 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18001c253(longlong param_1,int param_2,undefined1 (*param_3) [16])
+void deblock_chroma_edge(longlong param_1,int param_2,undefined1 (*param_3) [16])
 
 {
   undefined4 *puVar1;
@@ -7585,9 +7585,9 @@ void FUN_18001c253(longlong param_1,int param_2,undefined1 (*param_3) [16])
 
 
 
-/* FUN_18001c560 @ 0x18001c560 */
+/* inverse_transform_8point @ 0x18001c560 */
 
-void FUN_18001c560(short *param_1,undefined2 *param_2)
+void inverse_transform_8point(short *param_1,undefined2 *param_2)
 
 {
   short sVar1;
@@ -7705,9 +7705,9 @@ void FUN_18001c560(short *param_1,undefined2 *param_2)
 
 
 
-/* FUN_18001c6d0 @ 0x18001c6d0 */
+/* filter_h_6tap_bgra @ 0x18001c6d0 */
 
-void FUN_18001c6d0(longlong param_1,ulonglong *param_2,int param_3,undefined8 param_4,int param_5,
+void filter_h_6tap_bgra(longlong param_1,ulonglong *param_2,int param_3,undefined8 param_4,int param_5,
                   int param_6,undefined8 *param_7)
 
 {
@@ -7823,9 +7823,9 @@ void FUN_18001c6d0(longlong param_1,ulonglong *param_2,int param_3,undefined8 pa
 
 
 
-/* FUN_18001c78b @ 0x18001c78b */
+/* filter_v_6tap_bgra @ 0x18001c78b */
 
-void FUN_18001c78b(longlong param_1,undefined4 *param_2,int param_3,int param_4,undefined8 param_5,
+void filter_v_6tap_bgra(longlong param_1,undefined4 *param_2,int param_3,int param_4,undefined8 param_5,
                   int param_6,undefined8 param_7,undefined8 *param_8)
 
 {
@@ -7926,9 +7926,9 @@ void FUN_18001c78b(longlong param_1,undefined4 *param_2,int param_3,int param_4,
 
 
 
-/* FUN_18001cb80 @ 0x18001cb80 */
+/* copy_pixel_block_strided @ 0x18001cb80 */
 
-void FUN_18001cb80(undefined8 *param_1,int param_2,undefined8 *param_3,int param_4)
+void copy_pixel_block_strided(undefined8 *param_1,int param_2,undefined8 *param_3,int param_4)
 
 {
   undefined8 *puVar1;
@@ -8027,9 +8027,9 @@ void FUN_18001cb80(undefined8 *param_1,int param_2,undefined8 *param_3,int param
 
 
 
-/* FUN_18001cc90 @ 0x18001cc90 */
+/* copy_small_block_strided @ 0x18001cc90 */
 
-void FUN_18001cc90(undefined8 *param_1,int param_2,undefined8 *param_3,int param_4)
+void copy_small_block_strided(undefined8 *param_1,int param_2,undefined8 *param_3,int param_4)
 
 {
   undefined8 *puVar1;
@@ -8061,9 +8061,9 @@ void FUN_18001cc90(undefined8 *param_1,int param_2,undefined8 *param_3,int param
 
 
 
-/* FUN_18001cd0f @ 0x18001cd0f */
+/* copy_row32_strided @ 0x18001cd0f */
 
-void FUN_18001cd0f(undefined8 *param_1,int param_2,undefined8 *param_3,int param_4)
+void copy_row32_strided(undefined8 *param_1,int param_2,undefined8 *param_3,int param_4)
 
 {
   undefined8 uVar1;
@@ -8085,9 +8085,9 @@ void FUN_18001cd0f(undefined8 *param_1,int param_2,undefined8 *param_3,int param
 
 
 
-/* FUN_18001cee0 @ 0x18001cee0 */
+/* convolve_8tap_bgra @ 0x18001cee0 */
 
-void FUN_18001cee0(undefined4 *param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
+void convolve_8tap_bgra(undefined4 *param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
                   undefined1 (*param_6) [16])
 
 {
@@ -8454,9 +8454,9 @@ void FUN_18001cee0(undefined4 *param_1,int param_2,undefined4 *param_3,int param
 
 
 
-/* FUN_18001d07d @ 0x18001d07d */
+/* convolve_8tap_2px @ 0x18001d07d */
 
-void FUN_18001d07d(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
+void convolve_8tap_2px(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
                   undefined1 (*param_6) [16])
 
 {
@@ -8972,9 +8972,9 @@ void FUN_18001d07d(ulonglong *param_1,int param_2,undefined8 *param_3,int param_
 
 
 
-/* FUN_18001d275 @ 0x18001d275 */
+/* convolve_8tap_2px_x2 @ 0x18001d275 */
 
-void FUN_18001d275(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
+void convolve_8tap_2px_x2(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
                   undefined1 (*param_6) [16])
 
 {
@@ -9988,9 +9988,9 @@ void FUN_18001d275(ulonglong *param_1,int param_2,undefined8 *param_3,int param_
 
 
 
-/* FUN_18001d54c @ 0x18001d54c */
+/* convolve_8tap_bgra_blend @ 0x18001d54c */
 
-void FUN_18001d54c(undefined4 *param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
+void convolve_8tap_bgra_blend(undefined4 *param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
                   undefined1 (*param_6) [16])
 
 {
@@ -10384,9 +10384,9 @@ void FUN_18001d54c(undefined4 *param_1,int param_2,undefined4 *param_3,int param
 
 
 
-/* FUN_18001d6f1 @ 0x18001d6f1 */
+/* blur_vertical_8tap_blend_8 @ 0x18001d6f1 */
 
-void FUN_18001d6f1(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
+void blur_vertical_8tap_blend_8(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
                   undefined1 (*param_6) [16])
 
 {
@@ -10918,9 +10918,9 @@ void FUN_18001d6f1(ulonglong *param_1,int param_2,undefined8 *param_3,int param_
 
 
 
-/* FUN_18001d8f1 @ 0x18001d8f1 */
+/* blur_vertical_8tap_blend_16 @ 0x18001d8f1 */
 
-void FUN_18001d8f1(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
+void blur_vertical_8tap_blend_16(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
                   undefined1 (*param_6) [16])
 
 {
@@ -11956,9 +11956,9 @@ void FUN_18001d8f1(ulonglong *param_1,int param_2,undefined8 *param_3,int param_
 
 
 
-/* FUN_18001dbd9 @ 0x18001dbd9 */
+/* blur_horizontal_8tap_4 @ 0x18001dbd9 */
 
-void FUN_18001dbd9(longlong param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
+void blur_horizontal_8tap_4(longlong param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
                   undefined1 (*param_6) [16])
 
 {
@@ -12330,9 +12330,9 @@ void FUN_18001dbd9(longlong param_1,int param_2,undefined4 *param_3,int param_4,
 
 
 
-/* FUN_18001dd8d @ 0x18001dd8d */
+/* blur_horizontal_8tap_8 @ 0x18001dd8d */
 
-void FUN_18001dd8d(longlong param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
+void blur_horizontal_8tap_8(longlong param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
                   undefined1 (*param_6) [16])
 
 {
@@ -12825,9 +12825,9 @@ void FUN_18001dd8d(longlong param_1,int param_2,undefined8 *param_3,int param_4,
 
 
 
-/* FUN_18001df9c @ 0x18001df9c */
+/* blur_horizontal_8tap_16 @ 0x18001df9c */
 
-void FUN_18001df9c(longlong param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
+void blur_horizontal_8tap_16(longlong param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
                   undefined1 (*param_6) [16])
 
 {
@@ -13801,9 +13801,9 @@ void FUN_18001df9c(longlong param_1,int param_2,undefined8 *param_3,int param_4,
 
 
 
-/* FUN_18001e299 @ 0x18001e299 */
+/* scale_bgra_8tap_blend @ 0x18001e299 */
 
-void FUN_18001e299(longlong param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
+void scale_bgra_8tap_blend(longlong param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
                   undefined1 (*param_6) [16])
 
 {
@@ -14200,9 +14200,9 @@ void FUN_18001e299(longlong param_1,int param_2,undefined4 *param_3,int param_4,
 
 
 
-/* FUN_18001e455 @ 0x18001e455 */
+/* scale_8byte_8tap_blend @ 0x18001e455 */
 
-void FUN_18001e455(longlong param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
+void scale_8byte_8tap_blend(longlong param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
                   undefined1 (*param_6) [16])
 
 {
@@ -14712,9 +14712,9 @@ void FUN_18001e455(longlong param_1,int param_2,undefined8 *param_3,int param_4,
 
 
 
-/* FUN_18001e66c @ 0x18001e66c */
+/* scale_8byte_8tap_blend_dual @ 0x18001e66c */
 
-void FUN_18001e66c(longlong param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
+void scale_8byte_8tap_blend_dual(longlong param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
                   undefined1 (*param_6) [16])
 
 {
@@ -15712,9 +15712,9 @@ void FUN_18001e66c(longlong param_1,int param_2,undefined8 *param_3,int param_4,
 
 
 
-/* FUN_18001e980 @ 0x18001e980 */
+/* scale_bgra_2tap @ 0x18001e980 */
 
-void FUN_18001e980(undefined4 *param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
+void scale_bgra_2tap(undefined4 *param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
                   undefined1 (*param_6) [16])
 
 {
@@ -15818,9 +15818,9 @@ void FUN_18001e980(undefined4 *param_1,int param_2,undefined4 *param_3,int param
 
 
 
-/* FUN_18001ea21 @ 0x18001ea21 */
+/* scale_8byte_2tap @ 0x18001ea21 */
 
-void FUN_18001ea21(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
+void scale_8byte_2tap(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
                   undefined1 (*param_6) [16])
 
 {
@@ -15994,9 +15994,9 @@ void FUN_18001ea21(ulonglong *param_1,int param_2,undefined8 *param_3,int param_
 
 
 
-/* FUN_18001eada @ 0x18001eada */
+/* scale_16byte_2tap @ 0x18001eada */
 
-void FUN_18001eada(undefined1 (*param_1) [16],int param_2,char *param_3,int param_4,int param_5,
+void scale_16byte_2tap(undefined1 (*param_1) [16],int param_2,char *param_3,int param_4,int param_5,
                   undefined1 (*param_6) [16])
 
 {
@@ -16215,9 +16215,9 @@ void FUN_18001eada(undefined1 (*param_1) [16],int param_2,char *param_3,int para
 
 
 
-/* FUN_18001ebb8 @ 0x18001ebb8 */
+/* scale_bgra_2tap_blend @ 0x18001ebb8 */
 
-void FUN_18001ebb8(undefined4 *param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
+void scale_bgra_2tap_blend(undefined4 *param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
                   undefined1 (*param_6) [16])
 
 {
@@ -16348,9 +16348,9 @@ void FUN_18001ebb8(undefined4 *param_1,int param_2,undefined4 *param_3,int param
 
 
 
-/* FUN_18001ec61 @ 0x18001ec61 */
+/* scale_2tap_blend_8px @ 0x18001ec61 */
 
-void FUN_18001ec61(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
+void scale_2tap_blend_8px(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
                   undefined1 (*param_6) [16])
 
 {
@@ -16541,9 +16541,9 @@ void FUN_18001ec61(ulonglong *param_1,int param_2,undefined8 *param_3,int param_
 
 
 
-/* FUN_18001ed22 @ 0x18001ed22 */
+/* scale_8tap_blend_16px @ 0x18001ed22 */
 
-void FUN_18001ed22(undefined1 (*param_1) [16],int param_2,undefined1 *param_3,int param_4,
+void scale_8tap_blend_16px(undefined1 (*param_1) [16],int param_2,undefined1 *param_3,int param_4,
                   int param_5,undefined1 (*param_6) [16])
 
 {
@@ -16794,9 +16794,9 @@ void FUN_18001ed22(undefined1 (*param_1) [16],int param_2,undefined1 *param_3,in
 
 
 
-/* FUN_18001ee08 @ 0x18001ee08 */
+/* scale_2tap_store_4px @ 0x18001ee08 */
 
-void FUN_18001ee08(undefined1 (*param_1) [16],int param_2,undefined4 *param_3,int param_4,
+void scale_2tap_store_4px(undefined1 (*param_1) [16],int param_2,undefined4 *param_3,int param_4,
                   int param_5,undefined1 (*param_6) [16])
 
 {
@@ -16901,9 +16901,9 @@ void FUN_18001ee08(undefined1 (*param_1) [16],int param_2,undefined4 *param_3,in
 
 
 
-/* FUN_18001eead @ 0x18001eead */
+/* scale_2tap_store_8px @ 0x18001eead */
 
-void FUN_18001eead(undefined1 (*param_1) [16],int param_2,undefined8 *param_3,int param_4,
+void scale_2tap_store_8px(undefined1 (*param_1) [16],int param_2,undefined8 *param_3,int param_4,
                   int param_5,undefined1 (*param_6) [16])
 
 {
@@ -17070,9 +17070,9 @@ void FUN_18001eead(undefined1 (*param_1) [16],int param_2,undefined8 *param_3,in
 
 
 
-/* FUN_18001ef6a @ 0x18001ef6a */
+/* scale_8tap_store_16px @ 0x18001ef6a */
 
-void FUN_18001ef6a(undefined1 (*param_1) [16],int param_2,char *param_3,int param_4,int param_5,
+void scale_8tap_store_16px(undefined1 (*param_1) [16],int param_2,char *param_3,int param_4,int param_5,
                   undefined1 (*param_6) [16])
 
 {
@@ -17291,9 +17291,9 @@ void FUN_18001ef6a(undefined1 (*param_1) [16],int param_2,char *param_3,int para
 
 
 
-/* FUN_18001f048 @ 0x18001f048 */
+/* scale_2tap_blend_4px @ 0x18001f048 */
 
-void FUN_18001f048(undefined1 (*param_1) [16],int param_2,undefined4 *param_3,int param_4,
+void scale_2tap_blend_4px(undefined1 (*param_1) [16],int param_2,undefined4 *param_3,int param_4,
                   int param_5,undefined1 (*param_6) [16])
 
 {
@@ -17426,9 +17426,9 @@ void FUN_18001f048(undefined1 (*param_1) [16],int param_2,undefined4 *param_3,in
 
 
 
-/* FUN_18001f0f5 @ 0x18001f0f5 */
+/* scale_2tap_blend_8px_row @ 0x18001f0f5 */
 
-void FUN_18001f0f5(undefined1 (*param_1) [16],int param_2,undefined8 *param_3,int param_4,
+void scale_2tap_blend_8px_row(undefined1 (*param_1) [16],int param_2,undefined8 *param_3,int param_4,
                   int param_5,undefined1 (*param_6) [16])
 
 {
@@ -17612,9 +17612,9 @@ void FUN_18001f0f5(undefined1 (*param_1) [16],int param_2,undefined8 *param_3,in
 
 
 
-/* FUN_18001f1ba @ 0x18001f1ba */
+/* scale_8tap_blend_16px_v @ 0x18001f1ba */
 
-void FUN_18001f1ba(undefined1 (*param_1) [16],int param_2,undefined1 *param_3,int param_4,
+void scale_8tap_blend_16px_v(undefined1 (*param_1) [16],int param_2,undefined1 *param_3,int param_4,
                   int param_5,undefined1 (*param_6) [16])
 
 {
@@ -17865,11 +17865,11 @@ void FUN_18001f1ba(undefined1 (*param_1) [16],int param_2,undefined1 *param_3,in
 
 
 
-/* FUN_18001f2a0 @ 0x18001f2a0 */
+/* maxfilter_4tap_store_16px @ 0x18001f2a0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18001f2a0(longlong param_1,longlong param_2,char *param_3,longlong param_4,int param_5,
+void maxfilter_4tap_store_16px(longlong param_1,longlong param_2,char *param_3,longlong param_4,int param_5,
                   undefined1 (*param_6) [16])
 
 {
@@ -18208,11 +18208,11 @@ void FUN_18001f2a0(longlong param_1,longlong param_2,char *param_3,longlong para
 
 
 
-/* FUN_18001f4a0 @ 0x18001f4a0 */
+/* maxfilter_4tap_blend_16px @ 0x18001f4a0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18001f4a0(longlong param_1,longlong param_2,undefined1 *param_3,longlong param_4,
+void maxfilter_4tap_blend_16px(longlong param_1,longlong param_2,undefined1 *param_3,longlong param_4,
                   int param_5,undefined1 (*param_6) [16])
 
 {
@@ -18582,11 +18582,11 @@ void FUN_18001f4a0(longlong param_1,longlong param_2,undefined1 *param_3,longlon
 
 
 
-/* FUN_18001f6a0 @ 0x18001f6a0 */
+/* maxfilter_4tap_store_2row @ 0x18001f6a0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18001f6a0(longlong param_1,longlong param_2,undefined8 *param_3,longlong param_4,
+void maxfilter_4tap_store_2row(longlong param_1,longlong param_2,undefined8 *param_3,longlong param_4,
                   uint param_5,undefined1 (*param_6) [16])
 
 {
@@ -19123,11 +19123,11 @@ void FUN_18001f6a0(longlong param_1,longlong param_2,undefined8 *param_3,longlon
 
 
 
-/* FUN_18001f950 @ 0x18001f950 */
+/* blur_3tap_bgra_blend @ 0x18001f950 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18001f950(longlong param_1,longlong param_2,undefined8 *param_3,longlong param_4,
+void blur_3tap_bgra_blend(longlong param_1,longlong param_2,undefined8 *param_3,longlong param_4,
                   uint param_5,undefined1 (*param_6) [16])
 
 {
@@ -19706,11 +19706,11 @@ void FUN_18001f950(longlong param_1,longlong param_2,undefined8 *param_3,longlon
 
 
 
-/* FUN_18001fc20 @ 0x18001fc20 */
+/* blur_3tap_rgb @ 0x18001fc20 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18001fc20(longlong param_1,longlong param_2,undefined4 *param_3,longlong param_4,
+void blur_3tap_rgb(longlong param_1,longlong param_2,undefined4 *param_3,longlong param_4,
                   uint param_5,undefined1 (*param_6) [16])
 
 {
@@ -20107,11 +20107,11 @@ void FUN_18001fc20(longlong param_1,longlong param_2,undefined4 *param_3,longlon
 
 
 
-/* FUN_18001fe40 @ 0x18001fe40 */
+/* blur_3tap_rgb_blend @ 0x18001fe40 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18001fe40(longlong param_1,longlong param_2,undefined4 *param_3,longlong param_4,
+void blur_3tap_rgb_blend(longlong param_1,longlong param_2,undefined4 *param_3,longlong param_4,
                   uint param_5,undefined1 (*param_6) [16])
 
 {
@@ -20579,11 +20579,11 @@ void FUN_18001fe40(longlong param_1,longlong param_2,undefined4 *param_3,longlon
 
 
 
-/* FUN_180020080 @ 0x180020080 */
+/* blur_8tap_bgra @ 0x180020080 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180020080(ulonglong *param_1,longlong param_2,undefined8 *param_3,longlong param_4,
+void blur_8tap_bgra(ulonglong *param_1,longlong param_2,undefined8 *param_3,longlong param_4,
                   int param_5,undefined1 (*param_6) [16])
 
 {
@@ -21176,11 +21176,11 @@ void FUN_180020080(ulonglong *param_1,longlong param_2,undefined8 *param_3,longl
 
 
 
-/* FUN_180020290 @ 0x180020290 */
+/* blur_8tap_bgra_blend @ 0x180020290 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180020290(ulonglong *param_1,longlong param_2,undefined8 *param_3,longlong param_4,
+void blur_8tap_bgra_blend(ulonglong *param_1,longlong param_2,undefined8 *param_3,longlong param_4,
                   int param_5,undefined1 (*param_6) [16])
 
 {
@@ -21796,11 +21796,11 @@ void FUN_180020290(ulonglong *param_1,longlong param_2,undefined8 *param_3,longl
 
 
 
-/* FUN_1800204b0 @ 0x1800204b0 */
+/* blur_pass_8b_overwrite @ 0x1800204b0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1800204b0(ulonglong *param_1,longlong param_2,undefined8 *param_3,longlong param_4,
+void blur_pass_8b_overwrite(ulonglong *param_1,longlong param_2,undefined8 *param_3,longlong param_4,
                   int param_5,undefined1 (*param_6) [16])
 
 {
@@ -22734,11 +22734,11 @@ void FUN_1800204b0(ulonglong *param_1,longlong param_2,undefined8 *param_3,longl
 
 
 
-/* FUN_180020730 @ 0x180020730 */
+/* blur_pass_8b_blend @ 0x180020730 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180020730(ulonglong *param_1,longlong param_2,undefined8 *param_3,longlong param_4,
+void blur_pass_8b_blend(ulonglong *param_1,longlong param_2,undefined8 *param_3,longlong param_4,
                   int param_5,undefined1 (*param_6) [16])
 
 {
@@ -23699,11 +23699,11 @@ void FUN_180020730(ulonglong *param_1,longlong param_2,undefined8 *param_3,longl
 
 
 
-/* FUN_1800209d0 @ 0x1800209d0 */
+/* blur_pass_4b_overwrite @ 0x1800209d0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1800209d0(undefined4 *param_1,longlong param_2,undefined4 *param_3,longlong param_4,
+void blur_pass_4b_overwrite(undefined4 *param_1,longlong param_2,undefined4 *param_3,longlong param_4,
                   int param_5,undefined1 (*param_6) [16])
 
 {
@@ -24119,11 +24119,11 @@ void FUN_1800209d0(undefined4 *param_1,longlong param_2,undefined4 *param_3,long
 
 
 
-/* FUN_180020c50 @ 0x180020c50 */
+/* blur_pass_4b_blend @ 0x180020c50 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180020c50(undefined4 *param_1,longlong param_2,undefined4 *param_3,longlong param_4,
+void blur_pass_4b_blend(undefined4 *param_1,longlong param_2,undefined4 *param_3,longlong param_4,
                   int param_5,undefined1 (*param_6) [16])
 
 {
@@ -24598,9 +24598,9 @@ void FUN_180020c50(undefined4 *param_1,longlong param_2,undefined4 *param_3,long
 
 
 
-/* FUN_180020ef0 @ 0x180020ef0 */
+/* downscale2x_v_rgba8 @ 0x180020ef0 */
 
-void FUN_180020ef0(undefined4 *param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
+void downscale2x_v_rgba8(undefined4 *param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
                   undefined1 (*param_6) [16])
 
 {
@@ -24655,9 +24655,9 @@ void FUN_180020ef0(undefined4 *param_1,int param_2,undefined4 *param_3,int param
 
 
 
-/* FUN_180020f78 @ 0x180020f78 */
+/* downscale2x_v_rgba16 @ 0x180020f78 */
 
-void FUN_180020f78(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
+void downscale2x_v_rgba16(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
                   undefined1 (*param_6) [16])
 
 {
@@ -24784,9 +24784,9 @@ void FUN_180020f78(ulonglong *param_1,int param_2,undefined8 *param_3,int param_
 
 
 
-/* FUN_180021022 @ 0x180021022 */
+/* downscale2x_v_rgba32 @ 0x180021022 */
 
-void FUN_180021022(undefined1 (*param_1) [16],int param_2,char *param_3,int param_4,int param_5,
+void downscale2x_v_rgba32(undefined1 (*param_1) [16],int param_2,char *param_3,int param_4,int param_5,
                   undefined1 (*param_6) [16])
 
 {
@@ -24940,9 +24940,9 @@ void FUN_180021022(undefined1 (*param_1) [16],int param_2,char *param_3,int para
 
 
 
-/* FUN_1800210e2 @ 0x1800210e2 */
+/* downscale2x_v_rgba8_blend @ 0x1800210e2 */
 
-void FUN_1800210e2(undefined4 *param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
+void downscale2x_v_rgba8_blend(undefined4 *param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
                   undefined1 (*param_6) [16])
 
 {
@@ -25025,9 +25025,9 @@ void FUN_1800210e2(undefined4 *param_1,int param_2,undefined4 *param_3,int param
 
 
 
-/* FUN_180021172 @ 0x180021172 */
+/* downscale2x_v_rgba16_blend @ 0x180021172 */
 
-void FUN_180021172(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
+void downscale2x_v_rgba16_blend(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
                   undefined1 (*param_6) [16])
 
 {
@@ -25170,9 +25170,9 @@ void FUN_180021172(ulonglong *param_1,int param_2,undefined8 *param_3,int param_
 
 
 
-/* FUN_180021224 @ 0x180021224 */
+/* downscale2x_v_rgba32_blend @ 0x180021224 */
 
-void FUN_180021224(undefined1 (*param_1) [16],int param_2,undefined1 *param_3,int param_4,
+void downscale2x_v_rgba32_blend(undefined1 (*param_1) [16],int param_2,undefined1 *param_3,int param_4,
                   int param_5,undefined1 (*param_6) [16])
 
 {
@@ -25358,9 +25358,9 @@ void FUN_180021224(undefined1 (*param_1) [16],int param_2,undefined1 *param_3,in
 
 
 
-/* FUN_1800212ec @ 0x1800212ec */
+/* downscale2x_h_rgba8 @ 0x1800212ec */
 
-void FUN_1800212ec(undefined1 (*param_1) [16],int param_2,undefined4 *param_3,int param_4,
+void downscale2x_h_rgba8(undefined1 (*param_1) [16],int param_2,undefined4 *param_3,int param_4,
                   int param_5,undefined1 (*param_6) [16])
 
 {
@@ -25442,9 +25442,9 @@ void FUN_1800212ec(undefined1 (*param_1) [16],int param_2,undefined4 *param_3,in
 
 
 
-/* FUN_180021378 @ 0x180021378 */
+/* downscale2x_h_rgba16 @ 0x180021378 */
 
-void FUN_180021378(undefined1 (*param_1) [16],int param_2,undefined8 *param_3,int param_4,
+void downscale2x_h_rgba16(undefined1 (*param_1) [16],int param_2,undefined8 *param_3,int param_4,
                   int param_5,undefined1 (*param_6) [16])
 
 {
@@ -25564,9 +25564,9 @@ void FUN_180021378(undefined1 (*param_1) [16],int param_2,undefined8 *param_3,in
 
 
 
-/* FUN_180021426 @ 0x180021426 */
+/* downscale2x_h_rgba32 @ 0x180021426 */
 
-void FUN_180021426(undefined1 (*param_1) [16],int param_2,char *param_3,int param_4,int param_5,
+void downscale2x_h_rgba32(undefined1 (*param_1) [16],int param_2,char *param_3,int param_4,int param_5,
                   undefined1 (*param_6) [16])
 
 {
@@ -25718,9 +25718,9 @@ void FUN_180021426(undefined1 (*param_1) [16],int param_2,char *param_3,int para
 
 
 
-/* FUN_1800214e6 @ 0x1800214e6 */
+/* downscale2x_h_rgba8_blend @ 0x1800214e6 */
 
-void FUN_1800214e6(undefined1 (*param_1) [16],int param_2,undefined4 *param_3,int param_4,
+void downscale2x_h_rgba8_blend(undefined1 (*param_1) [16],int param_2,undefined4 *param_3,int param_4,
                   int param_5,undefined1 (*param_6) [16])
 
 {
@@ -25830,9 +25830,9 @@ void FUN_1800214e6(undefined1 (*param_1) [16],int param_2,undefined4 *param_3,in
 
 
 
-/* FUN_18002157a @ 0x18002157a */
+/* downscale2x_h_rgba16_blend @ 0x18002157a */
 
-void FUN_18002157a(undefined1 (*param_1) [16],int param_2,undefined8 *param_3,int param_4,
+void downscale2x_h_rgba16_blend(undefined1 (*param_1) [16],int param_2,undefined8 *param_3,int param_4,
                   int param_5,undefined1 (*param_6) [16])
 
 {
@@ -25969,9 +25969,9 @@ void FUN_18002157a(undefined1 (*param_1) [16],int param_2,undefined8 *param_3,in
 
 
 
-/* FUN_180021630 @ 0x180021630 */
+/* downscale2x_h_rgba32_blend @ 0x180021630 */
 
-void FUN_180021630(undefined1 (*param_1) [16],int param_2,undefined1 *param_3,int param_4,
+void downscale2x_h_rgba32_blend(undefined1 (*param_1) [16],int param_2,undefined1 *param_3,int param_4,
                   int param_5,undefined1 (*param_6) [16])
 
 {
@@ -26155,9 +26155,9 @@ void FUN_180021630(undefined1 (*param_1) [16],int param_2,undefined1 *param_3,in
 
 
 
-/* FUN_180021700 @ 0x180021700 */
+/* sum_squared_diff_rgba8 @ 0x180021700 */
 
-int FUN_180021700(undefined4 *param_1,longlong param_2,int param_3,int param_4,undefined4 *param_5,
+int sum_squared_diff_rgba8(undefined4 *param_1,longlong param_2,int param_3,int param_4,undefined4 *param_5,
                  longlong param_6,int param_7,int *param_8)
 
 {
@@ -27076,11 +27076,11 @@ int FUN_180021700(undefined4 *param_1,longlong param_2,int param_3,int param_4,u
 
 
 
-/* FUN_180021d70 @ 0x180021d70 */
+/* sum_squared_diff_rgba16 @ 0x180021d70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int FUN_180021d70(ulonglong *param_1,longlong param_2,int param_3,int param_4,ulonglong *param_5,
+int sum_squared_diff_rgba16(ulonglong *param_1,longlong param_2,int param_3,int param_4,ulonglong *param_5,
                  longlong param_6,int param_7,int *param_8)
 
 {
@@ -30545,11 +30545,11 @@ int FUN_180021d70(ulonglong *param_1,longlong param_2,int param_3,int param_4,ul
 
 
 
-/* FUN_180022810 @ 0x180022810 */
+/* block_match_ssd_subpel @ 0x180022810 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int FUN_180022810(undefined1 (*param_1) [16],longlong param_2,int param_3,int param_4,
+int block_match_ssd_subpel(undefined1 (*param_1) [16],longlong param_2,int param_3,int param_4,
                  undefined1 (*param_5) [16],longlong param_6,int param_7,int *param_8)
 
 {
@@ -33273,9 +33273,9 @@ int FUN_180022810(undefined1 (*param_1) [16],longlong param_2,int param_3,int pa
 
 
 
-/* FUN_1800232d0 @ 0x1800232d0 */
+/* compute_block_sad_ssd_32 @ 0x1800232d0 */
 
-int FUN_1800232d0(undefined4 *param_1,longlong param_2,int param_3,int param_4,undefined4 *param_5,
+int compute_block_sad_ssd_32(undefined4 *param_1,longlong param_2,int param_3,int param_4,undefined4 *param_5,
                  longlong param_6,int param_7,int *param_8)
 
 {
@@ -34142,11 +34142,11 @@ int FUN_1800232d0(undefined4 *param_1,longlong param_2,int param_3,int param_4,u
 
 
 
-/* FUN_1800238c0 @ 0x1800238c0 */
+/* compute_block_sad_ssd_64 @ 0x1800238c0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int FUN_1800238c0(ulonglong *param_1,longlong param_2,int param_3,int param_4,ulonglong *param_5,
+int compute_block_sad_ssd_64(ulonglong *param_1,longlong param_2,int param_3,int param_4,ulonglong *param_5,
                  longlong param_6,int param_7,int *param_8)
 
 {
@@ -37158,11 +37158,11 @@ int FUN_1800238c0(ulonglong *param_1,longlong param_2,int param_3,int param_4,ul
 
 
 
-/* FUN_180024290 @ 0x180024290 */
+/* compute_block_ssd @ 0x180024290 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int FUN_180024290(undefined1 (*param_1) [16],longlong param_2,int param_3,int param_4,
+int compute_block_ssd(undefined1 (*param_1) [16],longlong param_2,int param_3,int param_4,
                  undefined1 (*param_5) [16],longlong param_6,int param_7,int *param_8)
 
 {
@@ -39517,9 +39517,9 @@ int FUN_180024290(undefined1 (*param_1) [16],longlong param_2,int param_3,int pa
 
 
 
-/* FUN_180024c40 @ 0x180024c40 */
+/* compute_block_ssd_mc @ 0x180024c40 */
 
-int FUN_180024c40(undefined4 *param_1,longlong param_2,int param_3,int param_4,undefined4 *param_5,
+int compute_block_ssd_mc(undefined4 *param_1,longlong param_2,int param_3,int param_4,undefined4 *param_5,
                  longlong param_6,undefined8 *param_7,longlong param_8,int param_9,int *param_10)
 
 {
@@ -40568,11 +40568,11 @@ int FUN_180024c40(undefined4 *param_1,longlong param_2,int param_3,int param_4,u
 
 
 
-/* FUN_180025360 @ 0x180025360 */
+/* block_match_ssd_cost @ 0x180025360 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int FUN_180025360(ulonglong *param_1,longlong param_2,int param_3,int param_4,ulonglong *param_5,
+int block_match_ssd_cost(ulonglong *param_1,longlong param_2,int param_3,int param_4,ulonglong *param_5,
                  longlong param_6,undefined1 *param_7,longlong param_8,int param_9,int *param_10)
 
 {

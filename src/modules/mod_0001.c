@@ -13,12 +13,12 @@ void FUN_180001000(void)
 
 
 
-/* FUN_180001030 @ 0x180001030 */
+/* image_filter_horizontal_8_strided @ 0x180001030 */
 
 /* WARNING: Removing unreachable block (ram,0x000180001080) */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180001030(longlong param_1,undefined1 (*param_2) [16],int param_3,undefined8 param_4,
+void image_filter_horizontal_8_strided(longlong param_1,undefined1 (*param_2) [16],int param_3,undefined8 param_4,
                   int param_5,int param_6,short *param_7)
 
 {
@@ -421,13 +421,13 @@ void FUN_180001030(longlong param_1,undefined1 (*param_2) [16],int param_3,undef
 
 
 
-/* FUN_18000113a @ 0x18000113a */
+/* image_filter_horizontal_16_strided @ 0x18000113a */
 
 /* WARNING: Removing unreachable block (ram,0x000180001198) */
 /* WARNING: Removing unreachable block (ram,0x00018000118a) */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18000113a(longlong param_1,undefined1 (*param_2) [16],int param_3,undefined8 param_4,
+void image_filter_horizontal_16_strided(longlong param_1,undefined1 (*param_2) [16],int param_3,undefined8 param_4,
                   int param_5,int param_6,short *param_7)
 
 {
@@ -1194,11 +1194,11 @@ void FUN_18000113a(longlong param_1,undefined1 (*param_2) [16],int param_3,undef
 
 
 
-/* FUN_1800012e2 @ 0x1800012e2 */
+/* image_filter_vertical_8 @ 0x1800012e2 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1800012e2(longlong param_1,undefined8 *param_2,int param_3,int param_4,undefined8 param_5,
+void image_filter_vertical_8(longlong param_1,undefined8 *param_2,int param_3,int param_4,undefined8 param_5,
                   int param_6,undefined8 param_7,short *param_8)
 
 {
@@ -1323,12 +1323,12 @@ void FUN_1800012e2(longlong param_1,undefined8 *param_2,int param_3,int param_4,
 
 
 
-/* FUN_1800013b1 @ 0x1800013b1 */
+/* image_filter_vertical_16 @ 0x1800013b1 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 undefined8
-FUN_1800013b1(longlong param_1,char *param_2,int param_3,int param_4,undefined8 param_5,int param_6,
+image_filter_vertical_16(longlong param_1,char *param_2,int param_3,int param_4,undefined8 param_5,int param_6,
              undefined8 param_7,short *param_8)
 
 {
@@ -1532,12 +1532,12 @@ FUN_1800013b1(longlong param_1,char *param_2,int param_3,int param_4,undefined8 
 
 
 
-/* FUN_1800014e1 @ 0x1800014e1 */
+/* image_filter_horizontal_8_packed @ 0x1800014e1 */
 
 /* WARNING: Removing unreachable block (ram,0x000180001531) */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1800014e1(longlong param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
+void image_filter_horizontal_8_packed(longlong param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
                   short *param_6)
 
 {
@@ -1918,13 +1918,13 @@ void FUN_1800014e1(longlong param_1,int param_2,undefined8 *param_3,int param_4,
 
 
 
-/* FUN_1800015e7 @ 0x1800015e7 */
+/* image_filter_horizontal_16_packed @ 0x1800015e7 */
 
 /* WARNING: Removing unreachable block (ram,0x000180001645) */
 /* WARNING: Removing unreachable block (ram,0x000180001637) */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1800015e7(longlong param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
+void image_filter_horizontal_16_packed(longlong param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
                   short *param_6)
 
 {
@@ -2650,11 +2650,11 @@ void FUN_1800015e7(longlong param_1,int param_2,undefined8 *param_3,int param_4,
 
 
 
-/* FUN_180001787 @ 0x180001787 */
+/* simd_pixel_blend_6tap @ 0x180001787 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180001787(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
+void simd_pixel_blend_6tap(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
                   short *param_6)
 
 {
@@ -3042,9 +3042,9 @@ void FUN_180001787(ulonglong *param_1,int param_2,undefined8 *param_3,int param_
 
 
 
-/* FUN_18000186c @ 0x18000186c */
+/* simd_zero_extend_bytes_to_words @ 0x18000186c */
 
-void FUN_18000186c(ulonglong *param_1,undefined1 (*param_2) [16],int param_3,int param_4,int param_5
+void simd_zero_extend_bytes_to_words(ulonglong *param_1,undefined1 (*param_2) [16],int param_3,int param_4,int param_5
                   )
 
 {
@@ -3158,11 +3158,11 @@ void FUN_18000186c(ulonglong *param_1,undefined1 (*param_2) [16],int param_3,int
 
 
 
-/* FUN_180001d30 @ 0x180001d30 */
+/* simd_color_transform_3tap_8out @ 0x180001d30 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180001d30(longlong param_1,int param_2,longlong param_3,int param_4,int param_5,int param_6
+void simd_color_transform_3tap_8out(longlong param_1,int param_2,longlong param_3,int param_4,int param_5,int param_6
                   )
 
 {
@@ -3376,11 +3376,11 @@ void FUN_180001d30(longlong param_1,int param_2,longlong param_3,int param_4,int
 
 
 
-/* FUN_180001ea9 @ 0x180001ea9 */
+/* simd_color_transform_3tap_2x @ 0x180001ea9 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180001ea9(longlong param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
+void simd_color_transform_3tap_2x(longlong param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
                   int param_6)
 
 {
@@ -3587,11 +3587,11 @@ void FUN_180001ea9(longlong param_1,int param_2,undefined8 *param_3,int param_4,
 
 
 
-/* FUN_180001fda @ 0x180001fda */
+/* simd_color_transform_3tap_4out @ 0x180001fda */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180001fda(longlong param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
+void simd_color_transform_3tap_4out(longlong param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
                   int param_6)
 
 {
@@ -3677,9 +3677,9 @@ void FUN_180001fda(longlong param_1,int param_2,undefined4 *param_3,int param_4,
 
 
 
-/* FUN_18000214a @ 0x18000214a */
+/* simd_color_transform_5tap_2x @ 0x18000214a */
 
-void FUN_18000214a(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
+void simd_color_transform_5tap_2x(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
                   int param_6)
 
 {
@@ -4339,9 +4339,9 @@ void FUN_18000214a(ulonglong *param_1,int param_2,undefined8 *param_3,int param_
 
 
 
-/* FUN_18000236b @ 0x18000236b */
+/* simd_color_transform_5tap @ 0x18000236b */
 
-void FUN_18000236b(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
+void simd_color_transform_5tap(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
                   int param_6)
 
 {
@@ -4694,9 +4694,9 @@ void FUN_18000236b(ulonglong *param_1,int param_2,undefined8 *param_3,int param_
 
 
 
-/* FUN_1800024d9 @ 0x1800024d9 */
+/* simd_color_transform_3tap_4byte @ 0x1800024d9 */
 
-void FUN_1800024d9(undefined4 *param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
+void simd_color_transform_3tap_4byte(undefined4 *param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
                   int param_6)
 
 {
@@ -4829,11 +4829,11 @@ void FUN_1800024d9(undefined4 *param_1,int param_2,undefined4 *param_3,int param
 
 
 
-/* FUN_180004300 @ 0x180004300 */
+/* idct8x8_simd @ 0x180004300 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180004300(undefined1 (*param_1) [16],undefined1 (*param_2) [16],longlong param_3)
+void idct8x8_simd(undefined1 (*param_1) [16],undefined1 (*param_2) [16],longlong param_3)
 
 {
   undefined1 (*pauVar1) [16];
@@ -5720,11 +5720,11 @@ void FUN_180004300(undefined1 (*param_1) [16],undefined1 (*param_2) [16],longlon
 
 
 
-/* FUN_1800049d0 @ 0x1800049d0 */
+/* idct_8x8_add @ 0x1800049d0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1800049d0(undefined1 (*param_1) [16],ulonglong *param_2,longlong param_3)
+void idct_8x8_add(undefined1 (*param_1) [16],ulonglong *param_2,longlong param_3)
 
 {
   ulonglong uVar1;

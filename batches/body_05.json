@@ -1,0 +1,35 @@
+{
+ "batch": 5,
+ "startLine": 12254,
+ "endLine": 14795,
+ "funcs": [
+  {
+   "name": "FUN_18001bba5",
+   "addr": "0x18001bba5",
+   "start": 12254,
+   "end": 13911,
+   "lines": 1658
+  },
+  {
+   "name": "FUN_18001c10b",
+   "addr": "0x18001c10b",
+   "start": 13912,
+   "end": 14034,
+   "lines": 123
+  },
+  {
+   "name": "FUN_18001c253",
+   "addr": "0x18001c253",
+   "start": 14035,
+   "end": 14676,
+   "lines": 642
+  },
+  {
+   "name": "FUN_18001c560",
+   "addr": "0x18001c560",
+   "start": 14677,
+   "end": 14795,
+   "lines": 119
+  }
+ ]
+}

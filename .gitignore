@@ -8,3 +8,4 @@
 # Ghidra project (build artifact, large)
 ghidra_project/
 *.log
+src/subsystems/

@@ -1,0 +1,28 @@
+{
+ "batch": 4,
+ "startLine": 8715,
+ "endLine": 12253,
+ "funcs": [
+  {
+   "name": "FUN_18001ae53",
+   "addr": "0x18001ae53",
+   "start": 8715,
+   "end": 9411,
+   "lines": 697
+  },
+  {
+   "name": "FUN_18001b1ed",
+   "addr": "0x18001b1ed",
+   "start": 9412,
+   "end": 10597,
+   "lines": 1186
+  },
+  {
+   "name": "FUN_18001b646",
+   "addr": "0x18001b646",
+   "start": 10598,
+   "end": 12253,
+   "lines": 1656
+  }
+ ]
+}

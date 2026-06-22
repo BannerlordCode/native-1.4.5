@@ -1,0 +1,28 @@
+{
+ "batch": 245,
+ "startLine": 929265,
+ "endLine": 932675,
+ "funcs": [
+  {
+   "name": "FUN_1804e5230",
+   "addr": "0x1804e5230",
+   "start": 929265,
+   "end": 930402,
+   "lines": 1138
+  },
+  {
+   "name": "FUN_1804e7070",
+   "addr": "0x1804e7070",
+   "start": 930403,
+   "end": 931536,
+   "lines": 1134
+  },
+  {
+   "name": "FUN_1804e8ea0",
+   "addr": "0x1804e8ea0",
+   "start": 931537,
+   "end": 932675,
+   "lines": 1139
+  }
+ ]
+}

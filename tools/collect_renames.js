@@ -41,6 +41,7 @@ function extractProseEntries(text) {
 function extractEntries(text) {
   // Robust: pull each flat entry object {"from":..,"to":..,"confidence":..} regardless of
   // wrapper completeness (handles truncated, pretty-printed, prose-mixed, fenced outputs).
+  // Also captures addr/module for body-reading pass; to may be null.
   const out = [];
   const seen = new Set();
   const objRe = /\{[^{}]*?\}/g;
@@ -49,13 +50,15 @@ function extractEntries(text) {
     const o = m[0];
     const fm = o.match(/"from"\s*:\s*"(FUN_[0-9a-fA-F]+)"/);
     if (!fm) continue;
-    const tm = o.match(/"to"\s*:\s*"([^"]*)"/);
+    const tm = o.match(/"to"\s*:\s*(?:"([^"]*)"|null)/);
     const cm = o.match(/"confidence"\s*:\s*"(high|medium|low)"/i);
     if (!tm || !cm) continue;
     const key = fm[1];
     if (seen.has(key)) continue; // first occurrence per function in this artifact
     seen.add(key);
-    out.push({ from: fm[1], to: tm[1], confidence: cm[1].toLowerCase() });
+    const am = o.match(/"addr"\s*:\s*"(0x[0-9a-fA-F]+)"/);
+    const mm = o.match(/"module"\s*:\s*"([a-z][a-z0-9_]{0,47})"/);
+    out.push({ from: fm[1], to: tm[1] !== undefined ? tm[1] : null, confidence: cm[1].toLowerCase(), addr: am && am[1], module: mm && mm[1] });
   }
   return out;
 }
@@ -85,6 +88,7 @@ function main() {
 
   const map = new Map();      // from -> {to, confidence}
   const toBest = new Map();   // to -> confidence rank
+  const moduleMap = new Map(); // addr -> module
   let stepsParsed = 0, totalEntries = 0;
   const perStep = [];
   for (const [stepId, info] of [...byStep.entries()].sort()) {
@@ -98,7 +102,9 @@ function main() {
     let cnt = 0;
     for (const r of entries) {
       totalEntries++;
-      if (r.to === r.from) continue;
+      // module_map captures ALL entries (incl. to:null) so un-named funcs still get grouped
+      if (r.addr && r.module) moduleMap.set(r.addr, r.module);
+      if (!r.to || r.to === r.from) continue;
       if (!/^FUN_[0-9a-fA-F]+$/.test(r.from)) continue;
       if (!idRe.test(r.to)) continue;
       const conf = (r.confidence || 'low').toLowerCase();
@@ -120,10 +126,14 @@ function main() {
   console.log("\nPer-step parse:");
   console.log(perStep.join("\n"));
   console.log(`\nSteps with JSON: ${stepsParsed}/${byStep.size}, total entries: ${totalEntries}, applied renames: ${map.size}`);
+  console.log(`module_map entries (addr -> module): ${moduleMap.size}`);
 
   // Write merged map
   const report = [...map.entries()].map(([from, v]) => ({ from, to: v.to, confidence: v.confidence }));
   fs.writeFileSync(path.join(SRC, 'rename_map.json'), JSON.stringify(report, null, 2));
+  // Write module map (addr -> module) for subsystem regrouping
+  const modReport = [...moduleMap.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([addr, module]) => ({ addr, module }));
+  fs.writeFileSync(path.join(SRC, 'module_map.json'), JSON.stringify(modReport, null, 2));
   const byConf = { high: 0, medium: 0, low: 0 };
   for (const r of report) byConf[r.confidence] = (byConf[r.confidence] || 0) + 1;
   console.log('By confidence:', byConf);

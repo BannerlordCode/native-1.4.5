@@ -1,0 +1,119 @@
+{
+ "batch": 302,
+ "startLine": 1126847,
+ "endLine": 1129567,
+ "funcs": [
+  {
+   "name": "FUN_1805fb240",
+   "addr": "0x1805fb240",
+   "start": 1126847,
+   "end": 1126881,
+   "lines": 35
+  },
+  {
+   "name": "FUN_1805fb350",
+   "addr": "0x1805fb350",
+   "start": 1126882,
+   "end": 1127001,
+   "lines": 120
+  },
+  {
+   "name": "FUN_1805fb660",
+   "addr": "0x1805fb660",
+   "start": 1127002,
+   "end": 1127045,
+   "lines": 44
+  },
+  {
+   "name": "FUN_1805fb800",
+   "addr": "0x1805fb800",
+   "start": 1127046,
+   "end": 1127128,
+   "lines": 83
+  },
+  {
+   "name": "FUN_1805fbaa0",
+   "addr": "0x1805fbaa0",
+   "start": 1127129,
+   "end": 1127145,
+   "lines": 17
+  },
+  {
+   "name": "FUN_1805fbb20",
+   "addr": "0x1805fbb20",
+   "start": 1127146,
+   "end": 1127215,
+   "lines": 70
+  },
+  {
+   "name": "FUN_1805fbcb0",
+   "addr": "0x1805fbcb0",
+   "start": 1127216,
+   "end": 1127278,
+   "lines": 63
+  },
+  {
+   "name": "FUN_1805fbe90",
+   "addr": "0x1805fbe90",
+   "start": 1127279,
+   "end": 1127405,
+   "lines": 127
+  },
+  {
+   "name": "FUN_1805fc270",
+   "addr": "0x1805fc270",
+   "start": 1127406,
+   "end": 1127489,
+   "lines": 84
+  },
+  {
+   "name": "FUN_1805fc520",
+   "addr": "0x1805fc520",
+   "start": 1127490,
+   "end": 1127997,
+   "lines": 508
+  },
+  {
+   "name": "FUN_1805fd490",
+   "addr": "0x1805fd490",
+   "start": 1127998,
+   "end": 1128024,
+   "lines": 27
+  },
+  {
+   "name": "FUN_1805fd4f0",
+   "addr": "0x1805fd4f0",
+   "start": 1128025,
+   "end": 1128147,
+   "lines": 123
+  },
+  {
+   "name": "FUN_1805fd800",
+   "addr": "0x1805fd800",
+   "start": 1128148,
+   "end": 1128325,
+   "lines": 178
+  },
+  {
+   "name": "FUN_1805fdbb0",
+   "addr": "0x1805fdbb0",
+   "start": 1128326,
+   "end": 1129212,
+   "lines": 887
+  },
+  {
+   "name": "FUN_1805ff470",
+   "addr": "0x1805ff470",
+   "start": 1129213,
+   "end": 1129252,
+   "lines": 40
+  },
+  {
+   "name": "FUN_1805ff4f0",
+   "addr": "0x1805ff4f0",
+   "start": 1129253,
+   "end": 1129567,
+   "lines": 315
+  }
+ ]
+}

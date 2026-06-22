@@ -1,0 +1,84 @@
+{
+ "batch": 231,
+ "startLine": 886540,
+ "endLine": 889093,
+ "funcs": [
+  {
+   "name": "FUN_1804aa660",
+   "addr": "0x1804aa660",
+   "start": 886540,
+   "end": 886670,
+   "lines": 131
+  },
+  {
+   "name": "FUN_1804aa900",
+   "addr": "0x1804aa900",
+   "start": 886671,
+   "end": 886688,
+   "lines": 18
+  },
+  {
+   "name": "FUN_1804aa9a0",
+   "addr": "0x1804aa9a0",
+   "start": 886689,
+   "end": 886702,
+   "lines": 14
+  },
+  {
+   "name": "FUN_1804aaa70",
+   "addr": "0x1804aaa70",
+   "start": 886703,
+   "end": 887558,
+   "lines": 856
+  },
+  {
+   "name": "FUN_1804abaa0",
+   "addr": "0x1804abaa0",
+   "start": 887559,
+   "end": 887590,
+   "lines": 32
+  },
+  {
+   "name": "FUN_1804abb10",
+   "addr": "0x1804abb10",
+   "start": 887591,
+   "end": 887732,
+   "lines": 142
+  },
+  {
+   "name": "FUN_1804abe80",
+   "addr": "0x1804abe80",
+   "start": 887733,
+   "end": 888048,
+   "lines": 316
+  },
+  {
+   "name": "FUN_1804ac510",
+   "addr": "0x1804ac510",
+   "start": 888049,
+   "end": 888085,
+   "lines": 37
+  },
+  {
+   "name": "FUN_1804ac5d0",
+   "addr": "0x1804ac5d0",
+   "start": 888086,
+   "end": 888137,
+   "lines": 52
+  },
+  {
+   "name": "FUN_1804ac770",
+   "addr": "0x1804ac770",
+   "start": 888138,
+   "end": 888556,
+   "lines": 419
+  },
+  {
+   "name": "FUN_1804ad050",
+   "addr": "0x1804ad050",
+   "start": 888557,
+   "end": 889093,
+   "lines": 537
+  }
+ ]
+}

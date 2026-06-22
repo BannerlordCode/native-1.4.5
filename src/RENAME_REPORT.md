@@ -1,12 +1,12 @@
 # Rename Report — TaleWorlds.Native beautification
 
-Applied **2670** evidence-based renames (from 2670 proposed by subagents).
+Applied **2759** evidence-based renames (from 2759 proposed by subagents).
 
 | Confidence | Count |
 |---|---|
-| high | 975 |
-| medium | 1252 |
-| low | 443 |
+| high | 1027 |
+| medium | 1287 |
+| low | 445 |
 
 Renamed functions keep a 1:1 mapping (old `FUN_<hex>` → new name) in `rename_map.json`. 
 Replacements applied as whole-word matches across `src/modules/*.c`, both `TaleWorlds.Native.h` copies, and the monolith `TaleWorlds.Native.c`.
@@ -15,56 +15,56 @@ Replacements applied as whole-word matches across `src/modules/*.c`, both `TaleW
 
 | Original | Beautified | Confidence |
 |----------|-----------|------------|
-| `FUN_18002d550` | `rgl_mesh_register` | high |
-| `FUN_18002e8e0` | `rgl_resource_register` | high |
-| `FUN_180031070` | `rgl_scene_register` | high |
-| `FUN_180032e10` | `rgl_material_register` | high |
-| `FUN_1800335a0` | `rgl_texture_register` | high |
-| `FUN_180034080` | `rgl_shader_register` | high |
-| `FUN_180034110` | `rgl_tableau_view_register` | high |
-| `FUN_1800341a0` | `rgl_view_base_register` | high |
-| `FUN_180034230` | `rgl_view_register` | high |
-| `FUN_1800342c0` | `rgl_entity_component_register` | high |
-| `FUN_180037b80` | `rgl_meta_mesh_register` | high |
-| `FUN_180037cf0` | `rgl_loading_screen_view_register` | high |
-| `FUN_180037d80` | `rgl_beta_indicator_view_register` | high |
-| `FUN_1800386e0` | `rgl_particle_system_instanced_register` | high |
-| `FUN_180039270` | `rgl_entity_register` | high |
-| `FUN_180039300` | `rgl_decal_register` | high |
-| `FUN_180039390` | `rgl_skeleton_register` | high |
-| `FUN_180039420` | `rgl_scene_view_register` | high |
-| `FUN_1800394b0` | `rgl_cloth_simulator_component_register` | high |
-| `FUN_180039540` | `rgl_two_dimension_view_register` | high |
-| `FUN_1800395d0` | `rgl_sound_event_register` | high |
-| `FUN_180039660` | `rgl_native_script_component_register` | high |
-| `FUN_180039700` | `rgl_script_component_register` | high |
-| `FUN_18003bda0` | `rgl_composite_component_register` | high |
-| `FUN_18003dce0` | `rgl_quad_tree_atlas_register` | high |
-| `FUN_18003dd70` | `rgl_light_register` | high |
-| `FUN_18003ef00` | `rgl_gpu_particle_system_register` | high |
-| `FUN_180040590` | `rgl_managed_script_component_register` | high |
-| `FUN_180041110` | `rgl_camera_object_register` | high |
-| `FUN_1800411a0` | `rgl_texture_view_register` | high |
-| `FUN_180041230` | `rgl_thumbnail_creator_view_register` | high |
-| `FUN_1800412c0` | `rgl_video_player_view_register` | high |
-| `FUN_180043b90` | `agent_visuals_register` | high |
-| `FUN_180044f50` | `rgl_reference_counted_object_register` | high |
-| `FUN_180045110` | `ftdn_native_array_register` | high |
-| `FUN_180045210` | `ftdn_native_object_array_register` | high |
-| `FUN_1800452a0` | `ftdn_native_string_register` | high |
-| `FUN_180046530` | `log_system_and_build_info` | high |
-| `FUN_180048bc0` | `profile_write_results` | high |
-| `FUN_18004a080` | `profile_write_scene_benchmark` | high |
-| `FUN_18004cfa0` | `try_get_cache_save_privilege` | high |
-| `FUN_18004d7b0` | `open_rgl_log_file` | high |
-| `FUN_18004f6a0` | `parse_command_line_args` | high |
-| `FUN_180050d40` | `engine_handle_resize_event` | high |
-| `FUN_180077700` | `rgl_post_content_warning` | high |
-| `FUN_180077f00` | `rgl_handle_assertion` | high |
-| `FUN_18007ab70` | `rgl_post_warning_line` | high |
-| `FUN_18007ac70` | `rgl_post_success_line` | high |
-| `FUN_18007ad70` | `rgl_post_message_line` | high |
-| `FUN_1800806c0` | `render_warn_terrain_texture_missing_flag` | high |
+| `FUN_180001030` | `image_filter_horizontal_8_strided` | high |
+| `FUN_18000113a` | `image_filter_horizontal_16_strided` | high |
+| `FUN_1800012e2` | `image_filter_vertical_8` | high |
+| `FUN_1800013b1` | `image_filter_vertical_16` | high |
+| `FUN_1800014e1` | `image_filter_horizontal_8_packed` | high |
+| `FUN_1800015e7` | `image_filter_horizontal_16_packed` | high |
+| `FUN_180004300` | `idct8x8_simd` | high |
+| `FUN_1800049d0` | `idct_8x8_add` | high |
+| `FUN_18001a630` | `multiply_4x4` | high |
+| `FUN_18001a682` | `idct_4x4_add` | high |
+| `FUN_18001a840` | `deblock_filter_8` | high |
+| `FUN_18001ab27` | `deblock_filter_16` | high |
+| `FUN_18001ae53` | `deblock_filter_16wide_dual` | high |
+| `FUN_18001b1ed` | `deblock_filter_8wide_dual` | high |
+| `FUN_18001b646` | `deblock_filter_8wide_single` | high |
+| `FUN_18001bba5` | `deblock_luma_edge` | high |
+| `FUN_18001cee0` | `convolve_8tap_bgra` | high |
+| `FUN_18001d275` | `convolve_8tap_2px_x2` | high |
+| `FUN_18001d54c` | `convolve_8tap_bgra_blend` | high |
+| `FUN_18001d6f1` | `blur_vertical_8tap_blend_8` | high |
+| `FUN_18001d8f1` | `blur_vertical_8tap_blend_16` | high |
+| `FUN_18001dd8d` | `blur_horizontal_8tap_8` | high |
+| `FUN_18001df9c` | `blur_horizontal_8tap_16` | high |
+| `FUN_18001e299` | `scale_bgra_8tap_blend` | high |
+| `FUN_18001e455` | `scale_8byte_8tap_blend` | high |
+| `FUN_18001e66c` | `scale_8byte_8tap_blend_dual` | high |
+| `FUN_18001e980` | `scale_bgra_2tap` | high |
+| `FUN_18001ea21` | `scale_8byte_2tap` | high |
+| `FUN_18001eada` | `scale_16byte_2tap` | high |
+| `FUN_18001ebb8` | `scale_bgra_2tap_blend` | high |
+| `FUN_18001f950` | `blur_3tap_bgra_blend` | high |
+| `FUN_18001fc20` | `blur_3tap_rgb` | high |
+| `FUN_18001fe40` | `blur_3tap_rgb_blend` | high |
+| `FUN_180020080` | `blur_8tap_bgra` | high |
+| `FUN_180020290` | `blur_8tap_bgra_blend` | high |
+| `FUN_1800204b0` | `blur_pass_8b_overwrite` | high |
+| `FUN_180020730` | `blur_pass_8b_blend` | high |
+| `FUN_1800209d0` | `blur_pass_4b_overwrite` | high |
+| `FUN_180020c50` | `blur_pass_4b_blend` | high |
+| `FUN_180020ef0` | `downscale2x_v_rgba8` | high |
+| `FUN_180020f78` | `downscale2x_v_rgba16` | high |
+| `FUN_180021022` | `downscale2x_v_rgba32` | high |
+| `FUN_1800210e2` | `downscale2x_v_rgba8_blend` | high |
+| `FUN_180021172` | `downscale2x_v_rgba16_blend` | high |
+| `FUN_180021224` | `downscale2x_v_rgba32_blend` | high |
+| `FUN_180021700` | `sum_squared_diff_rgba8` | high |
+| `FUN_180021d70` | `sum_squared_diff_rgba16` | high |
+| `FUN_1800232d0` | `compute_block_sad_ssd_32` | high |
+| `FUN_1800238c0` | `compute_block_sad_ssd_64` | high |
+| `FUN_180024290` | `compute_block_ssd` | high |
 
 ## Naming conventions observed
 - `fmod_*` / `audio_*` — FMOD audio wrappers (buses, channels, events, DSP)

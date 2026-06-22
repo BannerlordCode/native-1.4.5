@@ -1,0 +1,358 @@
+[
+  {
+    "addr": "0x180001030",
+    "module": "image_filter"
+  },
+  {
+    "addr": "0x18000113a",
+    "module": "image_filter"
+  },
+  {
+    "addr": "0x1800012e2",
+    "module": "image_filter"
+  },
+  {
+    "addr": "0x1800013b1",
+    "module": "image_filter"
+  },
+  {
+    "addr": "0x1800014e1",
+    "module": "image_filter"
+  },
+  {
+    "addr": "0x1800015e7",
+    "module": "image_filter"
+  },
+  {
+    "addr": "0x180001787",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18000186c",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x180001d30",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x180001ea9",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x180001fda",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18000214a",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18000236b",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800024d9",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x180004300",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800049d0",
+    "module": "video_codec"
+  },
+  {
+    "addr": "0x18001a59e",
+    "module": "video_codec"
+  },
+  {
+    "addr": "0x18001a630",
+    "module": "video_codec"
+  },
+  {
+    "addr": "0x18001a682",
+    "module": "video_codec"
+  },
+  {
+    "addr": "0x18001a840",
+    "module": "video_deblock"
+  },
+  {
+    "addr": "0x18001ab27",
+    "module": "video_deblock"
+  },
+  {
+    "addr": "0x18001ae53",
+    "module": "video_deblock"
+  },
+  {
+    "addr": "0x18001b1ed",
+    "module": "video_deblock"
+  },
+  {
+    "addr": "0x18001b646",
+    "module": "video_deblock"
+  },
+  {
+    "addr": "0x18001bba5",
+    "module": "video_deblock"
+  },
+  {
+    "addr": "0x18001c10b",
+    "module": "video_deblock"
+  },
+  {
+    "addr": "0x18001c253",
+    "module": "video_deblock"
+  },
+  {
+    "addr": "0x18001c560",
+    "module": "codec_transform"
+  },
+  {
+    "addr": "0x18001c6d0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18001c78b",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18001cb80",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18001cc90",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18001cd0f",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18001cee0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18001d07d",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18001d275",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18001d54c",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18001d6f1",
+    "module": "image_blur"
+  },
+  {
+    "addr": "0x18001d8f1",
+    "module": "image_blur"
+  },
+  {
+    "addr": "0x18001dbd9",
+    "module": "image_blur"
+  },
+  {
+    "addr": "0x18001dd8d",
+    "module": "image_blur"
+  },
+  {
+    "addr": "0x18001df9c",
+    "module": "image_blur"
+  },
+  {
+    "addr": "0x18001e299",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18001e455",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18001e66c",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18001e980",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18001ea21",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18001eada",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18001ebb8",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18001ec61",
+    "module": "image_scale_simd"
+  },
+  {
+    "addr": "0x18001ed22",
+    "module": "image_scale_simd"
+  },
+  {
+    "addr": "0x18001ee08",
+    "module": "image_scale_simd"
+  },
+  {
+    "addr": "0x18001eead",
+    "module": "image_scale_simd"
+  },
+  {
+    "addr": "0x18001ef6a",
+    "module": "image_scale_simd"
+  },
+  {
+    "addr": "0x18001f048",
+    "module": "image_scale_simd"
+  },
+  {
+    "addr": "0x18001f0f5",
+    "module": "image_scale_simd"
+  },
+  {
+    "addr": "0x18001f1ba",
+    "module": "image_scale_simd"
+  },
+  {
+    "addr": "0x18001f2a0",
+    "module": "image_scale_simd"
+  },
+  {
+    "addr": "0x18001f4a0",
+    "module": "image_scale_simd"
+  },
+  {
+    "addr": "0x18001f6a0",
+    "module": "image_scale_simd"
+  },
+  {
+    "addr": "0x18001f950",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18001fc20",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x18001fe40",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x180020080",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x180020290",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800204b0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x180020730",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x1800209d0",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x180020c50",
+    "module": "render_pipeline"
+  },
+  {
+    "addr": "0x180020ef0",
+    "module": "image_scale"
+  },
+  {
+    "addr": "0x180020f78",
+    "module": "image_scale"
+  },
+  {
+    "addr": "0x180021022",
+    "module": "image_scale"
+  },
+  {
+    "addr": "0x1800210e2",
+    "module": "image_scale"
+  },
+  {
+    "addr": "0x180021172",
+    "module": "image_scale"
+  },
+  {
+    "addr": "0x180021224",
+    "module": "image_scale"
+  },
+  {
+    "addr": "0x1800212ec",
+    "module": "image_scale"
+  },
+  {
+    "addr": "0x180021378",
+    "module": "image_scale"
+  },
+  {
+    "addr": "0x180021426",
+    "module": "image_scale"
+  },
+  {
+    "addr": "0x1800214e6",
+    "module": "image_scale"
+  },
+  {
+    "addr": "0x18002157a",
+    "module": "image_scale"
+  },
+  {
+    "addr": "0x180021630",
+    "module": "image_scale"
+  },
+  {
+    "addr": "0x180021700",
+    "module": "image_compare"
+  },
+  {
+    "addr": "0x180021d70",
+    "module": "image_compare"
+  },
+  {
+    "addr": "0x180022810",
+    "module": "video_codec"
+  },
+  {
+    "addr": "0x1800232d0",
+    "module": "image_diff"
+  },
+  {
+    "addr": "0x1800238c0",
+    "module": "image_diff"
+  },
+  {
+    "addr": "0x180024290",
+    "module": "video_codec"
+  },
+  {
+    "addr": "0x180024c40",
+    "module": "video_codec"
+  },
+  {
+    "addr": "0x180025360",
+    "module": "video_motion_est"
+  }
+]

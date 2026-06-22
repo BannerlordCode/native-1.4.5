@@ -1,0 +1,231 @@
+{
+ "batch": 358,
+ "startLine": 1314321,
+ "endLine": 1316948,
+ "funcs": [
+  {
+   "name": "FUN_18071b070",
+   "addr": "0x18071b070",
+   "start": 1314321,
+   "end": 1314419,
+   "lines": 99
+  },
+  {
+   "name": "FUN_18071b330",
+   "addr": "0x18071b330",
+   "start": 1314420,
+   "end": 1314430,
+   "lines": 11
+  },
+  {
+   "name": "FUN_18071b350",
+   "addr": "0x18071b350",
+   "start": 1314431,
+   "end": 1315311,
+   "lines": 881
+  },
+  {
+   "name": "FUN_18071cab0",
+   "addr": "0x18071cab0",
+   "start": 1315312,
+   "end": 1315351,
+   "lines": 40
+  },
+  {
+   "name": "FUN_18071cb80",
+   "addr": "0x18071cb80",
+   "start": 1315352,
+   "end": 1315361,
+   "lines": 10
+  },
+  {
+   "name": "FUN_18071cb90",
+   "addr": "0x18071cb90",
+   "start": 1315362,
+   "end": 1315425,
+   "lines": 64
+  },
+  {
+   "name": "FUN_18071cce0",
+   "addr": "0x18071cce0",
+   "start": 1315426,
+   "end": 1315460,
+   "lines": 35
+  },
+  {
+   "name": "FUN_18071cd50",
+   "addr": "0x18071cd50",
+   "start": 1315461,
+   "end": 1315547,
+   "lines": 87
+  },
+  {
+   "name": "FUN_18071cea0",
+   "addr": "0x18071cea0",
+   "start": 1315548,
+   "end": 1315587,
+   "lines": 40
+  },
+  {
+   "name": "FUN_18071cf50",
+   "addr": "0x18071cf50",
+   "start": 1315588,
+   "end": 1315659,
+   "lines": 72
+  },
+  {
+   "name": "FUN_18071d0e0",
+   "addr": "0x18071d0e0",
+   "start": 1315660,
+   "end": 1315748,
+   "lines": 89
+  },
+  {
+   "name": "FUN_18071d320",
+   "addr": "0x18071d320",
+   "start": 1315749,
+   "end": 1315859,
+   "lines": 111
+  },
+  {
+   "name": "FUN_18071d590",
+   "addr": "0x18071d590",
+   "start": 1315860,
+   "end": 1315924,
+   "lines": 65
+  },
+  {
+   "name": "FUN_18071d6f0",
+   "addr": "0x18071d6f0",
+   "start": 1315925,
+   "end": 1316025,
+   "lines": 101
+  },
+  {
+   "name": "FUN_18071d8c0",
+   "addr": "0x18071d8c0",
+   "start": 1316026,
+   "end": 1316116,
+   "lines": 91
+  },
+  {
+   "name": "FUN_18071db10",
+   "addr": "0x18071db10",
+   "start": 1316117,
+   "end": 1316169,
+   "lines": 53
+  },
+  {
+   "name": "FUN_18071dc70",
+   "addr": "0x18071dc70",
+   "start": 1316170,
+   "end": 1316244,
+   "lines": 75
+  },
+  {
+   "name": "FUN_18071dde0",
+   "addr": "0x18071dde0",
+   "start": 1316245,
+   "end": 1316338,
+   "lines": 94
+  },
+  {
+   "name": "FUN_18071dfa0",
+   "addr": "0x18071dfa0",
+   "start": 1316339,
+   "end": 1316367,
+   "lines": 29
+  },
+  {
+   "name": "FUN_18071e060",
+   "addr": "0x18071e060",
+   "start": 1316368,
+   "end": 1316413,
+   "lines": 46
+  },
+  {
+   "name": "FUN_18071e180",
+   "addr": "0x18071e180",
+   "start": 1316414,
+   "end": 1316487,
+   "lines": 74
+  },
+  {
+   "name": "FUN_18071e360",
+   "addr": "0x18071e360",
+   "start": 1316488,
+   "end": 1316562,
+   "lines": 75
+  },
+  {
+   "name": "FUN_18071e510",
+   "addr": "0x18071e510",
+   "start": 1316563,
+   "end": 1316625,
+   "lines": 63
+  },
+  {
+   "name": "FUN_18071e680",
+   "addr": "0x18071e680",
+   "start": 1316626,
+   "end": 1316692,
+   "lines": 67
+  },
+  {
+   "name": "FUN_18071e850",
+   "addr": "0x18071e850",
+   "start": 1316693,
+   "end": 1316706,
+   "lines": 14
+  },
+  {
+   "name": "FUN_18071e880",
+   "addr": "0x18071e880",
+   "start": 1316707,
+   "end": 1316717,
+   "lines": 11
+  },
+  {
+   "name": "FUN_18071e890",
+   "addr": "0x18071e890",
+   "start": 1316718,
+   "end": 1316731,
+   "lines": 14
+  },
+  {
+   "name": "FUN_18071e8c0",
+   "addr": "0x18071e8c0",
+   "start": 1316732,
+   "end": 1316742,
+   "lines": 11
+  },
+  {
+   "name": "FUN_18071e8d0",
+   "addr": "0x18071e8d0",
+   "start": 1316743,
+   "end": 1316752,
+   "lines": 10
+  },
+  {
+   "name": "FUN_18071e960",
+   "addr": "0x18071e960",
+   "start": 1316771,
+   "end": 1316782,
+   "lines": 12
+  },
+  {
+   "name": "FUN_18071e990",
+   "addr": "0x18071e990",
+   "start": 1316783,
+   "end": 1316811,
+   "lines": 29
+  },
+  {
+   "name": "FUN_18071e9f0",
+   "addr": "0x18071e9f0",
+   "start": 1316812,
+   "end": 1316948,
+   "lines": 137
+  }
+ ]
+}

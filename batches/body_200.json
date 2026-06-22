@@ -1,0 +1,119 @@
+{
+ "batch": 200,
+ "startLine": 757020,
+ "endLine": 762917,
+ "funcs": [
+  {
+   "name": "FUN_1803fc030",
+   "addr": "0x1803fc030",
+   "start": 757020,
+   "end": 757064,
+   "lines": 45
+  },
+  {
+   "name": "FUN_1803fc110",
+   "addr": "0x1803fc110",
+   "start": 757065,
+   "end": 757189,
+   "lines": 125
+  },
+  {
+   "name": "FUN_1803fc430",
+   "addr": "0x1803fc430",
+   "start": 757190,
+   "end": 757429,
+   "lines": 240
+  },
+  {
+   "name": "FUN_1803fc950",
+   "addr": "0x1803fc950",
+   "start": 757430,
+   "end": 758279,
+   "lines": 850
+  },
+  {
+   "name": "FUN_1803fdbb0",
+   "addr": "0x1803fdbb0",
+   "start": 758280,
+   "end": 758316,
+   "lines": 37
+  },
+  {
+   "name": "FUN_1803fdc90",
+   "addr": "0x1803fdc90",
+   "start": 758317,
+   "end": 758469,
+   "lines": 153
+  },
+  {
+   "name": "FUN_1803ffe70",
+   "addr": "0x1803ffe70",
+   "start": 759722,
+   "end": 759789,
+   "lines": 68
+  },
+  {
+   "name": "FUN_1803fffd0",
+   "addr": "0x1803fffd0",
+   "start": 759790,
+   "end": 759986,
+   "lines": 197
+  },
+  {
+   "name": "FUN_180400480",
+   "addr": "0x180400480",
+   "start": 759987,
+   "end": 760063,
+   "lines": 77
+  },
+  {
+   "name": "FUN_180400660",
+   "addr": "0x180400660",
+   "start": 760064,
+   "end": 760547,
+   "lines": 484
+  },
+  {
+   "name": "FUN_180401230",
+   "addr": "0x180401230",
+   "start": 760548,
+   "end": 760622,
+   "lines": 75
+  },
+  {
+   "name": "FUN_1804029d0",
+   "addr": "0x1804029d0",
+   "start": 761724,
+   "end": 761747,
+   "lines": 24
+  },
+  {
+   "name": "FUN_180402a60",
+   "addr": "0x180402a60",
+   "start": 761748,
+   "end": 761771,
+   "lines": 24
+  },
+  {
+   "name": "FUN_180402af0",
+   "addr": "0x180402af0",
+   "start": 761772,
+   "end": 761810,
+   "lines": 39
+  },
+  {
+   "name": "FUN_180402ba0",
+   "addr": "0x180402ba0",
+   "start": 761811,
+   "end": 761822,
+   "lines": 12
+  },
+  {
+   "name": "FUN_180404480",
+   "addr": "0x180404480",
+   "start": 762836,
+   "end": 762917,
+   "lines": 82
+  }
+ ]
+}

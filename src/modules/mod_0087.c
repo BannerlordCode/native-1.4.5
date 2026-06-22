@@ -859,7 +859,7 @@ int FUN_180794860(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 {
   int iVar1;
   
-  iVar1 = FUN_180024c40(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,param_8,
+  iVar1 = compute_block_ssd_mc(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,param_8,
                         4,4,&param_6,0,0);
   *param_7 = param_6;
   return param_6 - ((uint)(iVar1 * iVar1) >> 4);
@@ -893,7 +893,7 @@ int FUN_180794960(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 {
   int iVar1;
   
-  iVar1 = FUN_180024c40(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,param_8,
+  iVar1 = compute_block_ssd_mc(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,param_8,
                         4,8,&param_6,0,0);
   *param_7 = param_6;
   return param_6 - ((uint)(iVar1 * iVar1) >> 5);
@@ -1067,7 +1067,7 @@ int FUN_1807951e0(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 {
   int iVar1;
   
-  iVar1 = FUN_180025360(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,param_8,
+  iVar1 = block_match_ssd_cost(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,param_8,
                         8,0x10,&param_6,0,0);
   *param_7 = param_6;
   return param_6 - ((uint)(iVar1 * iVar1) >> 7);
@@ -1101,7 +1101,7 @@ int FUN_1807952e0(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 {
   int iVar1;
   
-  iVar1 = FUN_180025360(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,param_8,
+  iVar1 = block_match_ssd_cost(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,param_8,
                         8,4,&param_6,0,0);
   *param_7 = param_6;
   return param_6 - ((uint)(iVar1 * iVar1) >> 5);
@@ -1135,7 +1135,7 @@ int FUN_1807953e0(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 {
   int iVar1;
   
-  iVar1 = FUN_180025360(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,param_8,
+  iVar1 = block_match_ssd_cost(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,param_8,
                         8,8,&param_6,0,0);
   *param_7 = param_6;
   return param_6 - ((uint)(iVar1 * iVar1) >> 6);
@@ -1169,7 +1169,7 @@ int FUN_1807954e0(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 {
   int iVar1;
   
-  iVar1 = FUN_180022810(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,0x10,
+  iVar1 = block_match_ssd_subpel(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,0x10,
                         &param_6,0,0);
   *param_7 = param_6;
   return param_6 - ((uint)(iVar1 * iVar1) >> 8);
@@ -1186,7 +1186,7 @@ int FUN_180795550(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 {
   int iVar1;
   
-  iVar1 = FUN_180024290(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,0x10,
+  iVar1 = compute_block_ssd(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,0x10,
                         &param_6,0,0);
   *param_7 = param_6;
   return param_6 - ((uint)(iVar1 * iVar1) >> 8);
@@ -1203,7 +1203,7 @@ longlong FUN_1807955c0(undefined8 param_1,int param_2,undefined8 param_3,undefin
 {
   int iVar1;
   
-  iVar1 = FUN_180022810(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)(int)param_6,
+  iVar1 = block_match_ssd_subpel(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)(int)param_6,
                         0x20,&param_6,0,0);
   *param_7 = param_6;
   return (ulonglong)param_6 - ((longlong)iVar1 * (longlong)iVar1 >> 9);
@@ -1220,7 +1220,7 @@ longlong FUN_180795630(undefined8 param_1,int param_2,undefined8 param_3,undefin
 {
   int iVar1;
   
-  iVar1 = FUN_180024290(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)(int)param_6,
+  iVar1 = compute_block_ssd(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)(int)param_6,
                         0x20,&param_6,0,0);
   *param_7 = param_6;
   return (ulonglong)param_6 - ((longlong)iVar1 * (longlong)iVar1 >> 9);
@@ -1237,7 +1237,7 @@ int FUN_1807956a0(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 {
   int iVar1;
   
-  iVar1 = FUN_180022810(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,8,
+  iVar1 = block_match_ssd_subpel(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,8,
                         &param_6,0,0);
   *param_7 = param_6;
   return param_6 - ((uint)(iVar1 * iVar1) >> 7);
@@ -1254,7 +1254,7 @@ int FUN_180795710(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 {
   int iVar1;
   
-  iVar1 = FUN_180024290(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,8,
+  iVar1 = compute_block_ssd(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,8,
                         &param_6,0,0);
   *param_7 = param_6;
   return param_6 - ((uint)(iVar1 * iVar1) >> 7);
@@ -1275,8 +1275,8 @@ longlong FUN_180795780(longlong param_1,int param_2,ulonglong param_3,ulonglong 
   int local_res10 [2];
   
   lVar3 = (longlong)param_6;
-  iVar1 = FUN_180022810(param_1,(longlong)param_2,param_3,param_4,param_5,lVar3,0x10,&param_6,0,0);
-  iVar2 = FUN_180022810(param_1 + 0x10,(longlong)param_2,param_3 & 0xffffffff,param_4 & 0xffffffff,
+  iVar1 = block_match_ssd_subpel(param_1,(longlong)param_2,param_3,param_4,param_5,lVar3,0x10,&param_6,0,0);
+  iVar2 = block_match_ssd_subpel(param_1 + 0x10,(longlong)param_2,param_3 & 0xffffffff,param_4 & 0xffffffff,
                         param_5 + 0x10,lVar3,0x10,local_res10,0,0);
   *param_7 = param_6 + local_res10[0];
   return (ulonglong)(uint)(param_6 + local_res10[0]) -
@@ -1298,8 +1298,8 @@ longlong FUN_180795870(longlong param_1,int param_2,ulonglong param_3,ulonglong 
   int local_res10 [2];
   
   lVar3 = (longlong)param_6;
-  iVar1 = FUN_180024290(param_1,(longlong)param_2,param_3,param_4,param_5,lVar3,0x10,&param_6,0,0);
-  iVar2 = FUN_180024290(param_1 + 0x10,(longlong)param_2,param_3 & 0xffffffff,param_4 & 0xffffffff,
+  iVar1 = compute_block_ssd(param_1,(longlong)param_2,param_3,param_4,param_5,lVar3,0x10,&param_6,0,0);
+  iVar2 = compute_block_ssd(param_1 + 0x10,(longlong)param_2,param_3 & 0xffffffff,param_4 & 0xffffffff,
                         param_5 + 0x10,lVar3,0x10,local_res10,0,0);
   *param_7 = param_6 + local_res10[0];
   return (ulonglong)(uint)(param_6 + local_res10[0]) -
@@ -1321,8 +1321,8 @@ longlong FUN_180795960(longlong param_1,int param_2,ulonglong param_3,ulonglong 
   int local_res10 [2];
   
   lVar3 = (longlong)param_6;
-  iVar1 = FUN_180022810(param_1,(longlong)param_2,param_3,param_4,param_5,lVar3,0x20,&param_6,0,0);
-  iVar2 = FUN_180022810(param_1 + 0x10,(longlong)param_2,param_3 & 0xffffffff,param_4 & 0xffffffff,
+  iVar1 = block_match_ssd_subpel(param_1,(longlong)param_2,param_3,param_4,param_5,lVar3,0x20,&param_6,0,0);
+  iVar2 = block_match_ssd_subpel(param_1 + 0x10,(longlong)param_2,param_3 & 0xffffffff,param_4 & 0xffffffff,
                         param_5 + 0x10,lVar3,0x20,local_res10,0,0);
   *param_7 = param_6 + local_res10[0];
   return (ulonglong)(uint)(param_6 + local_res10[0]) -
@@ -1344,8 +1344,8 @@ longlong FUN_180795a50(longlong param_1,int param_2,ulonglong param_3,ulonglong 
   int local_res10 [2];
   
   lVar3 = (longlong)param_6;
-  iVar1 = FUN_180024290(param_1,(longlong)param_2,param_3,param_4,param_5,lVar3,0x20,&param_6,0,0);
-  iVar2 = FUN_180024290(param_1 + 0x10,(longlong)param_2,param_3 & 0xffffffff,param_4 & 0xffffffff,
+  iVar1 = compute_block_ssd(param_1,(longlong)param_2,param_3,param_4,param_5,lVar3,0x20,&param_6,0,0);
+  iVar2 = compute_block_ssd(param_1 + 0x10,(longlong)param_2,param_3 & 0xffffffff,param_4 & 0xffffffff,
                         param_5 + 0x10,lVar3,0x20,local_res10,0,0);
   *param_7 = param_6 + local_res10[0];
   return (ulonglong)(uint)(param_6 + local_res10[0]) -
@@ -1367,8 +1367,8 @@ longlong FUN_180795b40(longlong param_1,int param_2,ulonglong param_3,ulonglong 
   int local_res10 [2];
   
   lVar3 = (longlong)param_6;
-  iVar1 = FUN_180022810(param_1,(longlong)param_2,param_3,param_4,param_5,lVar3,0x40,&param_6,0,0);
-  iVar2 = FUN_180022810(param_1 + 0x10,(longlong)param_2,param_3 & 0xffffffff,param_4 & 0xffffffff,
+  iVar1 = block_match_ssd_subpel(param_1,(longlong)param_2,param_3,param_4,param_5,lVar3,0x40,&param_6,0,0);
+  iVar2 = block_match_ssd_subpel(param_1 + 0x10,(longlong)param_2,param_3 & 0xffffffff,param_4 & 0xffffffff,
                         param_5 + 0x10,lVar3,0x40,local_res10,0,0);
   *param_7 = param_6 + local_res10[0];
   return (ulonglong)(uint)(param_6 + local_res10[0]) -
@@ -1390,8 +1390,8 @@ longlong FUN_180795c30(longlong param_1,int param_2,ulonglong param_3,ulonglong 
   int local_res10 [2];
   
   lVar3 = (longlong)param_6;
-  iVar1 = FUN_180024290(param_1,(longlong)param_2,param_3,param_4,param_5,lVar3,0x40,&param_6,0,0);
-  iVar2 = FUN_180024290(param_1 + 0x10,(longlong)param_2,param_3 & 0xffffffff,param_4 & 0xffffffff,
+  iVar1 = compute_block_ssd(param_1,(longlong)param_2,param_3,param_4,param_5,lVar3,0x40,&param_6,0,0);
+  iVar2 = compute_block_ssd(param_1 + 0x10,(longlong)param_2,param_3 & 0xffffffff,param_4 & 0xffffffff,
                         param_5 + 0x10,lVar3,0x40,local_res10,0,0);
   *param_7 = param_6 + local_res10[0];
   return (ulonglong)(uint)(param_6 + local_res10[0]) -
@@ -1409,7 +1409,7 @@ int FUN_180795d20(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 {
   int iVar1;
   
-  iVar1 = FUN_180021700(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,4,
+  iVar1 = sum_squared_diff_rgba8(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,4,
                         &param_6,0,0);
   *param_7 = param_6;
   return param_6 - ((uint)(iVar1 * iVar1) >> 4);
@@ -1426,7 +1426,7 @@ int FUN_180795d90(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 {
   int iVar1;
   
-  iVar1 = FUN_1800232d0(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,4,
+  iVar1 = compute_block_sad_ssd_32(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,4,
                         &param_6,0,0);
   *param_7 = param_6;
   return param_6 - ((uint)(iVar1 * iVar1) >> 4);
@@ -1443,7 +1443,7 @@ int FUN_180795e00(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 {
   int iVar1;
   
-  iVar1 = FUN_180021700(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,8,
+  iVar1 = sum_squared_diff_rgba8(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,8,
                         &param_6,0,0);
   *param_7 = param_6;
   return param_6 - ((uint)(iVar1 * iVar1) >> 5);
@@ -1460,7 +1460,7 @@ int FUN_180795e70(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 {
   int iVar1;
   
-  iVar1 = FUN_1800232d0(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,8,
+  iVar1 = compute_block_sad_ssd_32(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,8,
                         &param_6,0,0);
   *param_7 = param_6;
   return param_6 - ((uint)(iVar1 * iVar1) >> 5);
@@ -1485,14 +1485,14 @@ longlong FUN_180795ee0(longlong param_1,int param_2,ulonglong param_3,ulonglong 
   
   lVar5 = (longlong)param_6;
   lVar6 = (longlong)param_2;
-  iVar1 = FUN_180022810(param_1,lVar6,param_3,param_4,param_5,lVar5,0x20,&param_6,0,0);
-  iVar2 = FUN_180022810(param_1 + 0x10,lVar6,param_3 & 0xffffffff,param_4 & 0xffffffff,
+  iVar1 = block_match_ssd_subpel(param_1,lVar6,param_3,param_4,param_5,lVar5,0x20,&param_6,0,0);
+  iVar2 = block_match_ssd_subpel(param_1 + 0x10,lVar6,param_3 & 0xffffffff,param_4 & 0xffffffff,
                         param_5 + 0x10,lVar5,0x20,local_res10,0,0);
   param_6 = param_6 + local_res10[0];
-  iVar3 = FUN_180022810(param_1 + 0x20,lVar6,param_3 & 0xffffffff,param_4 & 0xffffffff,
+  iVar3 = block_match_ssd_subpel(param_1 + 0x20,lVar6,param_3 & 0xffffffff,param_4 & 0xffffffff,
                         param_5 + 0x20,lVar5,0x20,local_res10,0,0);
   param_6 = param_6 + local_res10[0];
-  iVar4 = FUN_180022810(param_1 + 0x30,lVar6,param_3 & 0xffffffff,param_4 & 0xffffffff,
+  iVar4 = block_match_ssd_subpel(param_1 + 0x30,lVar6,param_3 & 0xffffffff,param_4 & 0xffffffff,
                         param_5 + 0x30,lVar5,0x20,local_res10,0,0);
   *param_7 = param_6 + local_res10[0];
   lVar5 = (longlong)(iVar1 + iVar2 + iVar3 + iVar4);
@@ -1518,14 +1518,14 @@ longlong FUN_180796070(longlong param_1,int param_2,ulonglong param_3,ulonglong 
   
   lVar5 = (longlong)param_6;
   lVar6 = (longlong)param_2;
-  iVar1 = FUN_180024290(param_1,lVar6,param_3,param_4,param_5,lVar5,0x20,&param_6,0,0);
-  iVar2 = FUN_180024290(param_1 + 0x10,lVar6,param_3 & 0xffffffff,param_4 & 0xffffffff,
+  iVar1 = compute_block_ssd(param_1,lVar6,param_3,param_4,param_5,lVar5,0x20,&param_6,0,0);
+  iVar2 = compute_block_ssd(param_1 + 0x10,lVar6,param_3 & 0xffffffff,param_4 & 0xffffffff,
                         param_5 + 0x10,lVar5,0x20,local_res10,0,0);
   param_6 = param_6 + local_res10[0];
-  iVar3 = FUN_180024290(param_1 + 0x20,lVar6,param_3 & 0xffffffff,param_4 & 0xffffffff,
+  iVar3 = compute_block_ssd(param_1 + 0x20,lVar6,param_3 & 0xffffffff,param_4 & 0xffffffff,
                         param_5 + 0x20,lVar5,0x20,local_res10,0,0);
   param_6 = param_6 + local_res10[0];
-  iVar4 = FUN_180024290(param_1 + 0x30,lVar6,param_3 & 0xffffffff,param_4 & 0xffffffff,
+  iVar4 = compute_block_ssd(param_1 + 0x30,lVar6,param_3 & 0xffffffff,param_4 & 0xffffffff,
                         param_5 + 0x30,lVar5,0x20,local_res10,0,0);
   *param_7 = param_6 + local_res10[0];
   lVar5 = (longlong)(iVar1 + iVar2 + iVar3 + iVar4);
@@ -1551,14 +1551,14 @@ longlong FUN_180796200(longlong param_1,int param_2,ulonglong param_3,ulonglong 
   
   lVar5 = (longlong)param_6;
   lVar6 = (longlong)param_2;
-  iVar1 = FUN_180022810(param_1,lVar6,param_3,param_4,param_5,lVar5,0x40,&param_6,0,0);
-  iVar2 = FUN_180022810(param_1 + 0x10,lVar6,param_3 & 0xffffffff,param_4 & 0xffffffff,
+  iVar1 = block_match_ssd_subpel(param_1,lVar6,param_3,param_4,param_5,lVar5,0x40,&param_6,0,0);
+  iVar2 = block_match_ssd_subpel(param_1 + 0x10,lVar6,param_3 & 0xffffffff,param_4 & 0xffffffff,
                         param_5 + 0x10,lVar5,0x40,local_res10,0,0);
   param_6 = param_6 + local_res10[0];
-  iVar3 = FUN_180022810(param_1 + 0x20,lVar6,param_3 & 0xffffffff,param_4 & 0xffffffff,
+  iVar3 = block_match_ssd_subpel(param_1 + 0x20,lVar6,param_3 & 0xffffffff,param_4 & 0xffffffff,
                         param_5 + 0x20,lVar5,0x40,local_res10,0,0);
   param_6 = param_6 + local_res10[0];
-  iVar4 = FUN_180022810(param_1 + 0x30,lVar6,param_3 & 0xffffffff,param_4 & 0xffffffff,
+  iVar4 = block_match_ssd_subpel(param_1 + 0x30,lVar6,param_3 & 0xffffffff,param_4 & 0xffffffff,
                         param_5 + 0x30,lVar5,0x40,local_res10,0,0);
   *param_7 = param_6 + local_res10[0];
   lVar5 = (longlong)(iVar1 + iVar2 + iVar3 + iVar4);
@@ -1584,14 +1584,14 @@ longlong FUN_180796390(longlong param_1,int param_2,ulonglong param_3,ulonglong 
   
   lVar5 = (longlong)param_6;
   lVar6 = (longlong)param_2;
-  iVar1 = FUN_180024290(param_1,lVar6,param_3,param_4,param_5,lVar5,0x40,&param_6,0,0);
-  iVar2 = FUN_180024290(param_1 + 0x10,lVar6,param_3 & 0xffffffff,param_4 & 0xffffffff,
+  iVar1 = compute_block_ssd(param_1,lVar6,param_3,param_4,param_5,lVar5,0x40,&param_6,0,0);
+  iVar2 = compute_block_ssd(param_1 + 0x10,lVar6,param_3 & 0xffffffff,param_4 & 0xffffffff,
                         param_5 + 0x10,lVar5,0x40,local_res10,0,0);
   param_6 = param_6 + local_res10[0];
-  iVar3 = FUN_180024290(param_1 + 0x20,lVar6,param_3 & 0xffffffff,param_4 & 0xffffffff,
+  iVar3 = compute_block_ssd(param_1 + 0x20,lVar6,param_3 & 0xffffffff,param_4 & 0xffffffff,
                         param_5 + 0x20,lVar5,0x40,local_res10,0,0);
   param_6 = param_6 + local_res10[0];
-  iVar4 = FUN_180024290(param_1 + 0x30,lVar6,param_3 & 0xffffffff,param_4 & 0xffffffff,
+  iVar4 = compute_block_ssd(param_1 + 0x30,lVar6,param_3 & 0xffffffff,param_4 & 0xffffffff,
                         param_5 + 0x30,lVar5,0x40,local_res10,0,0);
   *param_7 = param_6 + local_res10[0];
   lVar5 = (longlong)(iVar1 + iVar2 + iVar3 + iVar4);
@@ -1609,7 +1609,7 @@ int FUN_180796520(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 {
   int iVar1;
   
-  iVar1 = FUN_180021d70(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,0x10,
+  iVar1 = sum_squared_diff_rgba16(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,0x10,
                         &param_6,0,0);
   *param_7 = param_6;
   return param_6 - ((uint)(iVar1 * iVar1) >> 7);
@@ -1626,7 +1626,7 @@ int FUN_180796590(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 {
   int iVar1;
   
-  iVar1 = FUN_1800238c0(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,0x10,
+  iVar1 = compute_block_sad_ssd_64(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,0x10,
                         &param_6,0,0);
   *param_7 = param_6;
   return param_6 - ((uint)(iVar1 * iVar1) >> 7);
@@ -1643,7 +1643,7 @@ int FUN_180796600(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 {
   int iVar1;
   
-  iVar1 = FUN_180021d70(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,4,
+  iVar1 = sum_squared_diff_rgba16(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,4,
                         &param_6,0,0);
   *param_7 = param_6;
   return param_6 - ((uint)(iVar1 * iVar1) >> 5);
@@ -1660,7 +1660,7 @@ int FUN_180796670(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 {
   int iVar1;
   
-  iVar1 = FUN_1800238c0(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,4,
+  iVar1 = compute_block_sad_ssd_64(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,4,
                         &param_6,0,0);
   *param_7 = param_6;
   return param_6 - ((uint)(iVar1 * iVar1) >> 5);
@@ -1677,7 +1677,7 @@ int FUN_1807966e0(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 {
   int iVar1;
   
-  iVar1 = FUN_180021d70(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,8,
+  iVar1 = sum_squared_diff_rgba16(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,8,
                         &param_6,0,0);
   *param_7 = param_6;
   return param_6 - ((uint)(iVar1 * iVar1) >> 6);
@@ -1694,7 +1694,7 @@ int FUN_180796750(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 {
   int iVar1;
   
-  iVar1 = FUN_1800238c0(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,8,
+  iVar1 = compute_block_sad_ssd_64(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,8,
                         &param_6,0,0);
   *param_7 = param_6;
   return param_6 - ((uint)(iVar1 * iVar1) >> 6);
@@ -16395,13 +16395,13 @@ void FUN_18079f0c0(longlong param_1,byte *param_2,int param_3,undefined4 param_4
       if (bVar2 != 0) {
         uVar5 = (uint)bVar2;
         if (0 < iVar4) {
-          FUN_18001c253(param_6,param_4,(longlong)(int)uVar5 * 0x10 + lVar1);
+          deblock_chroma_edge(param_6,param_4,(longlong)(int)uVar5 * 0x10 + lVar1);
         }
         if (!bVar3) {
           FUN_1807a3470(param_6,param_4,((longlong)(int)uVar5 + 0x40) * 0x10 + lVar1);
         }
         if (0 < param_3) {
-          FUN_18001c10b(param_6,param_4,(longlong)(int)uVar5 * 0x10 + lVar1);
+          deblock_edge_p0q0(param_6,param_4,(longlong)(int)uVar5 * 0x10 + lVar1);
         }
         if (!bVar3) {
           FUN_1807a3380(param_6,param_4,((ulonglong)bVar2 + 0x40) * 0x10 + lVar1);
@@ -16879,13 +16879,13 @@ void FUN_18079fc70(undefined8 param_1,longlong param_2)
         if (*pcVar8 != '\0') {
           if (*pcVar8 < '\x02') {
             uVar10 = CONCAT44(uVar11,iVar2);
-            FUN_18001a59e((int)*(short *)*puVar5 * (int)*(short *)(param_2 + 0x7e0),lVar3,iVar2,
+            dc_4x4_add((int)*(short *)*puVar5 * (int)*(short *)(param_2 + 0x7e0),lVar3,iVar2,
                           lVar3,uVar10);
             uVar11 = (undefined4)((ulonglong)uVar10 >> 0x20);
             *(undefined4 *)*puVar5 = 0;
           }
           else {
-            FUN_18001a682(*puVar5,param_2 + 0x7e0,lVar3,iVar2);
+            idct_4x4_add(*puVar5,param_2 + 0x7e0,lVar3,iVar2);
           }
         }
         lVar9 = lVar9 + 4;
@@ -16916,7 +16916,7 @@ void FUN_18079fc70(undefined8 param_1,longlong param_2)
         }
         else {
           FUN_1807a32e0(puVar5,param_2 + 0x820);
-          FUN_18001c560(*(undefined8 *)(param_2 + 0xda8),param_2 + 0x180);
+          inverse_transform_8point(*(undefined8 *)(param_2 + 0xda8),param_2 + 0x180);
           puVar5 = (undefined8 *)*puVar5;
           *puVar5 = 0;
           puVar5[1] = 0;
@@ -19193,7 +19193,7 @@ void FUN_1807a3210(longlong param_1,undefined8 param_2,longlong param_3,int para
 void FUN_1807a32e0(undefined8 *param_1,undefined8 param_2)
 
 {
-  FUN_18001a630(*param_1,param_1[1],param_2);
+  multiply_4x4(*param_1,param_1[1],param_2);
   return;
 }
 
@@ -19209,7 +19209,7 @@ void FUN_1807a32f0(undefined8 param_1,longlong param_2,longlong param_3,undefine
   FUN_18002acc0(param_1,param_4,*(undefined8 *)(param_6 + 8),*(undefined8 *)(param_6 + 0x10),
                 *(undefined8 *)(param_6 + 0x18),2);
   if (param_2 != 0) {
-    FUN_18001a840(param_5 * 4 + param_2,param_5,*(undefined8 *)(param_6 + 8),
+    deblock_filter_8(param_5 * 4 + param_2,param_5,*(undefined8 *)(param_6 + 8),
                   *(undefined8 *)(param_6 + 0x10),*(undefined8 *)(param_6 + 0x18),
                   param_5 * 4 + param_3);
   }
@@ -19224,9 +19224,9 @@ void FUN_1807a32f0(undefined8 param_1,longlong param_2,longlong param_3,undefine
 void FUN_1807a3380(longlong param_1,int param_2,undefined8 param_3)
 
 {
-  FUN_18001c10b(param_2 * 4 + param_1);
-  FUN_18001c10b(param_2 * 8 + param_1,param_2,param_3);
-  FUN_18001c10b(param_2 * 0xc + param_1,param_2,param_3);
+  deblock_edge_p0q0(param_2 * 4 + param_1);
+  deblock_edge_p0q0(param_2 * 8 + param_1,param_2,param_3);
+  deblock_edge_p0q0(param_2 * 0xc + param_1,param_2,param_3);
   return;
 }
 
@@ -19242,7 +19242,7 @@ void FUN_1807a33f0(undefined8 param_1,longlong param_2,longlong param_3,undefine
   FUN_18002b38a(param_1,param_4,*(undefined8 *)(param_6 + 8),*(undefined8 *)(param_6 + 0x10),
                 *(undefined8 *)(param_6 + 0x18),2);
   if (param_2 != 0) {
-    FUN_18001b1ed(param_2 + 4,param_5,*(undefined8 *)(param_6 + 8),*(undefined8 *)(param_6 + 0x10),
+    deblock_filter_8wide_dual(param_2 + 4,param_5,*(undefined8 *)(param_6 + 8),*(undefined8 *)(param_6 + 0x10),
                   *(undefined8 *)(param_6 + 0x18),param_3 + 4);
   }
   return;
@@ -19256,9 +19256,9 @@ void FUN_1807a33f0(undefined8 param_1,longlong param_2,longlong param_3,undefine
 void FUN_1807a3470(longlong param_1,undefined4 param_2,undefined8 param_3)
 
 {
-  FUN_18001c253(param_1 + 4);
-  FUN_18001c253(param_1 + 8,param_2,param_3);
-  FUN_18001c253(param_1 + 0xc,param_2,param_3);
+  deblock_chroma_edge(param_1 + 4);
+  deblock_chroma_edge(param_1 + 8,param_2,param_3);
+  deblock_chroma_edge(param_1 + 0xc,param_2,param_3);
   return;
 }
 
@@ -19271,9 +19271,9 @@ void FUN_1807a34c0(undefined8 param_1,longlong param_2,undefined8 param_3,undefi
                   undefined4 param_5,undefined8 *param_6)
 
 {
-  FUN_18001ab27(param_1,param_4,*param_6,param_6[2],param_6[3]);
+  deblock_filter_16(param_1,param_4,*param_6,param_6[2],param_6[3]);
   if (param_2 != 0) {
-    FUN_18001ae53(param_2,param_5,*param_6,param_6[2],param_6[3],param_3);
+    deblock_filter_16wide_dual(param_2,param_5,*param_6,param_6[2],param_6[3],param_3);
   }
   return;
 }
@@ -19287,9 +19287,9 @@ void FUN_1807a3530(undefined8 param_1,longlong param_2,undefined8 param_3,undefi
                   undefined4 param_5,undefined8 *param_6)
 
 {
-  FUN_18001b646(param_1,param_4,*param_6,param_6[2],param_6[3]);
+  deblock_filter_8wide_single(param_1,param_4,*param_6,param_6[2],param_6[3]);
   if (param_2 != 0) {
-    FUN_18001bba5(param_2,param_5,*param_6,param_6[2],param_6[3],param_3);
+    deblock_luma_edge(param_2,param_5,*param_6,param_6[2],param_6[3],param_3);
   }
   return;
 }
@@ -19771,7 +19771,7 @@ void FUN_1807a3e50(longlong param_1)
       lVar10 = ((longlong)(short)uVar1 >> 3) +
                (longlong)(((int)uVar9 >> 3) * iVar3) + (longlong)piVar8[-4] + lVar6;
       if (((uVar9 & 7) == 0) && (((longlong)(short)uVar1 & 7U) == 0)) {
-        FUN_18001cd0f(lVar10,iVar3,lVar11,iVar3);
+        copy_row32_strided(lVar10,iVar3,lVar11,iVar3);
       }
       else {
         (**(code **)(param_1 + 4000))(lVar10,iVar3,uVar1 & 7,uVar9 & 7,lVar11,iVar3);
@@ -19798,7 +19798,7 @@ void FUN_1807a3e50(longlong param_1)
       lVar11 = ((longlong)(short)uVar1 >> 3) +
                (longlong)(((int)uVar9 >> 3) * iVar3) + (longlong)piVar8[-4] + lVar6;
       if (((uVar9 & 7) == 0) && (((longlong)(short)uVar1 & 7U) == 0)) {
-        FUN_18001cd0f(lVar11,iVar3,lVar7,iVar3);
+        copy_row32_strided(lVar11,iVar3,lVar7,iVar3);
       }
       else {
         (**(code **)(param_1 + 4000))(lVar11,iVar3,uVar1 & 7,uVar9 & 7,lVar7,iVar3);
@@ -19834,7 +19834,7 @@ void FUN_1807a4290(longlong param_1,longlong param_2,undefined8 param_3,undefine
   lVar2 = (longlong)*(int *)(param_2 + 0x20) +
           ((longlong)(short)uVar1 >> 3) + param_5 + (longlong)(((int)uVar3 >> 3) * param_6);
   if (((uVar3 & 7) == 0) && (((longlong)(short)uVar1 & 7U) == 0)) {
-    FUN_18001cd0f(lVar2,param_6,param_3,param_4);
+    copy_row32_strided(lVar2,param_6,param_3,param_4);
     return;
   }
                     /* WARNING: Could not recover jumptable at 0x0001807a4322. Too many branches */
@@ -19861,7 +19861,7 @@ void FUN_1807a4330(longlong param_1,longlong param_2,undefined8 param_3,undefine
   lVar2 = (longlong)*(int *)(param_2 + 0x20) +
           ((longlong)(short)uVar1 >> 3) + param_5 + (longlong)(((int)uVar3 >> 3) * param_6);
   if (((uVar3 & 7) == 0) && (((longlong)(short)uVar1 & 7U) == 0)) {
-    FUN_18001cc90(lVar2,param_6,param_3,param_4);
+    copy_small_block_strided(lVar2,param_6,param_3,param_4);
     return;
   }
                     /* WARNING: Could not recover jumptable at 0x0001807a43c2. Too many branches */
@@ -20037,7 +20037,7 @@ LAB_1807a470e:
   lVar1 = ((longlong)(short)uVar2 >> 3) +
           (longlong)(((int)sVar4 >> 3) * iVar3) + *(longlong *)(param_1 + 0xe18);
   if ((local_res8 & 0x70007) == 0) {
-    FUN_18001cb80(lVar1,iVar3,param_2,param_5);
+    copy_pixel_block_strided(lVar1,iVar3,param_2,param_5);
   }
   else {
     (**(code **)(param_1 + 0xfb0))(lVar1,iVar3,uVar2 & 7,(int)sVar4 & 7,param_2,param_5);
@@ -20050,8 +20050,8 @@ LAB_1807a470e:
   lVar7 = *(longlong *)(param_1 + 0xe20) + lVar1;
   lVar1 = *(longlong *)(param_1 + 0xe28) + lVar1;
   if ((local_res8 & 0x70007) == 0) {
-    FUN_18001cc90(lVar7,iVar3,param_3,param_6);
-    FUN_18001cc90(lVar1,iVar3,param_4,param_6);
+    copy_small_block_strided(lVar7,iVar3,param_3,param_6);
+    copy_small_block_strided(lVar1,iVar3,param_4,param_6);
   }
   else {
     uVar5 = (int)(short)uVar6 & 7;
@@ -20264,12 +20264,12 @@ void FUN_1807a49d0(int param_1,int param_2,int param_3,undefined8 param_4,void *
     }
   }
   else if (param_1 == 0x10) {
-    FUN_18001cb80();
-    FUN_18001cc90(param_5,param_8,param_10,param_13);
-    FUN_18001cc90(param_6,param_8,param_11,param_13);
+    copy_pixel_block_strided();
+    copy_small_block_strided(param_5,param_8,param_10,param_13);
+    copy_small_block_strided(param_6,param_8,param_11,param_13);
   }
   else {
-    FUN_18001cc90(local_res20,param_7,param_9,param_12);
+    copy_small_block_strided(local_res20,param_7,param_9,param_12);
     if (0 < (int)uVar9) {
       uVar6 = (ulonglong)uVar9;
       do {
@@ -20481,12 +20481,12 @@ void FUN_1807a50d0(longlong param_1)
             }
           }
           if (iVar3 == 0) {
-            FUN_18001cb80(local_a0,*(undefined4 *)(lVar6 + 0x10),local_88,
+            copy_pixel_block_strided(local_a0,*(undefined4 *)(lVar6 + 0x10),local_88,
                           *(undefined4 *)(param_1 + 0xa80));
             lVar6 = local_80;
-            FUN_18001cc90(local_98,*(undefined4 *)(local_80 + 0x24),lVar10,
+            copy_small_block_strided(local_98,*(undefined4 *)(local_80 + 0x24),lVar10,
                           *(undefined4 *)(param_1 + 0xa94));
-            FUN_18001cc90(local_90,*(undefined4 *)(lVar6 + 0x24),lVar4,
+            copy_small_block_strided(local_90,*(undefined4 *)(lVar6 + 0x24),lVar4,
                           *(undefined4 *)(param_1 + 0xa94));
             uVar7 = local_a4;
           }
@@ -20504,7 +20504,7 @@ void FUN_1807a50d0(longlong param_1)
                   lVar5 = (longlong)((iVar3 * *(int *)(param_1 + 0xa94) + iVar8) * 4);
                   puVar11 = (undefined4 *)(lVar10 + lVar5);
                   puVar13 = (undefined4 *)(lVar4 + lVar5);
-                  FUN_18001cc90((*(int *)(lVar6 + 0x10) * iVar3 + iVar8) * 8 + local_a0,
+                  copy_small_block_strided((*(int *)(lVar6 + 0x10) * iVar3 + iVar8) * 8 + local_a0,
                                 *(int *)(lVar6 + 0x10),
                                 (*(int *)(param_1 + 0xa80) * iVar3 + iVar8) * 8 + local_88);
                   *puVar11 = *puVar15;
