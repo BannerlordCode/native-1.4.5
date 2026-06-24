@@ -1,5 +1,14 @@
-/* Module 6: address range 0x1800665f0 .. 0x1800811a0 */
-/* 250 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
+/*
+ * Module: mod_0006
+ * Purpose: Engine utility functions for async file I/O, task scheduling,
+ *          string helpers, mutex teardown, and terrain/shader setup.
+ *
+ * Context: Part of TaleWorlds.Native.dll reverse-engineered via Ghidra 12.1.2.
+ *          Covers the 0x1800665f0 .. 0x1800811a0 address range.
+ *
+ * Notes: Includes async request queues, string wrappers, and several thunk
+ *        helpers that forward into shared runtime primitives.
+ */
 #include "../TaleWorlds.Native.h"
 
 /* compile_terrain_shaders_init @ 0x1800665f0 */
@@ -5498,9 +5507,14 @@ LAB_18006deb6:
 
 
 
-/* FUN_18006e100 @ 0x18006e100 */
+// Function: functor_noop_invoke
+// Purpose: Provide a no-op callback target for functor wiring.
+// Description: This helper is intentionally empty; it is installed as a
+// callback slot by `functor_set_invoker` when a callable hook is required but
+// no work should execute.
+/* functor_noop_invoke @ 0x18006e100 */
 
-void FUN_18006e100(void)
+void functor_noop_invoke(void)
 
 {
   return;
@@ -6381,9 +6395,13 @@ void mutex_destroy_in_situ(void)
 
 
 
-/* FUN_18006f290 @ 0x18006f290 */
+// Function: mutex_destroy_in_situ_thunk
+// Purpose: Forward mutex teardown through the shared in-situ destroy helper.
+// Description: This is a thin thunk around `_Mtx_destroy_in_situ` and exists
+// to satisfy local callback wiring without adding new behavior.
+/* mutex_destroy_in_situ_thunk @ 0x18006f290 */
 
-void FUN_18006f290(void)
+void mutex_destroy_in_situ_thunk(void)
 
 {
   _Mtx_destroy_in_situ();
@@ -6755,9 +6773,13 @@ void async_io_reclaim_completed(longlong param_1)
 
 
 
-/* FUN_18006fb30 @ 0x18006fb30 */
+// Function: async_request_release_to_pool
+// Purpose: Return an async request record to the module-local free list.
+// Description: Locks the request pool, destructs the request payload, pushes
+// the record onto the free stack, and unlocks the pool before returning.
+/* async_request_release_to_pool @ 0x18006fb30 */
 
-void FUN_18006fb30(longlong param_1,undefined8 *param_2)
+void async_request_release_to_pool(longlong param_1,undefined8 *param_2)
 
 {
   int iVar1;
@@ -7249,9 +7271,13 @@ void * string_base_destructor(void *param_1,ulonglong param_2)
 
 
 
-/* FUN_180070540 @ 0x180070540 */
+// Function: string_base_destructor_thunk
+// Purpose: Reset the string base vftable and optionally free the object.
+// Description: This is a destructor-style thunk that restores the string base
+// vftable and frees the allocation when the low bit in `param_2` is set.
+/* string_base_destructor_thunk @ 0x180070540 */
 
-undefined8 * FUN_180070540(undefined8 *param_1,ulonglong param_2)
+undefined8 * string_base_destructor_thunk(undefined8 *param_1,ulonglong param_2)
 
 {
   *param_1 = rglString_base::vftable;
@@ -8019,20 +8045,14 @@ simple_task_unwaitable_construct(undefined8 *param_1,undefined8 *param_2,undefin
 
 
 
-/* FUN_180071240 @ 0x180071240 */
+// Function: unclassified_zero_return_180071240
+// Purpose: Return a constant zero sentinel.
+// Description: The body has no observable side effects and always returns 0;
+// the surrounding call sites do not expose enough context to infer a more
+// specific semantic name.
+/* unclassified_zero_return_180071240 @ 0x180071240 */
 
-undefined8 FUN_180071240(void)
-
-{
-  return 0;
-}
-
-
-
-
-/* FUN_180071250 @ 0x180071250 */
-
-undefined8 FUN_180071250(void)
+undefined8 unclassified_zero_return_180071240(void)
 
 {
   return 0;
@@ -8041,9 +8061,28 @@ undefined8 FUN_180071250(void)
 
 
 
-/* FUN_180071260 @ 0x180071260 */
+// Function: unclassified_zero_return_180071250
+// Purpose: Return a constant zero sentinel.
+// Description: Identical in shape to the adjacent zero-return helper; the
+// available evidence is insufficient to distinguish a stronger purpose.
+/* unclassified_zero_return_180071250 @ 0x180071250 */
 
-undefined4 FUN_180071260(void)
+undefined8 unclassified_zero_return_180071250(void)
+
+{
+  return 0;
+}
+
+
+
+
+// Function: get_global_dword_180b27598
+// Purpose: Read the module-global 32-bit constant at `DAT_180b27598`.
+// Description: This accessor returns the current value of the shared data slot
+// without modifying it.
+/* get_global_dword_180b27598 @ 0x180071260 */
+
+undefined4 get_global_dword_180b27598(void)
 
 {
   return DAT_180b27598;
@@ -8052,10 +8091,15 @@ undefined4 FUN_180071260(void)
 
 
 
-/* FUN_180071270 @ 0x180071270 */
+// Function: unclassified_string_copy_180071270
+// Purpose: Forward a string-like value through the shared constructor helper.
+// Description: This helper seeds a temporary value from `FUN_180724280` and
+// forwards it into `FUN_180722e70`; the exact semantic type is still opaque,
+// so the name records the observed data-flow instead of overclaiming intent.
+/* unclassified_string_copy_180071270 @ 0x180071270 */
 
 undefined8
-FUN_180071270(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+unclassified_string_copy_180071270(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 uVar1;
@@ -8072,9 +8116,13 @@ FUN_180071270(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined
 
 
 
-/* FUN_1800712c0 @ 0x1800712c0 */
+// Function: get_global_dword_180b27698
+// Purpose: Read the module-global 32-bit constant at `DAT_180b27698`.
+// Description: This accessor exposes the shared configuration value without
+// mutating state.
+/* get_global_dword_180b27698 @ 0x1800712c0 */
 
-undefined4 FUN_1800712c0(void)
+undefined4 get_global_dword_180b27698(void)
 
 {
   return DAT_180b27698;
@@ -8109,9 +8157,13 @@ undefined8 * singleton_lazy_init(void)
 
 
 
-/* FUN_180071370 @ 0x180071370 */
+// Function: get_ptr_180ae1378
+// Purpose: Return the address of the shared pointer table.
+// Description: The function is a pure accessor that exposes `PTR_180ae1378`
+// for callers that need the table base.
+/* get_ptr_180ae1378 @ 0x180071370 */
 
-undefined ** FUN_180071370(void)
+undefined ** get_ptr_180ae1378(void)
 
 {
   return &PTR_180ae1378;
@@ -8120,9 +8172,13 @@ undefined ** FUN_180071370(void)
 
 
 
-/* FUN_180071380 @ 0x180071380 */
+// Function: zero_out_param_180071380
+// Purpose: Clear the pointed-to output slot.
+// Description: The first parameter is unused; the helper simply writes zero to
+// `param_2` and returns it for fluent-style chaining.
+/* zero_out_param_180071380 @ 0x180071380 */
 
-undefined8 * FUN_180071380(undefined8 param_1,undefined8 *param_2)
+undefined8 * zero_out_param_180071380(undefined8 param_1,undefined8 *param_2)
 
 {
   *param_2 = 0;
@@ -9487,9 +9543,13 @@ void async_request_hash_clear_thunk(void)
 
 
 
-/* FUN_180073310 @ 0x180073310 */
+// Function: async_request_hashmap_clear_thunk
+// Purpose: Forward hash-map cleanup to the shared async-request cache.
+// Description: This thunk exists only to route through
+// `async_request_hashmap_clear`.
+/* async_request_hashmap_clear_thunk @ 0x180073310 */
 
-void FUN_180073310(void)
+void async_request_hashmap_clear_thunk(void)
 
 {
   async_request_hashmap_clear();
@@ -11691,9 +11751,13 @@ void compressor_interface_set_vftable(undefined8 *param_1)
 
 
 
-/* FUN_180075e40 @ 0x180075e40 */
+// Function: compressor_interface_destructor_thunk
+// Purpose: Reset the compressor interface and optionally release storage.
+// Description: This destructor-style thunk reinstalls the compressor vftable
+// and frees the object when requested by the caller.
+/* compressor_interface_destructor_thunk @ 0x180075e40 */
 
-undefined8 * FUN_180075e40(undefined8 *param_1,ulonglong param_2)
+undefined8 * compressor_interface_destructor_thunk(undefined8 *param_1,ulonglong param_2)
 
 {
   *param_1 = rglCompressor_interface::vftable;
@@ -11706,9 +11770,13 @@ undefined8 * FUN_180075e40(undefined8 *param_1,ulonglong param_2)
 
 
 
-/* FUN_180075e80 @ 0x180075e80 */
+// Function: compressor_interface_set_vftable_thunk
+// Purpose: Restore the compressor interface vftable.
+// Description: This is a small setter thunk used by the interface lifecycle
+// code when only the vftable reset is required.
+/* compressor_interface_set_vftable_thunk @ 0x180075e80 */
 
-void FUN_180075e80(undefined8 *param_1)
+void compressor_interface_set_vftable_thunk(undefined8 *param_1)
 
 {
   *param_1 = rglCompressor_interface::vftable;
@@ -19310,9 +19378,13 @@ LAB_1800802c0:
 
 
 
-/* FUN_180080410 @ 0x180080410 */
+// Function: get_constant_eight
+// Purpose: Return the constant value 8.
+// Description: This helper exposes a literal used by adjacent weighting and
+// sizing logic.
+/* get_constant_eight @ 0x180080410 */
 
-undefined8 FUN_180080410(void)
+undefined8 get_constant_eight(void)
 
 {
   return 8;
@@ -19980,6 +20052,5 @@ void mesh_cache_mesh_stats(longlong param_1)
   *(uint *)(param_1 + 0x208) = (uint)*(ushort *)(lVar2 + 0xc0);
   return;
 }
-
 
 
