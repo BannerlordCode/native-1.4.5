@@ -1,7 +1,22 @@
-/* Module 2: address range 0x18001a59e .. 0x180036840 */
-/* 250 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
+/*
+ * Module: mod_0002
+ * Purpose: SIMD image/video filtering, motion estimation, and RGL resource type registry setup.
+ *
+ * Context: Covers address range 0x18001a59e .. 0x180036840 of TaleWorlds.Native.dll.
+ * The first half of the module implements low-level pixel-block routines
+ * (deblock, IDCT, blur, scale, convolution, downsample) used by the video/image
+ * pipeline; the second half registers resource type descriptors, asset directory
+ * constants, and render-setting name strings for the RGL engine.
+ *
+ * Notes: Auto-split from Ghidra 12.1.2 decompilation. Routines rely heavily on
+ * packed SIMD intrinsics (psubusb, paddsb, pmulhw, psraw, packsswb, etc.) and
+ * on fixed global data tables for filter coefficients and type GUIDs.
+ */
 #include "../TaleWorlds.Native.h"
 
+// Function: dc_4x4_add
+// Purpose: Apply a DC predictor to a 4x4 block.
+// Description: Adds the shared DC coefficient to each residual sample, clamps the result to the byte range, and writes the reconstructed 4x4 block to the destination.
 /* dc_4x4_add @ 0x18001a59e */
 
 void dc_4x4_add(undefined4 param_1,undefined4 *param_2,int param_3,undefined4 *param_4,
@@ -129,6 +144,9 @@ void dc_4x4_add(undefined4 param_1,undefined4 *param_2,int param_3,undefined4 *p
 
 
 
+// Function: multiply_4x4
+// Purpose: Element-wise multiply two 4x4 blocks.
+// Description: Multiplies corresponding packed lanes of two input blocks and stores the resulting 4x4 block.
 /* multiply_4x4 @ 0x18001a630 */
 
 void multiply_4x4(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3)
@@ -174,6 +192,9 @@ void multiply_4x4(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3)
 
 
 
+// Function: idct_4x4_add
+// Purpose: 4x4 inverse DCT with residual addition.
+// Description: Transforms a 4x4 coefficient block through an inverse DCT, adds the residual to the prediction, and clamps to [0,255].
 /* idct_4x4_add @ 0x18001a682 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -416,6 +437,9 @@ void idct_4x4_add(undefined8 *param_1,undefined8 *param_2,undefined4 *param_3,in
 
 
 
+// Function: deblock_filter_8
+// Purpose: Deblocking loop filter across an 8-pixel edge.
+// Description: Smooths blocking artifacts along an 8-sample edge using thresholds, absolute differences, and signed/unsigned saturation arithmetic.
 /* deblock_filter_8 @ 0x18001a840 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -951,6 +975,9 @@ void deblock_filter_8(longlong param_1,int param_2,undefined1 (*param_3) [16],
 
 
 
+// Function: deblock_filter_16
+// Purpose: Deblocking loop filter across a 16-pixel edge.
+// Description: Applies directional loop-filter smoothing to a 16-sample luma or chroma edge based on local gradient thresholds.
 /* deblock_filter_16 @ 0x18001ab27 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -1617,6 +1644,9 @@ void deblock_filter_16(undefined1 (*param_1) [16],int param_2,undefined1 (*param
 
 
 
+// Function: deblock_filter_16wide_dual
+// Purpose: Dual 16-wide deblocking filter pass.
+// Description: Processes two adjacent 16-pixel edges in one pass using packed byte operations.
 /* deblock_filter_16wide_dual @ 0x18001ae53 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -2315,6 +2345,9 @@ void deblock_filter_16wide_dual(longlong param_1,int param_2,undefined1 (*param_
 
 
 
+// Function: deblock_filter_8wide_dual
+// Purpose: Dual 8-wide deblocking filter pass.
+// Description: Filters two parallel 8-pixel edges with shared threshold state.
 /* deblock_filter_8wide_dual @ 0x18001b1ed */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -3502,6 +3535,9 @@ void deblock_filter_8wide_dual(longlong param_1,int param_2,undefined1 (*param_3
 
 
 
+// Function: deblock_filter_8wide_single
+// Purpose: Single 8-wide deblocking filter pass.
+// Description: Applies the conditional deblocking filter to one 8-pixel edge.
 /* deblock_filter_8wide_single @ 0x18001b646 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -5159,6 +5195,9 @@ void deblock_filter_8wide_single(longlong param_1,int param_2,undefined1 (*param
 
 
 
+// Function: deblock_luma_edge
+// Purpose: Deblock a luma macroblock edge.
+// Description: Implements the luma-specific loop filter decision and sample modification.
 /* deblock_luma_edge @ 0x18001bba5 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -6818,6 +6857,9 @@ void deblock_luma_edge(longlong param_1,int param_2,undefined1 (*param_3) [16],
 
 
 
+// Function: deblock_edge_p0q0
+// Purpose: Smooth p0/q0 samples at a block edge.
+// Description: Computes and applies the p0/q0 adjustment step of the deblocking filter.
 /* deblock_edge_p0q0 @ 0x18001c10b */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -6942,6 +6984,9 @@ void deblock_edge_p0q0(undefined1 (*param_1) [16],int param_2,undefined1 (*param
 
 
 
+// Function: deblock_chroma_edge
+// Purpose: Deblock a chroma macroblock edge.
+// Description: Applies the chroma loop filter with weaker smoothing than the luma path.
 /* deblock_chroma_edge @ 0x18001c253 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -7585,6 +7630,9 @@ void deblock_chroma_edge(longlong param_1,int param_2,undefined1 (*param_3) [16]
 
 
 
+// Function: inverse_transform_8point
+// Purpose: One-dimensional 8-point inverse transform.
+// Description: Computes an 8-point 1-D inverse transform used by the video codec paths.
 /* inverse_transform_8point @ 0x18001c560 */
 
 void inverse_transform_8point(short *param_1,undefined2 *param_2)
@@ -7705,6 +7753,9 @@ void inverse_transform_8point(short *param_1,undefined2 *param_2)
 
 
 
+// Function: filter_h_6tap_bgra
+// Purpose: Horizontal 6-tap BGRA interpolation filter.
+// Description: Convolves a 6-tap filter horizontally across BGRA pixels for sub-pixel interpolation.
 /* filter_h_6tap_bgra @ 0x18001c6d0 */
 
 void filter_h_6tap_bgra(longlong param_1,ulonglong *param_2,int param_3,undefined8 param_4,int param_5,
@@ -7823,6 +7874,9 @@ void filter_h_6tap_bgra(longlong param_1,ulonglong *param_2,int param_3,undefine
 
 
 
+// Function: filter_v_6tap_bgra
+// Purpose: Vertical 6-tap BGRA interpolation filter.
+// Description: Convolves a 6-tap filter vertically across BGRA pixels for sub-pixel interpolation.
 /* filter_v_6tap_bgra @ 0x18001c78b */
 
 void filter_v_6tap_bgra(longlong param_1,undefined4 *param_2,int param_3,int param_4,undefined8 param_5,
@@ -7926,6 +7980,9 @@ void filter_v_6tap_bgra(longlong param_1,undefined4 *param_2,int param_3,int par
 
 
 
+// Function: copy_pixel_block_strided
+// Purpose: Copy a pixel block (copy pixel block strided).
+// Description: Block memory copy with strided layout, used by scaling and texture upload paths.
 /* copy_pixel_block_strided @ 0x18001cb80 */
 
 void copy_pixel_block_strided(undefined8 *param_1,int param_2,undefined8 *param_3,int param_4)
@@ -8027,6 +8084,9 @@ void copy_pixel_block_strided(undefined8 *param_1,int param_2,undefined8 *param_
 
 
 
+// Function: copy_small_block_strided
+// Purpose: Copy a pixel block (copy small block strided).
+// Description: Block memory copy with strided layout, used by scaling and texture upload paths.
 /* copy_small_block_strided @ 0x18001cc90 */
 
 void copy_small_block_strided(undefined8 *param_1,int param_2,undefined8 *param_3,int param_4)
@@ -8061,6 +8121,9 @@ void copy_small_block_strided(undefined8 *param_1,int param_2,undefined8 *param_
 
 
 
+// Function: copy_row32_strided
+// Purpose: Copy a pixel block (copy row32 strided).
+// Description: Block memory copy with strided layout, used by scaling and texture upload paths.
 /* copy_row32_strided @ 0x18001cd0f */
 
 void copy_row32_strided(undefined8 *param_1,int param_2,undefined8 *param_3,int param_4)
@@ -8085,6 +8148,9 @@ void copy_row32_strided(undefined8 *param_1,int param_2,undefined8 *param_3,int 
 
 
 
+// Function: convolve_8tap_bgra
+// Purpose: Convolve pixels (convolve 8tap bgra).
+// Description: Applies a multi-tap convolution kernel to BGRA or similar packed pixel blocks.
 /* convolve_8tap_bgra @ 0x18001cee0 */
 
 void convolve_8tap_bgra(undefined4 *param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
@@ -8454,6 +8520,9 @@ void convolve_8tap_bgra(undefined4 *param_1,int param_2,undefined4 *param_3,int 
 
 
 
+// Function: convolve_8tap_2px
+// Purpose: Convolve pixels (convolve 8tap 2px).
+// Description: Applies a multi-tap convolution kernel to BGRA or similar packed pixel blocks.
 /* convolve_8tap_2px @ 0x18001d07d */
 
 void convolve_8tap_2px(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
@@ -8972,6 +9041,9 @@ void convolve_8tap_2px(ulonglong *param_1,int param_2,undefined8 *param_3,int pa
 
 
 
+// Function: convolve_8tap_2px_x2
+// Purpose: Convolve pixels (convolve 8tap 2px x2).
+// Description: Applies a multi-tap convolution kernel to BGRA or similar packed pixel blocks.
 /* convolve_8tap_2px_x2 @ 0x18001d275 */
 
 void convolve_8tap_2px_x2(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
@@ -9988,6 +10060,9 @@ void convolve_8tap_2px_x2(ulonglong *param_1,int param_2,undefined8 *param_3,int
 
 
 
+// Function: convolve_8tap_bgra_blend
+// Purpose: Convolve pixels (convolve 8tap bgra blend).
+// Description: Applies a multi-tap convolution kernel to BGRA or similar packed pixel blocks.
 /* convolve_8tap_bgra_blend @ 0x18001d54c */
 
 void convolve_8tap_bgra_blend(undefined4 *param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
@@ -10384,6 +10459,9 @@ void convolve_8tap_bgra_blend(undefined4 *param_1,int param_2,undefined4 *param_
 
 
 
+// Function: blur_vertical_8tap_blend_8
+// Purpose: Blur pixels (blur vertical 8tap blend 8).
+// Description: Gaussian/averaging blur pass on packed pixel data using the indicated tap count and blend mode.
 /* blur_vertical_8tap_blend_8 @ 0x18001d6f1 */
 
 void blur_vertical_8tap_blend_8(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
@@ -10918,6 +10996,9 @@ void blur_vertical_8tap_blend_8(ulonglong *param_1,int param_2,undefined8 *param
 
 
 
+// Function: blur_vertical_8tap_blend_16
+// Purpose: Blur pixels (blur vertical 8tap blend 16).
+// Description: Gaussian/averaging blur pass on packed pixel data using the indicated tap count and blend mode.
 /* blur_vertical_8tap_blend_16 @ 0x18001d8f1 */
 
 void blur_vertical_8tap_blend_16(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
@@ -11956,6 +12037,9 @@ void blur_vertical_8tap_blend_16(ulonglong *param_1,int param_2,undefined8 *para
 
 
 
+// Function: blur_horizontal_8tap_4
+// Purpose: Blur pixels (blur horizontal 8tap 4).
+// Description: Gaussian/averaging blur pass on packed pixel data using the indicated tap count and blend mode.
 /* blur_horizontal_8tap_4 @ 0x18001dbd9 */
 
 void blur_horizontal_8tap_4(longlong param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
@@ -12330,6 +12414,9 @@ void blur_horizontal_8tap_4(longlong param_1,int param_2,undefined4 *param_3,int
 
 
 
+// Function: blur_horizontal_8tap_8
+// Purpose: Blur pixels (blur horizontal 8tap 8).
+// Description: Gaussian/averaging blur pass on packed pixel data using the indicated tap count and blend mode.
 /* blur_horizontal_8tap_8 @ 0x18001dd8d */
 
 void blur_horizontal_8tap_8(longlong param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
@@ -12825,6 +12912,9 @@ void blur_horizontal_8tap_8(longlong param_1,int param_2,undefined8 *param_3,int
 
 
 
+// Function: blur_horizontal_8tap_16
+// Purpose: Blur pixels (blur horizontal 8tap 16).
+// Description: Gaussian/averaging blur pass on packed pixel data using the indicated tap count and blend mode.
 /* blur_horizontal_8tap_16 @ 0x18001df9c */
 
 void blur_horizontal_8tap_16(longlong param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
@@ -13801,6 +13891,9 @@ void blur_horizontal_8tap_16(longlong param_1,int param_2,undefined8 *param_3,in
 
 
 
+// Function: scale_bgra_8tap_blend
+// Purpose: Scale an image region (scale bgra 8tap blend).
+// Description: Resamples pixel data with 2-tap or 8-tap horizontal/vertical filters, with optional blending.
 /* scale_bgra_8tap_blend @ 0x18001e299 */
 
 void scale_bgra_8tap_blend(longlong param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
@@ -14200,6 +14293,9 @@ void scale_bgra_8tap_blend(longlong param_1,int param_2,undefined4 *param_3,int 
 
 
 
+// Function: scale_8byte_8tap_blend
+// Purpose: Scale an image region (scale 8byte 8tap blend).
+// Description: Resamples pixel data with 2-tap or 8-tap horizontal/vertical filters, with optional blending.
 /* scale_8byte_8tap_blend @ 0x18001e455 */
 
 void scale_8byte_8tap_blend(longlong param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
@@ -14712,6 +14808,9 @@ void scale_8byte_8tap_blend(longlong param_1,int param_2,undefined8 *param_3,int
 
 
 
+// Function: scale_8byte_8tap_blend_dual
+// Purpose: Scale an image region (scale 8byte 8tap blend dual).
+// Description: Resamples pixel data with 2-tap or 8-tap horizontal/vertical filters, with optional blending.
 /* scale_8byte_8tap_blend_dual @ 0x18001e66c */
 
 void scale_8byte_8tap_blend_dual(longlong param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
@@ -15712,6 +15811,9 @@ void scale_8byte_8tap_blend_dual(longlong param_1,int param_2,undefined8 *param_
 
 
 
+// Function: scale_bgra_2tap
+// Purpose: Scale an image region (scale bgra 2tap).
+// Description: Resamples pixel data with 2-tap or 8-tap horizontal/vertical filters, with optional blending.
 /* scale_bgra_2tap @ 0x18001e980 */
 
 void scale_bgra_2tap(undefined4 *param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
@@ -15818,6 +15920,9 @@ void scale_bgra_2tap(undefined4 *param_1,int param_2,undefined4 *param_3,int par
 
 
 
+// Function: scale_8byte_2tap
+// Purpose: Scale an image region (scale 8byte 2tap).
+// Description: Resamples pixel data with 2-tap or 8-tap horizontal/vertical filters, with optional blending.
 /* scale_8byte_2tap @ 0x18001ea21 */
 
 void scale_8byte_2tap(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
@@ -15994,6 +16099,9 @@ void scale_8byte_2tap(ulonglong *param_1,int param_2,undefined8 *param_3,int par
 
 
 
+// Function: scale_16byte_2tap
+// Purpose: Scale an image region (scale 16byte 2tap).
+// Description: Resamples pixel data with 2-tap or 8-tap horizontal/vertical filters, with optional blending.
 /* scale_16byte_2tap @ 0x18001eada */
 
 void scale_16byte_2tap(undefined1 (*param_1) [16],int param_2,char *param_3,int param_4,int param_5,
@@ -16215,6 +16323,9 @@ void scale_16byte_2tap(undefined1 (*param_1) [16],int param_2,char *param_3,int 
 
 
 
+// Function: scale_bgra_2tap_blend
+// Purpose: Scale an image region (scale bgra 2tap blend).
+// Description: Resamples pixel data with 2-tap or 8-tap horizontal/vertical filters, with optional blending.
 /* scale_bgra_2tap_blend @ 0x18001ebb8 */
 
 void scale_bgra_2tap_blend(undefined4 *param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
@@ -16348,6 +16459,9 @@ void scale_bgra_2tap_blend(undefined4 *param_1,int param_2,undefined4 *param_3,i
 
 
 
+// Function: scale_2tap_blend_8px
+// Purpose: Scale an image region (scale 2tap blend 8px).
+// Description: Resamples pixel data with 2-tap or 8-tap horizontal/vertical filters, with optional blending.
 /* scale_2tap_blend_8px @ 0x18001ec61 */
 
 void scale_2tap_blend_8px(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
@@ -16541,6 +16655,9 @@ void scale_2tap_blend_8px(ulonglong *param_1,int param_2,undefined8 *param_3,int
 
 
 
+// Function: scale_8tap_blend_16px
+// Purpose: Scale an image region (scale 8tap blend 16px).
+// Description: Resamples pixel data with 2-tap or 8-tap horizontal/vertical filters, with optional blending.
 /* scale_8tap_blend_16px @ 0x18001ed22 */
 
 void scale_8tap_blend_16px(undefined1 (*param_1) [16],int param_2,undefined1 *param_3,int param_4,
@@ -16794,6 +16911,9 @@ void scale_8tap_blend_16px(undefined1 (*param_1) [16],int param_2,undefined1 *pa
 
 
 
+// Function: scale_2tap_store_4px
+// Purpose: Scale an image region (scale 2tap store 4px).
+// Description: Resamples pixel data with 2-tap or 8-tap horizontal/vertical filters, with optional blending.
 /* scale_2tap_store_4px @ 0x18001ee08 */
 
 void scale_2tap_store_4px(undefined1 (*param_1) [16],int param_2,undefined4 *param_3,int param_4,
@@ -16901,6 +17021,9 @@ void scale_2tap_store_4px(undefined1 (*param_1) [16],int param_2,undefined4 *par
 
 
 
+// Function: scale_2tap_store_8px
+// Purpose: Scale an image region (scale 2tap store 8px).
+// Description: Resamples pixel data with 2-tap or 8-tap horizontal/vertical filters, with optional blending.
 /* scale_2tap_store_8px @ 0x18001eead */
 
 void scale_2tap_store_8px(undefined1 (*param_1) [16],int param_2,undefined8 *param_3,int param_4,
@@ -17070,6 +17193,9 @@ void scale_2tap_store_8px(undefined1 (*param_1) [16],int param_2,undefined8 *par
 
 
 
+// Function: scale_8tap_store_16px
+// Purpose: Scale an image region (scale 8tap store 16px).
+// Description: Resamples pixel data with 2-tap or 8-tap horizontal/vertical filters, with optional blending.
 /* scale_8tap_store_16px @ 0x18001ef6a */
 
 void scale_8tap_store_16px(undefined1 (*param_1) [16],int param_2,char *param_3,int param_4,int param_5,
@@ -17291,6 +17417,9 @@ void scale_8tap_store_16px(undefined1 (*param_1) [16],int param_2,char *param_3,
 
 
 
+// Function: scale_2tap_blend_4px
+// Purpose: Scale an image region (scale 2tap blend 4px).
+// Description: Resamples pixel data with 2-tap or 8-tap horizontal/vertical filters, with optional blending.
 /* scale_2tap_blend_4px @ 0x18001f048 */
 
 void scale_2tap_blend_4px(undefined1 (*param_1) [16],int param_2,undefined4 *param_3,int param_4,
@@ -17426,6 +17555,9 @@ void scale_2tap_blend_4px(undefined1 (*param_1) [16],int param_2,undefined4 *par
 
 
 
+// Function: scale_2tap_blend_8px_row
+// Purpose: Scale an image region (scale 2tap blend 8px row).
+// Description: Resamples pixel data with 2-tap or 8-tap horizontal/vertical filters, with optional blending.
 /* scale_2tap_blend_8px_row @ 0x18001f0f5 */
 
 void scale_2tap_blend_8px_row(undefined1 (*param_1) [16],int param_2,undefined8 *param_3,int param_4,
@@ -17612,6 +17744,9 @@ void scale_2tap_blend_8px_row(undefined1 (*param_1) [16],int param_2,undefined8 
 
 
 
+// Function: scale_8tap_blend_16px_v
+// Purpose: Scale an image region (scale 8tap blend 16px v).
+// Description: Resamples pixel data with 2-tap or 8-tap horizontal/vertical filters, with optional blending.
 /* scale_8tap_blend_16px_v @ 0x18001f1ba */
 
 void scale_8tap_blend_16px_v(undefined1 (*param_1) [16],int param_2,undefined1 *param_3,int param_4,
@@ -17865,6 +18000,9 @@ void scale_8tap_blend_16px_v(undefined1 (*param_1) [16],int param_2,undefined1 *
 
 
 
+// Function: maxfilter_4tap_store_16px
+// Purpose: Apply a max filter (maxfilter 4tap store 16px).
+// Description: Computes the local maximum over a 4-tap neighbourhood and stores or blends the result.
 /* maxfilter_4tap_store_16px @ 0x18001f2a0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -18208,6 +18346,9 @@ void maxfilter_4tap_store_16px(longlong param_1,longlong param_2,char *param_3,l
 
 
 
+// Function: maxfilter_4tap_blend_16px
+// Purpose: Apply a max filter (maxfilter 4tap blend 16px).
+// Description: Computes the local maximum over a 4-tap neighbourhood and stores or blends the result.
 /* maxfilter_4tap_blend_16px @ 0x18001f4a0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -18582,6 +18723,9 @@ void maxfilter_4tap_blend_16px(longlong param_1,longlong param_2,undefined1 *par
 
 
 
+// Function: maxfilter_4tap_store_2row
+// Purpose: Apply a max filter (maxfilter 4tap store 2row).
+// Description: Computes the local maximum over a 4-tap neighbourhood and stores or blends the result.
 /* maxfilter_4tap_store_2row @ 0x18001f6a0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -19123,6 +19267,9 @@ void maxfilter_4tap_store_2row(longlong param_1,longlong param_2,undefined8 *par
 
 
 
+// Function: blur_3tap_bgra_blend
+// Purpose: Blur pixels (blur 3tap bgra blend).
+// Description: Gaussian/averaging blur pass on packed pixel data using the indicated tap count and blend mode.
 /* blur_3tap_bgra_blend @ 0x18001f950 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -19706,6 +19853,9 @@ void blur_3tap_bgra_blend(longlong param_1,longlong param_2,undefined8 *param_3,
 
 
 
+// Function: blur_3tap_rgb
+// Purpose: Blur pixels (blur 3tap rgb).
+// Description: Gaussian/averaging blur pass on packed pixel data using the indicated tap count and blend mode.
 /* blur_3tap_rgb @ 0x18001fc20 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -20107,6 +20257,9 @@ void blur_3tap_rgb(longlong param_1,longlong param_2,undefined4 *param_3,longlon
 
 
 
+// Function: blur_3tap_rgb_blend
+// Purpose: Blur pixels (blur 3tap rgb blend).
+// Description: Gaussian/averaging blur pass on packed pixel data using the indicated tap count and blend mode.
 /* blur_3tap_rgb_blend @ 0x18001fe40 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -20579,6 +20732,9 @@ void blur_3tap_rgb_blend(longlong param_1,longlong param_2,undefined4 *param_3,l
 
 
 
+// Function: blur_8tap_bgra
+// Purpose: Blur pixels (blur 8tap bgra).
+// Description: Gaussian/averaging blur pass on packed pixel data using the indicated tap count and blend mode.
 /* blur_8tap_bgra @ 0x180020080 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -21176,6 +21332,9 @@ void blur_8tap_bgra(ulonglong *param_1,longlong param_2,undefined8 *param_3,long
 
 
 
+// Function: blur_8tap_bgra_blend
+// Purpose: Blur pixels (blur 8tap bgra blend).
+// Description: Gaussian/averaging blur pass on packed pixel data using the indicated tap count and blend mode.
 /* blur_8tap_bgra_blend @ 0x180020290 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -21796,6 +21955,9 @@ void blur_8tap_bgra_blend(ulonglong *param_1,longlong param_2,undefined8 *param_
 
 
 
+// Function: blur_pass_8b_overwrite
+// Purpose: Blur pixels (blur pass 8b overwrite).
+// Description: Gaussian/averaging blur pass on packed pixel data using the indicated tap count and blend mode.
 /* blur_pass_8b_overwrite @ 0x1800204b0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -22734,6 +22896,9 @@ void blur_pass_8b_overwrite(ulonglong *param_1,longlong param_2,undefined8 *para
 
 
 
+// Function: blur_pass_8b_blend
+// Purpose: Blur pixels (blur pass 8b blend).
+// Description: Gaussian/averaging blur pass on packed pixel data using the indicated tap count and blend mode.
 /* blur_pass_8b_blend @ 0x180020730 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -23699,6 +23864,9 @@ void blur_pass_8b_blend(ulonglong *param_1,longlong param_2,undefined8 *param_3,
 
 
 
+// Function: blur_pass_4b_overwrite
+// Purpose: Blur pixels (blur pass 4b overwrite).
+// Description: Gaussian/averaging blur pass on packed pixel data using the indicated tap count and blend mode.
 /* blur_pass_4b_overwrite @ 0x1800209d0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -24119,6 +24287,9 @@ void blur_pass_4b_overwrite(undefined4 *param_1,longlong param_2,undefined4 *par
 
 
 
+// Function: blur_pass_4b_blend
+// Purpose: Blur pixels (blur pass 4b blend).
+// Description: Gaussian/averaging blur pass on packed pixel data using the indicated tap count and blend mode.
 /* blur_pass_4b_blend @ 0x180020c50 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -24598,6 +24769,9 @@ void blur_pass_4b_blend(undefined4 *param_1,longlong param_2,undefined4 *param_3
 
 
 
+// Function: downscale2x_v_rgba8
+// Purpose: 2x downscale pass (downscale2x v rgba8).
+// Description: Vertical or horizontal 2:1 downsample of RGBA data in 8/16/32-bit-per-channel modes, with optional blending.
 /* downscale2x_v_rgba8 @ 0x180020ef0 */
 
 void downscale2x_v_rgba8(undefined4 *param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
@@ -24655,6 +24829,9 @@ void downscale2x_v_rgba8(undefined4 *param_1,int param_2,undefined4 *param_3,int
 
 
 
+// Function: downscale2x_v_rgba16
+// Purpose: 2x downscale pass (downscale2x v rgba16).
+// Description: Vertical or horizontal 2:1 downsample of RGBA data in 8/16/32-bit-per-channel modes, with optional blending.
 /* downscale2x_v_rgba16 @ 0x180020f78 */
 
 void downscale2x_v_rgba16(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
@@ -24784,6 +24961,9 @@ void downscale2x_v_rgba16(ulonglong *param_1,int param_2,undefined8 *param_3,int
 
 
 
+// Function: downscale2x_v_rgba32
+// Purpose: 2x downscale pass (downscale2x v rgba32).
+// Description: Vertical or horizontal 2:1 downsample of RGBA data in 8/16/32-bit-per-channel modes, with optional blending.
 /* downscale2x_v_rgba32 @ 0x180021022 */
 
 void downscale2x_v_rgba32(undefined1 (*param_1) [16],int param_2,char *param_3,int param_4,int param_5,
@@ -24940,6 +25120,9 @@ void downscale2x_v_rgba32(undefined1 (*param_1) [16],int param_2,char *param_3,i
 
 
 
+// Function: downscale2x_v_rgba8_blend
+// Purpose: 2x downscale pass (downscale2x v rgba8 blend).
+// Description: Vertical or horizontal 2:1 downsample of RGBA data in 8/16/32-bit-per-channel modes, with optional blending.
 /* downscale2x_v_rgba8_blend @ 0x1800210e2 */
 
 void downscale2x_v_rgba8_blend(undefined4 *param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
@@ -25025,6 +25208,9 @@ void downscale2x_v_rgba8_blend(undefined4 *param_1,int param_2,undefined4 *param
 
 
 
+// Function: downscale2x_v_rgba16_blend
+// Purpose: 2x downscale pass (downscale2x v rgba16 blend).
+// Description: Vertical or horizontal 2:1 downsample of RGBA data in 8/16/32-bit-per-channel modes, with optional blending.
 /* downscale2x_v_rgba16_blend @ 0x180021172 */
 
 void downscale2x_v_rgba16_blend(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
@@ -25170,6 +25356,9 @@ void downscale2x_v_rgba16_blend(ulonglong *param_1,int param_2,undefined8 *param
 
 
 
+// Function: downscale2x_v_rgba32_blend
+// Purpose: 2x downscale pass (downscale2x v rgba32 blend).
+// Description: Vertical or horizontal 2:1 downsample of RGBA data in 8/16/32-bit-per-channel modes, with optional blending.
 /* downscale2x_v_rgba32_blend @ 0x180021224 */
 
 void downscale2x_v_rgba32_blend(undefined1 (*param_1) [16],int param_2,undefined1 *param_3,int param_4,
@@ -25358,6 +25547,9 @@ void downscale2x_v_rgba32_blend(undefined1 (*param_1) [16],int param_2,undefined
 
 
 
+// Function: downscale2x_h_rgba8
+// Purpose: 2x downscale pass (downscale2x h rgba8).
+// Description: Vertical or horizontal 2:1 downsample of RGBA data in 8/16/32-bit-per-channel modes, with optional blending.
 /* downscale2x_h_rgba8 @ 0x1800212ec */
 
 void downscale2x_h_rgba8(undefined1 (*param_1) [16],int param_2,undefined4 *param_3,int param_4,
@@ -25442,6 +25634,9 @@ void downscale2x_h_rgba8(undefined1 (*param_1) [16],int param_2,undefined4 *para
 
 
 
+// Function: downscale2x_h_rgba16
+// Purpose: 2x downscale pass (downscale2x h rgba16).
+// Description: Vertical or horizontal 2:1 downsample of RGBA data in 8/16/32-bit-per-channel modes, with optional blending.
 /* downscale2x_h_rgba16 @ 0x180021378 */
 
 void downscale2x_h_rgba16(undefined1 (*param_1) [16],int param_2,undefined8 *param_3,int param_4,
@@ -25564,6 +25759,9 @@ void downscale2x_h_rgba16(undefined1 (*param_1) [16],int param_2,undefined8 *par
 
 
 
+// Function: downscale2x_h_rgba32
+// Purpose: 2x downscale pass (downscale2x h rgba32).
+// Description: Vertical or horizontal 2:1 downsample of RGBA data in 8/16/32-bit-per-channel modes, with optional blending.
 /* downscale2x_h_rgba32 @ 0x180021426 */
 
 void downscale2x_h_rgba32(undefined1 (*param_1) [16],int param_2,char *param_3,int param_4,int param_5,
@@ -25718,6 +25916,9 @@ void downscale2x_h_rgba32(undefined1 (*param_1) [16],int param_2,char *param_3,i
 
 
 
+// Function: downscale2x_h_rgba8_blend
+// Purpose: 2x downscale pass (downscale2x h rgba8 blend).
+// Description: Vertical or horizontal 2:1 downsample of RGBA data in 8/16/32-bit-per-channel modes, with optional blending.
 /* downscale2x_h_rgba8_blend @ 0x1800214e6 */
 
 void downscale2x_h_rgba8_blend(undefined1 (*param_1) [16],int param_2,undefined4 *param_3,int param_4,
@@ -25830,6 +26031,9 @@ void downscale2x_h_rgba8_blend(undefined1 (*param_1) [16],int param_2,undefined4
 
 
 
+// Function: downscale2x_h_rgba16_blend
+// Purpose: 2x downscale pass (downscale2x h rgba16 blend).
+// Description: Vertical or horizontal 2:1 downsample of RGBA data in 8/16/32-bit-per-channel modes, with optional blending.
 /* downscale2x_h_rgba16_blend @ 0x18002157a */
 
 void downscale2x_h_rgba16_blend(undefined1 (*param_1) [16],int param_2,undefined8 *param_3,int param_4,
@@ -25969,6 +26173,9 @@ void downscale2x_h_rgba16_blend(undefined1 (*param_1) [16],int param_2,undefined
 
 
 
+// Function: downscale2x_h_rgba32_blend
+// Purpose: 2x downscale pass (downscale2x h rgba32 blend).
+// Description: Vertical or horizontal 2:1 downsample of RGBA data in 8/16/32-bit-per-channel modes, with optional blending.
 /* downscale2x_h_rgba32_blend @ 0x180021630 */
 
 void downscale2x_h_rgba32_blend(undefined1 (*param_1) [16],int param_2,undefined1 *param_3,int param_4,
@@ -26155,6 +26362,9 @@ void downscale2x_h_rgba32_blend(undefined1 (*param_1) [16],int param_2,undefined
 
 
 
+// Function: sum_squared_diff_rgba8
+// Purpose: Compute sum of squared differences (sum squared diff rgba8).
+// Description: Calculates SSD between two RGBA blocks for motion-estimation or quality metrics.
 /* sum_squared_diff_rgba8 @ 0x180021700 */
 
 int sum_squared_diff_rgba8(undefined4 *param_1,longlong param_2,int param_3,int param_4,undefined4 *param_5,
@@ -27076,6 +27286,9 @@ int sum_squared_diff_rgba8(undefined4 *param_1,longlong param_2,int param_3,int 
 
 
 
+// Function: sum_squared_diff_rgba16
+// Purpose: Compute sum of squared differences (sum squared diff rgba16).
+// Description: Calculates SSD between two RGBA blocks for motion-estimation or quality metrics.
 /* sum_squared_diff_rgba16 @ 0x180021d70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -30545,6 +30758,9 @@ int sum_squared_diff_rgba16(ulonglong *param_1,longlong param_2,int param_3,int 
 
 
 
+// Function: block_match_ssd_subpel
+// Purpose: Motion-estimation helper (block match ssd subpel).
+// Description: Computes block matching cost (SAD/SSD) for inter-prediction search, often using SIMD.
 /* block_match_ssd_subpel @ 0x180022810 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -33273,6 +33489,9 @@ int block_match_ssd_subpel(undefined1 (*param_1) [16],longlong param_2,int param
 
 
 
+// Function: compute_block_sad_ssd_32
+// Purpose: Motion-estimation helper (compute block sad ssd 32).
+// Description: Computes block matching cost (SAD/SSD) for inter-prediction search, often using SIMD.
 /* compute_block_sad_ssd_32 @ 0x1800232d0 */
 
 int compute_block_sad_ssd_32(undefined4 *param_1,longlong param_2,int param_3,int param_4,undefined4 *param_5,
@@ -34142,6 +34361,9 @@ int compute_block_sad_ssd_32(undefined4 *param_1,longlong param_2,int param_3,in
 
 
 
+// Function: compute_block_sad_ssd_64
+// Purpose: Motion-estimation helper (compute block sad ssd 64).
+// Description: Computes block matching cost (SAD/SSD) for inter-prediction search, often using SIMD.
 /* compute_block_sad_ssd_64 @ 0x1800238c0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -37158,6 +37380,9 @@ int compute_block_sad_ssd_64(ulonglong *param_1,longlong param_2,int param_3,int
 
 
 
+// Function: compute_block_ssd
+// Purpose: Motion-estimation helper (compute block ssd).
+// Description: Computes block matching cost (SAD/SSD) for inter-prediction search, often using SIMD.
 /* compute_block_ssd @ 0x180024290 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -39517,6 +39742,9 @@ int compute_block_ssd(undefined1 (*param_1) [16],longlong param_2,int param_3,in
 
 
 
+// Function: compute_block_ssd_mc
+// Purpose: Motion-estimation helper (compute block ssd mc).
+// Description: Computes block matching cost (SAD/SSD) for inter-prediction search, often using SIMD.
 /* compute_block_ssd_mc @ 0x180024c40 */
 
 int compute_block_ssd_mc(undefined4 *param_1,longlong param_2,int param_3,int param_4,undefined4 *param_5,
@@ -40568,6 +40796,9 @@ int compute_block_ssd_mc(undefined4 *param_1,longlong param_2,int param_3,int pa
 
 
 
+// Function: block_match_ssd_cost
+// Purpose: Motion-estimation helper (block match ssd cost).
+// Description: Computes block matching cost (SAD/SSD) for inter-prediction search, often using SIMD.
 /* block_match_ssd_cost @ 0x180025360 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -44250,6 +44481,9 @@ int block_match_ssd_cost(ulonglong *param_1,longlong param_2,int param_3,int par
 
 
 
+// Function: bipred_ssd_mmx
+// Purpose: Motion-estimation helper (bipred ssd mmx).
+// Description: Computes block matching cost (SAD/SSD) for inter-prediction search, often using SIMD.
 /* bipred_ssd_mmx @ 0x180026a20 */
 
 int bipred_ssd_mmx(undefined4 *param_1,longlong param_2,int param_3,int param_4,undefined4 *param_5,
@@ -45250,6 +45484,9 @@ int bipred_ssd_mmx(undefined4 *param_1,longlong param_2,int param_3,int param_4,
 
 
 
+// Function: bipred_ssd_sse2
+// Purpose: Motion-estimation helper (bipred ssd sse2).
+// Description: Computes block matching cost (SAD/SSD) for inter-prediction search, often using SIMD.
 /* bipred_ssd_sse2 @ 0x1800270c0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -48488,6 +48725,9 @@ int bipred_ssd_sse2(ulonglong *param_1,longlong param_2,int param_3,int param_4,
 
 
 
+// Function: deblock_smooth_filter
+// Purpose: Smoothing filter used inside the deblocking path.
+// Description: Applies a strong low-pass smoothing operation when the deblocking decision permits it.
 /* deblock_smooth_filter @ 0x1800285b0 */
 
 undefined8
@@ -48926,6 +49166,9 @@ deblock_smooth_filter(undefined1 (*param_1) [16],undefined1 (*param_2) [16],uint
 
 
 
+// Function: local_variance_noise_reduce
+// Purpose: Reduce noise using local variance.
+// Description: Adaptive spatial noise reduction guided by per-pixel local variance.
 /* local_variance_noise_reduce @ 0x180028893 */
 
 void local_variance_noise_reduce(undefined8 *param_1,int param_2,undefined8 param_3,int param_4,int param_5)
@@ -49390,6 +49633,9 @@ void local_variance_noise_reduce(undefined8 *param_1,int param_2,undefined8 para
 
 
 
+// Function: local_variance_noise_reduce_h
+// Purpose: Horizontal pass of local-variance noise reduction.
+// Description: Applies the horizontal portion of the adaptive noise-reduction filter.
 /* local_variance_noise_reduce_h @ 0x180028ade */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -49564,6 +49810,9 @@ undefined8 local_variance_noise_reduce_h(undefined8 *param_1,int param_2,int par
 
 
 
+// Function: film_grain_noise_add
+// Purpose: Add film-grain noise to pixels.
+// Description: Blends pseudo-random grain into image blocks using local variance.
 /* film_grain_noise_add @ 0x180028cc5 */
 
 void film_grain_noise_add(longlong param_1,longlong param_2,undefined1 (*param_3) [16],undefined8 param_4,
@@ -49648,6 +49897,9 @@ void film_grain_noise_add(longlong param_1,longlong param_2,undefined1 (*param_3
 
 
 
+// Function: color_matrix_transform_block
+// Purpose: Apply a color-matrix transform to a block.
+// Description: Multiplies block pixels by a constant color matrix for color-space or grading effects.
 /* color_matrix_transform_block @ 0x180029620 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -50011,6 +50263,9 @@ void color_matrix_transform_block(undefined4 *param_1,short *param_2,ulonglong *
 
 
 
+// Function: idct_add_block
+// Purpose: Inverse DCT and add to destination block.
+// Description: Transforms a coefficient block and adds the result to an existing pixel block.
 /* idct_add_block @ 0x1800296e1 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -50598,6 +50853,9 @@ void idct_add_block(undefined1 (*param_1) [16],short *param_2,ulonglong *param_3
 
 
 
+// Function: deblock_edge_filter
+// Purpose: Edge filtering helper for deblocking.
+// Description: Computes and applies the filtered p/q sample adjustments along a macroblock edge.
 /* deblock_edge_filter @ 0x18002acc0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -51693,6 +51951,9 @@ void deblock_edge_filter(undefined1 (*param_1) [16],longlong param_2,undefined1 
 
 
 
+// Function: resample_scanline_16
+// Purpose: Resample one scanline using 16-bit samples.
+// Description: Horizontally resamples a single scanline of 16-bit-per-channel pixels.
 /* resample_scanline_16 @ 0x18002c0d0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -51885,6 +52146,9 @@ void resample_scanline_16(undefined1 (*param_1) [16],longlong param_2,undefined1
 
 
 
+// Function: resample_scanline_8
+// Purpose: Resample one scanline using 8-bit samples.
+// Description: Horizontally resamples a single scanline of 8-bit-per-channel pixels.
 /* resample_scanline_8 @ 0x18002c199 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -52062,6 +52326,9 @@ void resample_scanline_8(ulonglong *param_1,longlong param_2,ulonglong *param_3,
 
 
 
+// Function: register_resource_type_ade300
+// Purpose: Register a resource type (address-derived name).
+// Description: Inserts a resource type entry keyed by the GUID at address 0x180ae2e28. The exact semantic name could not be inferred from strings.
 /* register_resource_type_ade300 @ 0x18002c340 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -52123,6 +52390,9 @@ void register_resource_type_ade300(void)
 
 
 
+// Function: register_type_mesh_vertex_stream
+// Purpose: Register the mesh vertex stream resource type descriptor.
+// Description: Inserts the type GUID, display name, and function table into the global resource registry map.
 /* register_type_mesh_vertex_stream @ 0x18002c440 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -52184,6 +52454,9 @@ void register_type_mesh_vertex_stream(void)
 
 
 
+// Function: register_type_cloth_cook
+// Purpose: Register the cloth cook resource type descriptor.
+// Description: Inserts the type GUID, display name, and function table into the global resource registry map.
 /* register_type_cloth_cook @ 0x18002c540 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -52245,6 +52518,9 @@ void register_type_cloth_cook(void)
 
 
 
+// Function: register_type_cloth_map
+// Purpose: Register the cloth map resource type descriptor.
+// Description: Inserts the type GUID, display name, and function table into the global resource registry map.
 /* register_type_cloth_map @ 0x18002c640 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -52306,6 +52582,9 @@ void register_type_cloth_map(void)
 
 
 
+// Function: register_type_metamesh_editmode_misc
+// Purpose: Register the metamesh editmode misc resource type descriptor.
+// Description: Inserts the type GUID, display name, and function table into the global resource registry map.
 /* register_type_metamesh_editmode_misc @ 0x18002c740 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -52367,6 +52646,9 @@ void register_type_metamesh_editmode_misc(void)
 
 
 
+// Function: register_type_physics_sphere_static_cook
+// Purpose: Register the physics sphere static cook resource type descriptor.
+// Description: Inserts the type GUID, display name, and function table into the global resource registry map.
 /* register_type_physics_sphere_static_cook @ 0x18002c840 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -52428,6 +52710,9 @@ void register_type_physics_sphere_static_cook(void)
 
 
 
+// Function: register_type_physics_sphere_dynamic_cook
+// Purpose: Register the physics sphere dynamic cook resource type descriptor.
+// Description: Inserts the type GUID, display name, and function table into the global resource registry map.
 /* register_type_physics_sphere_dynamic_cook @ 0x18002c940 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -52489,6 +52774,9 @@ void register_type_physics_sphere_dynamic_cook(void)
 
 
 
+// Function: register_type_thumbnail_2d
+// Purpose: Register the thumbnail 2d resource type descriptor.
+// Description: Inserts the type GUID, display name, and function table into the global resource registry map.
 /* register_type_thumbnail_2d @ 0x18002ca40 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -52550,6 +52838,9 @@ void register_type_thumbnail_2d(void)
 
 
 
+// Function: register_type_animation_definition
+// Purpose: Register the animation definition resource type descriptor.
+// Description: Inserts the type GUID, display name, and function table into the global resource registry map.
 /* register_type_animation_definition @ 0x18002cb40 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -52611,6 +52902,9 @@ void register_type_animation_definition(void)
 
 
 
+// Function: register_type_particle_effect
+// Purpose: Register the particle effect resource type descriptor.
+// Description: Inserts the type GUID, display name, and function table into the global resource registry map.
 /* register_type_particle_effect @ 0x18002cc40 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -52672,6 +52966,9 @@ void register_type_particle_effect(void)
 
 
 
+// Function: init_global_varstring
+// Purpose: Initialize global varstring.
+// Description: Sets up the global variable during module or engine initialization.
 /* init_global_varstring @ 0x18002cd40 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -52702,6 +52999,9 @@ void init_global_varstring(void)
 
 
 
+// Function: init_global_conststring_1024_a
+// Purpose: Initialize global const-string 1024 a.
+// Description: Creates a fixed-size global const-string object used by the engine.
 /* init_global_conststring_1024_a @ 0x18002ce30 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -52720,6 +53020,9 @@ void init_global_conststring_1024_a(void)
 
 
 
+// Function: init_global_conststring_1024_b
+// Purpose: Initialize global const-string 1024 b.
+// Description: Creates a fixed-size global const-string object used by the engine.
 /* init_global_conststring_1024_b @ 0x18002ce80 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -52738,6 +53041,9 @@ void init_global_conststring_1024_b(void)
 
 
 
+// Function: init_global_conststring_32
+// Purpose: Initialize global const-string 32.
+// Description: Creates a fixed-size global const-string object used by the engine.
 /* init_global_conststring_32 @ 0x18002ced0 */
 
 void init_global_conststring_32(void)
@@ -52754,6 +53060,9 @@ void init_global_conststring_32(void)
 
 
 
+// Function: init_global_conststring_64
+// Purpose: Initialize global const-string 64.
+// Description: Creates a fixed-size global const-string object used by the engine.
 /* init_global_conststring_64 @ 0x18002cf20 */
 
 void init_global_conststring_64(void)
@@ -52770,6 +53079,9 @@ void init_global_conststring_64(void)
 
 
 
+// Function: init_global_conststring_1024_c
+// Purpose: Initialize global const-string 1024 c.
+// Description: Creates a fixed-size global const-string object used by the engine.
 /* init_global_conststring_1024_c @ 0x18002cf70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -52788,6 +53100,9 @@ void init_global_conststring_1024_c(void)
 
 
 
+// Function: init_global_conststring_1024_d
+// Purpose: Initialize global const-string 1024 d.
+// Description: Creates a fixed-size global const-string object used by the engine.
 /* init_global_conststring_1024_d @ 0x18002cfc0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -52806,6 +53121,9 @@ void init_global_conststring_1024_d(void)
 
 
 
+// Function: init_global_mutex_condvar_1
+// Purpose: Initialize a global mutex/condition-variable pair.
+// Description: Creates the synchronization objects and stores their handles in globals.
 /* init_global_mutex_condvar_1 @ 0x18002d010 */
 
 void init_global_mutex_condvar_1(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -52824,6 +53142,9 @@ void init_global_mutex_condvar_1(undefined8 param_1,undefined8 param_2,undefined
 
 
 
+// Function: init_global_mutex_condvar_2
+// Purpose: Initialize a global mutex/condition-variable pair.
+// Description: Creates the synchronization objects and stores their handles in globals.
 /* init_global_mutex_condvar_2 @ 0x18002d060 */
 
 void init_global_mutex_condvar_2(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -52842,6 +53163,9 @@ void init_global_mutex_condvar_2(undefined8 param_1,undefined8 param_2,undefined
 
 
 
+// Function: init_global_mutex_condvar_3
+// Purpose: Initialize a global mutex/condition-variable pair.
+// Description: Creates the synchronization objects and stores their handles in globals.
 /* init_global_mutex_condvar_3 @ 0x18002d0b0 */
 
 void init_global_mutex_condvar_3(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -52860,6 +53184,9 @@ void init_global_mutex_condvar_3(undefined8 param_1,undefined8 param_2,undefined
 
 
 
+// Function: init_global_mutex_condvar_4
+// Purpose: Initialize a global mutex/condition-variable pair.
+// Description: Creates the synchronization objects and stores their handles in globals.
 /* init_global_mutex_condvar_4 @ 0x18002d100 */
 
 void init_global_mutex_condvar_4(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -52878,6 +53205,9 @@ void init_global_mutex_condvar_4(undefined8 param_1,undefined8 param_2,undefined
 
 
 
+// Function: register_type_vector_field_vector_data
+// Purpose: Register the vector field vector data resource type descriptor.
+// Description: Inserts the type GUID, display name, and function table into the global resource registry map.
 /* register_type_vector_field_vector_data @ 0x18002d150 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -52939,6 +53269,9 @@ void register_type_vector_field_vector_data(void)
 
 
 
+// Function: construct_static_array_0370
+// Purpose: Construct static array 0x370.
+// Description: Initializes a small static array used by the registry setup code. The semantic contents are unknown.
 /* construct_static_array_0370 @ 0x18002d260 */
 
 void construct_static_array_0370(void)
@@ -52952,6 +53285,9 @@ void construct_static_array_0370(void)
 
 
 
+// Function: construct_static_array_0490
+// Purpose: Construct static array 0x490.
+// Description: Initializes a small static array used by the registry setup code. The semantic contents are unknown.
 /* construct_static_array_0490 @ 0x18002d2a0 */
 
 void construct_static_array_0490(void)
@@ -52965,6 +53301,9 @@ void construct_static_array_0490(void)
 
 
 
+// Function: init_global_semaphore
+// Purpose: Initialize global semaphore.
+// Description: Sets up the global variable during module or engine initialization.
 /* init_global_semaphore @ 0x18002d2e0 */
 
 void init_global_semaphore(void)
@@ -52978,6 +53317,9 @@ void init_global_semaphore(void)
 
 
 
+// Function: register_type_skeleton_definition
+// Purpose: Register the skeleton definition resource type descriptor.
+// Description: Inserts the type GUID, display name, and function table into the global resource registry map.
 /* register_type_skeleton_definition @ 0x18002d320 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -53039,6 +53381,9 @@ void register_type_skeleton_definition(void)
 
 
 
+// Function: register_type_user_data
+// Purpose: Register the user data resource type descriptor.
+// Description: Inserts the type GUID, display name, and function table into the global resource registry map.
 /* register_type_user_data @ 0x18002d420 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -53100,6 +53445,9 @@ void register_type_user_data(void)
 
 
 
+// Function: init_global_mutex_05b0
+// Purpose: Initialize global mutex 0x5b0.
+// Description: Creates and stores a global mutex object. The name was derived from the target address.
 /* init_global_mutex_05b0 @ 0x18002d520 */
 
 void init_global_mutex_05b0(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -53113,6 +53461,9 @@ void init_global_mutex_05b0(undefined8 param_1,undefined8 param_2,undefined8 par
 
 
 
+// Function: rgl_mesh_register
+// Purpose: Register the RGL mesh class name and runtime ID.
+// Description: Builds a const-string with the RGL class name, resolves its engine type ID, and caches the result in a global variable.
 /* rgl_mesh_register @ 0x18002d550 */
 
 void rgl_mesh_register(void)
@@ -53135,6 +53486,9 @@ void rgl_mesh_register(void)
 
 
 
+// Function: register_type_texture_source_header
+// Purpose: Register the texture source header resource type descriptor.
+// Description: Inserts the type GUID, display name, and function table into the global resource registry map.
 /* register_type_texture_source_header @ 0x18002d5e0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -53196,6 +53550,9 @@ void register_type_texture_source_header(void)
 
 
 
+// Function: register_type_texture_import_settings
+// Purpose: Register the texture import settings resource type descriptor.
+// Description: Inserts the type GUID, display name, and function table into the global resource registry map.
 /* register_type_texture_import_settings @ 0x18002d6e0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -53257,6 +53614,9 @@ void register_type_texture_import_settings(void)
 
 
 
+// Function: register_type_texture_pixel_data
+// Purpose: Register the texture pixel data resource type descriptor.
+// Description: Inserts the type GUID, display name, and function table into the global resource registry map.
 /* register_type_texture_pixel_data @ 0x18002d7e0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -53318,6 +53678,9 @@ void register_type_texture_pixel_data(void)
 
 
 
+// Function: register_type_source_file_info
+// Purpose: Register the source file info resource type descriptor.
+// Description: Inserts the type GUID, display name, and function table into the global resource registry map.
 /* register_type_source_file_info @ 0x18002d8e0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -53379,6 +53742,9 @@ void register_type_source_file_info(void)
 
 
 
+// Function: register_type_procedural_pixel_data
+// Purpose: Register the procedural pixel data resource type descriptor.
+// Description: Inserts the type GUID, display name, and function table into the global resource registry map.
 /* register_type_procedural_pixel_data @ 0x18002d9e0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -53440,6 +53806,9 @@ void register_type_procedural_pixel_data(void)
 
 
 
+// Function: register_type_procedural_source_info
+// Purpose: Register the procedural source info resource type descriptor.
+// Description: Inserts the type GUID, display name, and function table into the global resource registry map.
 /* register_type_procedural_source_info @ 0x18002dae0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -53501,6 +53870,9 @@ void register_type_procedural_source_info(void)
 
 
 
+// Function: register_type_lowres_mipchain
+// Purpose: Register the lowres mipchain resource type descriptor.
+// Description: Inserts the type GUID, display name, and function table into the global resource registry map.
 /* register_type_lowres_mipchain @ 0x18002dbe0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -53562,6 +53934,9 @@ void register_type_lowres_mipchain(void)
 
 
 
+// Function: register_type_morph_animation_definition
+// Purpose: Register the morph animation definition resource type descriptor.
+// Description: Inserts the type GUID, display name, and function table into the global resource registry map.
 /* register_type_morph_animation_definition @ 0x18002dce0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -53623,6 +53998,9 @@ void register_type_morph_animation_definition(void)
 
 
 
+// Function: register_type_physics_sphere_description
+// Purpose: Register the physics sphere description resource type descriptor.
+// Description: Inserts the type GUID, display name, and function table into the global resource registry map.
 /* register_type_physics_sphere_description @ 0x18002dde0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -53684,6 +54062,9 @@ void register_type_physics_sphere_description(void)
 
 
 
+// Function: register_type_skeleton_definition_2
+// Purpose: Register the skeleton definition 2 resource type descriptor.
+// Description: Inserts the type GUID, display name, and function table into the global resource registry map.
 /* register_type_skeleton_definition_2 @ 0x18002dee0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -53745,6 +54126,9 @@ void register_type_skeleton_definition_2(void)
 
 
 
+// Function: register_type_user_data_2
+// Purpose: Register the user data 2 resource type descriptor.
+// Description: Inserts the type GUID, display name, and function table into the global resource registry map.
 /* register_type_user_data_2 @ 0x18002dfe0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -53806,6 +54190,9 @@ void register_type_user_data_2(void)
 
 
 
+// Function: register_type_vector_field_vector_data_2
+// Purpose: Register the vector field vector data 2 resource type descriptor.
+// Description: Inserts the type GUID, display name, and function table into the global resource registry map.
 /* register_type_vector_field_vector_data_2 @ 0x18002e0e0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -53867,6 +54254,9 @@ void register_type_vector_field_vector_data_2(void)
 
 
 
+// Function: register_type_fbx_import_settings
+// Purpose: Register the fbx import settings resource type descriptor.
+// Description: Inserts the type GUID, display name, and function table into the global resource registry map.
 /* register_type_fbx_import_settings @ 0x18002e1e0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -53928,6 +54318,9 @@ void register_type_fbx_import_settings(void)
 
 
 
+// Function: register_type_metamesh_import_settings
+// Purpose: Register the metamesh import settings resource type descriptor.
+// Description: Inserts the type GUID, display name, and function table into the global resource registry map.
 /* register_type_metamesh_import_settings @ 0x18002e2e0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -53989,6 +54382,9 @@ void register_type_metamesh_import_settings(void)
 
 
 
+// Function: asset_dir_assets
+// Purpose: Return the assets directory path.
+// Description: Builds a short-lived const-string object with the directory name and stores the resolved path in a global singleton.
 /* asset_dir_assets @ 0x18002e3e0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -54008,6 +54404,9 @@ void asset_dir_assets(void)
 
 
 
+// Function: asset_dir_asset_packages
+// Purpose: Return the asset packages directory path.
+// Description: Builds a short-lived const-string object with the directory name and stores the resolved path in a global singleton.
 /* asset_dir_asset_packages @ 0x18002e450 */
 
 void asset_dir_asset_packages(void)
@@ -54025,6 +54424,9 @@ void asset_dir_asset_packages(void)
 
 
 
+// Function: asset_dir_ds_asset_packages
+// Purpose: Return the ds asset packages directory path.
+// Description: Builds a short-lived const-string object with the directory name and stores the resolved path in a global singleton.
 /* asset_dir_ds_asset_packages @ 0x18002e4c0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -54044,6 +54446,9 @@ void asset_dir_ds_asset_packages(void)
 
 
 
+// Function: asset_dir_em_asset_packages
+// Purpose: Return the em asset packages directory path.
+// Description: Builds a short-lived const-string object with the directory name and stores the resolved path in a global singleton.
 /* asset_dir_em_asset_packages @ 0x18002e530 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -54063,6 +54468,9 @@ void asset_dir_em_asset_packages(void)
 
 
 
+// Function: asset_dir_assets_backups
+// Purpose: Return the assets backups directory path.
+// Description: Builds a short-lived const-string object with the directory name and stores the resolved path in a global singleton.
 /* asset_dir_assets_backups @ 0x18002e5a0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -54082,6 +54490,9 @@ void asset_dir_assets_backups(void)
 
 
 
+// Function: asset_dir_asset_sources
+// Purpose: Return the asset sources directory path.
+// Description: Builds a short-lived const-string object with the directory name and stores the resolved path in a global singleton.
 /* asset_dir_asset_sources @ 0x18002e610 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -54101,6 +54512,9 @@ void asset_dir_asset_sources(void)
 
 
 
+// Function: asset_dir_tpac
+// Purpose: Return the tpac directory path.
+// Description: Builds a short-lived const-string object with the directory name and stores the resolved path in a global singleton.
 /* asset_dir_tpac @ 0x18002e680 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -54120,6 +54534,9 @@ void asset_dir_tpac(void)
 
 
 
+// Function: asset_ext_tpac
+// Purpose: Return the tpac file extension string.
+// Description: Constructs a const-string object holding the extension used for asset file lookups.
 /* asset_ext_tpac @ 0x18002e6f0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -54139,6 +54556,9 @@ void asset_ext_tpac(void)
 
 
 
+// Function: asset_dir_ptemp
+// Purpose: Return the ptemp directory path.
+// Description: Builds a short-lived const-string object with the directory name and stores the resolved path in a global singleton.
 /* asset_dir_ptemp @ 0x18002e760 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -54158,6 +54578,9 @@ void asset_dir_ptemp(void)
 
 
 
+// Function: asset_dir_loadingscreen
+// Purpose: Return the loadingscreen directory path.
+// Description: Builds a short-lived const-string object with the directory name and stores the resolved path in a global singleton.
 /* asset_dir_loadingscreen @ 0x18002e7d0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -54177,6 +54600,9 @@ void asset_dir_loadingscreen(void)
 
 
 
+// Function: asset_dir_slideshow
+// Purpose: Return the slideshow directory path.
+// Description: Builds a short-lived const-string object with the directory name and stores the resolved path in a global singleton.
 /* asset_dir_slideshow @ 0x18002e840 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -54196,6 +54622,9 @@ void asset_dir_slideshow(void)
 
 
 
+// Function: init_global_mutex_0610
+// Purpose: Initialize global mutex 0x610.
+// Description: Creates and stores a global mutex object. The name was derived from the target address.
 /* init_global_mutex_0610 @ 0x18002e8b0 */
 
 void init_global_mutex_0610(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -54209,6 +54638,9 @@ void init_global_mutex_0610(undefined8 param_1,undefined8 param_2,undefined8 par
 
 
 
+// Function: rgl_resource_register
+// Purpose: Register the RGL resource class name and runtime ID.
+// Description: Builds a const-string with the RGL class name, resolves its engine type ID, and caches the result in a global variable.
 /* rgl_resource_register @ 0x18002e8e0 */
 
 void rgl_resource_register(void)
@@ -54231,6 +54663,9 @@ void rgl_resource_register(void)
 
 
 
+// Function: register_type_texture_source_header_2
+// Purpose: Register the texture source header 2 resource type descriptor.
+// Description: Inserts the type GUID, display name, and function table into the global resource registry map.
 /* register_type_texture_source_header_2 @ 0x18002e970 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -54292,6 +54727,9 @@ void register_type_texture_source_header_2(void)
 
 
 
+// Function: register_type_texture_import_settings_2
+// Purpose: Register the texture import settings 2 resource type descriptor.
+// Description: Inserts the type GUID, display name, and function table into the global resource registry map.
 /* register_type_texture_import_settings_2 @ 0x18002ea70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -54353,6 +54791,9 @@ void register_type_texture_import_settings_2(void)
 
 
 
+// Function: register_type_texture_pixel_data_2
+// Purpose: Register the texture pixel data 2 resource type descriptor.
+// Description: Inserts the type GUID, display name, and function table into the global resource registry map.
 /* register_type_texture_pixel_data_2 @ 0x18002eb70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -54414,6 +54855,9 @@ void register_type_texture_pixel_data_2(void)
 
 
 
+// Function: register_type_source_file_info_2
+// Purpose: Register the source file info 2 resource type descriptor.
+// Description: Inserts the type GUID, display name, and function table into the global resource registry map.
 /* register_type_source_file_info_2 @ 0x18002ec70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -54475,6 +54919,9 @@ void register_type_source_file_info_2(void)
 
 
 
+// Function: register_type_procedural_pixel_data_2
+// Purpose: Register the procedural pixel data 2 resource type descriptor.
+// Description: Inserts the type GUID, display name, and function table into the global resource registry map.
 /* register_type_procedural_pixel_data_2 @ 0x18002ed70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -54536,6 +54983,9 @@ void register_type_procedural_pixel_data_2(void)
 
 
 
+// Function: register_procedural_source_info
+// Purpose: Register procedural source info.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_procedural_source_info @ 0x18002ee70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -54597,6 +55047,9 @@ void register_procedural_source_info(void)
 
 
 
+// Function: register_lowres_mipchain
+// Purpose: Register lowres mipchain.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_lowres_mipchain @ 0x18002ef70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -54658,6 +55111,9 @@ void register_lowres_mipchain(void)
 
 
 
+// Function: register_texture_source_header
+// Purpose: Register texture source header.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_texture_source_header @ 0x18002f070 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -54719,6 +55175,9 @@ void register_texture_source_header(void)
 
 
 
+// Function: register_texture_import_settings
+// Purpose: Register texture import settings.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_texture_import_settings @ 0x18002f170 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -54780,6 +55239,9 @@ void register_texture_import_settings(void)
 
 
 
+// Function: register_texture_pixel_data
+// Purpose: Register texture pixel data.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_texture_pixel_data @ 0x18002f270 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -54841,6 +55303,9 @@ void register_texture_pixel_data(void)
 
 
 
+// Function: register_source_file_info
+// Purpose: Register source file info.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_source_file_info @ 0x18002f370 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -54902,6 +55367,9 @@ void register_source_file_info(void)
 
 
 
+// Function: register_procedural_pixel_data
+// Purpose: Register procedural pixel data.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_procedural_pixel_data @ 0x18002f470 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -54963,6 +55431,9 @@ void register_procedural_pixel_data(void)
 
 
 
+// Function: register_procedural_source_info_2
+// Purpose: Register procedural source info 2.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_procedural_source_info_2 @ 0x18002f570 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -55024,6 +55495,9 @@ void register_procedural_source_info_2(void)
 
 
 
+// Function: register_lowres_mipchain_2
+// Purpose: Register lowres mipchain 2.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_lowres_mipchain_2 @ 0x18002f670 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -55085,6 +55559,9 @@ void register_lowres_mipchain_2(void)
 
 
 
+// Function: register_vector_field_vector_data
+// Purpose: Register vector field vector data.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_vector_field_vector_data @ 0x18002f770 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -55146,6 +55623,9 @@ void register_vector_field_vector_data(void)
 
 
 
+// Function: register_physics_sphere_desc
+// Purpose: Register physics sphere desc.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_physics_sphere_desc @ 0x18002f870 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -55207,6 +55687,9 @@ void register_physics_sphere_desc(void)
 
 
 
+// Function: register_texture_source_header_2
+// Purpose: Register texture source header 2.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_texture_source_header_2 @ 0x18002f970 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -55268,6 +55751,9 @@ void register_texture_source_header_2(void)
 
 
 
+// Function: register_texture_import_settings_2
+// Purpose: Register texture import settings 2.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_texture_import_settings_2 @ 0x18002fa70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -55329,6 +55815,9 @@ void register_texture_import_settings_2(void)
 
 
 
+// Function: register_texture_pixel_data_2
+// Purpose: Register texture pixel data 2.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_texture_pixel_data_2 @ 0x18002fb70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -55390,6 +55879,9 @@ void register_texture_pixel_data_2(void)
 
 
 
+// Function: register_source_file_info_2
+// Purpose: Register source file info 2.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_source_file_info_2 @ 0x18002fc70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -55451,6 +55943,9 @@ void register_source_file_info_2(void)
 
 
 
+// Function: register_procedural_pixel_data_2
+// Purpose: Register procedural pixel data 2.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_procedural_pixel_data_2 @ 0x18002fd70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -55512,6 +56007,9 @@ void register_procedural_pixel_data_2(void)
 
 
 
+// Function: register_procedural_source_info_3
+// Purpose: Register procedural source info 3.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_procedural_source_info_3 @ 0x18002fe70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -55573,6 +56071,9 @@ void register_procedural_source_info_3(void)
 
 
 
+// Function: register_lowres_mipchain_3
+// Purpose: Register lowres mipchain 3.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_lowres_mipchain_3 @ 0x18002ff70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -55634,6 +56135,9 @@ void register_lowres_mipchain_3(void)
 
 
 
+// Function: register_texture_source_header_3
+// Purpose: Register texture source header 3.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_texture_source_header_3 @ 0x180030070 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -55695,6 +56199,9 @@ void register_texture_source_header_3(void)
 
 
 
+// Function: register_texture_import_settings_3
+// Purpose: Register texture import settings 3.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_texture_import_settings_3 @ 0x180030170 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -55756,6 +56263,9 @@ void register_texture_import_settings_3(void)
 
 
 
+// Function: register_texture_pixel_data_3
+// Purpose: Register texture pixel data 3.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_texture_pixel_data_3 @ 0x180030270 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -55817,6 +56327,9 @@ void register_texture_pixel_data_3(void)
 
 
 
+// Function: register_source_file_info_3
+// Purpose: Register source file info 3.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_source_file_info_3 @ 0x180030370 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -55878,6 +56391,9 @@ void register_source_file_info_3(void)
 
 
 
+// Function: register_procedural_pixel_data_3
+// Purpose: Register procedural pixel data 3.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_procedural_pixel_data_3 @ 0x180030470 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -55939,6 +56455,9 @@ void register_procedural_pixel_data_3(void)
 
 
 
+// Function: register_procedural_source_info_4
+// Purpose: Register procedural source info 4.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_procedural_source_info_4 @ 0x180030570 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -56000,6 +56519,9 @@ void register_procedural_source_info_4(void)
 
 
 
+// Function: register_lowres_mipchain_4
+// Purpose: Register lowres mipchain 4.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_lowres_mipchain_4 @ 0x180030670 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -56061,6 +56583,9 @@ void register_lowres_mipchain_4(void)
 
 
 
+// Function: register_vector_field_vector_data_2
+// Purpose: Register vector field vector data 2.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_vector_field_vector_data_2 @ 0x180030770 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -56122,6 +56647,9 @@ void register_vector_field_vector_data_2(void)
 
 
 
+// Function: register_physics_sphere_desc_2
+// Purpose: Register physics sphere desc 2.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_physics_sphere_desc_2 @ 0x180030870 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -56183,6 +56711,9 @@ void register_physics_sphere_desc_2(void)
 
 
 
+// Function: register_texture_source_header_4
+// Purpose: Register texture source header 4.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_texture_source_header_4 @ 0x180030970 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -56244,6 +56775,9 @@ void register_texture_source_header_4(void)
 
 
 
+// Function: register_texture_import_settings_4
+// Purpose: Register texture import settings 4.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_texture_import_settings_4 @ 0x180030a70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -56305,6 +56839,9 @@ void register_texture_import_settings_4(void)
 
 
 
+// Function: register_texture_pixel_data_4
+// Purpose: Register texture pixel data 4.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_texture_pixel_data_4 @ 0x180030b70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -56366,6 +56903,9 @@ void register_texture_pixel_data_4(void)
 
 
 
+// Function: register_source_file_info_4
+// Purpose: Register source file info 4.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_source_file_info_4 @ 0x180030c70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -56427,6 +56967,9 @@ void register_source_file_info_4(void)
 
 
 
+// Function: register_procedural_pixel_data_4
+// Purpose: Register procedural pixel data 4.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_procedural_pixel_data_4 @ 0x180030d70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -56488,6 +57031,9 @@ void register_procedural_pixel_data_4(void)
 
 
 
+// Function: register_procedural_source_info_5
+// Purpose: Register procedural source info 5.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_procedural_source_info_5 @ 0x180030e70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -56549,6 +57095,9 @@ void register_procedural_source_info_5(void)
 
 
 
+// Function: register_lowres_mipchain_5
+// Purpose: Register lowres mipchain 5.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_lowres_mipchain_5 @ 0x180030f70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -56610,6 +57159,9 @@ void register_lowres_mipchain_5(void)
 
 
 
+// Function: rgl_scene_register
+// Purpose: Register the RGL scene class name and runtime ID.
+// Description: Builds a const-string with the RGL class name, resolves its engine type ID, and caches the result in a global variable.
 /* rgl_scene_register @ 0x180031070 */
 
 void rgl_scene_register(void)
@@ -56632,6 +57184,9 @@ void rgl_scene_register(void)
 
 
 
+// Function: render_setting_flag_names
+// Purpose: Provide render-setting name strings.
+// Description: Initializes const-string constants used as flag or buffer names by the renderer.
 /* render_setting_flag_names @ 0x180031100 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -56806,6 +57361,9 @@ void render_setting_flag_names(void)
 
 
 
+// Function: postfx_color_grade_name
+// Purpose: Return the post-effect color grade name.
+// Description: Constructs the const-string name used to look up the post-processing parameter.
 /* postfx_color_grade_name @ 0x180031b50 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -56825,6 +57383,9 @@ void postfx_color_grade_name(void)
 
 
 
+// Function: postfx_lens_star_name
+// Purpose: Return the post-effect lens star name.
+// Description: Constructs the const-string name used to look up the post-processing parameter.
 /* postfx_lens_star_name @ 0x180031bc0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -56844,6 +57405,9 @@ void postfx_lens_star_name(void)
 
 
 
+// Function: postfx_lens_dirt_name
+// Purpose: Return the post-effect lens dirt name.
+// Description: Constructs the const-string name used to look up the post-processing parameter.
 /* postfx_lens_dirt_name @ 0x180031c30 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -56863,6 +57427,9 @@ void postfx_lens_dirt_name(void)
 
 
 
+// Function: render_vertex_buffer_names
+// Purpose: Provide render-setting name strings.
+// Description: Initializes const-string constants used as flag or buffer names by the renderer.
 /* render_vertex_buffer_names @ 0x180031cb0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -56957,6 +57524,9 @@ void render_vertex_buffer_names(void)
 
 
 
+// Function: register_physics_sphere_desc_3
+// Purpose: Register physics sphere desc 3.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_physics_sphere_desc_3 @ 0x180032210 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -57018,6 +57588,9 @@ void register_physics_sphere_desc_3(void)
 
 
 
+// Function: register_skeleton_definition
+// Purpose: Register skeleton definition.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_skeleton_definition @ 0x180032310 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -57079,6 +57652,9 @@ void register_skeleton_definition(void)
 
 
 
+// Function: register_user_data
+// Purpose: Register user data.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_user_data @ 0x180032410 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -57140,6 +57716,9 @@ void register_user_data(void)
 
 
 
+// Function: register_skeleton_definition_2
+// Purpose: Register skeleton definition 2.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_skeleton_definition_2 @ 0x180032510 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -57201,6 +57780,9 @@ void register_skeleton_definition_2(void)
 
 
 
+// Function: register_user_data_2
+// Purpose: Register user data 2.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_user_data_2 @ 0x180032610 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -57262,6 +57844,9 @@ void register_user_data_2(void)
 
 
 
+// Function: register_texture_source_header_5
+// Purpose: Register texture source header 5.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_texture_source_header_5 @ 0x180032710 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -57323,6 +57908,9 @@ void register_texture_source_header_5(void)
 
 
 
+// Function: register_texture_import_settings_5
+// Purpose: Register texture import settings 5.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_texture_import_settings_5 @ 0x180032810 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -57384,6 +57972,9 @@ void register_texture_import_settings_5(void)
 
 
 
+// Function: register_texture_pixel_data_5
+// Purpose: Register texture pixel data 5.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID.
 /* register_texture_pixel_data_5 @ 0x180032910 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -57445,6 +58036,9 @@ void register_texture_pixel_data_5(void)
 
 
 
+// Function: register_source_file_info_field
+// Purpose: Register the source file info field mapping.
+// Description: Adds a field entry to the resource registry, keyed by a 16-byte GUID, so the engine can locate the associated serializer.
 /* register_source_file_info_field @ 0x180032a10 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -57506,6 +58100,9 @@ void register_source_file_info_field(void)
 
 
 
+// Function: register_procedural_pixel_data_field
+// Purpose: Register the procedural pixel data field mapping.
+// Description: Adds a field entry to the resource registry, keyed by a 16-byte GUID, so the engine can locate the associated serializer.
 /* register_procedural_pixel_data_field @ 0x180032b10 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -57567,6 +58164,9 @@ void register_procedural_pixel_data_field(void)
 
 
 
+// Function: register_procedural_source_info_field
+// Purpose: Register the procedural source info field mapping.
+// Description: Adds a field entry to the resource registry, keyed by a 16-byte GUID, so the engine can locate the associated serializer.
 /* register_procedural_source_info_field @ 0x180032c10 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -57628,6 +58228,9 @@ void register_procedural_source_info_field(void)
 
 
 
+// Function: register_lowres_mipchain_field
+// Purpose: Register the lowres mipchain field mapping.
+// Description: Adds a field entry to the resource registry, keyed by a 16-byte GUID, so the engine can locate the associated serializer.
 /* register_lowres_mipchain_field @ 0x180032d10 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -57689,6 +58292,9 @@ void register_lowres_mipchain_field(void)
 
 
 
+// Function: rgl_material_register
+// Purpose: Register the RGL material class name and runtime ID.
+// Description: Builds a const-string with the RGL class name, resolves its engine type ID, and caches the result in a global variable.
 /* rgl_material_register @ 0x180032e10 */
 
 void rgl_material_register(void)
@@ -57711,6 +58317,9 @@ void rgl_material_register(void)
 
 
 
+// Function: register_texture_source_header_field
+// Purpose: Register the texture source header field mapping.
+// Description: Adds a field entry to the resource registry, keyed by a 16-byte GUID, so the engine can locate the associated serializer.
 /* register_texture_source_header_field @ 0x180032ea0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -57772,6 +58381,9 @@ void register_texture_source_header_field(void)
 
 
 
+// Function: register_texture_import_settings_field
+// Purpose: Register the texture import settings field mapping.
+// Description: Adds a field entry to the resource registry, keyed by a 16-byte GUID, so the engine can locate the associated serializer.
 /* register_texture_import_settings_field @ 0x180032fa0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -57833,6 +58445,9 @@ void register_texture_import_settings_field(void)
 
 
 
+// Function: register_texture_pixel_data_field
+// Purpose: Register the texture pixel data field mapping.
+// Description: Adds a field entry to the resource registry, keyed by a 16-byte GUID, so the engine can locate the associated serializer.
 /* register_texture_pixel_data_field @ 0x1800330a0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -57894,11 +58509,14 @@ void register_texture_pixel_data_field(void)
 
 
 
-/* FUN_1800331a0 @ 0x1800331a0 */
+// Function: register_source_file_info_field_2
+// Purpose: Register source file info field 2.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID. This instance is a duplicate of the same registration body found at an earlier address.
+/* register_source_file_info_field_2 @ 0x1800331a0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1800331a0(void)
+void register_source_file_info_field_2(void)
 
 {
   char cVar1;
@@ -57955,11 +58573,14 @@ void FUN_1800331a0(void)
 
 
 
-/* FUN_1800332a0 @ 0x1800332a0 */
+// Function: register_procedural_pixel_data_field_2
+// Purpose: Register procedural pixel data field 2.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID. This instance is a duplicate of the same registration body found at an earlier address.
+/* register_procedural_pixel_data_field_2 @ 0x1800332a0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1800332a0(void)
+void register_procedural_pixel_data_field_2(void)
 
 {
   char cVar1;
@@ -58016,11 +58637,14 @@ void FUN_1800332a0(void)
 
 
 
-/* FUN_1800333a0 @ 0x1800333a0 */
+// Function: register_procedural_source_info_field_2
+// Purpose: Register procedural source info field 2.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID. This instance is a duplicate of the same registration body found at an earlier address.
+/* register_procedural_source_info_field_2 @ 0x1800333a0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1800333a0(void)
+void register_procedural_source_info_field_2(void)
 
 {
   char cVar1;
@@ -58077,11 +58701,14 @@ void FUN_1800333a0(void)
 
 
 
-/* FUN_1800334a0 @ 0x1800334a0 */
+// Function: register_lowres_mipchain_field_2
+// Purpose: Register lowres mipchain field 2.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID. This instance is a duplicate of the same registration body found at an earlier address.
+/* register_lowres_mipchain_field_2 @ 0x1800334a0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1800334a0(void)
+void register_lowres_mipchain_field_2(void)
 
 {
   char cVar1;
@@ -58138,6 +58765,9 @@ void FUN_1800334a0(void)
 
 
 
+// Function: rgl_texture_register
+// Purpose: Register the RGL texture class name and runtime ID.
+// Description: Builds a const-string with the RGL class name, resolves its engine type ID, and caches the result in a global variable.
 /* rgl_texture_register @ 0x1800335a0 */
 
 void rgl_texture_register(void)
@@ -58160,6 +58790,9 @@ void rgl_texture_register(void)
 
 
 
+// Function: render_setting_flag_names_2
+// Purpose: Provide render-setting name strings.
+// Description: Initializes const-string constants used as flag or buffer names by the renderer.
 /* render_setting_flag_names_2 @ 0x180033630 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -58334,6 +58967,9 @@ void render_setting_flag_names_2(void)
 
 
 
+// Function: rgl_shader_register
+// Purpose: Register the RGL shader class name and runtime ID.
+// Description: Builds a const-string with the RGL class name, resolves its engine type ID, and caches the result in a global variable.
 /* rgl_shader_register @ 0x180034080 */
 
 void rgl_shader_register(void)
@@ -58356,6 +58992,9 @@ void rgl_shader_register(void)
 
 
 
+// Function: rgl_tableau_view_register
+// Purpose: Register the RGL tableau view class name and runtime ID.
+// Description: Builds a const-string with the RGL class name, resolves its engine type ID, and caches the result in a global variable.
 /* rgl_tableau_view_register @ 0x180034110 */
 
 void rgl_tableau_view_register(void)
@@ -58378,6 +59017,9 @@ void rgl_tableau_view_register(void)
 
 
 
+// Function: rgl_view_base_register
+// Purpose: Register the RGL view base class name and runtime ID.
+// Description: Builds a const-string with the RGL class name, resolves its engine type ID, and caches the result in a global variable.
 /* rgl_view_base_register @ 0x1800341a0 */
 
 void rgl_view_base_register(void)
@@ -58400,6 +59042,9 @@ void rgl_view_base_register(void)
 
 
 
+// Function: rgl_view_register
+// Purpose: Register the RGL view class name and runtime ID.
+// Description: Builds a const-string with the RGL class name, resolves its engine type ID, and caches the result in a global variable.
 /* rgl_view_register @ 0x180034230 */
 
 void rgl_view_register(void)
@@ -58422,6 +59067,9 @@ void rgl_view_register(void)
 
 
 
+// Function: rgl_entity_component_register
+// Purpose: Register the RGL entity component class name and runtime ID.
+// Description: Builds a const-string with the RGL class name, resolves its engine type ID, and caches the result in a global variable.
 /* rgl_entity_component_register @ 0x1800342c0 */
 
 void rgl_entity_component_register(void)
@@ -58444,6 +59092,9 @@ void rgl_entity_component_register(void)
 
 
 
+// Function: register_fbx_import_settings_field
+// Purpose: Register the fbx import settings field mapping.
+// Description: Adds a field entry to the resource registry, keyed by a 16-byte GUID, so the engine can locate the associated serializer.
 /* register_fbx_import_settings_field @ 0x180034350 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -58505,6 +59156,9 @@ void register_fbx_import_settings_field(void)
 
 
 
+// Function: register_metamesh_import_settings_field
+// Purpose: Register the metamesh import settings field mapping.
+// Description: Adds a field entry to the resource registry, keyed by a 16-byte GUID, so the engine can locate the associated serializer.
 /* register_metamesh_import_settings_field @ 0x180034450 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -58566,11 +59220,14 @@ void register_metamesh_import_settings_field(void)
 
 
 
-/* FUN_180034550 @ 0x180034550 */
+// Function: register_texture_source_header_field_2
+// Purpose: Register texture source header field 2.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID. This instance is a duplicate of the same registration body found at an earlier address.
+/* register_texture_source_header_field_2 @ 0x180034550 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180034550(void)
+void register_texture_source_header_field_2(void)
 
 {
   char cVar1;
@@ -58627,11 +59284,14 @@ void FUN_180034550(void)
 
 
 
-/* FUN_180034650 @ 0x180034650 */
+// Function: register_texture_import_settings_field_2
+// Purpose: Register texture import settings field 2.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID. This instance is a duplicate of the same registration body found at an earlier address.
+/* register_texture_import_settings_field_2 @ 0x180034650 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180034650(void)
+void register_texture_import_settings_field_2(void)
 
 {
   char cVar1;
@@ -58688,11 +59348,14 @@ void FUN_180034650(void)
 
 
 
-/* FUN_180034750 @ 0x180034750 */
+// Function: register_texture_pixel_data_field_2
+// Purpose: Register texture pixel data field 2.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID. This instance is a duplicate of the same registration body found at an earlier address.
+/* register_texture_pixel_data_field_2 @ 0x180034750 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180034750(void)
+void register_texture_pixel_data_field_2(void)
 
 {
   char cVar1;
@@ -58749,11 +59412,14 @@ void FUN_180034750(void)
 
 
 
-/* FUN_180034850 @ 0x180034850 */
+// Function: register_source_file_info_field_3
+// Purpose: Register source file info field 3.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID. This instance is a duplicate of the same registration body found at an earlier address.
+/* register_source_file_info_field_3 @ 0x180034850 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180034850(void)
+void register_source_file_info_field_3(void)
 
 {
   char cVar1;
@@ -58810,11 +59476,14 @@ void FUN_180034850(void)
 
 
 
-/* FUN_180034950 @ 0x180034950 */
+// Function: register_procedural_pixel_data_field_3
+// Purpose: Register procedural pixel data field 3.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID. This instance is a duplicate of the same registration body found at an earlier address.
+/* register_procedural_pixel_data_field_3 @ 0x180034950 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180034950(void)
+void register_procedural_pixel_data_field_3(void)
 
 {
   char cVar1;
@@ -58871,11 +59540,14 @@ void FUN_180034950(void)
 
 
 
-/* FUN_180034a50 @ 0x180034a50 */
+// Function: register_procedural_source_info_field_3
+// Purpose: Register procedural source info field 3.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID. This instance is a duplicate of the same registration body found at an earlier address.
+/* register_procedural_source_info_field_3 @ 0x180034a50 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180034a50(void)
+void register_procedural_source_info_field_3(void)
 
 {
   char cVar1;
@@ -58932,11 +59604,14 @@ void FUN_180034a50(void)
 
 
 
-/* FUN_180034b50 @ 0x180034b50 */
+// Function: register_lowres_mipchain_field_3
+// Purpose: Register lowres mipchain field 3.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID. This instance is a duplicate of the same registration body found at an earlier address.
+/* register_lowres_mipchain_field_3 @ 0x180034b50 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180034b50(void)
+void register_lowres_mipchain_field_3(void)
 
 {
   char cVar1;
@@ -58993,11 +59668,14 @@ void FUN_180034b50(void)
 
 
 
-/* FUN_180034c50 @ 0x180034c50 */
+// Function: register_texture_source_header_field_3
+// Purpose: Register texture source header field 3.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID. This instance is a duplicate of the same registration body found at an earlier address.
+/* register_texture_source_header_field_3 @ 0x180034c50 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180034c50(void)
+void register_texture_source_header_field_3(void)
 
 {
   char cVar1;
@@ -59054,11 +59732,14 @@ void FUN_180034c50(void)
 
 
 
-/* FUN_180034d50 @ 0x180034d50 */
+// Function: register_texture_import_settings_field_3
+// Purpose: Register texture import settings field 3.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID. This instance is a duplicate of the same registration body found at an earlier address.
+/* register_texture_import_settings_field_3 @ 0x180034d50 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180034d50(void)
+void register_texture_import_settings_field_3(void)
 
 {
   char cVar1;
@@ -59115,11 +59796,14 @@ void FUN_180034d50(void)
 
 
 
-/* FUN_180034e50 @ 0x180034e50 */
+// Function: register_texture_pixel_data_field_3
+// Purpose: Register texture pixel data field 3.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID. This instance is a duplicate of the same registration body found at an earlier address.
+/* register_texture_pixel_data_field_3 @ 0x180034e50 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180034e50(void)
+void register_texture_pixel_data_field_3(void)
 
 {
   char cVar1;
@@ -59176,11 +59860,14 @@ void FUN_180034e50(void)
 
 
 
-/* FUN_180034f50 @ 0x180034f50 */
+// Function: register_source_file_info_field_4
+// Purpose: Register source file info field 4.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID. This instance is a duplicate of the same registration body found at an earlier address.
+/* register_source_file_info_field_4 @ 0x180034f50 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180034f50(void)
+void register_source_file_info_field_4(void)
 
 {
   char cVar1;
@@ -59237,11 +59924,14 @@ void FUN_180034f50(void)
 
 
 
-/* FUN_180035050 @ 0x180035050 */
+// Function: register_procedural_pixel_data_field_4
+// Purpose: Register procedural pixel data field 4.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID. This instance is a duplicate of the same registration body found at an earlier address.
+/* register_procedural_pixel_data_field_4 @ 0x180035050 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180035050(void)
+void register_procedural_pixel_data_field_4(void)
 
 {
   char cVar1;
@@ -59298,11 +59988,14 @@ void FUN_180035050(void)
 
 
 
-/* FUN_180035150 @ 0x180035150 */
+// Function: register_procedural_source_info_field_4
+// Purpose: Register procedural source info field 4.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID. This instance is a duplicate of the same registration body found at an earlier address.
+/* register_procedural_source_info_field_4 @ 0x180035150 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180035150(void)
+void register_procedural_source_info_field_4(void)
 
 {
   char cVar1;
@@ -59359,11 +60052,14 @@ void FUN_180035150(void)
 
 
 
-/* FUN_180035250 @ 0x180035250 */
+// Function: register_lowres_mipchain_field_4
+// Purpose: Register lowres mipchain field 4.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID. This instance is a duplicate of the same registration body found at an earlier address.
+/* register_lowres_mipchain_field_4 @ 0x180035250 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180035250(void)
+void register_lowres_mipchain_field_4(void)
 
 {
   char cVar1;
@@ -59420,6 +60116,9 @@ void FUN_180035250(void)
 
 
 
+// Function: generate_filter_kernel_table
+// Purpose: Generate the filter-kernel lookup table.
+// Description: Fills a global float array with precomputed filter tap weights used by scaling and blur routines.
 /* generate_filter_kernel_table @ 0x180035350 */
 
 void generate_filter_kernel_table(void)
@@ -59478,6 +60177,9 @@ void generate_filter_kernel_table(void)
 
 
 
+// Function: register_physics_sphere_desc_field
+// Purpose: Register the physics sphere desc field mapping.
+// Description: Adds a field entry to the resource registry, keyed by a 16-byte GUID, so the engine can locate the associated serializer.
 /* register_physics_sphere_desc_field @ 0x180035440 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -59539,6 +60241,9 @@ void register_physics_sphere_desc_field(void)
 
 
 
+// Function: register_morph_anim_def_field
+// Purpose: Register the morph anim def field mapping.
+// Description: Adds a field entry to the resource registry, keyed by a 16-byte GUID, so the engine can locate the associated serializer.
 /* register_morph_anim_def_field @ 0x180035540 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -59600,6 +60305,9 @@ void register_morph_anim_def_field(void)
 
 
 
+// Function: register_skeleton_definition_field
+// Purpose: Register the skeleton definition field mapping.
+// Description: Adds a field entry to the resource registry, keyed by a 16-byte GUID, so the engine can locate the associated serializer.
 /* register_skeleton_definition_field @ 0x180035640 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -59661,6 +60369,9 @@ void register_skeleton_definition_field(void)
 
 
 
+// Function: register_user_data_field
+// Purpose: Register the user data field mapping.
+// Description: Adds a field entry to the resource registry, keyed by a 16-byte GUID, so the engine can locate the associated serializer.
 /* register_user_data_field @ 0x180035740 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -59722,11 +60433,14 @@ void register_user_data_field(void)
 
 
 
-/* FUN_180035840 @ 0x180035840 */
+// Function: register_texture_source_header_field_4
+// Purpose: Register texture source header field 4.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID. This instance is a duplicate of the same registration body found at an earlier address.
+/* register_texture_source_header_field_4 @ 0x180035840 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180035840(void)
+void register_texture_source_header_field_4(void)
 
 {
   char cVar1;
@@ -59783,11 +60497,14 @@ void FUN_180035840(void)
 
 
 
-/* FUN_180035940 @ 0x180035940 */
+// Function: register_texture_import_settings_field_4
+// Purpose: Register texture import settings field 4.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID. This instance is a duplicate of the same registration body found at an earlier address.
+/* register_texture_import_settings_field_4 @ 0x180035940 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180035940(void)
+void register_texture_import_settings_field_4(void)
 
 {
   char cVar1;
@@ -59844,11 +60561,14 @@ void FUN_180035940(void)
 
 
 
-/* FUN_180035a40 @ 0x180035a40 */
+// Function: register_texture_pixel_data_field_4
+// Purpose: Register texture pixel data field 4.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID. This instance is a duplicate of the same registration body found at an earlier address.
+/* register_texture_pixel_data_field_4 @ 0x180035a40 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180035a40(void)
+void register_texture_pixel_data_field_4(void)
 
 {
   char cVar1;
@@ -59905,11 +60625,14 @@ void FUN_180035a40(void)
 
 
 
-/* FUN_180035b40 @ 0x180035b40 */
+// Function: register_source_file_info_field_5
+// Purpose: Register source file info field 5.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID. This instance is a duplicate of the same registration body found at an earlier address.
+/* register_source_file_info_field_5 @ 0x180035b40 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180035b40(void)
+void register_source_file_info_field_5(void)
 
 {
   char cVar1;
@@ -59966,11 +60689,14 @@ void FUN_180035b40(void)
 
 
 
-/* FUN_180035c40 @ 0x180035c40 */
+// Function: register_procedural_pixel_data_field_5
+// Purpose: Register procedural pixel data field 5.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID. This instance is a duplicate of the same registration body found at an earlier address.
+/* register_procedural_pixel_data_field_5 @ 0x180035c40 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180035c40(void)
+void register_procedural_pixel_data_field_5(void)
 
 {
   char cVar1;
@@ -60027,11 +60753,14 @@ void FUN_180035c40(void)
 
 
 
-/* FUN_180035d40 @ 0x180035d40 */
+// Function: register_procedural_source_info_field_5
+// Purpose: Register procedural source info field 5.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID. This instance is a duplicate of the same registration body found at an earlier address.
+/* register_procedural_source_info_field_5 @ 0x180035d40 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180035d40(void)
+void register_procedural_source_info_field_5(void)
 
 {
   char cVar1;
@@ -60088,11 +60817,14 @@ void FUN_180035d40(void)
 
 
 
-/* FUN_180035e40 @ 0x180035e40 */
+// Function: register_lowres_mipchain_field_5
+// Purpose: Register lowres mipchain field 5.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID. This instance is a duplicate of the same registration body found at an earlier address.
+/* register_lowres_mipchain_field_5 @ 0x180035e40 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180035e40(void)
+void register_lowres_mipchain_field_5(void)
 
 {
   char cVar1;
@@ -60149,11 +60881,14 @@ void FUN_180035e40(void)
 
 
 
-/* FUN_180035f40 @ 0x180035f40 */
+// Function: register_fbx_import_settings_field_2
+// Purpose: Register fbx import settings field 2.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID. This instance is a duplicate of the same registration body found at an earlier address.
+/* register_fbx_import_settings_field_2 @ 0x180035f40 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180035f40(void)
+void register_fbx_import_settings_field_2(void)
 
 {
   char cVar1;
@@ -60210,11 +60945,14 @@ void FUN_180035f40(void)
 
 
 
-/* FUN_180036040 @ 0x180036040 */
+// Function: register_metamesh_import_settings_field_2
+// Purpose: Register metamesh import settings field 2.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID. This instance is a duplicate of the same registration body found at an earlier address.
+/* register_metamesh_import_settings_field_2 @ 0x180036040 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180036040(void)
+void register_metamesh_import_settings_field_2(void)
 
 {
   char cVar1;
@@ -60271,11 +61009,14 @@ void FUN_180036040(void)
 
 
 
-/* FUN_180036140 @ 0x180036140 */
+// Function: register_texture_source_header_field_5
+// Purpose: Register texture source header field 5.
+// Description: Inserts a resource type or field entry into the global registry map, keyed by GUID. This instance is a duplicate of the same registration body found at an earlier address.
+/* register_texture_source_header_field_5 @ 0x180036140 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180036140(void)
+void register_texture_source_header_field_5(void)
 
 {
   char cVar1;
@@ -60332,6 +61073,9 @@ void FUN_180036140(void)
 
 
 
+// Function: register_texture_import_settings_type
+// Purpose: Register the texture import settings type handler.
+// Description: Adds a type handler entry to the resource registry with GUID, name, and callbacks.
 /* register_texture_import_settings_type @ 0x180036240 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -60393,6 +61137,9 @@ void register_texture_import_settings_type(void)
 
 
 
+// Function: register_texture_pixel_data_type
+// Purpose: Register the texture pixel data type handler.
+// Description: Adds a type handler entry to the resource registry with GUID, name, and callbacks.
 /* register_texture_pixel_data_type @ 0x180036340 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -60454,6 +61201,9 @@ void register_texture_pixel_data_type(void)
 
 
 
+// Function: register_source_file_info_type
+// Purpose: Register the source file info type handler.
+// Description: Adds a type handler entry to the resource registry with GUID, name, and callbacks.
 /* register_source_file_info_type @ 0x180036440 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -60515,6 +61265,9 @@ void register_source_file_info_type(void)
 
 
 
+// Function: register_procedural_pixel_data_type
+// Purpose: Register the procedural pixel data type handler.
+// Description: Adds a type handler entry to the resource registry with GUID, name, and callbacks.
 /* register_procedural_pixel_data_type @ 0x180036540 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -60576,6 +61329,9 @@ void register_procedural_pixel_data_type(void)
 
 
 
+// Function: register_procedural_source_info_type
+// Purpose: Register the procedural source info type handler.
+// Description: Adds a type handler entry to the resource registry with GUID, name, and callbacks.
 /* register_procedural_source_info_type @ 0x180036640 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -60637,6 +61393,9 @@ void register_procedural_source_info_type(void)
 
 
 
+// Function: register_lowres_mipchain_type
+// Purpose: Register the lowres mipchain type handler.
+// Description: Adds a type handler entry to the resource registry with GUID, name, and callbacks.
 /* register_lowres_mipchain_type @ 0x180036740 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -60698,6 +61457,9 @@ void register_lowres_mipchain_type(void)
 
 
 
+// Function: init_three_registry_entries
+// Purpose: Initialize the final three resource registry entries.
+// Description: Wires the last few type descriptors into the resource registry during startup.
 /* init_three_registry_entries @ 0x180036840 */
 
 void init_three_registry_entries(void)
