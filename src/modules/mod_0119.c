@@ -7,7 +7,7 @@
 void Unwind_1809e0e90(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b720(*(undefined8 *)(param_2 + 0x40));
+  concurrent_task_base_finalize(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
@@ -31,7 +31,7 @@ void Unwind_1809e0ea0(undefined8 param_1,longlong param_2)
 void Unwind_1809e0eb0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004c3e0(*(longlong *)(param_2 + 0x70) + 0x20);
+  varstring_destroy(*(longlong *)(param_2 + 0x70) + 0x20);
   return;
 }
 
@@ -55,7 +55,7 @@ void Unwind_1809e0ec0(undefined8 param_1,longlong param_2)
 void Unwind_1809e0ed0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(*(undefined8 *)(param_2 + 0x28));
+  string_base_set_vtable(*(undefined8 *)(param_2 + 0x28));
   return;
 }
 
@@ -67,7 +67,7 @@ void Unwind_1809e0ed0(undefined8 param_1,longlong param_2)
 void Unwind_1809e0ee0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004c3e0(*(longlong *)(param_2 + 0x78) + 0x20);
+  varstring_destroy(*(longlong *)(param_2 + 0x78) + 0x20);
   return;
 }
 
@@ -103,7 +103,7 @@ void Unwind_1809e0f00(undefined8 param_1,longlong param_2)
 void Unwind_1809e0f10(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004c3e0(*(longlong *)(param_2 + 0x60) + 0x20);
+  varstring_destroy(*(longlong *)(param_2 + 0x60) + 0x20);
   return;
 }
 
@@ -139,7 +139,7 @@ void Unwind_1809e0f30(undefined8 param_1,longlong param_2)
 void Unwind_1809e0f50(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(*(undefined8 *)(param_2 + 0x38));
+  string_base_set_vtable(*(undefined8 *)(param_2 + 0x38));
   return;
 }
 
@@ -163,7 +163,7 @@ void Unwind_1809e0f60(undefined8 param_1,longlong param_2)
 void Unwind_1809e0f70(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004c360(*(undefined8 *)(param_2 + 0x38));
+  profile_metric_tree_clear(*(undefined8 *)(param_2 + 0x38));
   return;
 }
 
@@ -175,7 +175,7 @@ void Unwind_1809e0f70(undefined8 param_1,longlong param_2)
 void Unwind_1809e0f80(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004baa0(*(longlong *)(param_2 + 0x40) + 0x28);
+  mutex_condvar_destroy(*(longlong *)(param_2 + 0x40) + 0x28);
   return;
 }
 
@@ -211,7 +211,7 @@ void Unwind_1809e0fa0(undefined8 param_1,longlong param_2)
 void Unwind_1809e0fb0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004ba20(*(undefined8 *)(param_2 + 0x48));
+  condvar_destroy(*(undefined8 *)(param_2 + 0x48));
   return;
 }
 
@@ -223,7 +223,7 @@ void Unwind_1809e0fb0(undefined8 param_1,longlong param_2)
 void Unwind_1809e0fc0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004ba20(*(undefined8 *)(param_2 + 0x40));
+  condvar_destroy(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
@@ -247,7 +247,7 @@ void Unwind_1809e0fd0(undefined8 param_1,longlong param_2)
 void Unwind_1809e0fe0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004ba60(*(undefined8 *)(param_2 + 0x40));
+  mutex_destroy(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
@@ -283,7 +283,7 @@ void Unwind_1809e1000(undefined8 param_1,longlong param_2)
 void Unwind_1809e1010(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004ba60(*(undefined8 *)(param_2 + 0x48));
+  mutex_destroy(*(undefined8 *)(param_2 + 0x48));
   return;
 }
 
@@ -307,7 +307,7 @@ void Unwind_1809e1020(undefined8 param_1,longlong param_2)
 void Unwind_1809e1030(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004ba20(*(undefined8 *)(param_2 + 0x50));
+  condvar_destroy(*(undefined8 *)(param_2 + 0x50));
   return;
 }
 
@@ -331,7 +331,7 @@ void Unwind_1809e1040(undefined8 param_1,longlong param_2)
 void Unwind_1809e1050(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004c3e0(*(longlong *)(param_2 + 0x50) + 0x20);
+  varstring_destroy(*(longlong *)(param_2 + 0x50) + 0x20);
   return;
 }
 
@@ -355,7 +355,7 @@ void Unwind_1809e1060(undefined8 param_1,longlong param_2)
 void Unwind_1809e1070(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(*(undefined8 *)(param_2 + 0x58));
+  string_base_set_vtable(*(undefined8 *)(param_2 + 0x58));
   return;
 }
 
@@ -367,7 +367,7 @@ void Unwind_1809e1070(undefined8 param_1,longlong param_2)
 void Unwind_1809e1080(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(*(undefined8 *)(param_2 + 0x50));
+  string_base_set_vtable(*(undefined8 *)(param_2 + 0x50));
   return;
 }
 
@@ -379,7 +379,7 @@ void Unwind_1809e1080(undefined8 param_1,longlong param_2)
 void Unwind_1809e1090(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004c1e0(*(longlong *)(param_2 + 0x78) + 0x20);
+  dual_varstring_destroy(*(longlong *)(param_2 + 0x78) + 0x20);
   return;
 }
 
@@ -403,7 +403,7 @@ void Unwind_1809e10a0(undefined8 param_1,longlong param_2)
 void Unwind_1809e10b0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004c3e0(*(longlong *)(param_2 + 0x80) + 0x20);
+  varstring_destroy(*(longlong *)(param_2 + 0x80) + 0x20);
   return;
 }
 
@@ -415,7 +415,7 @@ void Unwind_1809e10b0(undefined8 param_1,longlong param_2)
 void Unwind_1809e10c0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(*(undefined8 *)(param_2 + 0x78));
+  string_base_set_vtable(*(undefined8 *)(param_2 + 0x78));
   return;
 }
 
@@ -427,7 +427,7 @@ void Unwind_1809e10c0(undefined8 param_1,longlong param_2)
 void Unwind_1809e10d0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004c360(*(undefined8 *)(param_2 + 0x40));
+  profile_metric_tree_clear(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
@@ -451,7 +451,7 @@ void Unwind_1809e10e0(undefined8 param_1,longlong param_2)
 void Unwind_1809e10f0(void)
 
 {
-  FUN_180048430(&PTR_vftable_180cff5b0);
+  string_base_set_vtable(&PTR_vftable_180cff5b0);
   return;
 }
 
@@ -463,7 +463,7 @@ void Unwind_1809e10f0(void)
 void Unwind_1809e1100(void)
 
 {
-  FUN_180048430(&PTR_vftable_180cffa00);
+  string_base_set_vtable(&PTR_vftable_180cffa00);
   return;
 }
 
@@ -475,7 +475,7 @@ void Unwind_1809e1100(void)
 void Unwind_1809e1110(void)
 
 {
-  FUN_180048430(&PTR_vftable_180cff578);
+  string_base_set_vtable(&PTR_vftable_180cff578);
   return;
 }
 
@@ -487,7 +487,7 @@ void Unwind_1809e1110(void)
 void Unwind_1809e1120(void)
 
 {
-  FUN_180048430(&PTR_vftable_180cffe50);
+  string_base_set_vtable(&PTR_vftable_180cffe50);
   return;
 }
 
@@ -499,7 +499,7 @@ void Unwind_1809e1120(void)
 void Unwind_1809e1130(void)
 
 {
-  FUN_180048430(&PTR_vftable_180cffee0);
+  string_base_set_vtable(&PTR_vftable_180cffee0);
   return;
 }
 
@@ -511,7 +511,7 @@ void Unwind_1809e1130(void)
 void Unwind_1809e1140(void)
 
 {
-  FUN_180048430(&PTR_vftable_180d00330);
+  string_base_set_vtable(&PTR_vftable_180d00330);
   return;
 }
 
@@ -657,7 +657,7 @@ void Unwind_1809e1200(undefined8 param_1,longlong param_2)
 {
   if ((*(uint *)(param_2 + 0x30) & 1) != 0) {
     *(uint *)(param_2 + 0x30) = *(uint *)(param_2 + 0x30) & 0xfffffffe;
-    FUN_180046510(param_2 + 0x60);
+    rgl_string_base_dtor(param_2 + 0x60);
   }
   return;
 }
@@ -670,7 +670,7 @@ void Unwind_1809e1200(undefined8 param_1,longlong param_2)
 void Unwind_1809e1230(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(param_2 + 0x38);
+  string_base_set_vtable(param_2 + 0x38);
   return;
 }
 
@@ -694,7 +694,7 @@ void Unwind_1809e1240(undefined8 param_1,longlong param_2)
 void Unwind_1809e1250(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180061d80(*(undefined8 *)(param_2 + 0x48));
+  tree_delete_wrapper_3(*(undefined8 *)(param_2 + 0x48));
   return;
 }
 
@@ -706,7 +706,7 @@ void Unwind_1809e1250(undefined8 param_1,longlong param_2)
 void Unwind_1809e1260(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180046510(*(longlong *)(param_2 + 0x48) + 0x30);
+  rgl_string_base_dtor(*(longlong *)(param_2 + 0x48) + 0x30);
   return;
 }
 
@@ -718,7 +718,7 @@ void Unwind_1809e1260(undefined8 param_1,longlong param_2)
 void Unwind_1809e1270(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(longlong *)(param_2 + 0x48) + 200);
+  free_if_nonnull(*(longlong *)(param_2 + 0x48) + 200);
   return;
 }
 
@@ -730,7 +730,7 @@ void Unwind_1809e1270(undefined8 param_1,longlong param_2)
 void Unwind_1809e1290(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180061d50(*(undefined8 *)(param_2 + 0x40));
+  tree_delete_wrapper_2(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
@@ -742,7 +742,7 @@ void Unwind_1809e1290(undefined8 param_1,longlong param_2)
 void Unwind_1809e12a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180061d30(*(undefined8 *)(param_2 + 0x40));
+  tree_delete_wrapper(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
@@ -754,7 +754,7 @@ void Unwind_1809e12a0(undefined8 param_1,longlong param_2)
 void Unwind_1809e12b0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(longlong *)(param_2 + 0x48) + 0x18);
+  free_if_nonnull(*(longlong *)(param_2 + 0x48) + 0x18);
   return;
 }
 
@@ -766,7 +766,7 @@ void Unwind_1809e12b0(undefined8 param_1,longlong param_2)
 void Unwind_1809e12c0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180046510(param_2 + 0xa0);
+  rgl_string_base_dtor(param_2 + 0xa0);
   return;
 }
 
@@ -778,7 +778,7 @@ void Unwind_1809e12c0(undefined8 param_1,longlong param_2)
 void Unwind_1809e12d0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(undefined8 *)(param_2 + 0x48));
+  refcounted_release(*(undefined8 *)(param_2 + 0x48));
   return;
 }
 
@@ -790,7 +790,7 @@ void Unwind_1809e12d0(undefined8 param_1,longlong param_2)
 void Unwind_1809e12e0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b720(*(undefined8 *)(param_2 + 0x48));
+  concurrent_task_base_finalize(*(undefined8 *)(param_2 + 0x48));
   return;
 }
 
@@ -802,7 +802,7 @@ void Unwind_1809e12e0(undefined8 param_1,longlong param_2)
 void Unwind_1809e12f0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0x40);
+  refcounted_release(param_2 + 0x40);
   return;
 }
 
@@ -814,7 +814,7 @@ void Unwind_1809e12f0(undefined8 param_1,longlong param_2)
 void Unwind_1809e1300(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(param_2 + 0xa0);
+  string_base_set_vtable(param_2 + 0xa0);
   return;
 }
 
@@ -826,7 +826,7 @@ void Unwind_1809e1300(undefined8 param_1,longlong param_2)
 void Unwind_1809e1310(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048440(param_2 + 0x80);
+  mutex_unlock_checked(param_2 + 0x80);
   return;
 }
 
@@ -838,7 +838,7 @@ void Unwind_1809e1310(undefined8 param_1,longlong param_2)
 void Unwind_1809e1320(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048440(param_2 + 0x90);
+  mutex_unlock_checked(param_2 + 0x90);
   return;
 }
 
@@ -850,7 +850,7 @@ void Unwind_1809e1320(undefined8 param_1,longlong param_2)
 void Unwind_1809e1330(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048440(param_2 + 0x98);
+  mutex_unlock_checked(param_2 + 0x98);
   return;
 }
 
@@ -889,7 +889,7 @@ void Unwind_1809e1350(undefined8 param_1,longlong param_2)
 void Unwind_1809e1380(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(*(undefined8 *)(param_2 + 0x80));
+  string_base_set_vtable(*(undefined8 *)(param_2 + 0x80));
   return;
 }
 
@@ -918,7 +918,7 @@ void Unwind_1809e13c0(undefined8 param_1,longlong param_2)
 {
   if ((*(uint *)(param_2 + 0x20) & 1) != 0) {
     *(uint *)(param_2 + 0x20) = *(uint *)(param_2 + 0x20) & 0xfffffffe;
-    FUN_180046510(*(undefined8 *)(param_2 + 0x30));
+    rgl_string_base_dtor(*(undefined8 *)(param_2 + 0x30));
   }
   return;
 }
@@ -931,7 +931,7 @@ void Unwind_1809e13c0(undefined8 param_1,longlong param_2)
 void Unwind_1809e13f0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(*(undefined8 *)(param_2 + 0x30));
+  string_base_set_vtable(*(undefined8 *)(param_2 + 0x30));
   return;
 }
 
@@ -945,7 +945,7 @@ void Unwind_1809e1400(undefined8 param_1,longlong param_2)
 {
   if ((*(uint *)(param_2 + 0x20) & 2) != 0) {
     *(uint *)(param_2 + 0x20) = *(uint *)(param_2 + 0x20) & 0xfffffffd;
-    FUN_180046510(param_2 + 0x38);
+    rgl_string_base_dtor(param_2 + 0x38);
   }
   return;
 }
@@ -994,7 +994,7 @@ void Unwind_1809e1450(undefined8 param_1,longlong param_2)
 void Unwind_1809e1460(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004d980(*(undefined8 *)(param_2 + 0x40));
+  physx_callback_tree_destroy(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
@@ -1006,7 +1006,7 @@ void Unwind_1809e1460(undefined8 param_1,longlong param_2)
 void Unwind_1809e1470(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004dbb0(*(undefined8 *)(param_2 + 0x40));
+  physx_allocator_ctor(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
@@ -1018,7 +1018,7 @@ void Unwind_1809e1470(undefined8 param_1,longlong param_2)
 void Unwind_1809e1480(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004dbb0(*(undefined8 *)(param_2 + 0x20));
+  physx_allocator_ctor(*(undefined8 *)(param_2 + 0x20));
   return;
 }
 
@@ -1030,7 +1030,7 @@ void Unwind_1809e1480(undefined8 param_1,longlong param_2)
 void Unwind_1809e1490(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x40) + 0x20);
+  refcounted_release(*(longlong *)(param_2 + 0x40) + 0x20);
   return;
 }
 
@@ -1042,7 +1042,7 @@ void Unwind_1809e1490(undefined8 param_1,longlong param_2)
 void Unwind_1809e14a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x40) + 0x28);
+  refcounted_release(*(longlong *)(param_2 + 0x40) + 0x28);
   return;
 }
 
@@ -1054,7 +1054,7 @@ void Unwind_1809e14a0(undefined8 param_1,longlong param_2)
 void Unwind_1809e14b0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x40) + 0x30);
+  refcounted_release(*(longlong *)(param_2 + 0x40) + 0x30);
   return;
 }
 
@@ -1066,7 +1066,7 @@ void Unwind_1809e14b0(undefined8 param_1,longlong param_2)
 void Unwind_1809e14c0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x48) + 0x20);
+  refcounted_release(*(longlong *)(param_2 + 0x48) + 0x20);
   return;
 }
 
@@ -1078,7 +1078,7 @@ void Unwind_1809e14c0(undefined8 param_1,longlong param_2)
 void Unwind_1809e14d0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x48) + 0x28);
+  refcounted_release(*(longlong *)(param_2 + 0x48) + 0x28);
   return;
 }
 
@@ -1090,7 +1090,7 @@ void Unwind_1809e14d0(undefined8 param_1,longlong param_2)
 void Unwind_1809e14e0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x48) + 0x30);
+  refcounted_release(*(longlong *)(param_2 + 0x48) + 0x30);
   return;
 }
 
@@ -1102,7 +1102,7 @@ void Unwind_1809e14e0(undefined8 param_1,longlong param_2)
 void Unwind_1809e14f0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004dd10(*(undefined8 *)(param_2 + 0x40));
+  struct_vector_destroy(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
@@ -1114,7 +1114,7 @@ void Unwind_1809e14f0(undefined8 param_1,longlong param_2)
 void Unwind_1809e1500(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004ddc0(*(undefined8 *)(param_2 + 0x40));
+  hashmap_clear(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
@@ -1138,7 +1138,7 @@ void Unwind_1809e1510(undefined8 param_1,longlong param_2)
 void Unwind_1809e1520(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x20) + 0x28);
+  refcounted_release(*(longlong *)(param_2 + 0x20) + 0x28);
   return;
 }
 
@@ -1150,7 +1150,7 @@ void Unwind_1809e1520(undefined8 param_1,longlong param_2)
 void Unwind_1809e1530(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x20) + 0x30);
+  refcounted_release(*(longlong *)(param_2 + 0x20) + 0x30);
   return;
 }
 
@@ -1162,7 +1162,7 @@ void Unwind_1809e1530(undefined8 param_1,longlong param_2)
 void Unwind_1809e1540(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x20) + 0x38);
+  refcounted_release(*(longlong *)(param_2 + 0x20) + 0x38);
   return;
 }
 
@@ -1174,7 +1174,7 @@ void Unwind_1809e1540(undefined8 param_1,longlong param_2)
 void Unwind_1809e1550(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x20) + 0x40);
+  refcounted_release(*(longlong *)(param_2 + 0x20) + 0x40);
   return;
 }
 
@@ -1186,7 +1186,7 @@ void Unwind_1809e1550(undefined8 param_1,longlong param_2)
 void Unwind_1809e1560(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x20) + 0x48);
+  refcounted_release(*(longlong *)(param_2 + 0x20) + 0x48);
   return;
 }
 
@@ -1198,7 +1198,7 @@ void Unwind_1809e1560(undefined8 param_1,longlong param_2)
 void Unwind_1809e1570(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x20) + 0x50);
+  refcounted_release(*(longlong *)(param_2 + 0x20) + 0x50);
   return;
 }
 
@@ -1210,7 +1210,7 @@ void Unwind_1809e1570(undefined8 param_1,longlong param_2)
 void Unwind_1809e1580(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x20) + 0x58);
+  refcounted_release(*(longlong *)(param_2 + 0x20) + 0x58);
   return;
 }
 
@@ -1222,7 +1222,7 @@ void Unwind_1809e1580(undefined8 param_1,longlong param_2)
 void Unwind_1809e1590(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x20) + 0x60);
+  refcounted_release(*(longlong *)(param_2 + 0x20) + 0x60);
   return;
 }
 
@@ -1234,7 +1234,7 @@ void Unwind_1809e1590(undefined8 param_1,longlong param_2)
 void Unwind_1809e15a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x20) + 0x68);
+  refcounted_release(*(longlong *)(param_2 + 0x20) + 0x68);
   return;
 }
 
@@ -1246,7 +1246,7 @@ void Unwind_1809e15a0(undefined8 param_1,longlong param_2)
 void Unwind_1809e15b0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x20) + 0xb0);
+  refcounted_release(*(longlong *)(param_2 + 0x20) + 0xb0);
   return;
 }
 
@@ -1258,7 +1258,7 @@ void Unwind_1809e15b0(undefined8 param_1,longlong param_2)
 void Unwind_1809e15d0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x20) + 0xb8);
+  refcounted_release(*(longlong *)(param_2 + 0x20) + 0xb8);
   return;
 }
 
@@ -1270,7 +1270,7 @@ void Unwind_1809e15d0(undefined8 param_1,longlong param_2)
 void Unwind_1809e15f0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x20) + 0xc0);
+  refcounted_release(*(longlong *)(param_2 + 0x20) + 0xc0);
   return;
 }
 
@@ -1282,7 +1282,7 @@ void Unwind_1809e15f0(undefined8 param_1,longlong param_2)
 void Unwind_1809e1610(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x20) + 200);
+  refcounted_release(*(longlong *)(param_2 + 0x20) + 200);
   return;
 }
 
@@ -1294,7 +1294,7 @@ void Unwind_1809e1610(undefined8 param_1,longlong param_2)
 void Unwind_1809e1630(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x20) + 0xd0);
+  refcounted_release(*(longlong *)(param_2 + 0x20) + 0xd0);
   return;
 }
 
@@ -1306,7 +1306,7 @@ void Unwind_1809e1630(undefined8 param_1,longlong param_2)
 void Unwind_1809e1650(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x20) + 0xd8);
+  refcounted_release(*(longlong *)(param_2 + 0x20) + 0xd8);
   return;
 }
 
@@ -1318,7 +1318,7 @@ void Unwind_1809e1650(undefined8 param_1,longlong param_2)
 void Unwind_1809e1670(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x20) + 0xe0);
+  refcounted_release(*(longlong *)(param_2 + 0x20) + 0xe0);
   return;
 }
 
@@ -1330,7 +1330,7 @@ void Unwind_1809e1670(undefined8 param_1,longlong param_2)
 void Unwind_1809e1690(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x20) + 0xe8);
+  refcounted_release(*(longlong *)(param_2 + 0x20) + 0xe8);
   return;
 }
 
@@ -1342,7 +1342,7 @@ void Unwind_1809e1690(undefined8 param_1,longlong param_2)
 void Unwind_1809e16b0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x20) + 0xf0);
+  refcounted_release(*(longlong *)(param_2 + 0x20) + 0xf0);
   return;
 }
 
@@ -1366,7 +1366,7 @@ void Unwind_1809e16d0(undefined8 param_1,longlong param_2)
 void Unwind_1809e16f0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(longlong *)(param_2 + 0x20) + 0x22118);
+  free_if_nonnull(*(longlong *)(param_2 + 0x20) + 0x22118);
   return;
 }
 
@@ -1390,7 +1390,7 @@ void Unwind_1809e1710(undefined8 param_1,longlong param_2)
 void Unwind_1809e1730(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x20) + 0x22170);
+  refcounted_release(*(longlong *)(param_2 + 0x20) + 0x22170);
   return;
 }
 
@@ -1402,7 +1402,7 @@ void Unwind_1809e1730(undefined8 param_1,longlong param_2)
 void Unwind_1809e1750(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x20) + 0x22178);
+  refcounted_release(*(longlong *)(param_2 + 0x20) + 0x22178);
   return;
 }
 
@@ -1414,7 +1414,7 @@ void Unwind_1809e1750(undefined8 param_1,longlong param_2)
 void Unwind_1809e1770(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004dd10(*(undefined8 *)(param_2 + 0x28));
+  struct_vector_destroy(*(undefined8 *)(param_2 + 0x28));
   return;
 }
 
@@ -1426,7 +1426,7 @@ void Unwind_1809e1770(undefined8 param_1,longlong param_2)
 void Unwind_1809e1780(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(*(undefined8 *)(param_2 + 0x28));
+  engine_allocator_free(*(undefined8 *)(param_2 + 0x28));
   return;
 }
 
@@ -1462,7 +1462,7 @@ void Unwind_1809e17a0(undefined8 param_1,longlong param_2)
 void Unwind_1809e17b0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004ddc0(*(undefined8 *)(param_2 + 0x28));
+  hashmap_clear(*(undefined8 *)(param_2 + 0x28));
   return;
 }
 
@@ -1486,7 +1486,7 @@ void Unwind_1809e17c0(undefined8 param_1,longlong param_2)
 void Unwind_1809e17d0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005b890(*(undefined8 *)(param_2 + 0x40));
+  container_destruct_thunk_c8f0(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
@@ -1510,7 +1510,7 @@ void Unwind_1809e17e0(undefined8 param_1,longlong param_2)
 void Unwind_1809e17f0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005b8b0(*(undefined8 *)(param_2 + 0x40));
+  container_destruct_thunk_c9b0(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
@@ -1534,7 +1534,7 @@ void Unwind_1809e1800(undefined8 param_1,longlong param_2)
 void Unwind_1809e1810(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005af80(*(longlong *)(param_2 + 0x40) + 0x60);
+  memory_pool_clear_thunk(*(longlong *)(param_2 + 0x40) + 0x60);
   return;
 }
 
@@ -1558,7 +1558,7 @@ void Unwind_1809e1820(undefined8 param_1,longlong param_2)
 void Unwind_1809e1830(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(*(undefined8 *)(param_2 + 0x70));
+  string_base_set_vtable(*(undefined8 *)(param_2 + 0x70));
   return;
 }
 
@@ -1582,7 +1582,7 @@ void Unwind_1809e1840(undefined8 param_1,longlong param_2)
 void Unwind_1809e1850(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005b970(*(undefined8 *)(param_2 + 0x40));
+  container_destruct_thunk_ca60(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
@@ -1594,7 +1594,7 @@ void Unwind_1809e1850(undefined8 param_1,longlong param_2)
 void Unwind_1809e1860(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180046510(*(undefined8 *)(param_2 + 0x40));
+  rgl_string_base_dtor(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
@@ -1606,7 +1606,7 @@ void Unwind_1809e1860(undefined8 param_1,longlong param_2)
 void Unwind_1809e1870(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180166880(*(longlong *)(param_2 + 0x40) + 0x58);
+  atmosphere_destructor(*(longlong *)(param_2 + 0x40) + 0x58);
   return;
 }
 
@@ -1690,7 +1690,7 @@ void Unwind_1809e1920(undefined8 param_1,longlong param_2)
 void Unwind_1809e1940(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062050(*(longlong *)(param_2 + 0x40) + 0x470);
+  array_delete_all_thunk(*(longlong *)(param_2 + 0x40) + 0x470);
   return;
 }
 
@@ -1702,7 +1702,7 @@ void Unwind_1809e1940(undefined8 param_1,longlong param_2)
 void Unwind_1809e1960(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(*(undefined8 *)(param_2 + 0x48));
+  string_base_set_vtable(*(undefined8 *)(param_2 + 0x48));
   return;
 }
 
@@ -1714,7 +1714,7 @@ void Unwind_1809e1960(undefined8 param_1,longlong param_2)
 void Unwind_1809e1970(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005b990(*(undefined8 *)(param_2 + 0x48));
+  vector_destruct_0x358(*(undefined8 *)(param_2 + 0x48));
   return;
 }
 
@@ -1726,7 +1726,7 @@ void Unwind_1809e1970(undefined8 param_1,longlong param_2)
 void Unwind_1809e1980(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(*(undefined8 *)(param_2 + 0x48));
+  engine_allocator_free(*(undefined8 *)(param_2 + 0x48));
   return;
 }
 
@@ -1738,7 +1738,7 @@ void Unwind_1809e1980(undefined8 param_1,longlong param_2)
 void Unwind_1809e1990(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005b320(*(undefined8 *)(param_2 + 0x48));
+  vector_destruct_args_0x58(*(undefined8 *)(param_2 + 0x48));
   return;
 }
 
@@ -1750,7 +1750,7 @@ void Unwind_1809e1990(undefined8 param_1,longlong param_2)
 void Unwind_1809e19a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062070(*(undefined8 *)(param_2 + 0x48));
+  array_delete_all_and_free(*(undefined8 *)(param_2 + 0x48));
   return;
 }
 
@@ -1762,7 +1762,7 @@ void Unwind_1809e19a0(undefined8 param_1,longlong param_2)
 void Unwind_1809e19b0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005b990(*(undefined8 *)(param_2 + 0x40));
+  vector_destruct_0x358(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
@@ -1774,7 +1774,7 @@ void Unwind_1809e19b0(undefined8 param_1,longlong param_2)
 void Unwind_1809e19c0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005b320(*(undefined8 *)(param_2 + 0x40));
+  vector_destruct_args_0x58(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
@@ -1786,7 +1786,7 @@ void Unwind_1809e19c0(undefined8 param_1,longlong param_2)
 void Unwind_1809e19d0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x40) + 8);
+  refcounted_release(*(longlong *)(param_2 + 0x40) + 8);
   return;
 }
 
@@ -1798,7 +1798,7 @@ void Unwind_1809e19d0(undefined8 param_1,longlong param_2)
 void Unwind_1809e19e0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x40) + 0x10);
+  refcounted_release(*(longlong *)(param_2 + 0x40) + 0x10);
   return;
 }
 
@@ -1834,7 +1834,7 @@ void Unwind_1809e1a00(undefined8 param_1,longlong param_2)
 void Unwind_1809e1a10(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005bb10(*(undefined8 *)(param_2 + 0x40));
+  hashmap_clear_simple(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
@@ -1846,7 +1846,7 @@ void Unwind_1809e1a10(undefined8 param_1,longlong param_2)
 void Unwind_1809e1a20(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005bab0(*(undefined8 *)(param_2 + 0x40));
+  vector_destruct_0x18(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
@@ -1858,7 +1858,7 @@ void Unwind_1809e1a20(undefined8 param_1,longlong param_2)
 void Unwind_1809e1a30(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005bbb0(*(undefined8 *)(param_2 + 0x40));
+  vector_release_pointers(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
@@ -1882,7 +1882,7 @@ void Unwind_1809e1a40(undefined8 param_1,longlong param_2)
 void Unwind_1809e1a50(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005bab0(*(undefined8 *)(param_2 + 0x28));
+  vector_destruct_0x18(*(undefined8 *)(param_2 + 0x28));
   return;
 }
 
@@ -1906,7 +1906,7 @@ void Unwind_1809e1a60(undefined8 param_1,longlong param_2)
 void Unwind_1809e1a70(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004e7b0(param_2 + 0x60);
+  release_member_buffer(param_2 + 0x60);
   return;
 }
 
@@ -1930,7 +1930,7 @@ void Unwind_1809e1a80(undefined8 param_1,longlong param_2)
 void Unwind_1809e1a90(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(param_2 + 0x60);
+  free_if_nonnull(param_2 + 0x60);
   return;
 }
 
@@ -1954,7 +1954,7 @@ void Unwind_1809e1aa0(undefined8 param_1,longlong param_2)
 void Unwind_1809e1ab0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(*(undefined8 *)(param_2 + 0xd0));
+  engine_allocator_free(*(undefined8 *)(param_2 + 0xd0));
   return;
 }
 
@@ -1966,7 +1966,7 @@ void Unwind_1809e1ab0(undefined8 param_1,longlong param_2)
 void Unwind_1809e1ac0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062050(param_2 + 0x40);
+  array_delete_all_thunk(param_2 + 0x40);
   return;
 }
 
@@ -1978,7 +1978,7 @@ void Unwind_1809e1ac0(undefined8 param_1,longlong param_2)
 void Unwind_1809e1ad0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062070(*(undefined8 *)(param_2 + 0xd0));
+  array_delete_all_and_free(*(undefined8 *)(param_2 + 0xd0));
   return;
 }
 
@@ -1990,7 +1990,7 @@ void Unwind_1809e1ad0(undefined8 param_1,longlong param_2)
 void Unwind_1809e1ae0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(undefined8 *)(param_2 + 0x40));
+  free_if_nonnull(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
@@ -2002,7 +2002,7 @@ void Unwind_1809e1ae0(undefined8 param_1,longlong param_2)
 void Unwind_1809e1af0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062050(*(undefined8 *)(param_2 + 0x40));
+  array_delete_all_thunk(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
@@ -2014,7 +2014,7 @@ void Unwind_1809e1af0(undefined8 param_1,longlong param_2)
 void Unwind_1809e1b00(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062070(*(undefined8 *)(param_2 + 0x40));
+  array_delete_all_and_free(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
@@ -2098,7 +2098,7 @@ void Unwind_1809e1b80(undefined8 param_1,longlong param_2)
 void Unwind_1809e1b90(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004efd0(*(longlong *)(param_2 + 0x70) + 0x98);
+  refcounted_buffer_release(*(longlong *)(param_2 + 0x70) + 0x98);
   return;
 }
 
@@ -2110,7 +2110,7 @@ void Unwind_1809e1b90(undefined8 param_1,longlong param_2)
 void Unwind_1809e1bb0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004f010(*(longlong *)(param_2 + 0x70) + 0xd0);
+  smart_ptr_destroy(*(longlong *)(param_2 + 0x70) + 0xd0);
   return;
 }
 
@@ -2122,7 +2122,7 @@ void Unwind_1809e1bb0(undefined8 param_1,longlong param_2)
 void Unwind_1809e1bd0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(longlong *)(param_2 + 0x70) + 0x100);
+  free_if_nonnull(*(longlong *)(param_2 + 0x70) + 0x100);
   return;
 }
 
@@ -2146,7 +2146,7 @@ void Unwind_1809e1bf0(undefined8 param_1,longlong param_2)
 void Unwind_1809e1c10(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(longlong *)(param_2 + 0x70) + 0x170);
+  free_if_nonnull(*(longlong *)(param_2 + 0x70) + 0x170);
   return;
 }
 
@@ -2182,7 +2182,7 @@ void Unwind_1809e1c50(undefined8 param_1,longlong param_2)
 void Unwind_1809e1c70(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180046510(*(longlong *)(param_2 + 0x70) + 0x1f8);
+  rgl_string_base_dtor(*(longlong *)(param_2 + 0x70) + 0x1f8);
   return;
 }
 
@@ -2242,7 +2242,7 @@ void Unwind_1809e1cf0(undefined8 param_1,longlong param_2)
 void Unwind_1809e1d10(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180061d80(*(longlong *)(param_2 + 0x70) + 0x348);
+  tree_delete_wrapper_3(*(longlong *)(param_2 + 0x70) + 0x348);
   return;
 }
 
@@ -2290,7 +2290,7 @@ void Unwind_1809e1d70(undefined8 param_1,longlong param_2)
 void Unwind_1809e1d90(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004ba60(*(undefined8 *)(param_2 + 0x78));
+  mutex_destroy(*(undefined8 *)(param_2 + 0x78));
   return;
 }
 
@@ -2326,7 +2326,7 @@ void Unwind_1809e1db0(undefined8 param_1,longlong param_2)
 void Unwind_1809e1dc0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005b620(*(undefined8 *)(param_2 + 0x78));
+  shared_ptr_release(*(undefined8 *)(param_2 + 0x78));
   return;
 }
 
@@ -2350,7 +2350,7 @@ void Unwind_1809e1dd0(undefined8 param_1,longlong param_2)
 void Unwind_1809e1de0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(*(undefined8 *)(param_2 + 0x78));
+  engine_allocator_free(*(undefined8 *)(param_2 + 0x78));
   return;
 }
 
@@ -2362,7 +2362,7 @@ void Unwind_1809e1de0(undefined8 param_1,longlong param_2)
 void Unwind_1809e1df0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180061d50(*(undefined8 *)(param_2 + 0x78));
+  tree_delete_wrapper_2(*(undefined8 *)(param_2 + 0x78));
   return;
 }
 
@@ -2374,7 +2374,7 @@ void Unwind_1809e1df0(undefined8 param_1,longlong param_2)
 void Unwind_1809e1e00(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180061d30(*(undefined8 *)(param_2 + 0x78));
+  tree_delete_wrapper(*(undefined8 *)(param_2 + 0x78));
   return;
 }
 
@@ -2386,7 +2386,7 @@ void Unwind_1809e1e00(undefined8 param_1,longlong param_2)
 void Unwind_1809e1e10(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005bbb0(*(undefined8 *)(param_2 + 0x78));
+  vector_release_pointers(*(undefined8 *)(param_2 + 0x78));
   return;
 }
 
@@ -2410,7 +2410,7 @@ void Unwind_1809e1e20(undefined8 param_1,longlong param_2)
 void Unwind_1809e1e30(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(longlong *)(param_2 + 0x80) + 0x10);
+  free_if_nonnull(*(longlong *)(param_2 + 0x80) + 0x10);
   return;
 }
 
@@ -2446,7 +2446,7 @@ void Unwind_1809e1e50(undefined8 param_1,longlong param_2)
 void Unwind_1809e1e60(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005b620(*(undefined8 *)(param_2 + 0x40));
+  shared_ptr_release(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
@@ -2458,7 +2458,7 @@ void Unwind_1809e1e60(undefined8 param_1,longlong param_2)
 void Unwind_1809e1e70(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(undefined8 *)(param_2 + 0x40));
+  refcounted_release(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
@@ -2470,7 +2470,7 @@ void Unwind_1809e1e70(undefined8 param_1,longlong param_2)
 void Unwind_1809e1e80(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(longlong *)(param_2 + 0x40) + 0x10);
+  free_if_nonnull(*(longlong *)(param_2 + 0x40) + 0x10);
   return;
 }
 
@@ -2518,7 +2518,7 @@ void Unwind_1809e1eb0(undefined8 param_1,longlong param_2)
 void Unwind_1809e1ec0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(longlong *)(param_2 + 0x78) + 0x60);
+  free_if_nonnull(*(longlong *)(param_2 + 0x78) + 0x60);
   return;
 }
 
@@ -2566,7 +2566,7 @@ void Unwind_1809e1f10(undefined8 param_1,longlong param_2)
 void Unwind_1809e1f20(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(*(undefined8 *)(param_2 + 0x80));
+  engine_allocator_free(*(undefined8 *)(param_2 + 0x80));
   return;
 }
 
@@ -2578,7 +2578,7 @@ void Unwind_1809e1f20(undefined8 param_1,longlong param_2)
 void Unwind_1809e1f30(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005b320(*(undefined8 *)(param_2 + 0x80));
+  vector_destruct_args_0x58(*(undefined8 *)(param_2 + 0x80));
   return;
 }
 
@@ -2638,7 +2638,7 @@ void Unwind_1809e1f80(undefined8 param_1,longlong param_2)
 void Unwind_1809e1f90(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180052080(*(longlong *)(param_2 + 0x78) + 0x40);
+  render_resource_manager_dtor(*(longlong *)(param_2 + 0x78) + 0x40);
   return;
 }
 
@@ -2662,7 +2662,7 @@ void Unwind_1809e1fa0(undefined8 param_1,longlong param_2)
 void Unwind_1809e1fb0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005b8d0(*(undefined8 *)(param_2 + 0x78));
+  hashmap_clear_plain(*(undefined8 *)(param_2 + 0x78));
   return;
 }
 
@@ -2674,7 +2674,7 @@ void Unwind_1809e1fb0(undefined8 param_1,longlong param_2)
 void Unwind_1809e1fc0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004ba60(*(undefined8 *)(param_2 + 0x70));
+  mutex_destroy(*(undefined8 *)(param_2 + 0x70));
   return;
 }
 
@@ -2842,7 +2842,7 @@ void Unwind_1809e2090(undefined8 param_1,longlong param_2)
 void Unwind_1809e20a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062050(param_2 + 0x288);
+  array_delete_all_thunk(param_2 + 0x288);
   return;
 }
 
@@ -2890,7 +2890,7 @@ void Unwind_1809e20d0(undefined8 param_1,longlong param_2)
 void Unwind_1809e20e0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180046510(param_2 + 0x2d0);
+  rgl_string_base_dtor(param_2 + 0x2d0);
   return;
 }
 
@@ -2902,7 +2902,7 @@ void Unwind_1809e20e0(undefined8 param_1,longlong param_2)
 void Unwind_1809e20f0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(param_2 + 0xa8);
+  string_base_set_vtable(param_2 + 0xa8);
   return;
 }
 
@@ -2914,7 +2914,7 @@ void Unwind_1809e20f0(undefined8 param_1,longlong param_2)
 void Unwind_1809e2100(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(param_2 + 0x1b8);
+  string_base_set_vtable(param_2 + 0x1b8);
   return;
 }
 
@@ -2926,7 +2926,7 @@ void Unwind_1809e2100(undefined8 param_1,longlong param_2)
 void Unwind_1809e2110(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(param_2 + 0x138);
+  string_base_set_vtable(param_2 + 0x138);
   return;
 }
 
@@ -2938,7 +2938,7 @@ void Unwind_1809e2110(undefined8 param_1,longlong param_2)
 void Unwind_1809e2120(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(param_2 + 0x1d8);
+  string_base_set_vtable(param_2 + 0x1d8);
   return;
 }
 
@@ -2950,7 +2950,7 @@ void Unwind_1809e2120(undefined8 param_1,longlong param_2)
 void Unwind_1809e2130(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(param_2 + 0x158);
+  string_base_set_vtable(param_2 + 0x158);
   return;
 }
 
@@ -2962,7 +2962,7 @@ void Unwind_1809e2130(undefined8 param_1,longlong param_2)
 void Unwind_1809e2140(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(param_2 + 200);
+  string_base_set_vtable(param_2 + 200);
   return;
 }
 
@@ -2974,7 +2974,7 @@ void Unwind_1809e2140(undefined8 param_1,longlong param_2)
 void Unwind_1809e2150(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(param_2 + 0x178);
+  string_base_set_vtable(param_2 + 0x178);
   return;
 }
 
@@ -2986,7 +2986,7 @@ void Unwind_1809e2150(undefined8 param_1,longlong param_2)
 void Unwind_1809e2160(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(param_2 + 0x118);
+  string_base_set_vtable(param_2 + 0x118);
   return;
 }
 
@@ -2998,7 +2998,7 @@ void Unwind_1809e2160(undefined8 param_1,longlong param_2)
 void Unwind_1809e2170(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(param_2 + 0x198);
+  string_base_set_vtable(param_2 + 0x198);
   return;
 }
 
@@ -3010,7 +3010,7 @@ void Unwind_1809e2170(undefined8 param_1,longlong param_2)
 void Unwind_1809e2180(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(param_2 + 0x1f8);
+  string_base_set_vtable(param_2 + 0x1f8);
   return;
 }
 

@@ -1,10 +1,25 @@
-/* Module 137: address range 0x1809fa790 .. 0x1809fbd20 */
-/* 250 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
+/*
+ * Module: mod_0137
+ * Purpose: Exception unwind cleanup handlers (C++ __unwindfunclet thunks) that
+ *          destroy or release specific object members during stack unwinding.
+ *          Each function targets a member at a known offset and invokes the
+ *          appropriate destructor/release routine.
+ * Context: Part of TaleWorlds.Native.dll reverse-engineered via Ghidra 12.1.2.
+ *          These are called by the MSVC exception runtime; param_2 is the
+ *          exception frame whose +0x60 (or +0x68) slot holds the object pointer.
+ *          param_1 is unused (frame register placeholder).
+ */
 #include "../TaleWorlds.Native.h"
 
-/* Unwind@1809fa790 @ 0x1809fa790 */
+/* unwind_destroy_member_2d48: Destroy member at offset 0x2d48 during unwind.
+ *
+ * Calls FUN_18004ba80 on *(param_2+0x60)+0x2d48 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: FUN_18004ba80 */
 
-void Unwind_1809fa790(undefined8 param_1,longlong param_2)
+/* unwind_destroy_member_2d48 @ 0x1809fa790 */
+
+void unwind_destroy_member_2d48(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004ba80(*(longlong *)(param_2 + 0x60) + 0x2d48);
@@ -14,9 +29,15 @@ void Unwind_1809fa790(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809fa7b0 @ 0x1809fa7b0 */
+/* unwind_destroy_member_2da0: Destroy member at offset 0x2da0 during unwind.
+ *
+ * Calls FUN_1804121c0 on *(param_2+0x60)+0x2da0 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: FUN_1804121c0 */
 
-void Unwind_1809fa7b0(undefined8 param_1,longlong param_2)
+/* unwind_destroy_member_2da0 @ 0x1809fa7b0 */
+
+void unwind_destroy_member_2da0(undefined8 param_1,longlong param_2)
 
 {
   FUN_1804121c0(*(longlong *)(param_2 + 0x60) + 0x2da0);
@@ -26,33 +47,51 @@ void Unwind_1809fa7b0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809fa7d0 @ 0x1809fa7d0 */
+/* unwind_destroy_atmosphere_33f0: Destroy atmosphere member at offset 0x33f0.
+ *
+ * Calls atmosphere_destructor on *(param_2+0x60)+0x33f0 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: atmosphere_destructor */
 
-void Unwind_1809fa7d0(undefined8 param_1,longlong param_2)
+/* unwind_destroy_atmosphere_33f0 @ 0x1809fa7d0 */
+
+void unwind_destroy_atmosphere_33f0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180166880(*(longlong *)(param_2 + 0x60) + 0x33f0);
+  atmosphere_destructor(*(longlong *)(param_2 + 0x60) + 0x33f0);
   return;
 }
 
 
 
 
-/* Unwind@1809fa7f0 @ 0x1809fa7f0 */
+/* unwind_destroy_atmosphere_3750: Destroy atmosphere member at offset 0x3750.
+ *
+ * Calls atmosphere_destructor on *(param_2+0x60)+0x3750 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: atmosphere_destructor */
 
-void Unwind_1809fa7f0(undefined8 param_1,longlong param_2)
+/* unwind_destroy_atmosphere_3750 @ 0x1809fa7f0 */
+
+void unwind_destroy_atmosphere_3750(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180166880(*(longlong *)(param_2 + 0x60) + 0x3750);
+  atmosphere_destructor(*(longlong *)(param_2 + 0x60) + 0x3750);
   return;
 }
 
 
 
 
-/* Unwind@1809fa810 @ 0x1809fa810 */
+/* unwind_destroy_member_3ab0: Destroy member at offset 0x3ab0 during unwind.
+ *
+ * Calls FUN_18041d4c0 on *(param_2+0x60)+0x3ab0 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: FUN_18041d4c0 */
 
-void Unwind_1809fa810(undefined8 param_1,longlong param_2)
+/* unwind_destroy_member_3ab0 @ 0x1809fa810 */
+
+void unwind_destroy_member_3ab0(undefined8 param_1,longlong param_2)
 
 {
   FUN_18041d4c0(*(longlong *)(param_2 + 0x60) + 0x3ab0);
@@ -62,33 +101,51 @@ void Unwind_1809fa810(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809fa830 @ 0x1809fa830 */
+/* unwind_free_member_42c0: Free member pointer at offset 0x42c0 during unwind.
+ *
+ * Calls free_if_nonnull on *(param_2+0x60)+0x42c0 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: free_if_nonnull */
 
-void Unwind_1809fa830(undefined8 param_1,longlong param_2)
+/* unwind_free_member_42c0 @ 0x1809fa830 */
+
+void unwind_free_member_42c0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(longlong *)(param_2 + 0x60) + 0x42c0);
+  free_if_nonnull(*(longlong *)(param_2 + 0x60) + 0x42c0);
   return;
 }
 
 
 
 
-/* Unwind@1809fa850 @ 0x1809fa850 */
+/* unwind_destroy_varstring_42e0: Destroy scene varstring member at offset 0x42e0.
+ *
+ * Calls scene_varstring_member_destroy on *(param_2+0x60)+0x42e0 during unwind.
+ * Called by: C++ exception unwinder
+ * Calls: scene_varstring_member_destroy */
 
-void Unwind_1809fa850(undefined8 param_1,longlong param_2)
+/* unwind_destroy_varstring_42e0 @ 0x1809fa850 */
+
+void unwind_destroy_varstring_42e0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801bb730(*(longlong *)(param_2 + 0x60) + 0x42e0);
+  scene_varstring_member_destroy(*(longlong *)(param_2 + 0x60) + 0x42e0);
   return;
 }
 
 
 
 
-/* Unwind@1809fa870 @ 0x1809fa870 */
+/* unwind_destroy_member_43c0: Destroy member at offset 0x43c0 during unwind.
+ *
+ * Calls FUN_1800f7790 on *(param_2+0x60)+0x43c0 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: FUN_1800f7790 */
 
-void Unwind_1809fa870(undefined8 param_1,longlong param_2)
+/* unwind_destroy_member_43c0 @ 0x1809fa870 */
+
+void unwind_destroy_member_43c0(undefined8 param_1,longlong param_2)
 
 {
   FUN_1800f7790(*(longlong *)(param_2 + 0x60) + 0x43c0);
@@ -98,21 +155,33 @@ void Unwind_1809fa870(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809fa890 @ 0x1809fa890 */
+/* unwind_destroy_scene_array_4410: Destroy scene array member at offset 0x4410.
+ *
+ * Calls scene_array_member_destructor on *(param_2+0x60)+0x4410 during unwind.
+ * Called by: C++ exception unwinder
+ * Calls: scene_array_member_destructor */
 
-void Unwind_1809fa890(undefined8 param_1,longlong param_2)
+/* unwind_destroy_scene_array_4410 @ 0x1809fa890 */
+
+void unwind_destroy_scene_array_4410(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801bb780(*(longlong *)(param_2 + 0x60) + 0x4410);
+  scene_array_member_destructor(*(longlong *)(param_2 + 0x60) + 0x4410);
   return;
 }
 
 
 
 
-/* Unwind@1809fa8b0 @ 0x1809fa8b0 */
+/* unwind_destroy_member_5f30: Destroy member at offset 0x5f30 during unwind.
+ *
+ * Calls FUN_1800f7790 on *(param_2+0x60)+0x5f30 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: FUN_1800f7790 */
 
-void Unwind_1809fa8b0(undefined8 param_1,longlong param_2)
+/* unwind_destroy_member_5f30 @ 0x1809fa8b0 */
+
+void unwind_destroy_member_5f30(undefined8 param_1,longlong param_2)
 
 {
   FUN_1800f7790(*(longlong *)(param_2 + 0x60) + 0x5f30);
@@ -122,21 +191,33 @@ void Unwind_1809fa8b0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809fa8d0 @ 0x1809fa8d0 */
+/* unwind_free_member_5f80: Free member pointer at offset 0x5f80 during unwind.
+ *
+ * Calls free_if_nonnull on *(param_2+0x60)+0x5f80 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: free_if_nonnull */
 
-void Unwind_1809fa8d0(undefined8 param_1,longlong param_2)
+/* unwind_free_member_5f80 @ 0x1809fa8d0 */
+
+void unwind_free_member_5f80(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(longlong *)(param_2 + 0x60) + 0x5f80);
+  free_if_nonnull(*(longlong *)(param_2 + 0x60) + 0x5f80);
   return;
 }
 
 
 
 
-/* Unwind@1809fa8f0 @ 0x1809fa8f0 */
+/* unwind_destroy_member_5fa0: Destroy member at offset 0x5fa0 during unwind.
+ *
+ * Calls FUN_18004ba80 on *(param_2+0x60)+0x5fa0 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: FUN_18004ba80 */
 
-void Unwind_1809fa8f0(undefined8 param_1,longlong param_2)
+/* unwind_destroy_member_5fa0 @ 0x1809fa8f0 */
+
+void unwind_destroy_member_5fa0(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004ba80(*(longlong *)(param_2 + 0x60) + 0x5fa0);
@@ -146,9 +227,15 @@ void Unwind_1809fa8f0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809fa910 @ 0x1809fa910 */
+/* unwind_destroy_member_5ff0: Destroy member at offset 0x5ff0 during unwind.
+ *
+ * Calls FUN_18004ba80 on *(param_2+0x60)+0x5ff0 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: FUN_18004ba80 */
 
-void Unwind_1809fa910(undefined8 param_1,longlong param_2)
+/* unwind_destroy_member_5ff0 @ 0x1809fa910 */
+
+void unwind_destroy_member_5ff0(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004ba80(*(longlong *)(param_2 + 0x60) + 0x5ff0);
@@ -158,45 +245,69 @@ void Unwind_1809fa910(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809fa930 @ 0x1809fa930 */
+/* unwind_destroy_page_table_6050: Destroy paged allocator page table at offset 0x6050.
+ *
+ * Calls paged_allocator_destroy_page_table on *(param_2+0x60)+0x6050 during unwind.
+ * Called by: C++ exception unwinder
+ * Calls: paged_allocator_destroy_page_table */
 
-void Unwind_1809fa930(undefined8 param_1,longlong param_2)
+/* unwind_destroy_page_table_6050 @ 0x1809fa930 */
+
+void unwind_destroy_page_table_6050(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801e4020(*(longlong *)(param_2 + 0x60) + 0x6050);
+  paged_allocator_destroy_page_table(*(longlong *)(param_2 + 0x60) + 0x6050);
   return;
 }
 
 
 
 
-/* Unwind@1809fa950 @ 0x1809fa950 */
+/* unwind_release_buffer_2a060: Release member buffer at offset 0x2a060 during unwind.
+ *
+ * Calls release_member_buffer on *(param_2+0x60)+0x2a060 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: release_member_buffer */
 
-void Unwind_1809fa950(undefined8 param_1,longlong param_2)
+/* unwind_release_buffer_2a060 @ 0x1809fa950 */
+
+void unwind_release_buffer_2a060(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004e7b0(*(longlong *)(param_2 + 0x60) + 0x2a060);
+  release_member_buffer(*(longlong *)(param_2 + 0x60) + 0x2a060);
   return;
 }
 
 
 
 
-/* Unwind@1809fa970 @ 0x1809fa970 */
+/* unwind_release_buffer_2a0b0: Release member buffer at offset 0x2a0b0 during unwind.
+ *
+ * Calls release_member_buffer on *(param_2+0x60)+0x2a0b0 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: release_member_buffer */
 
-void Unwind_1809fa970(undefined8 param_1,longlong param_2)
+/* unwind_release_buffer_2a0b0 @ 0x1809fa970 */
+
+void unwind_release_buffer_2a0b0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004e7b0(*(longlong *)(param_2 + 0x60) + 0x2a0b0);
+  release_member_buffer(*(longlong *)(param_2 + 0x60) + 0x2a0b0);
   return;
 }
 
 
 
 
-/* Unwind@1809fa990 @ 0x1809fa990 */
+/* unwind_destroy_member_2a100: Destroy member at offset 0x2a100 during unwind.
+ *
+ * Calls FUN_18004ba80 on *(param_2+0x60)+0x2a100 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: FUN_18004ba80 */
 
-void Unwind_1809fa990(undefined8 param_1,longlong param_2)
+/* unwind_destroy_member_2a100 @ 0x1809fa990 */
+
+void unwind_destroy_member_2a100(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004ba80(*(longlong *)(param_2 + 0x60) + 0x2a100);
@@ -206,33 +317,51 @@ void Unwind_1809fa990(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809fa9b0 @ 0x1809fa9b0 */
+/* unwind_free_member_2a150: Free member pointer at offset 0x2a150 during unwind.
+ *
+ * Calls free_if_nonnull on *(param_2+0x60)+0x2a150 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: free_if_nonnull */
 
-void Unwind_1809fa9b0(undefined8 param_1,longlong param_2)
+/* unwind_free_member_2a150 @ 0x1809fa9b0 */
+
+void unwind_free_member_2a150(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(longlong *)(param_2 + 0x60) + 0x2a150);
+  free_if_nonnull(*(longlong *)(param_2 + 0x60) + 0x2a150);
   return;
 }
 
 
 
 
-/* Unwind@1809fa9d0 @ 0x1809fa9d0 */
+/* unwind_destroy_scene_array_2a170: Destroy scene array member at offset 0x2a170.
+ *
+ * Calls scene_array_member_destructor2 on *(param_2+0x60)+0x2a170 during unwind.
+ * Called by: C++ exception unwinder
+ * Calls: scene_array_member_destructor2 */
 
-void Unwind_1809fa9d0(undefined8 param_1,longlong param_2)
+/* unwind_destroy_scene_array_2a170 @ 0x1809fa9d0 */
+
+void unwind_destroy_scene_array_2a170(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801bb810(*(longlong *)(param_2 + 0x60) + 0x2a170);
+  scene_array_member_destructor2(*(longlong *)(param_2 + 0x60) + 0x2a170);
   return;
 }
 
 
 
 
-/* Unwind@1809fa9f0 @ 0x1809fa9f0 */
+/* unwind_destroy_member_40988: Destroy member at offset 0x40988 during unwind.
+ *
+ * Calls FUN_18004e580 on *(param_2+0x60)+0x40988 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: FUN_18004e580 */
 
-void Unwind_1809fa9f0(undefined8 param_1,longlong param_2)
+/* unwind_destroy_member_40988 @ 0x1809fa9f0 */
+
+void unwind_destroy_member_40988(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004e580(*(longlong *)(param_2 + 0x60) + 0x40988);
@@ -242,9 +371,15 @@ void Unwind_1809fa9f0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809faa10 @ 0x1809faa10 */
+/* unwind_destroy_member_409a8: Destroy member at offset 0x409a8 during unwind.
+ *
+ * Calls FUN_18004e580 on *(param_2+0x60)+0x409a8 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: FUN_18004e580 */
 
-void Unwind_1809faa10(undefined8 param_1,longlong param_2)
+/* unwind_destroy_member_409a8 @ 0x1809faa10 */
+
+void unwind_destroy_member_409a8(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004e580(*(longlong *)(param_2 + 0x60) + 0x409a8);
@@ -254,21 +389,33 @@ void Unwind_1809faa10(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809faa30 @ 0x1809faa30 */
+/* unwind_array_delete_all_409c8: Delete all array elements at offset 0x409c8 during unwind.
+ *
+ * Calls array_delete_all_thunk on *(param_2+0x60)+0x409c8 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: array_delete_all_thunk */
 
-void Unwind_1809faa30(undefined8 param_1,longlong param_2)
+/* unwind_array_delete_all_409c8 @ 0x1809faa30 */
+
+void unwind_array_delete_all_409c8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062050(*(longlong *)(param_2 + 0x60) + 0x409c8);
+  array_delete_all_thunk(*(longlong *)(param_2 + 0x60) + 0x409c8);
   return;
 }
 
 
 
 
-/* Unwind@1809faa50 @ 0x1809faa50 */
+/* unwind_destroy_member_409f8: Destroy member at offset 0x409f8 during unwind.
+ *
+ * Calls FUN_18004ba80 on *(param_2+0x60)+0x409f8 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: FUN_18004ba80 */
 
-void Unwind_1809faa50(undefined8 param_1,longlong param_2)
+/* unwind_destroy_member_409f8 @ 0x1809faa50 */
+
+void unwind_destroy_member_409f8(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004ba80(*(longlong *)(param_2 + 0x60) + 0x409f8);
@@ -278,9 +425,15 @@ void Unwind_1809faa50(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809faa70 @ 0x1809faa70 */
+/* unwind_destroy_member_40a48: Destroy member at offset 0x40a48 during unwind.
+ *
+ * Calls FUN_18004e580 on *(param_2+0x60)+0x40a48 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: FUN_18004e580 */
 
-void Unwind_1809faa70(undefined8 param_1,longlong param_2)
+/* unwind_destroy_member_40a48 @ 0x1809faa70 */
+
+void unwind_destroy_member_40a48(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004e580(*(longlong *)(param_2 + 0x60) + 0x40a48);
@@ -290,9 +443,15 @@ void Unwind_1809faa70(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809faa90 @ 0x1809faa90 */
+/* unwind_destroy_member_40a78: Destroy member at offset 0x40a78 during unwind.
+ *
+ * Calls FUN_18004e580 on *(param_2+0x60)+0x40a78 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: FUN_18004e580 */
 
-void Unwind_1809faa90(undefined8 param_1,longlong param_2)
+/* unwind_destroy_member_40a78 @ 0x1809faa90 */
+
+void unwind_destroy_member_40a78(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004e580(*(longlong *)(param_2 + 0x60) + 0x40a78);
@@ -302,9 +461,15 @@ void Unwind_1809faa90(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809faab0 @ 0x1809faab0 */
+/* unwind_destroy_member_40a98: Destroy member at offset 0x40a98 during unwind.
+ *
+ * Calls FUN_180722f20 on *(param_2+0x60)+0x40a98 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: FUN_180722f20 */
 
-void Unwind_1809faab0(undefined8 param_1,longlong param_2)
+/* unwind_destroy_member_40a98 @ 0x1809faab0 */
+
+void unwind_destroy_member_40a98(undefined8 param_1,longlong param_2)
 
 {
   FUN_180722f20(*(longlong *)(param_2 + 0x60) + 0x40a98);
@@ -314,117 +479,177 @@ void Unwind_1809faab0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809faad0 @ 0x1809faad0 */
+/* unwind_release_refcounted_40ac0: Release refcounted object at offset 0x40ac0.
+ *
+ * Calls refcounted_release on *(param_2+0x60)+0x40ac0 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: refcounted_release */
 
-void Unwind_1809faad0(undefined8 param_1,longlong param_2)
+/* unwind_release_refcounted_40ac0 @ 0x1809faad0 */
+
+void unwind_release_refcounted_40ac0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x60) + 0x40ac0);
+  refcounted_release(*(longlong *)(param_2 + 0x60) + 0x40ac0);
   return;
 }
 
 
 
 
-/* Unwind@1809faaf0 @ 0x1809faaf0 */
+/* unwind_release_refcounted_40ac8: Release refcounted object at offset 0x40ac8.
+ *
+ * Calls refcounted_release on *(param_2+0x60)+0x40ac8 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: refcounted_release */
 
-void Unwind_1809faaf0(undefined8 param_1,longlong param_2)
+/* unwind_release_refcounted_40ac8 @ 0x1809faaf0 */
+
+void unwind_release_refcounted_40ac8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x60) + 0x40ac8);
+  refcounted_release(*(longlong *)(param_2 + 0x60) + 0x40ac8);
   return;
 }
 
 
 
 
-/* Unwind@1809fab10 @ 0x1809fab10 */
+/* unwind_release_refcounted_40ad0: Release refcounted object at offset 0x40ad0.
+ *
+ * Calls refcounted_release on *(param_2+0x60)+0x40ad0 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: refcounted_release */
 
-void Unwind_1809fab10(undefined8 param_1,longlong param_2)
+/* unwind_release_refcounted_40ad0 @ 0x1809fab10 */
+
+void unwind_release_refcounted_40ad0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x60) + 0x40ad0);
+  refcounted_release(*(longlong *)(param_2 + 0x60) + 0x40ad0);
   return;
 }
 
 
 
 
-/* Unwind@1809fab30 @ 0x1809fab30 */
+/* unwind_release_refcounted_40ad8: Release refcounted object at offset 0x40ad8.
+ *
+ * Calls refcounted_release on *(param_2+0x60)+0x40ad8 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: refcounted_release */
 
-void Unwind_1809fab30(undefined8 param_1,longlong param_2)
+/* unwind_release_refcounted_40ad8 @ 0x1809fab30 */
+
+void unwind_release_refcounted_40ad8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x60) + 0x40ad8);
+  refcounted_release(*(longlong *)(param_2 + 0x60) + 0x40ad8);
   return;
 }
 
 
 
 
-/* Unwind@1809fab50 @ 0x1809fab50 */
+/* unwind_release_refcounted_40ae0: Release refcounted object at offset 0x40ae0.
+ *
+ * Calls refcounted_release on *(param_2+0x60)+0x40ae0 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: refcounted_release */
 
-void Unwind_1809fab50(undefined8 param_1,longlong param_2)
+/* unwind_release_refcounted_40ae0 @ 0x1809fab50 */
+
+void unwind_release_refcounted_40ae0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x60) + 0x40ae0);
+  refcounted_release(*(longlong *)(param_2 + 0x60) + 0x40ae0);
   return;
 }
 
 
 
 
-/* Unwind@1809fab70 @ 0x1809fab70 */
+/* unwind_destroy_composite_40af0: Destroy scene composite member at offset 0x40af0.
+ *
+ * Calls scene_composite_member_destroy on *(param_2+0x60)+0x40af0 during unwind.
+ * Called by: C++ exception unwinder
+ * Calls: scene_composite_member_destroy */
 
-void Unwind_1809fab70(undefined8 param_1,longlong param_2)
+/* unwind_destroy_composite_40af0 @ 0x1809fab70 */
+
+void unwind_destroy_composite_40af0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801bb840(*(longlong *)(param_2 + 0x60) + 0x40af0);
+  scene_composite_member_destroy(*(longlong *)(param_2 + 0x60) + 0x40af0);
   return;
 }
 
 
 
 
-/* Unwind@1809fab90 @ 0x1809fab90 */
+/* unwind_destroy_varstring_array_98bc8: Destroy scene varstring array at offset 0x98bc8.
+ *
+ * Calls scene_varstring_array_destroy on *(param_2+0x60)+0x98bc8 during unwind.
+ * Called by: C++ exception unwinder
+ * Calls: scene_varstring_array_destroy */
 
-void Unwind_1809fab90(undefined8 param_1,longlong param_2)
+/* unwind_destroy_varstring_array_98bc8 @ 0x1809fab90 */
+
+void unwind_destroy_varstring_array_98bc8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801bb8f0(*(longlong *)(param_2 + 0x60) + 0x98bc8);
+  scene_varstring_array_destroy(*(longlong *)(param_2 + 0x60) + 0x98bc8);
   return;
 }
 
 
 
 
-/* Unwind@1809fabb0 @ 0x1809fabb0 */
+/* unwind_array_delete_all_98fd8: Delete all array elements at offset 0x98fd8 during unwind.
+ *
+ * Calls array_delete_all_thunk on *(param_2+0x60)+0x98fd8 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: array_delete_all_thunk */
 
-void Unwind_1809fabb0(undefined8 param_1,longlong param_2)
+/* unwind_array_delete_all_98fd8 @ 0x1809fabb0 */
+
+void unwind_array_delete_all_98fd8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062050(*(longlong *)(param_2 + 0x60) + 0x98fd8);
+  array_delete_all_thunk(*(longlong *)(param_2 + 0x60) + 0x98fd8);
   return;
 }
 
 
 
 
-/* Unwind@1809fabd0 @ 0x1809fabd0 */
+/* unwind_destroy_varstring_triple_99000: Destroy scene varstring triple at offset 0x99000.
+ *
+ * Calls scene_varstring_triple_destroy on *(param_2+0x60)+0x99000 during unwind.
+ * Called by: C++ exception unwinder
+ * Calls: scene_varstring_triple_destroy */
 
-void Unwind_1809fabd0(undefined8 param_1,longlong param_2)
+/* unwind_destroy_varstring_triple_99000 @ 0x1809fabd0 */
+
+void unwind_destroy_varstring_triple_99000(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801bb920(*(longlong *)(param_2 + 0x60) + 0x99000);
+  scene_varstring_triple_destroy(*(longlong *)(param_2 + 0x60) + 0x99000);
   return;
 }
 
 
 
 
-/* Unwind@1809fabf0 @ 0x1809fabf0 */
+/* unwind_destroy_member_990a8: Destroy member at offset 0x990a8 during unwind.
+ *
+ * Calls FUN_18041da30 on *(param_2+0x60)+0x990a8 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: FUN_18041da30 */
 
-void Unwind_1809fabf0(undefined8 param_1,longlong param_2)
+/* unwind_destroy_member_990a8 @ 0x1809fabf0 */
+
+void unwind_destroy_member_990a8(undefined8 param_1,longlong param_2)
 
 {
   FUN_18041da30(*(longlong *)(param_2 + 0x60) + 0x990a8);
@@ -434,57 +659,87 @@ void Unwind_1809fabf0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809fac10 @ 0x1809fac10 */
+/* unwind_config_delete_b_99198: Invoke config deleter (variant b) at offset 0x99198.
+ *
+ * Calls config_field_invoke_deleter_b on *(param_2+0x60)+0x99198 during unwind.
+ * Called by: C++ exception unwinder
+ * Calls: config_field_invoke_deleter_b */
 
-void Unwind_1809fac10(undefined8 param_1,longlong param_2)
+/* unwind_config_delete_b_99198 @ 0x1809fac10 */
+
+void unwind_config_delete_b_99198(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(*(longlong *)(param_2 + 0x60) + 0x99198);
+  config_field_invoke_deleter_b(*(longlong *)(param_2 + 0x60) + 0x99198);
   return;
 }
 
 
 
 
-/* Unwind@1809fac30 @ 0x1809fac30 */
+/* unwind_config_delete_b_991b8: Invoke config deleter (variant b) at offset 0x991b8.
+ *
+ * Calls config_field_invoke_deleter_b on *(param_2+0x60)+0x991b8 during unwind.
+ * Called by: C++ exception unwinder
+ * Calls: config_field_invoke_deleter_b */
 
-void Unwind_1809fac30(undefined8 param_1,longlong param_2)
+/* unwind_config_delete_b_991b8 @ 0x1809fac30 */
+
+void unwind_config_delete_b_991b8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(*(longlong *)(param_2 + 0x60) + 0x991b8);
+  config_field_invoke_deleter_b(*(longlong *)(param_2 + 0x60) + 0x991b8);
   return;
 }
 
 
 
 
-/* Unwind@1809fac50 @ 0x1809fac50 */
+/* unwind_config_delete_b_991d8: Invoke config deleter (variant b) at offset 0x991d8.
+ *
+ * Calls config_field_invoke_deleter_b on *(param_2+0x60)+0x991d8 during unwind.
+ * Called by: C++ exception unwinder
+ * Calls: config_field_invoke_deleter_b */
 
-void Unwind_1809fac50(undefined8 param_1,longlong param_2)
+/* unwind_config_delete_b_991d8 @ 0x1809fac50 */
+
+void unwind_config_delete_b_991d8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(*(longlong *)(param_2 + 0x60) + 0x991d8);
+  config_field_invoke_deleter_b(*(longlong *)(param_2 + 0x60) + 0x991d8);
   return;
 }
 
 
 
 
-/* Unwind@1809fac70 @ 0x1809fac70 */
+/* unwind_destroy_varstring_block_991f8: Destroy scene varstring block at offset 0x991f8.
+ *
+ * Calls scene_varstring_block_destroy on *(param_2+0x60)+0x991f8 during unwind.
+ * Called by: C++ exception unwinder
+ * Calls: scene_varstring_block_destroy */
 
-void Unwind_1809fac70(undefined8 param_1,longlong param_2)
+/* unwind_destroy_varstring_block_991f8 @ 0x1809fac70 */
+
+void unwind_destroy_varstring_block_991f8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801bb9e0(*(longlong *)(param_2 + 0x60) + 0x991f8);
+  scene_varstring_block_destroy(*(longlong *)(param_2 + 0x60) + 0x991f8);
   return;
 }
 
 
 
 
-/* Unwind@1809fac90 @ 0x1809fac90 */
+/* unwind_destroy_member_99498: Destroy member at offset 0x99498 during unwind.
+ *
+ * Calls FUN_180722f20 on *(param_2+0x60)+0x99498 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: FUN_180722f20 */
 
-void Unwind_1809fac90(undefined8 param_1,longlong param_2)
+/* unwind_destroy_member_99498 @ 0x1809fac90 */
+
+void unwind_destroy_member_99498(undefined8 param_1,longlong param_2)
 
 {
   FUN_180722f20(*(longlong *)(param_2 + 0x60) + 0x99498);
@@ -494,57 +749,87 @@ void Unwind_1809fac90(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809facb0 @ 0x1809facb0 */
+/* unwind_destroy_physx_callbacks_994e8: Destroy PhysX callback list at offset 0x994e8.
+ *
+ * Calls physx_callback_list_destroy on *(param_2+0x60)+0x994e8 during unwind.
+ * Called by: C++ exception unwinder
+ * Calls: physx_callback_list_destroy */
 
-void Unwind_1809facb0(undefined8 param_1,longlong param_2)
+/* unwind_destroy_physx_callbacks_994e8 @ 0x1809facb0 */
+
+void unwind_destroy_physx_callbacks_994e8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004d940(*(longlong *)(param_2 + 0x60) + 0x994e8);
+  physx_callback_list_destroy(*(longlong *)(param_2 + 0x60) + 0x994e8);
   return;
 }
 
 
 
 
-/* Unwind@1809facd0 @ 0x1809facd0 */
+/* unwind_clear_member_c_99518: Clear scene member (variant c) at offset 0x99518.
+ *
+ * Calls scene_member_clear_c on *(param_2+0x60)+0x99518 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: scene_member_clear_c */
 
-void Unwind_1809facd0(undefined8 param_1,longlong param_2)
+/* unwind_clear_member_c_99518 @ 0x1809facd0 */
+
+void unwind_clear_member_c_99518(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801bbcd0(*(longlong *)(param_2 + 0x60) + 0x99518);
+  scene_member_clear_c(*(longlong *)(param_2 + 0x60) + 0x99518);
   return;
 }
 
 
 
 
-/* Unwind@1809facf0 @ 0x1809facf0 */
+/* unwind_clear_member_c_99538: Clear scene member (variant c) at offset 0x99538.
+ *
+ * Calls scene_member_clear_c on *(param_2+0x60)+0x99538 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: scene_member_clear_c */
 
-void Unwind_1809facf0(undefined8 param_1,longlong param_2)
+/* unwind_clear_member_c_99538 @ 0x1809facf0 */
+
+void unwind_clear_member_c_99538(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801bbcd0(*(longlong *)(param_2 + 0x60) + 0x99538);
+  scene_member_clear_c(*(longlong *)(param_2 + 0x60) + 0x99538);
   return;
 }
 
 
 
 
-/* Unwind@1809fad10 @ 0x1809fad10 */
+/* unwind_release_refcounted_99558: Release refcounted object at offset 0x99558.
+ *
+ * Calls refcounted_release on *(param_2+0x60)+0x99558 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: refcounted_release */
 
-void Unwind_1809fad10(undefined8 param_1,longlong param_2)
+/* unwind_release_refcounted_99558 @ 0x1809fad10 */
+
+void unwind_release_refcounted_99558(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x60) + 0x99558);
+  refcounted_release(*(longlong *)(param_2 + 0x60) + 0x99558);
   return;
 }
 
 
 
 
-/* Unwind@1809fad30 @ 0x1809fad30 */
+/* unwind_destroy_member_99560: Destroy member at offset 0x99560 during unwind.
+ *
+ * Calls FUN_180399750 on *(param_2+0x60)+0x99560 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: FUN_180399750 */
 
-void Unwind_1809fad30(undefined8 param_1,longlong param_2)
+/* unwind_destroy_member_99560 @ 0x1809fad30 */
+
+void unwind_destroy_member_99560(undefined8 param_1,longlong param_2)
 
 {
   FUN_180399750(*(longlong *)(param_2 + 0x60) + 0x99560);
@@ -554,33 +839,51 @@ void Unwind_1809fad30(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809fad50 @ 0x1809fad50 */
+/* unwind_release_refcounted_995c0: Release refcounted object at offset 0x995c0.
+ *
+ * Calls refcounted_release on *(param_2+0x60)+0x995c0 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: refcounted_release */
 
-void Unwind_1809fad50(undefined8 param_1,longlong param_2)
+/* unwind_release_refcounted_995c0 @ 0x1809fad50 */
+
+void unwind_release_refcounted_995c0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x60) + 0x995c0);
+  refcounted_release(*(longlong *)(param_2 + 0x60) + 0x995c0);
   return;
 }
 
 
 
 
-/* Unwind@1809fad70 @ 0x1809fad70 */
+/* unwind_release_refcounted_995c8: Release refcounted object at offset 0x995c8.
+ *
+ * Calls refcounted_release on *(param_2+0x60)+0x995c8 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: refcounted_release */
 
-void Unwind_1809fad70(undefined8 param_1,longlong param_2)
+/* unwind_release_refcounted_995c8 @ 0x1809fad70 */
+
+void unwind_release_refcounted_995c8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x60) + 0x995c8);
+  refcounted_release(*(longlong *)(param_2 + 0x60) + 0x995c8);
   return;
 }
 
 
 
 
-/* Unwind@1809fad90 @ 0x1809fad90 */
+/* unwind_destroy_member_995d0: Destroy member at offset 0x995d0 during unwind.
+ *
+ * Calls thunk_FUN_1801e3f00 on *(param_2+0x60)+0x995d0 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: thunk_FUN_1801e3f00 */
 
-void Unwind_1809fad90(undefined8 param_1,longlong param_2)
+/* unwind_destroy_member_995d0 @ 0x1809fad90 */
+
+void unwind_destroy_member_995d0(undefined8 param_1,longlong param_2)
 
 {
   thunk_FUN_1801e3f00(*(longlong *)(param_2 + 0x60) + 0x995d0);
@@ -590,9 +893,15 @@ void Unwind_1809fad90(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809fadb0 @ 0x1809fadb0 */
+/* unwind_destroy_member_99608: Destroy member at offset 0x99608 during unwind.
+ *
+ * Calls FUN_18004ba80 on *(param_2+0x60)+0x99608 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: FUN_18004ba80 */
 
-void Unwind_1809fadb0(undefined8 param_1,longlong param_2)
+/* unwind_destroy_member_99608 @ 0x1809fadb0 */
+
+void unwind_destroy_member_99608(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004ba80(*(longlong *)(param_2 + 0x60) + 0x99608);
@@ -602,9 +911,15 @@ void Unwind_1809fadb0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809fadd0 @ 0x1809fadd0 */
+/* unwind_destroy_member_99660: Destroy member at offset 0x99660 during unwind.
+ *
+ * Calls FUN_18004e580 on *(param_2+0x60)+0x99660 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: FUN_18004e580 */
 
-void Unwind_1809fadd0(undefined8 param_1,longlong param_2)
+/* unwind_destroy_member_99660 @ 0x1809fadd0 */
+
+void unwind_destroy_member_99660(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004e580(*(longlong *)(param_2 + 0x60) + 0x99660);
@@ -614,58 +929,90 @@ void Unwind_1809fadd0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809fadf0 @ 0x1809fadf0 */
+/* unwind_clear_vector_40_p68: Clear 0x40-sized vector via param_2+0x68 during unwind.
+ *
+ * Calls vector_clear_virtual_0x40 on *(param_2+0x68) during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: vector_clear_virtual_0x40 */
 
-void Unwind_1809fadf0(undefined8 param_1,longlong param_2)
+/* unwind_clear_vector_40_p68 @ 0x1809fadf0 */
+
+void unwind_clear_vector_40_p68(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801e49e0(*(undefined8 *)(param_2 + 0x68));
+  vector_clear_virtual_0x40(*(undefined8 *)(param_2 + 0x68));
   return;
 }
 
 
 
 
-/* Unwind@1809fae00 @ 0x1809fae00 */
+/* unwind_destroy_varstring_vec_p68: Destroy varstring vector via param_2+0x68.
+ *
+ * Calls _eh_vector_destructor_iterator_ on *(param_2+0x68)+8 with element size
+ * 0x20, count 0x20, using varstring_destroy as the per-element destructor.
+ * Called by: C++ exception unwinder
+ * Calls: _eh_vector_destructor_iterator_, varstring_destroy */
 
-void Unwind_1809fae00(undefined8 param_1,longlong param_2)
+/* unwind_destroy_varstring_vec_p68 @ 0x1809fae00 */
+
+void unwind_destroy_varstring_vec_p68(undefined8 param_1,longlong param_2)
 
 {
   _eh_vector_destructor_iterator_
-            ((void *)(*(longlong *)(param_2 + 0x68) + 8),0x20,0x20,FUN_18004c3e0);
+            ((void *)(*(longlong *)(param_2 + 0x68) + 8),0x20,0x20,varstring_destroy);
   return;
 }
 
 
 
 
-/* Unwind@1809fae30 @ 0x1809fae30 */
+/* unwind_destroy_ptr_array_vec_p68: Destroy pointer array via param_2+0x68.
+ *
+ * Calls _eh_vector_destructor_iterator_ on *(param_2+0x68) with element size
+ * 0x16808, count 1, using pointer_array_destroy_10240 as the destructor.
+ * Called by: C++ exception unwinder
+ * Calls: _eh_vector_destructor_iterator_, pointer_array_destroy_10240 */
 
-void Unwind_1809fae30(undefined8 param_1,longlong param_2)
+/* unwind_destroy_ptr_array_vec_p68 @ 0x1809fae30 */
+
+void unwind_destroy_ptr_array_vec_p68(undefined8 param_1,longlong param_2)
 
 {
-  _eh_vector_destructor_iterator_(*(void **)(param_2 + 0x68),0x16808,1,FUN_1801e3fc0);
+  _eh_vector_destructor_iterator_(*(void **)(param_2 + 0x68),0x16808,1,pointer_array_destroy_10240);
   return;
 }
 
 
 
 
-/* Unwind@1809fae60 @ 0x1809fae60 */
+/* unwind_destruct_array_p68: Destruct array via param_2+0x68 during unwind.
+ *
+ * Calls destruct_array_908 on *(param_2+0x68) during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: destruct_array_908 */
 
-void Unwind_1809fae60(undefined8 param_1,longlong param_2)
+/* unwind_destruct_array_p68 @ 0x1809fae60 */
+
+void unwind_destruct_array_p68(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800e5620(*(undefined8 *)(param_2 + 0x68));
+  destruct_array_908(*(undefined8 *)(param_2 + 0x68));
   return;
 }
 
 
 
 
-/* Unwind@1809fae70 @ 0x1809fae70 */
+/* unwind_destroy_member_p68_1218: Destroy member at offset 0x1218 via param_2+0x68.
+ *
+ * Calls FUN_1800f7970 on *(param_2+0x68)+0x1218 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: FUN_1800f7970 */
 
-void Unwind_1809fae70(undefined8 param_1,longlong param_2)
+/* unwind_destroy_member_p68_1218 @ 0x1809fae70 */
+
+void unwind_destroy_member_p68_1218(undefined8 param_1,longlong param_2)
 
 {
   FUN_1800f7970(*(longlong *)(param_2 + 0x68) + 0x1218);
@@ -675,9 +1022,16 @@ void Unwind_1809fae70(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809fae90 @ 0x1809fae90 */
+/* unwind_destroy_array_908_p68: Destroy array of 0x908-byte elements via param_2+0x68.
+ *
+ * Calls _eh_vector_destructor_iterator_ on *(param_2+0x68) with element size
+ * 0x908, count 2, using FUN_1800f7970 as the per-element destructor.
+ * Called by: C++ exception unwinder
+ * Calls: _eh_vector_destructor_iterator_, FUN_1800f7970 */
 
-void Unwind_1809fae90(undefined8 param_1,longlong param_2)
+/* unwind_destroy_array_908_p68 @ 0x1809fae90 */
+
+void unwind_destroy_array_908_p68(undefined8 param_1,longlong param_2)
 
 {
   _eh_vector_destructor_iterator_(*(void **)(param_2 + 0x68),0x908,2,FUN_1800f7970);
@@ -687,9 +1041,15 @@ void Unwind_1809fae90(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809faec0 @ 0x1809faec0 */
+/* unwind_destroy_member_p68_48: Destroy member at offset 0x48 via param_2+0x68.
+ *
+ * Calls FUN_180722f20 on *(param_2+0x68)+0x48 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: FUN_180722f20 */
 
-void Unwind_1809faec0(undefined8 param_1,longlong param_2)
+/* unwind_destroy_member_p68_48 @ 0x1809faec0 */
+
+void unwind_destroy_member_p68_48(undefined8 param_1,longlong param_2)
 
 {
   FUN_180722f20(*(longlong *)(param_2 + 0x68) + 0x48);
@@ -699,9 +1059,15 @@ void Unwind_1809faec0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809faed0 @ 0x1809faed0 */
+/* unwind_destroy_member_p68_8: Destroy member at offset 0x8 via param_2+0x68.
+ *
+ * Calls FUN_18040f860 on *(param_2+0x68)+8 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: FUN_18040f860 */
 
-void Unwind_1809faed0(undefined8 param_1,longlong param_2)
+/* unwind_destroy_member_p68_8 @ 0x1809faed0 */
+
+void unwind_destroy_member_p68_8(undefined8 param_1,longlong param_2)
 
 {
   FUN_18040f860(*(longlong *)(param_2 + 0x68) + 8);
@@ -711,9 +1077,15 @@ void Unwind_1809faed0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809faee0 @ 0x1809faee0 */
+/* unwind_destroy_obj_p68: Destroy object via param_2+0x68 during unwind.
+ *
+ * Calls thunk_FUN_1801f0af0 on *(param_2+0x68) during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: thunk_FUN_1801f0af0 */
 
-void Unwind_1809faee0(undefined8 param_1,longlong param_2)
+/* unwind_destroy_obj_p68 @ 0x1809faee0 */
+
+void unwind_destroy_obj_p68(undefined8 param_1,longlong param_2)
 
 {
   thunk_FUN_1801f0af0(*(undefined8 *)(param_2 + 0x68));
@@ -723,9 +1095,15 @@ void Unwind_1809faee0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809faef0 @ 0x1809faef0 */
+/* unwind_destroy_obj_p68_a: Destroy object via param_2+0x68 during unwind (variant a).
+ *
+ * Calls FUN_18004ba40 on *(param_2+0x68) during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: FUN_18004ba40 */
 
-void Unwind_1809faef0(undefined8 param_1,longlong param_2)
+/* unwind_destroy_obj_p68_a @ 0x1809faef0 */
+
+void unwind_destroy_obj_p68_a(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004ba40(*(undefined8 *)(param_2 + 0x68));
@@ -735,9 +1113,15 @@ void Unwind_1809faef0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809faf00 @ 0x1809faf00 */
+/* unwind_destroy_member_p68_48b: Destroy member at offset 0x48 via param_2+0x68 (variant b).
+ *
+ * Calls FUN_18004ba80 on *(param_2+0x68)+0x48 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: FUN_18004ba80 */
 
-void Unwind_1809faf00(undefined8 param_1,longlong param_2)
+/* unwind_destroy_member_p68_48b @ 0x1809faf00 */
+
+void unwind_destroy_member_p68_48b(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004ba80(*(longlong *)(param_2 + 0x68) + 0x48);
@@ -747,57 +1131,88 @@ void Unwind_1809faf00(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809faf10 @ 0x1809faf10 */
+/* unwind_destroy_refcounted_vec_p68: Destroy refcounted vector via param_2+0x68.
+ *
+ * Calls vector_destroy_refcounted_0x20 on *(param_2+0x68) during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: vector_destroy_refcounted_0x20 */
 
-void Unwind_1809faf10(undefined8 param_1,longlong param_2)
+/* unwind_destroy_refcounted_vec_p68 @ 0x1809faf10 */
+
+void unwind_destroy_refcounted_vec_p68(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801e4970(*(undefined8 *)(param_2 + 0x68));
+  vector_destroy_refcounted_0x20(*(undefined8 *)(param_2 + 0x68));
   return;
 }
 
 
 
 
-/* Unwind@1809faf20 @ 0x1809faf20 */
+/* unwind_clear_member_d_p68: Clear scene member (variant d) via param_2+0x68.
+ *
+ * Calls scene_member_clear_d on *(param_2+0x68) during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: scene_member_clear_d */
 
-void Unwind_1809faf20(undefined8 param_1,longlong param_2)
+/* unwind_clear_member_d_p68 @ 0x1809faf20 */
+
+void unwind_clear_member_d_p68(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801bbcf0(*(undefined8 *)(param_2 + 0x68));
+  scene_member_clear_d(*(undefined8 *)(param_2 + 0x68));
   return;
 }
 
 
 
 
-/* Unwind@1809faf30 @ 0x1809faf30 */
+/* unwind_clear_hashtable_p68: Clear hashtable nodes via param_2+0x68.
+ *
+ * Calls hashtable_clear_nodes on *(param_2+0x68) during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: hashtable_clear_nodes */
 
-void Unwind_1809faf30(undefined8 param_1,longlong param_2)
+/* unwind_clear_hashtable_p68 @ 0x1809faf30 */
+
+void unwind_clear_hashtable_p68(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801e47e0(*(undefined8 *)(param_2 + 0x68));
+  hashtable_clear_nodes(*(undefined8 *)(param_2 + 0x68));
   return;
 }
 
 
 
 
-/* Unwind@1809faf40 @ 0x1809faf40 */
+/* unwind_release_refcounted_p68_28: Release refcounted obj at offset 0x28 via p68.
+ *
+ * Calls refcounted_release on *(param_2+0x68)+0x28 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: refcounted_release */
 
-void Unwind_1809faf40(undefined8 param_1,longlong param_2)
+/* unwind_release_refcounted_p68_28 @ 0x1809faf40 */
+
+void unwind_release_refcounted_p68_28(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x68) + 0x28);
+  refcounted_release(*(longlong *)(param_2 + 0x68) + 0x28);
   return;
 }
 
 
 
 
-/* Unwind@1809faf50 @ 0x1809faf50 */
+/* unwind_destroy_cond_48: Conditionally destroy member at param_2+0x48.
+ *
+ * If bit 0 of flag at param_2+0x20 is set, clears it and calls
+ * FUN_180750c10 on param_2+0x48 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: FUN_180750c10 */
 
-void Unwind_1809faf50(undefined8 param_1,longlong param_2)
+/* unwind_destroy_cond_48 @ 0x1809faf50 */
+
+void unwind_destroy_cond_48(undefined8 param_1,longlong param_2)
 
 {
   if ((*(uint *)(param_2 + 0x20) & 1) != 0) {
@@ -810,21 +1225,33 @@ void Unwind_1809faf50(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809faf80 @ 0x1809faf80 */
+/* unwind_release_refcounted_98: Release refcounted object at *(param_2+0x98).
+ *
+ * Calls refcounted_release on *(param_2+0x98) during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: refcounted_release */
 
-void Unwind_1809faf80(undefined8 param_1,longlong param_2)
+/* unwind_release_refcounted_98 @ 0x1809faf80 */
+
+void unwind_release_refcounted_98(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(undefined8 *)(param_2 + 0x98));
+  refcounted_release(*(undefined8 *)(param_2 + 0x98));
   return;
 }
 
 
 
 
-/* Unwind@1809faf90 @ 0x1809faf90 */
+/* unwind_destroy_member_p80: Destroy member at param_2+0x80 during unwind.
+ *
+ * Calls FUN_18004e580 on param_2+0x80 during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: FUN_18004e580 */
 
-void Unwind_1809faf90(undefined8 param_1,longlong param_2)
+/* unwind_destroy_member_p80 @ 0x1809faf90 */
+
+void unwind_destroy_member_p80(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004e580(param_2 + 0x80);
@@ -834,14 +1261,21 @@ void Unwind_1809faf90(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809fafa0 @ 0x1809fafa0 */
+/* unwind_release_cond_c8: Conditionally release refcounted object at *(param_2+0xc8).
+ *
+ * If bit 0 of flag at param_2+0x54 is set, clears it and calls
+ * refcounted_release on *(param_2+200) during stack unwinding.
+ * Called by: C++ exception unwinder
+ * Calls: refcounted_release */
 
-void Unwind_1809fafa0(undefined8 param_1,longlong param_2)
+/* unwind_release_cond_c8 @ 0x1809fafa0 */
+
+void unwind_release_cond_c8(undefined8 param_1,longlong param_2)
 
 {
   if ((*(uint *)(param_2 + 0x54) & 1) != 0) {
     *(uint *)(param_2 + 0x54) = *(uint *)(param_2 + 0x54) & 0xfffffffe;
-    FUN_180047830(*(undefined8 *)(param_2 + 200));
+    refcounted_release(*(undefined8 *)(param_2 + 200));
   }
   return;
 }
@@ -854,7 +1288,7 @@ void Unwind_1809fafa0(undefined8 param_1,longlong param_2)
 void Unwind_1809fafd0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005bbb0(param_2 + 0x80);
+  vector_release_pointers(param_2 + 0x80);
   return;
 }
 
@@ -881,7 +1315,7 @@ void Unwind_1809fafe0(undefined8 param_1,longlong param_2)
 void Unwind_1809fb010(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004e0e0(param_2 + 0x118);
+  string_member_assign_op(param_2 + 0x118);
   return;
 }
 
@@ -893,7 +1327,7 @@ void Unwind_1809fb010(undefined8 param_1,longlong param_2)
 void Unwind_1809fb020(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004e0e0(param_2 + 0x70);
+  string_member_assign_op(param_2 + 0x70);
   return;
 }
 
@@ -917,7 +1351,7 @@ void Unwind_1809fb030(undefined8 param_1,longlong param_2)
 void Unwind_1809fb040(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0x2a0);
+  refcounted_release(param_2 + 0x2a0);
   return;
 }
 
@@ -929,7 +1363,7 @@ void Unwind_1809fb040(undefined8 param_1,longlong param_2)
 void Unwind_1809fb050(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800485e0(param_2 + 0x1f8);
+  profile_string_vector_destroy(param_2 + 0x1f8);
   return;
 }
 
@@ -953,7 +1387,7 @@ void Unwind_1809fb060(undefined8 param_1,longlong param_2)
 void Unwind_1809fb070(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005b8b0(param_2 + 0x118);
+  container_destruct_thunk_c9b0(param_2 + 0x118);
   return;
 }
 
@@ -977,7 +1411,7 @@ void Unwind_1809fb080(undefined8 param_1,longlong param_2)
 void Unwind_1809fb090(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005b8b0(param_2 + 0x70);
+  container_destruct_thunk_c9b0(param_2 + 0x70);
   return;
 }
 
@@ -989,7 +1423,7 @@ void Unwind_1809fb090(undefined8 param_1,longlong param_2)
 void Unwind_1809fb0a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005bbb0(param_2 + 0x1b8);
+  vector_release_pointers(param_2 + 0x1b8);
   return;
 }
 
@@ -1015,7 +1449,7 @@ void Unwind_1809fb0c0(undefined8 param_1,longlong param_2)
 {
   if ((*(uint *)(param_2 + 0x20) & 1) != 0) {
     *(uint *)(param_2 + 0x20) = *(uint *)(param_2 + 0x20) & 0xfffffffe;
-    FUN_18004c3e0(param_2 + 0x50);
+    varstring_destroy(param_2 + 0x50);
   }
   return;
 }
@@ -1028,7 +1462,7 @@ void Unwind_1809fb0c0(undefined8 param_1,longlong param_2)
 void Unwind_1809fb0f0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(undefined8 *)(param_2 + 0xd0));
+  refcounted_release(*(undefined8 *)(param_2 + 0xd0));
   return;
 }
 
@@ -1040,7 +1474,7 @@ void Unwind_1809fb0f0(undefined8 param_1,longlong param_2)
 void Unwind_1809fb100(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18007f240(param_2 + 0xd0);
+  destruct_free_buffer(param_2 + 0xd0);
   return;
 }
 
@@ -1052,7 +1486,7 @@ void Unwind_1809fb100(undefined8 param_1,longlong param_2)
 void Unwind_1809fb110(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0x250);
+  refcounted_release(param_2 + 0x250);
   return;
 }
 
@@ -1064,7 +1498,7 @@ void Unwind_1809fb110(undefined8 param_1,longlong param_2)
 void Unwind_1809fb120(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(param_2 + 0xf8);
+  free_if_nonnull(param_2 + 0xf8);
   return;
 }
 
@@ -1088,7 +1522,7 @@ void Unwind_1809fb130(undefined8 param_1,longlong param_2)
 void Unwind_1809fb140(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(*(undefined8 *)(param_2 + 0x250));
+  engine_allocator_free(*(undefined8 *)(param_2 + 0x250));
   return;
 }
 
@@ -1100,7 +1534,7 @@ void Unwind_1809fb140(undefined8 param_1,longlong param_2)
 void Unwind_1809fb150(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004e0a0(param_2 + 400);
+  set_render_context_and_unlock(param_2 + 400);
   return;
 }
 
@@ -1112,7 +1546,7 @@ void Unwind_1809fb150(undefined8 param_1,longlong param_2)
 void Unwind_1809fb160(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062050(param_2 + 0x168);
+  array_delete_all_thunk(param_2 + 0x168);
   return;
 }
 
@@ -1124,7 +1558,7 @@ void Unwind_1809fb160(undefined8 param_1,longlong param_2)
 void Unwind_1809fb170(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004d940(param_2 + 0x70);
+  physx_callback_list_destroy(param_2 + 0x70);
   return;
 }
 
@@ -1148,7 +1582,7 @@ void Unwind_1809fb180(void)
 void Unwind_1809fb190(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801c5220(param_2 + 0xd8);
+  string_container_static_destructor(param_2 + 0xd8);
   return;
 }
 
@@ -1160,7 +1594,7 @@ void Unwind_1809fb190(undefined8 param_1,longlong param_2)
 void Unwind_1809fb1a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801c5270(param_2 + 0xa0);
+  rgl_var_string_destructor(param_2 + 0xa0);
   return;
 }
 
@@ -1196,7 +1630,7 @@ void Unwind_1809fb1c0(void)
 void Unwind_1809fb1d0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004d940(param_2 + 0xa0);
+  physx_callback_list_destroy(param_2 + 0xa0);
   return;
 }
 
@@ -1220,7 +1654,7 @@ void Unwind_1809fb1e0(undefined8 param_1,longlong param_2)
 void Unwind_1809fb1f0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801c5270(param_2 + 0x70);
+  rgl_var_string_destructor(param_2 + 0x70);
   return;
 }
 
@@ -1232,7 +1666,7 @@ void Unwind_1809fb1f0(undefined8 param_1,longlong param_2)
 void Unwind_1809fb200(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062070(param_2 + 0x168);
+  array_delete_all_and_free(param_2 + 0x168);
   return;
 }
 
@@ -1244,7 +1678,7 @@ void Unwind_1809fb200(undefined8 param_1,longlong param_2)
 void Unwind_1809fb210(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(param_2 + 0x168);
+  engine_allocator_free(param_2 + 0x168);
   return;
 }
 
@@ -1268,7 +1702,7 @@ void Unwind_1809fb220(undefined8 param_1,longlong param_2)
 void Unwind_1809fb230(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004d980(param_2 + 0x70);
+  physx_callback_tree_destroy(param_2 + 0x70);
   return;
 }
 
@@ -1280,7 +1714,7 @@ void Unwind_1809fb230(undefined8 param_1,longlong param_2)
 void Unwind_1809fb240(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801e4c30(param_2 + 0xd8);
+  varstring_vector_destroy(param_2 + 0xd8);
   return;
 }
 
@@ -1331,7 +1765,7 @@ void Unwind_1809fb290(undefined8 param_1,longlong param_2)
 void Unwind_1809fb2a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180046510(*(undefined8 *)(param_2 + 0x120));
+  rgl_string_base_dtor(*(undefined8 *)(param_2 + 0x120));
   return;
 }
 
@@ -1355,7 +1789,7 @@ void Unwind_1809fb2b0(undefined8 param_1,longlong param_2)
 void Unwind_1809fb2c0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004c3e0(*(undefined8 *)(param_2 + 0xf8));
+  varstring_destroy(*(undefined8 *)(param_2 + 0xf8));
   return;
 }
 
@@ -1379,7 +1813,7 @@ void Unwind_1809fb2d0(undefined8 param_1,longlong param_2)
 void Unwind_1809fb2e0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004c3e0(*(undefined8 *)(param_2 + 0x138));
+  varstring_destroy(*(undefined8 *)(param_2 + 0x138));
   return;
 }
 
@@ -1403,7 +1837,7 @@ void Unwind_1809fb2f0(undefined8 param_1,longlong param_2)
 void Unwind_1809fb300(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(*(undefined8 *)(param_2 + 0x130));
+  string_base_set_vtable(*(undefined8 *)(param_2 + 0x130));
   return;
 }
 
@@ -1415,7 +1849,7 @@ void Unwind_1809fb300(undefined8 param_1,longlong param_2)
 void Unwind_1809fb310(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004c3e0(*(undefined8 *)(param_2 + 0x40));
+  varstring_destroy(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
@@ -1439,7 +1873,7 @@ void Unwind_1809fb320(undefined8 param_1,longlong param_2)
 void Unwind_1809fb330(void)
 
 {
-  FUN_1801e4c30(&DAT_180e584c0);
+  varstring_vector_destroy(&DAT_180e584c0);
   return;
 }
 
@@ -1451,7 +1885,7 @@ void Unwind_1809fb330(void)
 void Unwind_1809fb340(void)
 
 {
-  FUN_18004b180(&DAT_180e584c0);
+  engine_allocator_free(&DAT_180e584c0);
   return;
 }
 
@@ -1475,7 +1909,7 @@ void Unwind_1809fb350(undefined8 param_1,longlong param_2)
 void Unwind_1809fb360(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004c3e0(*(undefined8 *)(param_2 + 0x120));
+  varstring_destroy(*(undefined8 *)(param_2 + 0x120));
   return;
 }
 
@@ -1511,7 +1945,7 @@ void Unwind_1809fb380(undefined8 param_1,longlong param_2)
 void Unwind_1809fb390(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004d980(param_2 + 0xa0);
+  physx_callback_tree_destroy(param_2 + 0xa0);
   return;
 }
 
@@ -1523,7 +1957,7 @@ void Unwind_1809fb390(undefined8 param_1,longlong param_2)
 void Unwind_1809fb3a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180089830(param_2 + 0x70);
+  vector_ptr_destroy_32byte(param_2 + 0x70);
   return;
 }
 
@@ -1562,7 +1996,7 @@ void Unwind_1809fb3e0(undefined8 param_1,longlong param_2)
 void Unwind_1809fb3f0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004c3e0(*(undefined8 *)(param_2 + 0xd0));
+  varstring_destroy(*(undefined8 *)(param_2 + 0xd0));
   return;
 }
 
@@ -1586,7 +2020,7 @@ void Unwind_1809fb400(undefined8 param_1,longlong param_2)
 void Unwind_1809fb410(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180046510(*(undefined8 *)(param_2 + 0xf8));
+  rgl_string_base_dtor(*(undefined8 *)(param_2 + 0xf8));
   return;
 }
 
@@ -1598,7 +2032,7 @@ void Unwind_1809fb410(undefined8 param_1,longlong param_2)
 void Unwind_1809fb420(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801e4c30(*(undefined8 *)(param_2 + 0x40));
+  varstring_vector_destroy(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
@@ -1634,7 +2068,7 @@ void Unwind_1809fb440(undefined8 param_1,longlong param_2)
 void Unwind_1809fb450(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(undefined8 *)(param_2 + 0x108));
+  refcounted_release(*(undefined8 *)(param_2 + 0x108));
   return;
 }
 
@@ -1658,7 +2092,7 @@ void Unwind_1809fb460(undefined8 param_1,longlong param_2)
 void Unwind_1809fb470(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801c6650(param_2 + 0x80);
+  vector_zero_and_reset(param_2 + 0x80);
   return;
 }
 
@@ -1682,7 +2116,7 @@ void Unwind_1809fb480(undefined8 param_1,longlong param_2)
 void Unwind_1809fb490(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801e4a60(param_2 + 0x80);
+  hashtable_clear_buckets(param_2 + 0x80);
   return;
 }
 
@@ -1706,7 +2140,7 @@ void Unwind_1809fb4a0(undefined8 param_1,longlong param_2)
 void Unwind_1809fb4b0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801e4a60(*(undefined8 *)(param_2 + 0x20));
+  hashtable_clear_buckets(*(undefined8 *)(param_2 + 0x20));
   return;
 }
 
@@ -1718,7 +2152,7 @@ void Unwind_1809fb4b0(undefined8 param_1,longlong param_2)
 void Unwind_1809fb4c0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(param_2 + 0x290);
+  free_if_nonnull(param_2 + 0x290);
   return;
 }
 
@@ -1732,7 +2166,7 @@ void Unwind_1809fb4d0(undefined8 param_1,longlong param_2)
 {
   if ((*(uint *)(param_2 + 0x40) & 1) != 0) {
     *(uint *)(param_2 + 0x40) = *(uint *)(param_2 + 0x40) & 0xfffffffe;
-    FUN_180047830(param_2 + 0x2c0);
+    refcounted_release(param_2 + 0x2c0);
   }
   return;
 }
@@ -1747,7 +2181,7 @@ void Unwind_1809fb500(undefined8 param_1,longlong param_2)
 {
   if ((*(uint *)(param_2 + 0x40) & 2) != 0) {
     *(uint *)(param_2 + 0x40) = *(uint *)(param_2 + 0x40) & 0xfffffffd;
-    FUN_180047830(param_2 + 0x2b8);
+    refcounted_release(param_2 + 0x2b8);
   }
   return;
 }
@@ -1772,7 +2206,7 @@ void Unwind_1809fb530(undefined8 param_1,longlong param_2)
 void Unwind_1809fb540(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(param_2 + 0x290);
+  engine_allocator_free(param_2 + 0x290);
   return;
 }
 
@@ -1786,7 +2220,7 @@ void Unwind_1809fb550(undefined8 param_1,longlong param_2)
 {
   if ((*(uint *)(param_2 + 0x124) & 1) != 0) {
     *(uint *)(param_2 + 0x124) = *(uint *)(param_2 + 0x124) & 0xfffffffe;
-    FUN_180047830(*(undefined8 *)(param_2 + 0x3d0));
+    refcounted_release(*(undefined8 *)(param_2 + 0x3d0));
   }
   return;
 }
@@ -1799,7 +2233,7 @@ void Unwind_1809fb550(undefined8 param_1,longlong param_2)
 void Unwind_1809fb580(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(param_2 + 800);
+  free_if_nonnull(param_2 + 800);
   return;
 }
 
@@ -1811,7 +2245,7 @@ void Unwind_1809fb580(undefined8 param_1,longlong param_2)
 void Unwind_1809fb590(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(param_2 + 0x380);
+  free_if_nonnull(param_2 + 0x380);
   return;
 }
 
@@ -1823,7 +2257,7 @@ void Unwind_1809fb590(undefined8 param_1,longlong param_2)
 void Unwind_1809fb5a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0x3f0);
+  refcounted_release(param_2 + 0x3f0);
   return;
 }
 
@@ -1847,7 +2281,7 @@ void Unwind_1809fb5b0(undefined8 param_1,longlong param_2)
 void Unwind_1809fb5c0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0xe8);
+  refcounted_release(param_2 + 0xe8);
   return;
 }
 
@@ -1859,7 +2293,7 @@ void Unwind_1809fb5c0(undefined8 param_1,longlong param_2)
 void Unwind_1809fb5d0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180087810(param_2 + 0xf0);
+  mesh_edit_op_finalize(param_2 + 0xf0);
   return;
 }
 
@@ -1871,7 +2305,7 @@ void Unwind_1809fb5d0(undefined8 param_1,longlong param_2)
 void Unwind_1809fb5e0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x98) + 0x18);
+  refcounted_release(*(longlong *)(param_2 + 0x98) + 0x18);
   return;
 }
 
@@ -1883,7 +2317,7 @@ void Unwind_1809fb5e0(undefined8 param_1,longlong param_2)
 void Unwind_1809fb5f0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0x300);
+  refcounted_release(param_2 + 0x300);
   return;
 }
 
@@ -1895,7 +2329,7 @@ void Unwind_1809fb5f0(undefined8 param_1,longlong param_2)
 void Unwind_1809fb600(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0x308);
+  refcounted_release(param_2 + 0x308);
   return;
 }
 
@@ -1907,7 +2341,7 @@ void Unwind_1809fb600(undefined8 param_1,longlong param_2)
 void Unwind_1809fb610(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0x310);
+  refcounted_release(param_2 + 0x310);
   return;
 }
 
@@ -1919,7 +2353,7 @@ void Unwind_1809fb610(undefined8 param_1,longlong param_2)
 void Unwind_1809fb620(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0x3a0);
+  refcounted_release(param_2 + 0x3a0);
   return;
 }
 
@@ -1931,7 +2365,7 @@ void Unwind_1809fb620(undefined8 param_1,longlong param_2)
 void Unwind_1809fb630(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0x318);
+  refcounted_release(param_2 + 0x318);
   return;
 }
 
@@ -1943,7 +2377,7 @@ void Unwind_1809fb630(undefined8 param_1,longlong param_2)
 void Unwind_1809fb640(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0x2a8);
+  refcounted_release(param_2 + 0x2a8);
   return;
 }
 
@@ -1955,7 +2389,7 @@ void Unwind_1809fb640(undefined8 param_1,longlong param_2)
 void Unwind_1809fb650(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0x3d8);
+  refcounted_release(param_2 + 0x3d8);
   return;
 }
 
@@ -1967,7 +2401,7 @@ void Unwind_1809fb650(undefined8 param_1,longlong param_2)
 void Unwind_1809fb660(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x118) + 0x18);
+  refcounted_release(*(longlong *)(param_2 + 0x118) + 0x18);
   return;
 }
 
@@ -1979,7 +2413,7 @@ void Unwind_1809fb660(undefined8 param_1,longlong param_2)
 void Unwind_1809fb670(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0x2b0);
+  refcounted_release(param_2 + 0x2b0);
   return;
 }
 
@@ -1991,7 +2425,7 @@ void Unwind_1809fb670(undefined8 param_1,longlong param_2)
 void Unwind_1809fb680(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0x2e0);
+  refcounted_release(param_2 + 0x2e0);
   return;
 }
 
@@ -2003,7 +2437,7 @@ void Unwind_1809fb680(undefined8 param_1,longlong param_2)
 void Unwind_1809fb690(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0x2b8);
+  refcounted_release(param_2 + 0x2b8);
   return;
 }
 
@@ -2015,7 +2449,7 @@ void Unwind_1809fb690(undefined8 param_1,longlong param_2)
 void Unwind_1809fb6a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0x3e0);
+  refcounted_release(param_2 + 0x3e0);
   return;
 }
 
@@ -2039,7 +2473,7 @@ void Unwind_1809fb6b0(undefined8 param_1,longlong param_2)
 void Unwind_1809fb6c0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0x130);
+  refcounted_release(param_2 + 0x130);
   return;
 }
 
@@ -2051,7 +2485,7 @@ void Unwind_1809fb6c0(undefined8 param_1,longlong param_2)
 void Unwind_1809fb6d0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180087810(param_2 + 0x138);
+  mesh_edit_op_finalize(param_2 + 0x138);
   return;
 }
 
@@ -2063,7 +2497,7 @@ void Unwind_1809fb6d0(undefined8 param_1,longlong param_2)
 void Unwind_1809fb6e0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0x2c0);
+  refcounted_release(param_2 + 0x2c0);
   return;
 }
 
@@ -2087,7 +2521,7 @@ void Unwind_1809fb6f0(undefined8 param_1,longlong param_2)
 void Unwind_1809fb700(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(param_2 + 0x380);
+  engine_allocator_free(param_2 + 0x380);
   return;
 }
 
@@ -2111,7 +2545,7 @@ void Unwind_1809fb710(undefined8 param_1,longlong param_2)
 void Unwind_1809fb720(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(param_2 + 800);
+  engine_allocator_free(param_2 + 800);
   return;
 }
 
@@ -2125,7 +2559,7 @@ void Unwind_1809fb730(undefined8 param_1,longlong param_2)
 {
   if ((*(uint *)(param_2 + 0x20) & 1) != 0) {
     *(uint *)(param_2 + 0x20) = *(uint *)(param_2 + 0x20) & 0xfffffffe;
-    FUN_180048600(*(undefined8 *)(param_2 + 0x118));
+    free_if_nonnull(*(undefined8 *)(param_2 + 0x118));
   }
   return;
 }
@@ -2162,7 +2596,7 @@ void Unwind_1809fb770(undefined8 param_1,longlong param_2)
 void Unwind_1809fb780(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005bbb0(param_2 + 0x78);
+  vector_release_pointers(param_2 + 0x78);
   return;
 }
 
@@ -2186,7 +2620,7 @@ void Unwind_1809fb790(undefined8 param_1,longlong param_2)
 void Unwind_1809fb7a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004f010(*(longlong *)(param_2 + 0x70) + 0x48);
+  smart_ptr_destroy(*(longlong *)(param_2 + 0x70) + 0x48);
   return;
 }
 
@@ -2210,7 +2644,7 @@ void Unwind_1809fb7b0(undefined8 param_1,longlong param_2)
 void Unwind_1809fb7c0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004f010(*(longlong *)(param_2 + 0xa0) + 0x48);
+  smart_ptr_destroy(*(longlong *)(param_2 + 0xa0) + 0x48);
   return;
 }
 
@@ -2234,7 +2668,7 @@ void Unwind_1809fb7d0(undefined8 param_1,longlong param_2)
 void Unwind_1809fb7e0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004d940(*(longlong *)(param_2 + 0xa0) + 0x48);
+  physx_callback_list_destroy(*(longlong *)(param_2 + 0xa0) + 0x48);
   return;
 }
 
@@ -2258,7 +2692,7 @@ void Unwind_1809fb7f0(undefined8 param_1,longlong param_2)
 void Unwind_1809fb800(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004d980(*(undefined8 *)(param_2 + 0xa8));
+  physx_callback_tree_destroy(*(undefined8 *)(param_2 + 0xa8));
   return;
 }
 
@@ -2306,7 +2740,7 @@ void Unwind_1809fb830(undefined8 param_1,longlong param_2)
 void Unwind_1809fb840(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18007f240(param_2 + 0x60);
+  destruct_free_buffer(param_2 + 0x60);
   return;
 }
 
@@ -2318,7 +2752,7 @@ void Unwind_1809fb840(undefined8 param_1,longlong param_2)
 void Unwind_1809fb850(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(param_2 + 0x88);
+  free_if_nonnull(param_2 + 0x88);
   return;
 }
 
@@ -2330,7 +2764,7 @@ void Unwind_1809fb850(undefined8 param_1,longlong param_2)
 void Unwind_1809fb860(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(param_2 + 0xb8);
+  config_field_invoke_deleter_b(param_2 + 0xb8);
   return;
 }
 
@@ -2342,7 +2776,7 @@ void Unwind_1809fb860(undefined8 param_1,longlong param_2)
 void Unwind_1809fb870(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2a0(param_2 + 0xb8);
+  config_field_invoke_deleter(param_2 + 0xb8);
   return;
 }
 
@@ -2354,7 +2788,7 @@ void Unwind_1809fb870(undefined8 param_1,longlong param_2)
 void Unwind_1809fb880(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048440(param_2 + 0x118);
+  mutex_unlock_checked(param_2 + 0x118);
   return;
 }
 
@@ -2368,7 +2802,7 @@ void Unwind_1809fb890(undefined8 param_1,longlong param_2)
 {
   if ((*(uint *)(param_2 + 0x20) & 1) != 0) {
     *(uint *)(param_2 + 0x20) = *(uint *)(param_2 + 0x20) & 0xfffffffe;
-    FUN_180047830(param_2 + 0x48);
+    refcounted_release(param_2 + 0x48);
   }
   return;
 }
@@ -2383,7 +2817,7 @@ void Unwind_1809fb8c0(undefined8 param_1,longlong param_2)
 {
   if ((*(uint *)(param_2 + 0x20) & 2) != 0) {
     *(uint *)(param_2 + 0x20) = *(uint *)(param_2 + 0x20) & 0xfffffffd;
-    FUN_180047830(param_2 + 0x48);
+    refcounted_release(param_2 + 0x48);
   }
   return;
 }
@@ -2398,7 +2832,7 @@ void Unwind_1809fb8f0(undefined8 param_1,longlong param_2)
 {
   if ((*(uint *)(param_2 + 0x20) & 4) != 0) {
     *(uint *)(param_2 + 0x20) = *(uint *)(param_2 + 0x20) & 0xfffffffb;
-    FUN_180047830(param_2 + 0x108);
+    refcounted_release(param_2 + 0x108);
   }
   return;
 }
@@ -2413,7 +2847,7 @@ void Unwind_1809fb920(undefined8 param_1,longlong param_2)
 {
   if ((*(uint *)(param_2 + 0x20) & 8) != 0) {
     *(uint *)(param_2 + 0x20) = *(uint *)(param_2 + 0x20) & 0xfffffff7;
-    FUN_180047830(param_2 + 0x50);
+    refcounted_release(param_2 + 0x50);
   }
   return;
 }
@@ -2428,7 +2862,7 @@ void Unwind_1809fb950(undefined8 param_1,longlong param_2)
 {
   if ((*(uint *)(param_2 + 0x20) & 0x10) != 0) {
     *(uint *)(param_2 + 0x20) = *(uint *)(param_2 + 0x20) & 0xffffffef;
-    FUN_180047830(param_2 + 0x50);
+    refcounted_release(param_2 + 0x50);
   }
   return;
 }
@@ -2453,7 +2887,7 @@ void Unwind_1809fb980(undefined8 param_1,longlong param_2)
 void Unwind_1809fb990(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(*(undefined8 *)(param_2 + 0x108));
+  engine_allocator_free(*(undefined8 *)(param_2 + 0x108));
   return;
 }
 
@@ -2465,7 +2899,7 @@ void Unwind_1809fb990(undefined8 param_1,longlong param_2)
 void Unwind_1809fb9a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048440(param_2 + 400);
+  mutex_unlock_checked(param_2 + 400);
   return;
 }
 
@@ -2549,7 +2983,7 @@ void Unwind_1809fba50(undefined8 param_1,longlong param_2)
 void Unwind_1809fba80(void)
 
 {
-  FUN_180048430(&DAT_180e584e8);
+  string_base_set_vtable(&DAT_180e584e8);
   return;
 }
 
@@ -2561,7 +2995,7 @@ void Unwind_1809fba80(void)
 void Unwind_1809fba90(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801e4190(param_2 + 0xb0);
+  clear_field_0x40(param_2 + 0xb0);
   return;
 }
 
@@ -2585,7 +3019,7 @@ void Unwind_1809fbaa0(undefined8 param_1,longlong param_2)
 void Unwind_1809fbab0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800c4b20(param_2 + 0x40);
+  ref_pointer_destructor(param_2 + 0x40);
   return;
 }
 
@@ -2597,7 +3031,7 @@ void Unwind_1809fbab0(undefined8 param_1,longlong param_2)
 void Unwind_1809fbac0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0x48);
+  refcounted_release(param_2 + 0x48);
   return;
 }
 
@@ -2609,7 +3043,7 @@ void Unwind_1809fbac0(undefined8 param_1,longlong param_2)
 void Unwind_1809fbad0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800a8fa0(param_2 + 0x30);
+  resource_obj_destruct(param_2 + 0x30);
   return;
 }
 
@@ -2621,7 +3055,7 @@ void Unwind_1809fbad0(undefined8 param_1,longlong param_2)
 void Unwind_1809fbae0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18007f240(param_2 + 0x80);
+  destruct_free_buffer(param_2 + 0x80);
   return;
 }
 
@@ -2633,7 +3067,7 @@ void Unwind_1809fbae0(undefined8 param_1,longlong param_2)
 void Unwind_1809fbaf0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0x58);
+  refcounted_release(param_2 + 0x58);
   return;
 }
 
@@ -2645,7 +3079,7 @@ void Unwind_1809fbaf0(undefined8 param_1,longlong param_2)
 void Unwind_1809fbb00(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(param_2 + 0xa8);
+  free_if_nonnull(param_2 + 0xa8);
   return;
 }
 
@@ -2657,7 +3091,7 @@ void Unwind_1809fbb00(undefined8 param_1,longlong param_2)
 void Unwind_1809fbb10(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801d24c0(param_2 + 0x1c0);
+  scene_task_cleanup(param_2 + 0x1c0);
   return;
 }
 
@@ -2669,7 +3103,7 @@ void Unwind_1809fbb10(undefined8 param_1,longlong param_2)
 void Unwind_1809fbb20(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004e140(param_2 + 0x640);
+  render_member_dispatch(param_2 + 0x640);
   return;
 }
 
@@ -2693,7 +3127,7 @@ void Unwind_1809fbb30(undefined8 param_1,longlong param_2)
 void Unwind_1809fbb40(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004e140(param_2 + 0x36d0);
+  render_member_dispatch(param_2 + 0x36d0);
   return;
 }
 
@@ -2705,7 +3139,7 @@ void Unwind_1809fbb40(undefined8 param_1,longlong param_2)
 void Unwind_1809fbb50(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(param_2 + 0x250);
+  free_if_nonnull(param_2 + 0x250);
   return;
 }
 
@@ -2717,7 +3151,7 @@ void Unwind_1809fbb50(undefined8 param_1,longlong param_2)
 void Unwind_1809fbb60(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180166880(param_2 + 0x280);
+  atmosphere_destructor(param_2 + 0x280);
   return;
 }
 
@@ -2729,7 +3163,7 @@ void Unwind_1809fbb60(undefined8 param_1,longlong param_2)
 void Unwind_1809fbb70(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(*(undefined8 *)(param_2 + 0xe0));
+  config_field_invoke_deleter_b(*(undefined8 *)(param_2 + 0xe0));
   return;
 }
 
@@ -2789,7 +3223,7 @@ void Unwind_1809fbbb0(undefined8 param_1,longlong param_2)
 void Unwind_1809fbbc0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005af80(param_2 + 0x6a0);
+  memory_pool_clear_thunk(param_2 + 0x6a0);
   return;
 }
 
@@ -2813,7 +3247,7 @@ void Unwind_1809fbbd0(undefined8 param_1,longlong param_2)
 void Unwind_1809fbbe0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(param_2 + 0x250);
+  engine_allocator_free(param_2 + 0x250);
   return;
 }
 
@@ -2825,7 +3259,7 @@ void Unwind_1809fbbe0(undefined8 param_1,longlong param_2)
 void Unwind_1809fbbf0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2a0(*(undefined8 *)(param_2 + 0xe0));
+  config_field_invoke_deleter(*(undefined8 *)(param_2 + 0xe0));
   return;
 }
 
@@ -2849,7 +3283,7 @@ void Unwind_1809fbc00(undefined8 param_1,longlong param_2)
 void Unwind_1809fbc10(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005af80(param_2 + 0x3730);
+  memory_pool_clear_thunk(param_2 + 0x3730);
   return;
 }
 
@@ -2873,7 +3307,7 @@ void Unwind_1809fbc20(undefined8 param_1,longlong param_2)
 void Unwind_1809fbc30(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801d2520(param_2 + 0x80);
+  refcounted_array_destroy(param_2 + 0x80);
   return;
 }
 
@@ -2885,7 +3319,7 @@ void Unwind_1809fbc30(undefined8 param_1,longlong param_2)
 void Unwind_1809fbc40(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801d2520(param_2 + 0x40);
+  refcounted_array_destroy(param_2 + 0x40);
   return;
 }
 
@@ -2897,7 +3331,7 @@ void Unwind_1809fbc40(undefined8 param_1,longlong param_2)
 void Unwind_1809fbc50(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(undefined8 *)(param_2 + 0x158));
+  refcounted_release(*(undefined8 *)(param_2 + 0x158));
   return;
 }
 
@@ -2909,7 +3343,7 @@ void Unwind_1809fbc50(undefined8 param_1,longlong param_2)
 void Unwind_1809fbc60(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(param_2 + 0x20);
+  free_if_nonnull(param_2 + 0x20);
   return;
 }
 
@@ -2921,7 +3355,7 @@ void Unwind_1809fbc60(undefined8 param_1,longlong param_2)
 void Unwind_1809fbc70(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180107fc0(param_2 + 0x80);
+  refcounted_array_destroy_18_c(param_2 + 0x80);
   return;
 }
 
@@ -2933,7 +3367,7 @@ void Unwind_1809fbc70(undefined8 param_1,longlong param_2)
 void Unwind_1809fbc80(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180107fc0(param_2 + 0x40);
+  refcounted_array_destroy_18_c(param_2 + 0x40);
   return;
 }
 
@@ -2945,7 +3379,7 @@ void Unwind_1809fbc80(undefined8 param_1,longlong param_2)
 void Unwind_1809fbc90(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x150) + 8);
+  refcounted_release(*(longlong *)(param_2 + 0x150) + 8);
   return;
 }
 
@@ -2981,7 +3415,7 @@ void Unwind_1809fbcb0(undefined8 param_1,longlong param_2)
 void Unwind_1809fbcc0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004f010(*(longlong *)(param_2 + 0x140) + 0x20);
+  smart_ptr_destroy(*(longlong *)(param_2 + 0x140) + 0x20);
   return;
 }
 
@@ -2993,7 +3427,7 @@ void Unwind_1809fbcc0(undefined8 param_1,longlong param_2)
 void Unwind_1809fbcd0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004ba60(*(undefined8 *)(param_2 + 0x140));
+  mutex_destroy(*(undefined8 *)(param_2 + 0x140));
   return;
 }
 
@@ -3017,7 +3451,7 @@ void Unwind_1809fbce0(undefined8 param_1,longlong param_2)
 void Unwind_1809fbcf0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x140) + 8);
+  refcounted_release(*(longlong *)(param_2 + 0x140) + 8);
   return;
 }
 
@@ -3029,7 +3463,7 @@ void Unwind_1809fbcf0(undefined8 param_1,longlong param_2)
 void Unwind_1809fbd00(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18007f240(param_2 + 0x70);
+  destruct_free_buffer(param_2 + 0x70);
   return;
 }
 
@@ -3041,7 +3475,7 @@ void Unwind_1809fbd00(undefined8 param_1,longlong param_2)
 void Unwind_1809fbd10(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(param_2 + 0x98);
+  free_if_nonnull(param_2 + 0x98);
   return;
 }
 
@@ -3053,7 +3487,7 @@ void Unwind_1809fbd10(undefined8 param_1,longlong param_2)
 void Unwind_1809fbd20(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18007f240(param_2 + 0x20);
+  destruct_free_buffer(param_2 + 0x20);
   return;
 }
 

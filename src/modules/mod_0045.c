@@ -29,10 +29,10 @@ void editor_generate_button_ui(undefined8 param_1)
   local_c0[0] = '\0';
   local_c8 = 8;
   strcpy_s(local_c0,0x40,"Generate");
-  FUN_1800c38c0(local_78,&local_d8);
+  conststring64_construct_from_string(local_78,&local_d8);
   local_20 = 0xb;
   local_f8 = 1;
-  FUN_1801a4520(param_1,local_e8,local_78);
+  string_map_insert_1801a4520(param_1,local_e8,local_78);
   return;
 }
 
@@ -145,10 +145,10 @@ void mesh_check_fix_nodes_ui(undefined8 param_1)
   local_130[0] = '\0';
   local_138 = 0xc;
   strcpy_s(local_130,0x40,"Check Meshes");
-  FUN_1800c38c0(local_88,&local_148);
+  conststring64_construct_from_string(local_88,&local_148);
   local_30 = 0xb;
   local_168 = 1;
-  FUN_1801a4520(param_1,local_160,local_88);
+  string_map_insert_1801a4520(param_1,local_160,local_88);
   local_168 = 0;
   local_88[0] = rglString_base::vftable;
   local_148 = rglString_base::vftable;
@@ -158,10 +158,10 @@ void mesh_check_fix_nodes_ui(undefined8 param_1)
   local_d8 = 9;
   local_160[0] = local_88;
   strcpy_s(local_d0,0x40,"Fix Nodes");
-  FUN_1800c38c0(local_88,&local_e8);
+  conststring64_construct_from_string(local_88,&local_e8);
   local_30 = 0xb;
   local_168 = 2;
-  FUN_1801a4520(param_1,local_160,local_88);
+  string_map_insert_1801a4520(param_1,local_160,local_88);
   return;
 }
 
@@ -1446,10 +1446,10 @@ LAB_1803e28c2:
             fStack_450 = fStack_750;
             fStack_44c = fStack_73c;
             fStack_448 = fStack_740;
-            FUN_180063870(&lStack_440,&fStack_480);
-            FUN_180063870(&lStack_440,&fStack_470);
-            FUN_180063870(&lStack_440,&fStack_460);
-            FUN_180063870(&lStack_440,&fStack_450);
+            vector_push_back(&lStack_440,&fStack_480);
+            vector_push_back(&lStack_440,&fStack_470);
+            vector_push_back(&lStack_440,&fStack_460);
+            vector_push_back(&lStack_440,&fStack_450);
             lVar14 = lStack_440;
             uStack_718 = &plStack_148;
             pplStack_5f0 = &plStack_148;
@@ -1652,7 +1652,7 @@ LAB_1803e3299:
     }
     (**(code **)(*plVar17 + 0xe8))(plVar17);
     uVar16 = crash_write_dump(DAT_180d9d9a8,0x300,0x10,3);
-    plVar12 = (longlong *)FUN_18007c570(uVar16,1);
+    plVar12 = (longlong *)mesh_construct(uVar16,1);
     plStack_490 = plVar12;
     if (plVar12 != (longlong *)0x0) {
       (**(code **)(*plVar12 + 0x28))(plVar12);
@@ -1665,7 +1665,7 @@ LAB_1803e3299:
       uStack_170 = 0x12;
       strcpy_s(acStack_168,0x20,"worldmap_river_mat");
       uVar16 = resource_find_material_warn(DAT_180d91db8,&uStack_688,&ppuStack_180,1);
-      FUN_18007e350(plVar12,uVar16);
+      mesh_set_material(plVar12,uVar16);
       if (uStack_688 != (longlong *)0x0) {
         (**(code **)(*uStack_688 + 0x38))();
       }
@@ -1697,7 +1697,7 @@ LAB_1803e3299:
         (**(code **)(*uStack_668 + 0x38))();
       }
       material_setup_shader(plVar5);
-      FUN_18007e350(plVar12,&plStack_5a8);
+      mesh_set_material(plVar12,&plStack_5a8);
       if (plStack_5a8 != (longlong *)0x0) {
         (**(code **)(*plStack_5a8 + 0x38))();
       }
@@ -1987,14 +1987,14 @@ LAB_1803e3788:
     FUN_180270d90(&plStack_6f8);
     if (plStack_6f0 != (longlong *)0x0) {
       if (cStack_6c6 != '\0') {
-        FUN_18007d5b0(plStack_6f8);
+        mesh_compute_bounds(plStack_6f8);
       }
-      FUN_180087850(auStack_6e8);
+      mesh_end_static_edit_operation(auStack_6e8);
       if ((char)uStack_6c8 != '\0') {
-        FUN_180081760(plStack_6f8);
+        mesh_wait_and_clear_edits(plStack_6f8);
       }
       if (uStack_6c8._1_1_ != '\0') {
-        FUN_180081760(plStack_6f8);
+        mesh_wait_and_clear_edits(plStack_6f8);
       }
       plVar18 = plStack_6f0;
       plStack_3d0 = plStack_6f0;
@@ -2013,17 +2013,17 @@ LAB_1803e3788:
     else {
       (**(code **)(*plVar17 + 0x170))(plVar17);
     }
-    FUN_180084aa0(plVar12,1);
+    mesh_ensure_render_buffers_forced(plVar12,1);
     if ((plStack_6f8 != (longlong *)0x0) && (plStack_6f0 != (longlong *)0x0)) {
       if (cStack_6c6 != '\0') {
-        FUN_18007d5b0();
+        mesh_compute_bounds();
       }
-      FUN_180087850(auStack_6e8);
+      mesh_end_static_edit_operation(auStack_6e8);
       if ((char)uStack_6c8 != '\0') {
-        FUN_180081760(plStack_6f8);
+        mesh_wait_and_clear_edits(plStack_6f8);
       }
       if (uStack_6c8._1_1_ != '\0') {
-        FUN_180081760(plStack_6f8);
+        mesh_wait_and_clear_edits(plStack_6f8);
       }
       plVar18 = plStack_6f0;
       plStack_3c8 = plStack_6f0;
@@ -2033,7 +2033,7 @@ LAB_1803e3788:
       }
     }
     uStack_718 = (longlong **)auStack_6e8;
-    FUN_180087850(auStack_6e8);
+    mesh_end_static_edit_operation(auStack_6e8);
     if (plStack_6d0 != (longlong *)0x0) {
       (**(code **)(*plStack_6d0 + 0x38))();
     }
@@ -2044,14 +2044,14 @@ LAB_1803e3788:
       (**(code **)(*plStack_6f8 + 0x38))();
     }
     uVar16 = crash_write_dump(DAT_180d9d9a8,0x140,0x10,3);
-    plVar18 = (longlong *)FUN_18016d9e0(uVar16);
+    plVar18 = (longlong *)physics_shape_ctor(uVar16);
     plStack_2c8 = plVar18;
     if (plVar18 != (longlong *)0x0) {
       (**(code **)(*plVar18 + 0x28))(plVar18);
     }
     _Dst = (void *)crash_write_dump(DAT_180d9d9a8,0x130,8,6);
     memset(_Dst,0,0x130);
-    lVar14 = FUN_18016e150(_Dst);
+    lVar14 = cooked_shape_init(_Dst);
     plVar18[0x17] = lVar14;
     puStack_358 = (undefined8 *)0x0;
     uStack_350 = 0;
@@ -2071,22 +2071,22 @@ LAB_1803e3788:
     uStack_2e0 = 0;
     uStack_2d8 = 6;
     uStack_338 = *(undefined8 *)(DAT_180d95e88 + 0x28);
-    FUN_18007cb00(plVar12,&puStack_358);
+    mesh_collect_geometry(plVar12,&puStack_358);
     lVar14 = lStack_2e8 - (longlong)plStack_2f0 >> 0x3f;
     if ((lStack_2e8 - (longlong)plStack_2f0) / 0x18 + lVar14 != lVar14) {
-      FUN_18005b6c0(&puStack_358,1);
+      vector_resize_zero_8byte(&puStack_358,1);
       *puStack_358 = *(undefined8 *)(DAT_180d95e88 + 0x20);
-      FUN_1801e42b0(plVar18[0x17] + 0x40,&puStack_358);
+      vector_push_back_0x88(plVar18[0x17] + 0x40,&puStack_358);
       FUN_180348b40(*(undefined8 *)(param_1 + 0x18),plVar18,0,0);
     }
-    FUN_180170020(&puStack_358);
+    composite_record_destroy(&puStack_358);
     (**(code **)(*plVar18 + 0x38))(plVar18);
     (**(code **)(*plVar12 + 0x38))(plVar12);
     (**(code **)(*plVar17 + 0x38))(plVar17);
     pFVar20 = pFStack_4b0;
   }
   while (pFVar20 != (FILE *)0x0) {
-    FUN_18004d9e0(auStack_4c0,pFVar20->_ptr);
+    physx_callback_node_destroy_recursive(auStack_4c0,pFVar20->_ptr);
     pFVar27 = *(FILE **)&pFVar20->_cnt;
     FUN_18074b280(pFVar20);
     pFVar20 = pFVar27;
@@ -2148,7 +2148,7 @@ void river_area_editor_ui(longlong param_1,longlong param_2)
     }
   }
   if (*(longlong *)(param_1 + 0xa8) != 0) {
-    FUN_180176650();
+    render_message_payload_release();
     *(undefined8 *)(param_1 + 0xa8) = 0;
   }
   if (*(char *)(param_1 + 0x99) != '\0') {
@@ -2965,10 +2965,10 @@ LAB_1803e28c2:
             local_450 = local_750;
             local_44c = local_73c;
             local_448 = local_740;
-            FUN_180063870(&local_440,&local_480);
-            FUN_180063870(&local_440,&local_470);
-            FUN_180063870(&local_440,&local_460);
-            FUN_180063870(&local_440,&local_450);
+            vector_push_back(&local_440,&local_480);
+            vector_push_back(&local_440,&local_470);
+            vector_push_back(&local_440,&local_460);
+            vector_push_back(&local_440,&local_450);
             lVar14 = local_440;
             local_718 = &local_148;
             local_5f0 = &local_148;
@@ -3169,7 +3169,7 @@ LAB_1803e3299:
     }
     (**(code **)(*plVar17 + 0xe8))(plVar17);
     uVar16 = crash_write_dump(DAT_180d9d9a8,0x300,0x10,3);
-    plVar12 = (longlong *)FUN_18007c570(uVar16,1);
+    plVar12 = (longlong *)mesh_construct(uVar16,1);
     local_490 = plVar12;
     if (plVar12 != (longlong *)0x0) {
       (**(code **)(*plVar12 + 0x28))(plVar12);
@@ -3182,7 +3182,7 @@ LAB_1803e3299:
       local_170 = 0x12;
       strcpy_s(local_168,0x20,"worldmap_river_mat");
       uVar16 = resource_find_material_warn(DAT_180d91db8,&local_688,&local_180,1);
-      FUN_18007e350(plVar12,uVar16);
+      mesh_set_material(plVar12,uVar16);
       if (local_688 != (longlong *)0x0) {
         (**(code **)(*local_688 + 0x38))();
       }
@@ -3214,7 +3214,7 @@ LAB_1803e3299:
         (**(code **)(*local_668 + 0x38))();
       }
       material_setup_shader(plVar5);
-      FUN_18007e350(plVar12,&local_5a8);
+      mesh_set_material(plVar12,&local_5a8);
       if (local_5a8 != (longlong *)0x0) {
         (**(code **)(*local_5a8 + 0x38))();
       }
@@ -3504,14 +3504,14 @@ LAB_1803e3788:
     FUN_180270d90(&local_6f8);
     if (local_6f0 != (longlong *)0x0) {
       if (local_6c6 != '\0') {
-        FUN_18007d5b0(local_6f8);
+        mesh_compute_bounds(local_6f8);
       }
-      FUN_180087850(local_6e8);
+      mesh_end_static_edit_operation(local_6e8);
       if ((char)local_6c8 != '\0') {
-        FUN_180081760(local_6f8);
+        mesh_wait_and_clear_edits(local_6f8);
       }
       if (local_6c8._1_1_ != '\0') {
-        FUN_180081760(local_6f8);
+        mesh_wait_and_clear_edits(local_6f8);
       }
       plVar18 = local_6f0;
       local_3d0 = local_6f0;
@@ -3530,17 +3530,17 @@ LAB_1803e3788:
     else {
       (**(code **)(*plVar17 + 0x170))(plVar17);
     }
-    FUN_180084aa0(plVar12,1);
+    mesh_ensure_render_buffers_forced(plVar12,1);
     if ((local_6f8 != (longlong *)0x0) && (local_6f0 != (longlong *)0x0)) {
       if (local_6c6 != '\0') {
-        FUN_18007d5b0();
+        mesh_compute_bounds();
       }
-      FUN_180087850(local_6e8);
+      mesh_end_static_edit_operation(local_6e8);
       if ((char)local_6c8 != '\0') {
-        FUN_180081760(local_6f8);
+        mesh_wait_and_clear_edits(local_6f8);
       }
       if (local_6c8._1_1_ != '\0') {
-        FUN_180081760(local_6f8);
+        mesh_wait_and_clear_edits(local_6f8);
       }
       plVar18 = local_6f0;
       local_3c8 = local_6f0;
@@ -3550,7 +3550,7 @@ LAB_1803e3788:
       }
     }
     local_718 = (longlong **)local_6e8;
-    FUN_180087850(local_6e8);
+    mesh_end_static_edit_operation(local_6e8);
     if (local_6d0 != (longlong *)0x0) {
       (**(code **)(*local_6d0 + 0x38))();
     }
@@ -3561,14 +3561,14 @@ LAB_1803e3788:
       (**(code **)(*local_6f8 + 0x38))();
     }
     uVar16 = crash_write_dump(DAT_180d9d9a8,0x140,0x10,3);
-    plVar18 = (longlong *)FUN_18016d9e0(uVar16);
+    plVar18 = (longlong *)physics_shape_ctor(uVar16);
     local_2c8 = plVar18;
     if (plVar18 != (longlong *)0x0) {
       (**(code **)(*plVar18 + 0x28))(plVar18);
     }
     _Dst = (void *)crash_write_dump(DAT_180d9d9a8,0x130,8,6);
     memset(_Dst,0,0x130);
-    lVar14 = FUN_18016e150(_Dst);
+    lVar14 = cooked_shape_init(_Dst);
     plVar18[0x17] = lVar14;
     local_358 = (undefined8 *)0x0;
     uStack_350 = 0;
@@ -3588,22 +3588,22 @@ LAB_1803e3788:
     uStack_2e0 = 0;
     local_2d8 = 6;
     local_338 = *(undefined8 *)(DAT_180d95e88 + 0x28);
-    FUN_18007cb00(plVar12,&local_358);
+    mesh_collect_geometry(plVar12,&local_358);
     lVar14 = local_2e8 - (longlong)local_2f0 >> 0x3f;
     if ((local_2e8 - (longlong)local_2f0) / 0x18 + lVar14 != lVar14) {
-      FUN_18005b6c0(&local_358,1);
+      vector_resize_zero_8byte(&local_358,1);
       *local_358 = *(undefined8 *)(DAT_180d95e88 + 0x20);
-      FUN_1801e42b0(plVar18[0x17] + 0x40,&local_358);
+      vector_push_back_0x88(plVar18[0x17] + 0x40,&local_358);
       FUN_180348b40(*(undefined8 *)(param_1 + 0x18),plVar18,0,0);
     }
-    FUN_180170020(&local_358);
+    composite_record_destroy(&local_358);
     (**(code **)(*plVar18 + 0x38))(plVar18);
     (**(code **)(*plVar12 + 0x38))(plVar12);
     (**(code **)(*plVar17 + 0x38))(plVar17);
     pFVar20 = local_4b0;
   }
   while (pFVar20 != (FILE *)0x0) {
-    FUN_18004d9e0(local_4c0,pFVar20->_ptr);
+    physx_callback_node_destroy_recursive(local_4c0,pFVar20->_ptr);
     pFVar27 = *(FILE **)&pFVar20->_cnt;
     FUN_18074b280(pFVar20);
     pFVar20 = pFVar27;

@@ -5705,7 +5705,7 @@ LAB_18082d01e:
       }
     }
     if ((*(short *)((longlong)param_1 + 0x1fc) == -1) ||
-       (uVar3 = fmod_systemi_set_driver(param_1[1],param_1), (int)uVar3 == 0)) {
+       (uVar3 = fmod_systemi_set_driver_180866460(param_1[1],param_1), (int)uVar3 == 0)) {
       plVar6 = param_1 + 0x38;
       *(longlong *)param_1[0x39] = *plVar6;
       *(longlong *)(*plVar6 + 8) = param_1[0x39];

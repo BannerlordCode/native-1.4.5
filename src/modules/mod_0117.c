@@ -9679,7 +9679,7 @@ void FUN_1809db810(undefined8 param_1,undefined8 param_2,undefined8 param_3,unde
   local_res10 = param_2;
   local_res18 = param_3;
   local_res20 = param_4;
-  puVar1 = (undefined8 *)FUN_18004dfb0();
+  puVar1 = (undefined8 *)get_stdio_options_ptr();
   __stdio_common_vsprintf_s(*puVar1,&DAT_180d755e0,0x8000,param_1,0,&local_res10);
   return;
 }
@@ -9725,7 +9725,7 @@ void ngx_util_logva(void)
   local_30 = DAT_180cfa388 ^ (ulonglong)auStackY_a8;
   if (((DAT_180d755c0 != (FILE *)0x0) || (DAT_180d755d8 != (code *)0x0)) || (DAT_180d755cd != '\0'))
   {
-    puVar4 = (undefined8 *)FUN_18004dfb0();
+    puVar4 = (undefined8 *)get_stdio_options_ptr();
     __stdio_common_vsprintf_s(*puVar4,&DAT_180d7d5e0,0x8000,in_R9);
     local_60 = _time64((__time64_t *)0x0);
     eVar3 = _localtime64_s(&local_58,&local_60);
@@ -9799,7 +9799,7 @@ void FUN_1809dbab0(undefined8 param_1,undefined8 param_2,undefined8 param_3,unde
   
   local_res18 = param_3;
   local_res20 = param_4;
-  puVar1 = (undefined8 *)FUN_18004dfb0();
+  puVar1 = (undefined8 *)get_stdio_options_ptr();
   __stdio_common_vfprintf_s(*puVar1,param_1,param_2,0,&local_res18);
   return;
 }
@@ -9817,7 +9817,7 @@ int FUN_1809dbb00(undefined8 param_1,undefined8 param_2,undefined8 param_3,undef
   undefined8 local_res20;
   
   local_res20 = param_4;
-  puVar2 = (undefined8 *)FUN_18004dfb0();
+  puVar2 = (undefined8 *)get_stdio_options_ptr();
   iVar1 = __stdio_common_vswprintf_s(*puVar2,param_1,param_2,param_3,0,&local_res20);
   if (iVar1 < 0) {
     iVar1 = -1;
@@ -9838,7 +9838,7 @@ int FUN_1809dbb60(undefined8 param_1,undefined8 param_2,undefined8 param_3,undef
   undefined8 local_res20;
   
   local_res20 = param_4;
-  puVar2 = (undefined8 *)FUN_18004dfb0();
+  puVar2 = (undefined8 *)get_stdio_options_ptr();
   iVar1 = __stdio_common_vsprintf_s(*puVar2,param_1,param_2,param_3,0,&local_res20);
   if (iVar1 < 0) {
     iVar1 = -1;
@@ -12438,7 +12438,7 @@ void FUN_1809dd6c4(void)
 {
   ulonglong *puVar1;
   
-  puVar1 = (ulonglong *)FUN_18004dfb0();
+  puVar1 = (ulonglong *)get_stdio_options_ptr();
   *puVar1 = *puVar1 | 4;
   puVar1 = (ulonglong *)FUN_18012f160();
   *puVar1 = *puVar1 | 2;

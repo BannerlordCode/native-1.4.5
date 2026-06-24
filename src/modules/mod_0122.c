@@ -1,407 +1,425 @@
-/* Module 122: address range 0x1809e4d90 .. 0x1809e64c0 */
-/* 250 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
+/*
+ * Module: mod_0122
+ * Purpose: C++ exception unwinding helper thunks registered in the SEH/xdata
+ *          unwind table. Each function destroys one specific object or member
+ *          when an exception propagates through its registering scope.
+ * Context: Part of TaleWorlds.Native.dll reverse-engineered via Ghidra 12.1.2.
+ *          These are __CxxFrameHandler-based unwind helpers where param_2 is
+ *          the frame pointer; each thunk reads a field from the frame and
+ *          invokes the matching destructor, release, free, or clear routine.
+ *          Callees cover refcounted_release, rgl_string_base_dtor,
+ *          config_field_destructor, hashtable_destroy, varstring_array6_dtor,
+ *          mutex/condvar teardown, PhysX callback cleanup, anim memory manager,
+ *          option-file field destructors, and several internal FUN_ helpers
+ *          whose names Ghidra could not recover.
+ *          Also contains Catch_* helpers that perform cleanup then re-throw
+ *          via _CxxThrowException.
+ * Notes: Functions are listed in ascending address order. Naming convention:
+ *        unwind_<action>_<type>_<offset> where offset identifies the frame
+ *        field (param_2 offset, and member sub-offset when indirect).
+ */
 #include "../TaleWorlds.Native.h"
 
-/* Unwind@1809e4d90 @ 0x1809e4d90 */
+/* Destroy varstring array6 sub-object at *(frame+0x80)+0x560 during stack unwinding. */
 
-void Unwind_1809e4d90(undefined8 param_1,longlong param_2)
+void unwind_dtor_varstrarr6_80_560(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800600b0(*(longlong *)(param_2 + 0x80) + 0x560);
+  varstring_array6_dtor(*(longlong *)(param_2 + 0x80) + 0x560);
   return;
 }
 
 
 
 
-/* Unwind@1809e4db0 @ 0x1809e4db0 */
+/* Destroy varstring array6 sub-object at *(frame+0x80)+0x620 during stack unwinding. */
 
-void Unwind_1809e4db0(undefined8 param_1,longlong param_2)
+void unwind_dtor_varstrarr6_80_620(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800600b0(*(longlong *)(param_2 + 0x80) + 0x620);
+  varstring_array6_dtor(*(longlong *)(param_2 + 0x80) + 0x620);
   return;
 }
 
 
 
 
-/* Unwind@1809e4dd0 @ 0x1809e4dd0 */
+/* Destroy varstring array6 sub-object at *(frame+0x80)+0x6e0 during stack unwinding. */
 
-void Unwind_1809e4dd0(undefined8 param_1,longlong param_2)
+void unwind_dtor_varstrarr6_80_6e0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800600b0(*(longlong *)(param_2 + 0x80) + 0x6e0);
+  varstring_array6_dtor(*(longlong *)(param_2 + 0x80) + 0x6e0);
   return;
 }
 
 
 
 
-/* Unwind@1809e4df0 @ 0x1809e4df0 */
+/* Destroy varstring array6 sub-object at *(frame+0x80)+0x7a0 during stack unwinding. */
 
-void Unwind_1809e4df0(undefined8 param_1,longlong param_2)
+void unwind_dtor_varstrarr6_80_7a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800600b0(*(longlong *)(param_2 + 0x80) + 0x7a0);
+  varstring_array6_dtor(*(longlong *)(param_2 + 0x80) + 0x7a0);
   return;
 }
 
 
 
 
-/* Unwind@1809e4e10 @ 0x1809e4e10 */
+/* Destroy varstring array6 sub-object at *(frame+0x80)+0x860 during stack unwinding. */
 
-void Unwind_1809e4e10(undefined8 param_1,longlong param_2)
+void unwind_dtor_varstrarr6_80_860(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800600b0(*(longlong *)(param_2 + 0x80) + 0x860);
+  varstring_array6_dtor(*(longlong *)(param_2 + 0x80) + 0x860);
   return;
 }
 
 
 
 
-/* Unwind@1809e4e30 @ 0x1809e4e30 */
+/* Destroy varstring array6 sub-object at *(frame+0x80)+0x920 during stack unwinding. */
 
-void Unwind_1809e4e30(undefined8 param_1,longlong param_2)
+void unwind_dtor_varstrarr6_80_920(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800600b0(*(longlong *)(param_2 + 0x80) + 0x920);
+  varstring_array6_dtor(*(longlong *)(param_2 + 0x80) + 0x920);
   return;
 }
 
 
 
 
-/* Unwind@1809e4e50 @ 0x1809e4e50 */
+/* Destroy varstring array6 sub-object at *(frame+0x80)+0x9e0 during stack unwinding. */
 
-void Unwind_1809e4e50(undefined8 param_1,longlong param_2)
+void unwind_dtor_varstrarr6_80_9e0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800600b0(*(longlong *)(param_2 + 0x80) + 0x9e0);
+  varstring_array6_dtor(*(longlong *)(param_2 + 0x80) + 0x9e0);
   return;
 }
 
 
 
 
-/* Unwind@1809e4e70 @ 0x1809e4e70 */
+/* Destroy varstring array6 sub-object at *(frame+0x80)+0xaa0 during stack unwinding. */
 
-void Unwind_1809e4e70(undefined8 param_1,longlong param_2)
+void unwind_dtor_varstrarr6_80_aa0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800600b0(*(longlong *)(param_2 + 0x80) + 0xaa0);
+  varstring_array6_dtor(*(longlong *)(param_2 + 0x80) + 0xaa0);
   return;
 }
 
 
 
 
-/* Unwind@1809e4e90 @ 0x1809e4e90 */
+/* Destroy varstring array6 sub-object at *(frame+0x80)+0xb60 during stack unwinding. */
 
-void Unwind_1809e4e90(undefined8 param_1,longlong param_2)
+void unwind_dtor_varstrarr6_80_b60(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800600b0(*(longlong *)(param_2 + 0x80) + 0xb60);
+  varstring_array6_dtor(*(longlong *)(param_2 + 0x80) + 0xb60);
   return;
 }
 
 
 
 
-/* Unwind@1809e4eb0 @ 0x1809e4eb0 */
+/* Destroy varstring array6 sub-object at *(frame+0x80)+0xc20 during stack unwinding. */
 
-void Unwind_1809e4eb0(undefined8 param_1,longlong param_2)
+void unwind_dtor_varstrarr6_80_c20(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800600b0(*(longlong *)(param_2 + 0x80) + 0xc20);
+  varstring_array6_dtor(*(longlong *)(param_2 + 0x80) + 0xc20);
   return;
 }
 
 
 
 
-/* Unwind@1809e4ed0 @ 0x1809e4ed0 */
+/* Destroy config field sub-object at *(frame+0x80)+0xce0 during stack unwinding. */
 
-void Unwind_1809e4ed0(undefined8 param_1,longlong param_2)
+void unwind_dtor_cfgfld_80_ce0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0xce0);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0xce0);
   return;
 }
 
 
 
 
-/* Unwind@1809e4ef0 @ 0x1809e4ef0 */
+/* Destroy config field sub-object at *(frame+0x80)+0xd50 during stack unwinding. */
 
-void Unwind_1809e4ef0(undefined8 param_1,longlong param_2)
+void unwind_dtor_cfgfld_80_d50(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0xd50);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0xd50);
   return;
 }
 
 
 
 
-/* Unwind@1809e4f10 @ 0x1809e4f10 */
+/* Destroy config field sub-object at *(frame+0x80)+0xdc0 during stack unwinding. */
 
-void Unwind_1809e4f10(undefined8 param_1,longlong param_2)
+void unwind_dtor_cfgfld_80_dc0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0xdc0);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0xdc0);
   return;
 }
 
 
 
 
-/* Unwind@1809e4f30 @ 0x1809e4f30 */
+/* Destroy varstring array6 sub-object at *(frame+0x80)+0xe30 during stack unwinding. */
 
-void Unwind_1809e4f30(undefined8 param_1,longlong param_2)
+void unwind_dtor_varstrarr6_80_e30(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800600b0(*(longlong *)(param_2 + 0x80) + 0xe30);
+  varstring_array6_dtor(*(longlong *)(param_2 + 0x80) + 0xe30);
   return;
 }
 
 
 
 
-/* Unwind@1809e4f50 @ 0x1809e4f50 */
+/* Destroy varstring array6 sub-object at *(frame+0x80)+0xef0 during stack unwinding. */
 
-void Unwind_1809e4f50(undefined8 param_1,longlong param_2)
+void unwind_dtor_varstrarr6_80_ef0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800600b0(*(longlong *)(param_2 + 0x80) + 0xef0);
+  varstring_array6_dtor(*(longlong *)(param_2 + 0x80) + 0xef0);
   return;
 }
 
 
 
 
-/* Unwind@1809e4f70 @ 0x1809e4f70 */
+/* Destroy varstring array6 sub-object at *(frame+0x80)+0xfb0 during stack unwinding. */
 
-void Unwind_1809e4f70(undefined8 param_1,longlong param_2)
+void unwind_dtor_varstrarr6_80_fb0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800600b0(*(longlong *)(param_2 + 0x80) + 0xfb0);
+  varstring_array6_dtor(*(longlong *)(param_2 + 0x80) + 0xfb0);
   return;
 }
 
 
 
 
-/* Unwind@1809e4f90 @ 0x1809e4f90 */
+/* Destroy config field sub-object at *(frame+0x80)+0x1070 during stack unwinding. */
 
-void Unwind_1809e4f90(undefined8 param_1,longlong param_2)
+void unwind_dtor_cfgfld_80_1070(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1070);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1070);
   return;
 }
 
 
 
 
-/* Unwind@1809e4fb0 @ 0x1809e4fb0 */
+/* Destroy config field sub-object at *(frame+0x80)+0x10e0 during stack unwinding. */
 
-void Unwind_1809e4fb0(undefined8 param_1,longlong param_2)
+void unwind_dtor_cfgfld_80_10e0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x10e0);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x10e0);
   return;
 }
 
 
 
 
-/* Unwind@1809e4fd0 @ 0x1809e4fd0 */
+/* Destroy config field sub-object at *(frame+0x80)+0x1150 during stack unwinding. */
 
-void Unwind_1809e4fd0(undefined8 param_1,longlong param_2)
+void unwind_dtor_cfgfld_80_1150(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1150);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1150);
   return;
 }
 
 
 
 
-/* Unwind@1809e4ff0 @ 0x1809e4ff0 */
+/* Destroy config field sub-object at *(frame+0x80)+0x11c0 during stack unwinding. */
 
-void Unwind_1809e4ff0(undefined8 param_1,longlong param_2)
+void unwind_dtor_cfgfld_80_11c0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x11c0);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x11c0);
   return;
 }
 
 
 
 
-/* Unwind@1809e5010 @ 0x1809e5010 */
+/* Destroy config field sub-object at *(frame+0x80)+0x1230 during stack unwinding. */
 
-void Unwind_1809e5010(undefined8 param_1,longlong param_2)
+void unwind_dtor_cfgfld_80_1230(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1230);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1230);
   return;
 }
 
 
 
 
-/* Unwind@1809e5030 @ 0x1809e5030 */
+/* Destroy config field sub-object at *(frame+0x80)+0x12a0 during stack unwinding. */
 
-void Unwind_1809e5030(undefined8 param_1,longlong param_2)
+void unwind_dtor_cfgfld_80_12a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x12a0);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x12a0);
   return;
 }
 
 
 
 
-/* Unwind@1809e5050 @ 0x1809e5050 */
+/* Destroy config field sub-object at *(frame+0x80)+0x1310 during stack unwinding. */
 
-void Unwind_1809e5050(undefined8 param_1,longlong param_2)
+void unwind_dtor_cfgfld_80_1310(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1310);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1310);
   return;
 }
 
 
 
 
-/* Unwind@1809e5070 @ 0x1809e5070 */
+/* Delete all array elements at *(frame+0x80)+0x1380 during stack unwinding. */
 
-void Unwind_1809e5070(undefined8 param_1,longlong param_2)
+void unwind_delarr_80_1380(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062050(*(longlong *)(param_2 + 0x80) + 0x1380);
+  array_delete_all_thunk(*(longlong *)(param_2 + 0x80) + 0x1380);
   return;
 }
 
 
 
 
-/* Unwind@1809e5090 @ 0x1809e5090 */
+/* Delete all array elements at *(frame+0x80)+0x13a0 during stack unwinding. */
 
-void Unwind_1809e5090(undefined8 param_1,longlong param_2)
+void unwind_delarr_80_13a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062050(*(longlong *)(param_2 + 0x80) + 0x13a0);
+  array_delete_all_thunk(*(longlong *)(param_2 + 0x80) + 0x13a0);
   return;
 }
 
 
 
 
-/* Unwind@1809e50b0 @ 0x1809e50b0 */
+/* Delete all array elements and free at frame offset 0x88 during stack unwinding. */
 
-void Unwind_1809e50b0(undefined8 param_1,longlong param_2)
+void unwind_delarrfree_88(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062070(*(undefined8 *)(param_2 + 0x88));
+  array_delete_all_and_free(*(undefined8 *)(param_2 + 0x88));
   return;
 }
 
 
 
 
-/* Unwind@1809e50c0 @ 0x1809e50c0 */
+/* EH vector destructor iterator at frame offset 0x50 during stack unwinding. */
 
-void Unwind_1809e50c0(undefined8 param_1,longlong param_2)
+void unwind_ehvecdtor_50(undefined8 param_1,longlong param_2)
 
 {
-  _eh_vector_destructor_iterator_(*(void **)(param_2 + 0x50),0x20,0x400,FUN_180048600);
+  _eh_vector_destructor_iterator_(*(void **)(param_2 + 0x50),0x20,0x400,free_if_nonnull);
   return;
 }
 
 
 
 
-/* Unwind@1809e50f0 @ 0x1809e50f0 */
+/* EH vector destructor iterator at *(frame+0x50)+0x8000 during stack unwinding. */
 
-void Unwind_1809e50f0(undefined8 param_1,longlong param_2)
+void unwind_ehvecdtor_50_8000(undefined8 param_1,longlong param_2)
 
 {
   _eh_vector_destructor_iterator_
-            ((void *)(*(longlong *)(param_2 + 0x50) + 0x8000),0x20,0x400,FUN_180048600);
+            ((void *)(*(longlong *)(param_2 + 0x50) + 0x8000),0x20,0x400,free_if_nonnull);
   return;
 }
 
 
 
 
-/* Unwind@1809e5130 @ 0x1809e5130 */
+/* Free if non-null at *(frame+0x50)+0x10400 during stack unwinding. */
 
-void Unwind_1809e5130(undefined8 param_1,longlong param_2)
+void unwind_free_50_10400(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(longlong *)(param_2 + 0x50) + 0x10400);
+  free_if_nonnull(*(longlong *)(param_2 + 0x50) + 0x10400);
   return;
 }
 
 
 
 
-/* Unwind@1809e5150 @ 0x1809e5150 */
+/* Invoke config field deleter (variant b) at *(frame+0x40)+0x28 during stack unwinding. */
 
-void Unwind_1809e5150(undefined8 param_1,longlong param_2)
+void unwind_invoke_del_b_40_28(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(*(longlong *)(param_2 + 0x40) + 0x28);
+  config_field_invoke_deleter_b(*(longlong *)(param_2 + 0x40) + 0x28);
   return;
 }
 
 
 
 
-/* Unwind@1809e5160 @ 0x1809e5160 */
+/* Invoke config field deleter at frame offset 0x50 during stack unwinding. */
 
-void Unwind_1809e5160(undefined8 param_1,longlong param_2)
+void unwind_invoke_del_50(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2a0(*(undefined8 *)(param_2 + 0x50));
+  config_field_invoke_deleter(*(undefined8 *)(param_2 + 0x50));
   return;
 }
 
 
 
 
-/* Unwind@1809e5170 @ 0x1809e5170 */
+/* Invoke config field deleter (variant b) at frame offset 0x58 during stack unwinding. */
 
-void Unwind_1809e5170(undefined8 param_1,longlong param_2)
+void unwind_invoke_del_b_58(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(*(undefined8 *)(param_2 + 0x58));
+  config_field_invoke_deleter_b(*(undefined8 *)(param_2 + 0x58));
   return;
 }
 
 
 
 
-/* Unwind@1809e5180 @ 0x1809e5180 */
+/* Invoke config field deleter (variant b) at *(frame+0x50)+0x28 during stack unwinding. */
 
-void Unwind_1809e5180(undefined8 param_1,longlong param_2)
+void unwind_invoke_del_b_50_28(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(*(longlong *)(param_2 + 0x50) + 0x28);
+  config_field_invoke_deleter_b(*(longlong *)(param_2 + 0x50) + 0x28);
   return;
 }
 
 
 
 
-/* Unwind@1809e5190 @ 0x1809e5190 */
+/* Destroy sub-object at *(frame+0x40)+0x18 via FUN_180722f20 during stack unwinding. */
 
-void Unwind_1809e5190(undefined8 param_1,longlong param_2)
+void unwind_dtor_obj_40_18(undefined8 param_1,longlong param_2)
 
 {
   FUN_180722f20(*(longlong *)(param_2 + 0x40) + 0x18);
@@ -411,9 +429,9 @@ void Unwind_1809e5190(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e51a0 @ 0x1809e51a0 */
+/* Destroy sub-object at *(frame+0x60)+0x18 via FUN_180722f20 during stack unwinding. */
 
-void Unwind_1809e51a0(undefined8 param_1,longlong param_2)
+void unwind_dtor_obj_60_18(undefined8 param_1,longlong param_2)
 
 {
   FUN_180722f20(*(longlong *)(param_2 + 0x60) + 0x18);
@@ -423,93 +441,93 @@ void Unwind_1809e51a0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e51b0 @ 0x1809e51b0 */
+/* Invoke config field deleter (variant b) at *(frame+0x40)+0xc8 during stack unwinding. */
 
-void Unwind_1809e51b0(undefined8 param_1,longlong param_2)
+void unwind_invoke_del_b_40_c8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(*(longlong *)(param_2 + 0x40) + 200);
+  config_field_invoke_deleter_b(*(longlong *)(param_2 + 0x40) + 200);
   return;
 }
 
 
 
 
-/* Unwind@1809e51d0 @ 0x1809e51d0 */
+/* Invoke config field deleter (variant b) at frame offset 0x68 during stack unwinding. */
 
-void Unwind_1809e51d0(undefined8 param_1,longlong param_2)
+void unwind_invoke_del_b_68(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(*(undefined8 *)(param_2 + 0x68));
+  config_field_invoke_deleter_b(*(undefined8 *)(param_2 + 0x68));
   return;
 }
 
 
 
 
-/* Unwind@1809e51e0 @ 0x1809e51e0 */
+/* Invoke config field deleter (variant b) at *(frame+0x60)+0xc8 during stack unwinding. */
 
-void Unwind_1809e51e0(undefined8 param_1,longlong param_2)
+void unwind_invoke_del_b_60_c8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(*(longlong *)(param_2 + 0x60) + 200);
+  config_field_invoke_deleter_b(*(longlong *)(param_2 + 0x60) + 200);
   return;
 }
 
 
 
 
-/* Unwind@1809e5200 @ 0x1809e5200 */
+/* Invoke config field deleter at frame offset 0x70 during stack unwinding. */
 
-void Unwind_1809e5200(undefined8 param_1,longlong param_2)
+void unwind_invoke_del_70(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2a0(*(undefined8 *)(param_2 + 0x70));
+  config_field_invoke_deleter(*(undefined8 *)(param_2 + 0x70));
   return;
 }
 
 
 
 
-/* Unwind@1809e5210 @ 0x1809e5210 */
+/* Invoke config field deleter at frame offset 0x68 during stack unwinding. */
 
-void Unwind_1809e5210(undefined8 param_1,longlong param_2)
+void unwind_invoke_del_68(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2a0(*(undefined8 *)(param_2 + 0x68));
+  config_field_invoke_deleter(*(undefined8 *)(param_2 + 0x68));
   return;
 }
 
 
 
 
-/* Unwind@1809e5220 @ 0x1809e5220 */
+/* Destroy mutex and condvar at frame offset 0x70 during stack unwinding. */
 
-void Unwind_1809e5220(undefined8 param_1,longlong param_2)
+void unwind_destroy_mtxcv_70(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004baa0(param_2 + 0x70);
+  mutex_condvar_destroy(param_2 + 0x70);
   return;
 }
 
 
 
 
-/* Unwind@1809e5230 @ 0x1809e5230 */
+/* Invoke config field deleter (variant b) at frame offset 0x20 during stack unwinding. */
 
-void Unwind_1809e5230(undefined8 param_1,longlong param_2)
+void unwind_invoke_del_b_20(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(*(undefined8 *)(param_2 + 0x20));
+  config_field_invoke_deleter_b(*(undefined8 *)(param_2 + 0x20));
   return;
 }
 
 
 
 
-/* Unwind@1809e5240 @ 0x1809e5240 */
+/* Destroy object at frame offset 0x70 via FUN_18004ba40 during stack unwinding. */
 
-void Unwind_1809e5240(undefined8 param_1,longlong param_2)
+void unwind_dtor_fun_70_a(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004ba40(param_2 + 0x70);
@@ -519,9 +537,9 @@ void Unwind_1809e5240(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5250 @ 0x1809e5250 */
+/* Destroy object at frame offset 0xb8 via FUN_18004ba80 during stack unwinding. */
 
-void Unwind_1809e5250(undefined8 param_1,longlong param_2)
+void unwind_dtor_fun_b8(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004ba80(param_2 + 0xb8);
@@ -531,33 +549,33 @@ void Unwind_1809e5250(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5260 @ 0x1809e5260 */
+/* Destroy condvar stored at frame offset 0x20 during stack unwinding. */
 
-void Unwind_1809e5260(undefined8 param_1,longlong param_2)
+void unwind_destroy_cv_20(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004ba20(*(undefined8 *)(param_2 + 0x20));
+  condvar_destroy(*(undefined8 *)(param_2 + 0x20));
   return;
 }
 
 
 
 
-/* Unwind@1809e5270 @ 0x1809e5270 */
+/* Destroy mutex stored at frame offset 0x20 during stack unwinding. */
 
-void Unwind_1809e5270(undefined8 param_1,longlong param_2)
+void unwind_destroy_mtx_20(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004ba60(*(undefined8 *)(param_2 + 0x20));
+  mutex_destroy(*(undefined8 *)(param_2 + 0x20));
   return;
 }
 
 
 
 
-/* Unwind@1809e5280 @ 0x1809e5280 */
+/* Destroy object at frame offset 0x20 via FUN_18004c4b0 during stack unwinding. */
 
-void Unwind_1809e5280(undefined8 param_1,longlong param_2)
+void unwind_dtor_fun2_20(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004c4b0(*(undefined8 *)(param_2 + 0x20));
@@ -567,21 +585,21 @@ void Unwind_1809e5280(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5290 @ 0x1809e5290 */
+/* Invoke config field deleter at frame offset 0x20 during stack unwinding. */
 
-void Unwind_1809e5290(undefined8 param_1,longlong param_2)
+void unwind_invoke_del_20(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2a0(*(undefined8 *)(param_2 + 0x20));
+  config_field_invoke_deleter(*(undefined8 *)(param_2 + 0x20));
   return;
 }
 
 
 
 
-/* Unwind@1809e52a0 @ 0x1809e52a0 */
+/* Destroy sub-object at *(frame+0x80)+0x8 via FUN_180722f20 during stack unwinding. */
 
-void Unwind_1809e52a0(undefined8 param_1,longlong param_2)
+void unwind_dtor_obj_80_8(undefined8 param_1,longlong param_2)
 
 {
   FUN_180722f20(*(longlong *)(param_2 + 0x80) + 8);
@@ -591,45 +609,45 @@ void Unwind_1809e52a0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e52b0 @ 0x1809e52b0 */
+/* Set string base vtable at frame offset 0x60 during stack unwinding. */
 
-void Unwind_1809e52b0(undefined8 param_1,longlong param_2)
+void unwind_setvtab_str_60(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(*(undefined8 *)(param_2 + 0x60));
+  string_base_set_vtable(*(undefined8 *)(param_2 + 0x60));
   return;
 }
 
 
 
 
-/* Unwind@1809e52c0 @ 0x1809e52c0 */
+/* Set string base vtable at frame offset 0x88 during stack unwinding. */
 
-void Unwind_1809e52c0(undefined8 param_1,longlong param_2)
+void unwind_setvtab_str_88(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(*(undefined8 *)(param_2 + 0x88));
+  string_base_set_vtable(*(undefined8 *)(param_2 + 0x88));
   return;
 }
 
 
 
 
-/* Unwind@1809e52d0 @ 0x1809e52d0 */
+/* Destroy var string pair at *(frame+0x60)+0x20 during stack unwinding. */
 
-void Unwind_1809e52d0(undefined8 param_1,longlong param_2)
+void unwind_destroy_strpair_60_20(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005dd10(*(longlong *)(param_2 + 0x60) + 0x20);
+  var_string_pair_destroy(*(longlong *)(param_2 + 0x60) + 0x20);
   return;
 }
 
 
 
 
-/* Unwind@1809e52e0 @ 0x1809e52e0 */
+/* Destroy sub-object at *(frame+0x60)+0x20 via FUN_180722f20 during stack unwinding. */
 
-void Unwind_1809e52e0(undefined8 param_1,longlong param_2)
+void unwind_dtor_obj_60_20(undefined8 param_1,longlong param_2)
 
 {
   FUN_180722f20(*(longlong *)(param_2 + 0x60) + 0x20);
@@ -639,14 +657,14 @@ void Unwind_1809e52e0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e52f0 @ 0x1809e52f0 */
+/* Conditionally destroy var string pair at frame offset 0x30 (bit 0 of 0x20 flag) during stack unwinding. */
 
-void Unwind_1809e52f0(undefined8 param_1,longlong param_2)
+void unwind_destroy_strpair_30_cond1(undefined8 param_1,longlong param_2)
 
 {
   if ((*(uint *)(param_2 + 0x20) & 1) != 0) {
     *(uint *)(param_2 + 0x20) = *(uint *)(param_2 + 0x20) & 0xfffffffe;
-    FUN_18005dd10(param_2 + 0x30);
+    var_string_pair_destroy(param_2 + 0x30);
   }
   return;
 }
@@ -654,9 +672,9 @@ void Unwind_1809e52f0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5320 @ 0x1809e5320 */
+/* Destroy object at frame offset 0x50 via FUN_180722f20 during stack unwinding. */
 
-void Unwind_1809e5320(undefined8 param_1,longlong param_2)
+void unwind_dtor_obj_50_direct(undefined8 param_1,longlong param_2)
 
 {
   FUN_180722f20(param_2 + 0x50);
@@ -666,9 +684,9 @@ void Unwind_1809e5320(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5330 @ 0x1809e5330 */
+/* Destroy sub-object at *(frame+0x40)+0x28 via FUN_180049f00 during stack unwinding. */
 
-void Unwind_1809e5330(undefined8 param_1,longlong param_2)
+void unwind_dtor_fun3_40_28(undefined8 param_1,longlong param_2)
 
 {
   FUN_180049f00(*(longlong *)(param_2 + 0x40) + 0x28);
@@ -678,33 +696,33 @@ void Unwind_1809e5330(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5340 @ 0x1809e5340 */
+/* Destroy rgl string base at frame offset 0x50 during stack unwinding. */
 
-void Unwind_1809e5340(undefined8 param_1,longlong param_2)
+void unwind_dtor_str_50(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180046510(*(undefined8 *)(param_2 + 0x50));
+  rgl_string_base_dtor(*(undefined8 *)(param_2 + 0x50));
   return;
 }
 
 
 
 
-/* Unwind@1809e5350 @ 0x1809e5350 */
+/* Set concurrent unwaitable task vtables at frame offset 0x20 during stack unwinding. */
 
-void Unwind_1809e5350(undefined8 param_1,longlong param_2)
+void unwind_setvtab_task_20(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800484f0(*(undefined8 *)(param_2 + 0x20));
+  concurrent_unwaitable_task_set_vtables(*(undefined8 *)(param_2 + 0x20));
   return;
 }
 
 
 
 
-/* Unwind@1809e5360 @ 0x1809e5360 */
+/* Destroy sub-object at *(frame+0x20)+0x28 via FUN_180049f00 during stack unwinding. */
 
-void Unwind_1809e5360(undefined8 param_1,longlong param_2)
+void unwind_dtor_fun3_20_28(undefined8 param_1,longlong param_2)
 
 {
   FUN_180049f00(*(longlong *)(param_2 + 0x20) + 0x28);
@@ -714,45 +732,45 @@ void Unwind_1809e5360(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5370 @ 0x1809e5370 */
+/* Destroy rgl string base at frame offset 0x28 during stack unwinding. */
 
-void Unwind_1809e5370(undefined8 param_1,longlong param_2)
+void unwind_dtor_str_28(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180046510(*(undefined8 *)(param_2 + 0x28));
+  rgl_string_base_dtor(*(undefined8 *)(param_2 + 0x28));
   return;
 }
 
 
 
 
-/* Unwind@1809e5380 @ 0x1809e5380 */
+/* Unlock mutex at frame offset 0x58 during stack unwinding. */
 
-void Unwind_1809e5380(undefined8 param_1,longlong param_2)
+void unwind_unlock_mtx_58(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048440(param_2 + 0x58);
+  mutex_unlock_checked(param_2 + 0x58);
   return;
 }
 
 
 
 
-/* Unwind@1809e5390 @ 0x1809e5390 */
+/* Unlock mutex at frame offset 0x50 during stack unwinding. */
 
-void Unwind_1809e5390(undefined8 param_1,longlong param_2)
+void unwind_unlock_mtx_50(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048440(param_2 + 0x50);
+  mutex_unlock_checked(param_2 + 0x50);
   return;
 }
 
 
 
 
-/* Unwind@1809e53a0 @ 0x1809e53a0 */
+/* Destroy sub-object at *(frame+0x48)+0x20 via FUN_180722f20 during stack unwinding. */
 
-void Unwind_1809e53a0(undefined8 param_1,longlong param_2)
+void unwind_dtor_obj_48_20_b(undefined8 param_1,longlong param_2)
 
 {
   FUN_180722f20(*(longlong *)(param_2 + 0x48) + 0x20);
@@ -762,9 +780,9 @@ void Unwind_1809e53a0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e53b0 @ 0x1809e53b0 */
+/* Destroy sub-object at *(frame+0x68)+0x20 via FUN_180722f20 during stack unwinding. */
 
-void Unwind_1809e53b0(undefined8 param_1,longlong param_2)
+void unwind_dtor_obj_68_20(undefined8 param_1,longlong param_2)
 
 {
   FUN_180722f20(*(longlong *)(param_2 + 0x68) + 0x20);
@@ -774,309 +792,309 @@ void Unwind_1809e53b0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e53c0 @ 0x1809e53c0 */
+/* Delete all array elements and free at frame offset 0x50 during stack unwinding. */
 
-void Unwind_1809e53c0(undefined8 param_1,longlong param_2)
+void unwind_delarrfree_50(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062070(*(undefined8 *)(param_2 + 0x50));
+  array_delete_all_and_free(*(undefined8 *)(param_2 + 0x50));
   return;
 }
 
 
 
 
-/* Unwind@1809e53d0 @ 0x1809e53d0 */
+/* Free if non-null at *(frame+0x40)+0x8 during stack unwinding. */
 
-void Unwind_1809e53d0(undefined8 param_1,longlong param_2)
+void unwind_free_40_8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(longlong *)(param_2 + 0x40) + 8);
+  free_if_nonnull(*(longlong *)(param_2 + 0x40) + 8);
   return;
 }
 
 
 
 
-/* Unwind@1809e53e0 @ 0x1809e53e0 */
+/* Free if non-null at *(frame+0x40)+0x28 during stack unwinding. */
 
-void Unwind_1809e53e0(undefined8 param_1,longlong param_2)
+void unwind_free_40_28(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(longlong *)(param_2 + 0x40) + 0x28);
+  free_if_nonnull(*(longlong *)(param_2 + 0x40) + 0x28);
   return;
 }
 
 
 
 
-/* Unwind@1809e53f0 @ 0x1809e53f0 */
+/* Free if non-null at *(frame+0x40)+0x48 during stack unwinding. */
 
-void Unwind_1809e53f0(undefined8 param_1,longlong param_2)
+void unwind_free_40_48(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(longlong *)(param_2 + 0x40) + 0x48);
+  free_if_nonnull(*(longlong *)(param_2 + 0x40) + 0x48);
   return;
 }
 
 
 
 
-/* Unwind@1809e5400 @ 0x1809e5400 */
+/* Free if non-null at *(frame+0x40)+0x68 during stack unwinding. */
 
-void Unwind_1809e5400(undefined8 param_1,longlong param_2)
+void unwind_free_40_68(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(longlong *)(param_2 + 0x40) + 0x68);
+  free_if_nonnull(*(longlong *)(param_2 + 0x40) + 0x68);
   return;
 }
 
 
 
 
-/* Unwind@1809e5410 @ 0x1809e5410 */
+/* Close handle field at *(frame+0x40)+0x90 during stack unwinding. */
 
-void Unwind_1809e5410(undefined8 param_1,longlong param_2)
+void unwind_close_hnd_40_90(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062290(*(longlong *)(param_2 + 0x40) + 0x90);
+  close_handle_field(*(longlong *)(param_2 + 0x40) + 0x90);
   return;
 }
 
 
 
 
-/* Unwind@1809e5430 @ 0x1809e5430 */
+/* Close handle field at *(frame+0x40)+0x98 during stack unwinding. */
 
-void Unwind_1809e5430(undefined8 param_1,longlong param_2)
+void unwind_close_hnd_40_98(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062290(*(longlong *)(param_2 + 0x40) + 0x98);
+  close_handle_field(*(longlong *)(param_2 + 0x40) + 0x98);
   return;
 }
 
 
 
 
-/* Unwind@1809e5450 @ 0x1809e5450 */
+/* Close handle field at *(frame+0x40)+0xa0 during stack unwinding. */
 
-void Unwind_1809e5450(undefined8 param_1,longlong param_2)
+void unwind_close_hnd_40_a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062290(*(longlong *)(param_2 + 0x40) + 0xa0);
+  close_handle_field(*(longlong *)(param_2 + 0x40) + 0xa0);
   return;
 }
 
 
 
 
-/* Unwind@1809e5470 @ 0x1809e5470 */
+/* Destroy anim memory manager at *(frame+0x40)+0xa8 during stack unwinding. */
 
-void Unwind_1809e5470(undefined8 param_1,longlong param_2)
+void unwind_destroy_anim_40_a8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005e650(*(longlong *)(param_2 + 0x40) + 0xa8);
+  anim_memory_manager_destroy(*(longlong *)(param_2 + 0x40) + 0xa8);
   return;
 }
 
 
 
 
-/* Unwind@1809e5490 @ 0x1809e5490 */
+/* Destroy anim memory manager at *(frame+0x40)+0x310 during stack unwinding. */
 
-void Unwind_1809e5490(undefined8 param_1,longlong param_2)
+void unwind_destroy_anim_40_310(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005e650(*(longlong *)(param_2 + 0x40) + 0x310);
+  anim_memory_manager_destroy(*(longlong *)(param_2 + 0x40) + 0x310);
   return;
 }
 
 
 
 
-/* Unwind@1809e54b0 @ 0x1809e54b0 */
+/* Destroy anim memory manager at *(frame+0x40)+0x578 during stack unwinding. */
 
-void Unwind_1809e54b0(undefined8 param_1,longlong param_2)
+void unwind_destroy_anim_40_578(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005e650(*(longlong *)(param_2 + 0x40) + 0x578);
+  anim_memory_manager_destroy(*(longlong *)(param_2 + 0x40) + 0x578);
   return;
 }
 
 
 
 
-/* Unwind@1809e54d0 @ 0x1809e54d0 */
+/* Destroy anim memory manager at *(frame+0x40)+0x7e0 during stack unwinding. */
 
-void Unwind_1809e54d0(undefined8 param_1,longlong param_2)
+void unwind_destroy_anim_40_7e0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005e650(*(longlong *)(param_2 + 0x40) + 0x7e0);
+  anim_memory_manager_destroy(*(longlong *)(param_2 + 0x40) + 0x7e0);
   return;
 }
 
 
 
 
-/* Unwind@1809e54f0 @ 0x1809e54f0 */
+/* Close handle at frame offset 0x48 during stack unwinding. */
 
-void Unwind_1809e54f0(undefined8 param_1,longlong param_2)
+void unwind_close_hnd_48(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180066020(*(undefined8 *)(param_2 + 0x48));
+  handle_close(*(undefined8 *)(param_2 + 0x48));
   return;
 }
 
 
 
 
-/* Unwind@1809e5500 @ 0x1809e5500 */
+/* Close handle at frame offset 0x40 during stack unwinding. */
 
-void Unwind_1809e5500(undefined8 param_1,longlong param_2)
+void unwind_close_hnd_40_direct(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180066020(*(undefined8 *)(param_2 + 0x40));
+  handle_close(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
 
 
 
-/* Unwind@1809e5510 @ 0x1809e5510 */
+/* Free if non-null at *(frame+0x70)+0x8 during stack unwinding. */
 
-void Unwind_1809e5510(undefined8 param_1,longlong param_2)
+void unwind_free_70_8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(longlong *)(param_2 + 0x70) + 8);
+  free_if_nonnull(*(longlong *)(param_2 + 0x70) + 8);
   return;
 }
 
 
 
 
-/* Unwind@1809e5520 @ 0x1809e5520 */
+/* Free if non-null at *(frame+0x70)+0x28 during stack unwinding. */
 
-void Unwind_1809e5520(undefined8 param_1,longlong param_2)
+void unwind_free_70_28(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(longlong *)(param_2 + 0x70) + 0x28);
+  free_if_nonnull(*(longlong *)(param_2 + 0x70) + 0x28);
   return;
 }
 
 
 
 
-/* Unwind@1809e5530 @ 0x1809e5530 */
+/* Free if non-null at *(frame+0x70)+0x48 during stack unwinding. */
 
-void Unwind_1809e5530(undefined8 param_1,longlong param_2)
+void unwind_free_70_48(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(longlong *)(param_2 + 0x70) + 0x48);
+  free_if_nonnull(*(longlong *)(param_2 + 0x70) + 0x48);
   return;
 }
 
 
 
 
-/* Unwind@1809e5540 @ 0x1809e5540 */
+/* Close handle field at *(frame+0x70)+0x90 during stack unwinding. */
 
-void Unwind_1809e5540(undefined8 param_1,longlong param_2)
+void unwind_close_hnd_70_90(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062290(*(longlong *)(param_2 + 0x70) + 0x90);
+  close_handle_field(*(longlong *)(param_2 + 0x70) + 0x90);
   return;
 }
 
 
 
 
-/* Unwind@1809e5560 @ 0x1809e5560 */
+/* Close handle field at *(frame+0x70)+0x98 during stack unwinding. */
 
-void Unwind_1809e5560(undefined8 param_1,longlong param_2)
+void unwind_close_hnd_70_98(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062290(*(longlong *)(param_2 + 0x70) + 0x98);
+  close_handle_field(*(longlong *)(param_2 + 0x70) + 0x98);
   return;
 }
 
 
 
 
-/* Unwind@1809e5580 @ 0x1809e5580 */
+/* Close handle field at *(frame+0x70)+0xa0 during stack unwinding. */
 
-void Unwind_1809e5580(undefined8 param_1,longlong param_2)
+void unwind_close_hnd_70_a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062290(*(longlong *)(param_2 + 0x70) + 0xa0);
+  close_handle_field(*(longlong *)(param_2 + 0x70) + 0xa0);
   return;
 }
 
 
 
 
-/* Unwind@1809e55a0 @ 0x1809e55a0 */
+/* Destroy anim memory manager at *(frame+0x70)+0xa8 during stack unwinding. */
 
-void Unwind_1809e55a0(undefined8 param_1,longlong param_2)
+void unwind_destroy_anim_70_a8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005e650(*(longlong *)(param_2 + 0x70) + 0xa8);
+  anim_memory_manager_destroy(*(longlong *)(param_2 + 0x70) + 0xa8);
   return;
 }
 
 
 
 
-/* Unwind@1809e55c0 @ 0x1809e55c0 */
+/* Destroy anim memory manager at *(frame+0x70)+0x310 during stack unwinding. */
 
-void Unwind_1809e55c0(undefined8 param_1,longlong param_2)
+void unwind_destroy_anim_70_310(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005e650(*(longlong *)(param_2 + 0x70) + 0x310);
+  anim_memory_manager_destroy(*(longlong *)(param_2 + 0x70) + 0x310);
   return;
 }
 
 
 
 
-/* Unwind@1809e55e0 @ 0x1809e55e0 */
+/* Destroy anim memory manager at *(frame+0x70)+0x578 during stack unwinding. */
 
-void Unwind_1809e55e0(undefined8 param_1,longlong param_2)
+void unwind_destroy_anim_70_578(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005e650(*(longlong *)(param_2 + 0x70) + 0x578);
+  anim_memory_manager_destroy(*(longlong *)(param_2 + 0x70) + 0x578);
   return;
 }
 
 
 
 
-/* Unwind@1809e5600 @ 0x1809e5600 */
+/* Destroy anim memory manager at *(frame+0x70)+0x7e0 during stack unwinding. */
 
-void Unwind_1809e5600(undefined8 param_1,longlong param_2)
+void unwind_destroy_anim_70_7e0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005e650(*(longlong *)(param_2 + 0x70) + 0x7e0);
+  anim_memory_manager_destroy(*(longlong *)(param_2 + 0x70) + 0x7e0);
   return;
 }
 
 
 
 
-/* Unwind@1809e5620 @ 0x1809e5620 */
+/* Close handle at frame offset 0x78 during stack unwinding. */
 
-void Unwind_1809e5620(undefined8 param_1,longlong param_2)
+void unwind_close_hnd_78(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180066020(*(undefined8 *)(param_2 + 0x78));
+  handle_close(*(undefined8 *)(param_2 + 0x78));
   return;
 }
 
 
 
 
-/* Unwind@1809e5630 @ 0x1809e5630 */
+/* Destroy object at frame offset 0x70 via FUN_18004acd0 during stack unwinding. */
 
-void Unwind_1809e5630(undefined8 param_1,longlong param_2)
+void unwind_dtor_fun4_70(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004acd0(*(undefined8 *)(param_2 + 0x70));
@@ -1086,21 +1104,21 @@ void Unwind_1809e5630(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5640 @ 0x1809e5640 */
+/* Free engine allocator at frame offset 0x70 during stack unwinding. */
 
-void Unwind_1809e5640(undefined8 param_1,longlong param_2)
+void unwind_free_eng_70(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(*(undefined8 *)(param_2 + 0x70));
+  engine_allocator_free(*(undefined8 *)(param_2 + 0x70));
   return;
 }
 
 
 
 
-/* Unwind@1809e5650 @ 0x1809e5650 */
+/* Destroy sub-object at frame offset 0xc0 via FUN_180049f00 during stack unwinding. */
 
-void Unwind_1809e5650(undefined8 param_1,longlong param_2)
+void unwind_dtor_fun3_c0(undefined8 param_1,longlong param_2)
 
 {
   FUN_180049f00(param_2 + 0xc0);
@@ -1110,45 +1128,45 @@ void Unwind_1809e5650(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5660 @ 0x1809e5660 */
+/* Destroy rgl string base at frame offset 0x68 during stack unwinding. */
 
-void Unwind_1809e5660(undefined8 param_1,longlong param_2)
+void unwind_dtor_str_68_direct(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180046510(param_2 + 0x68);
+  rgl_string_base_dtor(param_2 + 0x68);
   return;
 }
 
 
 
 
-/* Unwind@1809e5670 @ 0x1809e5670 */
+/* Destroy rgl string base at frame offset 0x90 during stack unwinding. */
 
-void Unwind_1809e5670(undefined8 param_1,longlong param_2)
+void unwind_dtor_str_90_direct(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180046510(param_2 + 0x90);
+  rgl_string_base_dtor(param_2 + 0x90);
   return;
 }
 
 
 
 
-/* Unwind@1809e5680 @ 0x1809e5680 */
+/* Set string base vtable at frame offset 0x68 during stack unwinding. */
 
-void Unwind_1809e5680(undefined8 param_1,longlong param_2)
+void unwind_setvtab_str_68(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(param_2 + 0x68);
+  string_base_set_vtable(param_2 + 0x68);
   return;
 }
 
 
 
 
-/* Unwind@1809e5690 @ 0x1809e5690 */
+/* Destroy object at frame offset 0x180 via FUN_180242b60 during stack unwinding. */
 
-void Unwind_1809e5690(undefined8 param_1,longlong param_2)
+void unwind_dtor_fun5_180(undefined8 param_1,longlong param_2)
 
 {
   FUN_180242b60(*(undefined8 *)(param_2 + 0x180));
@@ -1158,9 +1176,9 @@ void Unwind_1809e5690(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e56a0 @ 0x1809e56a0 */
+/* Destroy object at frame offset 0x40 via FUN_180242b60 during stack unwinding. */
 
-void Unwind_1809e56a0(undefined8 param_1,longlong param_2)
+void unwind_dtor_fun5_40(undefined8 param_1,longlong param_2)
 
 {
   FUN_180242b60(*(undefined8 *)(param_2 + 0x40));
@@ -1170,45 +1188,45 @@ void Unwind_1809e56a0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e56b0 @ 0x1809e56b0 */
+/* Destroy rgl string base at frame offset 0xc0 during stack unwinding. */
 
-void Unwind_1809e56b0(undefined8 param_1,longlong param_2)
+void unwind_dtor_str_c0_direct(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180046510(param_2 + 0xc0);
+  rgl_string_base_dtor(param_2 + 0xc0);
   return;
 }
 
 
 
 
-/* Unwind@1809e56c0 @ 0x1809e56c0 */
+/* Release refcounted object at frame offset 0x58 during stack unwinding. */
 
-void Unwind_1809e56c0(undefined8 param_1,longlong param_2)
+void unwind_release_rc_58_direct(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(undefined8 *)(param_2 + 0x58));
+  refcounted_release(*(undefined8 *)(param_2 + 0x58));
   return;
 }
 
 
 
 
-/* Unwind@1809e56d0 @ 0x1809e56d0 */
+/* Release refcounted object at frame offset 0x60 during stack unwinding. */
 
-void Unwind_1809e56d0(undefined8 param_1,longlong param_2)
+void unwind_release_rc_60_direct(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(undefined8 *)(param_2 + 0x60));
+  refcounted_release(*(undefined8 *)(param_2 + 0x60));
   return;
 }
 
 
 
 
-/* Unwind@1809e56e0 @ 0x1809e56e0 */
+/* Destroy object at frame offset 0x50 via FUN_180242b60 during stack unwinding. */
 
-void Unwind_1809e56e0(undefined8 param_1,longlong param_2)
+void unwind_dtor_fun5_50(undefined8 param_1,longlong param_2)
 
 {
   FUN_180242b60(*(undefined8 *)(param_2 + 0x50));
@@ -1218,21 +1236,21 @@ void Unwind_1809e56e0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e56f0 @ 0x1809e56f0 */
+/* Destroy producer base at frame offset 0x40 during stack unwinding. */
 
-void Unwind_1809e56f0(undefined8 param_1,longlong param_2)
+void unwind_dtor_prod_40(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800653e0(*(undefined8 *)(param_2 + 0x40));
+  producer_base_destruct(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
 
 
 
-/* Catch@1809e5700 @ 0x1809e5700 */
+/* Catch handler: copy frame fields to object then re-throw exception via _CxxThrowException. */
 
-void Catch_1809e5700(undefined8 param_1,longlong param_2)
+void catch_copy_fields_rethrow(undefined8 param_1,longlong param_2)
 
 {
   longlong lVar1;
@@ -1252,14 +1270,14 @@ void Catch_1809e5700(undefined8 param_1,longlong param_2)
 
 
 
-/* Catch@1809e5740 @ 0x1809e5740 */
+/* Catch handler: rollback producer tail, release block pool, then re-throw. */
 
-void Catch_1809e5740(undefined8 param_1,longlong param_2)
+void catch_rollback_pool_rethrow(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180064100(*(undefined8 *)(param_2 + 0x50));
+  producer_tail_rollback(*(undefined8 *)(param_2 + 0x50));
   FUN_180065990(*(longlong *)(param_2 + 0x60) + 8,0);
-  FUN_1800659a0();
+  block_pool_release();
                     /* WARNING: Subroutine does not return */
   _CxxThrowException((void *)0x0,(ThrowInfo *)0x0);
 }
@@ -1267,9 +1285,9 @@ void Catch_1809e5740(undefined8 param_1,longlong param_2)
 
 
 
-/* Catch@1809e5780 @ 0x1809e5780 */
+/* Catch handler: release slot elements then re-throw exception via _CxxThrowException. */
 
-void Catch_1809e5780(undefined8 param_1,longlong param_2)
+void catch_release_slots_rethrow(undefined8 param_1,longlong param_2)
 
 {
   ulonglong uVar1;
@@ -1304,7 +1322,7 @@ void Catch_1809e5780(undefined8 param_1,longlong param_2)
     if (uVar5 != uVar7) {
       do {
         uVar5 = uVar5 + 1;
-        FUN_180065960();
+        release_slot_element();
       } while (uVar5 != uVar7);
       *(ulonglong *)(param_2 + 0x20) = uVar5;
     }
@@ -1318,9 +1336,9 @@ void Catch_1809e5780(undefined8 param_1,longlong param_2)
 
 
 
-/* Catch@1809e5850 @ 0x1809e5850 */
+/* Catch handler: release slot elements (variant b) then re-throw exception. */
 
-void Catch_1809e5850(undefined8 param_1,longlong param_2)
+void catch_release_slots_rethrow_b(undefined8 param_1,longlong param_2)
 
 {
   longlong lVar1;
@@ -1352,7 +1370,7 @@ void Catch_1809e5850(undefined8 param_1,longlong param_2)
     if (uVar4 != uVar7) {
       do {
         uVar5 = uVar4 + 1;
-        FUN_180065960(lVar6 + (ulonglong)((uint)uVar4 & 0x1f) * 8);
+        release_slot_element(lVar6 + (ulonglong)((uint)uVar4 & 0x1f) * 8);
         uVar4 = uVar5;
       } while (uVar5 != uVar7);
       *(ulonglong *)(param_2 + 0x20) = uVar5;
@@ -1379,7 +1397,7 @@ void Catch_1809e5850(undefined8 param_1,longlong param_2)
       uVar8 = *(ulonglong *)(param_2 + 0x20);
     }
   }
-  FUN_180064f30();
+  block_pool_release_chain();
   *(undefined8 *)(lVar1 + 0x40) = *(undefined8 *)(param_2 + 0xa8);
                     /* WARNING: Subroutine does not return */
   _CxxThrowException((void *)0x0,(ThrowInfo *)0x0);
@@ -1388,21 +1406,19 @@ void Catch_1809e5850(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e59a0 @ 0x1809e59a0 */
-
-void Unwind_1809e59a0(undefined8 param_1,longlong param_2)
+/* Destroy producer base at frame offset 0x50 during stack unwinding. */
+void unwind_dtor_prod_50(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800653e0(*(undefined8 *)(param_2 + 0x50));
+  producer_base_destruct(*(undefined8 *)(param_2 + 0x50));
   return;
 }
 
 
 
 
-/* Unwind@1809e59b0 @ 0x1809e59b0 */
-
-void Unwind_1809e59b0(undefined8 param_1,longlong param_2)
+/* Destroy object at frame offset 0x40 via FUN_180735230 during stack unwinding. */
+void unwind_dtor_fun6_40(undefined8 param_1,longlong param_2)
 
 {
   FUN_180735230(*(undefined8 *)(param_2 + 0x40));
@@ -1412,9 +1428,8 @@ void Unwind_1809e59b0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e59c0 @ 0x1809e59c0 */
-
-void Unwind_1809e59c0(undefined8 param_1,longlong param_2)
+/* Destroy object at frame offset 0x40 via FUN_1805d95d0 during stack unwinding. */
+void unwind_dtor_fun7_40(undefined8 param_1,longlong param_2)
 
 {
   FUN_1805d95d0(*(undefined8 *)(param_2 + 0x40));
@@ -1424,9 +1439,8 @@ void Unwind_1809e59c0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e59d0 @ 0x1809e59d0 */
-
-void Unwind_1809e59d0(undefined8 param_1,longlong param_2)
+/* Destroy object at frame offset 0x40 via FUN_1805e1320 during stack unwinding. */
+void unwind_dtor_fun8_40(undefined8 param_1,longlong param_2)
 
 {
   FUN_1805e1320(*(undefined8 *)(param_2 + 0x40));
@@ -1436,9 +1450,8 @@ void Unwind_1809e59d0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e59e0 @ 0x1809e59e0 */
-
-void Unwind_1809e59e0(undefined8 param_1,longlong param_2)
+/* Destroy sub-object at *(frame+0x40)+0x58 via FUN_18004ba80 during stack unwinding. */
+void unwind_dtor_fun_b_40_58(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004ba80(*(longlong *)(param_2 + 0x40) + 0x58);
@@ -1448,21 +1461,19 @@ void Unwind_1809e59e0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e59f0 @ 0x1809e59f0 */
-
-void Unwind_1809e59f0(undefined8 param_1,longlong param_2)
+/* Delete all array elements at frame offset 0x50 during stack unwinding. */
+void unwind_delarr_50_direct(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062050(param_2 + 0x50);
+  array_delete_all_thunk(param_2 + 0x50);
   return;
 }
 
 
 
 
-/* Unwind@1809e5a00 @ 0x1809e5a00 */
-
-void Unwind_1809e5a00(undefined8 param_1,longlong param_2)
+/* Conditionally destroy object at frame offset 0x30 (bit 0 of 0x20 flag) during stack unwinding. */
+void unwind_dtor_obj_30_cond1(undefined8 param_1,longlong param_2)
 
 {
   if ((*(uint *)(param_2 + 0x20) & 1) != 0) {
@@ -1475,9 +1486,8 @@ void Unwind_1809e5a00(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5a30 @ 0x1809e5a30 */
-
-void Unwind_1809e5a30(undefined8 param_1,longlong param_2)
+/* Conditionally destroy object at frame offset 0x70 (bit 1 of 0x20 flag) during stack unwinding. */
+void unwind_dtor_obj_70_cond2(undefined8 param_1,longlong param_2)
 
 {
   if ((*(uint *)(param_2 + 0x20) & 2) != 0) {
@@ -1490,57 +1500,52 @@ void Unwind_1809e5a30(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5a60 @ 0x1809e5a60 */
-
-void Unwind_1809e5a60(undefined8 param_1,longlong param_2)
+/* Delete all array elements and free at frame offset 0x50 during stack unwinding. */
+void unwind_delarrfree_50_b(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062070(param_2 + 0x50);
+  array_delete_all_and_free(param_2 + 0x50);
   return;
 }
 
 
 
 
-/* Unwind@1809e5a70 @ 0x1809e5a70 */
-
-void Unwind_1809e5a70(undefined8 param_1,longlong param_2)
+/* Free engine allocator at frame offset 0x50 during stack unwinding. */
+void unwind_free_eng_50(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(param_2 + 0x50);
+  engine_allocator_free(param_2 + 0x50);
   return;
 }
 
 
 
 
-/* Unwind@1809e5a80 @ 0x1809e5a80 */
-
-void Unwind_1809e5a80(undefined8 param_1,longlong param_2)
+/* Destroy rgl string base at frame offset 0x310 during stack unwinding. */
+void unwind_dtor_str_310(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180046510(param_2 + 0x310);
+  rgl_string_base_dtor(param_2 + 0x310);
   return;
 }
 
 
 
 
-/* Unwind@1809e5a90 @ 0x1809e5a90 */
-
-void Unwind_1809e5a90(undefined8 param_1,longlong param_2)
+/* Set string base vtable at frame offset 0x310 during stack unwinding. */
+void unwind_setvtab_str_310(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(param_2 + 0x310);
+  string_base_set_vtable(param_2 + 0x310);
   return;
 }
 
 
 
 
-/* Unwind@1809e5aa0 @ 0x1809e5aa0 */
-
-void Unwind_1809e5aa0(undefined8 param_1,longlong param_2)
+/* Destroy object at frame offset 0xc0 via FUN_180722f20 during stack unwinding. */
+void unwind_dtor_obj_c0_direct(undefined8 param_1,longlong param_2)
 
 {
   FUN_180722f20(param_2 + 0xc0);
@@ -1550,45 +1555,41 @@ void Unwind_1809e5aa0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5ab0 @ 0x1809e5ab0 */
-
-void Unwind_1809e5ab0(undefined8 param_1,longlong param_2)
+/* Destroy rgl string base at frame offset 0xe8 during stack unwinding. */
+void unwind_dtor_str_e8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180046510(param_2 + 0xe8);
+  rgl_string_base_dtor(param_2 + 0xe8);
   return;
 }
 
 
 
 
-/* Unwind@1809e5ac0 @ 0x1809e5ac0 */
-
-void Unwind_1809e5ac0(undefined8 param_1,longlong param_2)
+/* Release refcounted object at frame offset 0xb0 during stack unwinding. */
+void unwind_release_rc_b0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0xb0);
+  refcounted_release(param_2 + 0xb0);
   return;
 }
 
 
 
 
-/* Unwind@1809e5ad0 @ 0x1809e5ad0 */
-
-void Unwind_1809e5ad0(undefined8 param_1,longlong param_2)
+/* Release refcounted object at frame offset 0xa0 during stack unwinding. */
+void unwind_release_rc_a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(undefined8 *)(param_2 + 0xa0));
+  refcounted_release(*(undefined8 *)(param_2 + 0xa0));
   return;
 }
 
 
 
 
-/* Unwind@1809e5ae0 @ 0x1809e5ae0 */
-
-void Unwind_1809e5ae0(undefined8 param_1,longlong param_2)
+/* Conditionally destroy object at frame offset 0xc0 (bit 1 of 0x38 flag) during stack unwinding. */
+void unwind_dtor_obj_c0_cond2(undefined8 param_1,longlong param_2)
 
 {
   if ((*(uint *)(param_2 + 0x38) & 2) != 0) {
@@ -1601,26 +1602,24 @@ void Unwind_1809e5ae0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5b10 @ 0x1809e5b10 */
-
-void Unwind_1809e5b10(undefined8 param_1,longlong param_2)
+/* Release refcounted object at frame offset 0x58 during stack unwinding. */
+void unwind_release_rc_58_b(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0x58);
+  refcounted_release(param_2 + 0x58);
   return;
 }
 
 
 
 
-/* Unwind@1809e5b20 @ 0x1809e5b20 */
-
-void Unwind_1809e5b20(undefined8 param_1,longlong param_2)
+/* Conditionally destroy rgl string at frame offset 0x70 (bit 0 of 0x40 flag) during stack unwinding. */
+void unwind_dtor_str_70_cond1(undefined8 param_1,longlong param_2)
 
 {
   if ((*(uint *)(param_2 + 0x40) & 1) != 0) {
     *(uint *)(param_2 + 0x40) = *(uint *)(param_2 + 0x40) & 0xfffffffe;
-    FUN_180046510(param_2 + 0x70);
+    rgl_string_base_dtor(param_2 + 0x70);
   }
   return;
 }
@@ -1628,9 +1627,8 @@ void Unwind_1809e5b20(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5b50 @ 0x1809e5b50 */
-
-void Unwind_1809e5b50(undefined8 param_1,longlong param_2)
+/* Conditionally destroy object at frame offset 0x38 (bit 0 of 0x30 flag) during stack unwinding. */
+void unwind_dtor_obj_38_cond1(undefined8 param_1,longlong param_2)
 
 {
   if ((*(uint *)(param_2 + 0x30) & 1) != 0) {
@@ -1643,9 +1641,8 @@ void Unwind_1809e5b50(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5b80 @ 0x1809e5b80 */
-
-void Unwind_1809e5b80(undefined8 param_1,longlong param_2)
+/* Conditionally destroy object at frame offset 0x98 (bit 1 of 0x30 flag) during stack unwinding. */
+void unwind_dtor_obj_98_cond2(undefined8 param_1,longlong param_2)
 
 {
   if ((*(uint *)(param_2 + 0x30) & 2) != 0) {
@@ -1658,45 +1655,41 @@ void Unwind_1809e5b80(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5bb0 @ 0x1809e5bb0 */
-
-void Unwind_1809e5bb0(undefined8 param_1,longlong param_2)
+/* Delete all array elements at frame offset 0x90 during stack unwinding. */
+void unwind_delarr_90_direct(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062050(param_2 + 0x90);
+  array_delete_all_thunk(param_2 + 0x90);
   return;
 }
 
 
 
 
-/* Unwind@1809e5bc0 @ 0x1809e5bc0 */
-
-void Unwind_1809e5bc0(undefined8 param_1,longlong param_2)
+/* Delete all array elements and free at frame offset 0x90 during stack unwinding. */
+void unwind_delarrfree_90(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062070(param_2 + 0x90);
+  array_delete_all_and_free(param_2 + 0x90);
   return;
 }
 
 
 
 
-/* Unwind@1809e5bd0 @ 0x1809e5bd0 */
-
-void Unwind_1809e5bd0(undefined8 param_1,longlong param_2)
+/* Free engine allocator at frame offset 0x90 during stack unwinding. */
+void unwind_free_eng_90(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(param_2 + 0x90);
+  engine_allocator_free(param_2 + 0x90);
   return;
 }
 
 
 
 
-/* Unwind@1809e5be0 @ 0x1809e5be0 */
-
-void Unwind_1809e5be0(undefined8 param_1,longlong param_2)
+/* Conditionally destroy object at frame offset 0x70 (bit 0 of 0x68 flag) during stack unwinding. */
+void unwind_dtor_obj_70_cond1b(undefined8 param_1,longlong param_2)
 
 {
   if ((*(uint *)(param_2 + 0x68) & 1) != 0) {
@@ -1709,9 +1702,8 @@ void Unwind_1809e5be0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5c10 @ 0x1809e5c10 */
-
-void Unwind_1809e5c10(undefined8 param_1,longlong param_2)
+/* Destroy sub-object at *(frame+0x40)+0x38 via FUN_180722f20 during stack unwinding. */
+void unwind_dtor_obj_40_38(undefined8 param_1,longlong param_2)
 
 {
   FUN_180722f20(*(longlong *)(param_2 + 0x40) + 0x38);
@@ -1721,9 +1713,8 @@ void Unwind_1809e5c10(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5c20 @ 0x1809e5c20 */
-
-void Unwind_1809e5c20(undefined8 param_1,longlong param_2)
+/* Destroy object at frame offset 0x98 via FUN_180722f20 during stack unwinding. */
+void unwind_dtor_obj_98(undefined8 param_1,longlong param_2)
 
 {
   FUN_180722f20(*(undefined8 *)(param_2 + 0x98));
@@ -1733,93 +1724,85 @@ void Unwind_1809e5c20(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5c30 @ 0x1809e5c30 */
-
-void Unwind_1809e5c30(undefined8 param_1,longlong param_2)
+/* Set string base vtable at frame offset 0x98 during stack unwinding. */
+void unwind_setvtab_str_98(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(*(undefined8 *)(param_2 + 0x98));
+  string_base_set_vtable(*(undefined8 *)(param_2 + 0x98));
   return;
 }
 
 
 
 
-/* Unwind@1809e5c40 @ 0x1809e5c40 */
-
-void Unwind_1809e5c40(undefined8 param_1,longlong param_2)
+/* Delete all array elements at frame offset 0x30 during stack unwinding. */
+void unwind_delarr_30_direct(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062050(param_2 + 0x30);
+  array_delete_all_thunk(param_2 + 0x30);
   return;
 }
 
 
 
 
-/* Unwind@1809e5c50 @ 0x1809e5c50 */
-
-void Unwind_1809e5c50(undefined8 param_1,longlong param_2)
+/* Delete all array elements at frame offset 0x60 during stack unwinding. */
+void unwind_delarr_60_direct(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062050(param_2 + 0x60);
+  array_delete_all_thunk(param_2 + 0x60);
   return;
 }
 
 
 
 
-/* Unwind@1809e5c60 @ 0x1809e5c60 */
-
-void Unwind_1809e5c60(undefined8 param_1,longlong param_2)
+/* Delete all array elements and free at frame offset 0x30 during stack unwinding. */
+void unwind_delarrfree_30(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062070(param_2 + 0x30);
+  array_delete_all_and_free(param_2 + 0x30);
   return;
 }
 
 
 
 
-/* Unwind@1809e5c70 @ 0x1809e5c70 */
-
-void Unwind_1809e5c70(undefined8 param_1,longlong param_2)
+/* Free engine allocator at frame offset 0x30 during stack unwinding. */
+void unwind_free_eng_30(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(param_2 + 0x30);
+  engine_allocator_free(param_2 + 0x30);
   return;
 }
 
 
 
 
-/* Unwind@1809e5c80 @ 0x1809e5c80 */
-
-void Unwind_1809e5c80(undefined8 param_1,longlong param_2)
+/* Delete all array elements and free at frame offset 0x60 during stack unwinding. */
+void unwind_delarrfree_60(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062070(param_2 + 0x60);
+  array_delete_all_and_free(param_2 + 0x60);
   return;
 }
 
 
 
 
-/* Unwind@1809e5c90 @ 0x1809e5c90 */
-
-void Unwind_1809e5c90(undefined8 param_1,longlong param_2)
+/* Free engine allocator at frame offset 0x60 during stack unwinding. */
+void unwind_free_eng_60(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(param_2 + 0x60);
+  engine_allocator_free(param_2 + 0x60);
   return;
 }
 
 
 
 
-/* Unwind@1809e5ca0 @ 0x1809e5ca0 */
-
-void Unwind_1809e5ca0(undefined8 param_1,longlong param_2)
+/* Destroy object at frame offset 0xd0 via FUN_180722f20 during stack unwinding. */
+void unwind_dtor_obj_d0_direct(undefined8 param_1,longlong param_2)
 
 {
   FUN_180722f20(param_2 + 0xd0);
@@ -1829,33 +1812,30 @@ void Unwind_1809e5ca0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5cb0 @ 0x1809e5cb0 */
-
-void Unwind_1809e5cb0(undefined8 param_1,longlong param_2)
+/* Delete all array elements at frame offset 0x58 during stack unwinding. */
+void unwind_delarr_58_direct(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062050(param_2 + 0x58);
+  array_delete_all_thunk(param_2 + 0x58);
   return;
 }
 
 
 
 
-/* Unwind@1809e5cc0 @ 0x1809e5cc0 */
-
-void Unwind_1809e5cc0(undefined8 param_1,longlong param_2)
+/* Delete all array elements at frame offset 0xb0 during stack unwinding. */
+void unwind_delarr_b0_direct(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062050(param_2 + 0xb0);
+  array_delete_all_thunk(param_2 + 0xb0);
   return;
 }
 
 
 
 
-/* Unwind@1809e5cd0 @ 0x1809e5cd0 */
-
-void Unwind_1809e5cd0(undefined8 param_1,longlong param_2)
+/* Destroy object at frame offset 0x78 via FUN_180729ce0 during stack unwinding. */
+void unwind_dtor_fun9_78(undefined8 param_1,longlong param_2)
 
 {
   FUN_180729ce0(param_2 + 0x78);
@@ -1865,9 +1845,8 @@ void Unwind_1809e5cd0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5ce0 @ 0x1809e5ce0 */
-
-void Unwind_1809e5ce0(undefined8 param_1,longlong param_2)
+/* Destroy object at frame offset 0xf0 via FUN_180722f20 during stack unwinding. */
+void unwind_dtor_obj_f0_direct(undefined8 param_1,longlong param_2)
 
 {
   FUN_180722f20(param_2 + 0xf0);
@@ -1877,9 +1856,8 @@ void Unwind_1809e5ce0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5cf0 @ 0x1809e5cf0 */
-
-void Unwind_1809e5cf0(undefined8 param_1,longlong param_2)
+/* Destroy object at frame offset 0x90 via FUN_180729ce0 during stack unwinding. */
+void unwind_dtor_fun9_90(undefined8 param_1,longlong param_2)
 
 {
   FUN_180729ce0(param_2 + 0x90);
@@ -1889,129 +1867,118 @@ void Unwind_1809e5cf0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5d00 @ 0x1809e5d00 */
-
-void Unwind_1809e5d00(undefined8 param_1,longlong param_2)
+/* Delete all array elements and free at frame offset 0x58 during stack unwinding. */
+void unwind_delarrfree_58(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062070(param_2 + 0x58);
+  array_delete_all_and_free(param_2 + 0x58);
   return;
 }
 
 
 
 
-/* Unwind@1809e5d10 @ 0x1809e5d10 */
-
-void Unwind_1809e5d10(undefined8 param_1,longlong param_2)
+/* Free engine allocator at frame offset 0x58 during stack unwinding. */
+void unwind_free_eng_58(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(param_2 + 0x58);
+  engine_allocator_free(param_2 + 0x58);
   return;
 }
 
 
 
 
-/* Unwind@1809e5d20 @ 0x1809e5d20 */
-
-void Unwind_1809e5d20(undefined8 param_1,longlong param_2)
+/* Delete all array elements and free at frame offset 0xb0 during stack unwinding. */
+void unwind_delarrfree_b0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062070(param_2 + 0xb0);
+  array_delete_all_and_free(param_2 + 0xb0);
   return;
 }
 
 
 
 
-/* Unwind@1809e5d30 @ 0x1809e5d30 */
-
-void Unwind_1809e5d30(undefined8 param_1,longlong param_2)
+/* Free engine allocator at frame offset 0xb0 during stack unwinding. */
+void unwind_free_eng_b0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(param_2 + 0xb0);
+  engine_allocator_free(param_2 + 0xb0);
   return;
 }
 
 
 
 
-/* Unwind@1809e5d40 @ 0x1809e5d40 */
-
-void Unwind_1809e5d40(undefined8 param_1,longlong param_2)
+/* Set string base vtable at frame offset 0xd0 during stack unwinding. */
+void unwind_setvtab_str_d0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(param_2 + 0xd0);
+  string_base_set_vtable(param_2 + 0xd0);
   return;
 }
 
 
 
 
-/* Unwind@1809e5d50 @ 0x1809e5d50 */
-
-void Unwind_1809e5d50(undefined8 param_1,longlong param_2)
+/* Destroy rgl string base at frame offset 0xd0 during stack unwinding. */
+void unwind_dtor_str_d0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180046510(param_2 + 0xd0);
+  rgl_string_base_dtor(param_2 + 0xd0);
   return;
 }
 
 
 
 
-/* Unwind@1809e5d60 @ 0x1809e5d60 */
-
-void Unwind_1809e5d60(undefined8 param_1,longlong param_2)
+/* Delete all array elements at frame offset 0x98 during stack unwinding. */
+void unwind_delarr_98_direct(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062050(param_2 + 0x98);
+  array_delete_all_thunk(param_2 + 0x98);
   return;
 }
 
 
 
 
-/* Unwind@1809e5d70 @ 0x1809e5d70 */
-
-void Unwind_1809e5d70(undefined8 param_1,longlong param_2)
+/* Delete all array elements and free at frame offset 0x98 during stack unwinding. */
+void unwind_delarrfree_98(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062070(param_2 + 0x98);
+  array_delete_all_and_free(param_2 + 0x98);
   return;
 }
 
 
 
 
-/* Unwind@1809e5d80 @ 0x1809e5d80 */
-
-void Unwind_1809e5d80(undefined8 param_1,longlong param_2)
+/* Free engine allocator at frame offset 0x98 during stack unwinding. */
+void unwind_free_eng_98(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(param_2 + 0x98);
+  engine_allocator_free(param_2 + 0x98);
   return;
 }
 
 
 
 
-/* Unwind@1809e5d90 @ 0x1809e5d90 */
-
-void Unwind_1809e5d90(undefined8 param_1,longlong param_2)
+/* Set string base vtable at frame offset 0xc0 during stack unwinding. */
+void unwind_setvtab_str_c0_indirect(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(*(undefined8 *)(param_2 + 0xc0));
+  string_base_set_vtable(*(undefined8 *)(param_2 + 0xc0));
   return;
 }
 
 
 
 
-/* Unwind@1809e5da0 @ 0x1809e5da0 */
-
-void Unwind_1809e5da0(undefined8 param_1,longlong param_2)
+/* Destroy object at frame offset 0x60 via FUN_180729ce0 during stack unwinding. */
+void unwind_dtor_fun9_60(undefined8 param_1,longlong param_2)
 
 {
   FUN_180729ce0(param_2 + 0x60);
@@ -2021,74 +1988,68 @@ void Unwind_1809e5da0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5db0 @ 0x1809e5db0 */
-
-void Unwind_1809e5db0(undefined8 param_1,longlong param_2)
+/* Delete all array elements and free at frame offset 0x40 during stack unwinding. */
+void unwind_delarrfree_40_direct(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062070(param_2 + 0x40);
+  array_delete_all_and_free(param_2 + 0x40);
   return;
 }
 
 
 
 
-/* Unwind@1809e5dc0 @ 0x1809e5dc0 */
-
-void Unwind_1809e5dc0(undefined8 param_1,longlong param_2)
+/* Free engine allocator at frame offset 0x40 during stack unwinding. */
+void unwind_free_eng_40_direct(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(param_2 + 0x40);
+  engine_allocator_free(param_2 + 0x40);
   return;
 }
 
 
 
 
-/* Unwind@1809e5dd0 @ 0x1809e5dd0 */
-
-void Unwind_1809e5dd0(undefined8 param_1,longlong param_2)
+/* Deallocate basic string at frame offset 0x78 during stack unwinding. */
+void unwind_delstr_78(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18006e400(param_2 + 0x78);
+  basic_string_deallocate_thunk(param_2 + 0x78);
   return;
 }
 
 
 
 
-/* Unwind@1809e5de0 @ 0x1809e5de0 */
-
-void Unwind_1809e5de0(undefined8 param_1,longlong param_2)
+/* Deallocate basic string at frame offset 0xb8 during stack unwinding. */
+void unwind_delstr_b8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18006e400(param_2 + 0xb8);
+  basic_string_deallocate_thunk(param_2 + 0xb8);
   return;
 }
 
 
 
 
-/* Unwind@1809e5df0 @ 0x1809e5df0 */
-
-void Unwind_1809e5df0(undefined8 param_1,longlong param_2)
+/* Deallocate basic string at frame offset 0x98 during stack unwinding. */
+void unwind_delstr_98(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18006e400(param_2 + 0x98);
+  basic_string_deallocate_thunk(param_2 + 0x98);
   return;
 }
 
 
 
 
-/* Unwind@1809e5e00 @ 0x1809e5e00 */
-
-void Unwind_1809e5e00(undefined8 param_1,longlong param_2)
+/* Conditionally deallocate basic string at frame offset 0xd8 (bit 0 of 0x30 flag) during stack unwinding. */
+void unwind_delstr_d8_cond1(undefined8 param_1,longlong param_2)
 
 {
   if ((*(uint *)(param_2 + 0x30) & 1) != 0) {
     *(uint *)(param_2 + 0x30) = *(uint *)(param_2 + 0x30) & 0xfffffffe;
-    FUN_18006e400(param_2 + 0xd8);
+    basic_string_deallocate_thunk(param_2 + 0xd8);
   }
   return;
 }
@@ -2096,9 +2057,8 @@ void Unwind_1809e5e00(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5e30 @ 0x1809e5e30 */
-
-void Unwind_1809e5e30(undefined8 param_1,longlong param_2)
+/* Destroy object at frame offset 0x1e8 via FUN_180722f20 during stack unwinding. */
+void unwind_dtor_obj_1e8(undefined8 param_1,longlong param_2)
 
 {
   FUN_180722f20(param_2 + 0x1e8);
@@ -2108,9 +2068,8 @@ void Unwind_1809e5e30(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5e40 @ 0x1809e5e40 */
-
-void Unwind_1809e5e40(undefined8 param_1,longlong param_2)
+/* Destroy object at frame offset 0xe8 via FUN_180729ce0 during stack unwinding. */
+void unwind_dtor_fun9_e8(undefined8 param_1,longlong param_2)
 
 {
   FUN_180729ce0(param_2 + 0xe8);
@@ -2120,9 +2079,8 @@ void Unwind_1809e5e40(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5e50 @ 0x1809e5e50 */
-
-void Unwind_1809e5e50(undefined8 param_1,longlong param_2)
+/* Destroy object at frame offset 0x168 via FUN_180722f20 during stack unwinding. */
+void unwind_dtor_obj_168(undefined8 param_1,longlong param_2)
 
 {
   FUN_180722f20(param_2 + 0x168);
@@ -2132,9 +2090,8 @@ void Unwind_1809e5e50(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5e60 @ 0x1809e5e60 */
-
-void Unwind_1809e5e60(undefined8 param_1,longlong param_2)
+/* Destroy object at frame offset 0x1a8 via FUN_180722f20 during stack unwinding. */
+void unwind_dtor_obj_1a8(undefined8 param_1,longlong param_2)
 
 {
   FUN_180722f20(param_2 + 0x1a8);
@@ -2144,9 +2101,8 @@ void Unwind_1809e5e60(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5e70 @ 0x1809e5e70 */
-
-void Unwind_1809e5e70(undefined8 param_1,longlong param_2)
+/* Destroy object at frame offset 0x188 via FUN_180722f20 during stack unwinding. */
+void unwind_dtor_obj_188(undefined8 param_1,longlong param_2)
 
 {
   FUN_180722f20(param_2 + 0x188);
@@ -2156,57 +2112,52 @@ void Unwind_1809e5e70(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5e80 @ 0x1809e5e80 */
-
-void Unwind_1809e5e80(undefined8 param_1,longlong param_2)
+/* Delete all array elements at frame offset 0x148 during stack unwinding. */
+void unwind_delarr_148(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062050(param_2 + 0x148);
+  array_delete_all_thunk(param_2 + 0x148);
   return;
 }
 
 
 
 
-/* Unwind@1809e5e90 @ 0x1809e5e90 */
-
-void Unwind_1809e5e90(undefined8 param_1,longlong param_2)
+/* Delete all array elements at frame offset 0x208 during stack unwinding. */
+void unwind_delarr_208(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062050(param_2 + 0x208);
+  array_delete_all_thunk(param_2 + 0x208);
   return;
 }
 
 
 
 
-/* Unwind@1809e5ea0 @ 0x1809e5ea0 */
-
-void Unwind_1809e5ea0(undefined8 param_1,longlong param_2)
+/* Destroy rgl string base at frame offset 0x278 during stack unwinding. */
+void unwind_dtor_str_278(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180046510(param_2 + 0x278);
+  rgl_string_base_dtor(param_2 + 0x278);
   return;
 }
 
 
 
 
-/* Unwind@1809e5eb0 @ 0x1809e5eb0 */
-
-void Unwind_1809e5eb0(undefined8 param_1,longlong param_2)
+/* Destroy rgl string base at frame offset 0x250 during stack unwinding. */
+void unwind_dtor_str_250(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180046510(param_2 + 0x250);
+  rgl_string_base_dtor(param_2 + 0x250);
   return;
 }
 
 
 
 
-/* Unwind@1809e5ec0 @ 0x1809e5ec0 */
-
-void Unwind_1809e5ec0(undefined8 param_1,longlong param_2)
+/* Destroy object at frame offset 0x128 via FUN_180722f20 during stack unwinding. */
+void unwind_dtor_obj_128(undefined8 param_1,longlong param_2)
 
 {
   FUN_180722f20(param_2 + 0x128);
@@ -2216,33 +2167,30 @@ void Unwind_1809e5ec0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5ed0 @ 0x1809e5ed0 */
-
-void Unwind_1809e5ed0(undefined8 param_1,longlong param_2)
+/* Delete all array elements at frame offset 0x108 during stack unwinding. */
+void unwind_delarr_108(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062050(param_2 + 0x108);
+  array_delete_all_thunk(param_2 + 0x108);
   return;
 }
 
 
 
 
-/* Unwind@1809e5ee0 @ 0x1809e5ee0 */
-
-void Unwind_1809e5ee0(undefined8 param_1,longlong param_2)
+/* Delete all array elements at frame offset 0x228 during stack unwinding. */
+void unwind_delarr_228(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062050(param_2 + 0x228);
+  array_delete_all_thunk(param_2 + 0x228);
   return;
 }
 
 
 
 
-/* Unwind@1809e5ef0 @ 0x1809e5ef0 */
-
-void Unwind_1809e5ef0(undefined8 param_1,longlong param_2)
+/* Destroy object at frame offset 0x1c8 via FUN_180722f20 during stack unwinding. */
+void unwind_dtor_obj_1c8(undefined8 param_1,longlong param_2)
 
 {
   FUN_180722f20(param_2 + 0x1c8);
@@ -2252,14 +2200,13 @@ void Unwind_1809e5ef0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5f00 @ 0x1809e5f00 */
-
-void Unwind_1809e5f00(undefined8 param_1,longlong param_2)
+/* Conditionally destroy rgl string base at frame offset 0x2a0 (bit 2 of 0x58 flag) during stack unwinding. */
+void unwind_dtor_str_2a0_cond4(undefined8 param_1,longlong param_2)
 
 {
   if ((*(uint *)(param_2 + 0x58) & 4) != 0) {
     *(uint *)(param_2 + 0x58) = *(uint *)(param_2 + 0x58) & 0xfffffffb;
-    FUN_180046510(param_2 + 0x2a0);
+    rgl_string_base_dtor(param_2 + 0x2a0);
   }
   return;
 }
@@ -2267,201 +2214,184 @@ void Unwind_1809e5f00(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e5f30 @ 0x1809e5f30 */
-
-void Unwind_1809e5f30(undefined8 param_1,longlong param_2)
+/* Set vtable for string base at frame offset 0x2a0 during stack unwinding. */
+void unwind_setvtab_str_2a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(param_2 + 0x2a0);
+  string_base_set_vtable(param_2 + 0x2a0);
   return;
 }
 
 
 
 
-/* Unwind@1809e5f40 @ 0x1809e5f40 */
-
-void Unwind_1809e5f40(undefined8 param_1,longlong param_2)
+/* Set vtable for string base at frame offset 0x188 during stack unwinding. */
+void unwind_setvtab_str_188(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(param_2 + 0x188);
+  string_base_set_vtable(param_2 + 0x188);
   return;
 }
 
 
 
 
-/* Unwind@1809e5f50 @ 0x1809e5f50 */
-
-void Unwind_1809e5f50(undefined8 param_1,longlong param_2)
+/* Set vtable for string base at frame offset 0x1a8 during stack unwinding. */
+void unwind_setvtab_str_1a8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(param_2 + 0x1a8);
+  string_base_set_vtable(param_2 + 0x1a8);
   return;
 }
 
 
 
 
-/* Unwind@1809e5f60 @ 0x1809e5f60 */
-
-void Unwind_1809e5f60(undefined8 param_1,longlong param_2)
+/* Delete all array elements and free array at frame offset 0x148 during stack unwinding. */
+void unwind_delarrfree_148(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062070(param_2 + 0x148);
+  array_delete_all_and_free(param_2 + 0x148);
   return;
 }
 
 
 
 
-/* Unwind@1809e5f70 @ 0x1809e5f70 */
-
-void Unwind_1809e5f70(undefined8 param_1,longlong param_2)
+/* Free engine allocator at frame offset 0x148 during stack unwinding. */
+void unwind_free_eng_148(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(param_2 + 0x148);
+  engine_allocator_free(param_2 + 0x148);
   return;
 }
 
 
 
 
-/* Unwind@1809e5f80 @ 0x1809e5f80 */
-
-void Unwind_1809e5f80(undefined8 param_1,longlong param_2)
+/* Delete all array elements and free array at frame offset 0x208 during stack unwinding. */
+void unwind_delarrfree_208(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062070(param_2 + 0x208);
+  array_delete_all_and_free(param_2 + 0x208);
   return;
 }
 
 
 
 
-/* Unwind@1809e5f90 @ 0x1809e5f90 */
-
-void Unwind_1809e5f90(undefined8 param_1,longlong param_2)
+/* Free engine allocator at frame offset 0x208 during stack unwinding. */
+void unwind_free_eng_208(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(param_2 + 0x208);
+  engine_allocator_free(param_2 + 0x208);
   return;
 }
 
 
 
 
-/* Unwind@1809e5fa0 @ 0x1809e5fa0 */
-
-void Unwind_1809e5fa0(undefined8 param_1,longlong param_2)
+/* Set vtable for string base at frame offset 0x278 during stack unwinding. */
+void unwind_setvtab_str_278(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(param_2 + 0x278);
+  string_base_set_vtable(param_2 + 0x278);
   return;
 }
 
 
 
 
-/* Unwind@1809e5fb0 @ 0x1809e5fb0 */
-
-void Unwind_1809e5fb0(undefined8 param_1,longlong param_2)
+/* Set vtable for string base at frame offset 0x250 during stack unwinding. */
+void unwind_setvtab_str_250(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(param_2 + 0x250);
+  string_base_set_vtable(param_2 + 0x250);
   return;
 }
 
 
 
 
-/* Unwind@1809e5fc0 @ 0x1809e5fc0 */
-
-void Unwind_1809e5fc0(undefined8 param_1,longlong param_2)
+/* Delete all array elements and free array at frame offset 0x108 during stack unwinding. */
+void unwind_delarrfree_108(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062070(param_2 + 0x108);
+  array_delete_all_and_free(param_2 + 0x108);
   return;
 }
 
 
 
 
-/* Unwind@1809e5fd0 @ 0x1809e5fd0 */
-
-void Unwind_1809e5fd0(undefined8 param_1,longlong param_2)
+/* Free engine allocator at frame offset 0x108 during stack unwinding. */
+void unwind_free_eng_108(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(param_2 + 0x108);
+  engine_allocator_free(param_2 + 0x108);
   return;
 }
 
 
 
 
-/* Unwind@1809e5fe0 @ 0x1809e5fe0 */
-
-void Unwind_1809e5fe0(undefined8 param_1,longlong param_2)
+/* Delete all array elements and free array at frame offset 0x228 during stack unwinding. */
+void unwind_delarrfree_228(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062070(param_2 + 0x228);
+  array_delete_all_and_free(param_2 + 0x228);
   return;
 }
 
 
 
 
-/* Unwind@1809e5ff0 @ 0x1809e5ff0 */
-
-void Unwind_1809e5ff0(undefined8 param_1,longlong param_2)
+/* Free engine allocator at frame offset 0x228 during stack unwinding. */
+void unwind_free_eng_228(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(param_2 + 0x228);
+  engine_allocator_free(param_2 + 0x228);
   return;
 }
 
 
 
 
-/* Unwind@1809e6000 @ 0x1809e6000 */
-
-void Unwind_1809e6000(undefined8 param_1,longlong param_2)
+/* Set vtable for string base at frame offset 0x1c8 during stack unwinding. */
+void unwind_setvtab_str_1c8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(param_2 + 0x1c8);
+  string_base_set_vtable(param_2 + 0x1c8);
   return;
 }
 
 
 
 
-/* Unwind@1809e6010 @ 0x1809e6010 */
-
-void Unwind_1809e6010(undefined8 param_1,longlong param_2)
+/* Set vtable for string base at frame offset 0x168 during stack unwinding. */
+void unwind_setvtab_str_168(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(param_2 + 0x168);
+  string_base_set_vtable(param_2 + 0x168);
   return;
 }
 
 
 
 
-/* Unwind@1809e6020 @ 0x1809e6020 */
-
-void Unwind_1809e6020(undefined8 param_1,longlong param_2)
+/* Set vtable for string base at frame offset 0x1e8 during stack unwinding. */
+void unwind_setvtab_str_1e8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(param_2 + 0x1e8);
+  string_base_set_vtable(param_2 + 0x1e8);
   return;
 }
 
 
 
 
-/* Unwind@1809e6030 @ 0x1809e6030 */
-
-void Unwind_1809e6030(undefined8 param_1,longlong param_2)
+/* Conditionally destroy object at frame offset 0x80 via FUN_180722f20 (bit 0 of 0x30 flag) during stack unwinding. */
+void unwind_dtor_obj_80_cond1(undefined8 param_1,longlong param_2)
 
 {
   if ((*(uint *)(param_2 + 0x30) & 1) != 0) {
@@ -2474,9 +2404,8 @@ void Unwind_1809e6030(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e6060 @ 0x1809e6060 */
-
-void Unwind_1809e6060(undefined8 param_1,longlong param_2)
+/* Conditionally destroy object at frame offset 0x60 via FUN_180722f20 (bit 1 of 0x30 flag) during stack unwinding. */
+void unwind_dtor_obj_60_cond2(undefined8 param_1,longlong param_2)
 
 {
   if ((*(uint *)(param_2 + 0x30) & 2) != 0) {
@@ -2489,9 +2418,8 @@ void Unwind_1809e6060(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e6090 @ 0x1809e6090 */
-
-void Unwind_1809e6090(undefined8 param_1,longlong param_2)
+/* Destroy object at frame offset 0x40 via FUN_180729ce0 during stack unwinding. */
+void unwind_dtor_fun9_40(undefined8 param_1,longlong param_2)
 
 {
   FUN_180729ce0(param_2 + 0x40);
@@ -2501,9 +2429,8 @@ void Unwind_1809e6090(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e60a0 @ 0x1809e60a0 */
-
-void Unwind_1809e60a0(undefined8 param_1,longlong param_2)
+/* Conditionally destroy object at frame offset 0x58 via FUN_180722f20 (bit 0 of 0x30 flag) during stack unwinding. */
+void unwind_dtor_obj_58_cond1(undefined8 param_1,longlong param_2)
 
 {
   if ((*(uint *)(param_2 + 0x30) & 1) != 0) {
@@ -2516,9 +2443,8 @@ void Unwind_1809e60a0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e60d0 @ 0x1809e60d0 */
-
-void Unwind_1809e60d0(undefined8 param_1,longlong param_2)
+/* Destroy object at frame offset 0x68 via FUN_180722f20 during stack unwinding. */
+void unwind_dtor_obj_68(undefined8 param_1,longlong param_2)
 
 {
   FUN_180722f20(param_2 + 0x68);
@@ -2528,9 +2454,8 @@ void Unwind_1809e60d0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e60e0 @ 0x1809e60e0 */
-
-void Unwind_1809e60e0(undefined8 param_1,longlong param_2)
+/* Destroy object at frame offset 0x88 via FUN_180722f20 during stack unwinding. */
+void unwind_dtor_obj_88(undefined8 param_1,longlong param_2)
 
 {
   FUN_180722f20(param_2 + 0x88);
@@ -2540,9 +2465,8 @@ void Unwind_1809e60e0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e60f0 @ 0x1809e60f0 */
-
-void Unwind_1809e60f0(undefined8 param_1,longlong param_2)
+/* Destroy object at *(frame+0x158) via FUN_180722f20 during stack unwinding. */
+void unwind_dtor_obj_158_indirect(undefined8 param_1,longlong param_2)
 
 {
   FUN_180722f20(*(undefined8 *)(param_2 + 0x158));
@@ -2552,225 +2476,206 @@ void Unwind_1809e60f0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e6100 @ 0x1809e6100 */
-
-void Unwind_1809e6100(undefined8 param_1,longlong param_2)
+/* Free heap allocation at *(frame+0x20) during stack unwinding. */
+void unwind_free_20_indirect(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(undefined8 *)(param_2 + 0x20));
+  free_if_nonnull(*(undefined8 *)(param_2 + 0x20));
   return;
 }
 
 
 
 
-/* Unwind@1809e6110 @ 0x1809e6110 */
-
-void Unwind_1809e6110(undefined8 param_1,longlong param_2)
+/* Invoke deleter (variant b) on config field at *(frame+0xd8) during stack unwinding. */
+void unwind_invoke_del_b_d8_indirect(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(*(undefined8 *)(param_2 + 0xd8));
+  config_field_invoke_deleter_b(*(undefined8 *)(param_2 + 0xd8));
   return;
 }
 
 
 
 
-/* Unwind@1809e6120 @ 0x1809e6120 */
-
-void Unwind_1809e6120(undefined8 param_1,longlong param_2)
+/* Invoke deleter on config field at *(frame+0xd8) during stack unwinding. */
+void unwind_invoke_del_d8_indirect(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2a0(*(undefined8 *)(param_2 + 0xd8));
+  config_field_invoke_deleter(*(undefined8 *)(param_2 + 0xd8));
   return;
 }
 
 
 
 
-/* Unwind@1809e6130 @ 0x1809e6130 */
-
-void Unwind_1809e6130(undefined8 param_1,longlong param_2)
+/* Invoke deleter (variant b) on config field at frame offset 0x40 during stack unwinding. */
+void unwind_invoke_del_b_40_direct(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(param_2 + 0x40);
+  config_field_invoke_deleter_b(param_2 + 0x40);
   return;
 }
 
 
 
 
-/* Unwind@1809e6140 @ 0x1809e6140 */
-
-void Unwind_1809e6140(undefined8 param_1,longlong param_2)
+/* Invoke deleter (variant b) on config field at *(frame+0xf0) during stack unwinding. */
+void unwind_invoke_del_b_f0_indirect(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(*(undefined8 *)(param_2 + 0xf0));
+  config_field_invoke_deleter_b(*(undefined8 *)(param_2 + 0xf0));
   return;
 }
 
 
 
 
-/* Unwind@1809e6150 @ 0x1809e6150 */
-
-void Unwind_1809e6150(undefined8 param_1,longlong param_2)
+/* Release refcounted object at frame offset 0x108 during stack unwinding. */
+void unwind_release_rc_108(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0x108);
+  refcounted_release(param_2 + 0x108);
   return;
 }
 
 
 
 
-/* Unwind@1809e6160 @ 0x1809e6160 */
-
-void Unwind_1809e6160(undefined8 param_1,longlong param_2)
+/* Invoke deleter on config field at frame offset 0x40 during stack unwinding. */
+void unwind_invoke_del_40(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2a0(param_2 + 0x40);
+  config_field_invoke_deleter(param_2 + 0x40);
   return;
 }
 
 
 
 
-/* Unwind@1809e6170 @ 0x1809e6170 */
-
-void Unwind_1809e6170(undefined8 param_1,longlong param_2)
+/* Invoke deleter (variant b) on config field at *(frame+0xf8) during stack unwinding. */
+void unwind_invoke_del_b_f8_indirect(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(*(undefined8 *)(param_2 + 0xf8));
+  config_field_invoke_deleter_b(*(undefined8 *)(param_2 + 0xf8));
   return;
 }
 
 
 
 
-/* Unwind@1809e6180 @ 0x1809e6180 */
-
-void Unwind_1809e6180(undefined8 param_1,longlong param_2)
+/* Invoke deleter on config field at *(frame+0x100) during stack unwinding. */
+void unwind_invoke_del_100_indirect(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2a0(*(undefined8 *)(param_2 + 0x100));
+  config_field_invoke_deleter(*(undefined8 *)(param_2 + 0x100));
   return;
 }
 
 
 
 
-/* Unwind@1809e6190 @ 0x1809e6190 */
-
-void Unwind_1809e6190(undefined8 param_1,longlong param_2)
+/* Invoke stored callback at *(frame+0xf8) during stack unwinding. */
+void unwind_invoke_cb_f8_indirect(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18006eb40(*(undefined8 *)(param_2 + 0xf8));
+  stored_callback_invoke(*(undefined8 *)(param_2 + 0xf8));
   return;
 }
 
 
 
 
-/* Unwind@1809e61a0 @ 0x1809e61a0 */
-
-void Unwind_1809e61a0(undefined8 param_1,longlong param_2)
+/* Invoke deleter on config field at *(frame+0xf0) during stack unwinding. */
+void unwind_invoke_del_f0_indirect(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2a0(*(undefined8 *)(param_2 + 0xf0));
+  config_field_invoke_deleter(*(undefined8 *)(param_2 + 0xf0));
   return;
 }
 
 
 
 
-/* Unwind@1809e61b0 @ 0x1809e61b0 */
-
-void Unwind_1809e61b0(undefined8 param_1,longlong param_2)
+/* Invoke deleter (variant b) on config field at *(frame+0x100) during stack unwinding. */
+void unwind_invoke_del_b_100_indirect(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(*(undefined8 *)(param_2 + 0x100));
+  config_field_invoke_deleter_b(*(undefined8 *)(param_2 + 0x100));
   return;
 }
 
 
 
 
-/* Unwind@1809e61c0 @ 0x1809e61c0 */
-
-void Unwind_1809e61c0(undefined8 param_1,longlong param_2)
+/* Invoke deleter on config field at *(frame+0x108) during stack unwinding. */
+void unwind_invoke_del_108_indirect(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2a0(*(undefined8 *)(param_2 + 0x108));
+  config_field_invoke_deleter(*(undefined8 *)(param_2 + 0x108));
   return;
 }
 
 
 
 
-/* Unwind@1809e61d0 @ 0x1809e61d0 */
-
-void Unwind_1809e61d0(undefined8 param_1,longlong param_2)
+/* Invoke stored callback at *(frame+0x100) during stack unwinding. */
+void unwind_invoke_cb_100_indirect(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18006eb40(*(undefined8 *)(param_2 + 0x100));
+  stored_callback_invoke(*(undefined8 *)(param_2 + 0x100));
   return;
 }
 
 
 
 
-/* Unwind@1809e61e0 @ 0x1809e61e0 */
-
-void Unwind_1809e61e0(undefined8 param_1,longlong param_2)
+/* Invoke deleter (variant b) on config field at *(frame+0x108) during stack unwinding. */
+void unwind_invoke_del_b_108_indirect(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(*(undefined8 *)(param_2 + 0x108));
+  config_field_invoke_deleter_b(*(undefined8 *)(param_2 + 0x108));
   return;
 }
 
 
 
 
-/* Unwind@1809e61f0 @ 0x1809e61f0 */
-
-void Unwind_1809e61f0(undefined8 param_1,longlong param_2)
+/* Invoke deleter on config field at *(frame+0xa8) during stack unwinding. */
+void unwind_invoke_del_a8_indirect(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2a0(*(undefined8 *)(param_2 + 0xa8));
+  config_field_invoke_deleter(*(undefined8 *)(param_2 + 0xa8));
   return;
 }
 
 
 
 
-/* Unwind@1809e6200 @ 0x1809e6200 */
-
-void Unwind_1809e6200(undefined8 param_1,longlong param_2)
+/* Invoke deleter on config field at *(frame+0xf8) during stack unwinding. */
+void unwind_invoke_del_f8_indirect(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2a0(*(undefined8 *)(param_2 + 0xf8));
+  config_field_invoke_deleter(*(undefined8 *)(param_2 + 0xf8));
   return;
 }
 
 
 
 
-/* Unwind@1809e6210 @ 0x1809e6210 */
-
-void Unwind_1809e6210(undefined8 param_1,longlong param_2)
+/* Invoke deleter (variant b) on config field at *(frame+0x40) during stack unwinding. */
+void unwind_invoke_del_b_40_indirect(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(*(undefined8 *)(param_2 + 0x40));
+  config_field_invoke_deleter_b(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
 
 
 
-/* Unwind@1809e6220 @ 0x1809e6220 */
-
-void Unwind_1809e6220(undefined8 param_1,longlong param_2)
+/* Destroy object at frame offset 0x30 via FUN_180735ca0 during stack unwinding. */
+void unwind_dtor_fun10_30(undefined8 param_1,longlong param_2)
 
 {
   FUN_180735ca0(param_2 + 0x30);
@@ -2780,9 +2685,8 @@ void Unwind_1809e6220(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e6230 @ 0x1809e6230 */
-
-void Unwind_1809e6230(undefined8 param_1,longlong param_2)
+/* Destroy object at frame offset 0x50 via FUN_180735ca0 during stack unwinding. */
+void unwind_dtor_fun10_50(undefined8 param_1,longlong param_2)
 
 {
   FUN_180735ca0(param_2 + 0x50);
@@ -2792,33 +2696,30 @@ void Unwind_1809e6230(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e6240 @ 0x1809e6240 */
-
-void Unwind_1809e6240(undefined8 param_1,longlong param_2)
+/* Destroy varstring member at frame offset 0x70 during stack unwinding. */
+void unwind_dtor_varstr_70(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180072ee0(param_2 + 0x70);
+  varstring_member_destructor(param_2 + 0x70);
   return;
 }
 
 
 
 
-/* Unwind@1809e6250 @ 0x1809e6250 */
-
-void Unwind_1809e6250(undefined8 param_1,longlong param_2)
+/* Set vftable for compressor interface at *(frame+0x108) during stack unwinding. */
+void unwind_setvtab_ci_108_indirect(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180075e30(*(undefined8 *)(param_2 + 0x108));
+  compressor_interface_set_vftable(*(undefined8 *)(param_2 + 0x108));
   return;
 }
 
 
 
 
-/* Unwind@1809e6260 @ 0x1809e6260 */
-
-void Unwind_1809e6260(undefined8 param_1,longlong param_2)
+/* Destroy object at frame offset 0x90 via FUN_180722f20 during stack unwinding. */
+void unwind_dtor_obj_90(undefined8 param_1,longlong param_2)
 
 {
   FUN_180722f20(param_2 + 0x90);
@@ -2828,45 +2729,41 @@ void Unwind_1809e6260(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e6270 @ 0x1809e6270 */
-
-void Unwind_1809e6270(undefined8 param_1,longlong param_2)
+/* Set vtable for string base at *(frame+0x100) during stack unwinding. */
+void unwind_setvtab_str_100_indirect(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(*(undefined8 *)(param_2 + 0x100));
+  string_base_set_vtable(*(undefined8 *)(param_2 + 0x100));
   return;
 }
 
 
 
 
-/* Unwind@1809e6280 @ 0x1809e6280 */
-
-void Unwind_1809e6280(undefined8 param_1,longlong param_2)
+/* Destroy async file read manager at *(frame+0x50) during stack unwinding. */
+void unwind_dtor_asyncfile_50_indirect(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180073570(*(undefined8 *)(param_2 + 0x50));
+  async_file_read_manager_destruct(*(undefined8 *)(param_2 + 0x50));
   return;
 }
 
 
 
 
-/* Unwind@1809e6290 @ 0x1809e6290 */
-
-void Unwind_1809e6290(undefined8 param_1,longlong param_2)
+/* Destroy mutex in situ at *(frame+0x50)+0x370 during stack unwinding. */
+void unwind_destroy_mtx_50_370(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18006f260(*(longlong *)(param_2 + 0x50) + 0x370);
+  mutex_destroy_in_situ(*(longlong *)(param_2 + 0x50) + 0x370);
   return;
 }
 
 
 
 
-/* Unwind@1809e62b0 @ 0x1809e62b0 */
-
-void Unwind_1809e62b0(undefined8 param_1,longlong param_2)
+/* Destroy object at *(frame+0x50)+0x2003d0 via FUN_18006f290 during stack unwinding. */
+void unwind_dtor_fun11_50_2003d0(undefined8 param_1,longlong param_2)
 
 {
   FUN_18006f290(*(longlong *)(param_2 + 0x50) + 0x2003d0);
@@ -2876,33 +2773,30 @@ void Unwind_1809e62b0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e62d0 @ 0x1809e62d0 */
-
-void Unwind_1809e62d0(undefined8 param_1,longlong param_2)
+/* Free heap allocation at *(frame+0x50)+0x213438 during stack unwinding. */
+void unwind_free_50_213438(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(longlong *)(param_2 + 0x50) + 0x213438);
+  free_if_nonnull(*(longlong *)(param_2 + 0x50) + 0x213438);
   return;
 }
 
 
 
 
-/* Unwind@1809e62f0 @ 0x1809e62f0 */
-
-void Unwind_1809e62f0(undefined8 param_1,longlong param_2)
+/* Destroy rgl string base at frame offset 0x60 during stack unwinding. */
+void unwind_dtor_str_60(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180046510(param_2 + 0x60);
+  rgl_string_base_dtor(param_2 + 0x60);
   return;
 }
 
 
 
 
-/* Unwind@1809e6300 @ 0x1809e6300 */
-
-void Unwind_1809e6300(undefined8 param_1,longlong param_2)
+/* Destroy object at *(frame+0x30)+0x200010 via FUN_18004ba80 during stack unwinding. */
+void unwind_dtor_fun_30_200010(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004ba80(*(longlong *)(param_2 + 0x30) + 0x200010);
@@ -2912,21 +2806,19 @@ void Unwind_1809e6300(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e6320 @ 0x1809e6320 */
-
-void Unwind_1809e6320(undefined8 param_1,longlong param_2)
+/* Destroy mutex at *(frame+0x38) during stack unwinding. */
+void unwind_destroy_mtx_38_indirect(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004ba60(*(undefined8 *)(param_2 + 0x38));
+  mutex_destroy(*(undefined8 *)(param_2 + 0x38));
   return;
 }
 
 
 
 
-/* Unwind@1809e6330 @ 0x1809e6330 */
-
-void Unwind_1809e6330(undefined8 param_1,longlong param_2)
+/* Destroy object at *(frame+0x38) via FUN_18004c4b0 during stack unwinding. */
+void unwind_dtor_fun2_38_indirect(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004c4b0(*(undefined8 *)(param_2 + 0x38));
@@ -2936,9 +2828,8 @@ void Unwind_1809e6330(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e6340 @ 0x1809e6340 */
-
-void Unwind_1809e6340(undefined8 param_1,longlong param_2)
+/* Destroy object at *(frame+0x30)+0x13010 via FUN_18004ba80 during stack unwinding. */
+void unwind_dtor_fun_30_13010(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004ba80(*(longlong *)(param_2 + 0x30) + 0x13010);
@@ -2948,9 +2839,8 @@ void Unwind_1809e6340(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e6360 @ 0x1809e6360 */
-
-void Unwind_1809e6360(undefined8 param_1,longlong param_2)
+/* Destroy object at *(frame+0x30) via FUN_18004acd0 during stack unwinding. */
+void unwind_dtor_fun4_30_indirect(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004acd0(*(undefined8 *)(param_2 + 0x30));
@@ -2960,21 +2850,19 @@ void Unwind_1809e6360(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e6370 @ 0x1809e6370 */
-
-void Unwind_1809e6370(undefined8 param_1,longlong param_2)
+/* Free engine allocator at *(frame+0x30) during stack unwinding. */
+void unwind_free_eng_30_indirect(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(*(undefined8 *)(param_2 + 0x30));
+  engine_allocator_free(*(undefined8 *)(param_2 + 0x30));
   return;
 }
 
 
 
 
-/* Unwind@1809e6380 @ 0x1809e6380 */
-
-void Unwind_1809e6380(undefined8 param_1,longlong param_2)
+/* Destroy object at *(frame+0x30) via FUN_180242b60 during stack unwinding. */
+void unwind_dtor_fun5_30_indirect(undefined8 param_1,longlong param_2)
 
 {
   FUN_180242b60(*(undefined8 *)(param_2 + 0x30));
@@ -2984,9 +2872,8 @@ void Unwind_1809e6380(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e6390 @ 0x1809e6390 */
-
-void Unwind_1809e6390(undefined8 param_1,longlong param_2)
+/* Destroy object at *(frame+0x40)+0x200010 via FUN_18004ba80 during stack unwinding. */
+void unwind_dtor_fun_40_200010(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004ba80(*(longlong *)(param_2 + 0x40) + 0x200010);
@@ -2996,9 +2883,8 @@ void Unwind_1809e6390(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e63b0 @ 0x1809e63b0 */
-
-void Unwind_1809e63b0(undefined8 param_1,longlong param_2)
+/* Destroy object at *(frame+0x40)+0x13010 via FUN_18004ba80 during stack unwinding. */
+void unwind_dtor_fun_40_13010(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004ba80(*(longlong *)(param_2 + 0x40) + 0x13010);
@@ -3008,144 +2894,132 @@ void Unwind_1809e63b0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809e63d0 @ 0x1809e63d0 */
-
-void Unwind_1809e63d0(undefined8 param_1,longlong param_2)
+/* Reset vftable for string base at *(frame+0x50) during stack unwinding. */
+void unwind_resetvtab_str_50_indirect(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180070900(*(undefined8 *)(param_2 + 0x50));
+  string_base_reset_vftable(*(undefined8 *)(param_2 + 0x50));
   return;
 }
 
 
 
 
-/* Unwind@1809e63e0 @ 0x1809e63e0 */
-
-void Unwind_1809e63e0(undefined8 param_1,longlong param_2)
+/* Destroy rgl string base at *(frame+0x50)+0x8 during stack unwinding. */
+void unwind_dtor_str_50_8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180046510(*(longlong *)(param_2 + 0x50) + 8);
+  rgl_string_base_dtor(*(longlong *)(param_2 + 0x50) + 8);
   return;
 }
 
 
 
 
-/* Unwind@1809e63f0 @ 0x1809e63f0 */
-
-void Unwind_1809e63f0(undefined8 param_1,longlong param_2)
+/* Unlock checked mutex at frame offset 0xa0 during stack unwinding. */
+void unwind_unlock_mtx_a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048440(param_2 + 0xa0);
+  mutex_unlock_checked(param_2 + 0xa0);
   return;
 }
 
 
 
 
-/* Unwind@1809e6400 @ 0x1809e6400 */
-
-void Unwind_1809e6400(undefined8 param_1,longlong param_2)
+/* Destruct async I/O request at *(frame+0xa8)+0x20 during stack unwinding. */
+void unwind_dtor_asyncio_a8_20(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180070890(*(longlong *)(param_2 + 0xa8) + 0x20);
+  async_io_request_destruct(*(longlong *)(param_2 + 0xa8) + 0x20);
   return;
 }
 
 
 
 
-/* Unwind@1809e6410 @ 0x1809e6410 */
-
-void Unwind_1809e6410(undefined8 param_1,longlong param_2)
+/* Destruct async I/O request at *(frame+0x48)+0x20 during stack unwinding. */
+void unwind_dtor_asyncio_48_20(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180070890(*(longlong *)(param_2 + 0x48) + 0x20);
+  async_io_request_destruct(*(longlong *)(param_2 + 0x48) + 0x20);
   return;
 }
 
 
 
 
-/* Unwind@1809e6420 @ 0x1809e6420 */
-
-void Unwind_1809e6420(undefined8 param_1,longlong param_2)
+/* Invoke deleter (variant b) on config field at *(frame+0x20)+0x148 during stack unwinding. */
+void unwind_invoke_del_b_20_148(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(*(longlong *)(param_2 + 0x20) + 0x148);
+  config_field_invoke_deleter_b(*(longlong *)(param_2 + 0x20) + 0x148);
   return;
 }
 
 
 
 
-/* Unwind@1809e6440 @ 0x1809e6440 */
-
-void Unwind_1809e6440(undefined8 param_1,longlong param_2)
+/* Invoke deleter (variant b) on config field at *(frame+0x20)+0x168 during stack unwinding. */
+void unwind_invoke_del_b_20_168(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(*(longlong *)(param_2 + 0x20) + 0x168);
+  config_field_invoke_deleter_b(*(longlong *)(param_2 + 0x20) + 0x168);
   return;
 }
 
 
 
 
-/* Unwind@1809e6460 @ 0x1809e6460 */
-
-void Unwind_1809e6460(undefined8 param_1,longlong param_2)
+/* Destroy rgl string base at *(frame+0x40)+0x8 during stack unwinding. */
+void unwind_dtor_str_40_8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180046510(*(longlong *)(param_2 + 0x40) + 8);
+  rgl_string_base_dtor(*(longlong *)(param_2 + 0x40) + 8);
   return;
 }
 
 
 
 
-/* Unwind@1809e6470 @ 0x1809e6470 */
-
-void Unwind_1809e6470(undefined8 param_1,longlong param_2)
+/* Reset vftable for string base at *(frame+0x40) during stack unwinding. */
+void unwind_resetvtab_str_40_indirect(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180070900(*(undefined8 *)(param_2 + 0x40));
+  string_base_reset_vftable(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
 
 
 
-/* Unwind@1809e6480 @ 0x1809e6480 */
-
-void Unwind_1809e6480(undefined8 param_1,longlong param_2)
+/* Invoke deleter (variant b) on config field at *(frame+0x40)+0x148 during stack unwinding. */
+void unwind_invoke_del_b_40_148(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(*(longlong *)(param_2 + 0x40) + 0x148);
+  config_field_invoke_deleter_b(*(longlong *)(param_2 + 0x40) + 0x148);
   return;
 }
 
 
 
 
-/* Unwind@1809e64a0 @ 0x1809e64a0 */
-
-void Unwind_1809e64a0(undefined8 param_1,longlong param_2)
+/* Invoke deleter (variant b) on config field at *(frame+0x40)+0x168 during stack unwinding. */
+void unwind_invoke_del_b_40_168(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(*(longlong *)(param_2 + 0x40) + 0x168);
+  config_field_invoke_deleter_b(*(longlong *)(param_2 + 0x40) + 0x168);
   return;
 }
 
 
 
 
-/* Unwind@1809e64c0 @ 0x1809e64c0 */
-
-void Unwind_1809e64c0(undefined8 param_1,longlong param_2)
+/* Invoke deleter on config field at *(frame+0x48) during stack unwinding. */
+void unwind_invoke_del_48_indirect(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2a0(*(undefined8 *)(param_2 + 0x48));
+  config_field_invoke_deleter(*(undefined8 *)(param_2 + 0x48));
   return;
 }
 

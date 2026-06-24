@@ -3113,7 +3113,7 @@ LAB_18092e419:
     }
     uVar9 = local_res20[0] & 1;
     uVar6 = local_res20[0] >> 1;
-    uVar4 = fmod_memory_op_2((longlong *)(param_1 + 0x60),uVar6);
+    uVar4 = fmod_memory_op_2_1809867f0((longlong *)(param_1 + 0x60),uVar6);
     if ((int)uVar4 != 0) {
       return uVar4;
     }
@@ -18202,9 +18202,9 @@ undefined8 FUN_180943310(longlong *param_1,int param_2)
 
 
 
-/* fmod_memory_op_1 @ 0x1809433b0 */
+/* fmod_memory_op_1_180985d60 @ 0x1809433b0 */
 
-undefined8 fmod_memory_op_1(longlong *param_1,int param_2)
+undefined8 fmod_memory_op_1_180985d60(longlong *param_1,int param_2)
 
 {
   int iVar1;

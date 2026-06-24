@@ -24167,7 +24167,7 @@ longlong FUN_18091c3c0(longlong *param_1,undefined8 param_2)
   local_10 = DAT_180cfa388 ^ (ulonglong)auStack_58;
   lVar1 = (**(code **)(*param_1 + 0x270))(param_1,param_2,1);
   if (lVar1 == 0) {
-    fmod_guid_to_string(param_2,local_38);
+    fmod_guid_to_string_180946ee0(param_2,local_38);
   }
   return lVar1;
 }
@@ -24190,7 +24190,7 @@ longlong FUN_18091c420(longlong *param_1,undefined8 param_2)
   local_10 = DAT_180cfa388 ^ (ulonglong)auStack_58;
   lVar1 = (**(code **)(*param_1 + 0x2e8))(param_1,param_2,1);
   if (lVar1 == 0) {
-    fmod_guid_to_string(param_2,local_38);
+    fmod_guid_to_string_180946ee0(param_2,local_38);
   }
   return lVar1;
 }
@@ -24590,7 +24590,7 @@ int FUN_18091cce0(undefined4 param_1,int param_2,undefined8 *param_3)
         plVar1 = *(longlong **)(lStack_60 + 800);
         lVar3 = (**(code **)(*plVar1 + 0x268))(plVar1,lVar4,1);
         if (lVar3 == 0) {
-          fmod_guid_to_string(lVar4,local_48);
+          fmod_guid_to_string_180946ee0(lVar4,local_48);
         }
         else if ((((*(int *)(lVar3 + 0x38) != 0) || (*(int *)(lVar3 + 0x3c) != 0)) ||
                  ((*(int *)(lVar3 + 0x40) != 0 || (*(int *)(lVar3 + 0x44) != 0)))) &&
@@ -24745,7 +24745,7 @@ undefined8 fmod_parameter_get(undefined8 param_1,longlong param_2,longlong param
   }
   else {
     bVar2 = false;
-    iVar3 = FUN_180845a40(param_3,"parameter:",10);
+    iVar3 = FUN_180845a40(param_3,"parameter_180880e10:",10);
     if (iVar3 == 0) {
       uVar5 = fmod_get_bus_root(param_1,param_3,local_40);
       if ((int)uVar5 != 0) {
@@ -24870,7 +24870,7 @@ undefined8 fmod_parameter_set(longlong param_1,longlong param_2,int *param_3)
     return 0x1c;
   }
   bVar1 = false;
-  iVar2 = FUN_180845a40(param_2,"parameter:",10);
+  iVar2 = FUN_180845a40(param_2,"parameter_180880e10:",10);
   if (iVar2 == 0) {
     uVar3 = fmod_get_bus_root(param_1,param_2,&local_38);
     if ((int)uVar3 != 0) {

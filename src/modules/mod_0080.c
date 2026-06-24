@@ -1,13 +1,16 @@
 /* Module 80: address range 0x1807656e0 .. 0x180766fa0 */
 /* 2 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
+/* Skeleton inverse kinematics: iterative chain solver with quaternion slerp and bone blending. */
 #include "../TaleWorlds.Native.h"
 
-/* FUN_1807656e0 @ 0x1807656e0 */
+/* skeleton_ik_solve_chain @ 0x1807656e0 */
+
+// Solves a skeleton IK chain using quaternion slerp and iterative bone adjustment toward a target.
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1807656e0(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param_4,
+void skeleton_ik_solve_chain(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param_4,
                   longlong param_5,longlong param_6,uint param_7,float param_8,float param_9)
 
 {
@@ -202,7 +205,7 @@ void FUN_1807656e0(longlong param_1,longlong param_2,undefined8 param_3,undefine
   local_a84 = 0;
   local_a68 = param_1;
   local_a48 = param_2;
-  fVar38 = (float)FUN_18008e0f0(param_5);
+  fVar38 = (float)vec3_length(param_5);
   puVar14 = (undefined8 *)FUN_180617a40(param_5,&local_938);
   local_8e8 = *puVar14;
   uStack_8e0 = puVar14[1];
@@ -268,20 +271,20 @@ void FUN_1807656e0(longlong param_1,longlong param_2,undefined8 param_3,undefine
   local_9e8 = *puVar15;
   uStack_9e0 = puVar15[1];
   do {
-    FUN_18007c450(puVar14);
+    asset_metadata_get_self(puVar14);
     puVar14 = puVar14 + 4;
     lVar29 = lVar29 + -1;
   } while (lVar29 != 0);
   puVar14 = &local_6e8;
   do {
-    FUN_18007c450(puVar14);
+    asset_metadata_get_self(puVar14);
     puVar14 = puVar14 + 4;
     lVar32 = lVar32 + -1;
   } while (lVar32 != 0);
   pfVar19 = local_4e8;
   lVar32 = 0x40;
   do {
-    FUN_18007c450(pfVar19);
+    asset_metadata_get_self(pfVar19);
     fVar49 = DAT_180b26e1c;
     fVar51 = DAT_180b26a2c;
     pfVar19 = pfVar19 + 4;
@@ -429,9 +432,9 @@ void FUN_1807656e0(longlong param_1,longlong param_2,undefined8 param_3,undefine
                 local_9d8 = puVar14;
                 FUN_1806163f0(puVar14,&local_938,puVar37);
                 FUN_1802c7990(puVar37,local_838,&local_6d8 + (longlong)local_a7c * 4);
-                uVar20 = FUN_180173c90(local_838,local_7d8);
-                uVar21 = FUN_180173c90(&local_998,local_7c8);
-                FUN_18008ea60(uVar21,local_a78,uVar20);
+                uVar20 = vec3_normalize(local_838,local_7d8);
+                uVar21 = vec3_normalize(&local_998,local_7c8);
+                vec3_cross_set_max(uVar21,local_a78,uVar20);
                 lVar32 = (longlong)puVar15 + -1;
                 uVar33 = uVar26;
                 if ((longlong)local_a28 < lVar32) {
@@ -600,9 +603,9 @@ void FUN_1807656e0(longlong param_1,longlong param_2,undefined8 param_3,undefine
                 local_998 = puVar15;
                 FUN_1806163f0(puVar15,&local_938,puVar14);
                 FUN_1802c7990(puVar14,local_888,&local_6d8 + (longlong)local_a7c * 4);
-                uVar20 = FUN_180173c90(local_888,local_758);
-                uVar21 = FUN_180173c90(&local_9c8,local_748);
-                FUN_18008ea60(uVar21,&local_a38,uVar20);
+                uVar20 = vec3_normalize(local_888,local_758);
+                uVar21 = vec3_normalize(&local_9c8,local_748);
+                vec3_cross_set_max(uVar21,&local_a38,uVar20);
                 if (lVar29 < (longlong)local_a28) {
                   lVar32 = (longlong)local_a28 - lVar29;
                   puVar22 = local_a10;
@@ -655,7 +658,7 @@ void FUN_1807656e0(longlong param_1,longlong param_2,undefined8 param_3,undefine
                 uVar20 = puVar15[1];
                 *local_9d8 = *puVar15;
                 local_9d8[1] = uVar20;
-                FUN_18011d2e0(puVar14);
+                quat_normalize_simd(puVar14);
                 if (lVar29 < (longlong)local_a28) {
                   lVar32 = (longlong)local_a28 - lVar29;
                   puVar15 = local_a20;
@@ -853,7 +856,7 @@ void FUN_1807656e0(longlong param_1,longlong param_2,undefined8 param_3,undefine
           }
           local_9a8 = *puVar14;
           uStack_9a0 = puVar14[1];
-          FUN_18011d2e0(&local_9a8);
+          quat_normalize_simd(&local_9a8);
           lVar32 = (longlong)cVar12;
           FUN_180267730(local_a48 + 0x820 + lVar32 * 0x10,&local_a38,&local_9a8);
           if ((*(float *)(local_a68 + 0x1dc) <= DAT_180b27310 &&
@@ -898,7 +901,7 @@ void FUN_1807656e0(longlong param_1,longlong param_2,undefined8 param_3,undefine
                     local_a78._0_4_ = fVar49 * fVar56 + fVar61 * fVar55;
                     fStack_a70 = fVar49 * fVar39 + fVar61 * fVar65;
                     fStack_a6c = fVar49 * fVar50 + fVar61 * fVar41;
-                    FUN_18011d2e0(local_a78);
+                    quat_normalize_simd(local_a78);
                     fVar49 = DAT_180b26e1c;
                     local_a38 = (float)local_a78._0_4_;
                     fStack_a34 = (float)local_a78._4_4_;
@@ -946,7 +949,7 @@ void FUN_1807656e0(longlong param_1,longlong param_2,undefined8 param_3,undefine
           *(ulonglong *)(pfVar19 + 2) = CONCAT44(fStack_a2c,fStack_a30);
           uVar13 = FUN_180267730(&local_908,&local_9d8,&local_968);
           if (6 < local_970) {
-            uVar13 = FUN_18011d2e0(&local_9d8);
+            uVar13 = quat_normalize_simd(&local_9d8);
           }
           lVar29 = local_a48;
           auVar58 = ZEXT416((uint)local_a18);
@@ -1014,7 +1017,7 @@ void FUN_1807656e0(longlong param_1,longlong param_2,undefined8 param_3,undefine
                   local_a78._0_4_ = fVar39 * fVar49 + local_a18 * fVar50;
                   fStack_a70 = fVar39 * fVar56 + local_a18 * fVar64;
                   fStack_a6c = fVar39 * fVar62 + local_a18 * fVar65;
-                  FUN_18011d2e0(local_a78);
+                  quat_normalize_simd(local_a78);
                   fVar49 = (float)local_a78._0_4_;
                   fVar61 = (float)local_a78._4_4_;
                   fVar56 = fStack_a70;
@@ -1048,7 +1051,7 @@ void FUN_1807656e0(longlong param_1,longlong param_2,undefined8 param_3,undefine
               local_9c8 = *(undefined8 **)(local_4e8 + lVar32 * 4);
               uStack_9c0 = (&uStack_4e0)[lVar32 * 2];
             }
-            FUN_18011d2e0(&local_9c8);
+            quat_normalize_simd(&local_9c8);
             lVar29 = local_a48;
             FUN_1802675b0(local_a48,cVar12,&local_9c8,param_6);
             if (cVar12 == '\0') {
@@ -1121,12 +1124,14 @@ LAB_180766e65:
 
 
 
-/* FUN_180766fa0 @ 0x180766fa0 */
+/* skeleton_ik_solve_chain_blended @ 0x180766fa0 */
+
+// Solves a skeleton IK chain with an additional blend weight parameter_180880e10 for smooth transitions.
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180766fa0(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param_4,
+void skeleton_ik_solve_chain_blended(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param_4,
                   float *param_5,longlong param_6,uint param_7,float param_8,float param_9,
                   char param_10)
 
@@ -1520,20 +1525,20 @@ void FUN_180766fa0(longlong param_1,longlong param_2,undefined8 param_3,undefine
     pfVar22 = local_6e8;
     lVar31 = 8;
     do {
-      FUN_18007c450(pfVar22);
+      asset_metadata_get_self(pfVar22);
       pfVar22 = pfVar22 + 8;
       lVar31 = lVar31 + -1;
     } while (lVar31 != 0);
     puVar36 = local_5e8;
     do {
-      FUN_18007c450(puVar36);
+      asset_metadata_get_self(puVar36);
       puVar36 = puVar36 + 0x20;
       lVar30 = lVar30 + -1;
     } while (lVar30 != 0);
     pfVar22 = local_4e8;
     lVar30 = 0x40;
     do {
-      FUN_18007c450(pfVar22);
+      asset_metadata_get_self(pfVar22);
       pfVar22 = pfVar22 + 4;
       lVar30 = lVar30 + -1;
     } while (lVar30 != 0);
@@ -2666,7 +2671,7 @@ LAB_1807693bb:
     puVar20 = &local_768;
     lVar30 = 8;
     do {
-      FUN_18007c450(puVar20);
+      asset_metadata_get_self(puVar20);
       uVar32 = DAT_180b28950;
       fVar101 = DAT_180b26e1c;
       fVar38 = DAT_180b26df4;

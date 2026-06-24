@@ -1,15 +1,49 @@
-/* Module 82: address range 0x18076b9b0 .. 0x18076b9b0 */
-/* 1 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
+/*
+ * Module: mod_0082
+ * Purpose: Skeletal inverse kinematics (IK) solver with dual-source bone
+ *          blending. Evaluates bone chains from two source poses (param_2
+ *          and param_4), computing joint angles via acosf and accumulating
+ *          bone-modified bitmasks at param_1+0x800/0x808. Convergence is
+ *          checked against DAT_180b26804 with an iteration cap of 10.
+ *
+ * Context: Part of TaleWorlds.Native.dll reverse-engineered via Ghidra 12.1.2.
+ *          Single-function module; the dual-source blend variant of the
+ *          single-source IK solver in mod_0081.c. Uses 12-byte SIMD arrays
+ *          for SSE quaternion operations (rsqrtps, shuffles).
+ */
 #include "../TaleWorlds.Native.h"
 
-/* FUN_18076b9b0 @ 0x18076b9b0 */
+/*
+ * skeleton_solve_ik_blend
+ * Purpose: Iterative inverse kinematics (IK) solver with dual-source bone
+ *          blending. Reads bone data from both param_2 and param_4, computes
+ *          joint rotations via quaternion math and acosf, tracks modified
+ *          bones via bitmasks at param_1+0x800/0x808. Convergence flag at
+ *          param_1+0x1c4.
+ * Parameters:
+ *   param_1  -> skeleton/pose context (output bone transforms written here)
+ *   param_2  -> primary bone data array (16-byte stride, indexed by bone id + 0x82)
+ *   param_3  -> (undefined8) auxiliary parameter_180880e10
+ *   param_4  -> secondary bone data array (for blending; same layout as param_2)
+ *   param_5  -> float array: source position/weights (length computed via SQRT)
+ *   param_6  -> skeleton hierarchy handle (bone chain at +0x140, counts at +0xa4/+0xa5)
+ *   param_7  -> (uint) bone count / mask
+ *   param_8  -> (float) blend/scaling factor
+ *   param_9  -> (float) damping coefficient (used with DAT_180b26a2c)
+ *   param_10 -> (char) mode flag: 0 = use bind pose offsets, 1 = skip
+ * Returns: void
+ * Notes: Iteration capped at 10. Dual-source variant of skeleton_solve_ik
+ *        (mod_0081.c). Uses FUN_180266c00 for bone lookup on both param_2
+ *        and param_4, FUN_1801f0cb0 for quaternion ops.
+ */
+/* skeleton_solve_ik_blend @ 0x18076b9b0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18076b9b0(longlong param_1,longlong param_2,undefined8 param_3,longlong param_4,
-                  float *param_5,longlong param_6,uint param_7,float param_8,float param_9,
-                  char param_10)
+void skeleton_solve_ik_blend(longlong param_1,longlong param_2,undefined8 param_3,longlong param_4,
+                   float *param_5,longlong param_6,uint param_7,float param_8,float param_9,
+                   char param_10)
 
 {
   undefined4 *puVar1;
@@ -460,19 +494,19 @@ void FUN_18076b9b0(longlong param_1,longlong param_2,undefined8 param_3,longlong
     pfVar21 = local_6e8;
     lVar33 = 8;
     do {
-      FUN_18007c450(pfVar21);
+      asset_metadata_get_self(pfVar21);
       pfVar21 = pfVar21 + 8;
       lVar33 = lVar33 + -1;
     } while (lVar33 != 0);
     puVar37 = local_5e8;
     do {
-      FUN_18007c450(puVar37);
+      asset_metadata_get_self(puVar37);
       puVar37 = puVar37 + 0x20;
       lVar32 = lVar32 + -1;
     } while (lVar32 != 0);
     lVar32 = 0x40;
     do {
-      FUN_18007c450();
+      asset_metadata_get_self();
       lVar32 = lVar32 + -1;
     } while (lVar32 != 0);
     uVar27 = 0;
@@ -1619,7 +1653,7 @@ LAB_18076dfbd:
     puVar19 = &local_768;
     lVar32 = 8;
     do {
-      FUN_18007c450(puVar19);
+      asset_metadata_get_self(puVar19);
       uVar27 = DAT_180b28950;
       fVar92 = DAT_180b26e1c;
       fVar87 = DAT_180b26df4;

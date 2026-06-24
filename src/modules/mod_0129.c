@@ -1,34 +1,65 @@
-/* Module 129: address range 0x1809ee380 .. 0x1809eff20 */
-/* 250 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
+/*
+ * Module: mod_0129
+ * Purpose: MSVC C++ exception-unwind destructor thunks for the engine's
+ *          scene-graph, resource, task, and config object constructors.
+ *          Each function is a compiler-generated helper registered in a
+ *          constructor's unwind table; __CxxFrameHandler invokes it to
+ *          destroy a single partially-constructed sub-object (member,
+ *          base class, or array element) when the constructor exits via
+ *          a thrown exception.
+ * Context: Part of TaleWorlds.Native.dll reverse-engineered via Ghidra 12.1.2.
+ *          Address range 0x1809ee380 .. 0x1809eff20 (250 functions).
+ *          All functions share the signature (undefined8 frame_state,
+ *          longlong frame_ptr) where frame_ptr+0xNN yields the object
+ *          pointer and frame_ptr+0xNN+0xMM is the sub-object destroyed.
+ *          Naming: unwind_<action>_f<frame_slot>_m<member_offset>;
+ *          conditional variants add _cond; collisions append _2, _3.
+ *          Unknown callees (FUN_xxxxxxxx) are mapped to funx_a..funx_p
+ *          consistently across both modules.
+ */
 #include "../TaleWorlds.Native.h"
 
-/* Unwind@1809ee380 @ 0x1809ee380 */
-
-void Unwind_1809ee380(undefined8 param_1,longlong param_2)
+/* unwind_skinning_buffers_dtor_f40_mb8: destroy skinning buffers at +0xb8
+ *
+ * Unwind thunk: loads the object pointer from frame slot +0x40, then calls
+ * skinning_buffers_destructor on the sub-object at offset +0xb8.
+ * Called by: __CxxFrameHandler during stack unwinding of a constructor
+ *            that initializes skinning buffers.
+ * Calls: skinning_buffers_destructor */
+void unwind_skinning_buffers_dtor_f40_mb8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801df3f0(*(longlong *)(param_2 + 0x40) + 0xb8);
+  skinning_buffers_destructor(*(longlong *)(param_2 + 0x40) + 0xb8);
   return;
 }
 
 
 
 
-/* Unwind@1809ee3a0 @ 0x1809ee3a0 */
-
-void Unwind_1809ee3a0(undefined8 param_1,longlong param_2)
+/* unwind_array_18_dtor_f40_mee0: destroy array-of-18 at +0xee0
+ *
+ * Unwind thunk: loads the object pointer from frame slot +0x40, then calls
+ * destruct_array_18 on the sub-object at offset +0xee0.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: destruct_array_18 */
+void unwind_array_18_dtor_f40_mee0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800e54c0(*(longlong *)(param_2 + 0x40) + 0xee0);
+  destruct_array_18(*(longlong *)(param_2 + 0x40) + 0xee0);
   return;
 }
 
 
 
 
-/* Unwind@1809ee3c0 @ 0x1809ee3c0 */
-
-void Unwind_1809ee3c0(undefined8 param_1,longlong param_2)
+/* unwind_vec_dtor_f40_mf20_cb_e: destroy 0x1d elements (size 0x20) at +0xf20
+ *
+ * Unwind thunk: loads the object pointer from frame slot +0x40, then invokes
+ * _eh_vector_destructor_iterator_ on the array at offset +0xf20, destroying
+ * 0x1d elements of size 0x20 using callback FUN_180722f20 (funx_e).
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: _eh_vector_destructor_iterator_, FUN_180722f20 */
+void unwind_vec_dtor_f40_mf20_cb_e(undefined8 param_1,longlong param_2)
 
 {
   _eh_vector_destructor_iterator_
@@ -39,9 +70,14 @@ void Unwind_1809ee3c0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809ee400 @ 0x1809ee400 */
-
-void Unwind_1809ee400(undefined8 param_1,longlong param_2)
+/* unwind_funx_a_f40_m1360: destroy unknown sub-object at +0x1360
+ *
+ * Unwind thunk: loads the object pointer from frame slot +0x40, then calls
+ * FUN_18004ba80 (funx_a — likely a container/array destructor) on the
+ * sub-object at offset +0x1360.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: FUN_18004ba80 */
+void unwind_funx_a_f40_m1360(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004ba80(*(longlong *)(param_2 + 0x40) + 0x1360);
@@ -51,264 +87,356 @@ void Unwind_1809ee400(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809ee420 @ 0x1809ee420 */
-
-void Unwind_1809ee420(undefined8 param_1,longlong param_2)
+/* unwind_var_string_pair_dtor_f40_m13b0: destroy var-string pair at +0x13b0
+ *
+ * Unwind thunk: loads the object pointer from frame slot +0x40, then calls
+ * var_string_pair_destroy on the sub-object at offset +0x13b0.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: var_string_pair_destroy */
+void unwind_var_string_pair_dtor_f40_m13b0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005dd10(*(longlong *)(param_2 + 0x40) + 0x13b0);
+  var_string_pair_destroy(*(longlong *)(param_2 + 0x40) + 0x13b0);
   return;
 }
 
 
 
 
-/* Unwind@1809ee440 @ 0x1809ee440 */
-
-void Unwind_1809ee440(undefined8 param_1,longlong param_2)
+/* unwind_ref_ptr_dtor_f40_m1400: destroy ref-pointer at +0x1400
+ *
+ * Unwind thunk: loads object from frame slot +0x40, calls
+ * ref_pointer_destructor on sub-object at offset +0x1400.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: ref_pointer_destructor */
+void unwind_ref_ptr_dtor_f40_m1400(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800c4b20(*(longlong *)(param_2 + 0x40) + 0x1400);
+  ref_pointer_destructor(*(longlong *)(param_2 + 0x40) + 0x1400);
   return;
 }
 
 
 
 
-/* Unwind@1809ee460 @ 0x1809ee460 */
-
-void Unwind_1809ee460(undefined8 param_1,longlong param_2)
+/* unwind_ref_ptr_dtor_f40_m1418: destroy ref-pointer at +0x1418
+ *
+ * Unwind thunk: loads object from frame slot +0x40, calls
+ * ref_pointer_destructor on sub-object at offset +0x1418.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: ref_pointer_destructor */
+void unwind_ref_ptr_dtor_f40_m1418(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800c4b20(*(longlong *)(param_2 + 0x40) + 0x1418);
+  ref_pointer_destructor(*(longlong *)(param_2 + 0x40) + 0x1418);
   return;
 }
 
 
 
 
-/* Unwind@1809ee480 @ 0x1809ee480 */
-
-void Unwind_1809ee480(undefined8 param_1,longlong param_2)
+/* unwind_ref_ptr_dtor_f40_m1430: destroy ref-pointer at +0x1430
+ *
+ * Unwind thunk: loads object from frame slot +0x40, calls
+ * ref_pointer_destructor on sub-object at offset +0x1430.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: ref_pointer_destructor */
+void unwind_ref_ptr_dtor_f40_m1430(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800c4b20(*(longlong *)(param_2 + 0x40) + 0x1430);
+  ref_pointer_destructor(*(longlong *)(param_2 + 0x40) + 0x1430);
   return;
 }
 
 
 
 
-/* Unwind@1809ee4a0 @ 0x1809ee4a0 */
-
-void Unwind_1809ee4a0(undefined8 param_1,longlong param_2)
+/* unwind_ref_ptr_dtor_f40_m1448: destroy ref-pointer at +0x1448
+ *
+ * Unwind thunk: loads object from frame slot +0x40, calls
+ * ref_pointer_destructor on sub-object at offset +0x1448.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: ref_pointer_destructor */
+void unwind_ref_ptr_dtor_f40_m1448(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800c4b20(*(longlong *)(param_2 + 0x40) + 0x1448);
+  ref_pointer_destructor(*(longlong *)(param_2 + 0x40) + 0x1448);
   return;
 }
 
 
 
 
-/* Unwind@1809ee4c0 @ 0x1809ee4c0 */
-
-void Unwind_1809ee4c0(undefined8 param_1,longlong param_2)
+/* unwind_ref_ptr_dtor_f40_m1460: destroy ref-pointer at +0x1460
+ *
+ * Unwind thunk: loads object from frame slot +0x40, calls
+ * ref_pointer_destructor on sub-object at offset +0x1460.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: ref_pointer_destructor */
+void unwind_ref_ptr_dtor_f40_m1460(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800c4b20(*(longlong *)(param_2 + 0x40) + 0x1460);
+  ref_pointer_destructor(*(longlong *)(param_2 + 0x40) + 0x1460);
   return;
 }
 
 
 
 
-/* Unwind@1809ee4e0 @ 0x1809ee4e0 */
-
-void Unwind_1809ee4e0(undefined8 param_1,longlong param_2)
+/* unwind_ref_ptr_dtor_f40_m1478: destroy ref-pointer at +0x1478
+ *
+ * Unwind thunk: loads object from frame slot +0x40, calls
+ * ref_pointer_destructor on sub-object at offset +0x1478.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: ref_pointer_destructor */
+void unwind_ref_ptr_dtor_f40_m1478(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800c4b20(*(longlong *)(param_2 + 0x40) + 0x1478);
+  ref_pointer_destructor(*(longlong *)(param_2 + 0x40) + 0x1478);
   return;
 }
 
 
 
 
-/* Unwind@1809ee500 @ 0x1809ee500 */
-
-void Unwind_1809ee500(undefined8 param_1,longlong param_2)
+/* unwind_ref_ptr_dtor_f40_m1490: destroy ref-pointer at +0x1490
+ *
+ * Unwind thunk: loads object from frame slot +0x40, calls
+ * ref_pointer_destructor on sub-object at offset +0x1490.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: ref_pointer_destructor */
+void unwind_ref_ptr_dtor_f40_m1490(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800c4b20(*(longlong *)(param_2 + 0x40) + 0x1490);
+  ref_pointer_destructor(*(longlong *)(param_2 + 0x40) + 0x1490);
   return;
 }
 
 
 
 
-/* Unwind@1809ee520 @ 0x1809ee520 */
-
-void Unwind_1809ee520(undefined8 param_1,longlong param_2)
+/* unwind_resource_holder_dtor_f40_m14a8: destroy resource holder at +0x14a8
+ *
+ * Unwind thunk: loads object from frame slot +0x40, calls
+ * destruct_resource_holder on sub-object at offset +0x14a8.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: destruct_resource_holder */
+void unwind_resource_holder_dtor_f40_m14a8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800e5500(*(longlong *)(param_2 + 0x40) + 0x14a8);
+  destruct_resource_holder(*(longlong *)(param_2 + 0x40) + 0x14a8);
   return;
 }
 
 
 
 
-/* Unwind@1809ee540 @ 0x1809ee540 */
-
-void Unwind_1809ee540(undefined8 param_1,longlong param_2)
+/* unwind_refcounted_release_f40_m1528: release refcounted object at +0x1528
+ *
+ * Unwind thunk: loads object from frame slot +0x40, calls
+ * refcounted_release on sub-object at offset +0x1528.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: refcounted_release */
+void unwind_refcounted_release_f40_m1528(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x40) + 0x1528);
+  refcounted_release(*(longlong *)(param_2 + 0x40) + 0x1528);
   return;
 }
 
 
 
 
-/* Unwind@1809ee560 @ 0x1809ee560 */
-
-void Unwind_1809ee560(undefined8 param_1,longlong param_2)
+/* unwind_refcounted_release_f40_m1530: release refcounted object at +0x1530
+ *
+ * Unwind thunk: loads object from frame slot +0x40, calls
+ * refcounted_release on sub-object at offset +0x1530.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: refcounted_release */
+void unwind_refcounted_release_f40_m1530(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x40) + 0x1530);
+  refcounted_release(*(longlong *)(param_2 + 0x40) + 0x1530);
   return;
 }
 
 
 
 
-/* Unwind@1809ee580 @ 0x1809ee580 */
-
-void Unwind_1809ee580(undefined8 param_1,longlong param_2)
+/* unwind_refcounted_release_f40_m1538: release refcounted object at +0x1538
+ *
+ * Unwind thunk: loads object from frame slot +0x40, calls
+ * refcounted_release on sub-object at offset +0x1538.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: refcounted_release */
+void unwind_refcounted_release_f40_m1538(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x40) + 0x1538);
+  refcounted_release(*(longlong *)(param_2 + 0x40) + 0x1538);
   return;
 }
 
 
 
 
-/* Unwind@1809ee5a0 @ 0x1809ee5a0 */
-
-void Unwind_1809ee5a0(undefined8 param_1,longlong param_2)
+/* unwind_refcounted_release_f40_m1540: release refcounted object at +0x1540
+ *
+ * Unwind thunk: loads object from frame slot +0x40, calls
+ * refcounted_release on sub-object at offset +0x1540.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: refcounted_release */
+void unwind_refcounted_release_f40_m1540(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x40) + 0x1540);
+  refcounted_release(*(longlong *)(param_2 + 0x40) + 0x1540);
   return;
 }
 
 
 
 
-/* Unwind@1809ee5c0 @ 0x1809ee5c0 */
-
-void Unwind_1809ee5c0(undefined8 param_1,longlong param_2)
+/* unwind_refcounted_release_f40_m1548: release refcounted object at +0x1548
+ *
+ * Unwind thunk: loads object from frame slot +0x40, calls
+ * refcounted_release on sub-object at offset +0x1548.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: refcounted_release */
+void unwind_refcounted_release_f40_m1548(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x40) + 0x1548);
+  refcounted_release(*(longlong *)(param_2 + 0x40) + 0x1548);
   return;
 }
 
 
 
 
-/* Unwind@1809ee5e0 @ 0x1809ee5e0 */
-
-void Unwind_1809ee5e0(undefined8 param_1,longlong param_2)
+/* unwind_refcounted_release_f40_m1590: release refcounted object at +0x1590
+ *
+ * Unwind thunk: loads object from frame slot +0x40, calls
+ * refcounted_release on sub-object at offset +0x1590.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: refcounted_release */
+void unwind_refcounted_release_f40_m1590(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x40) + 0x1590);
+  refcounted_release(*(longlong *)(param_2 + 0x40) + 0x1590);
   return;
 }
 
 
 
 
-/* Unwind@1809ee600 @ 0x1809ee600 */
-
-void Unwind_1809ee600(undefined8 param_1,longlong param_2)
+/* unwind_refcounted_release_f40_m1598: release refcounted object at +0x1598
+ *
+ * Unwind thunk: loads object from frame slot +0x40, calls
+ * refcounted_release on sub-object at offset +0x1598.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: refcounted_release */
+void unwind_refcounted_release_f40_m1598(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x40) + 0x1598);
+  refcounted_release(*(longlong *)(param_2 + 0x40) + 0x1598);
   return;
 }
 
 
 
 
-/* Unwind@1809ee620 @ 0x1809ee620 */
-
-void Unwind_1809ee620(undefined8 param_1,longlong param_2)
+/* unwind_refcounted_release_f40_m15a0: release refcounted object at +0x15a0
+ *
+ * Unwind thunk: loads object from frame slot +0x40, calls
+ * refcounted_release on sub-object at offset +0x15a0.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: refcounted_release */
+void unwind_refcounted_release_f40_m15a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x40) + 0x15a0);
+  refcounted_release(*(longlong *)(param_2 + 0x40) + 0x15a0);
   return;
 }
 
 
 
 
-/* Unwind@1809ee640 @ 0x1809ee640 */
-
-void Unwind_1809ee640(undefined8 param_1,longlong param_2)
+/* unwind_vec_dtor_f40_m15a8_cb_release: destroy 2 refcounted ptrs (size 8) at +0x15a8
+ *
+ * Unwind thunk: loads object from frame slot +0x40, invokes
+ * _eh_vector_destructor_iterator_ on array at +0x15a8, destroying 2
+ * elements of size 8 using refcounted_release as the per-element callback.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: _eh_vector_destructor_iterator_, refcounted_release */
+void unwind_vec_dtor_f40_m15a8_cb_release(undefined8 param_1,longlong param_2)
 
 {
   _eh_vector_destructor_iterator_
-            ((void *)(*(longlong *)(param_2 + 0x40) + 0x15a8),8,2,FUN_180047830);
+            ((void *)(*(longlong *)(param_2 + 0x40) + 0x15a8),8,2,refcounted_release);
   return;
 }
 
 
 
 
-/* Unwind@1809ee680 @ 0x1809ee680 */
-
-void Unwind_1809ee680(undefined8 param_1,longlong param_2)
+/* unwind_vec_dtor_f40_m15b8_cb_release: destroy 2 refcounted ptrs (size 8) at +0x15b8
+ *
+ * Unwind thunk: loads object from frame slot +0x40, invokes
+ * _eh_vector_destructor_iterator_ on array at +0x15b8, destroying 2
+ * elements of size 8 using refcounted_release as the per-element callback.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: _eh_vector_destructor_iterator_, refcounted_release */
+void unwind_vec_dtor_f40_m15b8_cb_release(undefined8 param_1,longlong param_2)
 
 {
   _eh_vector_destructor_iterator_
-            ((void *)(*(longlong *)(param_2 + 0x40) + 0x15b8),8,2,FUN_180047830);
+            ((void *)(*(longlong *)(param_2 + 0x40) + 0x15b8),8,2,refcounted_release);
   return;
 }
 
 
 
 
-/* Unwind@1809ee6c0 @ 0x1809ee6c0 */
-
-void Unwind_1809ee6c0(undefined8 param_1,longlong param_2)
+/* unwind_vec_dtor_f40_m15c8_cb_release: destroy 2 refcounted ptrs (size 8) at +0x15c8
+ *
+ * Unwind thunk: loads object from frame slot +0x40, invokes
+ * _eh_vector_destructor_iterator_ on array at +0x15c8, destroying 2
+ * elements of size 8 using refcounted_release as the per-element callback.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: _eh_vector_destructor_iterator_, refcounted_release */
+void unwind_vec_dtor_f40_m15c8_cb_release(undefined8 param_1,longlong param_2)
 
 {
   _eh_vector_destructor_iterator_
-            ((void *)(*(longlong *)(param_2 + 0x40) + 0x15c8),8,2,FUN_180047830);
+            ((void *)(*(longlong *)(param_2 + 0x40) + 0x15c8),8,2,refcounted_release);
   return;
 }
 
 
 
 
-/* Unwind@1809ee700 @ 0x1809ee700 */
-
-void Unwind_1809ee700(undefined8 param_1,longlong param_2)
+/* unwind_refcounted_release_f40_m15d8: release refcounted object at +0x15d8
+ *
+ * Unwind thunk: loads object from frame slot +0x40, calls
+ * refcounted_release on sub-object at offset +0x15d8.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: refcounted_release */
+void unwind_refcounted_release_f40_m15d8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x40) + 0x15d8);
+  refcounted_release(*(longlong *)(param_2 + 0x40) + 0x15d8);
   return;
 }
 
 
 
 
-/* Unwind@1809ee720 @ 0x1809ee720 */
-
-void Unwind_1809ee720(undefined8 param_1,longlong param_2)
+/* unwind_vec_dtor_f40_m15e8_cb_q: destroy 2 elements (size 0x238) at +0x15e8
+ *
+ * Unwind thunk: loads object from frame slot +0x40, invokes
+ * _eh_vector_destructor_iterator_ on array at +0x15e8, destroying 2
+ * elements of size 0x238 using FUN_180054550 (funx_q) as callback.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: _eh_vector_destructor_iterator_, FUN_180054550 */
+void unwind_vec_dtor_f40_m15e8_cb_q(undefined8 param_1,longlong param_2)
 
 {
   _eh_vector_destructor_iterator_
@@ -319,153 +447,206 @@ void Unwind_1809ee720(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809ee760 @ 0x1809ee760 */
-
-void Unwind_1809ee760(undefined8 param_1,longlong param_2)
+/* unwind_array_488_dtor_f40_m1a68: destroy array-of-488 at +0x1a68
+ *
+ * Unwind thunk: loads object from frame slot +0x40, calls
+ * destruct_array_488 on sub-object at offset +0x1a68.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: destruct_array_488 */
+void unwind_array_488_dtor_f40_m1a68(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800e5590(*(longlong *)(param_2 + 0x40) + 0x1a68);
+  destruct_array_488(*(longlong *)(param_2 + 0x40) + 0x1a68);
   return;
 }
 
 
 
 
-/* Unwind@1809ee780 @ 0x1809ee780 */
-
-void Unwind_1809ee780(undefined8 param_1,longlong param_2)
+/* unwind_array_248_dtor_f40_m23c8: destroy array-of-248 at +0x23c8
+ *
+ * Unwind thunk: loads object from frame slot +0x40, calls
+ * destruct_array_248 on sub-object at offset +0x23c8.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: destruct_array_248 */
+void unwind_array_248_dtor_f40_m23c8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800e55c0(*(longlong *)(param_2 + 0x40) + 0x23c8);
+  destruct_array_248(*(longlong *)(param_2 + 0x40) + 0x23c8);
   return;
 }
 
 
 
 
-/* Unwind@1809ee7a0 @ 0x1809ee7a0 */
-
-void Unwind_1809ee7a0(undefined8 param_1,longlong param_2)
+/* unwind_array_248_dtor_f40_m2860: destroy array-of-248 at +0x2860
+ *
+ * Unwind thunk: loads object from frame slot +0x40, calls
+ * destruct_array_248 on sub-object at offset +0x2860.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: destruct_array_248 */
+void unwind_array_248_dtor_f40_m2860(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800e55c0(*(longlong *)(param_2 + 0x40) + 0x2860);
+  destruct_array_248(*(longlong *)(param_2 + 0x40) + 0x2860);
   return;
 }
 
 
 
 
-/* Unwind@1809ee7c0 @ 0x1809ee7c0 */
-
-void Unwind_1809ee7c0(undefined8 param_1,longlong param_2)
+/* unwind_refcounted_release_f40_m3d00: release refcounted object at +0x3d00
+ *
+ * Unwind thunk: loads object from frame slot +0x40, calls
+ * refcounted_release on sub-object at offset +0x3d00.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: refcounted_release */
+void unwind_refcounted_release_f40_m3d00(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x40) + 0x3d00);
+  refcounted_release(*(longlong *)(param_2 + 0x40) + 0x3d00);
   return;
 }
 
 
 
 
-/* Unwind@1809ee7e0 @ 0x1809ee7e0 */
-
-void Unwind_1809ee7e0(undefined8 param_1,longlong param_2)
+/* unwind_array_488_dtor_f40_m3d88: destroy array-of-488 at +0x3d88
+ *
+ * Unwind thunk: loads object from frame slot +0x40, calls
+ * destruct_array_488 on sub-object at offset +0x3d88.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: destruct_array_488 */
+void unwind_array_488_dtor_f40_m3d88(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800e5590(*(longlong *)(param_2 + 0x40) + 0x3d88);
+  destruct_array_488(*(longlong *)(param_2 + 0x40) + 0x3d88);
   return;
 }
 
 
 
 
-/* Unwind@1809ee800 @ 0x1809ee800 */
-
-void Unwind_1809ee800(undefined8 param_1,longlong param_2)
+/* unwind_array_4808_dtor_f40_m46a0: destroy array-of-4808 at +0x46a0
+ *
+ * Unwind thunk: loads object from frame slot +0x40, calls
+ * destruct_array_4808 on sub-object at offset +0x46a0.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: destruct_array_4808 */
+void unwind_array_4808_dtor_f40_m46a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800e55f0(*(longlong *)(param_2 + 0x40) + 0x46a0);
+  destruct_array_4808(*(longlong *)(param_2 + 0x40) + 0x46a0);
   return;
 }
 
 
 
 
-/* Unwind@1809ee820 @ 0x1809ee820 */
-
-void Unwind_1809ee820(undefined8 param_1,longlong param_2)
+/* unwind_array_908_dtor_f40_md6b8: destroy array-of-908 at +0xd6b8
+ *
+ * Unwind thunk: loads object from frame slot +0x40, calls
+ * destruct_array_908 on sub-object at offset +0xd6b8.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: destruct_array_908 */
+void unwind_array_908_dtor_f40_md6b8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800e5620(*(longlong *)(param_2 + 0x40) + 0xd6b8);
+  destruct_array_908(*(longlong *)(param_2 + 0x40) + 0xd6b8);
   return;
 }
 
 
 
 
-/* Unwind@1809ee840 @ 0x1809ee840 */
-
-void Unwind_1809ee840(undefined8 param_1,longlong param_2)
+/* unwind_array_50_dtor_f40_me8d0: destroy array-of-50 at +0xe8d0
+ *
+ * Unwind thunk: loads object from frame slot +0x40, calls
+ * destruct_array_50 on sub-object at offset +0xe8d0.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: destruct_array_50 */
+void unwind_array_50_dtor_f40_me8d0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800e5650(*(longlong *)(param_2 + 0x40) + 0xe8d0);
+  destruct_array_50(*(longlong *)(param_2 + 0x40) + 0xe8d0);
   return;
 }
 
 
 
 
-/* Unwind@1809ee860 @ 0x1809ee860 */
-
-void Unwind_1809ee860(undefined8 param_1,longlong param_2)
+/* unwind_array_488_dtor_f40_me978: destroy array-of-488 at +0xe978
+ *
+ * Unwind thunk: loads object from frame slot +0x40, calls
+ * destruct_array_488 on sub-object at offset +0xe978.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: destruct_array_488 */
+void unwind_array_488_dtor_f40_me978(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800e5590(*(longlong *)(param_2 + 0x40) + 0xe978);
+  destruct_array_488(*(longlong *)(param_2 + 0x40) + 0xe978);
   return;
 }
 
 
 
 
-/* Unwind@1809ee880 @ 0x1809ee880 */
-
-void Unwind_1809ee880(undefined8 param_1,longlong param_2)
+/* unwind_array_50_dtor_f40_mf290: destroy array-of-50 at +0xf290
+ *
+ * Unwind thunk: loads object from frame slot +0x40, calls
+ * destruct_array_50 on sub-object at offset +0xf290.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: destruct_array_50 */
+void unwind_array_50_dtor_f40_mf290(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800e5650(*(longlong *)(param_2 + 0x40) + 0xf290);
+  destruct_array_50(*(longlong *)(param_2 + 0x40) + 0xf290);
   return;
 }
 
 
 
 
-/* Unwind@1809ee8a0 @ 0x1809ee8a0 */
-
-void Unwind_1809ee8a0(undefined8 param_1,longlong param_2)
+/* unwind_array_98_dtor_f40_mf338: destroy array-of-98 at +0xf338
+ *
+ * Unwind thunk: loads object from frame slot +0x40, calls
+ * destruct_array_98 on sub-object at offset +0xf338.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: destruct_array_98 */
+void unwind_array_98_dtor_f40_mf338(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800e5680(*(longlong *)(param_2 + 0x40) + 0xf338);
+  destruct_array_98(*(longlong *)(param_2 + 0x40) + 0xf338);
   return;
 }
 
 
 
 
-/* Unwind@1809ee8c0 @ 0x1809ee8c0 */
-
-void Unwind_1809ee8c0(undefined8 param_1,longlong param_2)
+/* unwind_array_248_dtor_f40_mf470: destroy array-of-248 at +0xf470
+ *
+ * Unwind thunk: loads object from frame slot +0x40, calls
+ * destruct_array_248 on sub-object at offset +0xf470.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: destruct_array_248 */
+void unwind_array_248_dtor_f40_mf470(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800e55c0(*(longlong *)(param_2 + 0x40) + 0xf470);
+  destruct_array_248(*(longlong *)(param_2 + 0x40) + 0xf470);
   return;
 }
 
 
 
 
-/* Unwind@1809ee8e0 @ 0x1809ee8e0 */
-
-void Unwind_1809ee8e0(undefined8 param_1,longlong param_2)
+/* unwind_vec_dtor_f48_direct_cb_j: destroy 2 elements (size 0x248) at f48
+ *
+ * Unwind thunk: loads array pointer directly from frame slot +0x48,
+ * invokes _eh_vector_destructor_iterator_ destroying 2 elements of
+ * size 0x248 using FUN_1800f76d0 (funx_j) as the per-element callback.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: _eh_vector_destructor_iterator_, FUN_1800f76d0 */
+void unwind_vec_dtor_f48_direct_cb_j(undefined8 param_1,longlong param_2)
 
 {
   _eh_vector_destructor_iterator_(*(void **)(param_2 + 0x48),0x248,2,FUN_1800f76d0);
@@ -475,9 +656,14 @@ void Unwind_1809ee8e0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809ee910 @ 0x1809ee910 */
-
-void Unwind_1809ee910(undefined8 param_1,longlong param_2)
+/* unwind_vec_dtor_f48_direct_cb_k: destroy 2 elements (size 0x98) at f48
+ *
+ * Unwind thunk: loads array pointer directly from frame slot +0x48,
+ * invokes _eh_vector_destructor_iterator_ destroying 2 elements of
+ * size 0x98 using FUN_1800f7730 (funx_k) as the per-element callback.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: _eh_vector_destructor_iterator_, FUN_1800f7730 */
+void unwind_vec_dtor_f48_direct_cb_k(undefined8 param_1,longlong param_2)
 
 {
   _eh_vector_destructor_iterator_(*(void **)(param_2 + 0x48),0x98,2,FUN_1800f7730);
@@ -487,9 +673,14 @@ void Unwind_1809ee910(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809ee940 @ 0x1809ee940 */
-
-void Unwind_1809ee940(undefined8 param_1,longlong param_2)
+/* unwind_vec_dtor_f48_direct_cb_l: destroy 2 elements (size 0x50) at f48
+ *
+ * Unwind thunk: loads array pointer directly from frame slot +0x48,
+ * invokes _eh_vector_destructor_iterator_ destroying 2 elements of
+ * size 0x50 using FUN_1800f7790 (funx_l) as the per-element callback.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: _eh_vector_destructor_iterator_, FUN_1800f7790 */
+void unwind_vec_dtor_f48_direct_cb_l(undefined8 param_1,longlong param_2)
 
 {
   _eh_vector_destructor_iterator_(*(void **)(param_2 + 0x48),0x50,2,FUN_1800f7790);
@@ -499,9 +690,14 @@ void Unwind_1809ee940(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809ee970 @ 0x1809ee970 */
-
-void Unwind_1809ee970(undefined8 param_1,longlong param_2)
+/* unwind_vec_dtor_f48_direct_cb_m: destroy 2 elements (size 0x488) at f48
+ *
+ * Unwind thunk: loads array pointer directly from frame slot +0x48,
+ * invokes _eh_vector_destructor_iterator_ destroying 2 elements of
+ * size 0x488 using FUN_1800f77f0 (funx_m) as the per-element callback.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: _eh_vector_destructor_iterator_, FUN_1800f77f0 */
+void unwind_vec_dtor_f48_direct_cb_m(undefined8 param_1,longlong param_2)
 
 {
   _eh_vector_destructor_iterator_(*(void **)(param_2 + 0x48),0x488,2,FUN_1800f77f0);
@@ -511,9 +707,14 @@ void Unwind_1809ee970(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809ee9a0 @ 0x1809ee9a0 */
-
-void Unwind_1809ee9a0(undefined8 param_1,longlong param_2)
+/* unwind_vec_dtor_f48_direct_cb_n: destroy 2 elements (size 0x908) at f48
+ *
+ * Unwind thunk: loads array pointer directly from frame slot +0x48,
+ * invokes _eh_vector_destructor_iterator_ destroying 2 elements of
+ * size 0x908 using FUN_1800f7970 (funx_n) as the per-element callback.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: _eh_vector_destructor_iterator_, FUN_1800f7970 */
+void unwind_vec_dtor_f48_direct_cb_n(undefined8 param_1,longlong param_2)
 
 {
   _eh_vector_destructor_iterator_(*(void **)(param_2 + 0x48),0x908,2,FUN_1800f7970);
@@ -523,9 +724,14 @@ void Unwind_1809ee9a0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809ee9d0 @ 0x1809ee9d0 */
-
-void Unwind_1809ee9d0(undefined8 param_1,longlong param_2)
+/* unwind_vec_dtor_f48_direct_cb_o: destroy 2 elements (size 0x4808) at f48
+ *
+ * Unwind thunk: loads array pointer directly from frame slot +0x48,
+ * invokes _eh_vector_destructor_iterator_ destroying 2 elements of
+ * size 0x4808 using FUN_1800f79d0 (funx_o) as the per-element callback.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: _eh_vector_destructor_iterator_, FUN_1800f79d0 */
+void unwind_vec_dtor_f48_direct_cb_o(undefined8 param_1,longlong param_2)
 
 {
   _eh_vector_destructor_iterator_(*(void **)(param_2 + 0x48),0x4808,2,FUN_1800f79d0);
@@ -535,21 +741,30 @@ void Unwind_1809ee9d0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809eea00 @ 0x1809eea00 */
-
-void Unwind_1809eea00(undefined8 param_1,longlong param_2)
+/* unwind_refcounted_release_f48_m8: release refcounted object at +0x8
+ *
+ * Unwind thunk: loads object from frame slot +0x48, calls
+ * refcounted_release on sub-object at offset +0x8.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: refcounted_release */
+void unwind_refcounted_release_f48_m8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x48) + 8);
+  refcounted_release(*(longlong *)(param_2 + 0x48) + 8);
   return;
 }
 
 
 
 
-/* Unwind@1809eea10 @ 0x1809eea10 */
-
-void Unwind_1809eea10(undefined8 param_1,longlong param_2)
+/* unwind_vec_dtor_f48_m8_cb_p: destroy 2 elements (size 0x18) at +0x8
+ *
+ * Unwind thunk: loads object from frame slot +0x48, invokes
+ * _eh_vector_destructor_iterator_ on array at +0x8, destroying 2
+ * elements of size 0x18 using FUN_1800f7bf0 (funx_p) as callback.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: _eh_vector_destructor_iterator_, FUN_1800f7bf0 */
+void unwind_vec_dtor_f48_m8_cb_p(undefined8 param_1,longlong param_2)
 
 {
   _eh_vector_destructor_iterator_((void *)(*(longlong *)(param_2 + 0x48) + 8),0x18,2,FUN_1800f7bf0);
@@ -559,9 +774,14 @@ void Unwind_1809eea10(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809eea40 @ 0x1809eea40 */
-
-void Unwind_1809eea40(undefined8 param_1,longlong param_2)
+/* unwind_vec_dtor_f40_m8_cb_p: destroy 2 elements (size 0x18) at +0x8
+ *
+ * Unwind thunk: loads object from frame slot +0x40, invokes
+ * _eh_vector_destructor_iterator_ on array at +0x8, destroying 2
+ * elements of size 0x18 using FUN_1800f7bf0 (funx_p) as callback.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: _eh_vector_destructor_iterator_, FUN_1800f7bf0 */
+void unwind_vec_dtor_f40_m8_cb_p(undefined8 param_1,longlong param_2)
 
 {
   _eh_vector_destructor_iterator_((void *)(*(longlong *)(param_2 + 0x40) + 8),0x18,2,FUN_1800f7bf0);
@@ -571,33 +791,46 @@ void Unwind_1809eea40(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809eea70 @ 0x1809eea70 */
-
-void Unwind_1809eea70(undefined8 param_1,longlong param_2)
+/* unwind_const_string_dtor_f40_m48: destroy const-string at +0x48
+ *
+ * Unwind thunk: loads object from frame slot +0x40, calls
+ * const_string_destructor on sub-object at offset +0x48.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: const_string_destructor */
+void unwind_const_string_dtor_f40_m48(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18007eb20(*(longlong *)(param_2 + 0x40) + 0x48);
+  const_string_destructor(*(longlong *)(param_2 + 0x40) + 0x48);
   return;
 }
 
 
 
 
-/* Unwind@1809eea80 @ 0x1809eea80 */
-
-void Unwind_1809eea80(undefined8 param_1,longlong param_2)
+/* unwind_vector_string_dtor_f48_direct: destroy string-vector at f48
+ *
+ * Unwind thunk: loads pointer directly from frame slot +0x48, calls
+ * vector_string_destroy on it.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: vector_string_destroy */
+void unwind_vector_string_dtor_f48_direct(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180089b60(*(undefined8 *)(param_2 + 0x48));
+  vector_string_destroy(*(undefined8 *)(param_2 + 0x48));
   return;
 }
 
 
 
 
-/* Unwind@1809eea90 @ 0x1809eea90 */
-
-void Unwind_1809eea90(undefined8 param_1,longlong param_2)
+/* unwind_vec_dtor_f40_direct_cb_m: destroy 2 elements (size 0x488) at f40
+ *
+ * Unwind thunk: loads array pointer directly from frame slot +0x40,
+ * invokes _eh_vector_destructor_iterator_ destroying 2 elements of
+ * size 0x488 using FUN_1800f77f0 (funx_m) as the per-element callback.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: _eh_vector_destructor_iterator_, FUN_1800f77f0 */
+void unwind_vec_dtor_f40_direct_cb_m(undefined8 param_1,longlong param_2)
 
 {
   _eh_vector_destructor_iterator_(*(void **)(param_2 + 0x40),0x488,2,FUN_1800f77f0);
@@ -607,9 +840,14 @@ void Unwind_1809eea90(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809eeac0 @ 0x1809eeac0 */
-
-void Unwind_1809eeac0(undefined8 param_1,longlong param_2)
+/* unwind_vec_dtor_f40_direct_cb_j: destroy 2 elements (size 0x248) at f40
+ *
+ * Unwind thunk: loads array pointer directly from frame slot +0x40,
+ * invokes _eh_vector_destructor_iterator_ destroying 2 elements of
+ * size 0x248 using FUN_1800f76d0 (funx_j) as the per-element callback.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: _eh_vector_destructor_iterator_, FUN_1800f76d0 */
+void unwind_vec_dtor_f40_direct_cb_j(undefined8 param_1,longlong param_2)
 
 {
   _eh_vector_destructor_iterator_(*(void **)(param_2 + 0x40),0x248,2,FUN_1800f76d0);
@@ -619,9 +857,14 @@ void Unwind_1809eeac0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809eeaf0 @ 0x1809eeaf0 */
-
-void Unwind_1809eeaf0(undefined8 param_1,longlong param_2)
+/* unwind_vec_dtor_f40_direct_cb_o: destroy 2 elements (size 0x4808) at f40
+ *
+ * Unwind thunk: loads array pointer directly from frame slot +0x40,
+ * invokes _eh_vector_destructor_iterator_ destroying 2 elements of
+ * size 0x4808 using FUN_1800f79d0 (funx_o) as the per-element callback.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: _eh_vector_destructor_iterator_, FUN_1800f79d0 */
+void unwind_vec_dtor_f40_direct_cb_o(undefined8 param_1,longlong param_2)
 
 {
   _eh_vector_destructor_iterator_(*(void **)(param_2 + 0x40),0x4808,2,FUN_1800f79d0);
@@ -631,9 +874,14 @@ void Unwind_1809eeaf0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809eeb20 @ 0x1809eeb20 */
-
-void Unwind_1809eeb20(undefined8 param_1,longlong param_2)
+/* unwind_vec_dtor_f40_direct_cb_n: destroy 2 elements (size 0x908) at f40
+ *
+ * Unwind thunk: loads array pointer directly from frame slot +0x40,
+ * invokes _eh_vector_destructor_iterator_ destroying 2 elements of
+ * size 0x908 using FUN_1800f7970 (funx_n) as the per-element callback.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: _eh_vector_destructor_iterator_, FUN_1800f7970 */
+void unwind_vec_dtor_f40_direct_cb_n(undefined8 param_1,longlong param_2)
 
 {
   _eh_vector_destructor_iterator_(*(void **)(param_2 + 0x40),0x908,2,FUN_1800f7970);
@@ -643,9 +891,14 @@ void Unwind_1809eeb20(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809eeb50 @ 0x1809eeb50 */
-
-void Unwind_1809eeb50(undefined8 param_1,longlong param_2)
+/* unwind_vec_dtor_f40_direct_cb_l: destroy 2 elements (size 0x50) at f40
+ *
+ * Unwind thunk: loads array pointer directly from frame slot +0x40,
+ * invokes _eh_vector_destructor_iterator_ destroying 2 elements of
+ * size 0x50 using FUN_1800f7790 (funx_l) as the per-element callback.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: _eh_vector_destructor_iterator_, FUN_1800f7790 */
+void unwind_vec_dtor_f40_direct_cb_l(undefined8 param_1,longlong param_2)
 
 {
   _eh_vector_destructor_iterator_(*(void **)(param_2 + 0x40),0x50,2,FUN_1800f7790);
@@ -655,9 +908,14 @@ void Unwind_1809eeb50(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809eeb80 @ 0x1809eeb80 */
-
-void Unwind_1809eeb80(undefined8 param_1,longlong param_2)
+/* unwind_vec_dtor_f40_direct_cb_k: destroy 2 elements (size 0x98) at f40
+ *
+ * Unwind thunk: loads array pointer directly from frame slot +0x40,
+ * invokes _eh_vector_destructor_iterator_ destroying 2 elements of
+ * size 0x98 using FUN_1800f7730 (funx_k) as the per-element callback.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: _eh_vector_destructor_iterator_, FUN_1800f7730 */
+void unwind_vec_dtor_f40_direct_cb_k(undefined8 param_1,longlong param_2)
 
 {
   _eh_vector_destructor_iterator_(*(void **)(param_2 + 0x40),0x98,2,FUN_1800f7730);
@@ -667,9 +925,14 @@ void Unwind_1809eeb80(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809eebb0 @ 0x1809eebb0 */
-
-void Unwind_1809eebb0(undefined8 param_1,longlong param_2)
+/* unwind_funx_a_fa0_m70: destroy unknown sub-object at +0x70
+ *
+ * Unwind thunk: loads object from frame slot +0xa0, calls
+ * FUN_18004ba80 (funx_a — likely a container/array destructor) on the
+ * sub-object at offset +0x70.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: FUN_18004ba80 */
+void unwind_funx_a_fa0_m70(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004ba80(*(longlong *)(param_2 + 0xa0) + 0x70);
@@ -679,45 +942,61 @@ void Unwind_1809eebb0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809eebc0 @ 0x1809eebc0 */
-
-void Unwind_1809eebc0(undefined8 param_1,longlong param_2)
+/* unwind_refcounted_release_fe0_direct: release refcounted object at fe0
+ *
+ * Unwind thunk: loads pointer directly from frame slot +0xe0, calls
+ * refcounted_release on it.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: refcounted_release */
+void unwind_refcounted_release_fe0_direct(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(undefined8 *)(param_2 + 0xe0));
+  refcounted_release(*(undefined8 *)(param_2 + 0xe0));
   return;
 }
 
 
 
 
-/* Unwind@1809eebd0 @ 0x1809eebd0 */
-
-void Unwind_1809eebd0(undefined8 param_1,longlong param_2)
+/* unwind_refcounted_release_fe0_m10: release refcounted object at +0x10
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * refcounted_release on sub-object at offset +0x10.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: refcounted_release */
+void unwind_refcounted_release_fe0_m10(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0xe0) + 0x10);
+  refcounted_release(*(longlong *)(param_2 + 0xe0) + 0x10);
   return;
 }
 
 
 
 
-/* Unwind@1809eebe0 @ 0x1809eebe0 */
-
-void Unwind_1809eebe0(undefined8 param_1,longlong param_2)
+/* unwind_free_if_nonnull_fe0_m20: free memory at +0x20 if non-null
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * free_if_nonnull on sub-object at offset +0x20.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: free_if_nonnull */
+void unwind_free_if_nonnull_fe0_m20(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(longlong *)(param_2 + 0xe0) + 0x20);
+  free_if_nonnull(*(longlong *)(param_2 + 0xe0) + 0x20);
   return;
 }
 
 
 
 
-/* Unwind@1809eebf0 @ 0x1809eebf0 */
-
-void Unwind_1809eebf0(undefined8 param_1,longlong param_2)
+/* unwind_funx_b_fe0_m40: destroy unknown sub-object at +0x40
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * FUN_18004e580 (funx_b) on sub-object at offset +0x40.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: FUN_18004e580 */
+void unwind_funx_b_fe0_m40(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004e580(*(longlong *)(param_2 + 0xe0) + 0x40);
@@ -727,21 +1006,30 @@ void Unwind_1809eebf0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809eec00 @ 0x1809eec00 */
-
-void Unwind_1809eec00(undefined8 param_1,longlong param_2)
+/* unwind_refcounted_release_fe0_m60: release refcounted object at +0x60
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * refcounted_release on sub-object at offset +0x60.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: refcounted_release */
+void unwind_refcounted_release_fe0_m60(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0xe0) + 0x60);
+  refcounted_release(*(longlong *)(param_2 + 0xe0) + 0x60);
   return;
 }
 
 
 
 
-/* Unwind@1809eec10 @ 0x1809eec10 */
-
-void Unwind_1809eec10(undefined8 param_1,longlong param_2)
+/* unwind_funx_a_fe0_m68: destroy unknown sub-object at +0x68
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * FUN_18004ba80 (funx_a — likely a container/array destructor) on the
+ * sub-object at offset +0x68.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: FUN_18004ba80 */
+void unwind_funx_a_fe0_m68(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004ba80(*(longlong *)(param_2 + 0xe0) + 0x68);
@@ -751,33 +1039,46 @@ void Unwind_1809eec10(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809eec20 @ 0x1809eec20 */
-
-void Unwind_1809eec20(undefined8 param_1,longlong param_2)
+/* unwind_skinning_buffers_dtor_fe0_mb8: destroy skinning buffers at +0xb8
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * skinning_buffers_destructor on sub-object at offset +0xb8.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: skinning_buffers_destructor */
+void unwind_skinning_buffers_dtor_fe0_mb8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801df3f0(*(longlong *)(param_2 + 0xe0) + 0xb8);
+  skinning_buffers_destructor(*(longlong *)(param_2 + 0xe0) + 0xb8);
   return;
 }
 
 
 
 
-/* Unwind@1809eec40 @ 0x1809eec40 */
-
-void Unwind_1809eec40(undefined8 param_1,longlong param_2)
+/* unwind_array_18_dtor_fe0_mee0: destroy array-of-18 at +0xee0
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * destruct_array_18 on sub-object at offset +0xee0.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: destruct_array_18 */
+void unwind_array_18_dtor_fe0_mee0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800e54c0(*(longlong *)(param_2 + 0xe0) + 0xee0);
+  destruct_array_18(*(longlong *)(param_2 + 0xe0) + 0xee0);
   return;
 }
 
 
 
 
-/* Unwind@1809eec60 @ 0x1809eec60 */
-
-void Unwind_1809eec60(undefined8 param_1,longlong param_2)
+/* unwind_vec_dtor_fe0_mf20_cb_e: destroy 0x1d elements (size 0x20) at +0xf20
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, invokes
+ * _eh_vector_destructor_iterator_ on array at +0xf20, destroying 0x1d
+ * elements of size 0x20 using FUN_180722f20 (funx_e) as callback.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: _eh_vector_destructor_iterator_, FUN_180722f20 */
+void unwind_vec_dtor_fe0_mf20_cb_e(undefined8 param_1,longlong param_2)
 
 {
   _eh_vector_destructor_iterator_
@@ -788,9 +1089,14 @@ void Unwind_1809eec60(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809eeca0 @ 0x1809eeca0 */
-
-void Unwind_1809eeca0(undefined8 param_1,longlong param_2)
+/* unwind_funx_a_fe0_m1360: destroy unknown sub-object at +0x1360
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * FUN_18004ba80 (funx_a — likely a container/array destructor) on the
+ * sub-object at offset +0x1360.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: FUN_18004ba80 */
+void unwind_funx_a_fe0_m1360(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004ba80(*(longlong *)(param_2 + 0xe0) + 0x1360);
@@ -800,264 +1106,356 @@ void Unwind_1809eeca0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809eecc0 @ 0x1809eecc0 */
-
-void Unwind_1809eecc0(undefined8 param_1,longlong param_2)
+/* unwind_var_string_pair_dtor_fe0_m13b0: destroy var-string pair at +0x13b0
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * var_string_pair_destroy on sub-object at offset +0x13b0.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: var_string_pair_destroy */
+void unwind_var_string_pair_dtor_fe0_m13b0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005dd10(*(longlong *)(param_2 + 0xe0) + 0x13b0);
+  var_string_pair_destroy(*(longlong *)(param_2 + 0xe0) + 0x13b0);
   return;
 }
 
 
 
 
-/* Unwind@1809eece0 @ 0x1809eece0 */
-
-void Unwind_1809eece0(undefined8 param_1,longlong param_2)
+/* unwind_ref_ptr_dtor_fe0_m1400: destroy ref-pointer at +0x1400
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * ref_pointer_destructor on sub-object at offset +0x1400.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: ref_pointer_destructor */
+void unwind_ref_ptr_dtor_fe0_m1400(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800c4b20(*(longlong *)(param_2 + 0xe0) + 0x1400);
+  ref_pointer_destructor(*(longlong *)(param_2 + 0xe0) + 0x1400);
   return;
 }
 
 
 
 
-/* Unwind@1809eed00 @ 0x1809eed00 */
-
-void Unwind_1809eed00(undefined8 param_1,longlong param_2)
+/* unwind_ref_ptr_dtor_fe0_m1418: destroy ref-pointer at +0x1418
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * ref_pointer_destructor on sub-object at offset +0x1418.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: ref_pointer_destructor */
+void unwind_ref_ptr_dtor_fe0_m1418(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800c4b20(*(longlong *)(param_2 + 0xe0) + 0x1418);
+  ref_pointer_destructor(*(longlong *)(param_2 + 0xe0) + 0x1418);
   return;
 }
 
 
 
 
-/* Unwind@1809eed20 @ 0x1809eed20 */
-
-void Unwind_1809eed20(undefined8 param_1,longlong param_2)
+/* unwind_ref_ptr_dtor_fe0_m1430: destroy ref-pointer at +0x1430
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * ref_pointer_destructor on sub-object at offset +0x1430.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: ref_pointer_destructor */
+void unwind_ref_ptr_dtor_fe0_m1430(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800c4b20(*(longlong *)(param_2 + 0xe0) + 0x1430);
+  ref_pointer_destructor(*(longlong *)(param_2 + 0xe0) + 0x1430);
   return;
 }
 
 
 
 
-/* Unwind@1809eed40 @ 0x1809eed40 */
-
-void Unwind_1809eed40(undefined8 param_1,longlong param_2)
+/* unwind_ref_ptr_dtor_fe0_m1448: destroy ref-pointer at +0x1448
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * ref_pointer_destructor on sub-object at offset +0x1448.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: ref_pointer_destructor */
+void unwind_ref_ptr_dtor_fe0_m1448(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800c4b20(*(longlong *)(param_2 + 0xe0) + 0x1448);
+  ref_pointer_destructor(*(longlong *)(param_2 + 0xe0) + 0x1448);
   return;
 }
 
 
 
 
-/* Unwind@1809eed60 @ 0x1809eed60 */
-
-void Unwind_1809eed60(undefined8 param_1,longlong param_2)
+/* unwind_ref_ptr_dtor_fe0_m1460: destroy ref-pointer at +0x1460
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * ref_pointer_destructor on sub-object at offset +0x1460.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: ref_pointer_destructor */
+void unwind_ref_ptr_dtor_fe0_m1460(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800c4b20(*(longlong *)(param_2 + 0xe0) + 0x1460);
+  ref_pointer_destructor(*(longlong *)(param_2 + 0xe0) + 0x1460);
   return;
 }
 
 
 
 
-/* Unwind@1809eed80 @ 0x1809eed80 */
-
-void Unwind_1809eed80(undefined8 param_1,longlong param_2)
+/* unwind_ref_ptr_dtor_fe0_m1478: destroy ref-pointer at +0x1478
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * ref_pointer_destructor on sub-object at offset +0x1478.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: ref_pointer_destructor */
+void unwind_ref_ptr_dtor_fe0_m1478(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800c4b20(*(longlong *)(param_2 + 0xe0) + 0x1478);
+  ref_pointer_destructor(*(longlong *)(param_2 + 0xe0) + 0x1478);
   return;
 }
 
 
 
 
-/* Unwind@1809eeda0 @ 0x1809eeda0 */
-
-void Unwind_1809eeda0(undefined8 param_1,longlong param_2)
+/* unwind_ref_ptr_dtor_fe0_m1490: destroy ref-pointer at +0x1490
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * ref_pointer_destructor on sub-object at offset +0x1490.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: ref_pointer_destructor */
+void unwind_ref_ptr_dtor_fe0_m1490(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800c4b20(*(longlong *)(param_2 + 0xe0) + 0x1490);
+  ref_pointer_destructor(*(longlong *)(param_2 + 0xe0) + 0x1490);
   return;
 }
 
 
 
 
-/* Unwind@1809eedc0 @ 0x1809eedc0 */
-
-void Unwind_1809eedc0(undefined8 param_1,longlong param_2)
+/* unwind_resource_holder_dtor_fe0_m14a8: destroy resource holder at +0x14a8
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * destruct_resource_holder on sub-object at offset +0x14a8.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: destruct_resource_holder */
+void unwind_resource_holder_dtor_fe0_m14a8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800e5500(*(longlong *)(param_2 + 0xe0) + 0x14a8);
+  destruct_resource_holder(*(longlong *)(param_2 + 0xe0) + 0x14a8);
   return;
 }
 
 
 
 
-/* Unwind@1809eede0 @ 0x1809eede0 */
-
-void Unwind_1809eede0(undefined8 param_1,longlong param_2)
+/* unwind_refcounted_release_fe0_m1528: release refcounted object at +0x1528
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * refcounted_release on sub-object at offset +0x1528.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: refcounted_release */
+void unwind_refcounted_release_fe0_m1528(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0xe0) + 0x1528);
+  refcounted_release(*(longlong *)(param_2 + 0xe0) + 0x1528);
   return;
 }
 
 
 
 
-/* Unwind@1809eee00 @ 0x1809eee00 */
-
-void Unwind_1809eee00(undefined8 param_1,longlong param_2)
+/* unwind_refcounted_release_fe0_m1530: release refcounted object at +0x1530
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * refcounted_release on sub-object at offset +0x1530.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: refcounted_release */
+void unwind_refcounted_release_fe0_m1530(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0xe0) + 0x1530);
+  refcounted_release(*(longlong *)(param_2 + 0xe0) + 0x1530);
   return;
 }
 
 
 
 
-/* Unwind@1809eee20 @ 0x1809eee20 */
-
-void Unwind_1809eee20(undefined8 param_1,longlong param_2)
+/* unwind_refcounted_release_fe0_m1538: release refcounted object at +0x1538
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * refcounted_release on sub-object at offset +0x1538.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: refcounted_release */
+void unwind_refcounted_release_fe0_m1538(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0xe0) + 0x1538);
+  refcounted_release(*(longlong *)(param_2 + 0xe0) + 0x1538);
   return;
 }
 
 
 
 
-/* Unwind@1809eee40 @ 0x1809eee40 */
-
-void Unwind_1809eee40(undefined8 param_1,longlong param_2)
+/* unwind_refcounted_release_fe0_m1540: release refcounted object at +0x1540
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * refcounted_release on sub-object at offset +0x1540.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: refcounted_release */
+void unwind_refcounted_release_fe0_m1540(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0xe0) + 0x1540);
+  refcounted_release(*(longlong *)(param_2 + 0xe0) + 0x1540);
   return;
 }
 
 
 
 
-/* Unwind@1809eee60 @ 0x1809eee60 */
-
-void Unwind_1809eee60(undefined8 param_1,longlong param_2)
+/* unwind_refcounted_release_fe0_m1548: release refcounted object at +0x1548
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * refcounted_release on sub-object at offset +0x1548.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: refcounted_release */
+void unwind_refcounted_release_fe0_m1548(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0xe0) + 0x1548);
+  refcounted_release(*(longlong *)(param_2 + 0xe0) + 0x1548);
   return;
 }
 
 
 
 
-/* Unwind@1809eee80 @ 0x1809eee80 */
-
-void Unwind_1809eee80(undefined8 param_1,longlong param_2)
+/* unwind_refcounted_release_fe0_m1590: release refcounted object at +0x1590
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * refcounted_release on sub-object at offset +0x1590.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: refcounted_release */
+void unwind_refcounted_release_fe0_m1590(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0xe0) + 0x1590);
+  refcounted_release(*(longlong *)(param_2 + 0xe0) + 0x1590);
   return;
 }
 
 
 
 
-/* Unwind@1809eeea0 @ 0x1809eeea0 */
-
-void Unwind_1809eeea0(undefined8 param_1,longlong param_2)
+/* unwind_refcounted_release_fe0_m1598: release refcounted object at +0x1598
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * refcounted_release on sub-object at offset +0x1598.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: refcounted_release */
+void unwind_refcounted_release_fe0_m1598(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0xe0) + 0x1598);
+  refcounted_release(*(longlong *)(param_2 + 0xe0) + 0x1598);
   return;
 }
 
 
 
 
-/* Unwind@1809eeec0 @ 0x1809eeec0 */
-
-void Unwind_1809eeec0(undefined8 param_1,longlong param_2)
+/* unwind_refcounted_release_fe0_m15a0: release refcounted object at +0x15a0
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * refcounted_release on sub-object at offset +0x15a0.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: refcounted_release */
+void unwind_refcounted_release_fe0_m15a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0xe0) + 0x15a0);
+  refcounted_release(*(longlong *)(param_2 + 0xe0) + 0x15a0);
   return;
 }
 
 
 
 
-/* Unwind@1809eeee0 @ 0x1809eeee0 */
-
-void Unwind_1809eeee0(undefined8 param_1,longlong param_2)
+/* unwind_vec_dtor_fe0_m15a8_cb_release: destroy 2 refcounted ptrs (size 8) at +0x15a8
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, invokes
+ * _eh_vector_destructor_iterator_ on array at +0x15a8, destroying 2
+ * elements of size 8 using refcounted_release as the per-element callback.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: _eh_vector_destructor_iterator_, refcounted_release */
+void unwind_vec_dtor_fe0_m15a8_cb_release(undefined8 param_1,longlong param_2)
 
 {
   _eh_vector_destructor_iterator_
-            ((void *)(*(longlong *)(param_2 + 0xe0) + 0x15a8),8,2,FUN_180047830);
+            ((void *)(*(longlong *)(param_2 + 0xe0) + 0x15a8),8,2,refcounted_release);
   return;
 }
 
 
 
 
-/* Unwind@1809eef20 @ 0x1809eef20 */
-
-void Unwind_1809eef20(undefined8 param_1,longlong param_2)
+/* unwind_vec_dtor_fe0_m15b8_cb_release: destroy 2 refcounted ptrs (size 8) at +0x15b8
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, invokes
+ * _eh_vector_destructor_iterator_ on array at +0x15b8, destroying 2
+ * elements of size 8 using refcounted_release as the per-element callback.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: _eh_vector_destructor_iterator_, refcounted_release */
+void unwind_vec_dtor_fe0_m15b8_cb_release(undefined8 param_1,longlong param_2)
 
 {
   _eh_vector_destructor_iterator_
-            ((void *)(*(longlong *)(param_2 + 0xe0) + 0x15b8),8,2,FUN_180047830);
+            ((void *)(*(longlong *)(param_2 + 0xe0) + 0x15b8),8,2,refcounted_release);
   return;
 }
 
 
 
 
-/* Unwind@1809eef60 @ 0x1809eef60 */
-
-void Unwind_1809eef60(undefined8 param_1,longlong param_2)
+/* unwind_vec_dtor_fe0_m15c8_cb_release: destroy 2 refcounted ptrs (size 8) at +0x15c8
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, invokes
+ * _eh_vector_destructor_iterator_ on array at +0x15c8, destroying 2
+ * elements of size 8 using refcounted_release as the per-element callback.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: _eh_vector_destructor_iterator_, refcounted_release */
+void unwind_vec_dtor_fe0_m15c8_cb_release(undefined8 param_1,longlong param_2)
 
 {
   _eh_vector_destructor_iterator_
-            ((void *)(*(longlong *)(param_2 + 0xe0) + 0x15c8),8,2,FUN_180047830);
+            ((void *)(*(longlong *)(param_2 + 0xe0) + 0x15c8),8,2,refcounted_release);
   return;
 }
 
 
 
 
-/* Unwind@1809eefa0 @ 0x1809eefa0 */
-
-void Unwind_1809eefa0(undefined8 param_1,longlong param_2)
+/* unwind_refcounted_release_fe0_m15d8: release refcounted object at +0x15d8
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * refcounted_release on sub-object at offset +0x15d8.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: refcounted_release */
+void unwind_refcounted_release_fe0_m15d8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0xe0) + 0x15d8);
+  refcounted_release(*(longlong *)(param_2 + 0xe0) + 0x15d8);
   return;
 }
 
 
 
 
-/* Unwind@1809eefc0 @ 0x1809eefc0 */
-
-void Unwind_1809eefc0(undefined8 param_1,longlong param_2)
+/* unwind_vec_dtor_fe0_m15e8_cb_q: destroy 2 elements (size 0x238) at +0x15e8
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, invokes
+ * _eh_vector_destructor_iterator_ on array at +0x15e8, destroying 2
+ * elements of size 0x238 using FUN_180054550 (funx_q) as callback.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: _eh_vector_destructor_iterator_, FUN_180054550 */
+void unwind_vec_dtor_fe0_m15e8_cb_q(undefined8 param_1,longlong param_2)
 
 {
   _eh_vector_destructor_iterator_
@@ -1068,153 +1466,205 @@ void Unwind_1809eefc0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809ef000 @ 0x1809ef000 */
-
-void Unwind_1809ef000(undefined8 param_1,longlong param_2)
+/* unwind_array_488_dtor_fe0_m1a68: destroy array-of-488 at +0x1a68
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * destruct_array_488 on sub-object at offset +0x1a68.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: destruct_array_488 */
+void unwind_array_488_dtor_fe0_m1a68(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800e5590(*(longlong *)(param_2 + 0xe0) + 0x1a68);
+  destruct_array_488(*(longlong *)(param_2 + 0xe0) + 0x1a68);
   return;
 }
 
 
 
 
-/* Unwind@1809ef020 @ 0x1809ef020 */
-
-void Unwind_1809ef020(undefined8 param_1,longlong param_2)
+/* unwind_array_248_dtor_fe0_m23c8: destroy array-of-248 at +0x23c8
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * destruct_array_248 on sub-object at offset +0x23c8.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: destruct_array_248 */
+void unwind_array_248_dtor_fe0_m23c8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800e55c0(*(longlong *)(param_2 + 0xe0) + 0x23c8);
+  destruct_array_248(*(longlong *)(param_2 + 0xe0) + 0x23c8);
   return;
 }
 
 
 
 
-/* Unwind@1809ef040 @ 0x1809ef040 */
-
-void Unwind_1809ef040(undefined8 param_1,longlong param_2)
+/* unwind_array_248_dtor_fe0_m2860: destroy array-of-248 at +0x2860
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * destruct_array_248 on sub-object at offset +0x2860.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: destruct_array_248 */
+void unwind_array_248_dtor_fe0_m2860(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800e55c0(*(longlong *)(param_2 + 0xe0) + 0x2860);
+  destruct_array_248(*(longlong *)(param_2 + 0xe0) + 0x2860);
   return;
 }
 
 
 
 
-/* Unwind@1809ef060 @ 0x1809ef060 */
-
-void Unwind_1809ef060(undefined8 param_1,longlong param_2)
+/* unwind_refcounted_release_fe0_m3d00: release refcounted object at +0x3d00
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * refcounted_release on sub-object at offset +0x3d00.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: refcounted_release */
+void unwind_refcounted_release_fe0_m3d00(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0xe0) + 0x3d00);
+  refcounted_release(*(longlong *)(param_2 + 0xe0) + 0x3d00);
   return;
 }
 
 
 
 
-/* Unwind@1809ef080 @ 0x1809ef080 */
-
-void Unwind_1809ef080(undefined8 param_1,longlong param_2)
+/* unwind_array_488_dtor_fe0_m3d88: destroy array-of-488 at +0x3d88
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * destruct_array_488 on sub-object at offset +0x3d88.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: destruct_array_488 */
+void unwind_array_488_dtor_fe0_m3d88(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800e5590(*(longlong *)(param_2 + 0xe0) + 0x3d88);
+  destruct_array_488(*(longlong *)(param_2 + 0xe0) + 0x3d88);
   return;
 }
 
 
 
 
-/* Unwind@1809ef0a0 @ 0x1809ef0a0 */
-
-void Unwind_1809ef0a0(undefined8 param_1,longlong param_2)
+/* unwind_array_4808_dtor_fe0_m46a0: destroy array-of-4808 at +0x46a0
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * destruct_array_4808 on sub-object at offset +0x46a0.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: destruct_array_4808 */
+void unwind_array_4808_dtor_fe0_m46a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800e55f0(*(longlong *)(param_2 + 0xe0) + 0x46a0);
+  destruct_array_4808(*(longlong *)(param_2 + 0xe0) + 0x46a0);
   return;
 }
 
 
 
 
-/* Unwind@1809ef0c0 @ 0x1809ef0c0 */
-
-void Unwind_1809ef0c0(undefined8 param_1,longlong param_2)
+/* unwind_array_908_dtor_fe0_md6b8: destroy array-of-908 at +0xd6b8
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * destruct_array_908 on sub-object at offset +0xd6b8.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: destruct_array_908 */
+void unwind_array_908_dtor_fe0_md6b8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800e5620(*(longlong *)(param_2 + 0xe0) + 0xd6b8);
+  destruct_array_908(*(longlong *)(param_2 + 0xe0) + 0xd6b8);
   return;
 }
 
 
 
 
-/* Unwind@1809ef0e0 @ 0x1809ef0e0 */
-
-void Unwind_1809ef0e0(undefined8 param_1,longlong param_2)
+/* unwind_array_50_dtor_fe0_me8d0: destroy array-of-50 at +0xe8d0
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * destruct_array_50 on sub-object at offset +0xe8d0.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: destruct_array_50 */
+void unwind_array_50_dtor_fe0_me8d0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800e5650(*(longlong *)(param_2 + 0xe0) + 0xe8d0);
+  destruct_array_50(*(longlong *)(param_2 + 0xe0) + 0xe8d0);
   return;
 }
 
 
 
 
-/* Unwind@1809ef100 @ 0x1809ef100 */
-
-void Unwind_1809ef100(undefined8 param_1,longlong param_2)
+/* unwind_array_488_dtor_fe0_me978: destroy array-of-488 at +0xe978
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * destruct_array_488 on sub-object at offset +0xe978.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: destruct_array_488 */
+void unwind_array_488_dtor_fe0_me978(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800e5590(*(longlong *)(param_2 + 0xe0) + 0xe978);
+  destruct_array_488(*(longlong *)(param_2 + 0xe0) + 0xe978);
   return;
 }
 
 
 
 
-/* Unwind@1809ef120 @ 0x1809ef120 */
-
-void Unwind_1809ef120(undefined8 param_1,longlong param_2)
+/* unwind_array_50_dtor_fe0_mf290: destroy array-of-50 at +0xf290
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * destruct_array_50 on sub-object at offset +0xf290.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: destruct_array_50 */
+void unwind_array_50_dtor_fe0_mf290(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800e5650(*(longlong *)(param_2 + 0xe0) + 0xf290);
+  destruct_array_50(*(longlong *)(param_2 + 0xe0) + 0xf290);
   return;
 }
 
 
 
 
-/* Unwind@1809ef140 @ 0x1809ef140 */
-
-void Unwind_1809ef140(undefined8 param_1,longlong param_2)
+/* unwind_array_98_dtor_fe0_mf338: destroy array-of-98 at +0xf338
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * destruct_array_98 on sub-object at offset +0xf338.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: destruct_array_98 */
+void unwind_array_98_dtor_fe0_mf338(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800e5680(*(longlong *)(param_2 + 0xe0) + 0xf338);
+  destruct_array_98(*(longlong *)(param_2 + 0xe0) + 0xf338);
   return;
 }
 
 
 
 
-/* Unwind@1809ef160 @ 0x1809ef160 */
-
-void Unwind_1809ef160(undefined8 param_1,longlong param_2)
+/* unwind_array_248_dtor_fe0_mf470: destroy array-of-248 at +0xf470
+ *
+ * Unwind thunk: loads object from frame slot +0xe0, calls
+ * destruct_array_248 on sub-object at offset +0xf470.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: destruct_array_248 */
+void unwind_array_248_dtor_fe0_mf470(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800e55c0(*(longlong *)(param_2 + 0xe0) + 0xf470);
+  destruct_array_248(*(longlong *)(param_2 + 0xe0) + 0xf470);
   return;
 }
 
 
 
 
-/* Unwind@1809ef180 @ 0x1809ef180 */
-
-void Unwind_1809ef180(undefined8 param_1,longlong param_2)
+/* unwind_funx_c_fe8_direct: destroy unknown sub-object at fe8
+ *
+ * Unwind thunk: loads pointer directly from frame slot +0xe8, calls
+ * FUN_18004acd0 (funx_c) on it.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: FUN_18004acd0 */
+void unwind_funx_c_fe8_direct(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004acd0(*(undefined8 *)(param_2 + 0xe8));
@@ -1224,45 +1674,61 @@ void Unwind_1809ef180(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809ef190 @ 0x1809ef190 */
-
-void Unwind_1809ef190(undefined8 param_1,longlong param_2)
+/* unwind_engine_allocator_free_fe8_direct: free via engine allocator at fe8
+ *
+ * Unwind thunk: loads pointer directly from frame slot +0xe8, calls
+ * engine_allocator_free on it.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: engine_allocator_free */
+void unwind_engine_allocator_free_fe8_direct(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(*(undefined8 *)(param_2 + 0xe8));
+  engine_allocator_free(*(undefined8 *)(param_2 + 0xe8));
   return;
 }
 
 
 
 
-/* Unwind@1809ef1a0 @ 0x1809ef1a0 */
-
-void Unwind_1809ef1a0(undefined8 param_1,longlong param_2)
+/* unwind_vector_release_ptrs_fe8_direct: release pointer-vector at fe8
+ *
+ * Unwind thunk: loads pointer directly from frame slot +0xe8, calls
+ * vector_release_pointers on it.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: vector_release_pointers */
+void unwind_vector_release_ptrs_fe8_direct(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005bbb0(*(undefined8 *)(param_2 + 0xe8));
+  vector_release_pointers(*(undefined8 *)(param_2 + 0xe8));
   return;
 }
 
 
 
 
-/* Unwind@1809ef1b0 @ 0x1809ef1b0 */
-
-void Unwind_1809ef1b0(undefined8 param_1,longlong param_2)
+/* unwind_mutex_destroy_fe8_direct: destroy mutex at fe8
+ *
+ * Unwind thunk: loads pointer directly from frame slot +0xe8, calls
+ * mutex_destroy on it.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: mutex_destroy */
+void unwind_mutex_destroy_fe8_direct(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004ba60(*(undefined8 *)(param_2 + 0xe8));
+  mutex_destroy(*(undefined8 *)(param_2 + 0xe8));
   return;
 }
 
 
 
 
-/* Unwind@1809ef1c0 @ 0x1809ef1c0 */
-
-void Unwind_1809ef1c0(undefined8 param_1,longlong param_2)
+/* unwind_funx_d_fe8_direct: destroy unknown sub-object at fe8
+ *
+ * Unwind thunk: loads pointer directly from frame slot +0xe8, calls
+ * FUN_18004c4b0 (funx_d) on it.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: FUN_18004c4b0 */
+void unwind_funx_d_fe8_direct(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004c4b0(*(undefined8 *)(param_2 + 0xe8));
@@ -1272,48 +1738,65 @@ void Unwind_1809ef1c0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809ef1d0 @ 0x1809ef1d0 */
-
-void Unwind_1809ef1d0(undefined8 param_1,longlong param_2)
+/* unwind_array_488_dtor_f30_direct: destroy array-of-488 at f30
+ *
+ * Unwind thunk: loads pointer directly from frame slot +0x30, calls
+ * destruct_array_488 on it.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: destruct_array_488 */
+void unwind_array_488_dtor_f30_direct(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800e5590(*(undefined8 *)(param_2 + 0x30));
+  destruct_array_488(*(undefined8 *)(param_2 + 0x30));
   return;
 }
 
 
 
 
-/* Unwind@1809ef1e0 @ 0x1809ef1e0 */
-
-void Unwind_1809ef1e0(undefined8 param_1,longlong param_2)
+/* unwind_vector2_dtor_f30_m918: destroy vector2 at +0x918
+ *
+ * Unwind thunk: loads object from frame slot +0x30, calls
+ * vector2_destructor on sub-object at offset +0x918.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: vector2_destructor */
+void unwind_vector2_dtor_f30_m918(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801df3c0(*(longlong *)(param_2 + 0x30) + 0x918);
+  vector2_destructor(*(longlong *)(param_2 + 0x30) + 0x918);
   return;
 }
 
 
 
 
-/* Unwind@1809ef200 @ 0x1809ef200 */
-
-void Unwind_1809ef200(undefined8 param_1,longlong param_2)
+/* unwind_vector2_dtor_f30_mb70: destroy vector2 at +0xb70
+ *
+ * Unwind thunk: loads object from frame slot +0x30, calls
+ * vector2_destructor on sub-object at offset +0xb70.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: vector2_destructor */
+void unwind_vector2_dtor_f30_mb70(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801df3c0(*(longlong *)(param_2 + 0x30) + 0xb70);
+  vector2_destructor(*(longlong *)(param_2 + 0x30) + 0xb70);
   return;
 }
 
 
 
 
-/* Unwind@1809ef220 @ 0x1809ef220 */
-
-void Unwind_1809ef220(undefined8 param_1,longlong param_2)
+/* unwind_vec_dtor_f30_mdc8_cb_release: destroy 2 refcounted ptrs (size 8) at +0xdc8
+ *
+ * Unwind thunk: loads object from frame slot +0x30, invokes
+ * _eh_vector_destructor_iterator_ on array at +0xdc8, destroying 2
+ * elements of size 8 using refcounted_release as the per-element callback.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: _eh_vector_destructor_iterator_, refcounted_release */
+void unwind_vec_dtor_f30_mdc8_cb_release(undefined8 param_1,longlong param_2)
 
 {
-  _eh_vector_destructor_iterator_((void *)(*(longlong *)(param_2 + 0x30) + 0xdc8),8,2,FUN_180047830)
+  _eh_vector_destructor_iterator_((void *)(*(longlong *)(param_2 + 0x30) + 0xdc8),8,2,refcounted_release)
   ;
   return;
 }
@@ -1321,12 +1804,17 @@ void Unwind_1809ef220(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809ef260 @ 0x1809ef260 */
-
-void Unwind_1809ef260(undefined8 param_1,longlong param_2)
+/* unwind_vec_dtor_f30_mdd8_cb_release: destroy 2 refcounted ptrs (size 8) at +0xdd8
+ *
+ * Unwind thunk: loads object from frame slot +0x30, invokes
+ * _eh_vector_destructor_iterator_ on array at +0xdd8, destroying 2
+ * elements of size 8 using refcounted_release as the per-element callback.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: _eh_vector_destructor_iterator_, refcounted_release */
+void unwind_vec_dtor_f30_mdd8_cb_release(undefined8 param_1,longlong param_2)
 
 {
-  _eh_vector_destructor_iterator_((void *)(*(longlong *)(param_2 + 0x30) + 0xdd8),8,2,FUN_180047830)
+  _eh_vector_destructor_iterator_((void *)(*(longlong *)(param_2 + 0x30) + 0xdd8),8,2,refcounted_release)
   ;
   return;
 }
@@ -1334,12 +1822,17 @@ void Unwind_1809ef260(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809ef2a0 @ 0x1809ef2a0 */
-
-void Unwind_1809ef2a0(undefined8 param_1,longlong param_2)
+/* unwind_vec_dtor_f30_mde8_cb_release: destroy 2 refcounted ptrs (size 8) at +0xde8
+ *
+ * Unwind thunk: loads object from frame slot +0x30, invokes
+ * _eh_vector_destructor_iterator_ on array at +0xde8, destroying 2
+ * elements of size 8 using refcounted_release as the per-element callback.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: _eh_vector_destructor_iterator_, refcounted_release */
+void unwind_vec_dtor_f30_mde8_cb_release(undefined8 param_1,longlong param_2)
 
 {
-  _eh_vector_destructor_iterator_((void *)(*(longlong *)(param_2 + 0x30) + 0xde8),8,2,FUN_180047830)
+  _eh_vector_destructor_iterator_((void *)(*(longlong *)(param_2 + 0x30) + 0xde8),8,2,refcounted_release)
   ;
   return;
 }
@@ -1347,12 +1840,16 @@ void Unwind_1809ef2a0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809ef2e0 @ 0x1809ef2e0 */
-
-void Unwind_1809ef2e0(undefined8 param_1,longlong param_2)
+/* unwind_refcounted_release_f30_mdf8: release refcounted object at +0xdf8
+ *
+ * Unwind thunk: loads object from frame slot +0x30, calls
+ * refcounted_release on sub-object at offset +0xdf8.
+ * Called by: __CxxFrameHandler during stack unwinding.
+ * Calls: refcounted_release */
+void unwind_refcounted_release_f30_mdf8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x30) + 0xdf8);
+  refcounted_release(*(longlong *)(param_2 + 0x30) + 0xdf8);
   return;
 }
 
@@ -1364,7 +1861,7 @@ void Unwind_1809ef2e0(undefined8 param_1,longlong param_2)
 void Unwind_1809ef300(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x30) + 0xe00);
+  refcounted_release(*(longlong *)(param_2 + 0x30) + 0xe00);
   return;
 }
 
@@ -1376,7 +1873,7 @@ void Unwind_1809ef300(undefined8 param_1,longlong param_2)
 void Unwind_1809ef320(undefined8 param_1,longlong param_2)
 
 {
-  _eh_vector_destructor_iterator_((void *)(*(longlong *)(param_2 + 0x30) + 0xe08),8,2,FUN_180047830)
+  _eh_vector_destructor_iterator_((void *)(*(longlong *)(param_2 + 0x30) + 0xe08),8,2,refcounted_release)
   ;
   return;
 }
@@ -1389,7 +1886,7 @@ void Unwind_1809ef320(undefined8 param_1,longlong param_2)
 void Unwind_1809ef360(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x30) + 0xe18);
+  refcounted_release(*(longlong *)(param_2 + 0x30) + 0xe18);
   return;
 }
 
@@ -1413,7 +1910,7 @@ void Unwind_1809ef380(undefined8 param_1,longlong param_2)
 void Unwind_1809ef3b0(undefined8 param_1,longlong param_2)
 
 {
-  _eh_vector_destructor_iterator_(*(void **)(param_2 + 0xe8),0x128,2,FUN_1801e3c60);
+  _eh_vector_destructor_iterator_(*(void **)(param_2 + 0xe8),0x128,2,varstring_array_destroy_32);
   return;
 }
 
@@ -1437,7 +1934,7 @@ void Unwind_1809ef3e0(undefined8 param_1,longlong param_2)
 void Unwind_1809ef410(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x38) + 8);
+  refcounted_release(*(longlong *)(param_2 + 0x38) + 8);
   return;
 }
 
@@ -1449,7 +1946,7 @@ void Unwind_1809ef410(undefined8 param_1,longlong param_2)
 void Unwind_1809ef420(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0xe8) + 8);
+  refcounted_release(*(longlong *)(param_2 + 0xe8) + 8);
   return;
 }
 
@@ -1523,7 +2020,7 @@ void Unwind_1809ef520(undefined8 param_1,longlong param_2)
 {
   if ((*(uint *)(param_2 + 0x20) & 1) != 0) {
     *(uint *)(param_2 + 0x20) = *(uint *)(param_2 + 0x20) & 0xfffffffe;
-    FUN_180047830(param_2 + 0x30);
+    refcounted_release(param_2 + 0x30);
   }
   return;
 }
@@ -1562,7 +2059,7 @@ void Unwind_1809ef570(undefined8 param_1,longlong param_2)
 {
   if ((*(uint *)(param_2 + 0x30) & 1) != 0) {
     *(uint *)(param_2 + 0x30) = *(uint *)(param_2 + 0x30) & 0xfffffffe;
-    FUN_180046510(param_2 + 0x120);
+    rgl_string_base_dtor(param_2 + 0x120);
   }
   return;
 }
@@ -1577,7 +2074,7 @@ void Unwind_1809ef5a0(undefined8 param_1,longlong param_2)
 {
   if ((*(uint *)(param_2 + 0x30) & 2) != 0) {
     *(uint *)(param_2 + 0x30) = *(uint *)(param_2 + 0x30) & 0xfffffffd;
-    FUN_180046510(param_2 + 0x1e0);
+    rgl_string_base_dtor(param_2 + 0x1e0);
   }
   return;
 }
@@ -1592,7 +2089,7 @@ void Unwind_1809ef5d0(undefined8 param_1,longlong param_2)
 {
   if ((*(uint *)(param_2 + 0x34) & 1) != 0) {
     *(uint *)(param_2 + 0x34) = *(uint *)(param_2 + 0x34) & 0xfffffffe;
-    FUN_180047830(param_2 + 0x70);
+    refcounted_release(param_2 + 0x70);
   }
   return;
 }
@@ -1617,7 +2114,7 @@ void Unwind_1809ef600(undefined8 param_1,longlong param_2)
 void Unwind_1809ef610(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180046510(param_2 + 0x550);
+  rgl_string_base_dtor(param_2 + 0x550);
   return;
 }
 
@@ -1641,7 +2138,7 @@ void Unwind_1809ef620(undefined8 param_1,longlong param_2)
 void Unwind_1809ef630(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800a8d70(param_2 + 0x1a0);
+  resource_desc_destruct(param_2 + 0x1a0);
   return;
 }
 
@@ -1653,7 +2150,7 @@ void Unwind_1809ef630(undefined8 param_1,longlong param_2)
 void Unwind_1809ef640(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(param_2 + 0x550);
+  string_base_set_vtable(param_2 + 0x550);
   return;
 }
 
@@ -1665,7 +2162,7 @@ void Unwind_1809ef640(undefined8 param_1,longlong param_2)
 void Unwind_1809ef650(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0x1c0);
+  refcounted_release(param_2 + 0x1c0);
   return;
 }
 
@@ -1689,7 +2186,7 @@ void Unwind_1809ef660(undefined8 param_1,longlong param_2)
 void Unwind_1809ef670(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0x1f8);
+  refcounted_release(param_2 + 0x1f8);
   return;
 }
 
@@ -1821,7 +2318,7 @@ void Unwind_1809ef710(undefined8 param_1,longlong param_2)
 void Unwind_1809ef720(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180046510(param_2 + 0x170);
+  rgl_string_base_dtor(param_2 + 0x170);
   return;
 }
 
@@ -1833,7 +2330,7 @@ void Unwind_1809ef720(undefined8 param_1,longlong param_2)
 void Unwind_1809ef730(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180046510(param_2 + 0x1a8);
+  rgl_string_base_dtor(param_2 + 0x1a8);
   return;
 }
 
@@ -1845,7 +2342,7 @@ void Unwind_1809ef730(undefined8 param_1,longlong param_2)
 void Unwind_1809ef740(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180046510(param_2 + 0x218);
+  rgl_string_base_dtor(param_2 + 0x218);
   return;
 }
 
@@ -1857,7 +2354,7 @@ void Unwind_1809ef740(undefined8 param_1,longlong param_2)
 void Unwind_1809ef750(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180046510(param_2 + 0x288);
+  rgl_string_base_dtor(param_2 + 0x288);
   return;
 }
 
@@ -1869,7 +2366,7 @@ void Unwind_1809ef750(undefined8 param_1,longlong param_2)
 void Unwind_1809ef760(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800a8d70(param_2 + 0x40);
+  resource_desc_destruct(param_2 + 0x40);
   return;
 }
 
@@ -1881,7 +2378,7 @@ void Unwind_1809ef760(undefined8 param_1,longlong param_2)
 void Unwind_1809ef770(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800a8d70(*(undefined8 *)(param_2 + 0x28));
+  resource_desc_destruct(*(undefined8 *)(param_2 + 0x28));
   return;
 }
 
@@ -1893,7 +2390,7 @@ void Unwind_1809ef770(undefined8 param_1,longlong param_2)
 void Unwind_1809ef780(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800a8d70(param_2 + 0xd0);
+  resource_desc_destruct(param_2 + 0xd0);
   return;
 }
 
@@ -1905,7 +2402,7 @@ void Unwind_1809ef780(undefined8 param_1,longlong param_2)
 void Unwind_1809ef790(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(param_2 + 0x288);
+  string_base_set_vtable(param_2 + 0x288);
   return;
 }
 
@@ -1917,7 +2414,7 @@ void Unwind_1809ef790(undefined8 param_1,longlong param_2)
 void Unwind_1809ef7a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0x60);
+  refcounted_release(param_2 + 0x60);
   return;
 }
 
@@ -1941,7 +2438,7 @@ void Unwind_1809ef7b0(undefined8 param_1,longlong param_2)
 void Unwind_1809ef7c0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0x98);
+  refcounted_release(param_2 + 0x98);
   return;
 }
 
@@ -1953,7 +2450,7 @@ void Unwind_1809ef7c0(undefined8 param_1,longlong param_2)
 void Unwind_1809ef7d0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x28) + 0x20);
+  refcounted_release(*(longlong *)(param_2 + 0x28) + 0x20);
   return;
 }
 
@@ -1977,7 +2474,7 @@ void Unwind_1809ef7e0(undefined8 param_1,longlong param_2)
 void Unwind_1809ef7f0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x28) + 0x58);
+  refcounted_release(*(longlong *)(param_2 + 0x28) + 0x58);
   return;
 }
 
@@ -1989,7 +2486,7 @@ void Unwind_1809ef7f0(undefined8 param_1,longlong param_2)
 void Unwind_1809ef800(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0xf0);
+  refcounted_release(param_2 + 0xf0);
   return;
 }
 
@@ -2013,7 +2510,7 @@ void Unwind_1809ef810(undefined8 param_1,longlong param_2)
 void Unwind_1809ef820(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0x128);
+  refcounted_release(param_2 + 0x128);
   return;
 }
 
@@ -2025,7 +2522,7 @@ void Unwind_1809ef820(undefined8 param_1,longlong param_2)
 void Unwind_1809ef830(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(param_2 + 800);
+  string_base_set_vtable(param_2 + 800);
   return;
 }
 
@@ -2061,7 +2558,7 @@ void Unwind_1809ef850(undefined8 param_1,longlong param_2)
 void Unwind_1809ef860(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062050(param_2 + 0x38);
+  array_delete_all_thunk(param_2 + 0x38);
   return;
 }
 
@@ -2073,7 +2570,7 @@ void Unwind_1809ef860(undefined8 param_1,longlong param_2)
 void Unwind_1809ef870(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062070(param_2 + 0x38);
+  array_delete_all_and_free(param_2 + 0x38);
   return;
 }
 
@@ -2175,7 +2672,7 @@ void Unwind_1809ef970(undefined8 param_1,longlong param_2)
 void Unwind_1809ef9a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800a8d70(*(undefined8 *)(param_2 + 0x108));
+  resource_desc_destruct(*(undefined8 *)(param_2 + 0x108));
   return;
 }
 
@@ -2187,7 +2684,7 @@ void Unwind_1809ef9a0(undefined8 param_1,longlong param_2)
 void Unwind_1809ef9b0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x108) + 0x20);
+  refcounted_release(*(longlong *)(param_2 + 0x108) + 0x20);
   return;
 }
 
@@ -2211,7 +2708,7 @@ void Unwind_1809ef9c0(undefined8 param_1,longlong param_2)
 void Unwind_1809ef9d0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x108) + 0x58);
+  refcounted_release(*(longlong *)(param_2 + 0x108) + 0x58);
   return;
 }
 
@@ -2223,7 +2720,7 @@ void Unwind_1809ef9d0(undefined8 param_1,longlong param_2)
 void Unwind_1809ef9e0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800a3f60(param_2 + 0xa0);
+  array_destructor_invoke(param_2 + 0xa0);
   return;
 }
 
@@ -2235,7 +2732,7 @@ void Unwind_1809ef9e0(undefined8 param_1,longlong param_2)
 void Unwind_1809ef9f0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180046510(param_2 + 0x78);
+  rgl_string_base_dtor(param_2 + 0x78);
   return;
 }
 
@@ -2247,7 +2744,7 @@ void Unwind_1809ef9f0(undefined8 param_1,longlong param_2)
 void Unwind_1809efa00(undefined8 param_1,longlong param_2)
 
 {
-  _eh_vector_destructor_iterator_((void *)(param_2 + 0xa0),8,0x10,FUN_180047830);
+  _eh_vector_destructor_iterator_((void *)(param_2 + 0xa0),8,0x10,refcounted_release);
   return;
 }
 
@@ -2259,7 +2756,7 @@ void Unwind_1809efa00(undefined8 param_1,longlong param_2)
 void Unwind_1809efa30(undefined8 param_1,longlong param_2)
 
 {
-  _eh_vector_destructor_iterator_((void *)(param_2 + 0xa0),8,0x10,FUN_180047830);
+  _eh_vector_destructor_iterator_((void *)(param_2 + 0xa0),8,0x10,refcounted_release);
   return;
 }
 
@@ -2271,7 +2768,7 @@ void Unwind_1809efa30(undefined8 param_1,longlong param_2)
 void Unwind_1809efa60(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800a8d70(param_2 + 0x70);
+  resource_desc_destruct(param_2 + 0x70);
   return;
 }
 
@@ -2283,7 +2780,7 @@ void Unwind_1809efa60(undefined8 param_1,longlong param_2)
 void Unwind_1809efa70(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800a8d70(*(undefined8 *)(param_2 + 0x30));
+  resource_desc_destruct(*(undefined8 *)(param_2 + 0x30));
   return;
 }
 
@@ -2295,7 +2792,7 @@ void Unwind_1809efa70(undefined8 param_1,longlong param_2)
 void Unwind_1809efa80(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0x90);
+  refcounted_release(param_2 + 0x90);
   return;
 }
 
@@ -2319,7 +2816,7 @@ void Unwind_1809efa90(undefined8 param_1,longlong param_2)
 void Unwind_1809efaa0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 200);
+  refcounted_release(param_2 + 200);
   return;
 }
 
@@ -2343,7 +2840,7 @@ void Unwind_1809efab0(undefined8 param_1,longlong param_2)
 void Unwind_1809efac0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x30) + 0x58);
+  refcounted_release(*(longlong *)(param_2 + 0x30) + 0x58);
   return;
 }
 
@@ -2355,7 +2852,7 @@ void Unwind_1809efac0(undefined8 param_1,longlong param_2)
 void Unwind_1809efad0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(undefined8 *)(param_2 + 0x1c8));
+  refcounted_release(*(undefined8 *)(param_2 + 0x1c8));
   return;
 }
 
@@ -2367,7 +2864,7 @@ void Unwind_1809efad0(undefined8 param_1,longlong param_2)
 void Unwind_1809efae0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(undefined8 *)(param_2 + 0x1c0));
+  refcounted_release(*(undefined8 *)(param_2 + 0x1c0));
   return;
 }
 
@@ -2379,7 +2876,7 @@ void Unwind_1809efae0(undefined8 param_1,longlong param_2)
 void Unwind_1809efaf0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800a8fa0(param_2 + 0x100);
+  resource_obj_destruct(param_2 + 0x100);
   return;
 }
 
@@ -2391,7 +2888,7 @@ void Unwind_1809efaf0(undefined8 param_1,longlong param_2)
 void Unwind_1809efb00(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800a8fa0(*(undefined8 *)(param_2 + 0xf0));
+  resource_obj_destruct(*(undefined8 *)(param_2 + 0xf0));
   return;
 }
 
@@ -2403,7 +2900,7 @@ void Unwind_1809efb00(undefined8 param_1,longlong param_2)
 void Unwind_1809efb10(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800a8d70(param_2 + 0x150);
+  resource_desc_destruct(param_2 + 0x150);
   return;
 }
 
@@ -2415,7 +2912,7 @@ void Unwind_1809efb10(undefined8 param_1,longlong param_2)
 void Unwind_1809efb20(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800a8d70(*(undefined8 *)(param_2 + 0xf0));
+  resource_desc_destruct(*(undefined8 *)(param_2 + 0xf0));
   return;
 }
 
@@ -2427,7 +2924,7 @@ void Unwind_1809efb20(undefined8 param_1,longlong param_2)
 void Unwind_1809efb30(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800a8fa0(param_2 + 0xb0);
+  resource_obj_destruct(param_2 + 0xb0);
   return;
 }
 
@@ -2441,7 +2938,7 @@ void Unwind_1809efb40(undefined8 param_1,longlong param_2)
 {
   if ((*(uint *)(param_2 + 0x58) & 1) != 0) {
     *(uint *)(param_2 + 0x58) = *(uint *)(param_2 + 0x58) & 0xfffffffe;
-    FUN_180047830(*(undefined8 *)(param_2 + 0x1b8));
+    refcounted_release(*(undefined8 *)(param_2 + 0x1b8));
   }
   return;
 }
@@ -2454,7 +2951,7 @@ void Unwind_1809efb40(undefined8 param_1,longlong param_2)
 void Unwind_1809efb70(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0x128);
+  refcounted_release(param_2 + 0x128);
   return;
 }
 
@@ -2466,7 +2963,7 @@ void Unwind_1809efb70(undefined8 param_1,longlong param_2)
 void Unwind_1809efb80(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0xf0) + 0x28);
+  refcounted_release(*(longlong *)(param_2 + 0xf0) + 0x28);
   return;
 }
 
@@ -2478,7 +2975,7 @@ void Unwind_1809efb80(undefined8 param_1,longlong param_2)
 void Unwind_1809efb90(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0x170);
+  refcounted_release(param_2 + 0x170);
   return;
 }
 
@@ -2502,7 +2999,7 @@ void Unwind_1809efba0(undefined8 param_1,longlong param_2)
 void Unwind_1809efbb0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0x1a8);
+  refcounted_release(param_2 + 0x1a8);
   return;
 }
 
@@ -2514,7 +3011,7 @@ void Unwind_1809efbb0(undefined8 param_1,longlong param_2)
 void Unwind_1809efbc0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0xf0) + 0x20);
+  refcounted_release(*(longlong *)(param_2 + 0xf0) + 0x20);
   return;
 }
 
@@ -2538,7 +3035,7 @@ void Unwind_1809efbd0(undefined8 param_1,longlong param_2)
 void Unwind_1809efbe0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0xf0) + 0x58);
+  refcounted_release(*(longlong *)(param_2 + 0xf0) + 0x58);
   return;
 }
 
@@ -2550,7 +3047,7 @@ void Unwind_1809efbe0(undefined8 param_1,longlong param_2)
 void Unwind_1809efbf0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0xd8);
+  refcounted_release(param_2 + 0xd8);
   return;
 }
 
@@ -2577,7 +3074,7 @@ void Unwind_1809efc00(undefined8 param_1,longlong param_2)
 void Unwind_1809efc30(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(*(undefined8 *)(param_2 + 0x148));
+  string_base_set_vtable(*(undefined8 *)(param_2 + 0x148));
   return;
 }
 
@@ -2589,7 +3086,7 @@ void Unwind_1809efc30(undefined8 param_1,longlong param_2)
 void Unwind_1809efc40(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(*(undefined8 *)(param_2 + 0x80));
+  config_field_invoke_deleter_b(*(undefined8 *)(param_2 + 0x80));
   return;
 }
 
@@ -2601,7 +3098,7 @@ void Unwind_1809efc40(undefined8 param_1,longlong param_2)
 void Unwind_1809efc50(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2a0(*(undefined8 *)(param_2 + 0x80));
+  config_field_invoke_deleter(*(undefined8 *)(param_2 + 0x80));
   return;
 }
 
@@ -2613,7 +3110,7 @@ void Unwind_1809efc50(undefined8 param_1,longlong param_2)
 void Unwind_1809efc60(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800a8d70(*(undefined8 *)(param_2 + 0x60));
+  resource_desc_destruct(*(undefined8 *)(param_2 + 0x60));
   return;
 }
 
@@ -2637,7 +3134,7 @@ void Unwind_1809efc70(undefined8 param_1,longlong param_2)
 void Unwind_1809efc80(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x60) + 0x58);
+  refcounted_release(*(longlong *)(param_2 + 0x60) + 0x58);
   return;
 }
 
@@ -2661,7 +3158,7 @@ void Unwind_1809efc90(undefined8 param_1,longlong param_2)
 void Unwind_1809efca0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800fcc70(*(longlong *)(param_2 + 0x70) + 0x80);
+  clear_buffers_reset_thunk(*(longlong *)(param_2 + 0x70) + 0x80);
   return;
 }
 
@@ -2673,7 +3170,7 @@ void Unwind_1809efca0(undefined8 param_1,longlong param_2)
 void Unwind_1809efcc0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(longlong *)(param_2 + 0x70) + 0x2e0);
+  free_if_nonnull(*(longlong *)(param_2 + 0x70) + 0x2e0);
   return;
 }
 
@@ -2685,7 +3182,7 @@ void Unwind_1809efcc0(undefined8 param_1,longlong param_2)
 void Unwind_1809efce0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(*(undefined8 *)(param_2 + 0x178));
+  config_field_invoke_deleter_b(*(undefined8 *)(param_2 + 0x178));
   return;
 }
 
@@ -2697,7 +3194,7 @@ void Unwind_1809efce0(undefined8 param_1,longlong param_2)
 void Unwind_1809efcf0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(*(undefined8 *)(param_2 + 0x150));
+  config_field_invoke_deleter_b(*(undefined8 *)(param_2 + 0x150));
   return;
 }
 
@@ -2733,7 +3230,7 @@ void Unwind_1809efd10(undefined8 param_1,longlong param_2)
 void Unwind_1809efd20(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800484f0(*(undefined8 *)(param_2 + 0x88));
+  concurrent_unwaitable_task_set_vtables(*(undefined8 *)(param_2 + 0x88));
   return;
 }
 
@@ -2745,7 +3242,7 @@ void Unwind_1809efd20(undefined8 param_1,longlong param_2)
 void Unwind_1809efd30(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(*(longlong *)(param_2 + 0x88) + 0x28);
+  config_field_invoke_deleter_b(*(longlong *)(param_2 + 0x88) + 0x28);
   return;
 }
 
@@ -2757,7 +3254,7 @@ void Unwind_1809efd30(undefined8 param_1,longlong param_2)
 void Unwind_1809efd40(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x88) + 0x48);
+  refcounted_release(*(longlong *)(param_2 + 0x88) + 0x48);
   return;
 }
 
@@ -2793,7 +3290,7 @@ void Unwind_1809efd60(undefined8 param_1,longlong param_2)
 void Unwind_1809efd70(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2a0(*(undefined8 *)(param_2 + 0x150));
+  config_field_invoke_deleter(*(undefined8 *)(param_2 + 0x150));
   return;
 }
 
@@ -2805,7 +3302,7 @@ void Unwind_1809efd70(undefined8 param_1,longlong param_2)
 void Unwind_1809efd80(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800484f0(*(undefined8 *)(param_2 + 0x98));
+  concurrent_unwaitable_task_set_vtables(*(undefined8 *)(param_2 + 0x98));
   return;
 }
 
@@ -2817,7 +3314,7 @@ void Unwind_1809efd80(undefined8 param_1,longlong param_2)
 void Unwind_1809efd90(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(*(longlong *)(param_2 + 0x98) + 0x28);
+  config_field_invoke_deleter_b(*(longlong *)(param_2 + 0x98) + 0x28);
   return;
 }
 
@@ -2829,7 +3326,7 @@ void Unwind_1809efd90(undefined8 param_1,longlong param_2)
 void Unwind_1809efda0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x98) + 0x48);
+  refcounted_release(*(longlong *)(param_2 + 0x98) + 0x48);
   return;
 }
 
@@ -2865,7 +3362,7 @@ void Unwind_1809efdc0(undefined8 param_1,longlong param_2)
 void Unwind_1809efdd0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2a0(*(undefined8 *)(param_2 + 0xe8));
+  config_field_invoke_deleter(*(undefined8 *)(param_2 + 0xe8));
   return;
 }
 
@@ -2877,7 +3374,7 @@ void Unwind_1809efdd0(undefined8 param_1,longlong param_2)
 void Unwind_1809efde0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2a0(*(undefined8 *)(param_2 + 0x178));
+  config_field_invoke_deleter(*(undefined8 *)(param_2 + 0x178));
   return;
 }
 
@@ -2889,7 +3386,7 @@ void Unwind_1809efde0(undefined8 param_1,longlong param_2)
 void Unwind_1809efdf0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180076b60(*(undefined8 *)(param_2 + 0x58));
+  task_node_destroy_children(*(undefined8 *)(param_2 + 0x58));
   return;
 }
 
@@ -2901,7 +3398,7 @@ void Unwind_1809efdf0(undefined8 param_1,longlong param_2)
 void Unwind_1809efe00(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(longlong *)(param_2 + 0x88) + 8);
+  free_if_nonnull(*(longlong *)(param_2 + 0x88) + 8);
   return;
 }
 
@@ -2913,7 +3410,7 @@ void Unwind_1809efe00(undefined8 param_1,longlong param_2)
 void Unwind_1809efe10(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800fcc70(*(longlong *)(param_2 + 0x88) + 0x80);
+  clear_buffers_reset_thunk(*(longlong *)(param_2 + 0x88) + 0x80);
   return;
 }
 
@@ -2925,7 +3422,7 @@ void Unwind_1809efe10(undefined8 param_1,longlong param_2)
 void Unwind_1809efe30(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(longlong *)(param_2 + 0x88) + 0x2e0);
+  free_if_nonnull(*(longlong *)(param_2 + 0x88) + 0x2e0);
   return;
 }
 
@@ -2937,7 +3434,7 @@ void Unwind_1809efe30(undefined8 param_1,longlong param_2)
 void Unwind_1809efe50(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180076b30(*(longlong *)(param_2 + 0x58) + 0x148);
+  task_release_subobject(*(longlong *)(param_2 + 0x58) + 0x148);
   return;
 }
 
@@ -2949,7 +3446,7 @@ void Unwind_1809efe50(undefined8 param_1,longlong param_2)
 void Unwind_1809efe70(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(longlong *)(param_2 + 0x58) + 0x1d8);
+  free_if_nonnull(*(longlong *)(param_2 + 0x58) + 0x1d8);
   return;
 }
 
@@ -2961,7 +3458,7 @@ void Unwind_1809efe70(undefined8 param_1,longlong param_2)
 void Unwind_1809efe90(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 8) + 0x70);
+  refcounted_release(*(longlong *)(param_2 + 8) + 0x70);
   return;
 }
 
@@ -2985,7 +3482,7 @@ void Unwind_1809efea0(undefined8 param_1,longlong param_2)
 void Unwind_1809efeb0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(*(undefined8 *)(param_2 + 0x10));
+  engine_allocator_free(*(undefined8 *)(param_2 + 0x10));
   return;
 }
 
@@ -2997,7 +3494,7 @@ void Unwind_1809efeb0(undefined8 param_1,longlong param_2)
 void Unwind_1809efec0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180076b30(*(longlong *)(param_2 + 0x50) + 0x148);
+  task_release_subobject(*(longlong *)(param_2 + 0x50) + 0x148);
   return;
 }
 
@@ -3009,7 +3506,7 @@ void Unwind_1809efec0(undefined8 param_1,longlong param_2)
 void Unwind_1809efee0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(longlong *)(param_2 + 0x50) + 0x1d8);
+  free_if_nonnull(*(longlong *)(param_2 + 0x50) + 0x1d8);
   return;
 }
 
@@ -3021,7 +3518,7 @@ void Unwind_1809efee0(undefined8 param_1,longlong param_2)
 void Unwind_1809eff00(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x58) + 0x70);
+  refcounted_release(*(longlong *)(param_2 + 0x58) + 0x70);
   return;
 }
 
@@ -3033,7 +3530,7 @@ void Unwind_1809eff00(undefined8 param_1,longlong param_2)
 void Unwind_1809eff10(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(*(undefined8 *)(param_2 + 0x78));
+  config_field_invoke_deleter_b(*(undefined8 *)(param_2 + 0x78));
   return;
 }
 
@@ -3046,7 +3543,7 @@ void Unwind_1809eff20(undefined8 param_1,longlong param_2)
 
 {
   _eh_vector_destructor_iterator_
-            ((void *)(*(longlong *)(param_2 + 0x70) + 0x30),0x30,0xe,FUN_1800fd690);
+            ((void *)(*(longlong *)(param_2 + 0x70) + 0x30),0x30,0xe,linked_string_list_dtor_cb);
   return;
 }
 

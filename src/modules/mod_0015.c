@@ -1,10 +1,18 @@
-/* Module 15: address range 0x180124b20 .. 0x180126a80 */
-/* 10 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
+/*
+ * Module: mod_0015
+ * Purpose: Engine configuration option registration and GPU name detection.
+ *          Contains gpu_name_list_matches for GPU enumeration/matching and
+ *          options_register_gameplay_settings for registering graphics, audio,
+ *          and gameplay config options (postfx, shadowmap, volume, etc.).
+ *          10 functions covering address range 0x180124b20 – 0x180126a80.
+ *
+ * Context: Part of TaleWorlds.Native.dll reverse-engineered via Ghidra 12.1.2.
+ */
 #include "../TaleWorlds.Native.h"
 
-/* FUN_180124b20 @ 0x180124b20 */
+/* gpu_name_list_matches @ 0x180124b20 */
 
-undefined8 FUN_180124b20(undefined8 param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
+undefined8 gpu_name_list_matches(undefined8 param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   char cVar1;
@@ -81,9 +89,9 @@ LAB_180124c3c:
 
 
 
-/* FUN_180124c90 @ 0x180124c90 */
+/* config_dispatch_apply_task @ 0x180124c90 */
 
-void FUN_180124c90(longlong *param_1,undefined1 param_2)
+void config_dispatch_apply_task(longlong *param_1,undefined1 param_2)
 
 {
   undefined8 uVar1;
@@ -111,7 +119,7 @@ void FUN_180124c90(longlong *param_1,undefined1 param_2)
   local_30._0_4_ = local_40;
   local_30._4_4_ = uStack_3c;
   uStack_28 = uStack_38;
-  plVar4 = (longlong *)FUN_180072d40(uVar3,&local_30);
+  plVar4 = (longlong *)simple_task_construct(uVar3,&local_30);
   plVar2 = plVar4;
   uVar1 = DAT_180d8dce8;
   if (plVar4 != (longlong *)0x0) {
@@ -122,7 +130,7 @@ void FUN_180124c90(longlong *param_1,undefined1 param_2)
     plVar2 = local_res8;
   }
   local_res8 = plVar2;
-  FUN_180063000(uVar1,&local_res8);
+  dispatch_main_queue_task(uVar1,&local_res8);
   if (plVar4 != (longlong *)0x0) {
     (**(code **)(*plVar4 + 0x38))(plVar4);
   }
@@ -161,7 +169,7 @@ void engine_set_resize_event(longlong *param_1)
     iVar6 = *(int *)(lVar4 + 0x1d50);
     iVar5 = *(int *)(lVar4 + 0x1dc0);
     if (*(int *)(lVar4 + 0x1ea0) != 2) {
-      FUN_1801960b0(DAT_180d91cf0[1],&local_res8);
+      get_target_resolution(DAT_180d91cf0[1],&local_res8);
       if (local_res8 < iVar6) {
         iVar6 = local_res8;
       }
@@ -179,12 +187,12 @@ void engine_set_resize_event(longlong *param_1)
     LOCK();
     *(undefined1 *)(plVar3 + 0x86) = 1;
     UNLOCK();
-    FUN_180067650(DAT_180d91db0,"rglEngine_interface::set_resize_event: %d-%d\n",iVar6,iVar5);
+    log_message_default(DAT_180d91db0,"rglEngine_interface::set_resize_event: %d-%d\n",iVar6,iVar5);
   }
   lVar4 = *param_1;
   if ((*(int *)(lVar4 + 0x314) != *(int *)(lVar4 + 0x310)) ||
      (*(int *)(lVar4 + 900) != *(int *)(lVar4 + 0x380))) {
-    FUN_1800bece0();
+    resource_release_unused();
     lVar4 = *param_1;
   }
   if ((*(longlong *)(DAT_180d91d18 + 0xf908) == 0) || (*(int *)(lVar4 + 0x4d0) < 1)) {
@@ -212,7 +220,7 @@ LAB_180124f81:
       (*(float *)(lVar4 + 0x20d0) != *(float *)(lVar4 + 0x20d4))) ||
      ((*(int *)(lVar4 + 0x2144) != *(int *)(lVar4 + 0x2140) ||
       (*(int *)(lVar4 + 0x4d4) != *(int *)(lVar4 + 0x4d0))))) {
-    FUN_1800adba0(DAT_180d91cf8);
+    gpu_device_recreate_sampler_states(DAT_180d91cf8);
     lVar4 = *param_1;
   }
   if (*(int *)(lVar4 + 0x1b94) != *(int *)(lVar4 + 0x1b90)) {
@@ -227,9 +235,9 @@ LAB_180124f81:
   if (-1 < *(int *)(*(longlong *)(DAT_180d91d58 + 0x2018) + 0x330)) {
     FUN_18038ddd0();
   }
-  FUN_1800558a0();
+  engine_interface_update_frame();
   option_set_invalid_value_warn_2(*param_1);
-  FUN_18004d420(0);
+  engine_config_save(0);
   return;
 }
 
@@ -517,7 +525,7 @@ void options_register_visual_tests(longlong param_1)
   local_170[0] = '\0';
   local_178 = 0xb;
   strcpy_s(local_170,0x20,"VisualTests");
-  cVar2 = FUN_180054750(DAT_180d91cf0,&local_188);
+  cVar2 = name_registry_contains(DAT_180d91cf0,&local_188);
   local_188 = rglString_base::vftable;
   if (cVar2 != '\0') {
     local_198[0] = 0;
@@ -587,7 +595,7 @@ void options_register_visual_tests(longlong param_1)
   local_138[0] = '\0';
   local_140 = 0x14;
   strcpy_s(local_138,0x20,"CampaignGameplayTest");
-  cVar2 = FUN_180054750(DAT_180d91cf0,&local_150);
+  cVar2 = name_registry_contains(DAT_180d91cf0,&local_150);
   local_150 = rglString_base::vftable;
   uVar3 = 100;
   if (cVar2 == '\0') {
@@ -596,7 +604,7 @@ void options_register_visual_tests(longlong param_1)
     local_170[0] = '\0';
     local_178 = 8;
     strcpy_s(local_170,0x20,"/runTest");
-    cVar2 = FUN_180054750(DAT_180d91cf0,&local_188);
+    cVar2 = name_registry_contains(DAT_180d91cf0,&local_188);
     local_188 = rglString_base::vftable;
     if (cVar2 != '\0') {
       local_1a4 = 100;
@@ -658,7 +666,7 @@ LAB_180125ba5:
   strcpy_s(local_58,0x20,"veryhighSpec");
   uVar7 = 1;
   local_19c = 1;
-  cVar2 = FUN_180054750(DAT_180d91cf0,&local_70);
+  cVar2 = name_registry_contains(DAT_180d91cf0,&local_70);
   if (cVar2 == '\0') {
     local_a8 = rglConstString<32>::vftable;
     local_a0 = local_90;
@@ -667,7 +675,7 @@ LAB_180125ba5:
     strcpy_s(local_90,0x20,"highSpec");
     uVar7 = 3;
     local_19c = 3;
-    cVar2 = FUN_180054750(DAT_180d91cf0,&local_a8);
+    cVar2 = name_registry_contains(DAT_180d91cf0,&local_a8);
     if (cVar2 == '\0') {
       local_e0 = rglConstString<32>::vftable;
       local_c8[0] = '\0';
@@ -676,7 +684,7 @@ LAB_180125ba5:
       strcpy_s(local_c8,0x20,"mediumSpec");
       uVar7 = 7;
       local_19c = 7;
-      cVar2 = FUN_180054750(DAT_180d91cf0,&local_e0);
+      cVar2 = name_registry_contains(DAT_180d91cf0,&local_e0);
       if (cVar2 == '\0') {
         local_118 = rglConstString<32>::vftable;
         local_110 = local_100;
@@ -685,7 +693,7 @@ LAB_180125ba5:
         strcpy_s(local_100,0x20,"lowSpec");
         uVar7 = 0xf;
         local_19c = 0xf;
-        cVar2 = FUN_180054750(DAT_180d91cf0,&local_118);
+        cVar2 = name_registry_contains(DAT_180d91cf0,&local_118);
         bVar1 = false;
         if (cVar2 == '\0') goto LAB_180125d2b;
       }
@@ -764,7 +772,7 @@ LAB_180125d2b:
   local_138[0] = '\0';
   local_140 = 8;
   strcpy_s(local_138,0x20,"/runTest");
-  cVar2 = FUN_180054750(DAT_180d91cf0,&local_150);
+  cVar2 = name_registry_contains(DAT_180d91cf0,&local_150);
   local_150 = rglString_base::vftable;
   if (cVar2 != '\0') {
     local_1a8 = 1;
@@ -815,7 +823,7 @@ LAB_180125d2b:
     }
   }
   plVar5 = DAT_180d91cf0;
-  FUN_18004f140();
+  compute_lod_distance_table();
   if (*(char *)(*plVar5 + 0x93c) != '\0') {
     local_1a8 = 1;
     if ((*(longlong *)(param_1 + 0xb50) == 0) ||
@@ -854,9 +862,9 @@ void options_set_antialiasing_technique(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_180126120 @ 0x180126120 */
+/* config_resolve_effective_preset @ 0x180126120 */
 
-int FUN_180126120(void)
+int config_resolve_effective_preset(void)
 
 {
   bool bVar1;
@@ -1364,9 +1372,20 @@ LAB_180126a06:
 
 
 
-/* FUN_180126a60 @ 0x180126a60 */
+/*
+ * engine_options_check_reload
+ * Purpose: Check whether engine options need to be reloaded. Returns 1 (reload
+ *          needed) if field 0xb0 of the options object is zero AND the global
+ *          engine state flag at DAT_180d91cf0+600 is non-zero. Otherwise
+ *          returns the global state value with the low byte cleared.
+ * Parameters:
+ *   param_1 -> options object (field 0xb0 checked for reload trigger)
+ * Returns: ulonglong — 1 if reload needed, otherwise masked global state
+ * Notes: DAT_180d91cf0 is the engine/config singleton pointer.
+ */
+/* engine_options_check_reload @ 0x180126a60 */
 
-ulonglong FUN_180126a60(longlong param_1)
+ulonglong engine_options_check_reload(longlong param_1)
 
 {
   ulonglong in_RAX;
@@ -1418,7 +1437,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,3);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e570(local_188,0);
   *(undefined4 *)(param_1 + 5000) = 1;
   FUN_18012e210(param_1 + 0x1390,local_188);
@@ -1434,7 +1453,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,1);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   uVar1 = param_1 + 0x17a0;
   (**(code **)(*(longlong *)(param_1 + 0x17a8) + 0x10))
             ((longlong *)(param_1 + 0x17a8),"weapon_trail_amount");
@@ -1444,7 +1463,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,0x3f000000);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 0x28,&local_res8);
+  vector_push_back(param_1 + 0x28,&local_res8);
   FUN_18012e590(local_188,0);
   *(undefined4 *)(param_1 + 0x1778) = 0;
   FUN_18012e210(param_1 + 0x1780,local_188);
@@ -1460,7 +1479,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e5b0(local_188,0);
   *(undefined4 *)(param_1 + 0x128) = 2;
   FUN_18012e210(param_1 + 0x130,local_188);
@@ -1476,7 +1495,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,2);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e5d0(local_188,0);
   *(undefined4 *)(param_1 + 0x278) = 2;
   FUN_18012e210(param_1 + 0x280,local_188);
@@ -1492,7 +1511,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,2);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e5f0(local_188,0);
   *(undefined4 *)(param_1 + 0x2e8) = 1;
   FUN_18012e210(param_1 + 0x2f0,local_188);
@@ -1508,7 +1527,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,1);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   uVar1 = param_1 + 0x1810;
   (**(code **)(*(longlong *)(param_1 + 0x1818) + 0x10))
             ((longlong *)(param_1 + 0x1818),"graphics_adapter");
@@ -1518,7 +1537,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e610(local_188,0);
   *(undefined4 *)(param_1 + 0x1a88) = 1;
   FUN_18012e210(param_1 + 0x1a90,local_188);
@@ -1534,7 +1553,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,1);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   uVar1 = param_1 + 0x1ab0;
   (**(code **)(*(longlong *)(param_1 + 0x1ab8) + 0x10))
             ((longlong *)(param_1 + 0x1ab8),"brightness_calibrated");
@@ -1544,7 +1563,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   uVar1 = param_1 + 0x310;
   (**(code **)(*(longlong *)(param_1 + 0x318) + 0x10))
             ((longlong *)(param_1 + 0x318),"texture_budget");
@@ -1554,7 +1573,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,2);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   uVar1 = param_1 + 0x380;
   (**(code **)(*(longlong *)(param_1 + 0x388) + 0x10))
             ((longlong *)(param_1 + 0x388),"texture_quality");
@@ -1564,7 +1583,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,1);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e630(local_188,0);
   *(undefined4 *)(param_1 + 0x1b68) = 0;
   FUN_18012e210(param_1 + 0x1b70,local_188);
@@ -1580,7 +1599,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   uVar1 = param_1 + 0x1b90;
   (**(code **)(*(longlong *)(param_1 + 0x1b98) + 0x10))
             ((longlong *)(param_1 + 0x1b98),"max_framerate");
@@ -1590,7 +1609,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,200);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e650(local_188,0);
   *(undefined4 *)(param_1 + 0x1c48) = 0;
   FUN_18012e210(param_1 + 0x1c50,local_188);
@@ -1606,7 +1625,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e670(local_188,0);
   *(undefined4 *)(param_1 + 0x1cb8) = 0;
   FUN_18012e210(param_1 + 0x1cc0,local_188);
@@ -1622,7 +1641,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e690(local_188,0);
   *(undefined4 *)(param_1 + 0x438) = 1;
   FUN_18012e210(param_1 + 0x440,local_188);
@@ -1638,7 +1657,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,1);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   uVar1 = param_1 + 0x1d50;
   (**(code **)(*(longlong *)(param_1 + 0x1d58) + 0x10))
             ((longlong *)(param_1 + 0x1d58),"display_width");
@@ -1648,7 +1667,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,0x500);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   uVar1 = param_1 + 0x1dc0;
   (**(code **)(*(longlong *)(param_1 + 0x1dc8) + 0x10))
             ((longlong *)(param_1 + 0x1dc8),"display_height");
@@ -1658,7 +1677,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,0x2d0);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   uVar1 = param_1 + 0x1e30;
   (**(code **)(*(longlong *)(param_1 + 0x1e38) + 0x10))
             ((longlong *)(param_1 + 0x1e38),"display_refresh_rate");
@@ -1668,7 +1687,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,0x42700000);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 0x28,&local_res8);
+  vector_push_back(param_1 + 0x28,&local_res8);
   uVar1 = param_1 + 0x1ea0;
   (**(code **)(*(longlong *)(param_1 + 0x1ea8) + 0x10))
             ((longlong *)(param_1 + 0x1ea8),"display_mode");
@@ -1678,7 +1697,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   uVar1 = param_1 + 0x1f10;
   (**(code **)(*(longlong *)(param_1 + 0x1f18) + 0x10))
             ((longlong *)(param_1 + 0x1f18),"selected_monitor");
@@ -1688,7 +1707,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e6b0(local_188,0);
   *(undefined4 *)(param_1 + 0x1fc8) = 0;
   FUN_18012e210(param_1 + 0x1fd0,local_188);
@@ -1704,7 +1723,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e6d0(local_188,0);
   *(undefined4 *)(param_1 + 0x5f8) = 0;
   FUN_18012e210(param_1 + 0x600,local_188);
@@ -1720,7 +1739,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e6f0(local_188,0);
   *(undefined4 *)(param_1 + 0x6d8) = 0;
   FUN_18012e210(param_1 + 0x6e0,local_188);
@@ -1736,7 +1755,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e710(local_188,0);
   *(undefined4 *)(param_1 + 0x668) = 1;
   FUN_18012e210(param_1 + 0x670,local_188);
@@ -1752,7 +1771,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,1);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e730(local_188,0);
   *(undefined4 *)(param_1 + 0x748) = 0;
   FUN_18012e210(param_1 + 0x750,local_188);
@@ -1768,7 +1787,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e750(local_188,0);
   *(undefined4 *)(param_1 + 0x908) = 0;
   FUN_18012e210(param_1 + 0x910,local_188);
@@ -1783,7 +1802,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e770(local_188,0);
   *(undefined4 *)(param_1 + 0x7b8) = 0;
   FUN_18012e210(param_1 + 0x7c0,local_188);
@@ -1799,7 +1818,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e790(local_188,0);
   *(undefined4 *)(param_1 + 0x828) = 0;
   FUN_18012e210(param_1 + 0x830,local_188);
@@ -1814,7 +1833,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e7b0(local_188,0);
   *(undefined4 *)(param_1 + 0x898) = 0;
   FUN_18012e210(param_1 + 0x8a0,local_188);
@@ -1830,7 +1849,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e7d0(local_188,0);
   *(undefined4 *)(param_1 + 0x978) = 0;
   FUN_18012e210(param_1 + 0x980,local_188);
@@ -1846,7 +1865,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e7f0(local_188,0);
   *(undefined4 *)(param_1 + 0x9e8) = 0;
   FUN_18012e210(param_1 + 0x9f0,local_188);
@@ -1862,7 +1881,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e810(local_188,0);
   *(undefined4 *)(param_1 + 0x1008) = 0;
   FUN_18012e210(param_1 + 0x1010,local_188);
@@ -1878,7 +1897,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e830(local_188,0);
   *(undefined4 *)(param_1 + 0x10e8) = 0;
   FUN_18012e210(param_1 + 0x10f0,local_188);
@@ -1894,7 +1913,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e850(local_188,0);
   *(undefined4 *)(param_1 + 0x1158) = 0;
   FUN_18012e210(param_1 + 0x1160,local_188);
@@ -1910,7 +1929,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e870(local_188,0);
   *(undefined4 *)(param_1 + 0xa58) = 0;
   FUN_18012e210(param_1 + 0xa60,local_188);
@@ -1927,12 +1946,12 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e280(local_188,0);
   uVar1 = param_1 + 0xf50;
   local_res8 = local_res8 & 0xffffffff00000000;
   FUN_18012e1a0(uVar1,&local_res8,local_188);
-  FUN_18005f2d0(local_188);
+  config_field_invoke_deleter_b(local_188);
   FUN_18012e190(uVar1,"postfx_lens_flares");
   local_res8 = local_res8 & 0xffffffff00000000;
   FUN_18012e180(uVar1,&local_res8);
@@ -1941,12 +1960,12 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e2b0(local_188,0);
   uVar1 = param_1 + 0x1030;
   local_res8 = local_res8 & 0xffffffff00000000;
   FUN_18012e1a0(uVar1,&local_res8,local_188);
-  FUN_18005f2d0(local_188);
+  config_field_invoke_deleter_b(local_188);
   FUN_18012e190(uVar1,"postfx_chromatic_aberration");
   local_res8 = local_res8 & 0xffffffff00000000;
   FUN_18012e180(uVar1,&local_res8);
@@ -1955,12 +1974,12 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e2e0(local_188,0);
   uVar1 = param_1 + 0xa80;
   local_res8 = local_res8 & 0xffffffff00000000;
   FUN_18012e1a0(uVar1,&local_res8,local_188);
-  FUN_18005f2d0(local_188);
+  config_field_invoke_deleter_b(local_188);
   FUN_18012e190(uVar1,"postfx_motion_blur");
   local_res8 = local_res8 & 0xffffffff00000000;
   FUN_18012e180(uVar1,&local_res8);
@@ -1969,12 +1988,12 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e310(local_188,0);
   uVar1 = param_1 + 0xaf0;
   local_res8 = local_res8 & 0xffffffff00000000;
   FUN_18012e1a0(uVar1,&local_res8,local_188);
-  FUN_18005f2d0(local_188);
+  config_field_invoke_deleter_b(local_188);
   FUN_18012e190(uVar1,"tesselation");
   local_res8 = local_res8 & 0xffffffff00000000;
   FUN_18012e180(uVar1,&local_res8);
@@ -1983,12 +2002,12 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e340(local_188,0);
   uVar1 = param_1 + 0xbd0;
   local_res8 = local_res8 & 0xffffffff00000000;
   FUN_18012e1a0(uVar1,&local_res8,local_188);
-  FUN_18005f2d0(local_188);
+  config_field_invoke_deleter_b(local_188);
   FUN_18012e190(uVar1,"particle_quality");
   local_res8 = local_res8 & 0xffffffff00000000;
   FUN_18012e180(uVar1,&local_res8);
@@ -1997,12 +2016,12 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e370(local_160,0);
   uVar1 = param_1 + 0xb60;
   local_res8 = local_res8 & 0xffffffff00000000;
   FUN_18012e1a0(uVar1,&local_res8,local_160);
-  FUN_18005f2d0(local_160);
+  config_field_invoke_deleter_b(local_160);
   FUN_18012e190(uVar1,"particle_detail");
   local_res8 = local_res8 & 0xffffffff00000000;
   FUN_18012e180(uVar1,&local_res8);
@@ -2011,12 +2030,12 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e3a0(local_140,0);
   uVar1 = param_1 + 0xee0;
   local_res8 = local_res8 & 0xffffffff00000000;
   FUN_18012e1a0(uVar1,&local_res8,local_140);
-  FUN_18005f2d0(local_140);
+  config_field_invoke_deleter_b(local_140);
   FUN_18012e190(uVar1,"terrain_quality");
   local_res8 = local_res8 & 0xffffffff00000000;
   FUN_18012e180(uVar1,&local_res8);
@@ -2025,7 +2044,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   uVar1 = param_1 + 0xcb0;
   FUN_18012e190(uVar1,"shadowmap_type");
   local_res8._0_4_ = 2;
@@ -2035,7 +2054,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,2);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   uVar1 = param_1 + 0xd90;
   FUN_18012e190(uVar1,"shadowmap_filtering");
   local_res8._0_4_ = 1;
@@ -2045,7 +2064,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,1);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   uVar1 = param_1 + 0xd20;
   FUN_18012e190(uVar1,"shadowmap_resolution");
   local_res8._0_4_ = 1;
@@ -2055,12 +2074,12 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,1);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e3d0(local_120,0);
   uVar1 = param_1 + 0x1ce0;
   local_res8 = local_res8 & 0xffffffff00000000;
   FUN_18012e1a0(uVar1,&local_res8,local_120);
-  FUN_18005f2d0(local_120);
+  config_field_invoke_deleter_b(local_120);
   FUN_18012e190(uVar1,"disable_sound");
   local_res8 = local_res8 & 0xffffffff00000000;
   FUN_18012e180(uVar1,&local_res8);
@@ -2069,7 +2088,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   uVar1 = param_1 + 0x13b0;
   FUN_18012e190(uVar1,"master_volume");
   local_res8._0_4_ = 0x3f800000;
@@ -2079,7 +2098,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,0x3f800000);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 0x28,&local_res8);
+  vector_push_back(param_1 + 0x28,&local_res8);
   uVar1 = param_1 + 0x1420;
   FUN_18012e190(uVar1,"music_volume");
   local_res8._0_4_ = 0x3f266666;
@@ -2089,7 +2108,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,0x3f266666);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 0x28,&local_res8);
+  vector_push_back(param_1 + 0x28,&local_res8);
   uVar1 = param_1 + 0x1490;
   FUN_18012e190(uVar1,"voice_chat_volume");
   local_res8._0_4_ = 0x3f800000;
@@ -2099,7 +2118,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,0x3f800000);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 0x28,&local_res8);
+  vector_push_back(param_1 + 0x28,&local_res8);
   uVar1 = param_1 + 0x1570;
   FUN_18012e190(uVar1,"sound_volume");
   local_res8._0_4_ = 0x3f800000;
@@ -2109,7 +2128,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,0x3f800000);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 0x28,&local_res8);
+  vector_push_back(param_1 + 0x28,&local_res8);
   uVar1 = param_1 + 0x1500;
   FUN_18012e190(uVar1,"voice_over_volume");
   local_res8._0_4_ = 0x3f800000;
@@ -2119,7 +2138,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,0x3f800000);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 0x28,&local_res8);
+  vector_push_back(param_1 + 0x28,&local_res8);
   uVar1 = param_1 + 0x15e0;
   FUN_18012e190(uVar1,"sound_device");
   local_res8 = local_res8 & 0xffffffff00000000;
@@ -2129,7 +2148,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   uVar1 = param_1 + 0x1650;
   FUN_18012e190(uVar1,"sound_preset");
   local_res8 = local_res8 & 0xffffffff00000000;
@@ -2139,7 +2158,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   uVar1 = param_1 + 0x16c0;
   FUN_18012e190(uVar1,"mouse_sensitivity_coefficient");
   local_res8._0_4_ = 0x3f000000;
@@ -2149,7 +2168,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,0x3f000000);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 0x28,&local_res8);
+  vector_push_back(param_1 + 0x28,&local_res8);
   uVar1 = param_1 + 0x1880;
   FUN_18012e190(uVar1,"gamma");
   local_res8._0_4_ = 0x400ccccd;
@@ -2159,7 +2178,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,0x400ccccd);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 0x28,&local_res8);
+  vector_push_back(param_1 + 0x28,&local_res8);
   uVar1 = param_1 + 0x2060;
   FUN_18012e190(uVar1,"sharpen_amount");
   local_res8._0_4_ = 0x42200000;
@@ -2169,7 +2188,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,0x42200000);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 0x28,&local_res8);
+  vector_push_back(param_1 + 0x28,&local_res8);
   uVar1 = param_1 + 0x18f0;
   FUN_18012e190(uVar1,"control_mouse_movement_y_scale");
   local_res8._0_4_ = 0x3fc00000;
@@ -2179,7 +2198,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,0x3fc00000);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 0x28,&local_res8);
+  vector_push_back(param_1 + 0x28,&local_res8);
   uVar1 = param_1 + 0x1960;
   FUN_18012e190(uVar1,"control_mouse_movement_max_accumulation");
   local_res8._0_4_ = 0x42200000;
@@ -2189,7 +2208,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,0x42200000);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 0x28,&local_res8);
+  vector_push_back(param_1 + 0x28,&local_res8);
   uVar1 = param_1 + 0x19d0;
   FUN_18012e190(uVar1,"control_mouse_movement_accumulation_decay_speed");
   local_res8._0_4_ = 0x42c80000;
@@ -2199,7 +2218,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,0x42c80000);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 0x28,&local_res8);
+  vector_push_back(param_1 + 0x28,&local_res8);
   uVar1 = param_1 + 0x1180;
   FUN_18012e190(uVar1,"brightness");
   local_res8._0_4_ = 0x42480000;
@@ -2209,7 +2228,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,0x42480000);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 0x28,&local_res8);
+  vector_push_back(param_1 + 0x28,&local_res8);
   uVar1 = param_1 + 0x11f0;
   FUN_18012e190(uVar1,"brightness_min");
   local_res8 = local_res8 & 0xffffffff00000000;
@@ -2219,7 +2238,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 0x28,&local_res8);
+  vector_push_back(param_1 + 0x28,&local_res8);
   uVar1 = param_1 + 0x1260;
   FUN_18012e190(uVar1,"brightness_max");
   local_res8._0_4_ = 0x3f800000;
@@ -2229,7 +2248,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,0x3f800000);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 0x28,&local_res8);
+  vector_push_back(param_1 + 0x28,&local_res8);
   uVar1 = param_1 + 0x12d0;
   FUN_18012e190(uVar1,"exposure_compensation");
   local_res8 = local_res8 & 0xffffffff00000000;
@@ -2239,7 +2258,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 0x28,&local_res8);
+  vector_push_back(param_1 + 0x28,&local_res8);
   uVar1 = param_1 + 0x20d0;
   FUN_18012e190(uVar1,"resolution_scale");
   local_res8._0_4_ = 0x42c80000;
@@ -2249,7 +2268,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,0x42c80000);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 0x28,&local_res8);
+  vector_push_back(param_1 + 0x28,&local_res8);
   uVar1 = param_1 + 0x2140;
   FUN_18012e190(uVar1,"enable_dynamic_resolution_scale");
   local_res8 = local_res8 & 0xffffffff00000000;
@@ -2259,7 +2278,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   uVar1 = param_1 + 0x21b0;
   FUN_18012e190(uVar1,"dynamic_resolution_fps_target");
   local_res8._0_4_ = 0x3c;
@@ -2269,7 +2288,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,0x3c);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   uVar1 = param_1 + 0x2220;
   FUN_18012e190(uVar1,"dynamic_resolution_min_scale");
   local_res8._0_4_ = 0x42480000;
@@ -2279,7 +2298,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,0x42480000);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 0x28,&local_res8);
+  vector_push_back(param_1 + 0x28,&local_res8);
   uVar1 = param_1 + 0xc40;
   FUN_18012e190(uVar1,"lighting_quality");
   local_res8._0_4_ = 2;
@@ -2289,12 +2308,12 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,2);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e400(local_100,0);
   uVar1 = param_1 + 0x460;
   local_res8 = local_res8 & 0xffffffff00000000;
   FUN_18012e1a0(uVar1,&local_res8,local_100);
-  FUN_18005f2d0(local_100);
+  config_field_invoke_deleter_b(local_100);
   FUN_18012e190(uVar1,"antialiasing_technique");
   local_res8 = local_res8 & 0xffffffff00000000;
   FUN_18012e180(uVar1,&local_res8);
@@ -2303,12 +2322,12 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e430(local_e0,0);
   uVar1 = param_1 + 0x4d0;
   local_res8 = local_res8 & 0xffffffff00000000;
   FUN_18012e1a0(uVar1,&local_res8,local_e0);
-  FUN_18005f2d0(local_e0);
+  config_field_invoke_deleter_b(local_e0);
   FUN_18012e190(uVar1,"dlss_technique");
   local_res8 = local_res8 & 0xffffffff00000000;
   FUN_18012e180(uVar1,&local_res8);
@@ -2317,7 +2336,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   uVar1 = param_1 + 0xe00;
   FUN_18012e190(uVar1,"environment_detail");
   local_res8._0_4_ = 4;
@@ -2327,7 +2346,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,4);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   uVar1 = param_1 + 0xe70;
   FUN_18012e190(uVar1,"character_detail");
   local_res8._0_4_ = 4;
@@ -2337,12 +2356,12 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,4);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e460(local_c0,0);
   uVar1 = param_1 + 0x1c0;
   local_res8._0_4_ = 1;
   FUN_18012e1a0(uVar1,&local_res8,local_c0);
-  FUN_18005f2d0(local_c0);
+  config_field_invoke_deleter_b(local_c0);
   FUN_18012e190(uVar1,"animation_sampling_quality");
   local_res8._0_4_ = 1;
   FUN_18012e180(uVar1,&local_res8);
@@ -2351,12 +2370,12 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,1);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e490(local_a0,0);
   uVar1 = param_1 + 0x2290;
   local_res8._0_4_ = 1;
   FUN_18012e1a0(uVar1,&local_res8,local_a0);
-  FUN_18005f2d0(local_a0);
+  config_field_invoke_deleter_b(local_a0);
   FUN_18012e190(uVar1,"safely_exited");
   local_res8._0_4_ = 1;
   FUN_18012e180(uVar1,&local_res8);
@@ -2365,12 +2384,12 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,1);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e4c0(local_80,0);
   uVar1 = param_1 + 0x2300;
   local_res8._0_4_ = 1;
   FUN_18012e1a0(uVar1,&local_res8,local_80);
-  FUN_18005f2d0(local_80);
+  config_field_invoke_deleter_b(local_80);
   FUN_18012e190(uVar1,"enable_controller_vibration");
   local_res8._0_4_ = 1;
   FUN_18012e180(uVar1,&local_res8);
@@ -2379,7 +2398,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,1);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   uVar1 = param_1 + 0x24c0;
   FUN_18012e190(uVar1,"gyro_aim_sensitivity");
   local_res8 = local_res8 & 0xffffffff00000000;
@@ -2389,12 +2408,12 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 0x28,&local_res8);
+  vector_push_back(param_1 + 0x28,&local_res8);
   FUN_18012e4f0(local_60,0);
   uVar1 = param_1 + 0x2530;
   local_res8 = local_res8 & 0xffffffff00000000;
   FUN_18012e1a0(uVar1,&local_res8,local_60);
-  FUN_18005f2d0(local_60);
+  config_field_invoke_deleter_b(local_60);
   FUN_18012e190(uVar1,"enable_touchpad_mouse");
   local_res8 = local_res8 & 0xffffffff00000000;
   FUN_18012e180(uVar1,&local_res8);
@@ -2403,12 +2422,12 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   FUN_18012e520(local_40,0);
   uVar1 = param_1 + 0x25a0;
   local_res8 = local_res8 & 0xffffffff00000000;
   FUN_18012e1a0(uVar1,&local_res8,local_40);
-  FUN_18005f2d0(local_40);
+  config_field_invoke_deleter_b(local_40);
   FUN_18012e190(uVar1,"enable_alterate_aiming");
   local_res8 = local_res8 & 0xffffffff00000000;
   FUN_18012e180(uVar1,&local_res8);
@@ -2417,7 +2436,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   uVar1 = param_1 + 0x2370;
   FUN_18012e190(uVar1,"keep_sounds_when_focused_out");
   local_res8 = local_res8 & 0xffffffff00000000;
@@ -2427,7 +2446,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = local_res8 & 0xffffffff00000000;
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   uVar1 = param_1 + 0x23e0;
   FUN_18012e190(uVar1,"sound_occlusion");
   local_res8._0_4_ = 1;
@@ -2437,7 +2456,7 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,1);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 8,&local_res8);
+  vector_push_back(param_1 + 8,&local_res8);
   uVar1 = param_1 + 0x2610;
   FUN_18012e190(uVar1,"physics_tick_rate");
   local_res8._0_4_ = 0x3f800000;
@@ -2447,8 +2466,8 @@ void options_register_gameplay_settings(longlong param_1)
   local_res8 = CONCAT44(local_res8._4_4_,0x3f800000);
   option_set_invalid_value_warn_4(uVar1,&local_res8);
   local_res8 = uVar1;
-  FUN_180063870(param_1 + 0x28,&local_res8);
-  FUN_1800b92e0(param_1,1);
+  vector_push_back(param_1 + 0x28,&local_res8);
+  option_file_set_state_flag(param_1,1);
   return;
 }
 

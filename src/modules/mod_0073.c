@@ -68,13 +68,13 @@ undefined1 * FUN_1806ee850(undefined1 *param_1,undefined1 *param_2)
 
 {
   *param_1 = *param_2;
-  FUN_180061bb0(param_1 + 8,param_2 + 8);
-  FUN_180061bb0(param_1 + 0x28,param_2 + 0x28);
-  FUN_180061bb0(param_1 + 0x48,param_2 + 0x48);
-  FUN_180061bb0(param_1 + 0x68,param_2 + 0x68);
-  FUN_180061bb0(param_1 + 0x88,param_2 + 0x88);
-  FUN_180061bb0(param_1 + 0xa8,param_2 + 0xa8);
-  FUN_180061bb0(param_1 + 200,param_2 + 200);
+  varstring_move_assign(param_1 + 8,param_2 + 8);
+  varstring_move_assign(param_1 + 0x28,param_2 + 0x28);
+  varstring_move_assign(param_1 + 0x48,param_2 + 0x48);
+  varstring_move_assign(param_1 + 0x68,param_2 + 0x68);
+  varstring_move_assign(param_1 + 0x88,param_2 + 0x88);
+  varstring_move_assign(param_1 + 0xa8,param_2 + 0xa8);
+  varstring_move_assign(param_1 + 200,param_2 + 200);
   return param_1;
 }
 
@@ -1505,7 +1505,7 @@ char validate_agent_initial_frame(longlong param_1,longlong param_2,undefined8 p
       if (puVar4 != (undefined1 *)0x0) {
         puVar7 = puVar4;
       }
-      FUN_180067650(DAT_180d91db0,
+      log_message_default(DAT_180d91db0,
                     "Agent initial frame is out of walkable area: x:%.2f y:%.2f. Scene(%s)",
                     (double)fVar1,(double)fVar2,puVar7);
       FUN_1807223c0(
@@ -1582,7 +1582,7 @@ void validate_agent_initial_frame_2(longlong param_1,float *param_2,undefined8 *
       if (puVar2 != (undefined1 *)0x0) {
         puVar4 = puVar2;
       }
-      FUN_180067650(DAT_180d91db0,
+      log_message_default(DAT_180d91db0,
                     "Agent initial frame is out of walkable area: x:%.2f y:%.2f. Scene(%s)",
                     (double)local_28,(double)fStack_24,puVar4);
       FUN_1807223c0(
@@ -1968,7 +1968,7 @@ void FUN_1806f1da0(longlong param_1,undefined8 param_2,undefined8 param_3,undefi
     (**(code **)(*local_res8 + 0x28))();
   }
   FUN_18066bf20(lVar2,param_2,param_3,param_4,&PTR_180b18570,0,0,&param_5,0,0xffffffff,0);
-  FUN_180063870(param_1 + 0xae0,local_38);
+  vector_push_back(param_1 + 0xae0,local_38);
   uVar1 = *(undefined8 *)(param_1 + 0x880);
   local_20 = &param_5;
   param_5 = local_res8;
@@ -2125,7 +2125,7 @@ void FUN_1806f2140(longlong param_1,int param_2,char param_3)
         }
       }
       local_res8[0] = param_2;
-      FUN_18005b390(lVar2 + 0x21b8,local_res8);
+      vector_push_uint(lVar2 + 0x21b8,local_res8);
       uVar3 = FUN_180412fc0(*(longlong *)(*(longlong *)(lVar2 + 0x14d8) + 0x18) + 0x2da0,
                             lVar2 + 0x21b8);
       *(undefined4 *)(lVar2 + 0x21d8) = uVar3;
@@ -6032,7 +6032,7 @@ void FUN_1806f84f0(longlong *param_1,undefined8 param_2,char param_3)
     local_18 = &LAB_1806fb0f0;
     local_10 = FUN_1806fb060;
     local_28[0] = param_1;
-    pplVar5 = (longlong **)FUN_180072d40(uVar6,local_28);
+    pplVar5 = (longlong **)simple_task_construct(uVar6,local_28);
     pplVar3 = pplVar5;
     uVar6 = DAT_180d8dce8;
     if (pplVar5 != (longlong **)0x0) {
@@ -6043,7 +6043,7 @@ void FUN_1806f84f0(longlong *param_1,undefined8 param_2,char param_3)
       pplVar3 = local_res8;
     }
     local_res8 = pplVar3;
-    FUN_180063000(uVar6,&local_res8);
+    dispatch_main_queue_task(uVar6,&local_res8);
     if (pplVar5 != (longlong **)0x0) {
       (*(code *)(*pplVar5)[7])(pplVar5);
     }
@@ -6098,7 +6098,7 @@ FUN_1806f8660(undefined4 *param_1,longlong param_2,undefined8 param_3,undefined4
     (**(code **)(*plVar7 + 0x28))(plVar7);
   }
   local_res8[0] = 4;
-  FUN_1801d89a0(param_2,local_res10,local_res8,0,&DAT_180ae2670,1,1);
+  scene_create_attach_object(param_2,local_res10,local_res8,0,&DAT_180ae2670,1,1);
   plVar4 = local_res10[0];
   *(byte *)((longlong)local_res10[0] + 0x311) = *(byte *)((longlong)local_res10[0] + 0x311) | 2;
   uVar1 = *(uint *)((longlong)local_res10[0] + 0x2d4);
@@ -6228,7 +6228,7 @@ void FUN_1806f87b0(longlong param_1,longlong param_2,undefined8 param_3,char par
         if (lVar3 != 0) {
           lVar10 = *(longlong *)(lVar3 + 0x298);
         }
-        FUN_18008e1a0(lVar3 + 0x70,local_78);
+        matrix3_extract_scale(lVar3 + 0x70,local_78);
         uVar9 = *(undefined8 *)(lVar10 + 0x250);
       }
       FUN_18064e4d0(plVar4,uVar9,uVar11);
@@ -6533,7 +6533,7 @@ void setup_horse_rein_cloth(longlong param_1,longlong param_2,longlong param_3)
   if (local_res18 != (longlong *)0x0) {
     (**(code **)(*local_res18 + 0x38))();
   }
-  FUN_180194c20(*(undefined8 *)(param_1 + 0x10),"horse_rein_cloth");
+  log_diag_message(*(undefined8 *)(param_1 + 0x10),"horse_rein_cloth");
   FUN_180347e80(*(undefined8 *)(param_1 + 0x10),*(undefined8 *)(lVar19 + 0x2578),uVar10);
   FUN_18035b0c0(*(undefined8 *)(*(longlong *)(param_1 + 0x10) + 0x298),param_3);
   FUN_1805a6440(*(undefined8 *)(param_1 + 0x10));
@@ -7452,7 +7452,7 @@ void FUN_1806fa370(longlong param_1,undefined4 param_2,undefined1 param_3,longlo
   longlong *plVar6;
   longlong *local_res8;
   
-  plVar4 = (longlong *)FUN_1800ccb00(param_1,&local_res8,param_2);
+  plVar4 = (longlong *)particle_effect_get_by_index(param_1,&local_res8,param_2);
   plVar4 = (longlong *)*plVar4;
   if (local_res8 != (longlong *)0x0) {
     (**(code **)(*local_res8 + 0x38))();
@@ -7825,7 +7825,7 @@ void FUN_1806faa90(longlong *param_1)
   local_48[0] = local_res10;
   local_res10 = (longlong *)0x0;
   local_res8 = (longlong **)0x0;
-  pplVar2 = (longlong **)FUN_180072d40(uVar3,local_48);
+  pplVar2 = (longlong **)simple_task_construct(uVar3,local_48);
   pplVar1 = pplVar2;
   local_res20 = pplVar2;
   uVar3 = DAT_180d8dce8;
@@ -7837,7 +7837,7 @@ void FUN_1806faa90(longlong *param_1)
     pplVar1 = local_res8;
   }
   local_res8 = pplVar1;
-  FUN_180063000(uVar3,&local_res8);
+  dispatch_main_queue_task(uVar3,&local_res8);
   if (pplVar2 != (longlong **)0x0) {
     (*(code *)(*pplVar2)[7])(pplVar2);
   }
@@ -9175,162 +9175,162 @@ register_network_struct_types(undefined8 param_1,undefined8 param_2,undefined1 p
             if (cVar1 == '\0') {
               cVar1 = FUN_180724e30(local_30,"Animation_system_data_quadruped",1);
               if (cVar1 == '\0') {
-                cVar1 = FUN_1800ac2e0(local_30,"Attack_collision_data");
+                cVar1 = fixed_string_equals_cstr(local_30,"Attack_collision_data");
                 if (cVar1 == '\0') {
-                  cVar1 = FUN_1800ac2e0(local_30,&DAT_180b2067c);
+                  cVar1 = fixed_string_equals_cstr(local_30,&DAT_180b2067c);
                   if (cVar1 == '\0') {
-                    cVar1 = FUN_1800ac2e0(local_30,"Blow_weapon_record");
+                    cVar1 = fixed_string_equals_cstr(local_30,"Blow_weapon_record");
                     if (cVar1 == '\0') {
-                      cVar1 = FUN_1800ac2e0(local_30,"Bone_body_type_data");
+                      cVar1 = fixed_string_equals_cstr(local_30,"Bone_body_type_data");
                       if (cVar1 == '\0') {
-                        cVar1 = FUN_1800ac2e0(local_30,"Float_compression_info");
+                        cVar1 = fixed_string_equals_cstr(local_30,"Float_compression_info");
                         if (cVar1 == '\0') {
-                          cVar1 = FUN_1800ac2e0(local_30,"Integer_compression_info");
+                          cVar1 = fixed_string_equals_cstr(local_30,"Integer_compression_info");
                           if (cVar1 == '\0') {
-                            cVar1 = FUN_1800ac2e0(local_30,"Integer64_compression_info");
+                            cVar1 = fixed_string_equals_cstr(local_30,"Integer64_compression_info");
                             if (cVar1 == '\0') {
-                              cVar1 = FUN_1800ac2e0(local_30,"Unsigned_integer_compression_info");
+                              cVar1 = fixed_string_equals_cstr(local_30,"Unsigned_integer_compression_info");
                               if (cVar1 == '\0') {
-                                cVar1 = FUN_1800ac2e0(local_30,"Unsigned_integer64_compression_info"
+                                cVar1 = fixed_string_equals_cstr(local_30,"Unsigned_integer64_compression_info"
                                                      );
                                 if (cVar1 != '\0') goto LAB_1806fdd7d;
-                                cVar1 = FUN_1800ac2e0(local_30,"Deform_Key_Data");
+                                cVar1 = fixed_string_equals_cstr(local_30,"Deform_Key_Data");
                                 if (cVar1 == '\0') {
-                                  cVar1 = FUN_1800ac2e0(local_30,"Face_generation_params");
+                                  cVar1 = fixed_string_equals_cstr(local_30,"Face_generation_params");
                                   if (cVar1 == '\0') {
-                                    cVar1 = FUN_1800ac2e0(local_30,
+                                    cVar1 = fixed_string_equals_cstr(local_30,
                                                   "Debug_network_packet_statistics_struct");
                                     if (cVar1 == '\0') {
-                                      cVar1 = FUN_1800ac2e0(local_30,
+                                      cVar1 = fixed_string_equals_cstr(local_30,
                                                   "Debug_network_position_compression_statistics_struct"
                                                   );
                                       if (cVar1 != '\0') {
-                                        cVar1 = FUN_1800ac2e0(local_50,"total_position_upload");
+                                        cVar1 = fixed_string_equals_cstr(local_50,"total_position_upload");
                                         if (cVar1 != '\0') goto LAB_1806ff4e9;
-                                        cVar1 = FUN_1800ac2e0(local_50,
+                                        cVar1 = fixed_string_equals_cstr(local_50,
                                                   "total_position_precision_bit_count");
                                         if (cVar1 != '\0') goto LAB_1806ff326;
-                                        cVar1 = FUN_1800ac2e0(local_50,
+                                        cVar1 = fixed_string_equals_cstr(local_50,
                                                   "total_position_coarse_bit_count_x");
                                         if (cVar1 != '\0') goto LAB_1806fdd5f;
-                                        cVar1 = FUN_1800ac2e0(local_50,
+                                        cVar1 = fixed_string_equals_cstr(local_50,
                                                   "total_position_coarse_bit_count_y");
                                         if (cVar1 != '\0') goto LAB_1806fdcf9;
                                         pcVar2 = "total_position_coarse_bit_count_z";
                                         goto LAB_1806fddb0;
                                       }
-                                      cVar1 = FUN_1800ac2e0(local_30,"Hit_particle_result_data");
+                                      cVar1 = fixed_string_equals_cstr(local_30,"Hit_particle_result_data");
                                       if (cVar1 == '\0') {
-                                        cVar1 = FUN_1800ac2e0(local_30,"behavior_values_struct");
+                                        cVar1 = fixed_string_equals_cstr(local_30,"behavior_values_struct");
                                         if (cVar1 == '\0') {
-                                          cVar1 = FUN_1800ac2e0(local_30,"Killing_blow");
+                                          cVar1 = fixed_string_equals_cstr(local_30,"Killing_blow");
                                           if (cVar1 == '\0') {
-                                            cVar1 = FUN_1800ac2e0(local_30,&DAT_180af3fe4);
+                                            cVar1 = fixed_string_equals_cstr(local_30,&DAT_180af3fe4);
                                             if (cVar1 == '\0') {
-                                              cVar1 = FUN_1800ac2e0(local_30,"Agent_creation_result"
+                                              cVar1 = fixed_string_equals_cstr(local_30,"Agent_creation_result"
                                                                    );
                                               if (cVar1 == '\0') {
-                                                cVar1 = FUN_1800ac2e0(local_30,"Navigation_data");
+                                                cVar1 = fixed_string_equals_cstr(local_30,"Navigation_data");
                                                 if (cVar1 == '\0') {
-                                                  cVar1 = FUN_1800ac2e0(local_30,
+                                                  cVar1 = fixed_string_equals_cstr(local_30,
                                                   "Skin_generation_params");
                                                   if (cVar1 == '\0') {
-                                                    cVar1 = FUN_1800ac2e0(local_30,"Weapon_data");
+                                                    cVar1 = fixed_string_equals_cstr(local_30,"Weapon_data");
                                                     if (cVar1 == '\0') {
-                                                      cVar1 = FUN_1800ac2e0(local_30,
+                                                      cVar1 = fixed_string_equals_cstr(local_30,
                                                   "Weapon_stats_data");
                                                   if (cVar1 == '\0') {
-                                                    cVar1 = FUN_1800ac2e0(local_30,"Body_properties"
+                                                    cVar1 = fixed_string_equals_cstr(local_30,"Body_properties"
                                                                          );
                                                     if (cVar1 == '\0') {
-                                                      cVar1 = FUN_1800ac2e0(local_30,
+                                                      cVar1 = fixed_string_equals_cstr(local_30,
                                                   "Dynamic_body_properties");
                                                   if (cVar1 == '\0') {
-                                                    cVar1 = FUN_1800ac2e0(local_30,
+                                                    cVar1 = fixed_string_equals_cstr(local_30,
                                                   "Mission_initializer_record");
                                                   if (cVar1 != '\0') {
-                                                    cVar1 = FUN_1800ac2e0(local_50,"terrain_type");
+                                                    cVar1 = fixed_string_equals_cstr(local_50,"terrain_type");
                                                     if (cVar1 == '\0') {
-                                                      cVar1 = FUN_1800ac2e0(local_50,
+                                                      cVar1 = fixed_string_equals_cstr(local_50,
                                                   "damage_to_friends_multiplier");
                                                   if (cVar1 != '\0') goto LAB_1806ff326;
-                                                  cVar1 = FUN_1800ac2e0(local_50,
+                                                  cVar1 = fixed_string_equals_cstr(local_50,
                                                   "damage_from_player_to_friends_multiplier");
                                                   if (cVar1 != '\0') goto LAB_1806fdd5f;
-                                                  cVar1 = FUN_1800ac2e0(local_50,
+                                                  cVar1 = fixed_string_equals_cstr(local_50,
                                                   "needs_random_terrain");
                                                   if (cVar1 != '\0') goto LAB_1806fdcf9;
-                                                  cVar1 = FUN_1800ac2e0(local_50,
+                                                  cVar1 = fixed_string_equals_cstr(local_50,
                                                   "random_terrain_seed");
                                                   if (cVar1 != '\0') goto LAB_1806fddc1;
-                                                  cVar1 = FUN_1800ac2e0(local_50,"scene_name");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"scene_name");
                                                   if (cVar1 != '\0') goto LAB_1806fded9;
-                                                  cVar1 = FUN_1800ac2e0(local_50,"scene_levels");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"scene_levels");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x214;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,
+                                                  cVar1 = fixed_string_equals_cstr(local_50,
                                                   "playing_in_campaign_mode");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x414;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,
+                                                  cVar1 = fixed_string_equals_cstr(local_50,
                                                   "enable_scene_recording");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x415;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,
+                                                  cVar1 = fixed_string_equals_cstr(local_50,
                                                   "scene_upgrade_level");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x418;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,
+                                                  cVar1 = fixed_string_equals_cstr(local_50,
                                                   "scene_has_map_patch");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x41c;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,"patch_coordinates"
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"patch_coordinates"
                                                                        );
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x420;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,
+                                                  cVar1 = fixed_string_equals_cstr(local_50,
                                                   "patch_encounter_dir");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x428;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,
+                                                  cVar1 = fixed_string_equals_cstr(local_50,
                                                   "do_not_use_loading_screen");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x430;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,
+                                                  cVar1 = fixed_string_equals_cstr(local_50,
                                                   "disable_dynamic_pointlight_shadows");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x431;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,
+                                                  cVar1 = fixed_string_equals_cstr(local_50,
                                                   "disable_corpse_fade_out");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x432;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,"decal_atlas_group"
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"decal_atlas_group"
                                                                        );
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x434;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,
+                                                  cVar1 = fixed_string_equals_cstr(local_50,
                                                   "atmosphere_on_campaign");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x438;
@@ -9340,9 +9340,9 @@ register_network_struct_types(undefined8 param_1,undefined8 param_2,undefined1 p
                                                   }
                                                   }
                                                   else {
-                                                    cVar1 = FUN_1800ac2e0(local_50,&DAT_180b228fc);
+                                                    cVar1 = fixed_string_equals_cstr(local_50,&DAT_180b228fc);
                                                     if (cVar1 == '\0') {
-                                                      cVar1 = FUN_1800ac2e0(local_50,"weight");
+                                                      cVar1 = fixed_string_equals_cstr(local_50,"weight");
                                                       if (cVar1 == '\0') {
                                                         pcVar2 = "build";
                                                         goto LAB_1806fdd4e;
@@ -9352,7 +9352,7 @@ register_network_struct_types(undefined8 param_1,undefined8 param_2,undefined1 p
                                                   }
                                                   }
                                                   else {
-                                                    cVar1 = FUN_1800ac2e0(local_50,
+                                                    cVar1 = fixed_string_equals_cstr(local_50,
                                                   "dynamic_body_properties_");
                                                   if (cVar1 == '\0') {
                                                     pcVar2 = "static_body_properties_";
@@ -9361,252 +9361,252 @@ register_network_struct_types(undefined8 param_1,undefined8 param_2,undefined1 p
                                                   }
                                                   }
                                                   else {
-                                                    cVar1 = FUN_1800ac2e0(local_50,"weapon_frame");
+                                                    cVar1 = fixed_string_equals_cstr(local_50,"weapon_frame");
                                                     if (cVar1 == '\0') {
-                                                      cVar1 = FUN_1800ac2e0(local_50,
+                                                      cVar1 = fixed_string_equals_cstr(local_50,
                                                   "rotation_speed");
                                                   if (cVar1 != '\0') goto LAB_1806ff004;
-                                                  cVar1 = FUN_1800ac2e0(local_50,"weapon_flags");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"weapon_flags");
                                                   if (cVar1 != '\0') {
 LAB_1806ff022:
                                                     uVar3 = 0x50;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,"properties");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"properties");
                                                   if (cVar1 != '\0') {
 LAB_1806ff040:
                                                     uVar3 = 0x58;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,"weapon_class");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"weapon_class");
                                                   if (cVar1 != '\0') {
 LAB_1806ff05e:
                                                     uVar3 = 0x5c;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,"ammo_class");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"ammo_class");
                                                   if (cVar1 != '\0') {
 LAB_1806fcb7c:
                                                     uVar3 = 0x60;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,"item_usage_index")
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"item_usage_index")
                                                   ;
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 100;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,"thrust_speed");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"thrust_speed");
                                                   if (cVar1 != '\0') goto LAB_1806fd2c4;
-                                                  cVar1 = FUN_1800ac2e0(local_50,"swing_speed");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"swing_speed");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x6c;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,"missile_speed");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"missile_speed");
                                                   if (cVar1 != '\0') {
 LAB_1806ff0e8:
                                                     uVar3 = 0x70;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,"shield_armor");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"shield_armor");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x74;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,"thrust_damage");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"thrust_damage");
                                                   if (cVar1 != '\0') goto LAB_1806ff124;
-                                                  cVar1 = FUN_1800ac2e0(local_50,"swing_damage");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"swing_damage");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x7c;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,"defend_speed");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"defend_speed");
                                                   if (cVar1 != '\0') goto LAB_1806ff160;
-                                                  cVar1 = FUN_1800ac2e0(local_50,"accuracy");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"accuracy");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x84;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,"weapon_length");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"weapon_length");
                                                   if (cVar1 != '\0') goto LAB_1806ff19c;
-                                                  cVar1 = FUN_1800ac2e0(local_50,"weapon_balance");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"weapon_balance");
                                                   if (cVar1 != '\0') goto LAB_1806ff1ba;
-                                                  cVar1 = FUN_1800ac2e0(local_50,"sweet_spot");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"sweet_spot");
                                                   if (cVar1 != '\0') goto LAB_1806ff1d8;
-                                                  cVar1 = FUN_1800ac2e0(local_50,"max_data_value");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"max_data_value");
                                                   if (cVar1 != '\0') goto LAB_1806ff1f6;
-                                                  cVar1 = FUN_1800ac2e0(local_50,
+                                                  cVar1 = fixed_string_equals_cstr(local_50,
                                                   "reload_phase_count");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x96;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,
+                                                  cVar1 = fixed_string_equals_cstr(local_50,
                                                   "thrust_damage_type");
                                                   if (cVar1 != '\0') goto LAB_1806ff232;
-                                                  cVar1 = FUN_1800ac2e0(local_50,"swing_damage_type"
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"swing_damage_type"
                                                                        );
                                                   if (cVar1 != '\0') goto LAB_1806ff254;
                                                   }
                                                   }
                                                   }
                                                   else {
-                                                    cVar1 = FUN_1800ac2e0(local_50,"weapon_mesh");
+                                                    cVar1 = fixed_string_equals_cstr(local_50,"weapon_mesh");
                                                     if (cVar1 == '\0') {
-                                                      cVar1 = FUN_1800ac2e0(local_50,"holster_mesh")
+                                                      cVar1 = fixed_string_equals_cstr(local_50,"holster_mesh")
                                                       ;
                                                       if (cVar1 != '\0') goto LAB_1806fdd5f;
-                                                      cVar1 = FUN_1800ac2e0(local_50,
+                                                      cVar1 = fixed_string_equals_cstr(local_50,
                                                   "holster_mesh_with_weapon");
                                                   if (cVar1 != '\0') goto LAB_1806fddc1;
-                                                  cVar1 = FUN_1800ac2e0(local_50,"flying_mesh");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"flying_mesh");
                                                   if (cVar1 != '\0') goto LAB_1806fec2e;
-                                                  cVar1 = FUN_1800ac2e0(local_50,"prefab_name");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"prefab_name");
                                                   if (cVar1 != '\0') goto LAB_1806fec4c;
-                                                  cVar1 = FUN_1800ac2e0(local_50,&DAT_180ae7188);
+                                                  cVar1 = fixed_string_equals_cstr(local_50,&DAT_180ae7188);
                                                   if (cVar1 != '\0') goto LAB_1806fec6a;
-                                                  cVar1 = FUN_1800ac2e0(local_50,"collision_body");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"collision_body");
                                                   if (cVar1 != '\0') goto LAB_1806fec88;
-                                                  cVar1 = FUN_1800ac2e0(local_50,"tableau_material")
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"tableau_material")
                                                   ;
                                                   if (cVar1 != '\0') goto LAB_1806feca6;
-                                                  cVar1 = FUN_1800ac2e0(local_50,"weapon_frame");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"weapon_frame");
                                                   if (cVar1 != '\0') goto LAB_1806fecc4;
-                                                  cVar1 = FUN_1800ac2e0(local_50,
+                                                  cVar1 = fixed_string_equals_cstr(local_50,
                                                   "physics_material_index");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0xf8;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,"weapon_kind");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"weapon_kind");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0xfc;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,
+                                                  cVar1 = fixed_string_equals_cstr(local_50,
                                                   "item_holster_indices");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x100;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,"difficulty");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"difficulty");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x110;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,"base_weight");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"base_weight");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x114;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,"total_inertia");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"total_inertia");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x118;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,"reload_phase");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"reload_phase");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x11c;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,
+                                                  cVar1 = fixed_string_equals_cstr(local_50,
                                                   "has_flag_animation");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x11e;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,"ammo_offset");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"ammo_offset");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x120;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,"sticking_frame");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"sticking_frame");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x130;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,"scale_factor");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"scale_factor");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x170;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,"center_of_mass");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"center_of_mass");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x174;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,"center_of_mass_3d"
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"center_of_mass_3d"
                                                                        );
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x178;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,
+                                                  cVar1 = fixed_string_equals_cstr(local_50,
                                                   "holster_position_shift");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x188;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,"flying_sound_code"
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"flying_sound_code"
                                                                        );
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x198;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,"passby_sound_code"
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"passby_sound_code"
                                                                        );
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x19c;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,
+                                                  cVar1 = fixed_string_equals_cstr(local_50,
                                                   "flying_missile_trail_particle_name");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x1a0;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,"skeleton_name");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"skeleton_name");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x220;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,
+                                                  cVar1 = fixed_string_equals_cstr(local_50,
                                                   "static_animation_name");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x2a0;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,
+                                                  cVar1 = fixed_string_equals_cstr(local_50,
                                                   "center_of_mass_shift");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 800;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,"data_value");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"data_value");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x330;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,
+                                                  cVar1 = fixed_string_equals_cstr(local_50,
                                                   "current_usage_index");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x334;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,
+                                                  cVar1 = fixed_string_equals_cstr(local_50,
                                                   "air_friction_constant");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x338;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,
+                                                  cVar1 = fixed_string_equals_cstr(local_50,
                                                   "has_lower_holster_priority");
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x33c;
                                                     goto LAB_1806ff4eb;
                                                   }
-                                                  cVar1 = FUN_1800ac2e0(local_50,"gloss_multiplier")
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"gloss_multiplier")
                                                   ;
                                                   if (cVar1 != '\0') {
                                                     uVar3 = 0x340;
@@ -9616,63 +9616,63 @@ LAB_1806ff0e8:
                                                   }
                                                   }
                                                   else {
-                                                    cVar1 = FUN_1800ac2e0(local_50,
+                                                    cVar1 = fixed_string_equals_cstr(local_50,
                                                   "skin_meshes_visibility_mask");
                                                   if (cVar1 == '\0') {
-                                                    cVar1 = FUN_1800ac2e0(local_50,"underwear_type")
+                                                    cVar1 = fixed_string_equals_cstr(local_50,"underwear_type")
                                                     ;
                                                     if (cVar1 != '\0') goto LAB_1806ff326;
-                                                    cVar1 = FUN_1800ac2e0(local_50,"body_mesh_type")
+                                                    cVar1 = fixed_string_equals_cstr(local_50,"body_mesh_type")
                                                     ;
                                                     if (cVar1 != '\0') goto LAB_1806fdd5f;
-                                                    cVar1 = FUN_1800ac2e0(local_50,"hair_cover_type"
+                                                    cVar1 = fixed_string_equals_cstr(local_50,"hair_cover_type"
                                                                          );
                                                     if (cVar1 != '\0') goto LAB_1806fdcf9;
-                                                    cVar1 = FUN_1800ac2e0(local_50,
+                                                    cVar1 = fixed_string_equals_cstr(local_50,
                                                   "beard_cover_type");
                                                   if (cVar1 != '\0') goto LAB_1806fddc1;
-                                                  cVar1 = FUN_1800ac2e0(local_50,"body_deform_type")
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"body_deform_type")
                                                   ;
                                                   if (cVar1 != '\0') goto LAB_1806fded9;
-                                                  cVar1 = FUN_1800ac2e0(local_50,
+                                                  cVar1 = fixed_string_equals_cstr(local_50,
                                                   "prepare_immediately");
                                                   if (cVar1 != '\0') goto LAB_1806fec2e;
-                                                  cVar1 = FUN_1800ac2e0(local_50,"use_translucency")
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"use_translucency")
                                                   ;
                                                   if (cVar1 != '\0') goto LAB_1806feb22;
-                                                  cVar1 = FUN_1800ac2e0(local_50,"use_tesselation");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"use_tesselation");
                                                   if (cVar1 != '\0') goto LAB_1806feb40;
-                                                  cVar1 = FUN_1800ac2e0(local_50,"face_dirt_amount")
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"face_dirt_amount")
                                                   ;
                                                   if (cVar1 != '\0') goto LAB_1806feb5e;
-                                                  cVar1 = FUN_1800ac2e0(local_50,"gender");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"gender");
                                                   if (cVar1 != '\0') goto LAB_1806fec4c;
-                                                  cVar1 = FUN_1800ac2e0(local_50,&DAT_180b15e1c);
+                                                  cVar1 = fixed_string_equals_cstr(local_50,&DAT_180b15e1c);
                                                   if (cVar1 != '\0') goto LAB_1806fc953;
-                                                  cVar1 = FUN_1800ac2e0(local_50,"face_cache_id");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"face_cache_id");
                                                   if (cVar1 != '\0') goto LAB_1806febb0;
                                                   }
                                                   }
                                                 }
                                                 else {
-                                                  cVar1 = FUN_1800ac2e0(local_50,"points");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"points");
                                                   if (cVar1 == '\0') {
-                                                    cVar1 = FUN_1800ac2e0(local_50,"start_point");
+                                                    cVar1 = fixed_string_equals_cstr(local_50,"start_point");
                                                     if (cVar1 != '\0') {
                                                       uVar3 = 0x2000;
                                                       goto LAB_1806ff4eb;
                                                     }
-                                                    cVar1 = FUN_1800ac2e0(local_50,"end_point");
+                                                    cVar1 = fixed_string_equals_cstr(local_50,"end_point");
                                                     if (cVar1 != '\0') {
                                                       uVar3 = 0x2010;
                                                       goto LAB_1806ff4eb;
                                                     }
-                                                    cVar1 = FUN_1800ac2e0(local_50,"point_size");
+                                                    cVar1 = fixed_string_equals_cstr(local_50,"point_size");
                                                     if (cVar1 != '\0') {
                                                       uVar3 = 0x2020;
                                                       goto LAB_1806ff4eb;
                                                     }
-                                                    cVar1 = FUN_1800ac2e0(local_50,"agent_radius");
+                                                    cVar1 = fixed_string_equals_cstr(local_50,"agent_radius");
                                                     if (cVar1 != '\0') {
                                                       uVar3 = 0x2024;
                                                       goto LAB_1806ff4eb;
@@ -9681,44 +9681,44 @@ LAB_1806ff0e8:
                                                 }
                                               }
                                               else {
-                                                cVar1 = FUN_1800ac2e0(local_50,"index");
+                                                cVar1 = fixed_string_equals_cstr(local_50,"index");
                                                 if (cVar1 == '\0') {
-                                                  cVar1 = FUN_1800ac2e0(local_50,"agent_ptr");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"agent_ptr");
                                                   if (cVar1 != '\0') goto LAB_1806fdd5f;
-                                                  cVar1 = FUN_1800ac2e0(local_50,"position_ptr");
+                                                  cVar1 = fixed_string_equals_cstr(local_50,"position_ptr");
                                                   if (cVar1 == '\0') {
-                                                    cVar1 = FUN_1800ac2e0(local_50,"index_ptr");
+                                                    cVar1 = fixed_string_equals_cstr(local_50,"index_ptr");
                                                     if (cVar1 != '\0') {
 LAB_1806fec2e:
                                                       uVar3 = 0x18;
                                                       goto LAB_1806ff4eb;
                                                     }
-                                                    cVar1 = FUN_1800ac2e0(local_50,"flags_ptr");
+                                                    cVar1 = fixed_string_equals_cstr(local_50,"flags_ptr");
                                                     if (cVar1 == '\0') {
-                                                      cVar1 = FUN_1800ac2e0(local_50,"state_ptr");
+                                                      cVar1 = fixed_string_equals_cstr(local_50,"state_ptr");
                                                       if (cVar1 != '\0') goto LAB_1806febb0;
-                                                      cVar1 = FUN_1800ac2e0(local_50,
+                                                      cVar1 = fixed_string_equals_cstr(local_50,
                                                   "movement_mode_pointer");
                                                   if (cVar1 != '\0') goto LAB_1806fe8e7;
-                                                  cVar1 = FUN_1800ac2e0(local_50,
+                                                  cVar1 = fixed_string_equals_cstr(local_50,
                                                   "controller_pointer");
                                                   if (cVar1 != '\0') goto LAB_1806fe905;
-                                                  cVar1 = FUN_1800ac2e0(local_50,
+                                                  cVar1 = fixed_string_equals_cstr(local_50,
                                                   "movement_direction_pointer");
                                                   if (cVar1 == '\0') {
-                                                    cVar1 = FUN_1800ac2e0(local_50,
+                                                    cVar1 = fixed_string_equals_cstr(local_50,
                                                   "primary_wielded_item_index_pointer");
                                                   if (cVar1 != '\0') goto LAB_1806fe93b;
-                                                  cVar1 = FUN_1800ac2e0(local_50,
+                                                  cVar1 = fixed_string_equals_cstr(local_50,
                                                   "off_hand_wielded_item_index_pointer");
                                                   if (cVar1 == '\0') {
-                                                    cVar1 = FUN_1800ac2e0(local_50,
+                                                    cVar1 = fixed_string_equals_cstr(local_50,
                                                   "channel_0current_action_pointer");
                                                   if (cVar1 == '\0') {
-                                                    cVar1 = FUN_1800ac2e0(local_50,
+                                                    cVar1 = fixed_string_equals_cstr(local_50,
                                                   "channel_1current_action_pointer");
                                                   if (cVar1 == '\0') {
-                                                    cVar1 = FUN_1800ac2e0(local_50,
+                                                    cVar1 = fixed_string_equals_cstr(local_50,
                                                   "maximum_forward_unlimited_speed");
                                                   goto LAB_1806fd2bc;
                                                   }
@@ -9740,62 +9740,62 @@ LAB_1806ff004:
                                             }
                                           }
                                           else {
-                                            cVar1 = FUN_1800ac2e0(local_50,
+                                            cVar1 = fixed_string_equals_cstr(local_50,
                                                   "ragdoll_impulse_local_point");
                                             if (cVar1 == '\0') {
-                                              cVar1 = FUN_1800ac2e0(local_50,
+                                              cVar1 = fixed_string_equals_cstr(local_50,
                                                   "ragdoll_impulse_amount");
                                               if (cVar1 != '\0') goto LAB_1806fddc1;
-                                              cVar1 = FUN_1800ac2e0(local_50,"death_action");
+                                              cVar1 = fixed_string_equals_cstr(local_50,"death_action");
                                               if (cVar1 != '\0') {
 LAB_1806fec4c:
                                                 uVar3 = 0x20;
                                                 goto LAB_1806ff4eb;
                                               }
-                                              cVar1 = FUN_1800ac2e0(local_50,"damage_type");
+                                              cVar1 = fixed_string_equals_cstr(local_50,"damage_type");
                                               if (cVar1 != '\0') goto LAB_1806fc953;
-                                              cVar1 = FUN_1800ac2e0(local_50,"attack_type");
+                                              cVar1 = fixed_string_equals_cstr(local_50,"attack_type");
                                               if (cVar1 != '\0') {
 LAB_1806febb0:
                                                 uVar3 = 0x28;
                                                 goto LAB_1806ff4eb;
                                               }
-                                              cVar1 = FUN_1800ac2e0(local_50,"owner_id");
+                                              cVar1 = fixed_string_equals_cstr(local_50,"owner_id");
                                               if (cVar1 != '\0') {
 LAB_1806fe71b:
                                                 uVar3 = 0x2c;
                                                 goto LAB_1806ff4eb;
                                               }
-                                              cVar1 = FUN_1800ac2e0(local_50,"victim_body_part");
+                                              cVar1 = fixed_string_equals_cstr(local_50,"victim_body_part");
                                               if (cVar1 != '\0') goto LAB_1806fe8e7;
-                                              cVar1 = FUN_1800ac2e0(local_50,"weapon_class");
+                                              cVar1 = fixed_string_equals_cstr(local_50,"weapon_class");
                                               if (cVar1 != '\0') {
 LAB_1806fe751:
                                                 uVar3 = 0x34;
                                                 goto LAB_1806ff4eb;
                                               }
-                                              cVar1 = FUN_1800ac2e0(local_50,"override_kill_info");
+                                              cVar1 = fixed_string_equals_cstr(local_50,"override_kill_info");
                                               if (cVar1 != '\0') {
 LAB_1806fe905:
                                                 uVar3 = 0x38;
                                                 goto LAB_1806ff4eb;
                                               }
-                                              cVar1 = FUN_1800ac2e0(local_50,"blow_position");
+                                              cVar1 = fixed_string_equals_cstr(local_50,"blow_position");
                                               if (cVar1 != '\0') {
 LAB_1806fe787:
                                                 uVar3 = 0x3c;
                                                 goto LAB_1806ff4eb;
                                               }
-                                              cVar1 = FUN_1800ac2e0(local_50,
+                                              cVar1 = fixed_string_equals_cstr(local_50,
                                                   "weapon_record_weapon_flags");
                                               if (cVar1 != '\0') goto LAB_1806ff022;
-                                              cVar1 = FUN_1800ac2e0(local_50,"weapon_item_kind");
+                                              cVar1 = fixed_string_equals_cstr(local_50,"weapon_item_kind");
                                               if (cVar1 != '\0') goto LAB_1806ff040;
-                                              cVar1 = FUN_1800ac2e0(local_50,"inflicted_damage");
+                                              cVar1 = fixed_string_equals_cstr(local_50,"inflicted_damage");
                                               if (cVar1 != '\0') goto LAB_1806ff05e;
-                                              cVar1 = FUN_1800ac2e0(local_50,"is_missile");
+                                              cVar1 = fixed_string_equals_cstr(local_50,"is_missile");
                                               if (cVar1 != '\0') goto LAB_1806fcb7c;
-                                              cVar1 = FUN_1800ac2e0(local_50,"is_valid");
+                                              cVar1 = fixed_string_equals_cstr(local_50,"is_valid");
                                               if (cVar1 != '\0') {
                                                 uVar3 = 0x61;
                                                 goto LAB_1806ff4eb;
@@ -9804,13 +9804,13 @@ LAB_1806fe787:
                                           }
                                         }
                                         else {
-                                          cVar1 = FUN_1800ac2e0(local_50,&DAT_180b22190);
+                                          cVar1 = fixed_string_equals_cstr(local_50,&DAT_180b22190);
                                           if (cVar1 == '\0') {
-                                            cVar1 = FUN_1800ac2e0(local_50,&DAT_180b221b4);
+                                            cVar1 = fixed_string_equals_cstr(local_50,&DAT_180b221b4);
                                             if (cVar1 == '\0') {
-                                              cVar1 = FUN_1800ac2e0(local_50,&DAT_180b221b0);
+                                              cVar1 = fixed_string_equals_cstr(local_50,&DAT_180b221b0);
                                               if (cVar1 == '\0') {
-                                                cVar1 = FUN_1800ac2e0(local_50,&DAT_180b222a4);
+                                                cVar1 = fixed_string_equals_cstr(local_50,&DAT_180b222a4);
                                                 if (cVar1 == '\0') {
                                                   pcVar2 = "y3";
                                                   goto LAB_1806fddb0;
@@ -9824,9 +9824,9 @@ LAB_1806fe787:
                                         }
                                       }
                                       else {
-                                        cVar1 = FUN_1800ac2e0(local_50,"start_hit_particle_index");
+                                        cVar1 = fixed_string_equals_cstr(local_50,"start_hit_particle_index");
                                         if (cVar1 == '\0') {
-                                          cVar1 = FUN_1800ac2e0(local_50,
+                                          cVar1 = fixed_string_equals_cstr(local_50,
                                                   "continue_hit_particle_index");
                                           if (cVar1 == '\0') {
                                             pcVar2 = "end_hit_particle_index";
@@ -9839,184 +9839,184 @@ LAB_1806ff326:
                                       }
                                     }
                                     else {
-                                      cVar1 = FUN_1800ac2e0(local_50,"total_packets");
+                                      cVar1 = fixed_string_equals_cstr(local_50,"total_packets");
                                       if (cVar1 == '\0') {
-                                        cVar1 = FUN_1800ac2e0(local_50,"total_upload");
+                                        cVar1 = fixed_string_equals_cstr(local_50,"total_upload");
                                         if (cVar1 != '\0') goto LAB_1806ff326;
-                                        cVar1 = FUN_1800ac2e0(local_50,"total_constants_upload");
+                                        cVar1 = fixed_string_equals_cstr(local_50,"total_constants_upload");
                                         if (cVar1 != '\0') goto LAB_1806fdd5f;
-                                        cVar1 = FUN_1800ac2e0(local_50,"total_reliable_event_upload"
+                                        cVar1 = fixed_string_equals_cstr(local_50,"total_reliable_event_upload"
                                                              );
                                         if (cVar1 != '\0') goto LAB_1806fdcf9;
-                                        cVar1 = FUN_1800ac2e0(local_50,"total_replication_upload");
+                                        cVar1 = fixed_string_equals_cstr(local_50,"total_replication_upload");
                                         if (cVar1 != '\0') goto LAB_1806fddc1;
-                                        cVar1 = FUN_1800ac2e0(local_50,
+                                        cVar1 = fixed_string_equals_cstr(local_50,
                                                   "total_unreliable_event_upload");
                                         if (cVar1 != '\0') goto LAB_1806fded9;
-                                        cVar1 = FUN_1800ac2e0(local_50,
+                                        cVar1 = fixed_string_equals_cstr(local_50,
                                                   "total_replication_table_adder_count");
                                         if (cVar1 != '\0') goto LAB_1806fec2e;
-                                        cVar1 = FUN_1800ac2e0(local_50,
+                                        cVar1 = fixed_string_equals_cstr(local_50,
                                                   "total_replication_table_adder_bit_count");
                                         if (cVar1 != '\0') goto LAB_1806feb5e;
-                                        cVar1 = FUN_1800ac2e0(local_50,
+                                        cVar1 = fixed_string_equals_cstr(local_50,
                                                   "total_replication_table_adder");
                                         if (cVar1 != '\0') goto LAB_1806fec4c;
-                                        cVar1 = FUN_1800ac2e0(local_50,"total_cell_priority");
+                                        cVar1 = fixed_string_equals_cstr(local_50,"total_cell_priority");
                                         if (cVar1 != '\0') goto LAB_1806febb0;
-                                        cVar1 = FUN_1800ac2e0(local_50,"total_cell_agent_priority");
+                                        cVar1 = fixed_string_equals_cstr(local_50,"total_cell_agent_priority");
                                         if (cVar1 != '\0') goto LAB_1806fe8e7;
-                                        cVar1 = FUN_1800ac2e0(local_50,"total_cell_cell_priority");
+                                        cVar1 = fixed_string_equals_cstr(local_50,"total_cell_cell_priority");
                                         if (cVar1 != '\0') goto LAB_1806fe905;
-                                        cVar1 = FUN_1800ac2e0(local_50,"total_cell_priority_checks")
+                                        cVar1 = fixed_string_equals_cstr(local_50,"total_cell_priority_checks")
                                         ;
                                         if (cVar1 != '\0') goto LAB_1806ff004;
-                                        cVar1 = FUN_1800ac2e0(local_50,"total_sent_cell_count");
+                                        cVar1 = fixed_string_equals_cstr(local_50,"total_sent_cell_count");
                                         if (cVar1 != '\0') goto LAB_1806fe3a5;
-                                        cVar1 = FUN_1800ac2e0(local_50,"total_not_sent_cell_count");
+                                        cVar1 = fixed_string_equals_cstr(local_50,"total_not_sent_cell_count");
                                         if (cVar1 != '\0') goto LAB_1806fe93b;
-                                        cVar1 = FUN_1800ac2e0(local_50,
+                                        cVar1 = fixed_string_equals_cstr(local_50,
                                                   "total_replication_write_count");
                                         if (cVar1 != '\0') goto LAB_1806fe3db;
-                                        cVar1 = FUN_1800ac2e0(local_50,
+                                        cVar1 = fixed_string_equals_cstr(local_50,
                                                   "cur_max_packet_size_in_bytes");
                                         if (cVar1 != '\0') goto LAB_1806ff022;
-                                        cVar1 = FUN_1800ac2e0(local_50,"average_ping_time");
+                                        cVar1 = fixed_string_equals_cstr(local_50,"average_ping_time");
                                         if (cVar1 != '\0') goto LAB_1806ff040;
-                                        cVar1 = FUN_1800ac2e0(local_50,"average_dt_to_send_packet");
+                                        cVar1 = fixed_string_equals_cstr(local_50,"average_dt_to_send_packet");
                                         if (cVar1 != '\0') goto LAB_1806fcb7c;
-                                        cVar1 = FUN_1800ac2e0(local_50,"time_out_period");
+                                        cVar1 = fixed_string_equals_cstr(local_50,"time_out_period");
                                         if (cVar1 != '\0') goto LAB_1806fd2c4;
-                                        cVar1 = FUN_1800ac2e0(local_50,"pacing_rate");
+                                        cVar1 = fixed_string_equals_cstr(local_50,"pacing_rate");
                                         if (cVar1 != '\0') goto LAB_1806ff0e8;
-                                        cVar1 = FUN_1800ac2e0(local_50,"delivery_rate");
+                                        cVar1 = fixed_string_equals_cstr(local_50,"delivery_rate");
                                         if (cVar1 != '\0') goto LAB_1806ff124;
-                                        cVar1 = FUN_1800ac2e0(local_50,"round_trip_time");
+                                        cVar1 = fixed_string_equals_cstr(local_50,"round_trip_time");
                                         if (cVar1 != '\0') {
 LAB_1806ff160:
                                           uVar3 = 0x80;
                                           goto LAB_1806ff4eb;
                                         }
-                                        cVar1 = FUN_1800ac2e0(local_50,"inflight_bit_count");
+                                        cVar1 = fixed_string_equals_cstr(local_50,"inflight_bit_count");
                                         if (cVar1 != '\0') goto LAB_1806ff19c;
-                                        cVar1 = FUN_1800ac2e0(local_50,"is_congested");
+                                        cVar1 = fixed_string_equals_cstr(local_50,"is_congested");
                                         if (cVar1 != '\0') goto LAB_1806ff1ba;
-                                        cVar1 = FUN_1800ac2e0(local_50,"probe_bw_phase_index");
+                                        cVar1 = fixed_string_equals_cstr(local_50,"probe_bw_phase_index");
                                         if (cVar1 != '\0') goto LAB_1806ff1d8;
-                                        cVar1 = FUN_1800ac2e0(local_50,"lost_percent");
+                                        cVar1 = fixed_string_equals_cstr(local_50,"lost_percent");
                                         if (cVar1 != '\0') goto LAB_1806ff232;
-                                        cVar1 = FUN_1800ac2e0(local_50,"lost_count");
+                                        cVar1 = fixed_string_equals_cstr(local_50,"lost_count");
                                         if (cVar1 != '\0') goto LAB_1806fec6a;
-                                        cVar1 = FUN_1800ac2e0(local_50,"total_count_on_lost_check");
+                                        cVar1 = fixed_string_equals_cstr(local_50,"total_count_on_lost_check");
                                         if (cVar1 != '\0') goto LAB_1806fe51d;
                                       }
                                     }
                                   }
                                   else {
-                                    cVar1 = FUN_1800ac2e0(local_50,&DAT_180b10cf4);
+                                    cVar1 = fixed_string_equals_cstr(local_50,&DAT_180b10cf4);
                                     if (cVar1 == '\0') {
-                                      cVar1 = FUN_1800ac2e0(local_50,"current_beard");
+                                      cVar1 = fixed_string_equals_cstr(local_50,"current_beard");
                                       if (cVar1 != '\0') goto LAB_1806ff326;
-                                      cVar1 = FUN_1800ac2e0(local_50,"current_hair");
+                                      cVar1 = fixed_string_equals_cstr(local_50,"current_hair");
                                       if (cVar1 != '\0') goto LAB_1806fdd5f;
-                                      cVar1 = FUN_1800ac2e0(local_50,"current_eyebrow");
+                                      cVar1 = fixed_string_equals_cstr(local_50,"current_eyebrow");
                                       if (cVar1 != '\0') goto LAB_1806fdcf9;
-                                      cVar1 = FUN_1800ac2e0(local_50,"current_race");
+                                      cVar1 = fixed_string_equals_cstr(local_50,"current_race");
                                       if (cVar1 != '\0') goto LAB_1806fddc1;
-                                      cVar1 = FUN_1800ac2e0(local_50,"current_gender");
+                                      cVar1 = fixed_string_equals_cstr(local_50,"current_gender");
                                       if (cVar1 != '\0') goto LAB_1806fded9;
-                                      cVar1 = FUN_1800ac2e0(local_50,"current_face_texture");
+                                      cVar1 = fixed_string_equals_cstr(local_50,"current_face_texture");
                                       if (cVar1 != '\0') goto LAB_1806fec2e;
-                                      cVar1 = FUN_1800ac2e0(local_50,"current_mouth_texture");
+                                      cVar1 = fixed_string_equals_cstr(local_50,"current_mouth_texture");
                                       if (cVar1 != '\0') goto LAB_1806feb5e;
-                                      cVar1 = FUN_1800ac2e0(local_50,"current_face_tattoo");
+                                      cVar1 = fixed_string_equals_cstr(local_50,"current_face_tattoo");
                                       if (cVar1 != '\0') goto LAB_1806fec4c;
-                                      cVar1 = FUN_1800ac2e0(local_50,"current_voice");
+                                      cVar1 = fixed_string_equals_cstr(local_50,"current_voice");
                                       if (cVar1 != '\0') goto LAB_1806fc953;
-                                      cVar1 = FUN_1800ac2e0(local_50,"hair_filter");
+                                      cVar1 = fixed_string_equals_cstr(local_50,"hair_filter");
                                       if (cVar1 != '\0') goto LAB_1806febb0;
-                                      cVar1 = FUN_1800ac2e0(local_50,"beard_filter");
+                                      cVar1 = fixed_string_equals_cstr(local_50,"beard_filter");
                                       if (cVar1 != '\0') goto LAB_1806fe71b;
-                                      cVar1 = FUN_1800ac2e0(local_50,"tattoo_filter");
+                                      cVar1 = fixed_string_equals_cstr(local_50,"tattoo_filter");
                                       if (cVar1 != '\0') goto LAB_1806fe8e7;
-                                      cVar1 = FUN_1800ac2e0(local_50,"face_texture_filter");
+                                      cVar1 = fixed_string_equals_cstr(local_50,"face_texture_filter");
                                       if (cVar1 != '\0') goto LAB_1806fe751;
-                                      cVar1 = FUN_1800ac2e0(local_50,"tattoo_zero_probability");
+                                      cVar1 = fixed_string_equals_cstr(local_50,"tattoo_zero_probability");
                                       if (cVar1 != '\0') goto LAB_1806fe905;
-                                      cVar1 = FUN_1800ac2e0(local_50,"key_weights");
+                                      cVar1 = fixed_string_equals_cstr(local_50,"key_weights");
                                       if (cVar1 != '\0') goto LAB_1806fe787;
-                                      cVar1 = FUN_1800ac2e0(local_50,"current_age");
+                                      cVar1 = fixed_string_equals_cstr(local_50,"current_age");
                                       if (cVar1 != '\0') {
                                         uVar3 = 0x53c;
                                         goto LAB_1806ff4eb;
                                       }
-                                      cVar1 = FUN_1800ac2e0(local_50,"current_weight");
+                                      cVar1 = fixed_string_equals_cstr(local_50,"current_weight");
                                       if (cVar1 != '\0') {
                                         uVar3 = 0x540;
                                         goto LAB_1806ff4eb;
                                       }
-                                      cVar1 = FUN_1800ac2e0(local_50,"current_build");
+                                      cVar1 = fixed_string_equals_cstr(local_50,"current_build");
                                       if (cVar1 != '\0') {
                                         uVar3 = 0x544;
                                         goto LAB_1806ff4eb;
                                       }
-                                      cVar1 = FUN_1800ac2e0(local_50,"current_skin_color_offset");
+                                      cVar1 = fixed_string_equals_cstr(local_50,"current_skin_color_offset");
                                       if (cVar1 != '\0') {
                                         uVar3 = 0x548;
                                         goto LAB_1806ff4eb;
                                       }
-                                      cVar1 = FUN_1800ac2e0(local_50,"current_hair_color_offset");
+                                      cVar1 = fixed_string_equals_cstr(local_50,"current_hair_color_offset");
                                       if (cVar1 != '\0') {
                                         uVar3 = 0x54c;
                                         goto LAB_1806ff4eb;
                                       }
-                                      cVar1 = FUN_1800ac2e0(local_50,"current_eye_color_offset");
+                                      cVar1 = fixed_string_equals_cstr(local_50,"current_eye_color_offset");
                                       if (cVar1 != '\0') {
                                         uVar3 = 0x550;
                                         goto LAB_1806ff4eb;
                                       }
-                                      cVar1 = FUN_1800ac2e0(local_50,"face_dirt_amount");
+                                      cVar1 = fixed_string_equals_cstr(local_50,"face_dirt_amount");
                                       if (cVar1 != '\0') {
                                         uVar3 = 0x554;
                                         goto LAB_1806ff4eb;
                                       }
-                                      cVar1 = FUN_1800ac2e0(local_50,
+                                      cVar1 = fixed_string_equals_cstr(local_50,
                                                   "current_face_tattoo_color_offset_1");
                                       if (cVar1 != '\0') {
                                         uVar3 = 0x558;
                                         goto LAB_1806ff4eb;
                                       }
-                                      cVar1 = FUN_1800ac2e0(local_50,"height_multiplier");
+                                      cVar1 = fixed_string_equals_cstr(local_50,"height_multiplier");
                                       if (cVar1 != '\0') {
                                         uVar3 = 0x55c;
                                         goto LAB_1806ff4eb;
                                       }
-                                      cVar1 = FUN_1800ac2e0(local_50,"voice_pitch");
+                                      cVar1 = fixed_string_equals_cstr(local_50,"voice_pitch");
                                       if (cVar1 != '\0') {
                                         uVar3 = 0x560;
                                         goto LAB_1806ff4eb;
                                       }
-                                      cVar1 = FUN_1800ac2e0(local_50,"is_hair_flipped");
+                                      cVar1 = fixed_string_equals_cstr(local_50,"is_hair_flipped");
                                       if (cVar1 != '\0') {
                                         uVar3 = 0x564;
                                         goto LAB_1806ff4eb;
                                       }
-                                      cVar1 = FUN_1800ac2e0(local_50,"use_cache");
+                                      cVar1 = fixed_string_equals_cstr(local_50,"use_cache");
                                       if (cVar1 != '\0') {
                                         uVar3 = 0x565;
                                         goto LAB_1806ff4eb;
                                       }
-                                      cVar1 = FUN_1800ac2e0(local_50,"use_gpu_morph");
+                                      cVar1 = fixed_string_equals_cstr(local_50,"use_gpu_morph");
                                       if (cVar1 != '\0') {
                                         uVar3 = 0x566;
                                         goto LAB_1806ff4eb;
                                       }
-                                      cVar1 = FUN_1800ac2e0(local_50,"padding_2");
+                                      cVar1 = fixed_string_equals_cstr(local_50,"padding_2");
                                       if (cVar1 != '\0') {
                                         uVar3 = 0x567;
                                         goto LAB_1806ff4eb;
                                       }
-                                      cVar1 = FUN_1800ac2e0(local_50,"face_cache_id");
+                                      cVar1 = fixed_string_equals_cstr(local_50,"face_cache_id");
                                       if (cVar1 != '\0') {
                                         uVar3 = 0x568;
                                         goto LAB_1806ff4eb;
@@ -10025,25 +10025,25 @@ LAB_1806ff160:
                                   }
                                 }
                                 else {
-                                  cVar1 = FUN_1800ac2e0(local_50,"group_id");
+                                  cVar1 = fixed_string_equals_cstr(local_50,"group_id");
                                   if (cVar1 == '\0') {
-                                    cVar1 = FUN_1800ac2e0(local_50,"key_time_point");
+                                    cVar1 = fixed_string_equals_cstr(local_50,"key_time_point");
                                     if (cVar1 != '\0') goto LAB_1806ff326;
-                                    cVar1 = FUN_1800ac2e0(local_50,"key_min");
+                                    cVar1 = fixed_string_equals_cstr(local_50,"key_min");
                                     if (cVar1 != '\0') goto LAB_1806fdd5f;
-                                    cVar1 = FUN_1800ac2e0(local_50,&DAT_180b15668);
+                                    cVar1 = fixed_string_equals_cstr(local_50,&DAT_180b15668);
                                     if (cVar1 != '\0') goto LAB_1806fdcf9;
-                                    cVar1 = FUN_1800ac2e0(local_50,"value");
+                                    cVar1 = fixed_string_equals_cstr(local_50,"value");
                                     if (cVar1 != '\0') goto LAB_1806fddc1;
-                                    cVar1 = FUN_1800ac2e0(local_50,&DAT_180aedda0);
+                                    cVar1 = fixed_string_equals_cstr(local_50,&DAT_180aedda0);
                                     if (cVar1 != '\0') goto LAB_1806fded9;
                                   }
                                 }
                               }
                               else {
-                                cVar1 = FUN_1800ac2e0(local_50,"min_value");
+                                cVar1 = fixed_string_equals_cstr(local_50,"min_value");
                                 if (cVar1 == '\0') {
-                                  cVar1 = FUN_1800ac2e0(local_50,"max_value");
+                                  cVar1 = fixed_string_equals_cstr(local_50,"max_value");
                                   if (cVar1 != '\0') {
                                     uVar3 = 4;
                                     goto LAB_1806ff4eb;
@@ -10054,13 +10054,13 @@ LAB_1806ff160:
                             }
                             else {
 LAB_1806fdd7d:
-                              cVar1 = FUN_1800ac2e0(local_50,"min_value");
+                              cVar1 = fixed_string_equals_cstr(local_50,"min_value");
                               if (cVar1 == '\0') {
-                                cVar1 = FUN_1800ac2e0(local_50,"max_value");
+                                cVar1 = fixed_string_equals_cstr(local_50,"max_value");
                                 if (cVar1 != '\0') goto LAB_1806fdd5f;
                                 pcVar2 = "num_bits";
 LAB_1806fddb0:
-                                cVar1 = FUN_1800ac2e0(local_50,pcVar2);
+                                cVar1 = fixed_string_equals_cstr(local_50,pcVar2);
                                 if (cVar1 != '\0') {
 LAB_1806fddc1:
                                   uVar3 = 0x10;
@@ -10070,66 +10070,66 @@ LAB_1806fddc1:
                             }
                           }
                           else {
-                            cVar1 = FUN_1800ac2e0(local_50,"min_value");
+                            cVar1 = fixed_string_equals_cstr(local_50,"min_value");
                             if (cVar1 == '\0') {
-                              cVar1 = FUN_1800ac2e0(local_50,"max_value");
+                              cVar1 = fixed_string_equals_cstr(local_50,"max_value");
                               if (cVar1 != '\0') goto LAB_1806ff326;
 LAB_1806fdd47:
                               pcVar2 = "num_bits";
 LAB_1806fdd4e:
-                              cVar1 = FUN_1800ac2e0(local_50,pcVar2);
+                              cVar1 = fixed_string_equals_cstr(local_50,pcVar2);
                               if (cVar1 != '\0') goto LAB_1806fdd5f;
                             }
                           }
                         }
                         else {
-                          cVar1 = FUN_1800ac2e0(local_50,"min_value");
+                          cVar1 = fixed_string_equals_cstr(local_50,"min_value");
                           if (cVar1 == '\0') {
-                            cVar1 = FUN_1800ac2e0(local_50,"max_value");
+                            cVar1 = fixed_string_equals_cstr(local_50,"max_value");
                             if (cVar1 != '\0') goto LAB_1806ff326;
-                            cVar1 = FUN_1800ac2e0(local_50,"precision");
+                            cVar1 = fixed_string_equals_cstr(local_50,"precision");
                             if (cVar1 != '\0') goto LAB_1806fdd5f;
-                            cVar1 = FUN_1800ac2e0(local_50,"num_bits");
+                            cVar1 = fixed_string_equals_cstr(local_50,"num_bits");
                             if (cVar1 != '\0') goto LAB_1806fdcf9;
                           }
                         }
                       }
                       else {
-                        cVar1 = FUN_1800ac2e0(local_50,"body_part_type_");
+                        cVar1 = fixed_string_equals_cstr(local_50,"body_part_type_");
                         if (cVar1 == '\0') {
-                          cVar1 = FUN_1800ac2e0(local_50,"priority_");
+                          cVar1 = fixed_string_equals_cstr(local_50,"priority_");
                           if (cVar1 != '\0') goto LAB_1806fdc5d;
-                          cVar1 = FUN_1800ac2e0(local_50,"data_flags_");
+                          cVar1 = fixed_string_equals_cstr(local_50,"data_flags_");
                           if (cVar1 != '\0') goto LAB_1806fdc7f;
                         }
                       }
                     }
                     else {
-                      cVar1 = FUN_1800ac2e0(local_50,"starting_position");
+                      cVar1 = fixed_string_equals_cstr(local_50,"starting_position");
                       if (cVar1 == '\0') {
-                        cVar1 = FUN_1800ac2e0(local_50,"current_position");
+                        cVar1 = fixed_string_equals_cstr(local_50,"current_position");
                         if (cVar1 != '\0') goto LAB_1806fddc1;
-                        cVar1 = FUN_1800ac2e0(local_50,"velocity");
+                        cVar1 = fixed_string_equals_cstr(local_50,"velocity");
                         if (cVar1 != '\0') goto LAB_1806fec4c;
-                        cVar1 = FUN_1800ac2e0(local_50,"item_flags");
+                        cVar1 = fixed_string_equals_cstr(local_50,"item_flags");
                         if (cVar1 != '\0') goto LAB_1806fe8e7;
-                        cVar1 = FUN_1800ac2e0(local_50,"weapon_flags");
+                        cVar1 = fixed_string_equals_cstr(local_50,"weapon_flags");
                         if (cVar1 != '\0') goto LAB_1806fe905;
-                        cVar1 = FUN_1800ac2e0(local_50,"weapon_class");
+                        cVar1 = fixed_string_equals_cstr(local_50,"weapon_class");
                         if (cVar1 != '\0') goto LAB_1806ff004;
-                        cVar1 = FUN_1800ac2e0(local_50,"bone_no_to_attach");
+                        cVar1 = fixed_string_equals_cstr(local_50,"bone_no_to_attach");
                         if (cVar1 != '\0') {
 LAB_1806fe3a5:
                           uVar3 = 0x44;
                           goto LAB_1806ff4eb;
                         }
-                        cVar1 = FUN_1800ac2e0(local_50,"affector_weapon_slot_or_missile_index");
+                        cVar1 = fixed_string_equals_cstr(local_50,"affector_weapon_slot_or_missile_index");
                         if (cVar1 != '\0') goto LAB_1806fe93b;
-                        cVar1 = FUN_1800ac2e0(local_50,"weight");
+                        cVar1 = fixed_string_equals_cstr(local_50,"weight");
                         if (cVar1 != '\0') goto LAB_1806fe3db;
-                        cVar1 = FUN_1800ac2e0(local_50,"is_missile");
+                        cVar1 = fixed_string_equals_cstr(local_50,"is_missile");
                         if (cVar1 != '\0') goto LAB_1806ff022;
-                        cVar1 = FUN_1800ac2e0(local_50,"is_material_metal_");
+                        cVar1 = fixed_string_equals_cstr(local_50,"is_material_metal_");
                         if (cVar1 != '\0') {
                           uVar3 = 0x51;
                           goto LAB_1806ff4eb;
@@ -10138,119 +10138,119 @@ LAB_1806fe3a5:
                     }
                   }
                   else {
-                    cVar1 = FUN_1800ac2e0(local_50,"weapon_record");
+                    cVar1 = fixed_string_equals_cstr(local_50,"weapon_record");
                     if (cVar1 == '\0') {
-                      cVar1 = FUN_1800ac2e0(local_50,"global_position");
+                      cVar1 = fixed_string_equals_cstr(local_50,"global_position");
                       if (cVar1 != '\0') goto LAB_1806ff040;
-                      cVar1 = FUN_1800ac2e0(local_50,"direction");
+                      cVar1 = fixed_string_equals_cstr(local_50,"direction");
                       if (cVar1 != '\0') {
 LAB_1806fd2c4:
                         uVar3 = 0x68;
                         goto LAB_1806ff4eb;
                       }
-                      cVar1 = FUN_1800ac2e0(local_50,"swing_direction");
+                      cVar1 = fixed_string_equals_cstr(local_50,"swing_direction");
                       if (cVar1 != '\0') {
 LAB_1806ff124:
                         uVar3 = 0x78;
                         goto LAB_1806ff4eb;
                       }
-                      cVar1 = FUN_1800ac2e0(local_50,"inflicted_damage");
+                      cVar1 = fixed_string_equals_cstr(local_50,"inflicted_damage");
                       if (cVar1 != '\0') {
 LAB_1806ff19c:
                         uVar3 = 0x88;
                         goto LAB_1806ff4eb;
                       }
-                      cVar1 = FUN_1800ac2e0(local_50,"self_inflicted_damage");
+                      cVar1 = fixed_string_equals_cstr(local_50,"self_inflicted_damage");
                       if (cVar1 != '\0') {
 LAB_1806ff1ba:
                         uVar3 = 0x8c;
                         goto LAB_1806ff4eb;
                       }
-                      cVar1 = FUN_1800ac2e0(local_50,"base_magnitude");
+                      cVar1 = fixed_string_equals_cstr(local_50,"base_magnitude");
                       if (cVar1 != '\0') {
 LAB_1806ff1d8:
                         uVar3 = 0x90;
                         goto LAB_1806ff4eb;
                       }
-                      cVar1 = FUN_1800ac2e0(local_50,"defender_stun_period");
+                      cVar1 = fixed_string_equals_cstr(local_50,"defender_stun_period");
                       if (cVar1 != '\0') {
 LAB_1806ff1f6:
                         uVar3 = 0x94;
                         goto LAB_1806ff4eb;
                       }
-                      cVar1 = FUN_1800ac2e0(local_50,"attacker_stun_period");
+                      cVar1 = fixed_string_equals_cstr(local_50,"attacker_stun_period");
                       if (cVar1 != '\0') {
 LAB_1806ff232:
                         uVar3 = 0x98;
                         goto LAB_1806ff4eb;
                       }
-                      cVar1 = FUN_1800ac2e0(local_50,"absorbed_by_armor");
+                      cVar1 = fixed_string_equals_cstr(local_50,"absorbed_by_armor");
                       if (cVar1 != '\0') {
 LAB_1806ff254:
                         uVar3 = 0x9c;
                         goto LAB_1806ff4eb;
                       }
-                      cVar1 = FUN_1800ac2e0(local_50,"movement_speed_damage_modifier");
+                      cVar1 = fixed_string_equals_cstr(local_50,"movement_speed_damage_modifier");
                       if (cVar1 != '\0') {
 LAB_1806fec6a:
                         uVar3 = 0xa0;
                         goto LAB_1806ff4eb;
                       }
-                      cVar1 = FUN_1800ac2e0(local_50,"strike_type");
+                      cVar1 = fixed_string_equals_cstr(local_50,"strike_type");
                       if (cVar1 != '\0') {
 LAB_1806fe51d:
                         uVar3 = 0xa4;
                         goto LAB_1806ff4eb;
                       }
-                      cVar1 = FUN_1800ac2e0(local_50,"attack_type");
+                      cVar1 = fixed_string_equals_cstr(local_50,"attack_type");
                       if (cVar1 != '\0') {
 LAB_1806fec88:
                         uVar3 = 0xa8;
                         goto LAB_1806ff4eb;
                       }
-                      cVar1 = FUN_1800ac2e0(local_50,"blow_flags");
+                      cVar1 = fixed_string_equals_cstr(local_50,"blow_flags");
                       if (cVar1 != '\0') {
                         uVar3 = 0xac;
                         goto LAB_1806ff4eb;
                       }
-                      cVar1 = FUN_1800ac2e0(local_50,"owner_id");
+                      cVar1 = fixed_string_equals_cstr(local_50,"owner_id");
                       if (cVar1 != '\0') {
 LAB_1806feca6:
                         uVar3 = 0xb0;
                         goto LAB_1806ff4eb;
                       }
-                      cVar1 = FUN_1800ac2e0(local_50,"bone_index");
+                      cVar1 = fixed_string_equals_cstr(local_50,"bone_index");
                       if (cVar1 != '\0') {
                         uVar3 = 0xb4;
                         goto LAB_1806ff4eb;
                       }
-                      cVar1 = FUN_1800ac2e0(local_50,"victim_body_part");
+                      cVar1 = fixed_string_equals_cstr(local_50,"victim_body_part");
                       if (cVar1 != '\0') {
                         uVar3 = 0xb5;
                         goto LAB_1806ff4eb;
                       }
-                      cVar1 = FUN_1800ac2e0(local_50,"damage_type");
+                      cVar1 = fixed_string_equals_cstr(local_50,"damage_type");
                       if (cVar1 != '\0') {
 LAB_1806fecc4:
                         uVar3 = 0xb8;
                         goto LAB_1806ff4eb;
                       }
-                      cVar1 = FUN_1800ac2e0(local_50,"no_ignore");
+                      cVar1 = fixed_string_equals_cstr(local_50,"no_ignore");
                       if (cVar1 != '\0') {
                         uVar3 = 0xbc;
                         goto LAB_1806ff4eb;
                       }
-                      cVar1 = FUN_1800ac2e0(local_50,"damage_calculated");
+                      cVar1 = fixed_string_equals_cstr(local_50,"damage_calculated");
                       if (cVar1 != '\0') {
                         uVar3 = 0xbd;
                         goto LAB_1806ff4eb;
                       }
-                      cVar1 = FUN_1800ac2e0(local_50,"is_fall_damage");
+                      cVar1 = fixed_string_equals_cstr(local_50,"is_fall_damage");
                       if (cVar1 != '\0') {
                         uVar3 = 0xbe;
                         goto LAB_1806ff4eb;
                       }
-                      cVar1 = FUN_1800ac2e0(local_50,"damaged_percentage");
+                      cVar1 = fixed_string_equals_cstr(local_50,"damaged_percentage");
                       if (cVar1 != '\0') {
 LAB_1806fdae9:
                         uVar3 = 0xc0;
@@ -10260,137 +10260,137 @@ LAB_1806fdae9:
                   }
                 }
                 else {
-                  cVar1 = FUN_1800ac2e0(local_50,"attack_blocked_with_shield_");
+                  cVar1 = fixed_string_equals_cstr(local_50,"attack_blocked_with_shield_");
                   if (cVar1 == '\0') {
-                    cVar1 = FUN_1800ac2e0(local_50,"correct_side_shield_block_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"correct_side_shield_block_");
                     if (cVar1 != '\0') {
 LAB_1806fdc5d:
                       uVar3 = 1;
                       goto LAB_1806ff4eb;
                     }
-                    cVar1 = FUN_1800ac2e0(local_50,"is_alternative_attack_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"is_alternative_attack_");
                     if (cVar1 != '\0') {
 LAB_1806fdc7f:
                       uVar3 = 2;
                       goto LAB_1806ff4eb;
                     }
-                    cVar1 = FUN_1800ac2e0(local_50,"is_collider_agent_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"is_collider_agent_");
                     if (cVar1 != '\0') {
                       uVar3 = 3;
                       goto LAB_1806ff4eb;
                     }
-                    cVar1 = FUN_1800ac2e0(local_50,"collided_with_shield_on_back_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"collided_with_shield_on_back_");
                     if (cVar1 != '\0') goto LAB_1806ff326;
-                    cVar1 = FUN_1800ac2e0(local_50,"is_missile_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"is_missile_");
                     if (cVar1 != '\0') {
                       uVar3 = 5;
                       goto LAB_1806ff4eb;
                     }
-                    cVar1 = FUN_1800ac2e0(local_50,"missile_blocked_with_weapon_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"missile_blocked_with_weapon_");
                     if (cVar1 != '\0') {
                       uVar3 = 6;
                       goto LAB_1806ff4eb;
                     }
-                    cVar1 = FUN_1800ac2e0(local_50,"missile_has_physics_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"missile_has_physics_");
                     if (cVar1 != '\0') goto LAB_1806fd499;
-                    cVar1 = FUN_1800ac2e0(local_50,"entity_exists_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"entity_exists_");
                     if (cVar1 != '\0') goto LAB_1806fdd5f;
-                    cVar1 = FUN_1800ac2e0(local_50,"thrust_tip_hit_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"thrust_tip_hit_");
                     if (cVar1 != '\0') goto LAB_1806fd4cf;
-                    cVar1 = FUN_1800ac2e0(local_50,"missile_gone_under_water_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"missile_gone_under_water_");
                     if (cVar1 != '\0') goto LAB_1806fd4ed;
-                    cVar1 = FUN_1800ac2e0(local_50,"missile_gone_out_of_border_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"missile_gone_out_of_border_");
                     if (cVar1 != '\0') goto LAB_1806fd50b;
-                    cVar1 = FUN_1800ac2e0(local_50,"collided_with_last_bone_segment_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"collided_with_last_bone_segment_");
                     if (cVar1 != '\0') goto LAB_1806fdcf9;
-                    cVar1 = FUN_1800ac2e0(local_50,"collision_result_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"collision_result_");
                     if (cVar1 != '\0') goto LAB_1806fddc1;
-                    cVar1 = FUN_1800ac2e0(local_50,"affector_weapon_slot_or_missile_index_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"affector_weapon_slot_or_missile_index_");
                     if (cVar1 != '\0') goto LAB_1806fded9;
-                    cVar1 = FUN_1800ac2e0(local_50,"strike_type_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"strike_type_");
                     if (cVar1 != '\0') goto LAB_1806fec2e;
-                    cVar1 = FUN_1800ac2e0(local_50,"damage_type_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"damage_type_");
                     if (cVar1 != '\0') goto LAB_1806feb5e;
-                    cVar1 = FUN_1800ac2e0(local_50,"collision_bone_index_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"collision_bone_index_");
                     if (cVar1 != '\0') goto LAB_1806fec4c;
-                    cVar1 = FUN_1800ac2e0(local_50,"victim_hit_body_part_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"victim_hit_body_part_");
                     if (cVar1 != '\0') goto LAB_1806fd5b9;
-                    cVar1 = FUN_1800ac2e0(local_50,"attack_bone_index_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"attack_bone_index_");
                     if (cVar1 != '\0') goto LAB_1806fd5d7;
-                    cVar1 = FUN_1800ac2e0(local_50,"attack_direction_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"attack_direction_");
                     if (cVar1 != '\0') goto LAB_1806fc953;
-                    cVar1 = FUN_1800ac2e0(local_50,"physics_material_index_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"physics_material_index_");
                     if (cVar1 != '\0') goto LAB_1806febb0;
-                    cVar1 = FUN_1800ac2e0(local_50,"collision_hit_result_flags_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"collision_hit_result_flags_");
                     if (cVar1 != '\0') goto LAB_1806fe71b;
-                    cVar1 = FUN_1800ac2e0(local_50,"attack_progress_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"attack_progress_");
                     if (cVar1 != '\0') goto LAB_1806fe8e7;
-                    cVar1 = FUN_1800ac2e0(local_50,"collision_distance_on_weapon_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"collision_distance_on_weapon_");
                     if (cVar1 != '\0') goto LAB_1806fe751;
-                    cVar1 = FUN_1800ac2e0(local_50,"attacker_stun_period_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"attacker_stun_period_");
                     if (cVar1 != '\0') goto LAB_1806fe905;
-                    cVar1 = FUN_1800ac2e0(local_50,"defender_stun_period_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"defender_stun_period_");
                     if (cVar1 != '\0') goto LAB_1806fe787;
-                    cVar1 = FUN_1800ac2e0(local_50,"missile_total_damage_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"missile_total_damage_");
                     if (cVar1 != '\0') goto LAB_1806ff004;
-                    cVar1 = FUN_1800ac2e0(local_50,"missile_starting_base_speed_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"missile_starting_base_speed_");
                     if (cVar1 != '\0') goto LAB_1806fe3a5;
-                    cVar1 = FUN_1800ac2e0(local_50,"charge_velocity_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"charge_velocity_");
                     if (cVar1 != '\0') goto LAB_1806fe93b;
-                    cVar1 = FUN_1800ac2e0(local_50,"fall_speed_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"fall_speed_");
                     if (cVar1 != '\0') goto LAB_1806fe3db;
-                    cVar1 = FUN_1800ac2e0(local_50,"weapon_rot_up_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"weapon_rot_up_");
                     if (cVar1 != '\0') goto LAB_1806ff022;
-                    cVar1 = FUN_1800ac2e0(local_50,"weapon_blow_dir_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"weapon_blow_dir_");
                     if (cVar1 != '\0') goto LAB_1806fcb7c;
-                    cVar1 = FUN_1800ac2e0(local_50,"collision_global_position_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"collision_global_position_");
                     if (cVar1 != '\0') goto LAB_1806ff0e8;
-                    cVar1 = FUN_1800ac2e0(local_50,"missile_velocity_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"missile_velocity_");
                     if (cVar1 != '\0') goto LAB_1806ff160;
-                    cVar1 = FUN_1800ac2e0(local_50,"missile_starting_position_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"missile_starting_position_");
                     if (cVar1 != '\0') goto LAB_1806ff1d8;
-                    cVar1 = FUN_1800ac2e0(local_50,"victim_agent_cur_velocity_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"victim_agent_cur_velocity_");
                     if (cVar1 != '\0') goto LAB_1806fec6a;
-                    cVar1 = FUN_1800ac2e0(local_50,"collision_global_normal_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"collision_global_normal_");
                     if (cVar1 != '\0') goto LAB_1806feca6;
-                    cVar1 = FUN_1800ac2e0(local_50,"last_bone_segment_rot_up_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"last_bone_segment_rot_up_");
                     if (cVar1 != '\0') goto LAB_1806fdae9;
-                    cVar1 = FUN_1800ac2e0(local_50,"last_bone_segment_swing_dir_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"last_bone_segment_swing_dir_");
                     if (cVar1 != '\0') {
                       uVar3 = 0xd0;
                       goto LAB_1806ff4eb;
                     }
-                    cVar1 = FUN_1800ac2e0(local_50,"base_magnitude_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"base_magnitude_");
                     if (cVar1 != '\0') {
                       uVar3 = 0xe0;
                       goto LAB_1806ff4eb;
                     }
-                    cVar1 = FUN_1800ac2e0(local_50,"movement_speed_damage_modifier_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"movement_speed_damage_modifier_");
                     if (cVar1 != '\0') {
                       uVar3 = 0xe4;
                       goto LAB_1806ff4eb;
                     }
-                    cVar1 = FUN_1800ac2e0(local_50,"absorbed_by_armor_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"absorbed_by_armor_");
                     if (cVar1 != '\0') {
                       uVar3 = 0xe8;
                       goto LAB_1806ff4eb;
                     }
-                    cVar1 = FUN_1800ac2e0(local_50,"inflicted_damage_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"inflicted_damage_");
                     if (cVar1 != '\0') {
                       uVar3 = 0xec;
                       goto LAB_1806ff4eb;
                     }
-                    cVar1 = FUN_1800ac2e0(local_50,"self_inflicted_damage_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"self_inflicted_damage_");
                     if (cVar1 != '\0') {
                       uVar3 = 0xf0;
                       goto LAB_1806ff4eb;
                     }
-                    cVar1 = FUN_1800ac2e0(local_50,"is_shield_broken_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"is_shield_broken_");
                     if (cVar1 != '\0') {
                       uVar3 = 0xf4;
                       goto LAB_1806ff4eb;
                     }
-                    cVar1 = FUN_1800ac2e0(local_50,"is_sneak_attack_");
+                    cVar1 = fixed_string_equals_cstr(local_50,"is_sneak_attack_");
                     if (cVar1 != '\0') {
                       uVar3 = 0xf5;
                       goto LAB_1806ff4eb;

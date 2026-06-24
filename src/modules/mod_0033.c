@@ -199,7 +199,7 @@ void FUN_18029d050(undefined8 param_1,undefined8 param_2,undefined8 param_3,long
   uStack_30 = uVar4;
   local_28 = uVar5;
   local_20 = uVar1;
-  FUN_18011fe10(&local_38);
+  pool_release_all_entries(&local_38);
   local_58 = rglVarString::vftable;
   if (local_50 != 0) {
     FUN_18074b280();
@@ -341,7 +341,7 @@ void FUN_18029d2c0(longlong param_1)
       (**(code **)(*plVar1 + 0x38))();
     }
     *(undefined1 *)(*(longlong *)(param_1 + 0xb0) + 0xb1) = 1;
-    FUN_1800c1280();
+    resource_register_cached();
   }
   return;
 }
@@ -395,7 +395,7 @@ void FUN_18029d4a0(undefined4 param_1,longlong param_2)
     if (*(longlong *)(lVar2 + 0xb8) != 0) {
       local_res8 = *(longlong **)(lVar2 + 0xa8);
       local_30 = &local_res8;
-      local_20 = FUN_180172c70;
+      local_20 = function_manager_pair;
       local_18 = &LAB_180172c60;
       uStack_38 = (undefined4)lVar2;
       uStack_34 = (undefined4)((ulonglong)lVar2 >> 0x20);
@@ -432,7 +432,7 @@ void FUN_18029d650(longlong param_1)
     if (*(undefined1 **)(param_1 + 0x70) != (undefined1 *)0x0) {
       puVar1 = *(undefined1 **)(param_1 + 0x70);
     }
-    FUN_180067650(DAT_180d91db0,
+    log_message_default(DAT_180d91db0,
                   "Unable to update out-of-date metadata of %s in non-edit mode build. This may affect overall performance. Please run editor once to automatically update it"
                   ,puVar1);
     return;
@@ -485,9 +485,9 @@ void FUN_18029d680(undefined8 param_1,undefined8 param_2,undefined8 param_3,unde
   local_20 = 6;
   FUN_18029da50(&local_98,param_1,param_3,param_4,&local_38);
   FUN_18029d7c0(&local_98,param_3);
-  FUN_180171df0(&local_38);
-  FUN_180171d50(&local_58);
-  FUN_180171cf0(&local_78);
+  vector_record56_destroy_strings(&local_38);
+  vector_record72_destroy_strings(&local_58);
+  vector_record96_destroy(&local_78);
   local_98 = rglVarString::vftable;
   if (local_90 != 0) {
     FUN_18074b280();
@@ -673,7 +673,7 @@ void FUN_18029da50(longlong *param_1,longlong param_2)
     lVar8 = lVar11 + lVar12;
     if (lVar8 != lVar4) {
       do {
-        FUN_180170fe0(lVar8);
+        record_subfields_destroy(lVar8);
         lVar8 = lVar8 + 0x60;
       } while (lVar8 != lVar4);
       lVar11 = *plVar1;
@@ -992,7 +992,7 @@ void FUN_18029e280(longlong *param_1,longlong param_2)
   *(int **)(param_2 + 8) = piVar4;
   iVar11 = *piVar4;
   *(longlong *)(param_2 + 8) = lVar8 + 8;
-  FUN_180089630(param_1 + 8,(longlong)iVar11);
+  vector_resize_16byte(param_1 + 8,(longlong)iVar11);
   iVar11 = 0;
   lVar8 = param_1[8];
   piVar4 = *(int **)(param_2 + 8);
@@ -1174,8 +1174,8 @@ undefined8 * FUN_18029e6e0(undefined8 *param_1,ulonglong param_2)
 
 {
   FUN_1802a0080();
-  FUN_180171d50();
-  FUN_180171df0();
+  vector_record72_destroy_strings();
+  vector_record56_destroy_strings();
   param_1[2] = rglVarString::vftable;
   if (param_1[3] != 0) {
     FUN_18074b280();
@@ -2011,7 +2011,7 @@ void FUN_18029f1c0(longlong *param_1,longlong param_2,ulonglong param_3)
   uVar21 = (ulonglong)iVar2;
   uVar17 = (param_1[1] - *param_1) / 0x30;
   if (uVar17 < uVar21) {
-    FUN_180172250(param_1,uVar21 - uVar17);
+    vector_record48_resize(param_1,uVar21 - uVar17);
   }
   else {
     param_1[1] = uVar21 * 0x30 + *param_1;
@@ -2033,7 +2033,7 @@ void FUN_18029f1c0(longlong *param_1,longlong param_2,ulonglong param_3)
   iVar2 = (int)uVar17;
   uVar16 = (ulonglong)iVar2;
   if (uVar21 < uVar16) {
-    FUN_180172400(param_1 + 4,uVar16 - uVar21);
+    vector_record32_resize(param_1 + 4,uVar16 - uVar21);
   }
   else {
     param_1[5] = uVar16 * 0x20 + param_1[4];
@@ -2060,7 +2060,7 @@ void FUN_18029f1c0(longlong *param_1,longlong param_2,ulonglong param_3)
     lVar19 = uVar16 * 0x88 + lVar11;
     if (lVar19 != lVar8) {
       do {
-        FUN_180170020(lVar19);
+        composite_record_destroy(lVar19);
         lVar19 = lVar19 + 0x88;
       } while (lVar19 != lVar8);
       lVar11 = *plVar25;
@@ -2203,7 +2203,7 @@ LAB_18029f607:
           puVar12[4] = param_3;
         }
       }
-      FUN_180173b30(puVar12 + 5,plVar18 + 8);
+      assign_vector_0x10(puVar12 + 5,plVar18 + 8);
       lVar8 = puVar12[0xe] - puVar12[0xd];
       uVar21 = (ulonglong)(int)((plVar18[5] - plVar18[4]) / 0x14);
       lVar8 = lVar8 / 6 + (lVar8 >> 0x3f);
@@ -2240,7 +2240,7 @@ LAB_18029f607:
         } while (uVar21 != 0);
       }
       if (param_3 == 0) {
-        FUN_18016fc80(puVar12);
+        cooked_shape_find_dominant_vertex(puVar12);
       }
       pvVar10 = (void *)puVar12[9];
       puVar12[10] = (ulonglong)pvVar10;
@@ -2691,7 +2691,7 @@ void FUN_1802a0080(longlong *param_1)
   
   lVar1 = param_1[1];
   for (lVar2 = *param_1; lVar2 != lVar1; lVar2 = lVar2 + 0x30) {
-    FUN_180062070(lVar2);
+    array_delete_all_and_free(lVar2);
   }
   if (*param_1 != 0) {
     FUN_18074b280();
@@ -2723,7 +2723,7 @@ void FUN_1802a00f0(longlong *param_1,ulonglong param_2)
     lVar4 = lVar3 + param_2 * 0x30;
     if (lVar4 != lVar1) {
       do {
-        FUN_180062070(lVar4);
+        array_delete_all_and_free(lVar4);
         lVar4 = lVar4 + 0x30;
       } while (lVar4 != lVar1);
       lVar3 = *param_1;
@@ -2841,7 +2841,7 @@ void FUN_1802a0340(longlong *param_1,ulonglong param_2)
       puVar6 = (undefined8 *)param_1[1];
       lVar7 = *param_1;
     }
-    FUN_1801eaa10(&local_res8,lVar7,puVar6,lVar1);
+    vector_move_construct_range(&local_res8,lVar7,puVar6,lVar1);
     puVar6 = local_res8;
     lVar7 = DAT_180d95e88;
     if (param_2 != 0) {
@@ -2875,7 +2875,7 @@ void FUN_1802a0340(longlong *param_1,ulonglong param_2)
     lVar3 = *param_1;
     if (lVar3 != lVar7) {
       do {
-        FUN_180170020(lVar3);
+        composite_record_destroy(lVar3);
         lVar3 = lVar3 + 0x88;
       } while (lVar3 != lVar7);
       lVar3 = *param_1;
@@ -3066,7 +3066,7 @@ void FUN_1802a0790(longlong *param_1,ulonglong param_2)
     lVar3 = *param_1;
     if (lVar3 != lVar7) {
       do {
-        FUN_180170fe0(lVar3);
+        record_subfields_destroy(lVar3);
         lVar3 = lVar3 + 0x60;
       } while (lVar3 != lVar7);
       lVar3 = *param_1;
@@ -3502,7 +3502,7 @@ void FUN_1802a1020(longlong *param_1,ulonglong param_2)
     lVar8 = *param_1;
     if (lVar8 != lVar11) {
       do {
-        FUN_180062070(lVar8);
+        array_delete_all_and_free(lVar8);
         lVar8 = lVar8 + 0x30;
       } while (lVar8 != lVar11);
       lVar8 = *param_1;
@@ -3709,7 +3709,7 @@ void FUN_1802a16c0(longlong *param_1,longlong param_2,longlong param_3)
     lVar3 = *param_1;
     if (lVar3 != lVar5) {
       do {
-        FUN_180062070(lVar3);
+        array_delete_all_and_free(lVar3);
         lVar3 = lVar3 + 0x30;
       } while (lVar3 != lVar5);
       lVar3 = *param_1;
@@ -3734,7 +3734,7 @@ void FUN_1802a16c0(longlong *param_1,longlong param_2,longlong param_3)
       lVar3 = FUN_1802a1b90(param_2,param_3,lVar2,lVar5,0xfffffffffffffffe);
       lVar2 = param_1[1];
       for (lVar5 = lVar3; lVar5 != lVar2; lVar5 = lVar5 + 0x30) {
-        FUN_180062070(lVar5);
+        array_delete_all_and_free(lVar5);
       }
       param_1[1] = lVar3;
     }
@@ -3955,7 +3955,7 @@ undefined8 * FUN_1802a1b90(longlong param_1,longlong param_2,undefined8 *param_3
     param_1 = (longlong)param_3 - param_1;
     do {
       if (param_3 != (undefined8 *)(puVar2 + -8)) {
-        FUN_18008b9a0(param_3,*(undefined8 *)(puVar2 + -8),*(undefined8 *)(puVar2 + -6));
+        vector_assign_range_32byte(param_3,*(undefined8 *)(puVar2 + -8),*(undefined8 *)(puVar2 + -6));
       }
       lVar1 = lVar1 + -1;
       *(undefined4 *)((longlong)puVar2 + param_1) = *puVar2;
@@ -5328,7 +5328,7 @@ void particle_parse_effect_parameters(longlong param_1,undefined8 param_2)
   
   local_538 = 0xfffffffffffffffe;
   local_48 = DAT_180cfa388 ^ (ulonglong)auStack_578;
-  lVar4 = FUN_1800aa6d0(param_2,&DAT_180ae5f90,0,1);
+  lVar4 = xml_find_attribute(param_2,&DAT_180ae5f90,0,1);
   if (lVar4 != 0) {
     puVar13 = &DAT_180e57a6c;
     if (*(undefined1 **)(lVar4 + 8) != (undefined1 *)0x0) {
@@ -5336,28 +5336,28 @@ void particle_parse_effect_parameters(longlong param_1,undefined8 param_2)
     }
     (**(code **)(*(longlong *)(param_1 + 0x40) + 0x10))((longlong *)(param_1 + 0x40),puVar13);
   }
-  lVar5 = FUN_180061fa0(param_2,"parameters",0,1);
+  lVar5 = string_linked_list_find_len(param_2,"parameters",0,1);
   lVar4 = 0;
   if (lVar5 != 0) {
     local_2e0 = 0;
     local_2d8 = 0;
     local_2e8 = rglConstString<64>::vftable;
-    FUN_18004c140(&local_2e8);
+    fixed_string_clear(&local_2e8);
     local_340 = 0;
     local_338 = 0;
     local_348 = rglConstString<64>::vftable;
-    FUN_18004c140(&local_348);
+    fixed_string_clear(&local_348);
     local_3a0 = (undefined1 *)0x0;
     local_398 = 0;
     local_3a8 = rglConstString<64>::vftable;
-    FUN_18004c140(&local_3a8);
+    fixed_string_clear(&local_3a8);
     local_400 = 0;
     local_3f8 = 0;
     local_408 = rglConstString<64>::vftable;
-    FUN_18004c140(&local_408);
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    fixed_string_clear(&local_408);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5374,9 +5374,9 @@ void particle_parse_effect_parameters(longlong param_1,undefined8 param_2)
       uVar3 = particle_parse_billboard_rotation_type(&local_2e8);
       *(undefined4 *)(param_1 + 0x488) = uVar3;
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5393,9 +5393,9 @@ void particle_parse_effect_parameters(longlong param_1,undefined8 param_2)
       uVar3 = particle_parse_emit_volume_type(&local_348);
       *(undefined4 *)(param_1 + 0x48c) = uVar3;
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5415,9 +5415,9 @@ void particle_parse_effect_parameters(longlong param_1,undefined8 param_2)
       }
       FUN_1802ad540(&PTR_DAT_180d03460,puVar13,param_1 + 0x150);
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5434,9 +5434,9 @@ void particle_parse_effect_parameters(longlong param_1,undefined8 param_2)
       cVar1 = FUN_180724e30(&local_408,"random_velocity_components",1);
       *(uint *)(param_1 + 0x158) = (uint)(cVar1 == '\0');
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5449,9 +5449,9 @@ void particle_parse_effect_parameters(longlong param_1,undefined8 param_2)
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5467,9 +5467,9 @@ void particle_parse_effect_parameters(longlong param_1,undefined8 param_2)
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5485,9 +5485,9 @@ void particle_parse_effect_parameters(longlong param_1,undefined8 param_2)
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5503,9 +5503,9 @@ void particle_parse_effect_parameters(longlong param_1,undefined8 param_2)
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5521,9 +5521,9 @@ void particle_parse_effect_parameters(longlong param_1,undefined8 param_2)
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5539,9 +5539,9 @@ void particle_parse_effect_parameters(longlong param_1,undefined8 param_2)
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5557,9 +5557,9 @@ void particle_parse_effect_parameters(longlong param_1,undefined8 param_2)
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5572,9 +5572,9 @@ void particle_parse_effect_parameters(longlong param_1,undefined8 param_2)
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5587,9 +5587,9 @@ void particle_parse_effect_parameters(longlong param_1,undefined8 param_2)
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5605,9 +5605,9 @@ void particle_parse_effect_parameters(longlong param_1,undefined8 param_2)
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5623,9 +5623,9 @@ void particle_parse_effect_parameters(longlong param_1,undefined8 param_2)
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5641,9 +5641,9 @@ void particle_parse_effect_parameters(longlong param_1,undefined8 param_2)
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5659,9 +5659,9 @@ void particle_parse_effect_parameters(longlong param_1,undefined8 param_2)
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         lVar12 = lVar4;
         puVar13 = &DAT_180e57a6c;
@@ -5678,9 +5678,9 @@ void particle_parse_effect_parameters(longlong param_1,undefined8 param_2)
       }
     }
 LAB_1802a432d:
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5693,9 +5693,9 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5708,9 +5708,9 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5723,9 +5723,9 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5741,9 +5741,9 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5756,9 +5756,9 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5771,9 +5771,9 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5789,9 +5789,9 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5807,9 +5807,9 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5825,9 +5825,9 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5840,9 +5840,9 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5855,9 +5855,9 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5870,9 +5870,9 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5888,9 +5888,9 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5909,18 +5909,18 @@ LAB_1802a432d:
     local_460 = 0;
     local_458 = 0;
     local_468 = rglConstString<64>::vftable;
-    FUN_18004c140(&local_468);
+    fixed_string_clear(&local_468);
     local_4c0 = 0;
     local_4b8 = 0;
     local_4c8 = rglConstString<64>::vftable;
-    FUN_18004c140(&local_4c8);
+    fixed_string_clear(&local_4c8);
     local_280 = 0;
     local_278 = 0;
     local_288 = rglConstString<64>::vftable;
-    FUN_18004c140(&local_288);
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    fixed_string_clear(&local_288);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5933,9 +5933,9 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5948,9 +5948,9 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5963,9 +5963,9 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5981,9 +5981,9 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -5999,9 +5999,9 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -6017,9 +6017,9 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -6035,9 +6035,9 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -6053,9 +6053,9 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -6071,9 +6071,9 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -6089,9 +6089,9 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -6107,9 +6107,9 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -6125,9 +6125,9 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -6143,9 +6143,9 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -6161,9 +6161,9 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
         pcVar9 = &DAT_180e57a6c;
         if (*(char **)(lVar7 + 8) != (char *)0x0) {
@@ -6179,11 +6179,11 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
-        pcVar9 = (char *)FUN_1800ab060(lVar7);
+        pcVar9 = (char *)xml_node_get_content(lVar7);
         iVar2 = strcmp(pcVar9,"collision_angular_damping");
         if (iVar2 == 0) {
           xml_format_float(lVar6,"value",param_1 + 0xd0,0);
@@ -6191,11 +6191,11 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
-        pcVar9 = (char *)FUN_1800ab060(lVar7);
+        pcVar9 = (char *)xml_node_get_content(lVar7);
         iVar2 = strcmp(pcVar9,"cone_emit_angle");
         if (iVar2 == 0) {
           xml_format_float(lVar6,"value",param_1 + 0xd4,0);
@@ -6203,12 +6203,12 @@ LAB_1802a432d:
         }
       }
     }
-    FUN_18004bf80(local_a8);
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    const_string64_init(local_a8);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
-        pcVar9 = (char *)FUN_1800ab060(lVar7);
+        pcVar9 = (char *)xml_node_get_content(lVar7);
         iVar2 = strcmp(pcVar9,"particle_size_curve_op");
         if (iVar2 == 0) {
           FUN_18072cec0(lVar6,"value",local_a8);
@@ -6216,11 +6216,11 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
-        pcVar9 = (char *)FUN_1800ab060(lVar7);
+        pcVar9 = (char *)xml_node_get_content(lVar7);
         iVar2 = strcmp(pcVar9,"warmup_time");
         if (iVar2 == 0) {
           xml_format_float(lVar6,"value",param_1 + 0xe4,0);
@@ -6228,11 +6228,11 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
-        pcVar9 = (char *)FUN_1800ab060(lVar7);
+        pcVar9 = (char *)xml_node_get_content(lVar7);
         iVar2 = strcmp(pcVar9,"emit_while_moving_speed_limit");
         if (iVar2 == 0) {
           xml_format_float(lVar6,"value",param_1 + 0xe0,0);
@@ -6240,11 +6240,11 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
-        pcVar9 = (char *)FUN_1800ab060(lVar7);
+        pcVar9 = (char *)xml_node_get_content(lVar7);
         iVar2 = strcmp(pcVar9,"emit_while_moving_speed_threshold");
         if (iVar2 == 0) {
           xml_format_float(lVar6,"value",param_1 + 0xdc,0);
@@ -6252,17 +6252,17 @@ LAB_1802a432d:
         }
       }
     }
-    cVar1 = FUN_18007ab60(local_a8);
+    cVar1 = asset_metadata_is_empty(local_a8);
     if (cVar1 == '\0') {
       uVar3 = particle_parse_billboard_type(local_a8);
       *(undefined4 *)(param_1 + 100) = uVar3;
     }
-    FUN_18004bf80(local_108);
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    const_string64_init(local_108);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
-        pcVar9 = (char *)FUN_1800ab060(lVar7);
+        pcVar9 = (char *)xml_node_get_content(lVar7);
         iVar2 = strcmp(pcVar9,"skew_by_particle_velocity_behavior");
         if (iVar2 == 0) {
           FUN_18072cec0(lVar6,"value",local_108);
@@ -6270,17 +6270,17 @@ LAB_1802a432d:
         }
       }
     }
-    cVar1 = FUN_18007ab60(local_108);
+    cVar1 = asset_metadata_is_empty(local_108);
     if (cVar1 == '\0') {
-      uVar8 = FUN_1800481f0(local_108);
+      uVar8 = rgl_string_base_c_str(local_108);
       FUN_1802acf20(&PTR_s_legacy_180d034f0,uVar8,param_1 + 0x160);
     }
-    FUN_18004bf80(local_168);
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    const_string64_init(local_168);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
-        pcVar9 = (char *)FUN_1800ab060(lVar7);
+        pcVar9 = (char *)xml_node_get_content(lVar7);
         iVar2 = strcmp(pcVar9,"color_gradient_behavior");
         if (iVar2 == 0) {
           FUN_18072cec0(lVar6,"value",local_168);
@@ -6288,17 +6288,17 @@ LAB_1802a432d:
         }
       }
     }
-    cVar1 = FUN_18007ab60(local_168);
+    cVar1 = asset_metadata_is_empty(local_168);
     if (cVar1 == '\0') {
-      uVar8 = FUN_1800481f0(local_168);
+      uVar8 = rgl_string_base_c_str(local_168);
       FUN_1802acfc0(&PTR_s_color_over_time_180d034d0,uVar8,param_1 + 0x15c);
     }
-    FUN_18004bf80(local_1c8);
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    const_string64_init(local_1c8);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
-        pcVar9 = (char *)FUN_1800ab060(lVar7);
+        pcVar9 = (char *)xml_node_get_content(lVar7);
         iVar2 = strcmp(pcVar9,"parent_activation_event");
         if (iVar2 == 0) {
           FUN_18072cec0(lVar6,"value",local_1c8);
@@ -6306,16 +6306,16 @@ LAB_1802a432d:
         }
       }
     }
-    cVar1 = FUN_18007ab60(local_1c8);
+    cVar1 = asset_metadata_is_empty(local_1c8);
     if (cVar1 == '\0') {
-      uVar8 = FUN_1800481f0(local_1c8);
+      uVar8 = rgl_string_base_c_str(local_1c8);
       FUN_1802ad5e0(&PTR_s_particle_spawn_180d033c0,uVar8,param_1 + 0x68);
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter")) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10")) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
-        pcVar9 = (char *)FUN_1800ab060(lVar7);
+        pcVar9 = (char *)xml_node_get_content(lVar7);
         iVar2 = strcmp(pcVar9,"material_guid");
         if (iVar2 == 0) {
           FUN_18072e010(lVar6,"value",param_1 + 0x30);
@@ -6323,18 +6323,18 @@ LAB_1802a432d:
         }
       }
     }
-    cVar1 = FUN_18007ab60(&local_468);
+    cVar1 = asset_metadata_is_empty(&local_468);
     if (cVar1 == '\0') {
       resource_find_material_warn(DAT_180d91db8,local_540,&local_468,0);
-      cVar1 = FUN_180089340(local_540);
+      cVar1 = object_ptr_is_valid(local_540);
       uVar3 = (undefined4)DAT_180a6f210;
       uVar15 = DAT_180a6f210._4_4_;
       uVar16 = (undefined4)DAT_180a6f218;
       uVar17 = DAT_180a6f218._4_4_;
       if (cVar1 != '\0') {
-        uVar8 = FUN_18008d0b0(local_540);
-        uVar8 = FUN_180060980(uVar8);
-        puVar10 = (undefined4 *)FUN_180061ee0(uVar8);
+        uVar8 = smart_ptr_get(local_540);
+        uVar8 = get_field_0xa8(uVar8);
+        puVar10 = (undefined4 *)get_ptr_offset_0xc(uVar8);
         uVar3 = *puVar10;
         uVar15 = puVar10[1];
         uVar16 = puVar10[2];
@@ -6344,37 +6344,37 @@ LAB_1802a432d:
       *(undefined4 *)(param_1 + 0x34) = uVar15;
       *(undefined4 *)(param_1 + 0x38) = uVar16;
       *(undefined4 *)(param_1 + 0x3c) = uVar17;
-      FUN_180047830(local_540);
+      refcounted_release(local_540);
     }
-    lVar6 = FUN_180061fa0(lVar5,"decal_materials",0,1);
+    lVar6 = string_linked_list_find_len(lVar5,"decal_materials",0,1);
     if (lVar6 != 0) {
-      lVar6 = FUN_180061fa0(lVar6,"decal_material",0,1);
+      lVar6 = string_linked_list_find_len(lVar6,"decal_material",0,1);
       while (lVar6 != 0) {
-        FUN_18004bf80(local_228);
+        const_string64_init(local_228);
         FUN_18072cec0(lVar6,"value",local_228);
         resource_find_material_warn(DAT_180d91db8,local_540,local_228,0);
-        cVar1 = FUN_180089d00(local_540,0);
+        cVar1 = object_ptr_is_null(local_540,0);
         if (cVar1 == '\0') {
-          uVar8 = FUN_18008d0b0(local_540);
-          uVar8 = FUN_180060980(uVar8);
-          uVar8 = FUN_180061ee0(uVar8);
-          FUN_18005b530(param_1 + 0x888,uVar8);
+          uVar8 = smart_ptr_get(local_540);
+          uVar8 = get_field_0xa8(uVar8);
+          uVar8 = get_ptr_offset_0xc(uVar8);
+          vector_push_16byte(param_1 + 0x888,uVar8);
         }
         else {
-          uVar8 = FUN_1800481f0(param_1 + 0x40);
-          uVar11 = FUN_1800481f0(local_228);
+          uVar8 = rgl_string_base_c_str(param_1 + 0x40);
+          uVar11 = rgl_string_base_c_str(local_228);
           FUN_1807223c0("Can not find decal material %s for particle effect %s",uVar11,uVar8);
         }
-        lVar6 = FUN_180061ef0(lVar6,"decal_material",0);
-        FUN_180047830(local_540);
-        FUN_180046510(local_228);
+        lVar6 = string_linked_list_find(lVar6,"decal_material",0);
+        refcounted_release(local_540);
+        rgl_string_base_dtor(local_228);
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
-        pcVar9 = (char *)FUN_1800ab060(lVar7);
+        pcVar9 = (char *)xml_node_get_content(lVar7);
         iVar2 = strcmp(pcVar9,"sample_mesh_guid");
         if (iVar2 == 0) {
           FUN_18072e010(lVar6,"value",param_1 + 0x20);
@@ -6382,7 +6382,7 @@ LAB_1802a432d:
         }
       }
     }
-    cVar1 = FUN_18007ab60(&local_4c8);
+    cVar1 = asset_metadata_is_empty(&local_4c8);
     if (cVar1 == '\0') {
       lVar6 = resource_find_meta_mesh_warn(DAT_180d91db8,&local_4c8,0);
       uVar3 = (undefined4)DAT_180a6f210;
@@ -6390,7 +6390,7 @@ LAB_1802a432d:
       uVar16 = (undefined4)DAT_180a6f218;
       uVar17 = DAT_180a6f218._4_4_;
       if (lVar6 != 0) {
-        puVar10 = (undefined4 *)FUN_180061ee0(*(undefined8 *)(lVar6 + 0x30));
+        puVar10 = (undefined4 *)get_ptr_offset_0xc(*(undefined8 *)(lVar6 + 0x30));
         uVar3 = *puVar10;
         uVar15 = puVar10[1];
         uVar16 = puVar10[2];
@@ -6401,11 +6401,11 @@ LAB_1802a432d:
       *(undefined4 *)(param_1 + 0x28) = uVar16;
       *(undefined4 *)(param_1 + 0x2c) = uVar17;
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
-        pcVar9 = (char *)FUN_1800ab060(lVar7);
+        pcVar9 = (char *)xml_node_get_content(lVar7);
         iVar2 = strcmp(pcVar9,"initial_rotation");
         if (iVar2 == 0) {
           local_540[0] = 0;
@@ -6418,11 +6418,11 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
-        pcVar9 = (char *)FUN_1800ab060(lVar7);
+        pcVar9 = (char *)xml_node_get_content(lVar7);
         iVar2 = strcmp(pcVar9,"radial_velocity");
         if (iVar2 == 0) {
           local_548[0] = 0;
@@ -6435,11 +6435,11 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
-        pcVar9 = (char *)FUN_1800ab060(lVar7);
+        pcVar9 = (char *)xml_node_get_content(lVar7);
         iVar2 = strcmp(pcVar9,"activation_delay");
         if (iVar2 == 0) {
           local_548[0] = 0;
@@ -6452,11 +6452,11 @@ LAB_1802a432d:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
-        lVar12 = FUN_1800ab060(lVar7);
+        lVar12 = xml_node_get_content(lVar7);
         lVar7 = lVar4;
         while (lVar14 = lVar7, *(char *)(lVar12 + lVar14) == "damping"[lVar14]) {
           lVar7 = lVar14 + 1;
@@ -6468,11 +6468,11 @@ LAB_1802a432d:
       }
     }
 LAB_1802a5f11:
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
-        pcVar9 = (char *)FUN_1800ab060(lVar7);
+        pcVar9 = (char *)xml_node_get_content(lVar7);
         iVar2 = strcmp(pcVar9,"turbulence_strength");
         if (iVar2 == 0) {
           FUN_1802afd40(param_1 + 0x168,"particle_life",lVar6,0x1e);
@@ -6480,11 +6480,11 @@ LAB_1802a5f11:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
-        pcVar9 = (char *)FUN_1800ab060(lVar7);
+        pcVar9 = (char *)xml_node_get_content(lVar7);
         iVar2 = strcmp(pcVar9,"angular_damping");
         if (iVar2 == 0) {
           FUN_1802afd40(param_1 + 0x210,"particle_life",lVar6,0x1e);
@@ -6492,11 +6492,11 @@ LAB_1802a5f11:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
-        pcVar9 = (char *)FUN_1800ab060(lVar7);
+        pcVar9 = (char *)xml_node_get_content(lVar7);
         iVar2 = strcmp(pcVar9,"particle_life");
         if (iVar2 == 0) {
           FUN_1802afd40(param_1 + 0x248,"emitter_life",lVar6,0x1e);
@@ -6504,11 +6504,11 @@ LAB_1802a5f11:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
-        pcVar9 = (char *)FUN_1800ab060(lVar7);
+        pcVar9 = (char *)xml_node_get_content(lVar7);
         iVar2 = strcmp(pcVar9,"emission_rate");
         if (iVar2 == 0) {
           FUN_1802afd40(param_1 + 0x2e8,"emitter_life",lVar6,0x1e);
@@ -6516,11 +6516,11 @@ LAB_1802a5f11:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
-        pcVar9 = (char *)FUN_1800ab060(lVar7);
+        pcVar9 = (char *)xml_node_get_content(lVar7);
         iVar2 = strcmp(pcVar9,"cone_emit_velocity");
         if (iVar2 == 0) {
           FUN_1802afd40(param_1 + 0x1a0,"emitter_life",lVar6,0x1e);
@@ -6528,11 +6528,11 @@ LAB_1802a5f11:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
-        pcVar9 = (char *)FUN_1800ab060(lVar7);
+        pcVar9 = (char *)xml_node_get_content(lVar7);
         iVar2 = strcmp(pcVar9,"emit_velocity_x");
         if (iVar2 == 0) {
           FUN_1802afd40(param_1 + 800,"emitter_life",lVar6,0x1e);
@@ -6540,11 +6540,11 @@ LAB_1802a5f11:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
-        pcVar9 = (char *)FUN_1800ab060(lVar7);
+        pcVar9 = (char *)xml_node_get_content(lVar7);
         iVar2 = strcmp(pcVar9,"emit_velocity_y");
         if (iVar2 == 0) {
           FUN_1802afd40(param_1 + 0x358,"emitter_life",lVar6,0x1e);
@@ -6552,11 +6552,11 @@ LAB_1802a5f11:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
-        pcVar9 = (char *)FUN_1800ab060(lVar7);
+        pcVar9 = (char *)xml_node_get_content(lVar7);
         iVar2 = strcmp(pcVar9,"emit_velocity_z");
         if (iVar2 == 0) {
           FUN_1802afd40(param_1 + 0x390,"emitter_life",lVar6,0x1e);
@@ -6564,11 +6564,11 @@ LAB_1802a5f11:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
-        pcVar9 = (char *)FUN_1800ab060(lVar7);
+        pcVar9 = (char *)xml_node_get_content(lVar7);
         iVar2 = strcmp(pcVar9,"emit_rotation_speed");
         if (iVar2 == 0) {
           FUN_1802afd40(param_1 + 0x3c8,"emitter_life",lVar6,0x1e);
@@ -6576,11 +6576,11 @@ LAB_1802a5f11:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
-        pcVar9 = (char *)FUN_1800ab060(lVar7);
+        pcVar9 = (char *)xml_node_get_content(lVar7);
         iVar2 = strcmp(pcVar9,"wind_effect");
         if (iVar2 == 0) {
           FUN_1802afd40(param_1 + 0x400,"particle_life",lVar6,0x1e);
@@ -6588,11 +6588,11 @@ LAB_1802a5f11:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
-        pcVar9 = (char *)FUN_1800ab060(lVar7);
+        pcVar9 = (char *)xml_node_get_content(lVar7);
         iVar2 = strcmp(pcVar9,"exposure_compensation");
         if (iVar2 == 0) {
           FUN_1802afd40(param_1 + 0x438,&DAT_180aedf34,lVar6,0x1e);
@@ -6600,11 +6600,11 @@ LAB_1802a5f11:
         }
       }
     }
-    for (lVar6 = FUN_180061fa0(lVar5,"parameter",0,1); lVar6 != 0;
-        lVar6 = FUN_180061ef0(lVar6,"parameter",0,1)) {
-      lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
+    for (lVar6 = string_linked_list_find_len(lVar5,"parameter_180880e10",0,1); lVar6 != 0;
+        lVar6 = string_linked_list_find(lVar6,"parameter_180880e10",0,1)) {
+      lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
       if (lVar7 != 0) {
-        pcVar9 = (char *)FUN_1800ab060(lVar7);
+        pcVar9 = (char *)xml_node_get_content(lVar7);
         iVar2 = strcmp(pcVar9,"particle_size");
         if (iVar2 == 0) {
           local_558 = 0x1e;
@@ -6615,7 +6615,7 @@ LAB_1802a5f11:
     }
     FUN_180722ca0(local_4f0,"particle_color");
     FUN_180722ca0(local_510,&DAT_180ae5f90);
-    FUN_180722ca0(local_530,"parameter");
+    FUN_180722ca0(local_530,"parameter_180880e10");
     lVar5 = FUN_18072e7c0(lVar5,local_530,local_510,local_4f0);
     FUN_180722f20(local_530);
     FUN_180722f20(local_510);
@@ -6623,32 +6623,32 @@ LAB_1802a5f11:
     if (lVar5 != 0) {
       color_curve_deserialize(param_1 + 0x490,lVar5);
     }
-    FUN_180046510(local_1c8);
-    FUN_180046510(local_168);
-    FUN_180046510(local_108);
-    FUN_180046510(local_a8);
-    FUN_180046510(&local_288);
-    FUN_180046510(&local_4c8);
-    FUN_180046510(&local_468);
-    FUN_180046510(&local_408);
-    FUN_180046510(&local_3a8);
-    FUN_180046510(&local_348);
-    FUN_180046510(&local_2e8);
+    rgl_string_base_dtor(local_1c8);
+    rgl_string_base_dtor(local_168);
+    rgl_string_base_dtor(local_108);
+    rgl_string_base_dtor(local_a8);
+    rgl_string_base_dtor(&local_288);
+    rgl_string_base_dtor(&local_4c8);
+    rgl_string_base_dtor(&local_468);
+    rgl_string_base_dtor(&local_408);
+    rgl_string_base_dtor(&local_3a8);
+    rgl_string_base_dtor(&local_348);
+    rgl_string_base_dtor(&local_2e8);
   }
-  lVar5 = FUN_180061fa0(param_2,"flags",0,1);
+  lVar5 = string_linked_list_find_len(param_2,"flags",0,1);
   if (lVar5 == 0) {
     return;
   }
-  for (lVar6 = FUN_180061fa0(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
-      lVar6 = FUN_180061ef0(lVar6,&DAT_180ae995c,0,1)) {
-    lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
-    lVar12 = FUN_1800aa6d0(lVar6,"value",0,1);
+  for (lVar6 = string_linked_list_find_len(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
+      lVar6 = string_linked_list_find(lVar6,&DAT_180ae995c,0,1)) {
+    lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
+    lVar12 = xml_find_attribute(lVar6,"value",0,1);
     if (lVar7 != 0) {
-      pcVar9 = (char *)FUN_1800ab060(lVar7);
+      pcVar9 = (char *)xml_node_get_content(lVar7);
       iVar2 = strcmp(pcVar9,"emit_while_moving");
       if (iVar2 == 0) {
         if (lVar12 == 0) goto LAB_1802a6768;
-        lVar7 = FUN_1800ab060(lVar12);
+        lVar7 = xml_node_get_content(lVar12);
         lVar6 = lVar4;
         goto LAB_1802a6750;
       }
@@ -6666,355 +6666,355 @@ LAB_1802a6750:
 LAB_1802a6768:
   *(uint *)(param_1 + 0x60) = *(uint *)(param_1 + 0x60) | 1;
 LAB_1802a676d:
-  for (lVar6 = FUN_180061fa0(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
-      lVar6 = FUN_180061ef0(lVar6,&DAT_180ae995c,0,1)) {
-    lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
-    lVar12 = FUN_1800aa6d0(lVar6,"value",0,1);
+  for (lVar6 = string_linked_list_find_len(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
+      lVar6 = string_linked_list_find(lVar6,&DAT_180ae995c,0,1)) {
+    lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
+    lVar12 = xml_find_attribute(lVar6,"value",0,1);
     if (lVar7 != 0) {
-      pcVar9 = (char *)FUN_1800ab060(lVar7);
+      pcVar9 = (char *)xml_node_get_content(lVar7);
       iVar2 = strcmp(pcVar9,"dont_emit_while_moving");
       if (iVar2 == 0) {
         if (lVar12 == 0) goto LAB_1802a6828;
-        lVar7 = FUN_1800ab060(lVar12);
+        lVar7 = xml_node_get_content(lVar12);
         lVar6 = lVar4;
         goto LAB_1802a6810;
       }
     }
   }
 LAB_1802a6830:
-  for (lVar6 = FUN_180061fa0(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
-      lVar6 = FUN_180061ef0(lVar6,&DAT_180ae995c,0,1)) {
-    lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
-    lVar12 = FUN_1800aa6d0(lVar6,"value",0,1);
+  for (lVar6 = string_linked_list_find_len(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
+      lVar6 = string_linked_list_find(lVar6,&DAT_180ae995c,0,1)) {
+    lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
+    lVar12 = xml_find_attribute(lVar6,"value",0,1);
     if (lVar7 != 0) {
-      pcVar9 = (char *)FUN_1800ab060(lVar7);
+      pcVar9 = (char *)xml_node_get_content(lVar7);
       iVar2 = strcmp(pcVar9,"emit_at_once");
       if (iVar2 == 0) {
         if (lVar12 == 0) goto LAB_1802a68f8;
-        lVar7 = FUN_1800ab060(lVar12);
+        lVar7 = xml_node_get_content(lVar12);
         lVar6 = lVar4;
         goto LAB_1802a68e0;
       }
     }
   }
 LAB_1802a68fd:
-  for (lVar6 = FUN_180061fa0(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
-      lVar6 = FUN_180061ef0(lVar6,&DAT_180ae995c,0,1)) {
-    lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
-    lVar12 = FUN_1800aa6d0(lVar6,"value",0,1);
+  for (lVar6 = string_linked_list_find_len(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
+      lVar6 = string_linked_list_find(lVar6,&DAT_180ae995c,0,1)) {
+    lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
+    lVar12 = xml_find_attribute(lVar6,"value",0,1);
     if (lVar7 != 0) {
-      pcVar9 = (char *)FUN_1800ab060(lVar7);
+      pcVar9 = (char *)xml_node_get_content(lVar7);
       iVar2 = strcmp(pcVar9,"local_emit_dir");
       if (iVar2 == 0) {
         if (lVar12 == 0) goto LAB_1802a69b8;
-        lVar7 = FUN_1800ab060(lVar12);
+        lVar7 = xml_node_get_content(lVar12);
         lVar6 = lVar4;
         goto LAB_1802a69a0;
       }
     }
   }
 LAB_1802a69bd:
-  for (lVar6 = FUN_180061fa0(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
-      lVar6 = FUN_180061ef0(lVar6,&DAT_180ae995c,0,1)) {
-    lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
-    lVar12 = FUN_1800aa6d0(lVar6,"value",0,1);
+  for (lVar6 = string_linked_list_find_len(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
+      lVar6 = string_linked_list_find(lVar6,&DAT_180ae995c,0,1)) {
+    lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
+    lVar12 = xml_find_attribute(lVar6,"value",0,1);
     if (lVar7 != 0) {
-      pcVar9 = (char *)FUN_1800ab060(lVar7);
+      pcVar9 = (char *)xml_node_get_content(lVar7);
       iVar2 = strcmp(pcVar9,"loop_sprite");
       if (iVar2 == 0) {
         if (lVar12 == 0) goto LAB_1802a6a78;
-        lVar7 = FUN_1800ab060(lVar12);
+        lVar7 = xml_node_get_content(lVar12);
         lVar6 = lVar4;
         goto LAB_1802a6a60;
       }
     }
   }
 LAB_1802a6a7d:
-  for (lVar6 = FUN_180061fa0(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
-      lVar6 = FUN_180061ef0(lVar6,&DAT_180ae995c,0,1)) {
-    lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
-    lVar12 = FUN_1800aa6d0(lVar6,"value",0,1);
+  for (lVar6 = string_linked_list_find_len(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
+      lVar6 = string_linked_list_find(lVar6,&DAT_180ae995c,0,1)) {
+    lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
+    lVar12 = xml_find_attribute(lVar6,"value",0,1);
     if (lVar7 != 0) {
-      pcVar9 = (char *)FUN_1800ab060(lVar7);
+      pcVar9 = (char *)xml_node_get_content(lVar7);
       iVar2 = strcmp(pcVar9,"uses_sprite_animation");
       if (iVar2 == 0) {
         if (lVar12 == 0) goto LAB_1802a6b38;
-        lVar7 = FUN_1800ab060(lVar12);
+        lVar7 = xml_node_get_content(lVar12);
         lVar6 = lVar4;
         goto LAB_1802a6b20;
       }
     }
   }
 LAB_1802a6b3d:
-  for (lVar6 = FUN_180061fa0(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
-      lVar6 = FUN_180061ef0(lVar6,&DAT_180ae995c,0,1)) {
-    lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
-    lVar12 = FUN_1800aa6d0(lVar6,"value",0,1);
+  for (lVar6 = string_linked_list_find_len(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
+      lVar6 = string_linked_list_find(lVar6,&DAT_180ae995c,0,1)) {
+    lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
+    lVar12 = xml_find_attribute(lVar6,"value",0,1);
     if (lVar7 != 0) {
-      pcVar9 = (char *)FUN_1800ab060(lVar7);
+      pcVar9 = (char *)xml_node_get_content(lVar7);
       iVar2 = strcmp(pcVar9,"scale_with_respect_to_emitter_velocity");
       if (iVar2 == 0) {
         if (lVar12 == 0) goto LAB_1802a6bf8;
-        lVar7 = FUN_1800ab060(lVar12);
+        lVar7 = xml_node_get_content(lVar12);
         lVar6 = lVar4;
         goto LAB_1802a6be0;
       }
     }
   }
 LAB_1802a6bfd:
-  for (lVar6 = FUN_180061fa0(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
-      lVar6 = FUN_180061ef0(lVar6,&DAT_180ae995c,0,1)) {
-    lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
-    lVar12 = FUN_1800aa6d0(lVar6,"value",0,1);
+  for (lVar6 = string_linked_list_find_len(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
+      lVar6 = string_linked_list_find(lVar6,&DAT_180ae995c,0,1)) {
+    lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
+    lVar12 = xml_find_attribute(lVar6,"value",0,1);
     if (lVar7 != 0) {
-      pcVar9 = (char *)FUN_1800ab060(lVar7);
+      pcVar9 = (char *)xml_node_get_content(lVar7);
       iVar2 = strcmp(pcVar9,"skew_with_respect_to_particle_velocity");
       if (iVar2 == 0) {
         if (lVar12 == 0) goto LAB_1802a6cb8;
-        lVar7 = FUN_1800ab060(lVar12);
+        lVar7 = xml_node_get_content(lVar12);
         lVar6 = lVar4;
         goto LAB_1802a6ca0;
       }
     }
   }
 LAB_1802a6cbd:
-  for (lVar6 = FUN_180061fa0(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
-      lVar6 = FUN_180061ef0(lVar6,&DAT_180ae995c,0,1)) {
-    lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
-    lVar12 = FUN_1800aa6d0(lVar6,"value",0,1);
+  for (lVar6 = string_linked_list_find_len(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
+      lVar6 = string_linked_list_find(lVar6,&DAT_180ae995c,0,1)) {
+    lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
+    lVar12 = xml_find_attribute(lVar6,"value",0,1);
     if (lVar7 != 0) {
-      pcVar9 = (char *)FUN_1800ab060(lVar7);
+      pcVar9 = (char *)xml_node_get_content(lVar7);
       iVar2 = strcmp(pcVar9,"spherical_normals");
       if (iVar2 == 0) {
         if (lVar12 == 0) goto LAB_1802a6d78;
-        lVar7 = FUN_1800ab060(lVar12);
+        lVar7 = xml_node_get_content(lVar12);
         lVar6 = lVar4;
         goto LAB_1802a6d60;
       }
     }
   }
 LAB_1802a6d80:
-  for (lVar6 = FUN_180061fa0(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
-      lVar6 = FUN_180061ef0(lVar6,&DAT_180ae995c,0,1)) {
-    lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
-    lVar12 = FUN_1800aa6d0(lVar6,"value",0,1);
+  for (lVar6 = string_linked_list_find_len(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
+      lVar6 = string_linked_list_find(lVar6,&DAT_180ae995c,0,1)) {
+    lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
+    lVar12 = xml_find_attribute(lVar6,"value",0,1);
     if (lVar7 != 0) {
-      pcVar9 = (char *)FUN_1800ab060(lVar7);
+      pcVar9 = (char *)xml_node_get_content(lVar7);
       iVar2 = strcmp(pcVar9,"emit_on_terrain");
       if (iVar2 == 0) {
         if (lVar12 == 0) goto LAB_1802a6e48;
-        lVar7 = FUN_1800ab060(lVar12);
+        lVar7 = xml_node_get_content(lVar12);
         lVar6 = lVar4;
         goto LAB_1802a6e30;
       }
     }
   }
 LAB_1802a6e50:
-  for (lVar6 = FUN_180061fa0(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
-      lVar6 = FUN_180061ef0(lVar6,&DAT_180ae995c,0,1)) {
-    lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
-    lVar12 = FUN_1800aa6d0(lVar6,"value",0,1);
+  for (lVar6 = string_linked_list_find_len(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
+      lVar6 = string_linked_list_find(lVar6,&DAT_180ae995c,0,1)) {
+    lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
+    lVar12 = xml_find_attribute(lVar6,"value",0,1);
     if (lVar7 != 0) {
-      pcVar9 = (char *)FUN_1800ab060(lVar7);
+      pcVar9 = (char *)xml_node_get_content(lVar7);
       iVar2 = strcmp(pcVar9,"select_random_sample_mesh");
       if (iVar2 == 0) {
         if (lVar12 == 0) goto LAB_1802a6f18;
-        lVar7 = FUN_1800ab060(lVar12);
+        lVar7 = xml_node_get_content(lVar12);
         lVar6 = lVar4;
         goto LAB_1802a6f00;
       }
     }
   }
 LAB_1802a6f20:
-  for (lVar6 = FUN_180061fa0(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
-      lVar6 = FUN_180061ef0(lVar6,&DAT_180ae995c,0,1)) {
-    lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
-    lVar12 = FUN_1800aa6d0(lVar6,"value",0,1);
+  for (lVar6 = string_linked_list_find_len(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
+      lVar6 = string_linked_list_find(lVar6,&DAT_180ae995c,0,1)) {
+    lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
+    lVar12 = xml_find_attribute(lVar6,"value",0,1);
     if (lVar7 != 0) {
-      pcVar9 = (char *)FUN_1800ab060(lVar7);
+      pcVar9 = (char *)xml_node_get_content(lVar7);
       iVar2 = strcmp(pcVar9,"fixed_billboard_direction");
       if (iVar2 == 0) {
         if (lVar12 == 0) goto LAB_1802a6fe8;
-        lVar7 = FUN_1800ab060(lVar12);
+        lVar7 = xml_node_get_content(lVar12);
         lVar6 = lVar4;
         goto LAB_1802a6fd0;
       }
     }
   }
 LAB_1802a6ff0:
-  for (lVar6 = FUN_180061fa0(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
-      lVar6 = FUN_180061ef0(lVar6,&DAT_180ae995c,0,1)) {
-    lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
-    lVar12 = FUN_1800aa6d0(lVar6,"value",0,1);
+  for (lVar6 = string_linked_list_find_len(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
+      lVar6 = string_linked_list_find(lVar6,&DAT_180ae995c,0,1)) {
+    lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
+    lVar12 = xml_find_attribute(lVar6,"value",0,1);
     if (lVar7 != 0) {
-      pcVar9 = (char *)FUN_1800ab060(lVar7);
+      pcVar9 = (char *)xml_node_get_content(lVar7);
       iVar2 = strcmp(pcVar9,"order_by_distance");
       if (iVar2 == 0) {
         if (lVar12 == 0) goto LAB_1802a70b8;
-        lVar7 = FUN_1800ab060(lVar12);
+        lVar7 = xml_node_get_content(lVar12);
         lVar6 = lVar4;
         goto LAB_1802a70a0;
       }
     }
   }
 LAB_1802a70c0:
-  for (lVar6 = FUN_180061fa0(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
-      lVar6 = FUN_180061ef0(lVar6,&DAT_180ae995c,0,1)) {
-    lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
-    lVar12 = FUN_1800aa6d0(lVar6,"value",0,1);
+  for (lVar6 = string_linked_list_find_len(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
+      lVar6 = string_linked_list_find(lVar6,&DAT_180ae995c,0,1)) {
+    lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
+    lVar12 = xml_find_attribute(lVar6,"value",0,1);
     if (lVar7 != 0) {
-      pcVar9 = (char *)FUN_1800ab060(lVar7);
+      pcVar9 = (char *)xml_node_get_content(lVar7);
       iVar2 = strcmp(pcVar9,"select_random_sprite");
       if (iVar2 == 0) {
         if (lVar12 == 0) goto LAB_1802a7188;
-        lVar7 = FUN_1800ab060(lVar12);
+        lVar7 = xml_node_get_content(lVar12);
         lVar6 = lVar4;
         goto LAB_1802a7170;
       }
     }
   }
 LAB_1802a7190:
-  for (lVar6 = FUN_180061fa0(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
-      lVar6 = FUN_180061ef0(lVar6,&DAT_180ae995c,0,1)) {
-    lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
-    lVar12 = FUN_1800aa6d0(lVar6,"value",0,1);
+  for (lVar6 = string_linked_list_find_len(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
+      lVar6 = string_linked_list_find(lVar6,&DAT_180ae995c,0,1)) {
+    lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
+    lVar12 = xml_find_attribute(lVar6,"value",0,1);
     if (lVar7 != 0) {
-      pcVar9 = (char *)FUN_1800ab060(lVar7);
+      pcVar9 = (char *)xml_node_get_content(lVar7);
       iVar2 = strcmp(pcVar9,"collide_with_environment");
       if (iVar2 == 0) {
         if (lVar12 == 0) goto LAB_1802a7258;
-        lVar7 = FUN_1800ab060(lVar12);
+        lVar7 = xml_node_get_content(lVar12);
         lVar6 = lVar4;
         goto LAB_1802a7240;
       }
     }
   }
 LAB_1802a7260:
-  for (lVar6 = FUN_180061fa0(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
-      lVar6 = FUN_180061ef0(lVar6,&DAT_180ae995c,0,1)) {
-    lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
-    lVar12 = FUN_1800aa6d0(lVar6,"value",0,1);
+  for (lVar6 = string_linked_list_find_len(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
+      lVar6 = string_linked_list_find(lVar6,&DAT_180ae995c,0,1)) {
+    lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
+    lVar12 = xml_find_attribute(lVar6,"value",0,1);
     if (lVar7 != 0) {
-      pcVar9 = (char *)FUN_1800ab060(lVar7);
+      pcVar9 = (char *)xml_node_get_content(lVar7);
       iVar2 = strcmp(pcVar9,"create_decal_on_collision");
       if (iVar2 == 0) {
         if (lVar12 == 0) goto LAB_1802a7328;
-        lVar7 = FUN_1800ab060(lVar12);
+        lVar7 = xml_node_get_content(lVar12);
         lVar6 = lVar4;
         goto LAB_1802a7310;
       }
     }
   }
 LAB_1802a7330:
-  for (lVar6 = FUN_180061fa0(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
-      lVar6 = FUN_180061ef0(lVar6,&DAT_180ae995c,0,1)) {
-    lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
-    lVar12 = FUN_1800aa6d0(lVar6,"value",0,1);
+  for (lVar6 = string_linked_list_find_len(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
+      lVar6 = string_linked_list_find(lVar6,&DAT_180ae995c,0,1)) {
+    lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
+    lVar12 = xml_find_attribute(lVar6,"value",0,1);
     if (lVar7 != 0) {
-      pcVar9 = (char *)FUN_1800ab060(lVar7);
+      pcVar9 = (char *)xml_node_get_content(lVar7);
       iVar2 = strcmp(pcVar9,"create_decal_only_once");
       if (iVar2 == 0) {
         if (lVar12 == 0) goto LAB_1802a73f8;
-        lVar7 = FUN_1800ab060(lVar12);
+        lVar7 = xml_node_get_content(lVar12);
         lVar6 = lVar4;
         goto LAB_1802a73e0;
       }
     }
   }
 LAB_1802a7400:
-  for (lVar6 = FUN_180061fa0(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
-      lVar6 = FUN_180061ef0(lVar6,&DAT_180ae995c,0,1)) {
-    lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
-    lVar12 = FUN_1800aa6d0(lVar6,"value",0,1);
+  for (lVar6 = string_linked_list_find_len(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
+      lVar6 = string_linked_list_find(lVar6,&DAT_180ae995c,0,1)) {
+    lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
+    lVar12 = xml_find_attribute(lVar6,"value",0,1);
     if (lVar7 != 0) {
-      pcVar9 = (char *)FUN_1800ab060(lVar7);
+      pcVar9 = (char *)xml_node_get_content(lVar7);
       iVar2 = strcmp(pcVar9,"randomize_collision_decal_rotation");
       if (iVar2 == 0) {
         if (lVar12 == 0) goto LAB_1802a74c8;
-        lVar7 = FUN_1800ab060(lVar12);
+        lVar7 = xml_node_get_content(lVar12);
         lVar6 = lVar4;
         goto LAB_1802a74b0;
       }
     }
   }
 LAB_1802a74d0:
-  for (lVar6 = FUN_180061fa0(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
-      lVar6 = FUN_180061ef0(lVar6,&DAT_180ae995c,0,1)) {
-    lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
-    lVar12 = FUN_1800aa6d0(lVar6,"value",0,1);
+  for (lVar6 = string_linked_list_find_len(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
+      lVar6 = string_linked_list_find(lVar6,&DAT_180ae995c,0,1)) {
+    lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
+    lVar12 = xml_find_attribute(lVar6,"value",0,1);
     if (lVar7 != 0) {
-      pcVar9 = (char *)FUN_1800ab060(lVar7);
+      pcVar9 = (char *)xml_node_get_content(lVar7);
       iVar2 = strcmp(pcVar9,"permanent_collision_decals");
       if (iVar2 == 0) {
         if (lVar12 == 0) goto LAB_1802a7598;
-        lVar7 = FUN_1800ab060(lVar12);
+        lVar7 = xml_node_get_content(lVar12);
         lVar6 = lVar4;
         goto LAB_1802a7580;
       }
     }
   }
 LAB_1802a75a0:
-  for (lVar6 = FUN_180061fa0(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
-      lVar6 = FUN_180061ef0(lVar6,&DAT_180ae995c,0,1)) {
-    lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
-    lVar12 = FUN_1800aa6d0(lVar6,"value",0,1);
+  for (lVar6 = string_linked_list_find_len(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
+      lVar6 = string_linked_list_find(lVar6,&DAT_180ae995c,0,1)) {
+    lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
+    lVar12 = xml_find_attribute(lVar6,"value",0,1);
     if (lVar7 != 0) {
-      pcVar9 = (char *)FUN_1800ab060(lVar7);
+      pcVar9 = (char *)xml_node_get_content(lVar7);
       iVar2 = strcmp(pcVar9,"collide_with_objects");
       if (iVar2 == 0) {
         if (lVar12 == 0) goto LAB_1802a7668;
-        lVar7 = FUN_1800ab060(lVar12);
+        lVar7 = xml_node_get_content(lVar12);
         lVar6 = lVar4;
         goto LAB_1802a7650;
       }
     }
   }
 LAB_1802a7670:
-  for (lVar6 = FUN_180061fa0(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
-      lVar6 = FUN_180061ef0(lVar6,&DAT_180ae995c,0,1)) {
-    lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
-    lVar12 = FUN_1800aa6d0(lVar6,"value",0,1);
+  for (lVar6 = string_linked_list_find_len(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
+      lVar6 = string_linked_list_find(lVar6,&DAT_180ae995c,0,1)) {
+    lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
+    lVar12 = xml_find_attribute(lVar6,"value",0,1);
     if (lVar7 != 0) {
-      pcVar9 = (char *)FUN_1800ab060(lVar7);
+      pcVar9 = (char *)xml_node_get_content(lVar7);
       iVar2 = strcmp(pcVar9,"use_color_from_terrain");
       if (iVar2 == 0) {
         if (lVar12 == 0) goto LAB_1802a7738;
-        lVar7 = FUN_1800ab060(lVar12);
+        lVar7 = xml_node_get_content(lVar12);
         lVar6 = lVar4;
         goto LAB_1802a7720;
       }
     }
   }
 LAB_1802a7740:
-  for (lVar6 = FUN_180061fa0(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
-      lVar6 = FUN_180061ef0(lVar6,&DAT_180ae995c,0,1)) {
-    lVar7 = FUN_1800aa6d0(lVar6,&DAT_180ae5f90,0,1);
-    lVar12 = FUN_1800aa6d0(lVar6,"value",0,1);
+  for (lVar6 = string_linked_list_find_len(lVar5,&DAT_180ae995c,0,1); lVar6 != 0;
+      lVar6 = string_linked_list_find(lVar6,&DAT_180ae995c,0,1)) {
+    lVar7 = xml_find_attribute(lVar6,&DAT_180ae5f90,0,1);
+    lVar12 = xml_find_attribute(lVar6,"value",0,1);
     if (lVar7 != 0) {
-      pcVar9 = (char *)FUN_1800ab060(lVar7);
+      pcVar9 = (char *)xml_node_get_content(lVar7);
       iVar2 = strcmp(pcVar9,"enable_collision");
       if (iVar2 == 0) {
         if (lVar12 == 0) goto LAB_1802a7808;
-        lVar7 = FUN_1800ab060(lVar12);
+        lVar7 = xml_node_get_content(lVar12);
         lVar6 = lVar4;
         goto LAB_1802a77f0;
       }
     }
   }
 LAB_1802a7810:
-  lVar5 = FUN_180061fa0(lVar5,&DAT_180ae995c,0,1);
+  lVar5 = string_linked_list_find_len(lVar5,&DAT_180ae995c,0,1);
   do {
     if (lVar5 == 0) {
       return;
     }
-    lVar6 = FUN_1800aa6d0(lVar5,&DAT_180ae5f90,0,1);
-    lVar7 = FUN_1800aa6d0(lVar5,"value",0,1);
+    lVar6 = xml_find_attribute(lVar5,&DAT_180ae5f90,0,1);
+    lVar7 = xml_find_attribute(lVar5,"value",0,1);
     if (lVar6 != 0) {
-      pcVar9 = (char *)FUN_1800ab060(lVar6);
+      pcVar9 = (char *)xml_node_get_content(lVar6);
       iVar2 = strcmp(pcVar9,"fixed_shading_normal");
       if (iVar2 == 0) {
         if (lVar7 != 0) {
-          lVar5 = FUN_1800ab060(lVar7);
+          lVar5 = xml_node_get_content(lVar7);
           do {
             lVar6 = lVar4 + 1;
             if (*(char *)(lVar5 + lVar4) != (&DAT_180ae91b8)[lVar4]) {
@@ -7028,7 +7028,7 @@ LAB_1802a7810:
         return;
       }
     }
-    lVar5 = FUN_180061ef0(lVar5,&DAT_180ae995c,0,1);
+    lVar5 = string_linked_list_find(lVar5,&DAT_180ae995c,0,1);
   } while( true );
   while (lVar6 = lVar12, lVar12 != 5) {
 LAB_1802a6810:

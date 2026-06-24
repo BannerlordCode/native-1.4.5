@@ -3191,7 +3191,7 @@
   },
   {
     "from": "FUN_1800654c0",
-    "to": "worker_thread_run_loop",
+    "to": "worker_thread_run_loop_1800654c0",
     "confidence": "high"
   },
   {
@@ -8376,7 +8376,7 @@
   },
   {
     "from": "FUN_1801136f0",
-    "to": "hashmap_find_or_insert",
+    "to": "hashmap_find_or_insert_1801136f0",
     "confidence": "high"
   },
   {
@@ -8811,12 +8811,12 @@
   },
   {
     "from": "FUN_18011be80",
-    "to": "physx_error_callback_destroy",
+    "to": "physx_error_callback_destroy_18011be80",
     "confidence": "high"
   },
   {
     "from": "FUN_18011bec0",
-    "to": "physx_deletion_listener_destroy",
+    "to": "physx_deletion_listener_destroy_18011bec0",
     "confidence": "high"
   },
   {
@@ -10361,7 +10361,7 @@
   },
   {
     "from": "FUN_180159490",
-    "to": "imgui_dock_node_init",
+    "to": "imgui_dock_node_init_180159490",
     "confidence": "high"
   },
   {
@@ -10586,7 +10586,7 @@
   },
   {
     "from": "FUN_180160cb0",
-    "to": "vector_clear",
+    "to": "vector_clear_180160cb0",
     "confidence": "medium"
   },
   {
@@ -11646,7 +11646,7 @@
   },
   {
     "from": "FUN_180195c20",
-    "to": "focus_window",
+    "to": "focus_window_180195c20",
     "confidence": "high"
   },
   {
@@ -11746,7 +11746,7 @@
   },
   {
     "from": "FUN_1801a4520",
-    "to": "string_map_insert",
+    "to": "string_map_insert_1801a4520",
     "confidence": "high"
   },
   {
@@ -16601,7 +16601,7 @@
   },
   {
     "from": "FUN_1802e0f30",
-    "to": "gpu_device_lock_buffer",
+    "to": "gpu_device_lock_buffer_1802e0f30",
     "confidence": "high"
   },
   {
@@ -21636,7 +21636,7 @@
   },
   {
     "from": "FUN_180880e10",
-    "to": "parameter",
+    "to": "parameter_180880e10",
     "confidence": "medium"
   },
   {
@@ -22921,7 +22921,7 @@
   },
   {
     "from": "FUN_1801dc070",
-    "to": "scene_create_barrier_entity",
+    "to": "scene_create_barrier_entity_1801dc070",
     "confidence": "high"
   },
   {
@@ -24211,7 +24211,7 @@
   },
   {
     "from": "FUN_18084d2f0",
-    "to": "fmod_pluginfactory_create",
+    "to": "fmod_pluginfactory_create_18084d2f0",
     "confidence": "medium"
   },
   {
@@ -24541,7 +24541,7 @@
   },
   {
     "from": "FUN_180866460",
-    "to": "fmod_systemi_set_driver",
+    "to": "fmod_systemi_set_driver_180866460",
     "confidence": "medium"
   },
   {
@@ -25241,7 +25241,7 @@
   },
   {
     "from": "FUN_180946ee0",
-    "to": "fmod_guid_to_string",
+    "to": "fmod_guid_to_string_180946ee0",
     "confidence": "high"
   },
   {
@@ -25601,7 +25601,7 @@
   },
   {
     "from": "FUN_18096ac60",
-    "to": "fmod_repository_find",
+    "to": "fmod_repository_find_18096ac60",
     "confidence": "medium"
   },
   {
@@ -25806,12 +25806,12 @@
   },
   {
     "from": "FUN_180985d60",
-    "to": "fmod_memory_op_1",
+    "to": "fmod_memory_op_1_180985d60",
     "confidence": "medium"
   },
   {
     "from": "FUN_1809867f0",
-    "to": "fmod_memory_op_2",
+    "to": "fmod_memory_op_2_1809867f0",
     "confidence": "medium"
   },
   {
@@ -25821,7 +25821,7 @@
   },
   {
     "from": "FUN_180988270",
-    "to": "fmod_memory_op_3",
+    "to": "fmod_memory_op_3_180988270",
     "confidence": "medium"
   },
   {
@@ -25856,22 +25856,22 @@
   },
   {
     "from": "FUN_180989970",
-    "to": "fmod_memory_op_4",
+    "to": "fmod_memory_op_4_180989970",
     "confidence": "medium"
   },
   {
     "from": "FUN_180989b10",
-    "to": "fmod_memory_op_5",
+    "to": "fmod_memory_op_5_180989b10",
     "confidence": "medium"
   },
   {
     "from": "FUN_180989c90",
-    "to": "fmod_memory_op_6",
+    "to": "fmod_memory_op_6_180989c90",
     "confidence": "medium"
   },
   {
     "from": "FUN_180989e40",
-    "to": "fmod_memory_op_7",
+    "to": "fmod_memory_op_7_180989e40",
     "confidence": "medium"
   },
   {
@@ -25916,7 +25916,7 @@
   },
   {
     "from": "FUN_18098f210",
-    "to": "fmod_memory_op_8",
+    "to": "fmod_memory_op_8_18098f210",
     "confidence": "medium"
   },
   {
@@ -25981,7 +25981,7 @@
   },
   {
     "from": "FUN_1809922f0",
-    "to": "fmod_memory_op_9",
+    "to": "fmod_memory_op_9_1809922f0",
     "confidence": "medium"
   },
   {
@@ -26216,7 +26216,7 @@
   },
   {
     "from": "FUN_1809a4d10",
-    "to": "fmod_repository_add",
+    "to": "fmod_repository_add_1809a4d10",
     "confidence": "medium"
   },
   {
@@ -26271,7 +26271,7 @@
   },
   {
     "from": "FUN_1809a74d0",
-    "to": "fmod_list_clear",
+    "to": "fmod_list_clear_1809a74d0",
     "confidence": "medium"
   },
   {

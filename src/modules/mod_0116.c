@@ -4305,7 +4305,7 @@ void FUN_1809c47a0(undefined4 *param_1,longlong param_2,undefined1 param_3)
                         *(undefined4 *)(*(longlong *)(param_2 + 0x90) + 0x774));
   *(undefined8 *)(param_1 + 2) = uVar1;
   *(longlong *)(param_1 + 10) = param_2;
-  fmod_memory_op_1(param_1 + 4,0);
+  fmod_memory_op_1_180985d60(param_1 + 4,0);
   return;
 }
 
@@ -4497,7 +4497,7 @@ undefined8 FUN_1809c4810(longlong *param_1,longlong param_2,int param_3,undefine
           lVar15 = (**(code **)(**(longlong **)(*param_1 + 800) + 0x268))
                              (*(longlong **)(*param_1 + 800),lVar14,1);
           if (lVar15 == 0) {
-            fmod_guid_to_string(lVar14,local_88);
+            fmod_guid_to_string_180946ee0(lVar14,local_88);
           }
           else {
             iVar10 = *(int *)((longlong)param_1 + 0x44);
@@ -4575,7 +4575,7 @@ undefined8 FUN_1809c4af0(longlong param_1,longlong param_2,undefined1 *param_3)
   plVar9 = *(longlong **)(*(longlong *)(param_1 + 0x28) + 800);
   lVar3 = (**(code **)(*plVar9 + 0x328))(plVar9,param_2 + 0x50,1);
   if (lVar3 == 0) {
-    fmod_guid_to_string(param_2 + 0x50,local_68);
+    fmod_guid_to_string_180946ee0(param_2 + 0x50,local_68);
   }
   plVar9 = (longlong *)0x0;
   if (((((*(int *)(param_2 + 0x40) != 0) || (*(int *)(param_2 + 0x44) != 0)) ||
@@ -4583,7 +4583,7 @@ undefined8 FUN_1809c4af0(longlong param_1,longlong param_2,undefined1 *param_3)
      (plVar4 = *(longlong **)(*(longlong *)(param_1 + 0x28) + 800),
      plVar4 = (longlong *)(**(code **)(*plVar4 + 0x338))(plVar4,param_2 + 0x40,1),
      plVar4 == (longlong *)0x0)) {
-    fmod_guid_to_string(param_2 + 0x40,local_68);
+    fmod_guid_to_string_180946ee0(param_2 + 0x40,local_68);
   }
   if ((lVar3 != 0) && (plVar4 != (longlong *)0x0)) {
     if (*(int *)(lVar3 + 200) != -1) {
@@ -10817,7 +10817,7 @@ undefined8 FUN_1809ccc20(longlong param_1,undefined8 *param_2,longlong *param_3)
   else {
     lVar2 = (**(code **)(*(longlong *)*param_2 + 0x2a8))((longlong *)*param_2,lVar1 + 0x10,1);
     if (lVar2 == 0) {
-      fmod_guid_to_string(lVar1 + 0x10,local_48);
+      fmod_guid_to_string_180946ee0(lVar1 + 0x10,local_48);
     }
     *(longlong *)(param_1 + 8) = lVar2;
     *param_3 = param_1;

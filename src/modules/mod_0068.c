@@ -38,7 +38,7 @@ find_valid_position(longlong param_1,undefined8 param_2,undefined8 *param_3,floa
   param_3[4] = 0;
   param_3[5] = 0;
   do {
-    FUN_1801d2d40(param_2,param_4,0,param_3,(uint)param_5 << 6 | 0x2051b189,param_6);
+    scene_get_height_at_position(param_2,param_4,0,param_3,(uint)param_5 << 6 | 0x2051b189,param_6);
     if (*(char *)((longlong)param_3 + 0x34) == '\0') {
       fVar1 = *(float *)(param_1 + 0x10);
       fVar2 = *(float *)(param_1 + 0x14);
@@ -4647,7 +4647,7 @@ void FUN_18067a770(longlong param_1,longlong param_2,undefined8 *param_3,uint *p
       *(undefined8 *)(param_1 + 0xc) = uVar2;
       *(undefined8 *)(param_1 + 0x14) = uVar3;
     }
-    FUN_1801d2d40(*(undefined8 *)(param_2 + 0x18),param_1 + 0xc,0,param_1 + 0xa0,0x2051b189,
+    scene_get_height_at_position(*(undefined8 *)(param_2 + 0x18),param_1 + 0xc,0,param_1 + 0xa0,0x2051b189,
                   (byte)((uint)*(undefined4 *)(param_6 + 0x24) >> 8) & 1,param_4,uVar14);
     if (*(char *)(param_1 + 0xd4) != '\0') break;
     uVar10 = *param_5 << 0xd ^ *param_5;
@@ -4953,7 +4953,7 @@ void FUN_18067ae90(float *param_1)
       fStack_c0 = fVar7 * 0.0 * fVar8 + param_1[2];
       local_98 = 0;
       uStack_90 = 0;
-      FUN_1801d2d40(*(undefined8 *)(param_1 + 8),&local_c8);
+      scene_get_height_at_position(*(undefined8 *)(param_1 + 8),&local_c8);
       if (local_88 < fVar10) {
         *(undefined2 *)(param_1 + 10) = 0x101;
         return;
@@ -7708,7 +7708,7 @@ LAB_18067e9b9:
         lVar31 = (**(code **)(*plVar4 + 0x148))(plVar4,1);
         pcVar23 = "Please set hit_bone_index for %s";
         if (lVar21 == 0) {
-          pcVar23 = "Please set combat parameter with hit_bone_index for %s";
+          pcVar23 = "Please set combat parameter_180880e10 with hit_bone_index for %s";
         }
         puVar28 = &DAT_180a6d643;
         if (*(undefined1 **)(lVar31 + 0x18) != (undefined1 *)0x0) {

@@ -1,13 +1,15 @@
-/* Module 105: address range 0x1808fe410 .. 0x1808fe410 */
-/* 1 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
-#include "../TaleWorlds.Native.h"
+/* Module 105: SIMD color conversion kernel (8-wide)
+ * Address range 0x1808fe410 .. 0x1808fe410
+ * 1 function. Auto-split from TaleWorlds.Native.c (Ghidra decompilation).
+ */
 
-/* FUN_1808fe410 @ 0x1808fe410 */
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void FUN_1808fe410(float *param_1,int param_2,longlong param_3,int param_4,uint *param_5,
-                  longlong *param_6,int param_7)
+// SIMD color conversion: converts 8-bit pixel data to float,
+// via param_4 = 1 (interleaved) vs param_4 = 0 (packed) layout selection.
+// Processes char data from param_3 with float scale factors
+// Writes 4-channel float output to param_2
+//
+void color_transform_simd_8x4(float *param_1,int param_2,longlong param_3,int param_4,uint *param_5,
+                   longlong *param_6,int param_7)
 
 {
   float fVar1;

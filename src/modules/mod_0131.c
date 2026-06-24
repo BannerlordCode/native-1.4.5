@@ -1,123 +1,184 @@
-/* Module 131: address range 0x1809f14c0 .. 0x1809f2ff0 */
-/* 250 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
+/*
+ * Module: mod_0131
+ * Purpose: C++ exception unwinding helper funclets (MSVC __CxxFrameHandler
+ *          unwind helpers) that destroy individual stack-local objects during
+ *          stack unwinding. Each function is a small thunk that invokes a
+ *          specific destructor, lock-release, or cleanup on a stack offset.
+ *
+ * Context: Part of TaleWorlds.Native.dll reverse-engineered via Ghidra 12.1.2.
+ *          These are compiler-generated funclets referenced by pdata/xdata
+ *          exception handling tables, not called directly from C code. The
+ *          two param_1/param_2 arguments are the MSVC unwind helper signature
+ *          (frame context + object pointer).
+ *
+ * Naming convention: unwind_<action>_<offset>
+ *   str_vtable  - string_base_set_vtable     cfg_p80/p40 - config_field_destructor
+ *   smptr3      - smart_ptr_triple_destroy   arrdel     - array_delete_all_thunk
+ *   rcrel       - refcounted_release         arrfree    - array_delete_all_and_free
+ *   vstr        - varstring_destroy          engfree    - engine_allocator_free
+ *   rglstr      - rgl_string_base_dtor       cfgdel     - config_field_invoke_deleter[_b]
+ *   px_wlock    - physx_write_lock_release   vecdtor    - vector_element_dtor
+ *   px_rlock    - physx_read_lock_release    ehvec      - _eh_vector_destructor_iterator_
+ *   pxdisp_vt   - physx_cpu_dispatcher_set_vtable  vidvt - video_player_set_vtable
+ *   ifstream    - basic_ifstream_destructor  bios     - std::basic_ios::~basic_ios
+ *   bistream    - std::basic_istream::~basic_istream filebuf - basic_filebuf_destructor
+ *   vecrel      - vector_release_pointers    resobj   - resource_obj_destruct
+ *   free        - free_if_nonnull            freeopt  - free_optional_ptr
+ *   poolrel     - pool_release_all_entries    relmbuf  - release_member_buffer
+ *   funXXXXXXXX - unnamed function at that address
+ *   d<NN>       - deref param_2+0xNN first   off<HH>  - direct offset 0xHH on param_2
+ *   cond<BIT>   - conditional on flag bit    c<BIT>   - conditional on flag bit at offset
+ */
 #include "../TaleWorlds.Native.h"
 
-/* Unwind@1809f14c0 @ 0x1809f14c0 */
+/* unwind_str_vtable_off2b0: set string base vtable at param_2+0x2b0 during unwinding.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: string_base_set_vtable */
 
-void Unwind_1809f14c0(undefined8 param_1,longlong param_2)
+void unwind_str_vtable_off2b0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(param_2 + 0x2b0);
+  string_base_set_vtable(param_2 + 0x2b0);
   return;
 }
 
 
 
 
-/* Unwind@1809f14d0 @ 0x1809f14d0 */
+/* unwind_str_vtable_off2e8: set string base vtable at param_2+0x2e8 during unwinding.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: string_base_set_vtable */
 
-void Unwind_1809f14d0(undefined8 param_1,longlong param_2)
+void unwind_str_vtable_off2e8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048430(param_2 + 0x2e8);
+  string_base_set_vtable(param_2 + 0x2e8);
   return;
 }
 
 
 
 
-/* Unwind@1809f14e0 @ 0x1809f14e0 */
+/* unwind_smptr3_off80: destroy smart_ptr_triple at param_2+0x80 during unwinding.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: smart_ptr_triple_destroy */
 
-void Unwind_1809f14e0(undefined8 param_1,longlong param_2)
+void unwind_smptr3_off80(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004dcc0(param_2 + 0x80);
+  smart_ptr_triple_destroy(param_2 + 0x80);
   return;
 }
 
 
 
 
-/* Unwind@1809f14f0 @ 0x1809f14f0 */
+/* unwind_rcrel_deref78_off20: release refcounted obj at *(param_2+0x78)+0x20.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: refcounted_release */
 
-void Unwind_1809f14f0(undefined8 param_1,longlong param_2)
+void unwind_rcrel_deref78_off20(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x78) + 0x20);
+  refcounted_release(*(longlong *)(param_2 + 0x78) + 0x20);
   return;
 }
 
 
 
 
-/* Unwind@1809f1500 @ 0x1809f1500 */
+/* unwind_rcrel_deref78_off28: release refcounted obj at *(param_2+0x78)+0x28.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: refcounted_release */
 
-void Unwind_1809f1500(undefined8 param_1,longlong param_2)
+void unwind_rcrel_deref78_off28(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x78) + 0x28);
+  refcounted_release(*(longlong *)(param_2 + 0x78) + 0x28);
   return;
 }
 
 
 
 
-/* Unwind@1809f1510 @ 0x1809f1510 */
+/* unwind_rcrel_deref78_off30: release refcounted obj at *(param_2+0x78)+0x30.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: refcounted_release */
 
-void Unwind_1809f1510(undefined8 param_1,longlong param_2)
+void unwind_rcrel_deref78_off30(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x78) + 0x30);
+  refcounted_release(*(longlong *)(param_2 + 0x78) + 0x30);
   return;
 }
 
 
 
 
-/* Unwind@1809f1520 @ 0x1809f1520 */
+/* unwind_rcrel_offa8: release refcounted obj at param_2+0xa8 during unwinding.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: refcounted_release */
 
-void Unwind_1809f1520(undefined8 param_1,longlong param_2)
+void unwind_rcrel_offa8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0xa8);
+  refcounted_release(param_2 + 0xa8);
   return;
 }
 
 
 
 
-/* Unwind@1809f1530 @ 0x1809f1530 */
+/* unwind_rcrel_offb0: release refcounted obj at param_2+0xb0 during unwinding.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: refcounted_release */
 
-void Unwind_1809f1530(undefined8 param_1,longlong param_2)
+void unwind_rcrel_offb0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0xb0);
+  refcounted_release(param_2 + 0xb0);
   return;
 }
 
 
 
 
-/* Unwind@1809f1540 @ 0x1809f1540 */
+/* unwind_vstr_off78: destroy varstring at param_2+0x78 during unwinding.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: varstring_destroy */
 
-void Unwind_1809f1540(undefined8 param_1,longlong param_2)
+void unwind_vstr_off78(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004c3e0(param_2 + 0x78);
+  varstring_destroy(param_2 + 0x78);
   return;
 }
 
 
 
 
-/* Unwind@1809f1550 @ 0x1809f1550 */
+/* unwind_rglstr_cond1_off40: conditionally destroy rgl_string_base at param_2+0x40.
+ *
+ * Checks bit 0 of flag word at param_2+0x20; if set, clears it and calls
+ * rgl_string_base_dtor on the string at param_2+0x40.
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: rgl_string_base_dtor */
 
-void Unwind_1809f1550(undefined8 param_1,longlong param_2)
+void unwind_rglstr_cond1_off40(undefined8 param_1,longlong param_2)
 
 {
   if ((*(uint *)(param_2 + 0x20) & 1) != 0) {
     *(uint *)(param_2 + 0x20) = *(uint *)(param_2 + 0x20) & 0xfffffffe;
-    FUN_180046510(*(undefined8 *)(param_2 + 0x40));
+    rgl_string_base_dtor(*(undefined8 *)(param_2 + 0x40));
   }
   return;
 }
@@ -125,9 +186,14 @@ void Unwind_1809f1550(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809f1580 @ 0x1809f1580 */
+/* unwind_fun722f20_cond1_off170: conditionally call FUN_180722f20 on param_2+0x170.
+ *
+ * Checks bit 0 of flag word at param_2+0x50; if set, clears it and calls
+ * FUN_180722f20 on *(param_2+0x170).
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: FUN_180722f20 */
 
-void Unwind_1809f1580(undefined8 param_1,longlong param_2)
+void unwind_fun722f20_cond1_off170(undefined8 param_1,longlong param_2)
 
 {
   if ((*(uint *)(param_2 + 0x50) & 1) != 0) {
@@ -140,9 +206,12 @@ void Unwind_1809f1580(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809f15b0 @ 0x1809f15b0 */
+/* unwind_fun04e7e0_off108: call FUN_18004e7e0 on param_2+0x108 during unwinding.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: FUN_18004e7e0 */
 
-void Unwind_1809f15b0(undefined8 param_1,longlong param_2)
+void unwind_fun04e7e0_off108(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004e7e0(param_2 + 0x108);
@@ -152,9 +221,12 @@ void Unwind_1809f15b0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809f15c0 @ 0x1809f15c0 */
+/* unwind_fun04e7e0_offe8: call FUN_18004e7e0 on param_2+0xe8 during unwinding.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: FUN_18004e7e0 */
 
-void Unwind_1809f15c0(undefined8 param_1,longlong param_2)
+void unwind_fun04e7e0_offe8(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004e7e0(param_2 + 0xe8);
@@ -164,57 +236,72 @@ void Unwind_1809f15c0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809f15d0 @ 0x1809f15d0 */
+/* unwind_arrdel_free_deref188: delete all and free array at *(param_2+0x188).
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: array_delete_all_and_free */
 
-void Unwind_1809f15d0(undefined8 param_1,longlong param_2)
+void unwind_arrdel_free_deref188(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062070(*(undefined8 *)(param_2 + 0x188));
+  array_delete_all_and_free(*(undefined8 *)(param_2 + 0x188));
   return;
 }
 
 
 
 
-/* Unwind@1809f15e0 @ 0x1809f15e0 */
+/* unwind_engfree_deref188: free engine allocator at *(param_2+0x188).
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: engine_allocator_free */
 
-void Unwind_1809f15e0(undefined8 param_1,longlong param_2)
+void unwind_engfree_deref188(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(*(undefined8 *)(param_2 + 0x188));
+  engine_allocator_free(*(undefined8 *)(param_2 + 0x188));
   return;
 }
 
 
 
 
-/* Unwind@1809f15f0 @ 0x1809f15f0 */
+/* unwind_arrdel_thunk_offe8: array delete-all thunk on param_2+0xe8.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: array_delete_all_thunk */
 
-void Unwind_1809f15f0(undefined8 param_1,longlong param_2)
+void unwind_arrdel_thunk_offe8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062050(param_2 + 0xe8);
+  array_delete_all_thunk(param_2 + 0xe8);
   return;
 }
 
 
 
 
-/* Unwind@1809f1600 @ 0x1809f1600 */
+/* unwind_relmbuf_offb8: release member buffer at param_2+0xb8.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: release_member_buffer */
 
-void Unwind_1809f1600(undefined8 param_1,longlong param_2)
+void unwind_relmbuf_offb8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004e7b0(param_2 + 0xb8);
+  release_member_buffer(param_2 + 0xb8);
   return;
 }
 
 
 
 
-/* Unwind@1809f1610 @ 0x1809f1610 */
+/* unwind_fun04acd0_deref188: call FUN_18004acd0 on *(param_2+0x188).
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: FUN_18004acd0 */
 
-void Unwind_1809f1610(undefined8 param_1,longlong param_2)
+void unwind_fun04acd0_deref188(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004acd0(*(undefined8 *)(param_2 + 0x188));
@@ -224,21 +311,29 @@ void Unwind_1809f1610(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809f1620 @ 0x1809f1620 */
+/* unwind_arrdel_free_derefe0: delete all and free array at *(param_2+0xe0).
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: array_delete_all_and_free */
 
-void Unwind_1809f1620(undefined8 param_1,longlong param_2)
+void unwind_arrdel_free_derefe0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062070(*(undefined8 *)(param_2 + 0xe0));
+  array_delete_all_and_free(*(undefined8 *)(param_2 + 0xe0));
   return;
 }
 
 
 
 
-/* Unwind@1809f1630 @ 0x1809f1630 */
+/* unwind_fun722f20_cond1_off38: conditionally call FUN_180722f20 on *(param_2+0x38).
+ *
+ * Checks bit 0 of flag word at param_2+0x20; if set, clears it and calls
+ * FUN_180722f20 on *(param_2+0x38).
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: FUN_180722f20 */
 
-void Unwind_1809f1630(undefined8 param_1,longlong param_2)
+void unwind_fun722f20_cond1_off38(undefined8 param_1,longlong param_2)
 
 {
   if ((*(uint *)(param_2 + 0x20) & 1) != 0) {
@@ -251,237 +346,297 @@ void Unwind_1809f1630(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809f1660 @ 0x1809f1660 */
+/* unwind_px_wlock_off50: release PhysX write lock at param_2+0x50.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: physx_write_lock_release */
 
-void Unwind_1809f1660(undefined8 param_1,longlong param_2)
+void unwind_px_wlock_off50(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18011cc30(param_2 + 0x50);
+  physx_write_lock_release(param_2 + 0x50);
   return;
 }
 
 
 
 
-/* Unwind@1809f1670 @ 0x1809f1670 */
+/* unwind_px_wlock_off90: release PhysX write lock at param_2+0x90.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: physx_write_lock_release */
 
-void Unwind_1809f1670(undefined8 param_1,longlong param_2)
+void unwind_px_wlock_off90(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18011cc30(param_2 + 0x90);
+  physx_write_lock_release(param_2 + 0x90);
   return;
 }
 
 
 
 
-/* Unwind@1809f1680 @ 0x1809f1680 */
+/* unwind_px_rlock_off60: release PhysX read lock at param_2+0x60.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: physx_read_lock_release */
 
-void Unwind_1809f1680(undefined8 param_1,longlong param_2)
+void unwind_px_rlock_off60(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18011d3c0(param_2 + 0x60);
+  physx_read_lock_release(param_2 + 0x60);
   return;
 }
 
 
 
 
-/* Unwind@1809f1690 @ 0x1809f1690 */
+/* unwind_px_rlock_off48: release PhysX read lock at param_2+0x48.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: physx_read_lock_release */
 
-void Unwind_1809f1690(undefined8 param_1,longlong param_2)
+void unwind_px_rlock_off48(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18011d3c0(param_2 + 0x48);
+  physx_read_lock_release(param_2 + 0x48);
   return;
 }
 
 
 
 
-/* Unwind@1809f16a0 @ 0x1809f16a0 */
+/* unwind_px_rlock_off40: release PhysX read lock at param_2+0x40.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: physx_read_lock_release */
 
-void Unwind_1809f16a0(undefined8 param_1,longlong param_2)
+void unwind_px_rlock_off40(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18011d3c0(param_2 + 0x40);
+  physx_read_lock_release(param_2 + 0x40);
   return;
 }
 
 
 
 
-/* Unwind@1809f16b0 @ 0x1809f16b0 */
+/* unwind_px_rlock_off70: release PhysX read lock at param_2+0x70.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: physx_read_lock_release */
 
-void Unwind_1809f16b0(undefined8 param_1,longlong param_2)
+void unwind_px_rlock_off70(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18011d3c0(param_2 + 0x70);
+  physx_read_lock_release(param_2 + 0x70);
   return;
 }
 
 
 
 
-/* Unwind@1809f16c0 @ 0x1809f16c0 */
+/* unwind_px_rlock_off28: release PhysX read lock at param_2+0x28.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: physx_read_lock_release */
 
-void Unwind_1809f16c0(undefined8 param_1,longlong param_2)
+void unwind_px_rlock_off28(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18011d3c0(param_2 + 0x28);
+  physx_read_lock_release(param_2 + 0x28);
   return;
 }
 
 
 
 
-/* Unwind@1809f16d0 @ 0x1809f16d0 */
+/* unwind_px_wlock_off28: release PhysX write lock at param_2+0x28.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: physx_write_lock_release */
 
-void Unwind_1809f16d0(undefined8 param_1,longlong param_2)
+void unwind_px_wlock_off28(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18011cc30(param_2 + 0x28);
+  physx_write_lock_release(param_2 + 0x28);
   return;
 }
 
 
 
 
-/* Unwind@1809f16e0 @ 0x1809f16e0 */
+/* unwind_px_rlock_offb0: release PhysX read lock at param_2+0xb0.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: physx_read_lock_release */
 
-void Unwind_1809f16e0(undefined8 param_1,longlong param_2)
+void unwind_px_rlock_offb0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18011d3c0(param_2 + 0xb0);
+  physx_read_lock_release(param_2 + 0xb0);
   return;
 }
 
 
 
 
-/* Unwind@1809f16f0 @ 0x1809f16f0 */
+/* unwind_px_rlock_offc0: release PhysX read lock at param_2+0xc0.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: physx_read_lock_release */
 
-void Unwind_1809f16f0(undefined8 param_1,longlong param_2)
+void unwind_px_rlock_offc0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18011d3c0(param_2 + 0xc0);
+  physx_read_lock_release(param_2 + 0xc0);
   return;
 }
 
 
 
 
-/* Unwind@1809f1700 @ 0x1809f1700 */
+/* unwind_px_rlock_offb8: release PhysX read lock at param_2+0xb8.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: physx_read_lock_release */
 
-void Unwind_1809f1700(undefined8 param_1,longlong param_2)
+void unwind_px_rlock_offb8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18011d3c0(param_2 + 0xb8);
+  physx_read_lock_release(param_2 + 0xb8);
   return;
 }
 
 
 
 
-/* Unwind@1809f1710 @ 0x1809f1710 */
+/* unwind_px_rlock_off68: release PhysX read lock at param_2+0x68.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: physx_read_lock_release */
 
-void Unwind_1809f1710(undefined8 param_1,longlong param_2)
+void unwind_px_rlock_off68(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18011d3c0(param_2 + 0x68);
+  physx_read_lock_release(param_2 + 0x68);
   return;
 }
 
 
 
 
-/* Unwind@1809f1720 @ 0x1809f1720 */
+/* unwind_px_rlock_off50: release PhysX read lock at param_2+0x50.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: physx_read_lock_release */
 
-void Unwind_1809f1720(undefined8 param_1,longlong param_2)
+void unwind_px_rlock_off50(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18011d3c0(param_2 + 0x50);
+  physx_read_lock_release(param_2 + 0x50);
   return;
 }
 
 
 
 
-/* Unwind@1809f1730 @ 0x1809f1730 */
+/* unwind_px_rlock_off38: release PhysX read lock at param_2+0x38.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: physx_read_lock_release */
 
-void Unwind_1809f1730(undefined8 param_1,longlong param_2)
+void unwind_px_rlock_off38(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18011d3c0(param_2 + 0x38);
+  physx_read_lock_release(param_2 + 0x38);
   return;
 }
 
 
 
 
-/* Unwind@1809f1740 @ 0x1809f1740 */
+/* unwind_px_wlock_off38: release PhysX write lock at param_2+0x38.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: physx_write_lock_release */
 
-void Unwind_1809f1740(undefined8 param_1,longlong param_2)
+void unwind_px_wlock_off38(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18011cc30(param_2 + 0x38);
+  physx_write_lock_release(param_2 + 0x38);
   return;
 }
 
 
 
 
-/* Unwind@1809f1750 @ 0x1809f1750 */
+/* unwind_px_wlock_off20: release PhysX write lock at param_2+0x20.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: physx_write_lock_release */
 
-void Unwind_1809f1750(undefined8 param_1,longlong param_2)
+void unwind_px_wlock_off20(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18011cc30(param_2 + 0x20);
+  physx_write_lock_release(param_2 + 0x20);
   return;
 }
 
 
 
 
-/* Unwind@1809f1760 @ 0x1809f1760 */
+/* unwind_px_wlock_offe0: release PhysX write lock at param_2+0xe0.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: physx_write_lock_release */
 
-void Unwind_1809f1760(undefined8 param_1,longlong param_2)
+void unwind_px_wlock_offe0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18011cc30(param_2 + 0xe0);
+  physx_write_lock_release(param_2 + 0xe0);
   return;
 }
 
 
 
 
-/* Unwind@1809f1770 @ 0x1809f1770 */
+/* unwind_px_wlock_off128: release PhysX write lock at param_2+0x128.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: physx_write_lock_release */
 
-void Unwind_1809f1770(undefined8 param_1,longlong param_2)
+void unwind_px_wlock_off128(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18011cc30(param_2 + 0x128);
+  physx_write_lock_release(param_2 + 0x128);
   return;
 }
 
 
 
 
-/* Unwind@1809f1780 @ 0x1809f1780 */
+/* unwind_pxdisp_vt_deref38: set PhysX CPU dispatcher vtable on *(param_2+0x38).
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: physx_cpu_dispatcher_set_vtable */
 
-void Unwind_1809f1780(undefined8 param_1,longlong param_2)
+void unwind_pxdisp_vt_deref38(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18011cfe0(*(undefined8 *)(param_2 + 0x38));
+  physx_cpu_dispatcher_set_vtable(*(undefined8 *)(param_2 + 0x38));
   return;
 }
 
 
 
 
-/* Unwind@1809f1790 @ 0x1809f1790 */
+/* unwind_fun242b60_deref38: call FUN_180242b60 on *(param_2+0x38).
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: FUN_180242b60 */
 
-void Unwind_1809f1790(undefined8 param_1,longlong param_2)
+void unwind_fun242b60_deref38(undefined8 param_1,longlong param_2)
 
 {
   FUN_180242b60(*(undefined8 *)(param_2 + 0x38));
@@ -491,81 +646,102 @@ void Unwind_1809f1790(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809f17a0 @ 0x1809f17a0 */
+/* unwind_pxdisp_vt_deref40: set PhysX CPU dispatcher vtable on *(param_2+0x40).
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: physx_cpu_dispatcher_set_vtable */
 
-void Unwind_1809f17a0(undefined8 param_1,longlong param_2)
+void unwind_pxdisp_vt_deref40(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18011cfe0(*(undefined8 *)(param_2 + 0x40));
+  physx_cpu_dispatcher_set_vtable(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
 
 
 
-/* Unwind@1809f17b0 @ 0x1809f17b0 */
+/* unwind_vidvt_deref70: set video player vtable on *(param_2+0x70).
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: video_player_set_vtable */
 
-void Unwind_1809f17b0(undefined8 param_1,longlong param_2)
+void unwind_vidvt_deref70(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18011d520(*(undefined8 *)(param_2 + 0x70));
+  video_player_set_vtable(*(undefined8 *)(param_2 + 0x70));
   return;
 }
 
 
 
 
-/* Unwind@1809f17c0 @ 0x1809f17c0 */
+/* unwind_ifstream_d70_off128: destroy basic_ifstream at *(param_2+0x70)+0x128.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: basic_ifstream_destructor */
 
-void Unwind_1809f17c0(undefined8 param_1,longlong param_2)
+void unwind_ifstream_d70_off128(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18011da00(*(longlong *)(param_2 + 0x70) + 0x128);
+  basic_ifstream_destructor(*(longlong *)(param_2 + 0x70) + 0x128);
   return;
 }
 
 
 
 
-/* Unwind@1809f17e0 @ 0x1809f17e0 */
+/* unwind_rcrel_d70_off238: release refcounted obj at *(param_2+0x70)+0x238.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: refcounted_release */
 
-void Unwind_1809f17e0(undefined8 param_1,longlong param_2)
+void unwind_rcrel_d70_off238(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x70) + 0x238);
+  refcounted_release(*(longlong *)(param_2 + 0x70) + 0x238);
   return;
 }
 
 
 
 
-/* Unwind@1809f1800 @ 0x1809f1800 */
+/* unwind_rcrel_d70_off270: release refcounted obj at *(param_2+0x70)+0x270.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: refcounted_release */
 
-void Unwind_1809f1800(undefined8 param_1,longlong param_2)
+void unwind_rcrel_d70_off270(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x70) + 0x270);
+  refcounted_release(*(longlong *)(param_2 + 0x70) + 0x270);
   return;
 }
 
 
 
 
-/* Unwind@1809f1820 @ 0x1809f1820 */
+/* unwind_rcrel_d70_off278: release refcounted obj at *(param_2+0x70)+0x278.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: refcounted_release */
 
-void Unwind_1809f1820(undefined8 param_1,longlong param_2)
+void unwind_rcrel_d70_off278(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x70) + 0x278);
+  refcounted_release(*(longlong *)(param_2 + 0x70) + 0x278);
   return;
 }
 
 
 
 
-/* Unwind@1809f1840 @ 0x1809f1840 */
+/* unwind_fun04e580_d70_off280: call FUN_18004e580 on *(param_2+0x70)+0x280.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: FUN_18004e580 */
 
-void Unwind_1809f1840(undefined8 param_1,longlong param_2)
+void unwind_fun04e580_d70_off280(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004e580(*(longlong *)(param_2 + 0x70) + 0x280);
@@ -575,45 +751,59 @@ void Unwind_1809f1840(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809f1860 @ 0x1809f1860 */
+/* unwind_rcrel_d70_off2a0: release refcounted obj at *(param_2+0x70)+0x2a0.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: refcounted_release */
 
-void Unwind_1809f1860(undefined8 param_1,longlong param_2)
+void unwind_rcrel_d70_off2a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x70) + 0x2a0);
+  refcounted_release(*(longlong *)(param_2 + 0x70) + 0x2a0);
   return;
 }
 
 
 
 
-/* Unwind@1809f1880 @ 0x1809f1880 */
+/* unwind_free_d70_off358: free if non-null at *(param_2+0x70)+0x358.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: free_if_nonnull */
 
-void Unwind_1809f1880(undefined8 param_1,longlong param_2)
+void unwind_free_d70_off358(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(longlong *)(param_2 + 0x70) + 0x358);
+  free_if_nonnull(*(longlong *)(param_2 + 0x70) + 0x358);
   return;
 }
 
 
 
 
-/* Unwind@1809f18a0 @ 0x1809f18a0 */
+/* unwind_free_d70_off378: free if non-null at *(param_2+0x70)+0x378.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: free_if_nonnull */
 
-void Unwind_1809f18a0(undefined8 param_1,longlong param_2)
+void unwind_free_d70_off378(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(longlong *)(param_2 + 0x70) + 0x378);
+  free_if_nonnull(*(longlong *)(param_2 + 0x70) + 0x378);
   return;
 }
 
 
 
 
-/* Unwind@1809f18c0 @ 0x1809f18c0 */
+/* unwind_bios_cond1_d80_offb0: conditionally destroy basic_ios at *(param_2+0x80)+0xb0.
+ *
+ * Checks bit 0 of flag word at param_2+0x30; if set, clears it and calls
+ * std::basic_ios::~basic_ios on *(param_2+0x80)+0xb0.
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: std::basic_ios<char,std::char_traits<char>_>::~basic_ios */
 
-void Unwind_1809f18c0(undefined8 param_1,longlong param_2)
+void unwind_bios_cond1_d80_offb0(undefined8 param_1,longlong param_2)
 
 {
   if ((*(uint *)(param_2 + 0x30) & 1) != 0) {
@@ -627,9 +817,13 @@ void Unwind_1809f18c0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809f1900 @ 0x1809f1900 */
+/* unwind_bistream_d80_off18: destroy basic_istream at *(param_2+0x80)+0x18.
+ *
+ * WARNING: Could not recover jumptable. Treating indirect jump as call.
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: std::basic_istream<char,std::char_traits<char>_>::~basic_istream */
 
-void Unwind_1809f1900(undefined8 param_1,longlong param_2)
+void unwind_bistream_d80_off18(undefined8 param_1,longlong param_2)
 
 {
                     /* WARNING: Could not recover jumptable at 0x0001809f190b. Too many branches */
@@ -642,33 +836,43 @@ void Unwind_1809f1900(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809f1920 @ 0x1809f1920 */
+/* unwind_filebuf_d80_off10: destroy basic_filebuf at *(param_2+0x80)+0x10.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: basic_filebuf_destructor */
 
-void Unwind_1809f1920(undefined8 param_1,longlong param_2)
+void unwind_filebuf_d80_off10(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800a9f90(*(longlong *)(param_2 + 0x80) + 0x10);
+  basic_filebuf_destructor(*(longlong *)(param_2 + 0x80) + 0x10);
   return;
 }
 
 
 
 
-/* Unwind@1809f1930 @ 0x1809f1930 */
+/* unwind_vecrel_d80: release vector pointers at *(param_2+0x80).
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: vector_release_pointers */
 
-void Unwind_1809f1930(undefined8 param_1,longlong param_2)
+void unwind_vecrel_d80(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005bbb0(*(undefined8 *)(param_2 + 0x80));
+  vector_release_pointers(*(undefined8 *)(param_2 + 0x80));
   return;
 }
 
 
 
 
-/* Unwind@1809f1940 @ 0x1809f1940 */
+/* unwind_bistream_d40_neg98: destroy basic_istream at *(param_2+0x40)-0x98.
+ *
+ * WARNING: Could not recover jumptable. Treating indirect jump as call.
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: std::basic_istream<char,std::char_traits<char>_>::~basic_istream */
 
-void Unwind_1809f1940(undefined8 param_1,longlong param_2)
+void unwind_bistream_d40_neg98(undefined8 param_1,longlong param_2)
 
 {
                     /* WARNING: Could not recover jumptable at 0x0001809f1952. Too many branches */
@@ -682,69 +886,87 @@ void Unwind_1809f1940(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809f1960 @ 0x1809f1960 */
+/* unwind_filebuf_d40_nega0: destroy basic_filebuf at *(param_2+0x40)-0xa0.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: basic_filebuf_destructor */
 
-void Unwind_1809f1960(undefined8 param_1,longlong param_2)
+void unwind_filebuf_d40_nega0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800a9f90(*(longlong *)(param_2 + 0x40) + -0xa0);
+  basic_filebuf_destructor(*(longlong *)(param_2 + 0x40) + -0xa0);
   return;
 }
 
 
 
 
-/* Unwind@1809f1980 @ 0x1809f1980 */
+/* unwind_vidvt_deref40: set video player vtable on *(param_2+0x40).
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: video_player_set_vtable */
 
-void Unwind_1809f1980(undefined8 param_1,longlong param_2)
+void unwind_vidvt_deref40(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18011d520(*(undefined8 *)(param_2 + 0x40));
+  video_player_set_vtable(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
 
 
 
-/* Unwind@1809f1990 @ 0x1809f1990 */
+/* unwind_ifstream_d40_off128: destroy basic_ifstream at *(param_2+0x40)+0x128.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: basic_ifstream_destructor */
 
-void Unwind_1809f1990(undefined8 param_1,longlong param_2)
+void unwind_ifstream_d40_off128(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18011da00(*(longlong *)(param_2 + 0x40) + 0x128);
+  basic_ifstream_destructor(*(longlong *)(param_2 + 0x40) + 0x128);
   return;
 }
 
 
 
 
-/* Unwind@1809f19b0 @ 0x1809f19b0 */
+/* unwind_rcrel_d40_off238: release refcounted obj at *(param_2+0x40)+0x238.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: refcounted_release */
 
-void Unwind_1809f19b0(undefined8 param_1,longlong param_2)
+void unwind_rcrel_d40_off238(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x40) + 0x238);
+  refcounted_release(*(longlong *)(param_2 + 0x40) + 0x238);
   return;
 }
 
 
 
 
-/* Unwind@1809f19d0 @ 0x1809f19d0 */
+/* unwind_rcrel_d40_off270: release refcounted obj at *(param_2+0x40)+0x270.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: refcounted_release */
 
-void Unwind_1809f19d0(undefined8 param_1,longlong param_2)
+void unwind_rcrel_d40_off270(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(*(longlong *)(param_2 + 0x40) + 0x270);
+  refcounted_release(*(longlong *)(param_2 + 0x40) + 0x270);
   return;
 }
 
 
 
 
-/* Unwind@1809f19f0 @ 0x1809f19f0 */
+/* unwind_fun04e580_d40_off280: call FUN_18004e580 on *(param_2+0x40)+0x280.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: FUN_18004e580 */
 
-void Unwind_1809f19f0(undefined8 param_1,longlong param_2)
+void unwind_fun04e580_d40_off280(undefined8 param_1,longlong param_2)
 
 {
   FUN_18004e580(*(longlong *)(param_2 + 0x40) + 0x280);
@@ -754,74 +976,94 @@ void Unwind_1809f19f0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809f1a10 @ 0x1809f1a10 */
+/* unwind_free_d40_off358: free if non-null at *(param_2+0x40)+0x358.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: free_if_nonnull */
 
-void Unwind_1809f1a10(undefined8 param_1,longlong param_2)
+void unwind_free_d40_off358(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(longlong *)(param_2 + 0x40) + 0x358);
+  free_if_nonnull(*(longlong *)(param_2 + 0x40) + 0x358);
   return;
 }
 
 
 
 
-/* Unwind@1809f1a30 @ 0x1809f1a30 */
+/* unwind_free_d40_off378: free if non-null at *(param_2+0x40)+0x378.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: free_if_nonnull */
 
-void Unwind_1809f1a30(undefined8 param_1,longlong param_2)
+void unwind_free_d40_off378(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(*(longlong *)(param_2 + 0x40) + 0x378);
+  free_if_nonnull(*(longlong *)(param_2 + 0x40) + 0x378);
   return;
 }
 
 
 
 
-/* Unwind@1809f1a50 @ 0x1809f1a50 */
+/* unwind_resobj_off50: destruct resource object at param_2+0x50.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: resource_obj_destruct */
 
-void Unwind_1809f1a50(undefined8 param_1,longlong param_2)
+void unwind_resobj_off50(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800a8fa0(param_2 + 0x50);
+  resource_obj_destruct(param_2 + 0x50);
   return;
 }
 
 
 
 
-/* Unwind@1809f1a60 @ 0x1809f1a60 */
+/* unwind_rcrel_off78: release refcounted obj at param_2+0x78.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: refcounted_release */
 
-void Unwind_1809f1a60(undefined8 param_1,longlong param_2)
+void unwind_rcrel_off78(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180047830(param_2 + 0x78);
+  refcounted_release(param_2 + 0x78);
   return;
 }
 
 
 
 
-/* Unwind@1809f1a70 @ 0x1809f1a70 */
+/* unwind_dtorfreebuf_off50: destruct free buffer at param_2+0x50.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: destruct_free_buffer */
 
-void Unwind_1809f1a70(undefined8 param_1,longlong param_2)
+void unwind_dtorfreebuf_off50(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18007f240(param_2 + 0x50);
+  destruct_free_buffer(param_2 + 0x50);
   return;
 }
 
 
 
 
-/* Unwind@1809f1a80 @ 0x1809f1a80 */
+/* unwind_rcrel_cond1_off38: conditionally release refcounted obj at param_2+0x38.
+ *
+ * Checks bit 0 of flag word at param_2+0x20; if set, clears it and calls
+ * refcounted_release on param_2+0x38.
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: refcounted_release */
 
-void Unwind_1809f1a80(undefined8 param_1,longlong param_2)
+void unwind_rcrel_cond1_off38(undefined8 param_1,longlong param_2)
 
 {
   if ((*(uint *)(param_2 + 0x20) & 1) != 0) {
     *(uint *)(param_2 + 0x20) = *(uint *)(param_2 + 0x20) & 0xfffffffe;
-    FUN_180047830(param_2 + 0x38);
+    refcounted_release(param_2 + 0x38);
   }
   return;
 }
@@ -829,14 +1071,19 @@ void Unwind_1809f1a80(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809f1ab0 @ 0x1809f1ab0 */
+/* unwind_rcrel_cond2_off38: conditionally release refcounted obj at param_2+0x38.
+ *
+ * Checks bit 1 of flag word at param_2+0x20; if set, clears it and calls
+ * refcounted_release on param_2+0x38.
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: refcounted_release */
 
-void Unwind_1809f1ab0(undefined8 param_1,longlong param_2)
+void unwind_rcrel_cond2_off38(undefined8 param_1,longlong param_2)
 
 {
   if ((*(uint *)(param_2 + 0x20) & 2) != 0) {
     *(uint *)(param_2 + 0x20) = *(uint *)(param_2 + 0x20) & 0xfffffffd;
-    FUN_180047830(param_2 + 0x38);
+    refcounted_release(param_2 + 0x38);
   }
   return;
 }
@@ -844,1761 +1091,1916 @@ void Unwind_1809f1ab0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809f1ae0 @ 0x1809f1ae0 */
+/* unwind_free_off78: free if non-null at param_2+0x78.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: free_if_nonnull */
 
-void Unwind_1809f1ae0(undefined8 param_1,longlong param_2)
+void unwind_free_off78(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(param_2 + 0x78);
+  free_if_nonnull(param_2 + 0x78);
   return;
 }
 
 
 
 
-/* Unwind@1809f1af0 @ 0x1809f1af0 */
+/* unwind_poolrel_d40: release all pool entries at *(param_2+0x40).
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: pool_release_all_entries */
 
-void Unwind_1809f1af0(undefined8 param_1,longlong param_2)
+void unwind_poolrel_d40(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18011fe10(*(undefined8 *)(param_2 + 0x40));
+  pool_release_all_entries(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
 
 
 
-/* Unwind@1809f1b00 @ 0x1809f1b00 */
+/* unwind_freeopt_off28: free optional pointer at param_2+0x28.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: free_optional_ptr */
 
-void Unwind_1809f1b00(undefined8 param_1,longlong param_2)
+void unwind_freeopt_off28(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800b8980(param_2 + 0x28);
+  free_optional_ptr(param_2 + 0x28);
   return;
 }
 
 
 
 
-/* Unwind@1809f1b10 @ 0x1809f1b10 */
+/* unwind_free_off30: free if non-null at param_2+0x30.
+ *
+ * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
+ * Calls: free_if_nonnull */
 
-void Unwind_1809f1b10(undefined8 param_1,longlong param_2)
+void unwind_free_off30(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180048600(param_2 + 0x30);
+  free_if_nonnull(param_2 + 0x30);
   return;
 }
 
 
 
 
-/* Unwind@1809f1b20 @ 0x1809f1b20 */
+/* unwind_cfg_p80_off930: destroy config field at *(param_2+0x80)+0x930.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1b20(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off930(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x930);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x930);
   return;
 }
 
 
 
 
-/* Unwind@1809f1b40 @ 0x1809f1b40 */
+/* unwind_cfg_p80_off9a0: destroy config field at *(param_2+0x80)+0x9a0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1b40(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off9a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x9a0);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x9a0);
   return;
 }
 
 
 
 
-/* Unwind@1809f1b60 @ 0x1809f1b60 */
+/* unwind_cfg_p80_offa10: destroy config field at *(param_2+0x80)+0xa10.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1b60(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_offa10(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0xa10);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0xa10);
   return;
 }
 
 
 
 
-/* Unwind@1809f1b80 @ 0x1809f1b80 */
+/* unwind_cfg_p80_offa80: destroy config field at *(param_2+0x80)+0xa80.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1b80(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_offa80(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0xa80);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0xa80);
   return;
 }
 
 
 
 
-/* Unwind@1809f1ba0 @ 0x1809f1ba0 */
+/* unwind_cfg_p80_offaf0: destroy config field at *(param_2+0x80)+0xaf0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1ba0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_offaf0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0xaf0);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0xaf0);
   return;
 }
 
 
 
 
-/* Unwind@1809f1bc0 @ 0x1809f1bc0 */
+/* unwind_cfg_p80_offb60: destroy config field at *(param_2+0x80)+0xb60.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1bc0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_offb60(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0xb60);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0xb60);
   return;
 }
 
 
 
 
-/* Unwind@1809f1be0 @ 0x1809f1be0 */
+/* unwind_cfg_p80_offbd0: destroy config field at *(param_2+0x80)+0xbd0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1be0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_offbd0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0xbd0);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0xbd0);
   return;
 }
 
 
 
 
-/* Unwind@1809f1c00 @ 0x1809f1c00 */
+/* unwind_cfg_p80_offc40: destroy config field at *(param_2+0x80)+0xc40.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1c00(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_offc40(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0xc40);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0xc40);
   return;
 }
 
 
 
 
-/* Unwind@1809f1c20 @ 0x1809f1c20 */
+/* unwind_cfg_p80_offcb0: destroy config field at *(param_2+0x80)+0xcb0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1c20(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_offcb0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0xcb0);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0xcb0);
   return;
 }
 
 
 
 
-/* Unwind@1809f1c40 @ 0x1809f1c40 */
+/* unwind_cfg_p80_offd20: destroy config field at *(param_2+0x80)+0xd20.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1c40(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_offd20(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0xd20);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0xd20);
   return;
 }
 
 
 
 
-/* Unwind@1809f1c60 @ 0x1809f1c60 */
+/* unwind_cfg_p80_offd90: destroy config field at *(param_2+0x80)+0xd90.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1c60(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_offd90(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0xd90);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0xd90);
   return;
 }
 
 
 
 
-/* Unwind@1809f1c80 @ 0x1809f1c80 */
+/* unwind_cfg_p80_offe00: destroy config field at *(param_2+0x80)+0xe00.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1c80(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_offe00(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0xe00);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0xe00);
   return;
 }
 
 
 
 
-/* Unwind@1809f1ca0 @ 0x1809f1ca0 */
+/* unwind_cfg_p80_offe70: destroy config field at *(param_2+0x80)+0xe70.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1ca0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_offe70(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0xe70);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0xe70);
   return;
 }
 
 
 
 
-/* Unwind@1809f1cc0 @ 0x1809f1cc0 */
+/* unwind_cfg_p80_offee0: destroy config field at *(param_2+0x80)+0xee0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1cc0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_offee0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0xee0);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0xee0);
   return;
 }
 
 
 
 
-/* Unwind@1809f1ce0 @ 0x1809f1ce0 */
+/* unwind_cfg_p80_offf50: destroy config field at *(param_2+0x80)+0xf50.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1ce0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_offf50(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0xf50);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0xf50);
   return;
 }
 
 
 
 
-/* Unwind@1809f1d00 @ 0x1809f1d00 */
+/* unwind_cfg_p80_offfc0: destroy config field at *(param_2+0x80)+0xfc0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1d00(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_offfc0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0xfc0);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0xfc0);
   return;
 }
 
 
 
 
-/* Unwind@1809f1d20 @ 0x1809f1d20 */
+/* unwind_cfg_p80_off1030: destroy config field at *(param_2+0x80)+0x1030.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1d20(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off1030(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1030);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1030);
   return;
 }
 
 
 
 
-/* Unwind@1809f1d40 @ 0x1809f1d40 */
+/* unwind_cfg_p80_off10a0: destroy config field at *(param_2+0x80)+0x10a0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1d40(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off10a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x10a0);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x10a0);
   return;
 }
 
 
 
 
-/* Unwind@1809f1d60 @ 0x1809f1d60 */
+/* unwind_cfg_p80_off1110: destroy config field at *(param_2+0x80)+0x1110.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1d60(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off1110(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1110);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1110);
   return;
 }
 
 
 
 
-/* Unwind@1809f1d80 @ 0x1809f1d80 */
+/* unwind_cfg_p80_off1180: destroy config field at *(param_2+0x80)+0x1180.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1d80(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off1180(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1180);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1180);
   return;
 }
 
 
 
 
-/* Unwind@1809f1da0 @ 0x1809f1da0 */
+/* unwind_cfg_p80_off11f0: destroy config field at *(param_2+0x80)+0x11f0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1da0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off11f0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x11f0);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x11f0);
   return;
 }
 
 
 
 
-/* Unwind@1809f1dc0 @ 0x1809f1dc0 */
+/* unwind_cfg_p80_off1260: destroy config field at *(param_2+0x80)+0x1260.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1dc0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off1260(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1260);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1260);
   return;
 }
 
 
 
 
-/* Unwind@1809f1de0 @ 0x1809f1de0 */
+/* unwind_cfg_p80_off12d0: destroy config field at *(param_2+0x80)+0x12d0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1de0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off12d0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x12d0);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x12d0);
   return;
 }
 
 
 
 
-/* Unwind@1809f1e00 @ 0x1809f1e00 */
+/* unwind_cfg_p80_off1340: destroy config field at *(param_2+0x80)+0x1340.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1e00(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off1340(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1340);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1340);
   return;
 }
 
 
 
 
-/* Unwind@1809f1e20 @ 0x1809f1e20 */
+/* unwind_cfg_p80_off13b0: destroy config field at *(param_2+0x80)+0x13b0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1e20(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off13b0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x13b0);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x13b0);
   return;
 }
 
 
 
 
-/* Unwind@1809f1e40 @ 0x1809f1e40 */
+/* unwind_cfg_p80_off1420: destroy config field at *(param_2+0x80)+0x1420.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1e40(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off1420(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1420);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1420);
   return;
 }
 
 
 
 
-/* Unwind@1809f1e60 @ 0x1809f1e60 */
+/* unwind_cfg_p80_off1490: destroy config field at *(param_2+0x80)+0x1490.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1e60(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off1490(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1490);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1490);
   return;
 }
 
 
 
 
-/* Unwind@1809f1e80 @ 0x1809f1e80 */
+/* unwind_cfg_p80_off1500: destroy config field at *(param_2+0x80)+0x1500.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1e80(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off1500(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1500);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1500);
   return;
 }
 
 
 
 
-/* Unwind@1809f1ea0 @ 0x1809f1ea0 */
+/* unwind_cfg_p80_off1570: destroy config field at *(param_2+0x80)+0x1570.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1ea0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off1570(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1570);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1570);
   return;
 }
 
 
 
 
-/* Unwind@1809f1ec0 @ 0x1809f1ec0 */
+/* unwind_cfg_p80_off15e0: destroy config field at *(param_2+0x80)+0x15e0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1ec0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off15e0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x15e0);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x15e0);
   return;
 }
 
 
 
 
-/* Unwind@1809f1ee0 @ 0x1809f1ee0 */
+/* unwind_cfg_p80_off1650: destroy config field at *(param_2+0x80)+0x1650.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1ee0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off1650(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1650);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1650);
   return;
 }
 
 
 
 
-/* Unwind@1809f1f00 @ 0x1809f1f00 */
+/* unwind_cfg_p80_off16c0: destroy config field at *(param_2+0x80)+0x16c0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1f00(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off16c0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x16c0);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x16c0);
   return;
 }
 
 
 
 
-/* Unwind@1809f1f20 @ 0x1809f1f20 */
+/* unwind_cfg_p80_off1730: destroy config field at *(param_2+0x80)+0x1730.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1f20(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off1730(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1730);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1730);
   return;
 }
 
 
 
 
-/* Unwind@1809f1f40 @ 0x1809f1f40 */
+/* unwind_cfg_p80_off17a0: destroy config field at *(param_2+0x80)+0x17a0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1f40(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off17a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x17a0);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x17a0);
   return;
 }
 
 
 
 
-/* Unwind@1809f1f60 @ 0x1809f1f60 */
+/* unwind_cfg_p80_off1810: destroy config field at *(param_2+0x80)+0x1810.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1f60(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off1810(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1810);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1810);
   return;
 }
 
 
 
 
-/* Unwind@1809f1f80 @ 0x1809f1f80 */
+/* unwind_cfg_p80_off1880: destroy config field at *(param_2+0x80)+0x1880.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1f80(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off1880(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1880);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1880);
   return;
 }
 
 
 
 
-/* Unwind@1809f1fa0 @ 0x1809f1fa0 */
+/* unwind_cfg_p80_off18f0: destroy config field at *(param_2+0x80)+0x18f0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1fa0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off18f0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x18f0);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x18f0);
   return;
 }
 
 
 
 
-/* Unwind@1809f1fc0 @ 0x1809f1fc0 */
+/* unwind_cfg_p80_off1960: destroy config field at *(param_2+0x80)+0x1960.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1fc0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off1960(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1960);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1960);
   return;
 }
 
 
 
 
-/* Unwind@1809f1fe0 @ 0x1809f1fe0 */
+/* unwind_cfg_p80_off19d0: destroy config field at *(param_2+0x80)+0x19d0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f1fe0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off19d0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x19d0);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x19d0);
   return;
 }
 
 
 
 
-/* Unwind@1809f2000 @ 0x1809f2000 */
+/* unwind_cfg_p80_off1a40: destroy config field at *(param_2+0x80)+0x1a40.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2000(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off1a40(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1a40);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1a40);
   return;
 }
 
 
 
 
-/* Unwind@1809f2020 @ 0x1809f2020 */
+/* unwind_cfg_p80_off1ab0: destroy config field at *(param_2+0x80)+0x1ab0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2020(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off1ab0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1ab0);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1ab0);
   return;
 }
 
 
 
 
-/* Unwind@1809f2040 @ 0x1809f2040 */
+/* unwind_cfg_p80_off1b20: destroy config field at *(param_2+0x80)+0x1b20.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2040(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off1b20(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1b20);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1b20);
   return;
 }
 
 
 
 
-/* Unwind@1809f2060 @ 0x1809f2060 */
+/* unwind_cfg_p80_off1b90: destroy config field at *(param_2+0x80)+0x1b90.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2060(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off1b90(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1b90);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1b90);
   return;
 }
 
 
 
 
-/* Unwind@1809f2080 @ 0x1809f2080 */
+/* unwind_cfg_p80_off1c00: destroy config field at *(param_2+0x80)+0x1c00.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2080(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off1c00(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1c00);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1c00);
   return;
 }
 
 
 
 
-/* Unwind@1809f20a0 @ 0x1809f20a0 */
+/* unwind_cfg_p80_off1c70: destroy config field at *(param_2+0x80)+0x1c70.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f20a0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off1c70(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1c70);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1c70);
   return;
 }
 
 
 
 
-/* Unwind@1809f20c0 @ 0x1809f20c0 */
+/* unwind_cfg_p80_off1ce0: destroy config field at *(param_2+0x80)+0x1ce0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f20c0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off1ce0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1ce0);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1ce0);
   return;
 }
 
 
 
 
-/* Unwind@1809f20e0 @ 0x1809f20e0 */
+/* unwind_cfg_p80_off1d50: destroy config field at *(param_2+0x80)+0x1d50.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f20e0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off1d50(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1d50);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1d50);
   return;
 }
 
 
 
 
-/* Unwind@1809f2100 @ 0x1809f2100 */
+/* unwind_cfg_p80_off1dc0: destroy config field at *(param_2+0x80)+0x1dc0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2100(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off1dc0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1dc0);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1dc0);
   return;
 }
 
 
 
 
-/* Unwind@1809f2120 @ 0x1809f2120 */
+/* unwind_cfg_p80_off1e30: destroy config field at *(param_2+0x80)+0x1e30.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2120(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off1e30(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1e30);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1e30);
   return;
 }
 
 
 
 
-/* Unwind@1809f2140 @ 0x1809f2140 */
+/* unwind_cfg_p80_off1ea0: destroy config field at *(param_2+0x80)+0x1ea0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2140(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off1ea0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1ea0);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1ea0);
   return;
 }
 
 
 
 
-/* Unwind@1809f2160 @ 0x1809f2160 */
+/* unwind_cfg_p80_off1f10: destroy config field at *(param_2+0x80)+0x1f10.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2160(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off1f10(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1f10);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1f10);
   return;
 }
 
 
 
 
-/* Unwind@1809f2180 @ 0x1809f2180 */
+/* unwind_cfg_p80_off1f80: destroy config field at *(param_2+0x80)+0x1f80.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2180(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off1f80(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1f80);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1f80);
   return;
 }
 
 
 
 
-/* Unwind@1809f21a0 @ 0x1809f21a0 */
+/* unwind_cfg_p80_off1ff0: destroy config field at *(param_2+0x80)+0x1ff0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f21a0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off1ff0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x1ff0);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x1ff0);
   return;
 }
 
 
 
 
-/* Unwind@1809f21c0 @ 0x1809f21c0 */
+/* unwind_cfg_p80_off2060: destroy config field at *(param_2+0x80)+0x2060.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f21c0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off2060(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x2060);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x2060);
   return;
 }
 
 
 
 
-/* Unwind@1809f21e0 @ 0x1809f21e0 */
+/* unwind_cfg_p80_off20d0: destroy config field at *(param_2+0x80)+0x20d0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f21e0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off20d0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x20d0);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x20d0);
   return;
 }
 
 
 
 
-/* Unwind@1809f2200 @ 0x1809f2200 */
+/* unwind_cfg_p80_off2140: destroy config field at *(param_2+0x80)+0x2140.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2200(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off2140(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x2140);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x2140);
   return;
 }
 
 
 
 
-/* Unwind@1809f2220 @ 0x1809f2220 */
+/* unwind_cfg_p80_off21b0: destroy config field at *(param_2+0x80)+0x21b0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2220(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off21b0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x21b0);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x21b0);
   return;
 }
 
 
 
 
-/* Unwind@1809f2240 @ 0x1809f2240 */
+/* unwind_cfg_p80_off2220: destroy config field at *(param_2+0x80)+0x2220.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2240(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off2220(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x2220);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x2220);
   return;
 }
 
 
 
 
-/* Unwind@1809f2260 @ 0x1809f2260 */
+/* unwind_cfg_p80_off2290: destroy config field at *(param_2+0x80)+0x2290.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2260(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off2290(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x2290);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x2290);
   return;
 }
 
 
 
 
-/* Unwind@1809f2280 @ 0x1809f2280 */
+/* unwind_cfg_p80_off2300: destroy config field at *(param_2+0x80)+0x2300.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2280(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off2300(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x2300);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x2300);
   return;
 }
 
 
 
 
-/* Unwind@1809f22a0 @ 0x1809f22a0 */
+/* unwind_cfg_p80_off2370: destroy config field at *(param_2+0x80)+0x2370.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f22a0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off2370(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x2370);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x2370);
   return;
 }
 
 
 
 
-/* Unwind@1809f22c0 @ 0x1809f22c0 */
+/* unwind_cfg_p80_off23e0: destroy config field at *(param_2+0x80)+0x23e0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f22c0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off23e0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x23e0);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x23e0);
   return;
 }
 
 
 
 
-/* Unwind@1809f22e0 @ 0x1809f22e0 */
+/* unwind_cfg_p80_off2450: destroy config field at *(param_2+0x80)+0x2450.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f22e0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off2450(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x2450);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x2450);
   return;
 }
 
 
 
 
-/* Unwind@1809f2300 @ 0x1809f2300 */
+/* unwind_cfg_p80_off24c0: destroy config field at *(param_2+0x80)+0x24c0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2300(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off24c0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x24c0);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x24c0);
   return;
 }
 
 
 
 
-/* Unwind@1809f2320 @ 0x1809f2320 */
+/* unwind_cfg_p80_off2530: destroy config field at *(param_2+0x80)+0x2530.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2320(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off2530(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x2530);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x2530);
   return;
 }
 
 
 
 
-/* Unwind@1809f2340 @ 0x1809f2340 */
+/* unwind_cfg_p80_off25a0: destroy config field at *(param_2+0x80)+0x25a0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2340(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off25a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x25a0);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x25a0);
   return;
 }
 
 
 
 
-/* Unwind@1809f2360 @ 0x1809f2360 */
+/* unwind_cfg_p80_off2610: destroy config field at *(param_2+0x80)+0x2610.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2360(undefined8 param_1,longlong param_2)
+void unwind_cfg_p80_off2610(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x80) + 0x2610);
+  config_field_destructor(*(longlong *)(param_2 + 0x80) + 0x2610);
   return;
 }
 
 
 
 
-/* Unwind@1809f2380 @ 0x1809f2380 */
+/* unwind_arrdel_p80_off2680: array delete-all thunk on *(param_2+0x80)+0x2680.
+ * Calls: array_delete_all_thunk */
 
-void Unwind_1809f2380(undefined8 param_1,longlong param_2)
+void unwind_arrdel_p80_off2680(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062050(*(longlong *)(param_2 + 0x80) + 0x2680);
+  array_delete_all_thunk(*(longlong *)(param_2 + 0x80) + 0x2680);
   return;
 }
 
 
 
 
-/* Unwind@1809f23a0 @ 0x1809f23a0 */
+/* unwind_arrdel_p80_off26a0: array delete-all thunk on *(param_2+0x80)+0x26a0.
+ * Calls: array_delete_all_thunk */
 
-void Unwind_1809f23a0(undefined8 param_1,longlong param_2)
+void unwind_arrdel_p80_off26a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062050(*(longlong *)(param_2 + 0x80) + 0x26a0);
+  array_delete_all_thunk(*(longlong *)(param_2 + 0x80) + 0x26a0);
   return;
 }
 
 
 
 
-/* Unwind@1809f23c0 @ 0x1809f23c0 */
+/* unwind_cfg_p40_off930: destroy config field at *(param_2+0x40)+0x930.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f23c0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off930(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x930);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x930);
   return;
 }
 
 
 
 
-/* Unwind@1809f23e0 @ 0x1809f23e0 */
+/* unwind_cfg_p40_off9a0: destroy config field at *(param_2+0x40)+0x9a0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f23e0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off9a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x9a0);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x9a0);
   return;
 }
 
 
 
 
-/* Unwind@1809f2400 @ 0x1809f2400 */
+/* unwind_cfg_p40_offa10: destroy config field at *(param_2+0x40)+0xa10.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2400(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_offa10(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0xa10);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0xa10);
   return;
 }
 
 
 
 
-/* Unwind@1809f2420 @ 0x1809f2420 */
+/* unwind_cfg_p40_offa80: destroy config field at *(param_2+0x40)+0xa80.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2420(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_offa80(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0xa80);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0xa80);
   return;
 }
 
 
 
 
-/* Unwind@1809f2440 @ 0x1809f2440 */
+/* unwind_cfg_p40_offaf0: destroy config field at *(param_2+0x40)+0xaf0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2440(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_offaf0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0xaf0);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0xaf0);
   return;
 }
 
 
 
 
-/* Unwind@1809f2460 @ 0x1809f2460 */
+/* unwind_cfg_p40_offb60: destroy config field at *(param_2+0x40)+0xb60.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2460(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_offb60(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0xb60);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0xb60);
   return;
 }
 
 
 
 
-/* Unwind@1809f2480 @ 0x1809f2480 */
+/* unwind_cfg_p40_offbd0: destroy config field at *(param_2+0x40)+0xbd0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2480(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_offbd0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0xbd0);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0xbd0);
   return;
 }
 
 
 
 
-/* Unwind@1809f24a0 @ 0x1809f24a0 */
+/* unwind_cfg_p40_offc40: destroy config field at *(param_2+0x40)+0xc40.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f24a0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_offc40(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0xc40);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0xc40);
   return;
 }
 
 
 
 
-/* Unwind@1809f24c0 @ 0x1809f24c0 */
+/* unwind_cfg_p40_offcb0: destroy config field at *(param_2+0x40)+0xcb0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f24c0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_offcb0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0xcb0);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0xcb0);
   return;
 }
 
 
 
 
-/* Unwind@1809f24e0 @ 0x1809f24e0 */
+/* unwind_cfg_p40_offd20: destroy config field at *(param_2+0x40)+0xd20.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f24e0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_offd20(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0xd20);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0xd20);
   return;
 }
 
 
 
 
-/* Unwind@1809f2500 @ 0x1809f2500 */
+/* unwind_cfg_p40_offd90: destroy config field at *(param_2+0x40)+0xd90.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2500(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_offd90(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0xd90);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0xd90);
   return;
 }
 
 
 
 
-/* Unwind@1809f2520 @ 0x1809f2520 */
+/* unwind_cfg_p40_offe00: destroy config field at *(param_2+0x40)+0xe00.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2520(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_offe00(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0xe00);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0xe00);
   return;
 }
 
 
 
 
-/* Unwind@1809f2540 @ 0x1809f2540 */
+/* unwind_cfg_p40_offe70: destroy config field at *(param_2+0x40)+0xe70.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2540(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_offe70(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0xe70);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0xe70);
   return;
 }
 
 
 
 
-/* Unwind@1809f2560 @ 0x1809f2560 */
+/* unwind_cfg_p40_offee0: destroy config field at *(param_2+0x40)+0xee0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2560(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_offee0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0xee0);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0xee0);
   return;
 }
 
 
 
 
-/* Unwind@1809f2580 @ 0x1809f2580 */
+/* unwind_cfg_p40_offf50: destroy config field at *(param_2+0x40)+0xf50.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2580(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_offf50(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0xf50);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0xf50);
   return;
 }
 
 
 
 
-/* Unwind@1809f25a0 @ 0x1809f25a0 */
+/* unwind_cfg_p40_offfc0: destroy config field at *(param_2+0x40)+0xfc0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f25a0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_offfc0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0xfc0);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0xfc0);
   return;
 }
 
 
 
 
-/* Unwind@1809f25c0 @ 0x1809f25c0 */
+/* unwind_cfg_p40_off1030: destroy config field at *(param_2+0x40)+0x1030.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f25c0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off1030(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x1030);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x1030);
   return;
 }
 
 
 
 
-/* Unwind@1809f25e0 @ 0x1809f25e0 */
+/* unwind_cfg_p40_off10a0: destroy config field at *(param_2+0x40)+0x10a0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f25e0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off10a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x10a0);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x10a0);
   return;
 }
 
 
 
 
-/* Unwind@1809f2600 @ 0x1809f2600 */
+/* unwind_cfg_p40_off1110: destroy config field at *(param_2+0x40)+0x1110.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2600(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off1110(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x1110);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x1110);
   return;
 }
 
 
 
 
-/* Unwind@1809f2620 @ 0x1809f2620 */
+/* unwind_cfg_p40_off1180: destroy config field at *(param_2+0x40)+0x1180.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2620(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off1180(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x1180);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x1180);
   return;
 }
 
 
 
 
-/* Unwind@1809f2640 @ 0x1809f2640 */
+/* unwind_cfg_p40_off11f0: destroy config field at *(param_2+0x40)+0x11f0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2640(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off11f0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x11f0);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x11f0);
   return;
 }
 
 
 
 
-/* Unwind@1809f2660 @ 0x1809f2660 */
+/* unwind_cfg_p40_off1260: destroy config field at *(param_2+0x40)+0x1260.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2660(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off1260(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x1260);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x1260);
   return;
 }
 
 
 
 
-/* Unwind@1809f2680 @ 0x1809f2680 */
+/* unwind_cfg_p40_off12d0: destroy config field at *(param_2+0x40)+0x12d0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2680(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off12d0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x12d0);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x12d0);
   return;
 }
 
 
 
 
-/* Unwind@1809f26a0 @ 0x1809f26a0 */
+/* unwind_cfg_p40_off1340: destroy config field at *(param_2+0x40)+0x1340.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f26a0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off1340(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x1340);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x1340);
   return;
 }
 
 
 
 
-/* Unwind@1809f26c0 @ 0x1809f26c0 */
+/* unwind_cfg_p40_off13b0: destroy config field at *(param_2+0x40)+0x13b0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f26c0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off13b0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x13b0);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x13b0);
   return;
 }
 
 
 
 
-/* Unwind@1809f26e0 @ 0x1809f26e0 */
+/* unwind_cfg_p40_off1420: destroy config field at *(param_2+0x40)+0x1420.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f26e0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off1420(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x1420);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x1420);
   return;
 }
 
 
 
 
-/* Unwind@1809f2700 @ 0x1809f2700 */
+/* unwind_cfg_p40_off1490: destroy config field at *(param_2+0x40)+0x1490.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2700(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off1490(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x1490);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x1490);
   return;
 }
 
 
 
 
-/* Unwind@1809f2720 @ 0x1809f2720 */
+/* unwind_cfg_p40_off1500: destroy config field at *(param_2+0x40)+0x1500.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2720(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off1500(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x1500);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x1500);
   return;
 }
 
 
 
 
-/* Unwind@1809f2740 @ 0x1809f2740 */
+/* unwind_cfg_p40_off1570: destroy config field at *(param_2+0x40)+0x1570.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2740(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off1570(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x1570);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x1570);
   return;
 }
 
 
 
 
-/* Unwind@1809f2760 @ 0x1809f2760 */
+/* unwind_cfg_p40_off15e0: destroy config field at *(param_2+0x40)+0x15e0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2760(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off15e0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x15e0);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x15e0);
   return;
 }
 
 
 
 
-/* Unwind@1809f2780 @ 0x1809f2780 */
+/* unwind_cfg_p40_off1650: destroy config field at *(param_2+0x40)+0x1650.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2780(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off1650(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x1650);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x1650);
   return;
 }
 
 
 
 
-/* Unwind@1809f27a0 @ 0x1809f27a0 */
+/* unwind_cfg_p40_off16c0: destroy config field at *(param_2+0x40)+0x16c0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f27a0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off16c0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x16c0);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x16c0);
   return;
 }
 
 
 
 
-/* Unwind@1809f27c0 @ 0x1809f27c0 */
+/* unwind_cfg_p40_off1730: destroy config field at *(param_2+0x40)+0x1730.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f27c0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off1730(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x1730);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x1730);
   return;
 }
 
 
 
 
-/* Unwind@1809f27e0 @ 0x1809f27e0 */
+/* unwind_cfg_p40_off17a0: destroy config field at *(param_2+0x40)+0x17a0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f27e0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off17a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x17a0);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x17a0);
   return;
 }
 
 
 
 
-/* Unwind@1809f2800 @ 0x1809f2800 */
+/* unwind_cfg_p40_off1810: destroy config field at *(param_2+0x40)+0x1810.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2800(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off1810(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x1810);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x1810);
   return;
 }
 
 
 
 
-/* Unwind@1809f2820 @ 0x1809f2820 */
+/* unwind_cfg_p40_off1880: destroy config field at *(param_2+0x40)+0x1880.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2820(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off1880(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x1880);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x1880);
   return;
 }
 
 
 
 
-/* Unwind@1809f2840 @ 0x1809f2840 */
+/* unwind_cfg_p40_off18f0: destroy config field at *(param_2+0x40)+0x18f0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2840(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off18f0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x18f0);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x18f0);
   return;
 }
 
 
 
 
-/* Unwind@1809f2860 @ 0x1809f2860 */
+/* unwind_cfg_p40_off1960: destroy config field at *(param_2+0x40)+0x1960.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2860(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off1960(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x1960);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x1960);
   return;
 }
 
 
 
 
-/* Unwind@1809f2880 @ 0x1809f2880 */
+/* unwind_cfg_p40_off19d0: destroy config field at *(param_2+0x40)+0x19d0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2880(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off19d0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x19d0);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x19d0);
   return;
 }
 
 
 
 
-/* Unwind@1809f28a0 @ 0x1809f28a0 */
+/* unwind_cfg_p40_off1a40: destroy config field at *(param_2+0x40)+0x1a40.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f28a0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off1a40(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x1a40);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x1a40);
   return;
 }
 
 
 
 
-/* Unwind@1809f28c0 @ 0x1809f28c0 */
+/* unwind_cfg_p40_off1ab0: destroy config field at *(param_2+0x40)+0x1ab0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f28c0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off1ab0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x1ab0);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x1ab0);
   return;
 }
 
 
 
 
-/* Unwind@1809f28e0 @ 0x1809f28e0 */
+/* unwind_cfg_p40_off1b20: destroy config field at *(param_2+0x40)+0x1b20.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f28e0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off1b20(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x1b20);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x1b20);
   return;
 }
 
 
 
 
-/* Unwind@1809f2900 @ 0x1809f2900 */
+/* unwind_cfg_p40_off1b90: destroy config field at *(param_2+0x40)+0x1b90.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2900(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off1b90(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x1b90);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x1b90);
   return;
 }
 
 
 
 
-/* Unwind@1809f2920 @ 0x1809f2920 */
+/* unwind_cfg_p40_off1c00: destroy config field at *(param_2+0x40)+0x1c00.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2920(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off1c00(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x1c00);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x1c00);
   return;
 }
 
 
 
 
-/* Unwind@1809f2940 @ 0x1809f2940 */
+/* unwind_cfg_p40_off1c70: destroy config field at *(param_2+0x40)+0x1c70.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2940(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off1c70(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x1c70);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x1c70);
   return;
 }
 
 
 
 
-/* Unwind@1809f2960 @ 0x1809f2960 */
+/* unwind_cfg_p40_off1ce0: destroy config field at *(param_2+0x40)+0x1ce0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2960(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off1ce0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x1ce0);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x1ce0);
   return;
 }
 
 
 
 
-/* Unwind@1809f2980 @ 0x1809f2980 */
+/* unwind_cfg_p40_off1d50: destroy config field at *(param_2+0x40)+0x1d50.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2980(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off1d50(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x1d50);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x1d50);
   return;
 }
 
 
 
 
-/* Unwind@1809f29a0 @ 0x1809f29a0 */
+/* unwind_cfg_p40_off1dc0: destroy config field at *(param_2+0x40)+0x1dc0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f29a0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off1dc0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x1dc0);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x1dc0);
   return;
 }
 
 
 
 
-/* Unwind@1809f29c0 @ 0x1809f29c0 */
+/* unwind_cfg_p40_off1e30: destroy config field at *(param_2+0x40)+0x1e30.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f29c0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off1e30(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x1e30);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x1e30);
   return;
 }
 
 
 
 
-/* Unwind@1809f29e0 @ 0x1809f29e0 */
+/* unwind_cfg_p40_off1ea0: destroy config field at *(param_2+0x40)+0x1ea0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f29e0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off1ea0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x1ea0);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x1ea0);
   return;
 }
 
 
 
 
-/* Unwind@1809f2a00 @ 0x1809f2a00 */
+/* unwind_cfg_p40_off1f10: destroy config field at *(param_2+0x40)+0x1f10.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2a00(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off1f10(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x1f10);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x1f10);
   return;
 }
 
 
 
 
-/* Unwind@1809f2a20 @ 0x1809f2a20 */
+/* unwind_cfg_p40_off1f80: destroy config field at *(param_2+0x40)+0x1f80.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2a20(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off1f80(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x1f80);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x1f80);
   return;
 }
 
 
 
 
-/* Unwind@1809f2a40 @ 0x1809f2a40 */
+/* unwind_cfg_p40_off1ff0: destroy config field at *(param_2+0x40)+0x1ff0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2a40(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off1ff0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x1ff0);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x1ff0);
   return;
 }
 
 
 
 
-/* Unwind@1809f2a60 @ 0x1809f2a60 */
+/* unwind_cfg_p40_off2060: destroy config field at *(param_2+0x40)+0x2060.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2a60(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off2060(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x2060);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x2060);
   return;
 }
 
 
 
 
-/* Unwind@1809f2a80 @ 0x1809f2a80 */
+/* unwind_cfg_p40_off20d0: destroy config field at *(param_2+0x40)+0x20d0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2a80(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off20d0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x20d0);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x20d0);
   return;
 }
 
 
 
 
-/* Unwind@1809f2aa0 @ 0x1809f2aa0 */
+/* unwind_cfg_p40_off2140: destroy config field at *(param_2+0x40)+0x2140.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2aa0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off2140(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x2140);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x2140);
   return;
 }
 
 
 
 
-/* Unwind@1809f2ac0 @ 0x1809f2ac0 */
+/* unwind_cfg_p40_off21b0: destroy config field at *(param_2+0x40)+0x21b0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2ac0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off21b0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x21b0);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x21b0);
   return;
 }
 
 
 
 
-/* Unwind@1809f2ae0 @ 0x1809f2ae0 */
+/* unwind_cfg_p40_off2220: destroy config field at *(param_2+0x40)+0x2220.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2ae0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off2220(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x2220);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x2220);
   return;
 }
 
 
 
 
-/* Unwind@1809f2b00 @ 0x1809f2b00 */
+/* unwind_cfg_p40_off2290: destroy config field at *(param_2+0x40)+0x2290.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2b00(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off2290(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x2290);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x2290);
   return;
 }
 
 
 
 
-/* Unwind@1809f2b20 @ 0x1809f2b20 */
+/* unwind_cfg_p40_off2300: destroy config field at *(param_2+0x40)+0x2300.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2b20(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off2300(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x2300);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x2300);
   return;
 }
 
 
 
 
-/* Unwind@1809f2b40 @ 0x1809f2b40 */
+/* unwind_cfg_p40_off2370: destroy config field at *(param_2+0x40)+0x2370.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2b40(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off2370(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x2370);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x2370);
   return;
 }
 
 
 
 
-/* Unwind@1809f2b60 @ 0x1809f2b60 */
+/* unwind_cfg_p40_off23e0: destroy config field at *(param_2+0x40)+0x23e0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2b60(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off23e0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x23e0);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x23e0);
   return;
 }
 
 
 
 
-/* Unwind@1809f2b80 @ 0x1809f2b80 */
+/* unwind_cfg_p40_off2450: destroy config field at *(param_2+0x40)+0x2450.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2b80(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off2450(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x2450);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x2450);
   return;
 }
 
 
 
 
-/* Unwind@1809f2ba0 @ 0x1809f2ba0 */
+/* unwind_cfg_p40_off24c0: destroy config field at *(param_2+0x40)+0x24c0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2ba0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off24c0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x24c0);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x24c0);
   return;
 }
 
 
 
 
-/* Unwind@1809f2bc0 @ 0x1809f2bc0 */
+/* unwind_cfg_p40_off2530: destroy config field at *(param_2+0x40)+0x2530.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2bc0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off2530(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x2530);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x2530);
   return;
 }
 
 
 
 
-/* Unwind@1809f2be0 @ 0x1809f2be0 */
+/* unwind_cfg_p40_off25a0: destroy config field at *(param_2+0x40)+0x25a0.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2be0(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off25a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x25a0);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x25a0);
   return;
 }
 
 
 
 
-/* Unwind@1809f2c00 @ 0x1809f2c00 */
+/* unwind_cfg_p40_off2610: destroy config field at *(param_2+0x40)+0x2610.
+ * Calls: config_field_destructor */
 
-void Unwind_1809f2c00(undefined8 param_1,longlong param_2)
+void unwind_cfg_p40_off2610(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005ff10(*(longlong *)(param_2 + 0x40) + 0x2610);
+  config_field_destructor(*(longlong *)(param_2 + 0x40) + 0x2610);
   return;
 }
 
 
 
 
-/* Unwind@1809f2c20 @ 0x1809f2c20 */
+/* unwind_arrdel_p40_off2680: array delete-all thunk on *(param_2+0x40)+0x2680.
+ * Calls: array_delete_all_thunk */
 
-void Unwind_1809f2c20(undefined8 param_1,longlong param_2)
+void unwind_arrdel_p40_off2680(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062050(*(longlong *)(param_2 + 0x40) + 0x2680);
+  array_delete_all_thunk(*(longlong *)(param_2 + 0x40) + 0x2680);
   return;
 }
 
 
 
 
-/* Unwind@1809f2c40 @ 0x1809f2c40 */
+/* unwind_arrdel_p40_off26a0: array delete-all thunk on *(param_2+0x40)+0x26a0.
+ * Calls: array_delete_all_thunk */
 
-void Unwind_1809f2c40(undefined8 param_1,longlong param_2)
+void unwind_arrdel_p40_off26a0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062050(*(longlong *)(param_2 + 0x40) + 0x26a0);
+  array_delete_all_thunk(*(longlong *)(param_2 + 0x40) + 0x26a0);
   return;
 }
 
 
 
 
-/* Unwind@1809f2c60 @ 0x1809f2c60 */
+/* unwind_arrdel_off110: array delete-all thunk on param_2+0x110.
+ * Calls: array_delete_all_thunk */
 
-void Unwind_1809f2c60(undefined8 param_1,longlong param_2)
+void unwind_arrdel_off110(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062050(param_2 + 0x110);
+  array_delete_all_thunk(param_2 + 0x110);
   return;
 }
 
 
 
 
-/* Unwind@1809f2c70 @ 0x1809f2c70 */
+/* unwind_arrdel_offf0: array delete-all thunk on param_2+0xf0.
+ * Calls: array_delete_all_thunk */
 
-void Unwind_1809f2c70(undefined8 param_1,longlong param_2)
+void unwind_arrdel_offf0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062050(param_2 + 0xf0);
+  array_delete_all_thunk(param_2 + 0xf0);
   return;
 }
 
 
 
 
-/* Unwind@1809f2c80 @ 0x1809f2c80 */
+/* unwind_arrdel_offd0: array delete-all thunk on param_2+0xd0.
+ * Calls: array_delete_all_thunk */
 
-void Unwind_1809f2c80(undefined8 param_1,longlong param_2)
+void unwind_arrdel_offd0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062050(param_2 + 0xd0);
+  array_delete_all_thunk(param_2 + 0xd0);
   return;
 }
 
 
 
 
-/* Unwind@1809f2c90 @ 0x1809f2c90 */
+/* unwind_arrdel_off130: array delete-all thunk on param_2+0x130.
+ * Calls: array_delete_all_thunk */
 
-void Unwind_1809f2c90(undefined8 param_1,longlong param_2)
+void unwind_arrdel_off130(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062050(param_2 + 0x130);
+  array_delete_all_thunk(param_2 + 0x130);
   return;
 }
 
 
 
 
-/* Unwind@1809f2ca0 @ 0x1809f2ca0 */
+/* unwind_fun049f00_off160: call FUN_180049f00 on param_2+0x160.
+ * Calls: FUN_180049f00 */
 
-void Unwind_1809f2ca0(undefined8 param_1,longlong param_2)
+void unwind_fun049f00_off160(undefined8 param_1,longlong param_2)
 
 {
   FUN_180049f00(param_2 + 0x160);
@@ -2608,110 +3010,122 @@ void Unwind_1809f2ca0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809f2cb0 @ 0x1809f2cb0 */
+/* unwind_arrfree_off110: delete all and free array at param_2+0x110.
+ * Calls: array_delete_all_and_free */
 
-void Unwind_1809f2cb0(undefined8 param_1,longlong param_2)
+void unwind_arrfree_off110(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062070(param_2 + 0x110);
+  array_delete_all_and_free(param_2 + 0x110);
   return;
 }
 
 
 
 
-/* Unwind@1809f2cc0 @ 0x1809f2cc0 */
+/* unwind_engfree_off110: free engine allocator at param_2+0x110.
+ * Calls: engine_allocator_free */
 
-void Unwind_1809f2cc0(undefined8 param_1,longlong param_2)
+void unwind_engfree_off110(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(param_2 + 0x110);
+  engine_allocator_free(param_2 + 0x110);
   return;
 }
 
 
 
 
-/* Unwind@1809f2cd0 @ 0x1809f2cd0 */
+/* unwind_arrfree_offf0: delete all and free array at param_2+0xf0.
+ * Calls: array_delete_all_and_free */
 
-void Unwind_1809f2cd0(undefined8 param_1,longlong param_2)
+void unwind_arrfree_offf0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062070(param_2 + 0xf0);
+  array_delete_all_and_free(param_2 + 0xf0);
   return;
 }
 
 
 
 
-/* Unwind@1809f2ce0 @ 0x1809f2ce0 */
+/* unwind_engfree_offf0: free engine allocator at param_2+0xf0.
+ * Calls: engine_allocator_free */
 
-void Unwind_1809f2ce0(undefined8 param_1,longlong param_2)
+void unwind_engfree_offf0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(param_2 + 0xf0);
+  engine_allocator_free(param_2 + 0xf0);
   return;
 }
 
 
 
 
-/* Unwind@1809f2cf0 @ 0x1809f2cf0 */
+/* unwind_arrfree_offd0: delete all and free array at param_2+0xd0.
+ * Calls: array_delete_all_and_free */
 
-void Unwind_1809f2cf0(undefined8 param_1,longlong param_2)
+void unwind_arrfree_offd0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062070(param_2 + 0xd0);
+  array_delete_all_and_free(param_2 + 0xd0);
   return;
 }
 
 
 
 
-/* Unwind@1809f2d00 @ 0x1809f2d00 */
+/* unwind_engfree_offd0: free engine allocator at param_2+0xd0.
+ * Calls: engine_allocator_free */
 
-void Unwind_1809f2d00(undefined8 param_1,longlong param_2)
+void unwind_engfree_offd0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(param_2 + 0xd0);
+  engine_allocator_free(param_2 + 0xd0);
   return;
 }
 
 
 
 
-/* Unwind@1809f2d10 @ 0x1809f2d10 */
+/* unwind_arrfree_off130: delete all and free array at param_2+0x130.
+ * Calls: array_delete_all_and_free */
 
-void Unwind_1809f2d10(undefined8 param_1,longlong param_2)
+void unwind_arrfree_off130(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180062070(param_2 + 0x130);
+  array_delete_all_and_free(param_2 + 0x130);
   return;
 }
 
 
 
 
-/* Unwind@1809f2d20 @ 0x1809f2d20 */
+/* unwind_engfree_off130: free engine allocator at param_2+0x130.
+ * Calls: engine_allocator_free */
 
-void Unwind_1809f2d20(undefined8 param_1,longlong param_2)
+void unwind_engfree_off130(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18004b180(param_2 + 0x130);
+  engine_allocator_free(param_2 + 0x130);
   return;
 }
 
 
 
 
-/* Unwind@1809f2d30 @ 0x1809f2d30 */
+/* unwind_rglstr_c1_off158: conditionally destroy rgl_string_base at param_2+0x158.
+ *
+ * Checks bit 0 of flag word at param_2+0x2c; if set, clears it and calls
+ * rgl_string_base_dtor on param_2+0x158.
+ * Calls: rgl_string_base_dtor */
 
-void Unwind_1809f2d30(undefined8 param_1,longlong param_2)
+void unwind_rglstr_c1_off158(undefined8 param_1,longlong param_2)
 
 {
   if ((*(uint *)(param_2 + 0x2c) & 1) != 0) {
     *(uint *)(param_2 + 0x2c) = *(uint *)(param_2 + 0x2c) & 0xfffffffe;
-    FUN_180046510(param_2 + 0x158);
+    rgl_string_base_dtor(param_2 + 0x158);
   }
   return;
 }
@@ -2719,14 +3133,18 @@ void Unwind_1809f2d30(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809f2d60 @ 0x1809f2d60 */
+/* unwind_rglstr_c2_off120: conditionally destroy rgl_string_base at param_2+0x120.
+ *
+ * Checks bit 1 of flag word at param_2+0x2c; if set, clears it and calls
+ * rgl_string_base_dtor on param_2+0x120.
+ * Calls: rgl_string_base_dtor */
 
-void Unwind_1809f2d60(undefined8 param_1,longlong param_2)
+void unwind_rglstr_c2_off120(undefined8 param_1,longlong param_2)
 
 {
   if ((*(uint *)(param_2 + 0x2c) & 2) != 0) {
     *(uint *)(param_2 + 0x2c) = *(uint *)(param_2 + 0x2c) & 0xfffffffd;
-    FUN_180046510(param_2 + 0x120);
+    rgl_string_base_dtor(param_2 + 0x120);
   }
   return;
 }
@@ -2734,14 +3152,18 @@ void Unwind_1809f2d60(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809f2d90 @ 0x1809f2d90 */
+/* unwind_rglstr_c3_offe8: conditionally destroy rgl_string_base at param_2+0xe8.
+ *
+ * Checks bit 2 of flag word at param_2+0x2c; if set, clears it and calls
+ * rgl_string_base_dtor on param_2+0xe8.
+ * Calls: rgl_string_base_dtor */
 
-void Unwind_1809f2d90(undefined8 param_1,longlong param_2)
+void unwind_rglstr_c3_offe8(undefined8 param_1,longlong param_2)
 
 {
   if ((*(uint *)(param_2 + 0x2c) & 4) != 0) {
     *(uint *)(param_2 + 0x2c) = *(uint *)(param_2 + 0x2c) & 0xfffffffb;
-    FUN_180046510(param_2 + 0xe8);
+    rgl_string_base_dtor(param_2 + 0xe8);
   }
   return;
 }
@@ -2749,14 +3171,18 @@ void Unwind_1809f2d90(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809f2dc0 @ 0x1809f2dc0 */
+/* unwind_rglstr_c4_offb0: conditionally destroy rgl_string_base at param_2+0xb0.
+ *
+ * Checks bit 3 of flag word at param_2+0x2c; if set, clears it and calls
+ * rgl_string_base_dtor on param_2+0xb0.
+ * Calls: rgl_string_base_dtor */
 
-void Unwind_1809f2dc0(undefined8 param_1,longlong param_2)
+void unwind_rglstr_c4_offb0(undefined8 param_1,longlong param_2)
 
 {
   if ((*(uint *)(param_2 + 0x2c) & 8) != 0) {
     *(uint *)(param_2 + 0x2c) = *(uint *)(param_2 + 0x2c) & 0xfffffff7;
-    FUN_180046510(param_2 + 0xb0);
+    rgl_string_base_dtor(param_2 + 0xb0);
   }
   return;
 }
@@ -2764,134 +3190,148 @@ void Unwind_1809f2dc0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809f2df0 @ 0x1809f2df0 */
+/* unwind_cfgdel_b_off20: invoke config field deleter_b at param_2+0x20.
+ * Calls: config_field_invoke_deleter_b */
 
-void Unwind_1809f2df0(undefined8 param_1,longlong param_2)
+void unwind_cfgdel_b_off20(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(param_2 + 0x20);
+  config_field_invoke_deleter_b(param_2 + 0x20);
   return;
 }
 
 
 
 
-/* Unwind@1809f2e00 @ 0x1809f2e00 */
+/* unwind_cfgdel_b_off88: invoke config field deleter_b at param_2+0x88.
+ * Calls: config_field_invoke_deleter_b */
 
-void Unwind_1809f2e00(undefined8 param_1,longlong param_2)
+void unwind_cfgdel_b_off88(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(param_2 + 0x88);
+  config_field_invoke_deleter_b(param_2 + 0x88);
   return;
 }
 
 
 
 
-/* Unwind@1809f2e10 @ 0x1809f2e10 */
+/* unwind_cfgdel_b_offa8: invoke config field deleter_b at param_2+0xa8.
+ * Calls: config_field_invoke_deleter_b */
 
-void Unwind_1809f2e10(undefined8 param_1,longlong param_2)
+void unwind_cfgdel_b_offa8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(param_2 + 0xa8);
+  config_field_invoke_deleter_b(param_2 + 0xa8);
   return;
 }
 
 
 
 
-/* Unwind@1809f2e20 @ 0x1809f2e20 */
+/* unwind_cfgdel_b_offc8: invoke config field deleter_b at param_2+0xc8.
+ * Calls: config_field_invoke_deleter_b */
 
-void Unwind_1809f2e20(undefined8 param_1,longlong param_2)
+void unwind_cfgdel_b_offc8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(param_2 + 200);
+  config_field_invoke_deleter_b(param_2 + 200);
   return;
 }
 
 
 
 
-/* Unwind@1809f2e30 @ 0x1809f2e30 */
+/* unwind_cfgdel_b_offe8: invoke config field deleter_b at param_2+0xe8.
+ * Calls: config_field_invoke_deleter_b */
 
-void Unwind_1809f2e30(undefined8 param_1,longlong param_2)
+void unwind_cfgdel_b_offe8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(param_2 + 0xe8);
+  config_field_invoke_deleter_b(param_2 + 0xe8);
   return;
 }
 
 
 
 
-/* Unwind@1809f2e40 @ 0x1809f2e40 */
+/* unwind_cfgdel_b_off108: invoke config field deleter_b at param_2+0x108.
+ * Calls: config_field_invoke_deleter_b */
 
-void Unwind_1809f2e40(undefined8 param_1,longlong param_2)
+void unwind_cfgdel_b_off108(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(param_2 + 0x108);
+  config_field_invoke_deleter_b(param_2 + 0x108);
   return;
 }
 
 
 
 
-/* Unwind@1809f2e50 @ 0x1809f2e50 */
+/* unwind_cfgdel_b_off128: invoke config field deleter_b at param_2+0x128.
+ * Calls: config_field_invoke_deleter_b */
 
-void Unwind_1809f2e50(undefined8 param_1,longlong param_2)
+void unwind_cfgdel_b_off128(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(param_2 + 0x128);
+  config_field_invoke_deleter_b(param_2 + 0x128);
   return;
 }
 
 
 
 
-/* Unwind@1809f2e60 @ 0x1809f2e60 */
+/* unwind_cfgdel_b_off148: invoke config field deleter_b at param_2+0x148.
+ * Calls: config_field_invoke_deleter_b */
 
-void Unwind_1809f2e60(undefined8 param_1,longlong param_2)
+void unwind_cfgdel_b_off148(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(param_2 + 0x148);
+  config_field_invoke_deleter_b(param_2 + 0x148);
   return;
 }
 
 
 
 
-/* Unwind@1809f2e70 @ 0x1809f2e70 */
+/* unwind_cfgdel_b_off168: invoke config field deleter_b at param_2+0x168.
+ * Calls: config_field_invoke_deleter_b */
 
-void Unwind_1809f2e70(undefined8 param_1,longlong param_2)
+void unwind_cfgdel_b_off168(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2d0(param_2 + 0x168);
+  config_field_invoke_deleter_b(param_2 + 0x168);
   return;
 }
 
 
 
 
-/* Unwind@1809f2e80 @ 0x1809f2e80 */
+/* unwind_cfgdel_off20: invoke config field deleter at param_2+0x20.
+ * Calls: config_field_invoke_deleter */
 
-void Unwind_1809f2e80(undefined8 param_1,longlong param_2)
+void unwind_cfgdel_off20(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18005f2a0(param_2 + 0x20);
+  config_field_invoke_deleter(param_2 + 0x20);
   return;
 }
 
 
 
 
-/* Unwind@1809f2e90 @ 0x1809f2e90 */
+/* unwind_rglstr_30c1_offb0: conditionally destroy rgl_string_base at param_2+0xb0.
+ *
+ * Checks bit 0 of flag word at param_2+0x30; if set, clears it and calls
+ * rgl_string_base_dtor on param_2+0xb0.
+ * Calls: rgl_string_base_dtor */
 
-void Unwind_1809f2e90(undefined8 param_1,longlong param_2)
+void unwind_rglstr_30c1_offb0(undefined8 param_1,longlong param_2)
 
 {
   if ((*(uint *)(param_2 + 0x30) & 1) != 0) {
     *(uint *)(param_2 + 0x30) = *(uint *)(param_2 + 0x30) & 0xfffffffe;
-    FUN_180046510(param_2 + 0xb0);
+    rgl_string_base_dtor(param_2 + 0xb0);
   }
   return;
 }
@@ -2899,14 +3339,18 @@ void Unwind_1809f2e90(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809f2ec0 @ 0x1809f2ec0 */
+/* unwind_rglstr_30c2_off78: conditionally destroy rgl_string_base at param_2+0x78.
+ *
+ * Checks bit 1 of flag word at param_2+0x30; if set, clears it and calls
+ * rgl_string_base_dtor on param_2+0x78.
+ * Calls: rgl_string_base_dtor */
 
-void Unwind_1809f2ec0(undefined8 param_1,longlong param_2)
+void unwind_rglstr_30c2_off78(undefined8 param_1,longlong param_2)
 
 {
   if ((*(uint *)(param_2 + 0x30) & 2) != 0) {
     *(uint *)(param_2 + 0x30) = *(uint *)(param_2 + 0x30) & 0xfffffffd;
-    FUN_180046510(param_2 + 0x78);
+    rgl_string_base_dtor(param_2 + 0x78);
   }
   return;
 }
@@ -2914,132 +3358,149 @@ void Unwind_1809f2ec0(undefined8 param_1,longlong param_2)
 
 
 
-/* Unwind@1809f2ef0 @ 0x1809f2ef0 */
+/* unwind_vecdtor_d40: destroy vector element at *(param_2+0x40).
+ * Calls: vector_element_dtor */
 
-void Unwind_1809f2ef0(undefined8 param_1,longlong param_2)
+void unwind_vecdtor_d40(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801400c0(*(undefined8 *)(param_2 + 0x40));
+  vector_element_dtor(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
 
 
 
-/* Unwind@1809f2f00 @ 0x1809f2f00 */
+/* unwind_vecdtor_d40_off10: destroy vector element at *(param_2+0x40)+0x10.
+ * Calls: vector_element_dtor */
 
-void Unwind_1809f2f00(undefined8 param_1,longlong param_2)
+void unwind_vecdtor_d40_off10(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801400c0(*(longlong *)(param_2 + 0x40) + 0x10);
+  vector_element_dtor(*(longlong *)(param_2 + 0x40) + 0x10);
   return;
 }
 
 
 
 
-/* Unwind@1809f2f10 @ 0x1809f2f10 */
+/* unwind_vecdtor_d40_off20: destroy vector element at *(param_2+0x40)+0x20.
+ * Calls: vector_element_dtor */
 
-void Unwind_1809f2f10(undefined8 param_1,longlong param_2)
+void unwind_vecdtor_d40_off20(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801400c0(*(longlong *)(param_2 + 0x40) + 0x20);
+  vector_element_dtor(*(longlong *)(param_2 + 0x40) + 0x20);
   return;
 }
 
 
 
 
-/* Unwind@1809f2f20 @ 0x1809f2f20 */
+/* unwind_vecdtor_d40_off60: destroy vector element at *(param_2+0x40)+0x60.
+ * Calls: vector_element_dtor */
 
-void Unwind_1809f2f20(undefined8 param_1,longlong param_2)
+void unwind_vecdtor_d40_off60(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801400c0(*(longlong *)(param_2 + 0x40) + 0x60);
+  vector_element_dtor(*(longlong *)(param_2 + 0x40) + 0x60);
   return;
 }
 
 
 
 
-/* Unwind@1809f2f30 @ 0x1809f2f30 */
+/* unwind_vecdtor_d40_off70: destroy vector element at *(param_2+0x40)+0x70.
+ * Calls: vector_element_dtor */
 
-void Unwind_1809f2f30(undefined8 param_1,longlong param_2)
+void unwind_vecdtor_d40_off70(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801400c0(*(longlong *)(param_2 + 0x40) + 0x70);
+  vector_element_dtor(*(longlong *)(param_2 + 0x40) + 0x70);
   return;
 }
 
 
 
 
-/* Unwind@1809f2f40 @ 0x1809f2f40 */
+/* unwind_vecdtor_d40_off80: destroy vector element at *(param_2+0x40)+0x80.
+ * Calls: vector_element_dtor */
 
-void Unwind_1809f2f40(undefined8 param_1,longlong param_2)
+void unwind_vecdtor_d40_off80(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801400c0(*(longlong *)(param_2 + 0x40) + 0x80);
+  vector_element_dtor(*(longlong *)(param_2 + 0x40) + 0x80);
   return;
 }
 
 
 
 
-/* Unwind@1809f2f60 @ 0x1809f2f60 */
+/* unwind_vecdtor_d40_off98: destroy vector element at *(param_2+0x40)+0x98.
+ * Calls: vector_element_dtor */
 
-void Unwind_1809f2f60(undefined8 param_1,longlong param_2)
+void unwind_vecdtor_d40_off98(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1801400c0(*(longlong *)(param_2 + 0x40) + 0x98);
+  vector_element_dtor(*(longlong *)(param_2 + 0x40) + 0x98);
   return;
 }
 
 
 
 
-/* Unwind@1809f2f80 @ 0x1809f2f80 */
+/* unwind_zeroinit_d50_off88: zero-init small struct at *(param_2+0x50)+0x88.
+ * Calls: zero_init_small_struct */
 
-void Unwind_1809f2f80(undefined8 param_1,longlong param_2)
+void unwind_zeroinit_d50_off88(undefined8 param_1,longlong param_2)
 
 {
-  FUN_1800d0850(*(longlong *)(param_2 + 0x50) + 0x88);
+  zero_init_small_struct(*(longlong *)(param_2 + 0x50) + 0x88);
   return;
 }
 
 
 
 
-/* Unwind@1809f2fa0 @ 0x1809f2fa0 */
+/* unwind_arr2dtor_d50_offb8: destroy array2 at *(param_2+0x50)+0xb8.
+ * Calls: array2_destructor */
 
-void Unwind_1809f2fa0(undefined8 param_1,longlong param_2)
+void unwind_arr2dtor_d50_offb8(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180142660(*(longlong *)(param_2 + 0x50) + 0xb8);
+  array2_destructor(*(longlong *)(param_2 + 0x50) + 0xb8);
   return;
 }
 
 
 
 
-/* Unwind@1809f2fc0 @ 0x1809f2fc0 */
+/* unwind_ehvec_d58: eh-vector destructor on array at *(param_2+0x58).
+ *
+ * Calls _eh_vector_destructor_iterator_ with element size 0x10, count 2,
+ * using vector_element_dtor as the per-element destructor.
+ * Calls: _eh_vector_destructor_iterator_ */
 
-void Unwind_1809f2fc0(undefined8 param_1,longlong param_2)
+void unwind_ehvec_d58(undefined8 param_1,longlong param_2)
 
 {
-  _eh_vector_destructor_iterator_(*(void **)(param_2 + 0x58),0x10,2,FUN_1801400c0);
+  _eh_vector_destructor_iterator_(*(void **)(param_2 + 0x58),0x10,2,vector_element_dtor);
   return;
 }
 
 
 
 
-/* Unwind@1809f2ff0 @ 0x1809f2ff0 */
+/* unwind_ehvec_d40: eh-vector destructor on array at *(param_2+0x40).
+ *
+ * Calls _eh_vector_destructor_iterator_ with element size 0x10, count 2,
+ * using vector_element_dtor as the per-element destructor.
+ * Calls: _eh_vector_destructor_iterator_ */
 
-void Unwind_1809f2ff0(undefined8 param_1,longlong param_2)
+void unwind_ehvec_d40(undefined8 param_1,longlong param_2)
 
 {
-  _eh_vector_destructor_iterator_(*(void **)(param_2 + 0x40),0x10,2,FUN_1801400c0);
+  _eh_vector_destructor_iterator_(*(void **)(param_2 + 0x40),0x10,2,vector_element_dtor);
   return;
 }
 

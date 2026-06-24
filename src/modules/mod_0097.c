@@ -860,9 +860,9 @@ undefined8 fmod_pluginfactory_release(longlong param_1,undefined8 *param_2,longl
 
 
 
-/* fmod_pluginfactory_create @ 0x18084bf40 */
+/* fmod_pluginfactory_create_18084d2f0 @ 0x18084bf40 */
 
-int fmod_pluginfactory_create(longlong param_1,undefined8 **param_2,undefined8 *param_3,longlong *param_4)
+int fmod_pluginfactory_create_18084d2f0(longlong param_1,undefined8 **param_2,undefined8 *param_3,longlong *param_4)
 
 {
   undefined8 *puVar1;
@@ -2065,7 +2065,7 @@ undefined8 fmod_pluginfactory_add_impl(undefined8 param_1,int param_2,undefined1
   
   piVar2 = (int *)FUN_18084c6b0();
   if (piVar2 == (int *)0x0) {
-    uVar3 = fmod_pluginfactory_create(param_1,param_2,param_3);
+    uVar3 = fmod_pluginfactory_create_18084d2f0(param_1,param_2,param_3);
   }
   else {
     if (param_2 == **(int **)(piVar2 + 2)) {
@@ -2074,7 +2074,7 @@ undefined8 fmod_pluginfactory_add_impl(undefined8 param_1,int param_2,undefined1
         do {
           iVar1 = *(int *)(*(longlong *)(piVar2 + 2) + lVar4 * 4);
           if (iVar1 != 0) {
-            uVar3 = fmod_pluginfactory_create(param_1,iVar1,param_3);
+            uVar3 = fmod_pluginfactory_create_18084d2f0(param_1,iVar1,param_3);
             if ((int)uVar3 != 0) {
               return uVar3;
             }
@@ -2095,9 +2095,9 @@ undefined8 fmod_pluginfactory_add_impl(undefined8 param_1,int param_2,undefined1
 
 
 
-/* fmod_pluginfactory_create @ 0x18084d2f0 */
+/* fmod_pluginfactory_create_18084d2f0 @ 0x18084d2f0 */
 
-undefined8 fmod_pluginfactory_create(longlong param_1,int param_2,char param_3)
+undefined8 fmod_pluginfactory_create_18084d2f0(longlong param_1,int param_2,char param_3)
 
 {
   longlong *plVar1;
@@ -18624,9 +18624,9 @@ LAB_180866339:
 
 
 
-/* fmod_systemi_set_driver @ 0x180866460 */
+/* fmod_systemi_set_driver_180866460 @ 0x180866460 */
 
-undefined8 fmod_systemi_set_driver(longlong param_1)
+undefined8 fmod_systemi_set_driver_180866460(longlong param_1)
 
 {
   uint *puVar1;

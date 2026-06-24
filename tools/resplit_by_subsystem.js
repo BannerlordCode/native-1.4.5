@@ -16,7 +16,49 @@ const SRC = path.join(ROOT, 'TaleWorlds.Native.c');
 const OUT_DIR = path.join(ROOT, 'src', 'subsystems');
 
 // [prefix, subsystem]; checked in order. Covers beautified names + real Ghidra names.
+// New entries first (more specific prefixes), then original entries.
 const PREFIX_MAP = [
+  // --- render (GPU/DX/decal/envmap/water/occlusion/NVIDIA) ---
+  ['gpu', 'render'], ['d3d11', 'render'], ['d3d12', 'render'],
+  ['decal', 'render'], ['envmap', 'render'], ['water', 'render'],
+  ['occlusion', 'render'], ['prt', 'render'], ['ngx', 'render'], ['nvsdk', 'render'],
+  // --- sky_weather ---
+  ['atmosphere', 'sky_weather'],
+  // --- scene_graph (entities/game/scene/prefab/spawn/ship/navmesh/mission/mb) ---
+  ['entity', 'scene_graph'], ['game', 'scene_graph'], ['scene', 'scene_graph'],
+  ['prefab', 'scene_graph'], ['spawn', 'scene_graph'], ['ship', 'scene_graph'],
+  ['navmesh', 'scene_graph'], ['mission', 'scene_graph'], ['mb', 'scene_graph'],
+  // --- skeleton_anim ---
+  ['animation', 'skeleton_anim'], ['face', 'skeleton_anim'],
+  // --- terrain ---
+  ['flora', 'terrain'], ['road', 'terrain'],
+  // --- audio (dsp/sound/sndbs) ---
+  ['dsp', 'audio'], ['sound', 'audio'], ['sndbs', 'audio'],
+  // --- physics ---
+  ['cloth', 'physics_cloth'], ['pvd', 'physics_physx'],
+  // --- video ---
+  ['vp8', 'video_codec'], ['video', 'video_codec'],
+  // --- parsers ---
+  ['json', 'xml_parser'],
+  // --- log ---
+  ['debug', 'log_diag'],
+  // --- config ---
+  ['options', 'config_opts'],
+  // --- engine ---
+  ['module', 'engine'], ['mono', 'engine'], ['loading', 'engine'], ['snapshot', 'engine'],
+  // --- asset ---
+  ['granite', 'asset'], ['image', 'asset'],
+  // --- std ---
+  ['stl', 'std_exception'],
+  // --- input ---
+  ['hidd', 'ui_input'], ['input', 'ui_input'],
+  // --- network ---
+  ['http', 'network'], ['on_network', 'network'],
+  // --- file_io ---
+  ['async', 'file_io'], ['compression', 'file_io'], ['io_completion', 'file_io'],
+  // --- crash_dump ---
+  ['aftermath', 'crash_dump'],
+  // --- original entries ---
   ['fmod_memory', 'audio'], ['fmod_codec', 'audio'], ['fmod', 'audio'], ['audio', 'audio'],
   ['render', 'render'], ['dx', 'render'], ['d3d', 'render'], ['skybox', 'sky_weather'], ['sky', 'sky_weather'],
   ['cloud', 'sky_weather'], ['horizon', 'sky_weather'], ['scatter', 'sky_weather'], ['fog', 'sky_weather'],

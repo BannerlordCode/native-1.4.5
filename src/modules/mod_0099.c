@@ -8069,9 +8069,9 @@ FUN_18087a490(longlong *param_1,void *param_2,void *param_3,int param_4,int para
 
 
 
-/* parameter @ 0x18087a5d0 */
+/* parameter_180880e10 @ 0x18087a5d0 */
 
-undefined8 parameter(longlong *param_1,int param_2,float *param_3,longlong param_4)
+undefined8 parameter_180880e10(longlong *param_1,int param_2,float *param_3,longlong param_4)
 
 {
   longlong lVar1;
@@ -11852,9 +11852,9 @@ undefined8 FUN_180880b30(longlong *param_1)
 
 
 
-/* parameter @ 0x180880e10 */
+/* parameter_180880e10 @ 0x180880e10 */
 
-undefined8 parameter(longlong *param_1,undefined4 param_2,undefined4 *param_3,longlong param_4)
+undefined8 parameter_180880e10(longlong *param_1,undefined4 param_2,undefined4 *param_3,longlong param_4)
 
 {
   longlong lVar1;

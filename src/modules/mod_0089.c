@@ -1980,7 +1980,7 @@ void FUN_1807bc840(longlong *param_1,float *param_2,float *param_3,float *param_
   param_4[2] = fVar4 * fVar2;
   (**(code **)(*param_1 + 0x90))(param_1,local_f8);
   (**(code **)(*param_1 + 0xd8))(param_1,local_118);
-  pfVar3 = (float *)FUN_18011d3e0(local_f8,local_d8,local_118);
+  pfVar3 = (float *)quat_multiply(local_f8,local_d8,local_118);
   fVar1 = pfVar3[2];
   fVar2 = pfVar3[1];
   fVar4 = pfVar3[3];
@@ -3060,7 +3060,7 @@ void FUN_1807bedc0(longlong param_1,undefined4 *param_2,undefined4 *param_3,char
       fVar11 = (local_178 * fVar17 - fVar19 * fVar10) * local_180 + fVar12 * fVar9;
       fStack_174 = fVar19;
       fStack_170 = fVar16;
-      puVar6 = (undefined8 *)FUN_18011d3e0(&local_178,&local_148,&local_168);
+      puVar6 = (undefined8 *)quat_multiply(&local_178,&local_148,&local_168);
       local_168 = *puVar6;
       uStack_160 = puVar6[1];
       fVar10 = local_104 * local_104 - DAT_180b26c6c;
@@ -3080,7 +3080,7 @@ void FUN_1807bedc0(longlong param_1,undefined4 *param_2,undefined4 *param_3,char
       local_158 = fVar8 + fVar14;
       local_154 = fVar20 * fVar19 + fVar13;
       local_150 = fVar20 * fVar16 + fVar11;
-      puVar7 = (undefined4 *)FUN_18011d3e0(&local_110,&local_178,&local_168);
+      puVar7 = (undefined4 *)quat_multiply(&local_110,&local_178,&local_168);
       uVar3 = puVar7[1];
       uVar4 = puVar7[2];
       uVar5 = puVar7[3];
@@ -3125,7 +3125,7 @@ void FUN_1807bedc0(longlong param_1,undefined4 *param_2,undefined4 *param_3,char
                local_130 * fVar17 + local_114;
       fVar8 = (local_130 * fVar18 - local_138 * fVar10) * local_180 + fVar12 * fVar8 +
               local_134 * fVar17 + local_118;
-      puVar6 = (undefined8 *)FUN_18011d3e0(&local_168,&local_178,&local_110);
+      puVar6 = (undefined8 *)quat_multiply(&local_168,&local_178,&local_110);
       local_168 = *puVar6;
       uStack_160 = puVar6[1];
       fVar11 = fVar9 + fVar9;
@@ -3136,7 +3136,7 @@ void FUN_1807bedc0(longlong param_1,undefined4 *param_2,undefined4 *param_3,char
       local_158 = fVar9;
       local_154 = fVar8;
       local_150 = fVar13;
-      puVar7 = (undefined4 *)FUN_18011d3e0(&local_e8,&local_148,&local_168);
+      puVar7 = (undefined4 *)quat_multiply(&local_e8,&local_148,&local_168);
       uVar3 = puVar7[1];
       uVar4 = puVar7[2];
       uVar5 = puVar7[3];
@@ -3155,7 +3155,7 @@ void FUN_1807bedc0(longlong param_1,undefined4 *param_2,undefined4 *param_3,char
                    local_e0 * fVar12;
       param_2 = param_3;
     }
-    FUN_18011cff0(param_2);
+    quat_normalize(param_2);
   }
   return;
 }
@@ -3263,7 +3263,7 @@ void FUN_1807bf920(longlong *param_1,longlong param_2,undefined8 param_3,undefin
            fVar7 * local_1a4;
   fVar19 = (local_1a8 * fVar12 - local_1a4 * fVar15) * local_17c + fVar10 * fVar16 +
            fVar7 * local_1a0;
-  pfVar3 = (float *)FUN_18011d3e0(&local_1a8,local_f0,&local_110);
+  pfVar3 = (float *)quat_multiply(&local_1a8,local_f0,&local_110);
   fVar13 = local_188 + local_188;
   local_11c = pfVar3[1];
   fVar7 = pfVar3[2];
@@ -3435,7 +3435,7 @@ switchD_1807bfd2e_default:
         if (cVar1 != '\0') {
           return;
         }
-        pfVar3 = (float *)FUN_18011d3e0(&local_188,local_f0,&local_148);
+        pfVar3 = (float *)quat_multiply(&local_188,local_f0,&local_148);
         local_1a8 = *pfVar3;
         local_1a4 = pfVar3[1];
         local_1a0 = pfVar3[2];
@@ -3447,7 +3447,7 @@ switchD_1807bfd2e_default:
         goto LAB_1807c050b;
       }
       if (cVar1 == '\0') {
-        pfVar3 = (float *)FUN_18011d3e0(&local_188,local_f0,&local_e0);
+        pfVar3 = (float *)quat_multiply(&local_188,local_f0,&local_e0);
         local_1a8 = *pfVar3;
         local_1a4 = pfVar3[1];
         local_1a0 = pfVar3[2];
@@ -3466,7 +3466,7 @@ switchD_1807bfd2e_default:
         if (cVar1 != '\0') {
           return;
         }
-        pfVar3 = (float *)FUN_18011d3e0(&local_188,local_f0,&local_e0);
+        pfVar3 = (float *)quat_multiply(&local_188,local_f0,&local_e0);
         local_1a8 = *pfVar3;
         local_1a4 = pfVar3[1];
         local_1a0 = pfVar3[2];
@@ -3481,7 +3481,7 @@ LAB_1807c050b:
         return;
       }
       if (cVar1 == '\0') {
-        pfVar3 = (float *)FUN_18011d3e0(&local_188,local_f0,&local_148);
+        pfVar3 = (float *)quat_multiply(&local_188,local_f0,&local_148);
         local_1a8 = *pfVar3;
         local_1a4 = pfVar3[1];
         local_1a0 = pfVar3[2];
@@ -3743,7 +3743,7 @@ longlong FUN_1807c05c0(float *param_1,float *param_2,undefined8 param_3,undefine
   local_1bc = local_214;
   local_1b8 = local_22c;
   local_1b4 = local_218;
-  pfVar8 = (float *)FUN_18011d3e0(&local_228,&local_160,&local_190);
+  pfVar8 = (float *)quat_multiply(&local_228,&local_160,&local_190);
   fVar26 = *pfVar8;
   fVar34 = pfVar8[1];
   fVar41 = pfVar8[2];

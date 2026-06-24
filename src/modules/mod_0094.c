@@ -5497,7 +5497,7 @@ FUN_18081beb0(longlong param_1,longlong param_2,undefined8 param_3,longlong *par
       *param_4 = 0;
     }
     if (param_2 != 0) {
-      uVar1 = fmod_pluginfactory_create(*(undefined8 *)(param_1 + 0x10e08));
+      uVar1 = fmod_pluginfactory_create_18084d2f0(*(undefined8 *)(param_1 + 0x10e08));
       if ((int)uVar1 != 0) {
         return uVar1;
       }
@@ -7460,7 +7460,7 @@ undefined8 FUN_18081ebb0(longlong param_1,longlong param_2,longlong *param_3)
     if (*(longlong *)(param_1 + 0x10e08) == 0) {
       return 0x43;
     }
-    uVar1 = fmod_pluginfactory_create(*(longlong *)(param_1 + 0x10e08),0,param_2,param_3);
+    uVar1 = fmod_pluginfactory_create_18084d2f0(*(longlong *)(param_1 + 0x10e08),0,param_2,param_3);
     if ((int)uVar1 == 0) {
       *(longlong *)(*param_3 + 0xa8) = param_1;
       return 0;
@@ -7490,7 +7490,7 @@ undefined8 FUN_18081ec30(longlong param_1,undefined8 param_2,longlong *param_3)
   *param_3 = 0;
   uVar1 = FUN_18084c4b0(*(undefined8 *)(param_1 + 0x10e08),param_2,&local_res8);
   if ((int)uVar1 == 0) {
-    uVar1 = fmod_pluginfactory_create(*(undefined8 *)(param_1 + 0x10e08),local_res8,0,param_3);
+    uVar1 = fmod_pluginfactory_create_18084d2f0(*(undefined8 *)(param_1 + 0x10e08),local_res8,0,param_3);
     if ((int)uVar1 == 0) {
       LOCK();
       *(uint *)(*param_3 + 100) = *(uint *)(*param_3 + 100) | 4;
@@ -7535,7 +7535,7 @@ undefined8 fmod_mixer_unit_create(longlong param_1,undefined8 param_2,undefined8
         if ((int)uVar1 != 0) {
           return uVar1;
         }
-        uVar1 = fmod_pluginfactory_create(*(undefined8 *)(param_1 + 0x10e08),local_res8,0,param_3);
+        uVar1 = fmod_pluginfactory_create_18084d2f0(*(undefined8 *)(param_1 + 0x10e08),local_res8,0,param_3);
         return uVar1;
       }
       local_48 = 0;
@@ -7914,9 +7914,9 @@ void FUN_18081f4b0(longlong param_1,int *param_2)
 
 
 
-/* fmod_systemi_set_driver @ 0x18081f510 */
+/* fmod_systemi_set_driver_180866460 @ 0x18081f510 */
 
-int fmod_systemi_set_driver(longlong param_1,longlong *param_2)
+int fmod_systemi_set_driver_180866460(longlong param_1,longlong *param_2)
 
 {
   longlong *plVar1;
@@ -8928,7 +8928,7 @@ LAB_180820918:
                                  *(undefined4 *)(param_1 + 0x6d4));
           if (((uVar14 == 0) &&
               ((*(int *)(*plVar6 + 100) == *(int *)(param_1 + 0x6d0) ||
-               (uVar14 = fmod_systemi_set_driver(param_1), uVar14 == 0)))) &&
+               (uVar14 = fmod_systemi_set_driver_180866460(param_1), uVar14 == 0)))) &&
              ((*(int *)(*(longlong *)(param_1 + 0x670) + 0x334) != 1 ||
               (uVar14 = FUN_180866640(param_1,local_58,local_5c), uVar14 == 0)))) {
             if (param_1 + 0x110d8 == 0) {

@@ -2,10 +2,25 @@
 *.dll
 
 # Tooling / session state
+.ralph
 .ralph/
+.pi
 .pi/
 
 # Ghidra project (build artifact, large)
 ghidra_project/
 *.log
-src/subsystems/
+
+# Ghidra scripts (tooling, not source)
+ghidra_scripts/
+
+# Batch task working state (regenerable)
+batches/body_*.json
+batches/body_graph_*.json
+batches/rb_*.json
+batches/recovery_graph.json
+batches/naming_graph.json
+
+# OpenCode session metadata
+.omo/
+omo/

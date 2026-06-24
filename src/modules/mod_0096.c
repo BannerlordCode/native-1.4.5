@@ -8432,7 +8432,7 @@ undefined8 FUN_180841340(longlong *param_1,uint param_2,longlong param_3)
         if (((iVar1 == 0) &&
             (iVar1 = FUN_18084c4b0(*(undefined8 *)(*param_1 + 0x10e08),local_res20[0],local_28),
             iVar1 == 0)) && (*(int *)(local_28[0] + 0x18) == 0x13)) {
-          uVar2 = fmod_pluginfactory_create(*(undefined8 *)(*param_1 + 0x10e08),local_28[0],0,param_1 + 1);
+          uVar2 = fmod_pluginfactory_create_18084d2f0(*(undefined8 *)(*param_1 + 0x10e08),local_28[0],0,param_1 + 1);
           if ((int)uVar2 != 0) {
             return uVar2;
           }
@@ -12215,7 +12215,7 @@ ulonglong FUN_180845c70(undefined1 *param_1,ulonglong param_2,undefined8 param_3
   }
   else {
     *param_1 = 0;
-    puVar2 = (ulonglong *)FUN_18004dfb0();
+    puVar2 = (ulonglong *)get_stdio_options_ptr();
     uVar1 = __stdio_common_vsprintf(*puVar2 | 2,param_1,uVar4,param_3,0,param_4);
     if ((int)uVar1 < 0) {
       uVar1 = 0xffffffff;

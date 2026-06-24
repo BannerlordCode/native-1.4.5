@@ -1,10 +1,23 @@
-/* Module 1: address range 0x180001000 .. 0x1800049d0 */
-/* 17 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
+/*
+ * Module: mod_0001
+ * Purpose: Image filtering and AVX2-accelerated image processing functions.
+ *
+ * Context: Part of TaleWorlds.Native.dll reverse-engineered via Ghidra 12.1.2.
+ *          Contains horizontal/vertical strided image filters and an empty
+ *          entry-point stub at the module's base address.
+ *
+ * Notes: Heavy use of AVX2 SIMD intrinsics (vpmaddwd, vpackssdw, vpunpcklwd, etc.)
+ *        for parallel pixel processing. The empty stub at 0x180001000 is likely
+ *        an alignment padding or unused export.
+ */
 #include "../TaleWorlds.Native.h"
 
-/* FUN_180001000 @ 0x180001000 */
+// Function: noop_entry_point
+// Purpose: Empty entry-point stub at the module's base address.
+// Description: No-op function — likely a padding/alignment stub or unused export.
+/* noop_entry_point @ 0x180001000 */
 
-void FUN_180001000(void)
+void noop_entry_point(void)
 
 {
   return;
@@ -13,6 +26,14 @@ void FUN_180001000(void)
 
 
 
+// Function: image_filter_horizontal_8_strided
+// Purpose: Apply an 8-tap horizontal FIR image filter with strided source/dest.
+// Description: AVX2-accelerated convolution. Reads 8 bytes from `param_1 - 2`,
+//              multiplies each by a 16-wide kernel (`param_7[0..0x2f]`), accumulates
+//              with `paddsw`, biases via `_DAT_180eb0000`, shifts right by 7, and
+//              clamps each lane to [0, 0xff] before storing to `*param_2`. The outer
+//              loop runs `param_5` iterations, advancing `param_1` by `param_3` and
+//              `*param_2` by `param_6` per row.
 /* image_filter_horizontal_8_strided @ 0x180001030 */
 
 /* WARNING: Removing unreachable block (ram,0x000180001080) */
@@ -421,6 +442,13 @@ void image_filter_horizontal_8_strided(longlong param_1,undefined1 (*param_2) [1
 
 
 
+// Function: image_filter_horizontal_16_strided
+// Purpose: Apply a 16-tap horizontal FIR image filter with strided source/dest.
+// Description: AVX2-accelerated convolution, 16-wide variant of
+//              `image_filter_horizontal_8_strided`. Processes two 8-byte blocks per
+//              iteration (writes 16 bytes to `param_2[0]` and `param_2[1]`), using
+//              the same 48-coefficient kernel layout. Outer loop runs `param_5`
+//              iterations.
 /* image_filter_horizontal_16_strided @ 0x18000113a */
 
 /* WARNING: Removing unreachable block (ram,0x000180001198) */
@@ -1194,6 +1222,14 @@ void image_filter_horizontal_16_strided(longlong param_1,undefined1 (*param_2) [
 
 
 
+// Function: image_filter_vertical_8
+// Purpose: Apply an 8-tap vertical FIR image filter (6-row kernel, 8 pixels/row).
+// Description: Reads 6 consecutive rows starting at `param_1 + param_4 * -2`,
+//              multiplying each row's 8 shorts by kernel slices `param_8[0..0x2f]`
+//              (groups of 8). Accumulates with `paddsw`, biases via
+//              `_DAT_180eb0000`, shifts right by 7, clamps to [0, 0xff], and packs
+//              into a single `undefined8` written to `*param_2`. Outer loop runs
+//              `param_6` iterations, advancing `param_2` by `param_3`.
 /* image_filter_vertical_8 @ 0x1800012e2 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -1323,6 +1359,14 @@ void image_filter_vertical_8(longlong param_1,undefined8 *param_2,int param_3,in
 
 
 
+// Function: image_filter_vertical_16
+// Purpose: Apply a 16-tap vertical FIR image filter (6-row kernel, 16 pixels/row).
+// Description: 16-wide variant of `image_filter_vertical_8`. Reads 6 consecutive
+//              rows at `param_1 + param_4 * -2`, processing two 8-pixel halves per
+//              row using the same kernel layout. Accumulates with `paddsw`, biases,
+//              shifts right by 7, clamps to [0, 0xff], packs into a 16-byte result
+//              returned in `undefined8` (likely a 128-bit XMM register pair). Outer
+//              loop runs `param_6` iterations.
 /* image_filter_vertical_16 @ 0x1800013b1 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -1532,6 +1576,16 @@ image_filter_vertical_16(longlong param_1,char *param_2,int param_3,int param_4,
 
 
 
+// Function: image_filter_horizontal_8_packed
+// Purpose: Apply an 8-tap horizontal FIR image filter, packed-byte destination.
+// Description: AVX2-accelerated convolution, packed-output variant of
+//              `image_filter_horizontal_8_strided`. Reads 8 bytes from `param_1 - 2`,
+//              multiplies by a 48-coefficient kernel (`param_6[0..0x2f]`), accumulates
+//              with `paddsw`, biases via `_DAT_180eb0000`, shifts right by 7, clamps
+//              each lane to [0, 0xff], and packs the result via `CONCAT11..17` into a
+//              single 8-byte `undefined8` written to `*param_3`. Outer loop runs
+//              `param_5` iterations, advancing `param_1` by `param_2` and `param_3`
+//              by `param_4`.
 /* image_filter_horizontal_8_packed @ 0x1800014e1 */
 
 /* WARNING: Removing unreachable block (ram,0x000180001531) */
@@ -1918,6 +1972,13 @@ void image_filter_horizontal_8_packed(longlong param_1,int param_2,undefined8 *p
 
 
 
+// Function: image_filter_horizontal_16_packed
+// Purpose: Apply a 16-tap horizontal FIR image filter, packed-byte destination.
+// Description: AVX2-accelerated convolution, 16-wide packed variant of
+//              `image_filter_horizontal_8_packed`. Reads two 8-byte blocks per
+//              iteration (writes 16 bytes via `*param_3` and `param_3[1]`), using
+//              the same 48-coefficient kernel layout. Outer loop runs `param_5`
+//              iterations.
 /* image_filter_horizontal_16_packed @ 0x1800015e7 */
 
 /* WARNING: Removing unreachable block (ram,0x000180001645) */
@@ -2650,6 +2711,16 @@ void image_filter_horizontal_16_packed(longlong param_1,int param_2,undefined8 *
 
 
 
+// Function: simd_pixel_blend_6tap
+// Purpose: 6-tap vertical pixel blend across 6 source rows, 8 pixels wide per pass.
+// Description: AVX2-accelerated convolution. Reads 6 `ulonglong` values from
+//              `param_1` at strides of 0, `lVar84`, `2*lVar84`, `4*lVar84` (then
+//              `param_1 += lVar84`), and `2*lVar84` and `4*lVar84` from the updated
+//              pointer. Each 8-byte row is multiplied by an 8-coefficient kernel slice
+//              (`param_6[0..0x2f]` in 6 groups of 8), accumulated with `paddsw`,
+//              biased via `_DAT_180eb0000`, shifted right by 7, clamped to [0, 0xff],
+//              and packed into a single 8-byte `undefined8` written to `*param_3`.
+//              Outer loop runs `param_5` iterations.
 /* simd_pixel_blend_6tap @ 0x180001787 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -3042,6 +3113,13 @@ void simd_pixel_blend_6tap(ulonglong *param_1,int param_2,undefined8 *param_3,in
 
 
 
+// Function: simd_zero_extend_bytes_to_words
+// Purpose: Zero-extend 16 bytes to 16 16-bit words (2 XMM registers).
+// Description: AVX2/SSE unpack. Reads two `ulonglong` values (16 bytes total)
+//              from `*param_1` and `param_1[1]`, zero-extends each byte lane to a
+//              16-bit word, and writes the low 8 words to `*param_2` and the high
+//              8 words to `param_2[1]`. Outer loop runs `param_4` iterations,
+//              advancing `param_1` by `param_3` and `param_2` by `param_5`.
 /* simd_zero_extend_bytes_to_words @ 0x18000186c */
 
 void simd_zero_extend_bytes_to_words(ulonglong *param_1,undefined1 (*param_2) [16],int param_3,int param_4,int param_5
@@ -3158,6 +3236,19 @@ void simd_zero_extend_bytes_to_words(ulonglong *param_1,undefined1 (*param_2) [1
 
 
 
+// Function: simd_color_transform_3tap_8out
+// Purpose: 3-tap SIMD color transform, 8-byte output per iteration.
+// Description: AVX2 color-space conversion. Reads 16 bytes from `param_1 - 2`
+//              (overlapping source window), unpacks via byte shuffles
+//              (`pshufb` with `_DAT_180eb0040`, `_DAT_180eb0050`), applies three
+//              coefficient tables selected by `param_6` (index into
+//              `L"@@@@@@@@"`, `DAT_180eb0170`, `DAT_180eb00f0`), multiplies with
+//              `pmaddubsw`, accumulates with `paddsw`, biases via
+//              `u__________180eb0060`, shifts right by 7, clamps each lane to
+//              [0, 0xff], and packs via `CONCAT11..17` into a single 8-byte
+//              `undefined8` written to `*puVar16`. Two code paths: indexed
+//              (when selector != 0) and direct. Outer loop runs `param_5`
+//              iterations.
 /* simd_color_transform_3tap_8out @ 0x180001d30 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -3376,6 +3467,14 @@ void simd_color_transform_3tap_8out(longlong param_1,int param_2,longlong param_
 
 
 
+// Function: simd_color_transform_3tap_2x
+// Purpose: 3-tap SIMD color transform, 16-byte output (2x 8-byte pixels) per iteration.
+// Description: AVX2 color-space conversion, double-width variant of
+//              `simd_color_transform_3tap_8out`. Processes two 8-byte source
+//              windows per iteration (reads from `param_1 - 2` and `param_1 + 6`),
+//              applying the same 3-tap coefficient scheme. Writes 16 bytes
+//              (two `undefined8`) to `*param_3` and `param_3[1]`. Outer loop
+//              runs `param_5` iterations.
 /* simd_color_transform_3tap_2x @ 0x180001ea9 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -3587,6 +3686,17 @@ void simd_color_transform_3tap_2x(longlong param_1,int param_2,undefined8 *param
 
 
 
+// Function: simd_color_transform_3tap_4out
+// Purpose: 3-tap SIMD color transform, 4-byte output per iteration.
+// Description: AVX2 color-space conversion, narrow variant of
+//              `simd_color_transform_3tap_8out`. Reads 16 bytes from
+//              `param_1 - 2`, shuffles into three lanes via `pshufb` with
+//              `_DAT_180eb0010`, `_DAT_180eb0020`, `_DAT_180eb0030`, applies
+//              `pmaddubsw` with three coefficient tables, accumulates, biases,
+//              shifts right by 7, clamps, and packs 4 lanes via `CONCAT11..13`
+//              into a single `undefined4` written to `*param_3`. Two code paths:
+//              indexed (when selector != 0) and direct. Outer loop runs
+//              `param_5` iterations.
 /* simd_color_transform_3tap_4out @ 0x180001fda */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -3677,6 +3787,15 @@ void simd_color_transform_3tap_4out(longlong param_1,int param_2,undefined4 *par
 
 
 
+// Function: simd_color_transform_5tap_2x
+// Purpose: 5-tap SIMD color transform, 16-byte output (2x 8-byte pixels) per iteration.
+// Description: AVX2 color-space conversion, 5-tap variant. Reads 5 source rows
+//              from `param_1`, `param_1 + lVar26`, `param_1 + 2*lVar26`,
+//              `puVar24 + 2*lVar26`, `param_1 + 4*lVar26` (where `puVar24 =
+//              param_1 + lVar26`), applying a 5-tap coefficient scheme selected
+//              by `param_6`. Processes two 8-byte windows per iteration, writing
+//              16 bytes to `*param_3` and `param_3[1]`. Outer loop runs
+//              `param_5` iterations.
 /* simd_color_transform_5tap_2x @ 0x18000214a */
 
 void simd_color_transform_5tap_2x(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
@@ -4339,6 +4458,15 @@ void simd_color_transform_5tap_2x(ulonglong *param_1,int param_2,undefined8 *par
 
 
 
+// Function: simd_color_transform_5tap
+// Purpose: 5-tap SIMD color transform, 8-byte output per iteration.
+// Description: AVX2 color-space conversion, 5-tap single-output variant of
+//              `simd_color_transform_5tap_2x`. Reads 5 source rows from `param_1`,
+//              `param_1 + lVar20`, `param_1 + 2*lVar20`, `puVar17 + 2*lVar20`,
+//              `param_1 + 4*lVar20` (where `puVar17 = param_1 + lVar20`), applying
+//              a 5-tap coefficient scheme selected by `param_6`. Writes 8 bytes to
+//              `*param_3`. Two code paths: indexed (when selector != 0) and direct.
+//              Outer loop runs `param_5` iterations.
 /* simd_color_transform_5tap @ 0x18000236b */
 
 void simd_color_transform_5tap(ulonglong *param_1,int param_2,undefined8 *param_3,int param_4,int param_5,
@@ -4694,6 +4822,18 @@ void simd_color_transform_5tap(ulonglong *param_1,int param_2,undefined8 *param_
 
 
 
+// Function: simd_color_transform_3tap_4byte
+// Purpose: 3-tap SIMD color transform, 4-byte (32-bit) pixel input/output.
+// Description: AVX2 color-space conversion for 4-byte pixels (e.g., BGRA).
+//              Reads 6 `undefined4` values from 3 source rows (`param_1`,
+//              `param_1 + lVar17`, `puVar14 + lVar17`, `param_1 + 2*lVar17`,
+//              `puVar14 + 2*lVar17`, etc.), unpacks each byte lane via
+//              `CONCAT11..51`, applies `pmaddubsw` with three coefficient tables
+//              selected by `param_6`, accumulates with `paddsw`, biases via
+//              `u__________180eb0060`, shifts right by 7, clamps to [0, 0xff],
+//              and packs 4 lanes into a single `undefined4` written to `*param_3`.
+//              Two code paths: indexed and direct. Outer loop runs `param_5`
+//              iterations.
 /* simd_color_transform_3tap_4byte @ 0x1800024d9 */
 
 void simd_color_transform_3tap_4byte(undefined4 *param_1,int param_2,undefined4 *param_3,int param_4,int param_5,
@@ -4829,6 +4969,16 @@ void simd_color_transform_3tap_4byte(undefined4 *param_1,int param_2,undefined4 
 
 
 
+// Function: idct8x8_simd
+// Purpose: 8x8 inverse discrete cosine transform (IDCT), SIMD-accelerated.
+// Description: AVX2/SSE2 8x8 IDCT implementation. Reads 8 rows of 8 16-bit
+//              coefficients from `*param_1` (and indirection through `param_1`,
+//              `pauVar1`, `pauVar2`), shifts left by 2 (`psllw`), performs
+//              butterfly stages with `pmaddwd`, `packssdw`, `pmulhrsw` against
+//              constant tables `_DAT_180eb0390`..`_DAT_180eb0420`, accumulates
+//              with bias `_DAT_180eb03a0`..`_UNK_180eb03ac`, and writes 8 rows
+//              of 8 16-bit samples to `*param_2`. The `param_3` argument
+//              specifies the row stride (in bytes).
 /* idct8x8_simd @ 0x180004300 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -5720,6 +5870,15 @@ void idct8x8_simd(undefined1 (*param_1) [16],undefined1 (*param_2) [16],longlong
 
 
 
+// Function: idct_8x8_add
+// Purpose: 8x8 inverse DCT with addition (IDCT + add residue to prediction).
+// Description: AVX2/SSE2 8x8 IDCT-add. Reads 8x8 16-bit DCT coefficients from
+//              `*param_1` (via indirection), performs the inverse DCT (butterfly
+//              stages with `pmaddwd`, `packssdw`, `pmulhrsw`), then adds the
+//              result to the existing 8-byte-wide pixel rows in `param_2` (with
+//              stride `param_3`), clamping each lane to [0, 0xff]. This is the
+//              standard "add residual to prediction" step used in video codecs
+//              (e.g., H.264/VP8/AV1 reconstruction).
 /* idct_8x8_add @ 0x1800049d0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */

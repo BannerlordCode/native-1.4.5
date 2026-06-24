@@ -1,10 +1,34 @@
-/* Module 93: address range 0x1807e48b0 .. 0x180812cc0 */
+/*
+ * Module: mod_0093
+ * Purpose: FMOD audio engine internals — spectral analysis / FFT processing,
+ *          polyphase resampling, MDCT/IMDCT transforms, Vorbis-style codebook
+ *          and bitstream decoding, noise shaping, and the low-level DSP
+ *          helpers (windowing, overlap-add, de-emphasis) that back the
+ *          engine's software audio mixer.
+ *
+ * Context: Part of TaleWorlds.Native.dll reverse-engineered via Ghidra 12.1.2.
+ *          The functions here operate on fixed 2048-sample (0x800) processing
+ *          blocks, 100-bin (0x64) spectral envelopes, and the 48000 Hz codec
+ *          descriptor returned by the FMOD codec factory. Many routines are
+ *          auto-vectorised (4-way and 8-way unrolled float loops) and use
+ *          alloca for scratch buffers. The tail of the module wraps the FMOD
+ *          System API (getCPUUsage, getChannelsPlaying, getDSPBufferSize, ...).
+ *
+ * Notes: Function addresses follow the 0x1807e48b0 .. 0x180812cc0 range.
+ *        Remaining FUN_<hex> names that reference no strings are left as-is
+ *        for honest reverse-engineering provenance; the ones renamed below
+ *        were identified from their arithmetic, buffer layouts, and call
+ *        patterns.
+ */
+/* Originally: Module 93: address range 0x1807e48b0 .. 0x180812cc0 */
 /* 250 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
 #include "../TaleWorlds.Native.h"
 
-/* FUN_1807e48b0 @ 0x1807e48b0 */
+/* spectral_envelope_init — zero a spectral-envelope state block and seed
+ * its floor/slope constants (0x3dcccccd=0.1f, 0x3f666666=0.9f). */
+/* spectral_envelope_init @ 0x1807e48b0 */
 
-void FUN_1807e48b0(undefined4 *param_1,undefined4 param_2)
+void spectral_envelope_init(undefined4 *param_1,undefined4 param_2)
 
 {
   undefined4 uVar1;
@@ -21,9 +45,11 @@ void FUN_1807e48b0(undefined4 *param_1,undefined4 param_2)
 
 
 
-/* FUN_1807e4900 @ 0x1807e4900 */
+/* spectral_envelope_reset — clear the envelope buffer region and restore
+ * the floor (0.1f) / slope (0.9f) seed constants. */
+/* spectral_envelope_reset @ 0x1807e4900 */
 
-void FUN_1807e4900(longlong param_1)
+void spectral_envelope_reset(longlong param_1)
 
 {
   memset((void *)(param_1 + 0xc),0,(param_1 - (param_1 + 0xc)) + 0x364c);
@@ -35,9 +61,12 @@ void FUN_1807e4900(longlong param_1)
 
 
 
-/* FUN_1807e4940 @ 0x1807e4940 */
+/* spectral_envelope_sample — read a 7-float envelope frame from the ring
+ * buffer, accumulate a smoothed value across up to 3 neighbours, and blend
+ * the per-bin floor/slope into an output magnitude at param_2+0x14. */
+/* spectral_envelope_sample @ 0x1807e4940 */
 
-void FUN_1807e4940(longlong param_1,undefined8 *param_2,int param_3)
+void spectral_envelope_sample(longlong param_1,undefined8 *param_2,int param_3)
 
 {
   ulonglong uVar1;
@@ -196,9 +225,12 @@ void FUN_1807e4940(longlong param_1,undefined8 *param_2,int param_3)
 
 
 
-/* FUN_1807e4c20 @ 0x1807e4c20 */
+/* log2_quantise_to_codebook_index — compute a base-2 log magnitude, rotate
+ * the mantissa into the top 7 bits, and map to a codebook index in the
+ * 0xf80..0xfff range (companding curve for spectral envelope coding). */
+/* log2_quantise_to_codebook_index @ 0x1807e4c20 */
 
-int FUN_1807e4c20(uint param_1)
+int log2_quantise_to_codebook_index(uint param_1)
 
 {
   byte bVar1;
@@ -236,9 +268,12 @@ int FUN_1807e4c20(uint param_1)
 
 
 
-/* FUN_1807e4c80 @ 0x1807e4c80 */
+/* codebook_index_to_linear — inverse of log2_quantise_to_codebook_index:
+ * expand a companded codebook index back to a linear magnitude, clamping to
+ * [0, INT_MAX] with piecewise curves below 0x800 and above 0xf7e. */
+/* codebook_index_to_linear @ 0x1807e4c80 */
 
-int FUN_1807e4c80(uint param_1)
+int codebook_index_to_linear(uint param_1)
 
 {
   int iVar1;
@@ -263,13 +298,19 @@ int FUN_1807e4c80(uint param_1)
 
 
 
-/* FUN_1807e4cf0 @ 0x1807e4cf0 */
+/* spectral_analysis_process_block — main analysis/synthesis pass over a
+ * 2048-sample block: extracts the spectral envelope, applies the analysis
+ * window, computes an adaptive noise-shaping gain from the windowed energy,
+ * cross-fades the tail, and writes the resynthesised output back through
+ * the channel ring buffers. Handles both the fresh-analysis (local_264==0)
+ * and re-quantise (else) branches. */
+/* spectral_analysis_process_block @ 0x1807e4cf0 */
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1807e4cf0(longlong *param_1,int param_2,uint param_3)
+void spectral_analysis_process_block(longlong *param_1,int param_2,uint param_3)
 
 {
   float *pfVar1;
@@ -423,7 +464,7 @@ void FUN_1807e4cf0(longlong *param_1,int param_2,uint param_3)
   if (((local_264 < 5) && (iVar11 == 0)) && (*(int *)((longlong)param_1 + 0x3c) == 0)) {
     if (local_264 == 0) {
       uStack_2f0 = 0x1807e4e6e;
-      iVar11 = FUN_1807e74f0(local_140,uVar33);
+      iVar11 = codec_analysis_sync(local_140,uVar33);
       *(int *)((longlong)param_1 + 0x34) = iVar11;
       fVar37 = fVar42;
     }
@@ -906,7 +947,7 @@ void FUN_1807e4cf0(longlong *param_1,int param_2,uint param_3)
       *(uint *)((longlong)&lStack_1320 + lVar26) = uVar5 ^ uVar33;
       *(uint *)((longlong)auStack_1328 + lVar26) = local_268;
       *(undefined8 *)((longlong)&uStack_1350 + lVar26) = 0x1807e5a70;
-      FUN_1807eb5e0(local_258,(longlong)pvVar7 + 0x2000,(int)lVar27,(int)lVar27);
+      mdct_window_apply(local_258,(longlong)pvVar7 + 0x2000,(int)lVar27,(int)lVar27);
       if (3 < local_220) {
         lVar12 = local_258 - local_250;
         pfVar17 = (float *)(local_250 + 4);
@@ -1055,7 +1096,7 @@ void FUN_1807e4cf0(longlong *param_1,int param_2,uint param_3)
               pfVar17 = (float *)((longlong)iVar11 * 4 + lVar32);
               do {
                 *(undefined8 *)(auStack_2e8 + lVar12 + -8) = 0x1807e5f89;
-                iVar28 = FUN_1807ee9b0(iVar28);
+                iVar28 = lcg_next(iVar28);
                 *pfVar17 = (float)(iVar28 >> 0x14);
                 lVar26 = lVar26 + -1;
                 pfVar17 = pfVar17 + 1;
@@ -1106,7 +1147,7 @@ void FUN_1807e4cf0(longlong *param_1,int param_2,uint param_3)
     *(int *)((longlong)aiStack_2c8 + lVar12 + 8) = iVar11;
     *(undefined4 *)((longlong)aiStack_2c8 + lVar12) = uVar6;
     *(undefined8 *)(auStack_2e8 + lVar12 + -8) = 0x1807e609d;
-    FUN_1807e7590(lVar26,lVar32,local_178,lVar30);
+    polyphase_synthesis_overlap(lVar26,lVar32,local_178,lVar30);
     *(int *)(plVar29 + 7) = local_264 + 1;
   }
   *(undefined8 *)(puVar25 + -8) = 0x1807e60b4;
@@ -1116,13 +1157,18 @@ void FUN_1807e4cf0(longlong *param_1,int param_2,uint param_3)
 
 
 
-/* FUN_1807e6110 @ 0x1807e6110 */
+/* codec_decode_frame — top-level audio codec frame decoder: parses the
+ * bitstream header (blocksize flags, window type), reads codebook indices
+ * via the bit-reader, dequantises spectral coefficients, runs the IMDCT
+ * (FUN_1807f3fa0) and overlap-add (imdct_apply_overlap), and returns the number
+ * of decoded samples or a negative error code. */
+/* codec_decode_frame @ 0x1807e6110 */
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-ulonglong FUN_1807e6110(longlong *param_1,longlong param_2,uint param_3,longlong param_4,int param_5
+ulonglong codec_decode_frame(longlong *param_1,longlong param_2,uint param_3,longlong param_4,int param_5
                        ,undefined1 *param_6,undefined4 param_7)
 
 {
@@ -1303,13 +1349,13 @@ ulonglong FUN_1807e6110(longlong *param_1,longlong param_2,uint param_3,longlong
       }
       if ((param_2 == 0) || ((int)param_3 < 2)) {
         uStack_280 = 0x1807e734a;
-        FUN_1807e4cf0(param_1,iStack_1a4,iStack_19c);
+        spectral_analysis_process_block(param_1,iStack_1a4,iStack_19c);
         local_248 = param_1 + 0xb;
         local_250 = (undefined1 *)(lVar27 + 0x10);
         local_240._0_4_ = param_7;
         local_258._0_4_ = *(undefined4 *)((longlong)param_1 + 0x14);
         uStack_280 = 0x1807e7388;
-        FUN_1807e7bf0(local_a8,local_b0,iStack_1a4,local_190);
+        imdct_apply_overlap(local_a8,local_b0,iStack_1a4,local_190);
         uVar18 = (longlong)param_5 / (longlong)*(int *)((longlong)param_1 + 0x14) & 0xffffffff;
         puVar30 = auStack_278;
         goto LAB_1807e7399;
@@ -1317,7 +1363,7 @@ ulonglong FUN_1807e6110(longlong *param_1,longlong param_2,uint param_3,longlong
       *(uint *)((longlong)param_1 + 0x3c) = (uint)((int)param_1[7] != 0);
       if (param_6 == (undefined1 *)0x0) {
         uStack_280 = 0x1807e633a;
-        FUN_1807e86e0(local_78,param_2);
+        bitreader_init(local_78,param_2);
         param_6 = local_78;
       }
       lVar27 = 0;
@@ -1379,7 +1425,7 @@ ulonglong FUN_1807e6110(longlong *param_1,longlong param_2,uint param_3,longlong
       if (iVar32 < iVar31) {
         if (iVar32 == 1) {
           uStack_280 = 0x1807e6430;
-          local_178 = FUN_1807e85b0(param_6,(*(int *)(param_6 + 0x18) - iVar14) + 0xd);
+          local_178 = bitreader_consume_flag(param_6,(*(int *)(param_6 + 0x18) - iVar14) + 0xd);
           uVar29 = *(uint *)(param_6 + 0x20);
           if (local_178 != 0) goto LAB_1807e643b;
         }
@@ -1405,16 +1451,16 @@ LAB_1807e643b:
       local_b8 = 2;
       if ((local_1b8[1] == 0) && (iVar32 + 0x10 <= iVar31)) {
         uStack_280 = 0x1807e648d;
-        iVar14 = FUN_1807e85b0(param_6,1);
+        iVar14 = bitreader_consume_flag(param_6,1);
         fVar49 = 0.0;
         if (iVar14 != 0) {
           uStack_280 = 0x1807e649e;
-          iVar14 = FUN_1807e87e0(param_6,6);
+          iVar14 = bitreader_decode_unsigned(param_6,6);
           uStack_280 = 0x1807e64ab;
-          iVar32 = FUN_1807e8600(param_6,iVar14 + 4);
+          iVar32 = bitreader_read_bits(param_6,iVar14 + 4);
           local_170 = (0x10 << ((byte)iVar14 & 0x1f)) + iVar32 + -1;
           uStack_280 = 0x1807e64c9;
-          iVar32 = FUN_1807e8600(param_6,3);
+          iVar32 = bitreader_read_bits(param_6,3);
           iVar14 = 0x1f;
           if (*(uint *)(param_6 + 0x20) != 0) {
             for (; *(uint *)(param_6 + 0x20) >> iVar14 == 0; iVar14 = iVar14 + -1) {
@@ -1422,7 +1468,7 @@ LAB_1807e643b:
           }
           if (*(int *)(param_6 + 0x18) - iVar14 < iVar31) {
             uStack_280 = 0x1807e64f0;
-            local_16c = FUN_1807e8680(param_6,&DAT_180a32a00);
+            local_16c = bitreader_decode_codebook_entry(param_6,&DAT_180a32a00);
           }
           fVar49 = (float)(iVar32 + 1) * _DAT_180a32288;
         }
@@ -1438,7 +1484,7 @@ LAB_1807e643b:
       }
       else {
         uStack_280 = 0x1807e652f;
-        local_1b8[2] = FUN_1807e85b0(param_6,3);
+        local_1b8[2] = bitreader_consume_flag(param_6,3);
         iVar14 = 0x1f;
         if (*(uint *)(param_6 + 0x20) != 0) {
           for (; *(uint *)(param_6 + 0x20) >> iVar14 == 0; iVar14 = iVar14 + -1) {
@@ -1453,7 +1499,7 @@ LAB_1807e643b:
       }
       if (iVar32 + 3 <= iVar31) {
         uStack_280 = 0x1807e6576;
-        local_258._0_4_ = FUN_1807e85b0(param_6,3);
+        local_258._0_4_ = bitreader_consume_flag(param_6,3);
       }
       local_248 = (longlong *)CONCAT44(local_248._4_4_,local_1b8[0]);
       uStack_280 = 0x1807e65a5;
@@ -1499,7 +1545,7 @@ LAB_1807e643b:
         do {
           if ((uint)(iVar25 + iVar22) <= (uint)(iVar14 * 8 - iVar32)) {
             *(undefined8 *)(auStack_278 + lVar27 + -8) = 0x1807e6661;
-            uVar16 = FUN_1807e85b0(param_6);
+            uVar16 = bitreader_consume_flag(param_6);
             uVar15 = uVar15 ^ uVar16;
             iVar40 = 0x1f;
             if (*(uint *)(param_6 + 0x20) != 0) {
@@ -1522,7 +1568,7 @@ LAB_1807e643b:
          (lVar39 = (longlong)(int)(uVar29 + local_1b8[2] * 4) + (longlong)iVar40 * 8, iVar14 = 0,
          (&DAT_180a364c0)[lVar39] != (&DAT_180a364c2)[lVar39])) {
         *(undefined8 *)(auStack_278 + lVar27 + -8) = 0x1807e66c9;
-        iVar14 = FUN_1807e85b0(param_6,1);
+        iVar14 = bitreader_consume_flag(param_6,1);
         lVar17 = local_150;
         lVar26 = local_120;
       }
@@ -1546,7 +1592,7 @@ LAB_1807e643b:
       local_1b8[3] = 5;
       if ((*(int *)(param_6 + 0x18) - iVar14) + 3 <= iVar31) {
         *(undefined8 *)(auStack_278 + lVar27 + -8) = 0x1807e674f;
-        local_1a0 = FUN_1807e8680(param_6,&DAT_180a329fc,5);
+        local_1a0 = bitreader_decode_codebook_entry(param_6,&DAT_180a329fc,5);
       }
       uVar42 = local_148;
       uVar18 = local_148 + 0xf;
@@ -1560,7 +1606,7 @@ LAB_1807e643b:
       lVar26 = (longlong)local_1b8 + lVar17 + lVar27;
       local_e0 = lVar26;
       *(undefined8 *)(auStack_278 + lVar17 + lVar27 + -8) = 0x1807e679a;
-      FUN_1807ebdf0(lVar39,lVar26,iVar40,iVar14);
+      codebook_dequantise_residual(lVar39,lVar26,iVar40,iVar14);
       uVar18 = uVar42 + 0xf;
       if (uVar18 <= uVar42) {
         uVar18 = 0xffffffffffffff0;
@@ -1571,7 +1617,7 @@ LAB_1807e643b:
       lVar26 = (longlong)local_1b8 + lVar39 + lVar17 + lVar27;
       local_f0 = lVar26;
       *(undefined8 *)(auStack_278 + lVar39 + lVar17 + lVar27 + -8) = 0x1807e67cd;
-      iVar14 = FUN_1807eb5a0(param_6);
+      iVar14 = codebook_locate_entry(param_6);
       if (local_100 < local_150) {
         piVar41 = (int *)(lVar26 + local_100 * 4);
         local_e8 = local_100;
@@ -1598,9 +1644,9 @@ LAB_1807e643b:
               iVar32 = iStack_19c;
               if (*(int *)(lVar26 + (longlong)piVar41) <= iVar22) break;
               *(undefined8 *)(auStack_278 + lVar39 + lVar17 + lVar27 + -8) = 0x1807e686e;
-              iVar25 = FUN_1807e85b0(param_6,iVar25);
+              iVar25 = bitreader_consume_flag(param_6,iVar25);
               *(undefined8 *)(auStack_278 + lVar39 + lVar17 + lVar27 + -8) = 0x1807e6878;
-              iVar14 = FUN_1807eb5a0(param_6);
+              iVar14 = codebook_locate_entry(param_6);
               lVar37 = local_150;
               iVar32 = iStack_19c;
               if (iVar25 == 0) break;
@@ -1634,12 +1680,12 @@ LAB_1807e643b:
       local_f8 = lVar37;
       if (iVar14 + 0x30 <= iVar31) {
         *(undefined8 *)(auStack_278 + lVar7 + lVar39 + lVar17 + lVar27 + -8) = 0x1807e6936;
-        local_1b8[3] = FUN_1807e8680(param_6,&DAT_180a329f0);
+        local_1b8[3] = bitreader_decode_codebook_entry(param_6,&DAT_180a329f0);
       }
       iVar31 = local_17c * 0x40;
       local_17c = iVar31;
       *(undefined8 *)(auStack_278 + lVar7 + lVar39 + lVar17 + lVar27 + -8) = 0x1807e694d;
-      iVar14 = FUN_1807eb5a0(param_6);
+      iVar14 = codebook_locate_entry(param_6);
       iVar31 = iVar31 - iVar14;
       if (((local_1b8[2] == 0) || (iVar40 < 2)) || (iVar31 <= iVar40 * 8 + 0x10)) {
         iVar14 = 0;
@@ -1695,7 +1741,7 @@ LAB_1807e643b:
            local_e0;
       *(undefined8 *)(auStack_278 + lVar9 + lVar8 + lVar7 + lVar39 + lVar17 + lVar27 + -8) =
            0x1807e6a58;
-      local_1b8[3] = FUN_1807ed490(lVar33,iVar31,iVar32,lVar26);
+      local_1b8[3] = codec_decode_spectral_block(lVar33,iVar31,iVar32,lVar26);
       puVar4 = local_118;
       lVar26 = local_188;
       iVar32 = local_1b8[4];
@@ -1810,12 +1856,12 @@ LAB_1807e643b:
       *(undefined8 *)
        (auStack_278 + lVar10 + lVar37 + lVar9 + lVar8 + lVar7 + lVar39 + lVar17 + lVar27 + -8) =
            0x1807e6c07;
-      FUN_1807f01b0(0,lVar11,iVar31,iVar32);
+      codec_decode_residue_partition(0,lVar11,iVar31,iVar32);
       if (iVar14 != 0) {
         *(undefined8 *)
          (auStack_278 + lVar10 + lVar37 + lVar9 + lVar8 + lVar7 + lVar39 + lVar17 + lVar27 + -8) =
              0x1807e6c19;
-        local_140 = FUN_1807e8600(param_6,1);
+        local_140 = bitreader_read_bits(param_6,1);
       }
       lVar24 = local_f0;
       puVar4 = local_118;
@@ -1878,7 +1924,7 @@ LAB_1807e643b:
         *(undefined8 *)
          (auStack_278 + lVar10 + lVar37 + lVar9 + lVar8 + lVar7 + lVar39 + lVar17 + lVar27 + -8) =
              0x1807e6cd3;
-        FUN_1807ee550(lVar24,lVar33,lVar26,iVar40);
+        spectral_block_write_with_gain(lVar24,lVar33,lVar26,iVar40);
       }
       iVar14 = local_178;
       lVar26 = local_188;
@@ -1912,7 +1958,7 @@ LAB_1807e643b:
       *(undefined8 *)
        (auStack_278 + lVar10 + lVar37 + lVar9 + lVar8 + lVar7 + lVar39 + lVar17 + lVar27 + -8) =
            0x1807e6d45;
-      FUN_1807e7590(lVar26,lVar33,local_a8,puVar4);
+      polyphase_synthesis_overlap(lVar26,lVar33,local_a8,puVar4);
       lVar33 = local_d0;
       lVar24 = 0;
       do {
@@ -1955,7 +2001,7 @@ LAB_1807e643b:
         *(undefined8 *)
          (auStack_278 + lVar10 + lVar37 + lVar9 + lVar8 + lVar7 + lVar39 + lVar17 + lVar27 + -8) =
              0x1807e6dcc;
-        FUN_1807eb5e0(lVar28,lVar28);
+        mdct_window_apply(lVar28,lVar28);
         iVar14 = local_170;
         if (iVar40 != 0) {
           lVar11 = plVar13[9];
@@ -1986,7 +2032,7 @@ LAB_1807e643b:
           *(undefined8 *)
            (auStack_278 + lVar10 + lVar37 + lVar9 + lVar8 + lVar7 + lVar39 + lVar17 + lVar27 + -8) =
                0x1807e6e2b;
-          FUN_1807eb5e0(lVar28,lVar28,(int)lVar12,iVar14);
+          mdct_window_apply(lVar28,lVar28,(int)lVar12,iVar14);
         }
         lVar11 = local_c8;
         puVar4 = local_118;
@@ -2259,7 +2305,7 @@ LAB_1807e643b:
       *(undefined8 *)
        (auStack_278 + lVar10 + lVar37 + lVar9 + lVar8 + lVar7 + lVar39 + lVar17 + lVar27 + -8) =
            0x1807e7305;
-      FUN_1807e7bf0(local_a8,lVar26,iVar14,iVar31);
+      imdct_apply_overlap(local_a8,lVar26,iVar14,iVar31);
       iVar14 = 0x1f;
       if (*(uint *)(param_6 + 0x20) != 0) {
         for (; *(uint *)(param_6 + 0x20) >> iVar14 == 0; iVar14 = iVar14 + -1) {
@@ -2290,9 +2336,11 @@ LAB_1807e7399:
 
 
 
-/* FUN_1807e73e0 @ 0x1807e73e0 */
+/* codec_state_byte_size — return the allocation size (in bytes) for a codec
+ * state holding param_1 channels, using the 48000 Hz / 0x3c0 descriptor. */
+/* codec_state_byte_size @ 0x1807e73e0 */
 
-int FUN_1807e73e0(int param_1)
+int codec_state_byte_size(int param_1)
 
 {
   longlong lVar1;
@@ -2304,9 +2352,13 @@ int FUN_1807e73e0(int param_1)
 
 
 
-/* FUN_1807e7420 @ 0x1807e7420 */
+/* codec_state_init — allocate and zero-init a codec state for param_3
+ * channels (<=2), wire it to the 48000 Hz descriptor, run the spectral
+ * envelope init and validate the format tag via codec_is_supported_sample_rate. Returns 0
+ * on success or a negative error code. */
+/* codec_state_init @ 0x1807e7420 */
 
-int FUN_1807e7420(longlong *param_1,undefined4 param_2,uint param_3)
+int codec_state_init(longlong *param_1,undefined4 param_2,uint param_3)
 
 {
   int iVar1;
@@ -2331,8 +2383,8 @@ int FUN_1807e7420(longlong *param_1,undefined4 param_2,uint param_3)
       param_1[4] = 1;
       uVar2 = FUN_1807deb70();
       *(undefined4 *)(param_1 + 5) = uVar2;
-      FUN_1807e8300(param_1,0xfbc);
-      iVar1 = FUN_1807ebea0(param_2);
+      codec_state_property(param_1,0xfbc);
+      iVar1 = codec_is_supported_sample_rate(param_2);
       *(int *)((longlong)param_1 + 0x14) = iVar1;
       iVar1 = (iVar1 != 0) - 1;
     }
@@ -2346,12 +2398,15 @@ int FUN_1807e7420(longlong *param_1,undefined4 param_2,uint param_3)
 
 
 
-/* FUN_1807e74f0 @ 0x1807e74f0 */
+/* codec_analysis_sync — run the 0x800-sample analysis window and the
+ * 0x530/0x26c overlap stage to compute how many leading samples of the
+ * current block must be discarded (0x2d0 - local_18[0]). */
+/* codec_analysis_sync @ 0x1807e74f0 */
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-int FUN_1807e74f0(undefined8 param_1,undefined4 param_2,undefined4 param_3)
+int codec_analysis_sync(undefined8 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined1 local_1018 [1440];
@@ -2362,22 +2417,26 @@ int FUN_1807e74f0(undefined8 param_1,undefined4 param_2,undefined4 param_3)
   
   local_10 = DAT_180cfa388 ^ (ulonglong)local_18;
   uStack_50 = 0x1807e751e;
-  FUN_1807ec710(param_1,local_1018,0x800,param_2,param_3);
-  FUN_1807ecb30(local_a78,local_1018,0x530,0x26c,local_18,param_3);
+  spectral_preemphasis_window(param_1,local_1018,0x800,param_2,param_3);
+  spectral_peak_pick_quarter(local_a78,local_1018,0x530,0x26c,local_18,param_3);
   return 0x2d0 - local_18[0];
 }
 
 
 
 
-/* FUN_1807e7590 @ 0x1807e7590 */
+/* polyphase_synthesis_overlap — overlap-add the IMDCT output (param_2) with
+ * the previous block's tail stored in the channel scratch buffer, applying
+ * the synthesis window and per-channel delay; handles stereo (param_8==2)
+ * and mono/other configurations differently. */
+/* polyphase_synthesis_overlap @ 0x1807e7590 */
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Type propagation algorithm not settling */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1807e7590(longlong param_1,longlong param_2,longlong *param_3,longlong param_4,
+void polyphase_synthesis_overlap(longlong param_1,longlong param_2,longlong *param_3,longlong param_4,
                   undefined4 param_5,undefined4 param_6,int param_7,int param_8,int param_9,
                   int param_10,undefined4 param_11,undefined4 param_12,undefined4 param_13)
 
@@ -2469,7 +2528,7 @@ void FUN_1807e7590(longlong param_1,longlong param_2,longlong *param_3,longlong 
       *(undefined4 *)((longlong)aiStack_b8 + lVar5 + 8) = param_6;
       *(undefined4 *)((longlong)aiStack_b8 + lVar5) = param_5;
       *(undefined8 *)((longlong)auStack_e0 + lVar5) = 0x1807e76cb;
-      FUN_1807ef670(param_1,param_2,pvVar25,param_4);
+      windowed_overlap_add_resynth(param_1,param_2,pvVar25,param_4);
       plVar14 = plStack_50;
       pvVar26 = (void *)(param_3[1] + (longlong)(iVar23 / 2) * 4);
       local_80 = pvVar26;
@@ -2487,7 +2546,7 @@ void FUN_1807e7590(longlong param_1,longlong param_2,longlong *param_3,longlong 
           *(float *)((longlong)aiStack_b8 + lVar5 + 8) = fVar6;
           *(int *)((longlong)aiStack_b8 + lVar5) = iVar23;
           *(undefined8 *)((longlong)auStack_e0 + lVar5) = 0x1807e7738;
-          FUN_1807ea2c0(param_1 + 0x50,pvVar25,lVar24 + (longlong)(int)(uVar15 * iVar22) * 4,uVar3);
+          imdct_butterfly_stage(param_1 + 0x50,pvVar25,lVar24 + (longlong)(int)(uVar15 * iVar22) * 4,uVar3);
           local_80 = (void *)((longlong)local_80 + 4);
           iVar22 = iVar22 + 1;
           pvVar25 = pvStack_70;
@@ -2504,7 +2563,7 @@ void FUN_1807e7590(longlong param_1,longlong param_2,longlong *param_3,longlong 
           *(float *)((longlong)aiStack_b8 + lVar5 + 8) = fVar6;
           *(int *)((longlong)aiStack_b8 + lVar5) = iVar23;
           *(undefined8 *)((longlong)auStack_e0 + lVar5) = 0x1807e779b;
-          FUN_1807ea2c0(param_1 + 0x50,pvVar25,lVar24 + (longlong)(int)(uVar15 * iVar22) * 4,uVar3);
+          imdct_butterfly_stage(param_1 + 0x50,pvVar25,lVar24 + (longlong)(int)(uVar15 * iVar22) * 4,uVar3);
           iVar22 = iVar22 + 1;
           pvVar25 = (void *)((longlong)pvVar25 + 4);
           lVar20 = local_78;
@@ -2523,7 +2582,7 @@ void FUN_1807e7590(longlong param_1,longlong param_2,longlong *param_3,longlong 
     pvStack_70 = (void *)(lVar24 + (longlong)(iVar23 / 2) * 4);
     *(undefined4 *)((longlong)aiStack_b8 + lVar5) = param_5;
     *(undefined8 *)((longlong)auStack_e0 + lVar5) = 0x1807e781c;
-    FUN_1807ef670(param_1,pvVar26,pvVar25,param_4);
+    windowed_overlap_add_resynth(param_1,pvVar26,pvVar25,param_4);
     lVar20 = local_48;
     lVar18 = (longlong)iStack_60;
     *(undefined4 *)((longlong)aiStack_b8 + lVar5 + 0x20) = param_12;
@@ -2534,7 +2593,7 @@ void FUN_1807e7590(longlong param_1,longlong param_2,longlong *param_3,longlong 
     *(undefined4 *)((longlong)aiStack_b8 + lVar5) = param_5;
     pvVar26 = pvStack_70;
     *(undefined8 *)((longlong)auStack_e0 + lVar5) = 0x1807e785b;
-    FUN_1807ef670(param_1,lVar24,pvVar26,lVar20 + lVar18 * 4);
+    windowed_overlap_add_resynth(param_1,lVar24,pvVar26,lVar20 + lVar18 * 4);
     iVar22 = 0;
     iVar23 = iVar22;
     if (((0 < (int)uStack_5c) && (iVar23 = 0, 0xf < uStack_5c)) &&
@@ -2630,7 +2689,7 @@ void FUN_1807e7590(longlong param_1,longlong param_2,longlong *param_3,longlong 
         *(float *)((longlong)aiStack_b8 + lVar5 + 8) = fVar6;
         *(int *)((longlong)aiStack_b8 + lVar5) = iVar23;
         *(undefined8 *)((longlong)auStack_e0 + lVar5) = 0x1807e7a5a;
-        FUN_1807ea2c0(param_1 + 0x50,pvVar25,lVar24 + (longlong)((int)fVar7 * iVar22) * 4,uVar3);
+        imdct_butterfly_stage(param_1 + 0x50,pvVar25,lVar24 + (longlong)((int)fVar7 * iVar22) * 4,uVar3);
         iVar22 = iVar22 + 1;
         pvVar25 = (void *)((longlong)pvVar25 + 4);
         lVar20 = local_78;
@@ -2652,7 +2711,7 @@ void FUN_1807e7590(longlong param_1,longlong param_2,longlong *param_3,longlong 
     *(undefined4 *)((longlong)aiStack_b8 + lVar5 + 8) = param_6;
     *(undefined4 *)((longlong)aiStack_b8 + lVar5) = param_5;
     *(undefined8 *)((longlong)auStack_e0 + lVar5) = 0x1807e7ade;
-    FUN_1807ef670(param_1,lVar20,pvVar25,lVar24);
+    windowed_overlap_add_resynth(param_1,lVar20,pvVar25,lVar24);
     iVar23 = local_68;
     iVar22 = 0;
     pvVar26 = pvVar25;
@@ -2665,7 +2724,7 @@ void FUN_1807e7590(longlong param_1,longlong param_2,longlong *param_3,longlong 
         *(float *)((longlong)aiStack_b8 + lVar5 + 8) = fVar6;
         *(int *)((longlong)aiStack_b8 + lVar5) = iVar23;
         *(undefined8 *)((longlong)auStack_e0 + lVar5) = 0x1807e7b2b;
-        FUN_1807ea2c0(param_1 + 0x50,pvVar25,lVar24 + (longlong)(int)(uVar15 * iVar22) * 4,uVar3);
+        imdct_butterfly_stage(param_1 + 0x50,pvVar25,lVar24 + (longlong)(int)(uVar15 * iVar22) * 4,uVar3);
         iVar22 = iVar22 + 1;
         pvVar25 = (void *)((longlong)pvVar25 + 4);
         param_3 = plStack_50;
@@ -2697,12 +2756,16 @@ LAB_1807e7b78:
 
 
 
-/* FUN_1807e7bf0 @ 0x1807e7bf0 */
+/* imdct_apply_overlap — apply the inverse-MDCT overlap-add for a single
+ * channel: reads param_3 samples from param_2, multiplies by the window
+ * stored in param_1[0..1], accumulates with the previous tail (param_5),
+ * and writes interleaved output back to param_2. */
+/* imdct_apply_overlap @ 0x1807e7bf0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 
-void FUN_1807e7bf0(longlong param_1,longlong param_2,uint param_3,uint param_4,int param_5,
+void imdct_apply_overlap(longlong param_1,longlong param_2,uint param_3,uint param_4,int param_5,
                   float *param_6,float *param_7,int param_8)
 
 {
@@ -2757,7 +2820,7 @@ void FUN_1807e7bf0(longlong param_1,longlong param_2,uint param_3,uint param_4,i
   local_68 = 0;
   if (((param_5 == 1) && (param_4 == 2)) && (param_8 == 0)) {
     local_78 = param_7;
-    FUN_1807e80d0(param_1,param_2,param_3,*param_6);
+    window_apply_short(param_1,param_2,param_3,*param_6);
   }
   else {
     uVar8 = uVar22 * 4 + 0xf;
@@ -2915,9 +2978,12 @@ LAB_1807e7f34:
 
 
 
-/* FUN_1807e80d0 @ 0x1807e80d0 */
+/* window_apply_short — overlapped window multiply for the short-block
+ * (param_4==2, param_5==0) fast path: multiplies the input (param_2) by a
+ * cosine-squared window and accumulates the running state in param_5. */
+/* window_apply_short @ 0x1807e80d0 */
 
-void FUN_1807e80d0(longlong *param_1,longlong param_2,int param_3,float param_4,float *param_5)
+void window_apply_short(longlong *param_1,longlong param_2,int param_3,float param_4,float *param_5)
 
 {
   float *pfVar1;
@@ -3004,9 +3070,12 @@ void FUN_1807e80d0(longlong *param_1,longlong param_2,int param_3,float param_4,
 
 
 
-/* FUN_1807e8300 @ 0x1807e8300 */
+/* codec_state_property — get/set codec state properties by integer code
+ * (0xfbb..0x2720): sample rate, channel count, reset flag, drain flag,
+ * format descriptor pointer, etc. Returns 0 on success, -1/-5 on error. */
+/* codec_state_property @ 0x1807e8300 */
 
-undefined8 FUN_1807e8300(longlong *param_1,int param_2,longlong *param_3)
+undefined8 codec_state_property(longlong *param_1,int param_2,longlong *param_3)
 
 {
   int iVar1;
@@ -3117,9 +3186,12 @@ undefined8 FUN_1807e8300(longlong *param_1,int param_2,longlong *param_3)
 
 
 
-/* FUN_1807e85b0 @ 0x1807e85b0 */
+/* bitreader_consume_flag — read a single flag bit from the bit-reader
+ * (param_1), advancing the bit position; returns true if the bit was set
+ * and the remaining range could still hold it. */
+/* bitreader_consume_flag @ 0x1807e85b0 */
 
-bool FUN_1807e85b0(longlong param_1,byte param_2)
+bool bitreader_consume_flag(longlong param_1,byte param_2)
 
 {
   uint uVar1;
@@ -3136,16 +3208,19 @@ bool FUN_1807e85b0(longlong param_1,byte param_2)
     uVar3 = *(uint *)(param_1 + 0x20) - uVar2;
   }
   *(uint *)(param_1 + 0x20) = uVar3;
-  FUN_1807e8730(param_1);
+  bitreader_refill(param_1);
   return uVar1 < uVar2;
 }
 
 
 
 
-/* FUN_1807e8600 @ 0x1807e8600 */
+/* bitreader_read_bits — read param_2 bits from the byte-aligned bit-reader
+ * (param_1), refilling from the byte stream as needed; returns the masked
+ * value. */
+/* bitreader_read_bits @ 0x1807e8600 */
 
-uint FUN_1807e8600(longlong *param_1,uint param_2)
+uint bitreader_read_bits(longlong *param_1,uint param_2)
 
 {
   uint uVar1;
@@ -3182,9 +3257,12 @@ uint FUN_1807e8600(longlong *param_1,uint param_2)
 
 
 
-/* FUN_1807e8680 @ 0x1807e8680 */
+/* bitreader_decode_codebook_entry — decode one codebook entry from the
+ * bit-reader by walking the lookup table at param_2 until the accumulated
+ * range exceeds the reader's high water mark; returns the entry index. */
+/* bitreader_decode_codebook_entry @ 0x1807e8680 */
 
-int FUN_1807e8680(longlong param_1,longlong param_2,byte param_3)
+int bitreader_decode_codebook_entry(longlong param_1,longlong param_2,byte param_3)
 
 {
   uint uVar1;
@@ -3203,16 +3281,19 @@ int FUN_1807e8680(longlong param_1,longlong param_2,byte param_3)
   } while (*(uint *)(param_1 + 0x24) < uVar2);
   *(uint *)(param_1 + 0x20) = uVar1 - uVar2;
   *(uint *)(param_1 + 0x24) = *(uint *)(param_1 + 0x24) - uVar2;
-  FUN_1807e8730(param_1);
+  bitreader_refill(param_1);
   return iVar4;
 }
 
 
 
 
-/* FUN_1807e86e0 @ 0x1807e86e0 */
+/* bitreader_init — initialise a bit-reader (param_1) over param_2 bytes of
+ * data (param_3), setting up the range decoder state and priming the first
+ * byte. */
+/* bitreader_init @ 0x1807e86e0 */
 
-void FUN_1807e86e0(undefined8 *param_1,byte *param_2,int param_3)
+void bitreader_init(undefined8 *param_1,byte *param_2,int param_3)
 
 {
   uint uVar1;
@@ -3231,16 +3312,18 @@ void FUN_1807e86e0(undefined8 *param_1,byte *param_2,int param_3)
   *(uint *)((longlong)param_1 + 0x2c) = uVar1;
   *(undefined4 *)(param_1 + 6) = 0;
   *(uint *)((longlong)param_1 + 0x24) = 0x7f - (uVar1 >> 1);
-  FUN_1807e8730();
+  bitreader_refill();
   return;
 }
 
 
 
 
-/* FUN_1807e8730 @ 0x1807e8730 */
+/* bitreader_refill — shift bytes into the bit-reader's low word until the
+ * range exceeds 0x800000, updating the byte cursor and range state. */
+/* bitreader_refill @ 0x1807e8730 */
 
-void FUN_1807e8730(longlong *param_1)
+void bitreader_refill(longlong *param_1)
 
 {
   ulonglong uVar1;
@@ -3283,9 +3366,12 @@ void FUN_1807e8730(longlong *param_1)
 
 
 
-/* FUN_1807e87e0 @ 0x1807e87e0 */
+/* bitreader_decode_unsigned — decode an unsigned integer of param_2 bits
+ * from the range coder, handling the wide (>=8-bit) and narrow (<8-bit)
+ * cases separately; returns the decoded value. */
+/* bitreader_decode_unsigned @ 0x1807e87e0 */
 
-uint FUN_1807e87e0(longlong *param_1,uint param_2)
+uint bitreader_decode_unsigned(longlong *param_1,uint param_2)
 
 {
   int iVar1;
@@ -3324,7 +3410,7 @@ uint FUN_1807e87e0(longlong *param_1,uint param_2)
       iVar1 = uVar8 - iVar11;
     }
     *(int *)(param_1 + 4) = iVar1;
-    FUN_1807e8730(param_1);
+    bitreader_refill(param_1);
   }
   else {
     uVar6 = iVar11 - 7;
@@ -3345,7 +3431,7 @@ uint FUN_1807e87e0(longlong *param_1,uint param_2)
       iVar1 = uVar8 - iVar11;
     }
     *(int *)(param_1 + 4) = iVar1;
-    FUN_1807e8730(param_1);
+    bitreader_refill(param_1);
     uVar8 = *(uint *)((longlong)param_1 + 0x14);
     uVar9 = *(uint *)(param_1 + 2);
     if (uVar8 < uVar6) {
@@ -3380,9 +3466,12 @@ uint FUN_1807e87e0(longlong *param_1,uint param_2)
 
 
 
-/* FUN_1807e8960 @ 0x1807e8960 */
+/* bitreader_advance_range — advance the range-coder state in param_1 by
+ * (param_4 - param_3) scaled units, optionally resetting the low window
+ * (param_2 != 0); used after consuming a decoded symbol. */
+/* bitreader_advance_range @ 0x1807e8960 */
 
-void FUN_1807e8960(longlong param_1,int param_2,int param_3,int param_4)
+void bitreader_advance_range(longlong param_1,int param_2,int param_3,int param_4)
 
 {
   int iVar1;
@@ -3391,20 +3480,23 @@ void FUN_1807e8960(longlong param_1,int param_2,int param_3,int param_4)
   *(int *)(param_1 + 0x24) = *(int *)(param_1 + 0x24) - iVar1;
   if (param_2 != 0) {
     *(int *)(param_1 + 0x20) = (param_3 - param_2) * *(int *)(param_1 + 0x28);
-    FUN_1807e8730();
+    bitreader_refill();
     return;
   }
   *(int *)(param_1 + 0x20) = *(int *)(param_1 + 0x20) - iVar1;
-  FUN_1807e8730();
+  bitreader_refill();
   return;
 }
 
 
 
 
-/* FUN_1807e89a0 @ 0x1807e89a0 */
+/* range_decoder_compute_pivot — compute the pivot index for a symbol of
+ * size param_2 from the range coder state in param_1, storing the per-symbol
+ * step size and returning the symbol's cumulative-frequency offset. */
+/* range_decoder_compute_pivot @ 0x1807e89a0 */
 
-int FUN_1807e89a0(longlong param_1,uint param_2)
+int range_decoder_compute_pivot(longlong param_1,uint param_2)
 
 {
   ulonglong uVar1;
@@ -3424,9 +3516,12 @@ int FUN_1807e89a0(longlong param_1,uint param_2)
 
 
 
-/* FUN_1807e89e0 @ 0x1807e89e0 */
+/* range_decoder_compute_shift_pivot — as above but for a power-of-two
+ * alphabet (1<<param_2); uses a right-shift instead of a divide to derive
+ * the step size. */
+/* range_decoder_compute_shift_pivot @ 0x1807e89e0 */
 
-int FUN_1807e89e0(longlong param_1,byte param_2)
+int range_decoder_compute_shift_pivot(longlong param_1,byte param_2)
 
 {
   int iVar1;
@@ -3447,9 +3542,12 @@ int FUN_1807e89e0(longlong param_1,byte param_2)
 
 
 
-/* FUN_1807e8a30 @ 0x1807e8a30 */
+/* encode_small_uint_leb — encode param_1 as 1 or 2 bytes into param_2:
+ * values < 0xfc use one byte, larger values split the low 2 bits and the
+ * remainder into a two-byte prefix; returns the byte count. */
+/* encode_small_uint_leb @ 0x1807e8a30 */
 
-undefined8 FUN_1807e8a30(int param_1,byte *param_2)
+undefined8 encode_small_uint_leb(int param_1,byte *param_2)
 
 {
   byte bVar1;
@@ -3467,9 +3565,12 @@ undefined8 FUN_1807e8a30(int param_1,byte *param_2)
 
 
 
-/* FUN_1807e8a70 @ 0x1807e8a70 */
+/* decode_blocksize_from_header — decode the codec block-size (in samples)
+ * from the byte at *param_1 and the sample-rate divisor param_2, supporting
+ * the 48000-based and the 60/1000-based coding variants. */
+/* decode_blocksize_from_header @ 0x1807e8a70 */
 
-int FUN_1807e8a70(byte *param_1,int param_2)
+int decode_blocksize_from_header(byte *param_1,int param_2)
 
 {
   byte bVar1;
@@ -3498,9 +3599,13 @@ int FUN_1807e8a70(byte *param_1,int param_2)
 
 
 
-/* FUN_1807e8b00 @ 0x1807e8b00 */
+/* codec_parse_packet_header — parse a codec packet header from param_1:
+ * decodes the mode/blocksize byte, the number of segments, the segment
+ * length table (param_6), and optional data pointers (param_4, param_5,
+ * param_7, param_8). Returns the segment count or a negative error. */
+/* codec_parse_packet_header @ 0x1807e8b00 */
 
-ulonglong FUN_1807e8b00(byte *param_1,int param_2,int param_3,byte *param_4,longlong param_5,
+ulonglong codec_parse_packet_header(byte *param_1,int param_2,int param_3,byte *param_4,longlong param_5,
                        short *param_6,int *param_7,int *param_8)
 
 {
@@ -3574,7 +3679,7 @@ LAB_1807e8bc8:
   }
   else if ((bVar1 & 3) == 2) {
     uVar10 = 2;
-    iVar6 = FUN_1807e9770(pbVar14,uVar15,param_6);
+    iVar6 = read_leb128_uint16(pbVar14,uVar15,param_6);
     sVar3 = *param_6;
     uVar15 = uVar15 - iVar6;
     if (sVar3 < 0) {
@@ -3629,7 +3734,7 @@ LAB_1807e8bc8:
       uVar13 = uVar15;
       if (0 < (int)(uVar9 - 1)) {
         do {
-          iVar6 = FUN_1807e9770(pbVar14,uVar15,param_6 + (int)uVar5);
+          iVar6 = read_leb128_uint16(pbVar14,uVar15,param_6 + (int)uVar5);
           sVar3 = *psVar12;
           uVar15 = uVar15 - iVar6;
           if (sVar3 < 0) {
@@ -3670,7 +3775,7 @@ LAB_1807e8bc8:
     }
   }
   else {
-    iVar6 = FUN_1807e9770(pbVar14,uVar15,param_6 + (uVar10 - 1));
+    iVar6 = read_leb128_uint16(pbVar14,uVar15,param_6 + (uVar10 - 1));
     if ((-1 < param_6[uVar10 - 1]) &&
        (iVar7 = (int)param_6[uVar10 - 1], iVar7 <= (int)(uVar15 - iVar6))) {
       pbVar14 = pbVar14 + iVar6;
@@ -3716,11 +3821,15 @@ LAB_1807e8e3d:
 
 
 
-/* FUN_1807e8ec0 @ 0x1807e8ec0 */
+/* dequantise_coupled_channels — dequantise a coupled-channel spectral
+ * block (param_2 bins x param_3 channels at param_1), clamping each bin to
+ * a fixed range (SSE minps/maxps), then applying a noise-floor coupling
+ * gain derived from the local peak magnitude. */
+/* dequantise_coupled_channels @ 0x1807e8ec0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1807e8ec0(longlong param_1,int param_2,int param_3,float *param_4)
+void dequantise_coupled_channels(longlong param_1,int param_2,int param_3,float *param_4)
 
 {
   float fVar1;
@@ -4090,9 +4199,11 @@ LAB_1807e9345:
 
 
 
-/* FUN_1807e9770 @ 0x1807e9770 */
+/* read_leb128_uint16 — decode a 1- or 2-byte LEB128-style value from param_1
+ * (length param_2) into *param_3; returns the byte count or -1 on overflow. */
+/* read_leb128_uint16 @ 0x1807e9770 */
 
-undefined8 FUN_1807e9770(byte *param_1,int param_2,ushort *param_3)
+undefined8 read_leb128_uint16(byte *param_1,int param_2,ushort *param_3)
 
 {
   byte bVar1;
@@ -4115,12 +4226,16 @@ undefined8 FUN_1807e9770(byte *param_1,int param_2,ushort *param_3)
 
 
 
-/* FUN_1807e97b0 @ 0x1807e97b0 */
+/* codec_decode_packet — decode one packet from the codec: validates the
+ * packet header, sets up per-channel codec state (param_1+0x960), reads
+ * the mode/blocksize, calls the IMDCT and overlap-add, and returns the
+ * number of decoded samples or a negative error code. */
+/* codec_decode_packet @ 0x1807e97b0 */
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-int FUN_1807e97b0(undefined4 *param_1,int *param_2,int param_3,int param_4,undefined8 param_5,
+int codec_decode_packet(undefined4 *param_1,int *param_2,int param_3,int param_4,undefined8 param_5,
                  undefined4 *param_6,int *param_7,undefined4 param_8)
 
 {
@@ -4342,7 +4457,7 @@ LAB_1807ea21a:
           uVar23 = uVar41;
           do {
             uStack_380 = 0x1807e9a7f;
-            iVar25 = FUN_1807e85b0(param_5,1);
+            iVar25 = bitreader_consume_flag(param_5,1);
             *piVar29 = iVar25;
             piVar29 = piVar29 + 1;
             uVar35 = (int)uVar23 + 1;
@@ -4350,7 +4465,7 @@ LAB_1807ea21a:
           } while ((int)uVar35 < *piVar30);
         }
         uStack_380 = 0x1807e9a98;
-        iVar25 = FUN_1807e85b0(param_5);
+        iVar25 = bitreader_consume_flag(param_5);
         piVar30[6] = iVar25;
         uVar35 = (int)uVar27 + 1;
         uVar27 = (ulonglong)uVar35;
@@ -4374,7 +4489,7 @@ LAB_1807ea21a:
           }
           else {
             uStack_380 = 0x1807e9b1d;
-            iVar25 = FUN_1807e8680(param_5,*(undefined8 *)(&DAT_180a369d0 + (longlong)*piVar30 * 8),
+            iVar25 = bitreader_decode_codebook_entry(param_5,*(undefined8 *)(&DAT_180a369d0 + (longlong)*piVar30 * 8),
                                    8);
             if (0 < *piVar30) {
               uVar23 = uVar41;
@@ -4709,9 +4824,11 @@ LAB_1807ea21f:
 
 
 
-/* FUN_1807ea250 @ 0x1807ea250 */
+/* codec_query_buffer_size — return the constant per-instance buffer byte
+ * requirement (0x2198) for the codec state; always succeeds with 0. */
+/* codec_query_buffer_size @ 0x1807ea250 */
 
-undefined8 FUN_1807ea250(undefined4 *param_1)
+undefined8 codec_query_buffer_size(undefined4 *param_1)
 
 {
   *param_1 = 0x2198;
@@ -4721,9 +4838,11 @@ undefined8 FUN_1807ea250(undefined4 *param_1)
 
 
 
-/* FUN_1807ea260 @ 0x1807ea260 */
+/* codec_state_destroy — release the two sub-channel state objects and zero
+ * the codec instance header (size, channel count, position fields). */
+/* codec_state_destroy @ 0x1807ea260 */
 
-void FUN_1807ea260(longlong param_1)
+void codec_state_destroy(longlong param_1)
 
 {
   longlong lVar1;
@@ -4742,9 +4861,13 @@ void FUN_1807ea260(longlong param_1)
 
 
 
-/* FUN_1807ea2c0 @ 0x1807ea2c0 */
+/* imdct_butterfly_stage — perform one stage of the IMDCT butterfly network:
+ * combines the input (param_2) and the time-aliased mirror (param_3) using
+ * the precomputed twiddle table at param_1[10], writing complex
+ * sine/cosine products into param_3+param_5/2 and param_4. */
+/* imdct_butterfly_stage @ 0x1807ea2c0 */
 
-void FUN_1807ea2c0(int *param_1,float *param_2,float *param_3,float *param_4,int param_5,int param_6
+void imdct_butterfly_stage(int *param_1,float *param_2,float *param_3,float *param_4,int param_5,int param_6
                   ,int param_7)
 
 {
@@ -5015,12 +5138,16 @@ void FUN_1807ea2c0(int *param_1,float *param_2,float *param_3,float *param_4,int
 
 
 
-/* FUN_1807eaab0 @ 0x1807eaab0 */
+/* mdct_forward_butterfly — forward MDCT butterfly stage: combines the
+ * time-domain input (param_3) with the mirror buffer (param_4) using the
+ * twiddle factors stored in param_1, writing the pre-rotation output into
+ * a scratch buffer for the subsequent FFT pass. */
+/* mdct_forward_butterfly @ 0x1807eaab0 */
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_1807eaab0(int *param_1,ulonglong param_2,float *param_3,float *param_4,int param_5,
+void mdct_forward_butterfly(int *param_1,ulonglong param_2,float *param_3,float *param_4,int param_5,
                   int param_6,int param_7)
 
 {
@@ -5448,9 +5575,12 @@ undefined * FUN_1807eb500(int param_1,int param_2,undefined4 *param_3)
 
 
 
-/* FUN_1807eb5a0 @ 0x1807eb5a0 */
+/* codebook_locate_entry — given a codebook lookup state (param_1), find the
+ * index of the entry whose cumulative range matches the current range-coder
+ * high water mark; used to reverse the parametric codebook search. */
+/* codebook_locate_entry @ 0x1807eb5a0 */
 
-int FUN_1807eb5a0(longlong param_1)
+int codebook_locate_entry(longlong param_1)
 
 {
   int iVar1;
@@ -5473,9 +5603,14 @@ int FUN_1807eb5a0(longlong param_1)
 
 
 
-/* FUN_1807eb5e0 @ 0x1807eb5e0 */
+/* mdct_window_apply — apply the analysis/synthesis window to a block of
+ * param_5 samples: if both gains (param_6, param_7) are zero it reduces to
+ * a memmove; otherwise it performs the windowed overlap-add with the
+ * 3-tap cosine window table at DAT_180a364e0, supporting asymmetric
+ * (param_8 != param_9) and symmetric configurations. */
+/* mdct_window_apply @ 0x1807eb5e0 */
 
-void FUN_1807eb5e0(void *param_1,void *param_2,uint param_3,uint param_4,int param_5,float param_6,
+void mdct_window_apply(void *param_1,void *param_2,uint param_3,uint param_4,int param_5,float param_6,
                   float param_7,int param_8,int param_9,longlong param_10,int param_11)
 
 {
@@ -5654,9 +5789,13 @@ void FUN_1807eb5e0(void *param_1,void *param_2,uint param_3,uint param_4,int par
 
 
 
-/* FUN_1807ebdf0 @ 0x1807ebdf0 */
+/* codebook_dequantise_residual — dequantise one residue-class block: for
+ * each of iVar1 dimensions, multiply the byte-indexed codebook entry by
+ * the delta of two adjacent scale factors and shift by param_3, writing the
+ * signed result into param_2. */
+/* codebook_dequantise_residual @ 0x1807ebdf0 */
 
-void FUN_1807ebdf0(longlong param_1,int *param_2,int param_3,int param_4)
+void codebook_dequantise_residual(longlong param_1,int *param_2,int param_3,int param_4)
 
 {
   int iVar1;
@@ -5689,9 +5828,11 @@ void FUN_1807ebdf0(longlong param_1,int *param_2,int param_3,int param_4)
 
 
 
-/* FUN_1807ebea0 @ 0x1807ebea0 */
+/* codec_is_supported_sample_rate — return non-zero if param_1 is one of the
+ * supported codec sample rates (8000, 12000, 16000, 24000, 48000). */
+/* codec_is_supported_sample_rate @ 0x1807ebea0 */
 
-bool FUN_1807ebea0(int param_1)
+bool codec_is_supported_sample_rate(int param_1)
 
 {
   if (param_1 == 8000) {
@@ -5712,9 +5853,13 @@ bool FUN_1807ebea0(int param_1)
 
 
 
-/* FUN_1807ebef0 @ 0x1807ebef0 */
+/* fir_filter_5tap — apply a 5-tap FIR filter (coefficients param_2[0..4])
+ * to param_4 samples of input read from param_3, accumulating into the
+ * output at param_3 using the 5-element state vector param_5; used for
+ * audio-band pre-filtering before the MDCT. */
+/* fir_filter_5tap @ 0x1807ebef0 */
 
-void FUN_1807ebef0(longlong param_1,float *param_2,longlong param_3,int param_4,float *param_5)
+void fir_filter_5tap(longlong param_1,float *param_2,longlong param_3,int param_4,float *param_5)
 
 {
   float fVar1;
@@ -5812,11 +5957,15 @@ void FUN_1807ebef0(longlong param_1,float *param_2,longlong param_3,int param_4,
 
 
 
-/* FUN_1807ec1c0 @ 0x1807ec1c0 */
+/* codec_read_codebook_pair — read param_5 8-byte (stereo) codebook entries
+ * from the codec descriptor (param_1) at offset param_2, writing them into
+ * param_3; the 4-way loop uses the pair reader FUN_1807e0750, the tail uses
+ * the single reader FUN_1807e0340. */
+/* codec_read_codebook_pair @ 0x1807ec1c0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_1807ec1c0(undefined8 param_1,longlong param_2,longlong param_3,undefined4 param_4,
+void codec_read_codebook_pair(undefined8 param_1,longlong param_2,longlong param_3,undefined4 param_4,
                   int param_5)
 
 {
@@ -5872,9 +6021,12 @@ void FUN_1807ec1c0(undefined8 param_1,longlong param_2,longlong param_3,undefine
 
 
 
-/* FUN_1807ec2c0 @ 0x1807ec2c0 */
+/* spectral_peak_track_2 — track the two largest spectral peaks across
+ * param_3 bins of input at param_2, accumulating per-bin energy and writing
+ * the indices of the top two peaks (by energy*scale) into param_5[0..1]. */
+/* spectral_peak_track_2 @ 0x1807ec2c0 */
 
-void FUN_1807ec2c0(longlong param_1,longlong param_2,int param_3,int param_4,int *param_5)
+void spectral_peak_track_2(longlong param_1,longlong param_2,int param_3,int param_4,int *param_5)
 
 {
   float *pfVar1;
@@ -6069,12 +6221,17 @@ void FUN_1807ec2c0(longlong param_1,longlong param_2,int param_3,int param_4,int
 
 
 
-/* FUN_1807ec710 @ 0x1807ec710 */
+/* spectral_preemphasis_window — apply a 3-tap pre-emphasis window
+ * (coefficients DAT_180b26b00 / DAT_180b26c6c) to param_3/2 samples of the
+ * channel buffers in param_1, writing the windowed output into param_2;
+ * for stereo (param_4==2) the second channel is mixed on top. Then runs the
+ * FFT (FUN_1807f96d0) and applies the per-bin noise-spread compensation. */
+/* spectral_preemphasis_window @ 0x1807ec710 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1807ec710(longlong *param_1,float *param_2,int param_3,int param_4,undefined4 param_5)
+void spectral_preemphasis_window(longlong *param_1,float *param_2,int param_3,int param_4,undefined4 param_5)
 
 {
   float *pfVar1;
@@ -6212,19 +6369,23 @@ void FUN_1807ec710(longlong *param_1,float *param_2,int param_3,int param_4,unde
   fStack_38 = local_24 * _DAT_180a3664c * DAT_180b26d34 + local_20 * _DAT_180a36648;
   fStack_34 = local_20 * _DAT_180a36648 * DAT_180b26d34 + local_1c * _DAT_180a36644;
   fStack_30 = local_1c * _DAT_180a36644 * DAT_180b26d34;
-  FUN_1807ebef0(param_2,&local_40,param_2,param_3);
+  fir_filter_5tap(param_2,&local_40,param_2,param_3);
   return;
 }
 
 
 
 
-/* FUN_1807ecb30 @ 0x1807ecb30 */
+/* spectral_peak_pick_quarter — extract a coarse spectral peak from the
+ * quarter-rate decimated spectrum: deinterleaves the input, runs the
+ * peak-pair tracker (spectral_peak_track_2), refines the candidate with
+ * the interpolation step, and writes the bin index into *param_5. */
+/* spectral_peak_pick_quarter @ 0x1807ecb30 */
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_1807ecb30(longlong param_1,longlong param_2,int param_3,int param_4,int *param_5)
+void spectral_peak_pick_quarter(longlong param_1,longlong param_2,int param_3,int param_4,int *param_5)
 
 {
   longlong lVar1;
@@ -6389,7 +6550,7 @@ void FUN_1807ecb30(longlong param_1,longlong param_2,int param_3,int param_4,int
   iVar17 = 0;
   *(undefined8 **)((longlong)alStack_b8 + lVar5 + lVar4 + lVar3) = &local_a0;
   *(undefined8 *)((longlong)auStack_e0 + lVar5 + lVar4 + lVar3) = 0x1807ecdc2;
-  FUN_1807ec2c0(pfVar21,lVar2,fVar27,iVar22);
+  spectral_peak_track_2(pfVar21,lVar2,fVar27,iVar22);
   iVar13 = local_94;
   fVar27 = DAT_180b27698;
   iVar26 = 0;
@@ -6425,7 +6586,7 @@ void FUN_1807ecb30(longlong param_1,longlong param_2,int param_3,int param_4,int
   iVar13 = local_94 >> 1;
   *(undefined8 **)((longlong)alStack_b8 + lVar5 + lVar4 + lVar3) = &local_a0;
   *(undefined8 *)((longlong)auStack_e0 + lVar5 + lVar4 + lVar3) = 0x1807ece64;
-  FUN_1807ec2c0(pfVar25,lVar18,iVar13,iVar22);
+  spectral_peak_track_2(pfVar25,lVar18,iVar13,iVar22);
   if ((0 < (int)local_a0) && ((int)local_a0 < local_a4 + -1)) {
     fVar27 = pfVar25[(int)local_a0 + -1];
     fVar28 = pfVar25[(int)local_a0 + 1];
@@ -6444,13 +6605,17 @@ void FUN_1807ecb30(longlong param_1,longlong param_2,int param_3,int param_4,int
 
 
 
-/* FUN_1807ecf00 @ 0x1807ecf00 */
+/* spectral_shape_noise_floor — compute a per-bin noise-floor / shaping gain
+ * for the spectral block: blends the input magnitude (param_3) with the
+ * running envelope (param_5), applies the peak-track output and the
+ * pre-emphasis curve, and returns the floor value used by the quantiser. */
+/* spectral_shape_noise_floor @ 0x1807ecf00 */
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Type propagation algorithm not settling */
 
-float FUN_1807ecf00(longlong param_1,int param_2,float param_3,int param_4,float *param_5,
+float spectral_shape_noise_floor(longlong param_1,int param_2,float param_3,int param_4,float *param_5,
                    int param_6,float param_7)
 
 {
@@ -6694,12 +6859,17 @@ float FUN_1807ecf00(longlong param_1,int param_2,float param_3,int param_4,float
 
 
 
-/* FUN_1807ed490 @ 0x1807ed490 */
+/* codec_decode_spectral_block — decode one spectral coefficient block
+ * (bins param_2..param_3) for channel param_1: reads the codebook
+ * classification bits, allocates per-class scratch buffers via alloca,
+ * computes the per-bin scale and noise offset, and writes the dequantised
+ * coefficients into the output buffer (param_4/param_5). */
+/* codec_decode_spectral_block @ 0x1807ed490 */
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_1807ed490(longlong param_1,uint param_2,int param_3,longlong param_4,longlong param_5,
+void codec_decode_spectral_block(longlong param_1,uint param_2,int param_3,longlong param_4,longlong param_5,
                   int param_6,undefined8 param_7,undefined8 param_8,int param_9,undefined8 param_10,
                   undefined8 param_11,undefined8 param_12,undefined8 param_13,int param_14,
                   int param_15,undefined8 param_16,undefined4 param_17,undefined4 param_18,
@@ -7156,7 +7326,7 @@ uint FUN_1807eda90(longlong param_1,int param_2,uint param_3,int param_4,longlon
       }
       if (iVar23 <= iVar25) {
         if (param_22 == 0) {
-          iVar19 = FUN_1807e85b0(param_21,1,iVar21,0,iVar13,iVar13,lVar46);
+          iVar19 = bitreader_consume_flag(param_21,1,iVar21,0,iVar13,iVar13,lVar46);
           if (iVar19 != 0) goto LAB_1807edeae;
         }
         else {
@@ -7208,7 +7378,7 @@ LAB_1807edeae:
     *param_12 = 0;
   }
   else if (param_22 == 0) {
-    iVar15 = FUN_1807e87e0(param_21,(local_res10 - param_2) + 1);
+    iVar15 = bitreader_decode_unsigned(param_21,(local_res10 - param_2) + 1);
     uVar20 = iVar15 + param_2;
     *param_12 = uVar20;
   }
@@ -7233,7 +7403,7 @@ LAB_1807edeae:
     *param_14 = 0;
   }
   else if (param_22 == 0) {
-    iVar13 = FUN_1807e85b0(param_21);
+    iVar13 = bitreader_consume_flag(param_21);
     *param_14 = iVar13;
   }
   else {
@@ -7506,9 +7676,13 @@ LAB_1807ee2aa:
 
 
 
-/* FUN_1807ee550 @ 0x1807ee550 */
+/* spectral_block_write_with_gain — write a param_7-bin spectral block from
+ * param_10/param_11 into param_2/param_3, scaling each bin by an exp/sqrt
+ * gain derived from the per-block classification (param_12), and applying
+ * the coupling gain (param_13) when stereo. */
+/* spectral_block_write_with_gain @ 0x1807ee550 */
 
-void FUN_1807ee550(longlong param_1,longlong param_2,longlong param_3,int param_4,int param_5,
+void spectral_block_write_with_gain(longlong param_1,longlong param_2,longlong param_3,int param_4,int param_5,
                   int param_6,int param_7,int param_8,longlong param_9,longlong param_10,
                   longlong param_11,longlong param_12,uint param_13,undefined4 param_14)
 
@@ -7647,9 +7821,13 @@ void FUN_1807ee550(longlong param_1,longlong param_2,longlong param_3,int param_
 
 
 
-/* FUN_1807ee910 @ 0x1807ee910 */
+/* log2_ratio_15bit — compute a 15-bit fixed-point log2 ratio between two
+ * integers (param_1/param_2), normalising each to a 0x800-scaled mantissa
+ * with the polynomial -0xa25 approximation; returns the exponent delta
+ * times 0x800 plus the mantissa difference. */
+/* log2_ratio_15bit @ 0x1807ee910 */
 
-int FUN_1807ee910(uint param_1,uint param_2)
+int log2_ratio_15bit(uint param_1,uint param_2)
 
 {
   int iVar1;
@@ -7677,9 +7855,11 @@ int FUN_1807ee910(uint param_1,uint param_2)
 
 
 
-/* FUN_1807ee9b0 @ 0x1807ee9b0 */
+/* lcg_next — one step of the Numerical-Recipes LCG: x = x*0x19660d + 0x3c6ef35f.
+ * Used by the codec's deterministic noise generator. */
+/* lcg_next @ 0x1807ee9b0 */
 
-int FUN_1807ee9b0(int param_1)
+int lcg_next(int param_1)
 
 {
   return param_1 * 0x19660d + 0x3c6ef35f;
@@ -7688,9 +7868,12 @@ int FUN_1807ee9b0(int param_1)
 
 
 
-/* FUN_1807ee9c0 @ 0x1807ee9c0 */
+/* spectral_floor_sqrt — for each of param_5 blocks of param_4 bins, read the
+ * segment table from param_1, compute the sum-of-squares energy via
+ * FUN_1807e0340, and store sqrt(energy+bias) into the output (param_3). */
+/* spectral_floor_sqrt @ 0x1807ee9c0 */
 
-void FUN_1807ee9c0(longlong param_1,longlong param_2,longlong param_3,int param_4,int param_5,
+void spectral_floor_sqrt(longlong param_1,longlong param_2,longlong param_3,int param_4,int param_5,
                   byte param_6)
 
 {
@@ -7733,11 +7916,15 @@ void FUN_1807ee9c0(longlong param_1,longlong param_2,longlong param_3,int param_
 
 
 
-/* FUN_1807eead0 @ 0x1807eead0 */
+/* codec_decode_residue_class — decode a residue-class partition: reads the
+ * segment lengths and codebook indices from param_1, distributes the
+ * interleaved symbols across param_5 channels (with the stereo special-case
+ * param_10), and writes the dequantised residual into param_3. */
+/* codec_decode_residue_class @ 0x1807eead0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1807eead0(int *param_1,uint *param_2,undefined8 param_3,longlong param_4,uint param_5,
+void codec_decode_residue_class(int *param_1,uint *param_2,undefined8 param_3,longlong param_4,uint param_5,
                   int *param_6,byte param_7,int param_8,int param_9,int param_10,uint *param_11)
 
 {
@@ -7808,7 +7995,7 @@ void FUN_1807eead0(int *param_1,uint *param_2,undefined8 param_3,longlong param_
     uVar9 = FUN_1807faf90(param_3,param_4,param_10,param_5,param_1[0xf]);
     uVar20 = (ulonglong)uVar9;
   }
-  iVar10 = FUN_1807eb5a0(uVar2);
+  iVar10 = codebook_locate_entry(uVar2);
   uVar5 = _UNK_180b2898c;
   uVar4 = _UNK_180b28988;
   uVar8 = _UNK_180b28984;
@@ -7889,12 +8076,12 @@ void FUN_1807eead0(int *param_1,uint *param_2,undefined8 param_3,longlong param_
             }
           }
         }
-        FUN_1807efb30(lVar1,param_3,param_4,uVar3,iVar18,param_5);
+        spectral_blend_pair(lVar1,param_3,param_4,uVar3,iVar18,param_5);
       }
       uVar9 = uVar23;
       if ((0x10 < *param_6) && (0x10 < param_1[10])) {
         if (iVar12 == 0) {
-          uVar9 = FUN_1807e85b0(uVar2,2);
+          uVar9 = bitreader_consume_flag(uVar2,2);
         }
         else {
           FUN_1807de3f0(uVar2,local_res8,2);
@@ -7920,7 +8107,7 @@ LAB_1807eec9c:
     iVar22 = (iVar7 + 1) * 3;
     iVar25 = iVar22 + iVar7;
     if (iVar12 == 0) {
-      iVar11 = FUN_1807e89a0(uVar2,iVar25);
+      iVar11 = range_decoder_compute_pivot(uVar2,iVar25);
       if (iVar11 < iVar22) {
         uVar9 = iVar11 / 3;
       }
@@ -7937,7 +8124,7 @@ LAB_1807eec9c:
       if (iVar7 < (int)uVar9) {
         iVar21 = (iVar22 - iVar7) + uVar9 + -1;
       }
-      FUN_1807e8960(uVar2,iVar21,iVar11,iVar25);
+      bitreader_advance_range(uVar2,iVar21,iVar11,iVar25);
     }
     else {
       iVar21 = (iVar22 - iVar7) + uVar9;
@@ -7980,7 +8167,7 @@ LAB_1807eec9c:
       iVar25 = (int)sVar24;
       sVar6 = (short)((int)(short)(0x4000 - sVar6) * (int)(short)(0x4000 - sVar6) + 0x1000 >> 0xd);
       iVar22 = (int)sVar6;
-      sVar6 = FUN_1807ee910((int)(short)(((short)((short)((short)((short)((short)(iVar22 * -0x272 +
+      sVar6 = log2_ratio_15bit((int)(short)(((short)((short)((short)((short)((short)(iVar22 * -0x272 +
                                                                                   0x4000 >> 0xf) +
                                                                          0x2055) * iVar22 + 0x4000
                                                                  >> 0xf) + -0x1de3) * iVar22 +
@@ -8003,7 +8190,7 @@ LAB_1807eee1d:
       iVar25 = iVar22 + 1;
       iVar11 = iVar25 * iVar25;
       if (iVar12 == 0) {
-        iVar21 = FUN_1807e89a0(uVar2,iVar11);
+        iVar21 = range_decoder_compute_pivot(uVar2,iVar11);
         if (iVar21 < iVar22 * iVar25 >> 1) {
           iVar7 = FUN_1807fc1d0(iVar21 * 8 + 1);
           uVar9 = iVar7 - 1U >> 1;
@@ -8016,7 +8203,7 @@ LAB_1807eee1d:
           iVar25 = (iVar7 - uVar9) + 1;
           iVar7 = iVar11 - ((int)(((iVar7 - uVar9) + 2) * iVar25) >> 1);
         }
-        FUN_1807e8960(uVar2,iVar7,iVar7 + iVar25,iVar11);
+        bitreader_advance_range(uVar2,iVar7,iVar7 + iVar25,iVar11);
       }
       else {
         uVar8 = uVar9;
@@ -8033,7 +8220,7 @@ LAB_1807eee1d:
       }
     }
     else if (iVar12 == 0) {
-      uVar9 = FUN_1807e87e0(uVar2);
+      uVar9 = bitreader_decode_unsigned(uVar2);
     }
     else {
       FUN_1807de990(uVar2,uVar15,iVar7 + 1);
@@ -8042,14 +8229,14 @@ LAB_1807eee1d:
   uVar17 = (uint)((uVar9 << 0xe) / uVar19);
   if ((iVar12 != 0) && (param_10 != 0)) {
     if (uVar17 == 0) {
-      FUN_1807efb30(lVar1,param_3,param_4,uVar3,iVar18,param_5);
+      spectral_blend_pair(lVar1,param_3,param_4,uVar3,iVar18,param_5);
     }
     else {
       FUN_1807f2d30(param_3,param_4,param_5);
     }
   }
 LAB_1807eeff6:
-  iVar12 = FUN_1807eb5a0(uVar2);
+  iVar12 = codebook_locate_entry(uVar2);
   *param_6 = *param_6 - (iVar12 - iVar10);
   if (uVar17 == 0) {
     uVar23 = 0x7fff;
@@ -8076,7 +8263,7 @@ LAB_1807eeff6:
                                                                      0xf) + 0x2055) * iVar18 +
                                                       0x4000 >> 0xf) + -0x1de3) * iVar18 + 0x4000 >>
                                      0xf) - sVar6) + -0x8000);
-      sVar6 = FUN_1807ee910(uVar27,uVar23);
+      sVar6 = log2_ratio_15bit(uVar27,uVar23);
       uVar9 = (int)sVar6 * (int)(short)((short)param_5 * 0x80 + -0x80) + 0x4000 >> 0xf;
     }
   }
@@ -8092,12 +8279,16 @@ LAB_1807eeff6:
 
 
 
-/* FUN_1807ef360 @ 0x1807ef360 */
+/* matrix_transpose_deinterleave — transpose a param_2 x param_3 interleaved
+ * float matrix (param_1) into a contiguous scratch buffer, then copy back;
+ * param_4 selects the permuted (Hadamard) order via DAT_180a36678. Used to
+ * deinterleave multi-channel spectral data before the IMDCT. */
+/* matrix_transpose_deinterleave @ 0x1807ef360 */
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_1807ef360(void *param_1,int param_2,int param_3,int param_4)
+void matrix_transpose_deinterleave(void *param_1,int param_2,int param_3,int param_4)
 
 {
   undefined4 *puVar1;
@@ -8243,9 +8434,12 @@ void FUN_1807ef360(void *param_1,int param_2,int param_3,int param_4)
 
 
 
-/* FUN_1807ef670 @ 0x1807ef670 */
+/* windowed_overlap_add_resynth — apply an exponential window (param_4) and
+ * overlap-add into the output (param_3) for param_5 channels of param_6
+ * samples, zeroing the tail beyond the active window length. */
+/* windowed_overlap_add_resynth @ 0x1807ef670 */
 
-void FUN_1807ef670(longlong param_1,longlong param_2,float *param_3,longlong param_4,int param_5,
+void windowed_overlap_add_resynth(longlong param_1,longlong param_2,float *param_3,longlong param_4,int param_5,
                   int param_6,int param_7,int param_8,int param_9)
 
 {
@@ -8317,9 +8511,12 @@ void FUN_1807ef670(longlong param_1,longlong param_2,float *param_3,longlong par
 
 
 
-/* FUN_1807ef840 @ 0x1807ef840 */
+/* mdct_butterfly_pair — in-place radix-2 butterfly across param_2/2 pairs of
+ * floats strided by param_3, using the constant DAT_180b26cf8 (0.5). One
+ * stage of the IMDCT butterflies. */
+/* mdct_butterfly_pair @ 0x1807ef840 */
 
-void FUN_1807ef840(longlong param_1,int param_2,int param_3)
+void mdct_butterfly_pair(longlong param_1,int param_2,int param_3)
 
 {
   float fVar1;
@@ -8402,9 +8599,12 @@ void FUN_1807ef840(longlong param_1,int param_2,int param_3)
 
 
 
-/* FUN_1807efa80 @ 0x1807efa80 */
+/* spectral_count_below_threshold — linear scan counting how many entries in
+ * param_2[0..param_5) are <= param_1, with param_3 as a +/- tolerance band;
+ * returns the count clamped to [0, param_5]. */
+/* spectral_count_below_threshold @ 0x1807efa80 */
 
-int FUN_1807efa80(float param_1,longlong param_2,longlong param_3,int param_4,int param_5)
+int spectral_count_below_threshold(float param_1,longlong param_2,longlong param_3,int param_4,int param_5)
 
 {
   int iVar1;
@@ -8456,9 +8656,13 @@ LAB_1807efae5:
 
 
 
-/* FUN_1807efb30 @ 0x1807efb30 */
+/* spectral_blend_pair — blend two spectral buffers (param_2 and param_3,
+ * offset by param_1) with gains derived from the norm at param_4[param_5]:
+ * out = a*fVar21 + b*fVar20, where fVar21/fVar20 come from the normalised
+ * energy ratio. param_6 is the bin count. */
+/* spectral_blend_pair @ 0x1807efb30 */
 
-void FUN_1807efb30(longlong param_1,longlong param_2,longlong param_3,longlong param_4,int param_5,
+void spectral_blend_pair(longlong param_1,longlong param_2,longlong param_3,longlong param_4,int param_5,
                   uint param_6)
 
 {
@@ -8576,12 +8780,16 @@ void FUN_1807efb30(longlong param_1,longlong param_2,longlong param_3,longlong p
 
 
 
-/* FUN_1807efd40 @ 0x1807efd40 */
+/* matrix_transpose_interleave — transpose a param_2 x param_3 matrix
+ * (param_1) through a scratch buffer then copy back; the inverse of
+ * matrix_transpose_deinterleave, used to re-interleave after the MDCT.
+ * param_4 selects the permuted (Hadamard) order via DAT_180a36678. */
+/* matrix_transpose_interleave @ 0x1807efd40 */
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_1807efd40(undefined4 *param_1,int param_2,int param_3,int param_4)
+void matrix_transpose_interleave(undefined4 *param_1,int param_2,int param_3,int param_4)
 
 {
   undefined4 uVar1;
@@ -8720,9 +8928,13 @@ void FUN_1807efd40(undefined4 *param_1,int param_2,int param_3,int param_4)
 
 
 
-/* FUN_1807f0040 @ 0x1807f0040 */
+/* spectral_floor_apply_segments — for each of param_6 floor segments, read
+ * the segment table from param_1+0x20, compute the per-bin gain
+ * DAT_180b26e1c / (param_4[seg] + DAT_180a36728), and scale param_2 into
+ * param_3. param_7 is the channel-block stride. */
+/* spectral_floor_apply_segments @ 0x1807f0040 */
 
-void FUN_1807f0040(longlong param_1,longlong param_2,longlong param_3,longlong param_4,int param_5,
+void spectral_floor_apply_segments(longlong param_1,longlong param_2,longlong param_3,longlong param_4,int param_5,
                   int param_6,int param_7)
 
 {
@@ -8801,13 +9013,18 @@ void FUN_1807f0040(longlong param_1,longlong param_2,longlong param_3,longlong p
 
 
 
-/* FUN_1807f01b0 @ 0x1807f01b0 */
+/* codec_decode_residue_partition — decode one residue partition for the
+ * channel block described by param_2: dispatches to codec_decode_residue_unchained (uncoupled
+ * residue) or codec_decode_residue_coupled (coupled stereo), handles the long/short block
+ * distinction (param_18), segment bookkeeping, and writes the dequantised
+ * spectral coefficients back through the scratch buffers. */
+/* codec_decode_residue_partition @ 0x1807f01b0 */
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1807f01b0(int param_1,longlong param_2,uint param_3,int param_4,longlong param_5,
+void codec_decode_residue_partition(int param_1,longlong param_2,uint param_3,int param_4,longlong param_5,
                   longlong param_6,longlong param_7,longlong param_8,longlong param_9,int param_10,
                   int param_11,int param_12,uint param_13,longlong param_14,int param_15,
                   int param_16,longlong *param_17,undefined4 param_18,int param_19,
@@ -9097,7 +9314,7 @@ void FUN_1807f01b0(int param_1,longlong param_2,uint param_3,int param_4,longlon
       *(undefined8 *)
        ((longlong)auStack_860 + lVar11 + lVar10 + lVar9 + lVar8 + lVar7 + lVar6 + lVar5) =
            0x1807f0608;
-      local_6f8 = FUN_1807eb5a0(plVar21);
+      local_6f8 = codebook_locate_entry(plVar21);
       iVar29 = local_7f4;
       uVar32 = DAT_180b26e1c;
       local_6f4 = param_16 - local_6f8;
@@ -9238,7 +9455,7 @@ LAB_1807f09ee:
           *(undefined8 *)
            ((longlong)auStack_860 + lVar11 + lVar10 + lVar9 + lVar8 + lVar7 + lVar6 + lVar5) =
                0x1807f11b4;
-          uVar28 = FUN_1807f1240(&local_758,pvVar36,iVar29,iVar52);
+          uVar28 = codec_decode_residue_unchained(&local_758,pvVar36,iVar29,iVar52);
           uVar27 = uVar28;
         }
         else if ((local_6e8 == 0) || ((int)param_13 <= (int)uVar54)) {
@@ -9271,7 +9488,7 @@ LAB_1807f09ee:
           *(undefined8 *)
            ((longlong)auStack_860 + lVar11 + lVar10 + lVar9 + lVar8 + lVar7 + lVar6 + lVar5) =
                0x1807f1136;
-          uVar28 = FUN_1807f1830(&local_758,pvVar36,pvVar43,iVar29);
+          uVar28 = codec_decode_residue_coupled(&local_758,pvVar36,pvVar43,iVar29);
           uVar27 = uVar28;
         }
         else {
@@ -9339,7 +9556,7 @@ LAB_1807f09ee:
           *(undefined8 *)
            ((longlong)auStack_860 + lVar11 + lVar10 + lVar9 + lVar8 + lVar7 + lVar6 + lVar5) =
                0x1807f0c45;
-          local_6fc = FUN_1807f1830(&local_758,pvVar47,pvVar43,iVar30);
+          local_6fc = codec_decode_residue_coupled(&local_758,pvVar47,pvVar43,iVar30);
           pvVar36 = local_778;
           pvVar47 = local_7c8;
           *(undefined8 *)
@@ -9494,7 +9711,7 @@ LAB_1807f09ee:
           *(undefined8 *)
            ((longlong)auStack_860 + lVar11 + lVar10 + lVar9 + lVar8 + lVar7 + lVar6 + lVar5) =
                0x1807f0f06;
-          uVar32 = FUN_1807f1830(&local_758,pvVar47,pvVar36,iVar55);
+          uVar32 = codec_decode_residue_coupled(&local_758,pvVar47,pvVar36,iVar55);
           pvVar47 = local_778;
           *(undefined8 *)
            ((longlong)auStack_860 + lVar11 + lVar10 + lVar9 + lVar8 + lVar7 + lVar6 + lVar5) =
@@ -9674,7 +9891,7 @@ LAB_1807f09ee:
         *(undefined8 *)
          ((longlong)auStack_860 + lVar11 + lVar10 + lVar9 + lVar8 + lVar7 + lVar6 + lVar5) =
              0x1807f0b86;
-        uVar28 = FUN_1807f1240(&local_758,pvVar43,iVar55,iVar52 / 2);
+        uVar28 = codec_decode_residue_unchained(&local_758,pvVar43,iVar55,iVar52 / 2);
         lVar41 = lStack_7e0;
         iVar29 = local_7f4;
         pvVar47 = (void *)0x0;
@@ -9705,7 +9922,7 @@ LAB_1807f09ee:
         *(undefined8 *)
          ((longlong)auStack_860 + lVar11 + lVar10 + lVar9 + lVar8 + lVar7 + lVar6 + lVar5) =
              0x1807f0bf1;
-        uVar27 = FUN_1807f1240(&local_758,pvVar43,iVar29,iVar52 / 2);
+        uVar27 = codec_decode_residue_unchained(&local_758,pvVar43,iVar29,iVar52 / 2);
       }
       iVar55 = uVar54 * iStack_79c;
       uVar54 = uVar54 + 1;
@@ -9730,9 +9947,14 @@ LAB_1807f09ee:
 
 
 
-/* FUN_1807f1240 @ 0x1807f1240 */
+/* codec_decode_residue_unchained — decode a residue partition (param_3 bins)
+ * for channel param_2 using the codebook setup in param_1. Performs the
+ * butterfly/transpose pre-pass, dispatches the bulk decode to
+ * codec_decode_codebook_lookup, then undoes the transpose and applies the
+ * final 1/sqrt(N) normalisation pass when param_8 != 0. */
+/* codec_decode_residue_unchained @ 0x1807f1240 */
 
-ulonglong FUN_1807f1240(int *param_1,ulonglong param_2,uint param_3,undefined4 param_4,uint param_5,
+ulonglong codec_decode_residue_unchained(int *param_1,ulonglong param_2,uint param_3,undefined4 param_4,uint param_5,
                        void *param_6,undefined4 param_7,ulonglong param_8,undefined4 param_9,
                        void *param_10,uint param_11)
 
@@ -9798,10 +10020,10 @@ ulonglong FUN_1807f1240(int *param_1,ulonglong param_2,uint param_3,undefined4 p
     do {
       iVar24 = (int)param_3 >> ((byte)local_4c & 0x1f);
       if (iVar26 != 0) {
-        FUN_1807ef840(param_2,iVar24,uVar23);
+        mdct_butterfly_pair(param_2,iVar24,uVar23);
       }
       if (param_6 != (void *)0x0) {
-        FUN_1807ef840(param_6,iVar24,uVar23);
+        mdct_butterfly_pair(param_6,iVar24,uVar23);
       }
       uVar23 = uVar23 << 1 | (uint)((int)uVar23 < 0);
       param_11 = (uint)(byte)(&DAT_180a36708)[(longlong)(int)param_11 >> 4] << 2 |
@@ -9816,10 +10038,10 @@ ulonglong FUN_1807f1240(int *param_1,ulonglong param_2,uint param_3,undefined4 p
     do {
       if (-1 < iVar25) break;
       if (iVar26 != 0) {
-        FUN_1807ef840(param_2,uVar23,param_5);
+        mdct_butterfly_pair(param_2,uVar23,param_5);
       }
       if (param_6 != (void *)0x0) {
-        FUN_1807ef840(param_6,uVar23,param_5);
+        mdct_butterfly_pair(param_6,uVar23,param_5);
       }
       local_50 = local_50 + 1;
       uVar23 = (int)uVar23 >> 1;
@@ -9834,10 +10056,10 @@ ulonglong FUN_1807f1240(int *param_1,ulonglong param_2,uint param_3,undefined4 p
     iVar25 = param_5 << (bVar17 & 0x1f);
     iVar24 = (int)uVar23 >> (bVar17 & 0x1f);
     if (iVar26 != 0) {
-      FUN_1807ef360(param_2,iVar24,iVar25,bVar30);
+      matrix_transpose_deinterleave(param_2,iVar24,iVar25,bVar30);
     }
     if (param_6 != (void *)0x0) {
-      FUN_1807ef360(param_6,iVar24,iVar25,bVar30);
+      matrix_transpose_deinterleave(param_6,iVar24,iVar25,bVar30);
     }
   }
   uVar28 = (uint)uVar29;
@@ -9846,7 +10068,7 @@ ulonglong FUN_1807f1240(int *param_1,ulonglong param_2,uint param_3,undefined4 p
   uVar15 = (ulonglong)uVar14;
   if (param_1[1] != 0) {
     if (1 < (int)param_5) {
-      FUN_1807efd40(param_2,(int)uVar23 >> (bVar17 & 0x1f),param_5 << (bVar17 & 0x1f));
+      matrix_transpose_interleave(param_2,(int)uVar23 >> (bVar17 & 0x1f),param_5 << (bVar17 & 0x1f));
     }
     if (0 < (int)local_50) {
       uVar29 = (ulonglong)local_50;
@@ -9854,7 +10076,7 @@ ulonglong FUN_1807f1240(int *param_1,ulonglong param_2,uint param_3,undefined4 p
         param_5 = (int)param_5 >> 1;
         uVar23 = uVar23 * 2;
         uVar15 = (ulonglong)((uint)uVar15 | (uint)uVar15 >> ((byte)param_5 & 0x1f));
-        FUN_1807ef840(param_2,uVar23,param_5);
+        mdct_butterfly_pair(param_2,uVar23,param_5);
         uVar29 = uVar29 - 1;
       } while (uVar29 != 0);
     }
@@ -9866,7 +10088,7 @@ ulonglong FUN_1807f1240(int *param_1,ulonglong param_2,uint param_3,undefined4 p
         pbVar4 = &DAT_180a36718 + uVar15;
         uVar15 = (ulonglong)*pbVar4;
         uVar23 = (uint)*pbVar4;
-        FUN_1807ef840(param_2,(int)uVar28 >> ((byte)iVar26 & 0x1f),uVar14);
+        mdct_butterfly_pair(param_2,(int)uVar28 >> ((byte)iVar26 & 0x1f),uVar14);
         iVar26 = iVar26 + 1;
         uVar14 = uVar14 << 1 | (uint)((int)uVar14 < 0);
       } while (iVar26 < iVar5);
@@ -9995,7 +10217,7 @@ FUN_1807f1720(int *param_1,float *param_2,float *param_3,undefined8 param_4,floa
     uVar6 = 0;
     if (7 < param_1[10]) {
       if (iVar1 == 0) {
-        uVar6 = FUN_1807e8600(uVar2,1);
+        uVar6 = bitreader_read_bits(uVar2,1);
       }
       else {
         bVar3 = *pfVar7 <= 0.0 && *pfVar7 != 0.0;
@@ -10023,11 +10245,15 @@ FUN_1807f1720(int *param_1,float *param_2,float *param_3,undefined8 param_4,floa
 
 
 
-/* FUN_1807f1830 @ 0x1807f1830 */
+/* codec_decode_residue_coupled — decode a coupled (stereo, point/phase)
+ * residue partition for channels param_2 and param_3. Dispatches to
+ * codec_decode_residue_unchained for each half, applies the 2x2 stereo
+ * rotation matrix, and XORs the interleaved sign bits when local_78 != 0. */
+/* codec_decode_residue_coupled @ 0x1807f1830 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-ulonglong FUN_1807f1830(int *param_1,float *param_2,float *param_3,uint param_4,ulonglong param_5,
+ulonglong codec_decode_residue_coupled(int *param_1,float *param_2,float *param_3,uint param_4,ulonglong param_5,
                        undefined4 param_6,undefined8 param_7,undefined4 param_8,undefined8 param_9,
                        undefined8 param_10,int param_11)
 
@@ -10082,7 +10308,7 @@ ulonglong FUN_1807f1830(int *param_1,float *param_2,float *param_3,uint param_4,
     return uVar13;
   }
   puVar29 = &param_11;
-  FUN_1807eead0(param_1,&local_78,param_2,param_3,param_4,&param_5,param_6,param_6,param_8,1,puVar29
+  codec_decode_residue_class(param_1,&local_78,param_2,param_3,param_4,&param_5,param_6,param_6,param_8,1,puVar29
                );
   uVar30 = (undefined4)((ulonglong)puVar29 >> 0x20);
   fVar25 = (float)local_74 * DAT_180b2682c;
@@ -10103,7 +10329,7 @@ ulonglong FUN_1807f1830(int *param_1,float *param_2,float *param_3,uint param_4,
     }
     if (iVar12 != 0) {
       if (iVar22 == 0) {
-        uVar10 = FUN_1807e8600(uVar26,1);
+        uVar10 = bitreader_read_bits(uVar26,1);
       }
       else {
         bVar3 = pfVar16[1] * *pfVar14 - pfVar14[1] * *pfVar16 < 0.0;
@@ -10112,7 +10338,7 @@ ulonglong FUN_1807f1830(int *param_1,float *param_2,float *param_3,uint param_4,
       }
     }
     iVar22 = uVar10 * -2 + 1;
-    uVar10 = FUN_1807f1240(param_1,pfVar14,2,iVar9,uVar8,param_7,param_8,param_9,DAT_180b26e1c,
+    uVar10 = codec_decode_residue_unchained(param_1,pfVar14,2,iVar9,uVar8,param_7,param_8,param_9,DAT_180b26e1c,
                            param_10,CONCAT44(uVar30,iVar11));
     uVar13 = (ulonglong)uVar10;
     *pfVar16 = (float)-iVar22 * pfVar14[1];
@@ -10145,7 +10371,7 @@ ulonglong FUN_1807f1830(int *param_1,float *param_2,float *param_3,uint param_4,
     param_1[10] = param_1[10] - local_64;
     iVar22 = param_1[10];
     if (iVar12 < iVar11) {
-      local_res20 = FUN_1807f1240(param_1,param_3,param_4,iVar11,uVar8,0,param_8,0,fVar24,0,
+      local_res20 = codec_decode_residue_unchained(param_1,param_3,param_4,iVar11,uVar8,0,param_8,0,fVar24,0,
                                   CONCAT44(uVar30,param_11 >> ((byte)uVar8 & 0x1f)));
       iVar11 = (param_1[10] - iVar22) + iVar11;
       pfVar14 = param_2;
@@ -10159,7 +10385,7 @@ ulonglong FUN_1807f1830(int *param_1,float *param_2,float *param_3,uint param_4,
       }
     }
     else {
-      local_res20 = FUN_1807f1240(param_1,param_2,param_4,iVar12,uVar8,param_7,param_8,param_9,
+      local_res20 = codec_decode_residue_unchained(param_1,param_2,param_4,iVar12,uVar8,param_7,param_8,param_9,
                                   DAT_180b26e1c,param_10,CONCAT44(uVar30,param_11));
       iVar12 = (param_1[10] - iVar22) + iVar12;
       if ((0x18 < iVar12) && (local_68 != 0)) {
@@ -10172,7 +10398,7 @@ ulonglong FUN_1807f1830(int *param_1,float *param_2,float *param_3,uint param_4,
       uVar28 = 0;
       iVar22 = param_11 >> ((byte)uVar8 & 0x1f);
     }
-    uVar10 = FUN_1807f1240(param_1,pfVar14,param_4,iVar12,uVar8,uVar26,param_8,uVar27,fVar24,uVar28,
+    uVar10 = codec_decode_residue_unchained(param_1,pfVar14,param_4,iVar12,uVar8,uVar26,param_8,uVar27,fVar24,uVar28,
                            iVar22);
     uVar13 = (ulonglong)(local_res20 | uVar10);
   }
@@ -10483,7 +10709,7 @@ ulonglong FUN_1807f1e70(int *param_1,void *param_2,int param_3,uint param_4,int 
       param_9 = param_9 & 1 | param_9 * 2;
     }
     iVar3 = param_5 + 1 >> 1;
-    FUN_1807eead0(param_1,local_80,param_2,pvVar1,param_3,local_res20,iVar3,param_5,param_7,0,
+    codec_decode_residue_class(param_1,local_80,param_2,pvVar1,param_3,local_res20,iVar3,param_5,param_7,0,
                   &param_9);
     fVar21 = (float)local_7c * DAT_180b2682c;
     fVar22 = (float)local_78 * DAT_180b2682c;
@@ -11297,7 +11523,7 @@ void FUN_1807f30a0(longlong param_1,int param_2,int param_3,int param_4,longlong
   lVar3 = local_118;
   if (iVar4 == 0) {
     *(undefined8 *)(auStack_1a8 + lVar6 + lVar5 + -8) = 0x1807f348a;
-    local_128 = FUN_1807eb5a0(param_9);
+    local_128 = codebook_locate_entry(param_9);
     lVar16 = param_9[2];
     uVar9 = *(undefined4 *)((longlong)param_9 + 0x14);
     lVar17 = param_9[3];
@@ -11381,7 +11607,7 @@ LAB_1807f35c3:
     puVar28 = auStack_1a8 + lVar7 + lVar6 + lVar5;
     if (local_110 == iVar31) {
       *(undefined8 *)(auStack_1a8 + lVar7 + lVar6 + lVar5 + -8) = 0x1807f35b7;
-      iVar31 = FUN_1807eb5a0(param_9);
+      iVar31 = codebook_locate_entry(param_9);
       puVar28 = auStack_1a8 + lVar7 + lVar6 + lVar5;
       if (local_128 < iVar31 + local_108) goto LAB_1807f35c3;
     }
@@ -11769,12 +11995,12 @@ void FUN_1807f3fa0(longlong param_1,int param_2,int param_3,longlong param_4,int
             uVar5 = 0xffffffff;
           }
           else {
-            iVar6 = FUN_1807e85b0(param_6,1);
+            iVar6 = bitreader_consume_flag(param_6,1);
             uVar5 = -iVar6;
           }
         }
         else {
-          uVar5 = FUN_1807e8680(param_6,&DAT_180a367b4,2);
+          uVar5 = bitreader_decode_codebook_entry(param_6,&DAT_180a367b4,2);
           uVar5 = -(uVar5 & 1) ^ (int)uVar5 >> 1;
         }
       }
@@ -11844,7 +12070,7 @@ void FUN_1807f41a0(longlong param_1,int param_2,int param_3,longlong param_4,lon
         if ((*piVar6 < 8) && (*(int *)((param_6 - param_5) + (longlong)piVar6) == local_78)) {
           iVar8 = 0;
           do {
-            iVar3 = FUN_1807e8600(param_8,1);
+            iVar3 = bitreader_read_bits(param_8,1);
             iVar4 = *(int *)(param_1 + 8) * iVar8;
             param_7 = param_7 + -1;
             iVar8 = iVar8 + 1;
@@ -11895,7 +12121,7 @@ void FUN_1807f4320(longlong param_1,int param_2,int param_3,longlong param_4,lon
       if (0 < *piVar5) {
         iVar8 = 0;
         do {
-          iVar3 = FUN_1807e8600(param_6,*piVar5);
+          iVar3 = bitreader_read_bits(param_6,*piVar5);
           iVar4 = *(int *)(param_1 + 8) * iVar8;
           iVar8 = iVar8 + 1;
           lVar9 = (longlong)(iVar4 + (int)uVar7);
@@ -13127,10 +13353,10 @@ void FUN_1807f5e60(longlong param_1)
     return;
   }
   lVar1 = (longlong)(*(int *)(param_1 + 0x11dc) * 0x3e80000);
-  iVar3 = FUN_1807e4c20(lVar1 / (longlong)*(int *)(param_1 + 0x11bc) & 0xffffffff,
+  iVar3 = log2_quantise_to_codebook_index(lVar1 / (longlong)*(int *)(param_1 + 0x11bc) & 0xffffffff,
                         lVar1 % (longlong)*(int *)(param_1 + 0x11bc) & 0xffffffff);
   iVar4 = *(int *)(param_1 + 0x1260);
-  sVar2 = FUN_1807e4c20(0x3c0000);
+  sVar2 = log2_quantise_to_codebook_index(0x3c0000);
   iVar4 = (iVar3 + -0x800 +
           (int)((ulonglong)
                 ((longlong)(short)(((short)(iVar3 + -0x800) - sVar2) + 0x800) *
@@ -13152,30 +13378,30 @@ void FUN_1807f5e60(longlong param_1)
   *(int *)(param_1 + 8) =
        (int)((ulonglong)((longlong)((int)sVar2 * (int)*(short *)(param_1 + 0x11b0)) * 0x199a) >>
             0x10) + *(int *)(param_1 + 8);
-  iVar4 = FUN_1807e4c20(100);
-  iVar3 = FUN_1807e4c20(0x3c);
+  iVar4 = log2_quantise_to_codebook_index(100);
+  iVar3 = log2_quantise_to_codebook_index(0x3c);
   if (iVar4 * 0x100 < iVar3 * 0x100) {
-    iVar4 = FUN_1807e4c20(0x3c);
+    iVar4 = log2_quantise_to_codebook_index(0x3c);
     if (*(int *)(param_1 + 8) <= iVar4 * 0x100) {
-      iVar3 = FUN_1807e4c20(100);
+      iVar3 = log2_quantise_to_codebook_index(100);
       iVar4 = *(int *)(param_1 + 8);
       if (iVar4 < iVar3 * 0x100) goto LAB_1807f5f80;
       goto LAB_1807f5fcd;
     }
   }
   else {
-    iVar4 = FUN_1807e4c20(100);
+    iVar4 = log2_quantise_to_codebook_index(100);
     if (iVar4 * 0x100 < *(int *)(param_1 + 8)) {
 LAB_1807f5f80:
-      iVar4 = FUN_1807e4c20(100);
+      iVar4 = log2_quantise_to_codebook_index(100);
       *(int *)(param_1 + 8) = iVar4 << 8;
       return;
     }
-    iVar3 = FUN_1807e4c20(0x3c);
+    iVar3 = log2_quantise_to_codebook_index(0x3c);
     iVar4 = *(int *)(param_1 + 8);
     if (iVar3 * 0x100 <= iVar4) goto LAB_1807f5fcd;
   }
-  iVar4 = FUN_1807e4c20(0x3c);
+  iVar4 = log2_quantise_to_codebook_index(0x3c);
   iVar4 = iVar4 << 8;
 LAB_1807f5fcd:
   *(int *)(param_1 + 8) = iVar4;
@@ -13692,7 +13918,7 @@ LAB_1807f6a04:
           uVar18 = 0x7fff;
         }
         else {
-          lVar33 = FUN_1807e4c80((iVar27 * 0x80 + param_5 * -0x80) / *(int *)(param_1 + 0x11e4) +
+          lVar33 = codebook_index_to_linear((iVar27 * 0x80 + param_5 * -0x80) / *(int *)(param_1 + 0x11e4) +
                                  0x800);
           uVar18 = (ushort)((ulonglong)(lVar33 * sVar35) >> 0x10);
         }
@@ -13793,7 +14019,7 @@ void FUN_1807f6df0(void *param_1,undefined4 param_2)
   memset(param_1,0,0x13ec);
   memset((void *)((longlong)param_1 + 0x13f0),0,0x1370);
   *(undefined4 *)((longlong)param_1 + 0x13ec) = param_2;
-  iVar1 = FUN_1807e4c20(0x3c0000);
+  iVar1 = log2_quantise_to_codebook_index(0x3c0000);
   *(undefined4 *)((longlong)param_1 + 0x1234) = 1;
   iVar1 = (iVar1 + -0x800) * 0x100;
   *(int *)((longlong)param_1 + 8) = iVar1;
@@ -15429,7 +15655,7 @@ FUN_1807f96d0(longlong param_1,longlong param_2,longlong param_3,int param_4,int
   *(undefined4 *)((longlong)aiStack_58 + lVar9 + 8) = param_7;
   *(int *)((longlong)aiStack_58 + lVar9) = param_5 + 1;
   *(undefined8 *)((longlong)auStack_80 + lVar9) = 0x1807f9935;
-  FUN_1807ec1c0(lVar16,lVar16,lVar21,param_6 - param_5);
+  codec_read_codebook_pair(lVar16,lVar16,lVar21,param_6 - param_5);
   local_48 = (longlong)param_5;
   if (-1 < param_5) {
     lVar22 = (longlong)(param_6 - param_5);
@@ -16876,7 +17102,7 @@ void FUN_1807fb5e0(undefined8 param_1,undefined4 *param_2)
 {
   undefined4 uVar1;
   
-  uVar1 = FUN_1807e8680(param_1,&DAT_180a369dc,8);
+  uVar1 = bitreader_decode_codebook_entry(param_1,&DAT_180a369dc,8);
   *param_2 = uVar1;
   return;
 }
@@ -16906,15 +17132,15 @@ void FUN_1807fb610(undefined8 param_1,int *param_2)
   ulonglong local_20;
   
   local_20 = DAT_180cfa388 ^ (ulonglong)auStack_58;
-  local_24 = FUN_1807e8680(param_1,&DAT_180a369c0,8);
+  local_24 = bitreader_decode_codebook_entry(param_1,&DAT_180a369c0,8);
   psVar3 = local_34;
   lVar4 = 2;
   local_30 = local_24 / 5;
   local_24 = local_24 % 5;
   do {
-    uVar1 = FUN_1807e8680(param_1,&DAT_180a36964,8);
+    uVar1 = bitreader_decode_codebook_entry(param_1,&DAT_180a36964,8);
     *(undefined4 *)(psVar3 + -2) = uVar1;
-    uVar1 = FUN_1807e8680(param_1,&DAT_180a3696c,8);
+    uVar1 = bitreader_decode_codebook_entry(param_1,&DAT_180a3696c,8);
     *(undefined4 *)psVar3 = uVar1;
     psVar3 = psVar3 + 6;
     lVar4 = lVar4 + -1;
@@ -17156,36 +17382,36 @@ void FUN_1807fbbb0(longlong param_1,undefined8 param_2,int param_3,int param_4,i
   
   local_48 = DAT_180cfa388 ^ (ulonglong)auStack_98;
   if ((param_4 == 0) && (*(int *)(param_1 + 0x970 + (longlong)param_3 * 4) == 0)) {
-    iVar4 = FUN_1807e8680(param_2,&DAT_180a3699c,8);
+    iVar4 = bitreader_decode_codebook_entry(param_2,&DAT_180a3699c,8);
   }
   else {
-    iVar4 = FUN_1807e8680(param_2,&DAT_180a36998,8);
+    iVar4 = bitreader_decode_codebook_entry(param_2,&DAT_180a36998,8);
     iVar4 = iVar4 + 2;
   }
   cVar2 = (char)(iVar4 >> 1);
   *(char *)(param_1 + 0xae5) = cVar2;
   *(byte *)(param_1 + 0xae6) = (byte)iVar4 & 1;
   if (param_5 == 2) {
-    uVar1 = FUN_1807e8680(param_2,&DAT_180a37b38,8);
+    uVar1 = bitreader_decode_codebook_entry(param_2,&DAT_180a37b38,8);
     *(undefined1 *)(param_1 + 0xac8) = uVar1;
   }
   else {
-    cVar2 = FUN_1807e8680(param_2,&DAT_180a37b20 + (longlong)cVar2 * 8,8);
+    cVar2 = bitreader_decode_codebook_entry(param_2,&DAT_180a37b20 + (longlong)cVar2 * 8,8);
     *(char *)(param_1 + 0xac8) = cVar2 << 3;
-    cVar2 = FUN_1807e8680(param_2,&DAT_180a36988,8);
+    cVar2 = bitreader_decode_codebook_entry(param_2,&DAT_180a36988,8);
     *(char *)(param_1 + 0xac8) = *(char *)(param_1 + 0xac8) + cVar2;
   }
   iVar4 = 1;
   if (1 < *(int *)(param_1 + 0x914)) {
     puVar8 = (undefined1 *)(param_1 + 0xac9);
     do {
-      uVar1 = FUN_1807e8680(param_2,&DAT_180a37b38,8);
+      uVar1 = bitreader_decode_codebook_entry(param_2,&DAT_180a37b38,8);
       *puVar8 = uVar1;
       puVar8 = puVar8 + 1;
       iVar4 = iVar4 + 1;
     } while (iVar4 < *(int *)(param_1 + 0x914));
   }
-  cVar2 = FUN_1807e8680(param_2,(longlong)
+  cVar2 = bitreader_decode_codebook_entry(param_2,(longlong)
                                 (((int)*(char *)(param_1 + 0xae5) >> 1) *
                                 (int)**(short **)(param_1 + 0xac0)) +
                                 *(longlong *)(*(short **)(param_1 + 0xac0) + 0xc),8);
@@ -17198,13 +17424,13 @@ void FUN_1807fbbb0(longlong param_1,undefined8 param_2,int param_3,int param_4,i
     psVar7 = local_68;
     pcVar9 = (char *)(param_1 + 0xad1);
     do {
-      iVar5 = FUN_1807e8680(param_2,(longlong)*psVar7 + *(longlong *)(lVar6 + 0x30),8);
+      iVar5 = bitreader_decode_codebook_entry(param_2,(longlong)*psVar7 + *(longlong *)(lVar6 + 0x30),8);
       if (iVar5 == 0) {
-        iVar5 = FUN_1807e8680(param_2,&DAT_180a3697c,8);
+        iVar5 = bitreader_decode_codebook_entry(param_2,&DAT_180a3697c,8);
         iVar5 = -iVar5;
       }
       else if (iVar5 == 8) {
-        iVar5 = FUN_1807e8680(param_2,&DAT_180a3697c,8);
+        iVar5 = bitreader_decode_codebook_entry(param_2,&DAT_180a3697c,8);
         iVar5 = iVar5 + 8;
       }
       iVar4 = iVar4 + 1;
@@ -17215,7 +17441,7 @@ void FUN_1807fbbb0(longlong param_1,undefined8 param_2,int param_3,int param_4,i
     } while (iVar4 < *(short *)(lVar6 + 2));
   }
   if (*(int *)(param_1 + 0x914) == 4) {
-    uVar1 = FUN_1807e8680(param_2,&DAT_180a369f0,8);
+    uVar1 = bitreader_decode_codebook_entry(param_2,&DAT_180a369f0,8);
   }
   else {
     uVar1 = 4;
@@ -17223,33 +17449,33 @@ void FUN_1807fbbb0(longlong param_1,undefined8 param_2,int param_3,int param_4,i
   *(undefined1 *)(param_1 + 0xae7) = uVar1;
   if (*(char *)(param_1 + 0xae5) == '\x02') {
     if (((param_5 == 2) && (*(int *)(param_1 + 0x968) == 2)) &&
-       (sVar3 = FUN_1807e8680(param_2,&DAT_180a37b88,8), 0 < sVar3)) {
+       (sVar3 = bitreader_decode_codebook_entry(param_2,&DAT_180a37b88,8), 0 < sVar3)) {
       sVar3 = *(short *)(param_1 + 0x96c) + -9 + sVar3;
       *(short *)(param_1 + 0xae2) = sVar3;
     }
     else {
-      sVar3 = FUN_1807e8680(param_2,&DAT_180a37b68,8);
+      sVar3 = bitreader_decode_codebook_entry(param_2,&DAT_180a37b68,8);
       *(short *)(param_1 + 0xae2) = sVar3 * (short)(*(int *)(param_1 + 0x90c) >> 1);
-      sVar3 = FUN_1807e8680(param_2,*(undefined8 *)(param_1 + 0x950),8);
+      sVar3 = bitreader_decode_codebook_entry(param_2,*(undefined8 *)(param_1 + 0x950),8);
       *(short *)(param_1 + 0xae2) = *(short *)(param_1 + 0xae2) + sVar3;
       sVar3 = *(short *)(param_1 + 0xae2);
     }
     *(short *)(param_1 + 0x96c) = sVar3;
-    uVar1 = FUN_1807e8680(param_2,*(undefined8 *)(param_1 + 0x958),8);
+    uVar1 = bitreader_decode_codebook_entry(param_2,*(undefined8 *)(param_1 + 0x958),8);
     *(undefined1 *)(param_1 + 0xae4) = uVar1;
-    uVar1 = FUN_1807e8680(param_2,&DAT_180a37bf0,8);
+    uVar1 = bitreader_decode_codebook_entry(param_2,&DAT_180a37bf0,8);
     *(undefined1 *)(param_1 + 0xae8) = uVar1;
     if (0 < *(int *)(param_1 + 0x914)) {
       puVar8 = (undefined1 *)(param_1 + 0xacc);
       do {
-        uVar1 = FUN_1807e8680(param_2,(&PTR_DAT_180a37bf8)[*(char *)(param_1 + 0xae8)],8);
+        uVar1 = bitreader_decode_codebook_entry(param_2,(&PTR_DAT_180a37bf8)[*(char *)(param_1 + 0xae8)],8);
         *puVar8 = uVar1;
         puVar8 = puVar8 + 1;
         iVar10 = iVar10 + 1;
       } while (iVar10 < *(int *)(param_1 + 0x914));
     }
     if (param_5 == 0) {
-      uVar1 = FUN_1807e8680(param_2,&DAT_180a36984,8);
+      uVar1 = bitreader_decode_codebook_entry(param_2,&DAT_180a36984,8);
       *(undefined1 *)(param_1 + 0xae9) = uVar1;
     }
     else {
@@ -17257,7 +17483,7 @@ void FUN_1807fbbb0(longlong param_1,undefined8 param_2,int param_3,int param_4,i
     }
   }
   *(int *)(param_1 + 0x968) = (int)*(char *)(param_1 + 0xae5);
-  uVar1 = FUN_1807e8680(param_2,&DAT_180a36968,8);
+  uVar1 = bitreader_decode_codebook_entry(param_2,&DAT_180a36968,8);
   *(undefined1 *)(param_1 + 0xaea) = uVar1;
   return;
 }
@@ -17309,20 +17535,20 @@ void FUN_1807fbf90(undefined8 param_1,longlong param_2,int param_3,undefined4 pa
   local_114 = param_4;
   local_110 = param_3;
   local_108 = param_2;
-  iVar3 = FUN_1807e8680(param_1,&DAT_180a37788 + ((longlong)param_3 >> 1) * 9,8);
+  iVar3 = bitreader_decode_codebook_entry(param_1,&DAT_180a37788 + ((longlong)param_3 >> 1) * 9,8);
   uVar14 = 0;
   uVar8 = uVar15;
   uVar10 = uVar14;
   if (0 < (int)uVar13) {
     do {
       *(undefined4 *)((longlong)auStack_a8 + uVar10) = 0;
-      iVar4 = FUN_1807e8680(param_1,&DAT_180a376d0 + (longlong)iVar3 * 0x12,8);
+      iVar4 = bitreader_decode_codebook_entry(param_1,&DAT_180a376d0 + (longlong)iVar3 * 0x12,8);
       *(int *)((longlong)local_f8 + uVar10) = iVar4;
       uVar7 = uVar14;
       if (iVar4 == 0x11) {
         do {
           uVar5 = (int)uVar7 + 1;
-          iVar4 = FUN_1807e8680(param_1,&DAT_180a37772 + (uVar5 == 10),8);
+          iVar4 = bitreader_decode_codebook_entry(param_1,&DAT_180a37772 + (uVar5 == 10),8);
           *(int *)((longlong)local_f8 + uVar10) = iVar4;
           uVar7 = (ulonglong)uVar5;
         } while (iVar4 == 0x11);
@@ -17363,7 +17589,7 @@ void FUN_1807fbf90(undefined8 param_1,longlong param_2,int param_3,undefined4 pa
             uVar8 = (ulonglong)uVar13;
             if (0 < (int)uVar13) {
               do {
-                sVar2 = FUN_1807e8680(param_1,&DAT_180a36960,8);
+                sVar2 = bitreader_decode_codebook_entry(param_1,&DAT_180a36960,8);
                 sVar6 = sVar2 + sVar6 * 2;
                 uVar8 = uVar8 - 1;
               } while (uVar8 != 0);
@@ -17444,7 +17670,7 @@ int FUN_1807fc220(undefined8 param_1,uint param_2,int param_3)
   uint uVar5;
   
   iVar4 = 0;
-  uVar1 = FUN_1807e89e0(param_1,0xf);
+  uVar1 = range_decoder_compute_shift_pivot(param_1,0xf);
   uVar3 = 0;
   if (param_2 <= uVar1) {
     iVar4 = 1;
@@ -17474,7 +17700,7 @@ LAB_1807fc2aa:
   if (uVar3 + param_2 < 0x8000) {
     uVar1 = uVar3 + param_2;
   }
-  FUN_1807e8960(param_1,uVar3,uVar1,0x8000);
+  bitreader_advance_range(param_1,uVar3,uVar1,0x8000);
   return iVar4;
 }
 
@@ -18279,7 +18505,7 @@ void FUN_1807fd330(undefined8 param_1,longlong param_2,int param_3,short param_4
                    [(ulonglong)uVar1 + (longlong)((short)(param_4 * 2 + param_5) * 7)];
         do {
           if (0 < *(short *)(param_2 + lVar4 * 2)) {
-            sVar2 = FUN_1807e8680(param_1,&local_28,8);
+            sVar2 = bitreader_decode_codebook_entry(param_1,&local_28,8);
             *(short *)(param_2 + lVar4 * 2) = *(short *)(param_2 + lVar4 * 2) * (sVar2 * 2 + -1);
           }
           lVar4 = lVar4 + 1;
@@ -18360,13 +18586,13 @@ LAB_1807fd5a8:
     sVar1 = 0;
   }
   else {
-    sVar1 = FUN_1807e8680(param_2,&DAT_180a37a40 + (byte)(&DAT_180a37ad8)[param_3],8);
+    sVar1 = bitreader_decode_codebook_entry(param_2,&DAT_180a37a40 + (byte)(&DAT_180a37ad8)[param_3],8);
     sVar4 = (short)param_3 - sVar1;
     if (sVar1 < 1) goto LAB_1807fd5a8;
-    sVar2 = FUN_1807e8680(param_2,&DAT_180a379a0 + (byte)(&DAT_180a37ad8)[sVar1],8);
+    sVar2 = bitreader_decode_codebook_entry(param_2,&DAT_180a379a0 + (byte)(&DAT_180a37ad8)[sVar1],8);
     sVar3 = sVar1 - sVar2;
     if (sVar2 < 1) goto LAB_1807fd5a8;
-    sVar1 = FUN_1807e8680(param_2,&DAT_180a37900 + (byte)(&DAT_180a37ad8)[sVar2],8);
+    sVar1 = bitreader_decode_codebook_entry(param_2,&DAT_180a37900 + (byte)(&DAT_180a37ad8)[sVar2],8);
     sVar5 = sVar2 - sVar1;
   }
   if (sVar1 < 1) {
@@ -18374,7 +18600,7 @@ LAB_1807fd5a8:
     sVar2 = 0;
   }
   else {
-    sVar2 = FUN_1807e8680(param_2,&DAT_180a37860 + (byte)(&DAT_180a37ad8)[sVar1],8);
+    sVar2 = bitreader_decode_codebook_entry(param_2,&DAT_180a37860 + (byte)(&DAT_180a37ad8)[sVar1],8);
     sVar1 = sVar1 - sVar2;
   }
   *param_1 = sVar2;
@@ -18384,7 +18610,7 @@ LAB_1807fd5a8:
     sVar1 = 0;
   }
   else {
-    sVar1 = FUN_1807e8680(param_2,&DAT_180a37860 + (byte)(&DAT_180a37ad8)[sVar5],8);
+    sVar1 = bitreader_decode_codebook_entry(param_2,&DAT_180a37860 + (byte)(&DAT_180a37ad8)[sVar5],8);
     sVar5 = sVar5 - sVar1;
   }
   param_1[2] = sVar1;
@@ -18394,7 +18620,7 @@ LAB_1807fd5a8:
     sVar5 = 0;
   }
   else {
-    sVar5 = FUN_1807e8680(param_2,&DAT_180a37900 + (byte)(&DAT_180a37ad8)[sVar3],8);
+    sVar5 = bitreader_decode_codebook_entry(param_2,&DAT_180a37900 + (byte)(&DAT_180a37ad8)[sVar3],8);
     sVar3 = sVar3 - sVar5;
   }
   if (sVar5 < 1) {
@@ -18402,7 +18628,7 @@ LAB_1807fd5a8:
     sVar1 = 0;
   }
   else {
-    sVar1 = FUN_1807e8680(param_2,&DAT_180a37860 + (byte)(&DAT_180a37ad8)[sVar5],8);
+    sVar1 = bitreader_decode_codebook_entry(param_2,&DAT_180a37860 + (byte)(&DAT_180a37ad8)[sVar5],8);
     sVar5 = sVar5 - sVar1;
   }
   param_1[4] = sVar1;
@@ -18412,7 +18638,7 @@ LAB_1807fd5a8:
     sVar5 = 0;
   }
   else {
-    sVar5 = FUN_1807e8680(param_2,&DAT_180a37860 + (byte)(&DAT_180a37ad8)[sVar3],8);
+    sVar5 = bitreader_decode_codebook_entry(param_2,&DAT_180a37860 + (byte)(&DAT_180a37ad8)[sVar3],8);
     sVar3 = sVar3 - sVar5;
   }
   param_1[6] = sVar5;
@@ -18421,10 +18647,10 @@ LAB_1807fd5a8:
     sVar4 = 0;
   }
   else {
-    sVar3 = FUN_1807e8680(param_2,&DAT_180a379a0 + (byte)(&DAT_180a37ad8)[sVar4],8);
+    sVar3 = bitreader_decode_codebook_entry(param_2,&DAT_180a379a0 + (byte)(&DAT_180a37ad8)[sVar4],8);
     sVar4 = sVar4 - sVar3;
     if (0 < sVar3) {
-      sVar5 = FUN_1807e8680(param_2,&DAT_180a37900 + (byte)(&DAT_180a37ad8)[sVar3],8);
+      sVar5 = bitreader_decode_codebook_entry(param_2,&DAT_180a37900 + (byte)(&DAT_180a37ad8)[sVar3],8);
       sVar3 = sVar3 - sVar5;
       goto LAB_1807fd726;
     }
@@ -18437,7 +18663,7 @@ LAB_1807fd726:
     sVar1 = 0;
   }
   else {
-    sVar1 = FUN_1807e8680(param_2,&DAT_180a37860 + (byte)(&DAT_180a37ad8)[sVar5],8);
+    sVar1 = bitreader_decode_codebook_entry(param_2,&DAT_180a37860 + (byte)(&DAT_180a37ad8)[sVar5],8);
     sVar5 = sVar5 - sVar1;
   }
   param_1[8] = sVar1;
@@ -18447,7 +18673,7 @@ LAB_1807fd726:
     sVar5 = 0;
   }
   else {
-    sVar5 = FUN_1807e8680(param_2,&DAT_180a37860 + (byte)(&DAT_180a37ad8)[sVar3],8);
+    sVar5 = bitreader_decode_codebook_entry(param_2,&DAT_180a37860 + (byte)(&DAT_180a37ad8)[sVar3],8);
     sVar3 = sVar3 - sVar5;
   }
   param_1[10] = sVar5;
@@ -18457,7 +18683,7 @@ LAB_1807fd726:
     sVar3 = 0;
   }
   else {
-    sVar3 = FUN_1807e8680(param_2,&DAT_180a37900 + (byte)(&DAT_180a37ad8)[sVar4],8);
+    sVar3 = bitreader_decode_codebook_entry(param_2,&DAT_180a37900 + (byte)(&DAT_180a37ad8)[sVar4],8);
     sVar4 = sVar4 - sVar3;
   }
   if (sVar3 < 1) {
@@ -18465,7 +18691,7 @@ LAB_1807fd726:
     sVar5 = 0;
   }
   else {
-    sVar5 = FUN_1807e8680(param_2,&DAT_180a37860 + (byte)(&DAT_180a37ad8)[sVar3],8);
+    sVar5 = bitreader_decode_codebook_entry(param_2,&DAT_180a37860 + (byte)(&DAT_180a37ad8)[sVar3],8);
     sVar3 = sVar3 - sVar5;
   }
   param_1[0xc] = sVar5;
@@ -18475,7 +18701,7 @@ LAB_1807fd726:
     param_1[0xf] = 0;
   }
   else {
-    sVar3 = FUN_1807e8680(param_2,&DAT_180a37860 + (byte)(&DAT_180a37ad8)[sVar4],8);
+    sVar3 = bitreader_decode_codebook_entry(param_2,&DAT_180a37860 + (byte)(&DAT_180a37ad8)[sVar4],8);
     param_1[0xe] = sVar3;
     param_1[0xf] = sVar4 - sVar3;
   }
@@ -18671,7 +18897,7 @@ void FUN_1807fdc70(longlong param_1,char *param_2,char *param_3,int param_4,int 
       if (iVar5 < 0xf7f) {
         iVar4 = iVar5;
       }
-      uVar3 = FUN_1807e4c80(iVar4);
+      uVar3 = codebook_index_to_linear(iVar4);
       *(undefined4 *)(param_1 + lVar6 * 4) = uVar3;
       lVar6 = lVar6 + 1;
     } while (lVar6 < param_5);
@@ -18698,7 +18924,7 @@ void FUN_1807fdd60(char *param_1,longlong param_2,char *param_3,int param_4,int 
   if (0 < (longlong)param_5) {
     lVar7 = 0;
     do {
-      sVar2 = FUN_1807e4c20(*(undefined4 *)(param_2 + lVar7 * 4));
+      sVar2 = log2_quantise_to_codebook_index(*(undefined4 *)(param_2 + lVar7 * 4));
       cVar4 = (char)((ulonglong)((longlong)(short)(sVar2 + -0x82a) * 0x8cb) >> 0x10);
       param_1[lVar7] = cVar4;
       if (cVar4 < *param_3) {
@@ -18780,7 +19006,7 @@ LAB_1807fde28:
       if (iVar6 < 0xf7f) {
         iVar5 = iVar6;
       }
-      uVar3 = FUN_1807e4c80(iVar5);
+      uVar3 = codebook_index_to_linear(iVar5);
       *(undefined4 *)(param_2 + lVar7 * 4) = uVar3;
       lVar7 = lVar7 + 1;
     } while (lVar7 < param_5);
@@ -20856,7 +21082,7 @@ undefined8 FUN_1808008b0(longlong param_1,undefined8 param_2)
       uVar19 = (longlong)(int)uVar20 / (longlong)(iVar17 + 1);
       *(int *)((longlong)local_58 + uVar15) = (int)uVar19;
       *(undefined8 *)((longlong)auStack_f0 + lVar3) = 0x180800bae;
-      sVar4 = FUN_1807e4c20(uVar19 & 0xffffffff,
+      sVar4 = log2_quantise_to_codebook_index(uVar19 & 0xffffffff,
                             (longlong)(int)uVar20 % (longlong)(iVar17 + 1) & 0xffffffff);
       sVar4 = sVar4 + -0x400;
       uVar6 = (ulonglong)(uint)((int)uVar6 + (int)sVar4 * (int)sVar4);
@@ -20951,7 +21177,7 @@ undefined8 FUN_1808008b0(longlong param_1,undefined8 param_2)
                      (*(int *)((longlong)local_78 + (-8 - lVar10) + (longlong)piVar8) - *piVar8) *
                     (longlong)sVar4) >> 0x10) + *piVar8;
     *(undefined8 *)((longlong)auStack_f0 + lVar3) = 0x180800dca;
-    iVar17 = FUN_1807e4c20();
+    iVar17 = log2_quantise_to_codebook_index();
     *(undefined8 *)((longlong)auStack_f0 + lVar3) = 0x180800de0;
     uVar5 = FUN_18080cdc0(iVar17 * 3 + -0x1400 >> 4);
     local_a8 = local_a8 + -1;
@@ -21226,7 +21452,7 @@ void FUN_180801260(undefined8 param_1,int param_2,int param_3,undefined8 param_4
   if (param_3 < param_2) {
     iVar3 = param_2;
   }
-  uVar4 = FUN_1807e87e0(param_4,*(int *)((&PTR_DAT_180a3a0e0)[iVar2] + (longlong)iVar3 * 4) +
+  uVar4 = bitreader_decode_unsigned(param_4,*(int *)((&PTR_DAT_180a3a0e0)[iVar2] + (longlong)iVar3 * 4) +
                                 *(int *)((&PTR_DAT_180a3a0e0)[iVar1] + (longlong)iVar5 * 4));
   FUN_180801050(param_2,param_3,uVar4,param_1);
   return;
@@ -24386,7 +24612,7 @@ void FUN_180804bd0(longlong param_1,longlong param_2,int param_3,ulonglong param
       lVar11 = 0;
       local_158 = ((int)pcVar10[1] - (int)*pcVar10) + 1;
       local_150 = param_7;
-      FUN_1807ec1c0(param_2,param_2 + (lVar3 + local_128) * -4,auStack_c0 + 2,param_4);
+      codec_read_codebook_pair(param_2,param_2 + (lVar3 + local_128) * -4,auStack_c0 + 2,param_4);
       if (lVar9 <= lVar3) {
         lVar4 = lVar3 - lVar9;
         if (3 < lVar4 + 1) {
@@ -24904,7 +25130,7 @@ FUN_1808051e0(longlong param_1,int *param_2,short *param_3,undefined1 *param_4,f
     do {
       local_2d30 = param_12;
       local_2d38 = 0x41;
-      FUN_1807ec1c0(puVar24,puVar24 + -0x120,local_2bd8,0x28);
+      codec_read_codebook_pair(puVar24,puVar24 + -0x120,local_2bd8,0x28);
       dVar40 = (double)local_2af8[8];
       dVar35 = (double)FUN_180804640(puVar24 + -0x20,0x28);
       dVar36 = (double)FUN_180804640(puVar24,0x28);
@@ -26754,7 +26980,7 @@ void FUN_180808b30(short *param_1,char *param_2,char *param_3,int *param_4,int *
       iVar11 = 0;
       iVar5 = 0;
       do {
-        iVar4 = FUN_1807e4c80(0x1855 - iVar8);
+        iVar4 = codebook_index_to_linear(0x1855 - iVar8);
         FUN_180810060(puVar7,&local_80,&local_7c,&local_94,lVar6,lVar10,local_50,local_58,local_60,
                       param_8,iVar4 + -0x33,local_84);
         iVar11 = iVar11 + local_80;
@@ -26765,12 +26991,12 @@ void FUN_180808b30(short *param_1,char *param_2,char *param_3,int *param_4,int *
         if (iVar5 < 0) {
           iVar5 = 0x7fffffff;
         }
-        iVar4 = FUN_1807e4c20(local_94 + 0x33);
+        iVar4 = log2_quantise_to_codebook_index(local_94 + 0x33);
         if (iVar4 + iVar8 + -0x380 < 0) {
           iVar8 = 0;
         }
         else {
-          iVar4 = FUN_1807e4c20(local_94 + 0x33);
+          iVar4 = log2_quantise_to_codebook_index(local_94 + 0x33);
           iVar8 = iVar4 + iVar8 + -0x380;
         }
         lVar6 = lVar6 + 100;
@@ -26813,7 +27039,7 @@ void FUN_180808b30(short *param_1,char *param_2,char *param_3,int *param_4,int *
   if (param_9 != 2) {
     iVar4 = iVar11 >> 2;
   }
-  sVar3 = FUN_1807e4c20(iVar4);
+  sVar3 = log2_quantise_to_codebook_index(iVar4);
   *param_5 = (short)(sVar3 + -0x780) * -3;
   return;
 }
@@ -29345,7 +29571,7 @@ undefined8 FUN_18080c690(longlong param_1,undefined8 param_2)
       uVar23 = (longlong)(int)uVar5 / (longlong)(iVar11 + 1);
       *(int *)((longlong)local_50 + uVar21) = (int)uVar23;
       *(undefined8 *)((longlong)auStack_e0 + lVar3) = 0x18080ca3e;
-      sVar4 = FUN_1807e4c20(uVar23 & 0xffffffff,
+      sVar4 = log2_quantise_to_codebook_index(uVar23 & 0xffffffff,
                             (longlong)(int)uVar5 % (longlong)(iVar11 + 1) & 0xffffffff);
       sVar4 = sVar4 + -0x400;
       uVar7 = (ulonglong)(uint)((int)uVar7 + (int)sVar4 * (int)sVar4);
@@ -29442,7 +29668,7 @@ undefined8 FUN_18080c690(longlong param_1,undefined8 param_2)
                       (*(int *)((longlong)local_70 + (-8 - lVar8) + (longlong)piVar18) - *piVar18) *
                      (longlong)sVar4) >> 0x10) + *piVar18;
     *(undefined8 *)((longlong)auStack_e0 + lVar3) = 0x18080cc5c;
-    iVar11 = FUN_1807e4c20();
+    iVar11 = log2_quantise_to_codebook_index();
     *(undefined8 *)((longlong)auStack_e0 + lVar3) = 0x18080cc72;
     uVar6 = FUN_18080cdc0(iVar11 * 3 + -0x1400 >> 4);
     *(undefined4 *)(lVar13 + 0x1238 + (longlong)piVar18) = uVar6;
@@ -32078,7 +32304,7 @@ void FUN_180810060(undefined1 *param_1,int *param_2,int *param_3,uint *param_4,i
           iVar12 = 0;
         }
         iVar13 = iVar12 * 0x800 + iVar13;
-        sVar11 = FUN_1807e4c20(iVar13);
+        sVar11 = log2_quantise_to_codebook_index(iVar13);
         iVar12 = (int)(short)(sVar11 + -0x780) * (int)param_10 + (uint)*param_9 * 4;
         if (iVar12 <= *param_3) {
           *param_3 = iVar12;
@@ -32422,7 +32648,7 @@ LAB_1808107c0:
       }
       bVar13 = *(byte *)(iVar1 + lVar15);
       *(undefined8 *)((longlong)auStack_1b0 + lVar7 + lVar6 + lVar5 + lVar4) = 0x1808108a8;
-      sVar10 = FUN_1807e4c20(uVar11 - bVar13);
+      sVar10 = log2_quantise_to_codebook_index(uVar11 - bVar13);
       iVar16 = iVar16 + 0x10;
       local_158[0] = iVar16;
       *piVar27 = *piVar27 + (short)(0x400 - sVar10) * local_158[3];
@@ -33888,7 +34114,7 @@ int fmod_system_detach_channel_group_from_port(undefined8 param_1,undefined8 par
   local_128 = 0;
   iVar1 = FUN_180823570(param_1,&local_120,&local_128);
   if (iVar1 == 0) {
-    iVar1 = fmod_systemi_set_driver(local_120,param_2);
+    iVar1 = fmod_systemi_set_driver_180866460(local_120,param_2);
   }
   if ((iVar1 != 0) && ((PTR_DAT_180ceb350[0x10] & 0x80) != 0)) {
     FUN_1808255a0(local_118,0x100,param_2);

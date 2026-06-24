@@ -44250,9 +44250,9 @@ int block_match_ssd_cost(ulonglong *param_1,longlong param_2,int param_3,int par
 
 
 
-/* FUN_180026a20 @ 0x180026a20 */
+/* bipred_ssd_mmx @ 0x180026a20 */
 
-int FUN_180026a20(undefined4 *param_1,longlong param_2,int param_3,int param_4,undefined4 *param_5,
+int bipred_ssd_mmx(undefined4 *param_1,longlong param_2,int param_3,int param_4,undefined4 *param_5,
                  longlong param_6,undefined8 *param_7,longlong param_8,int param_9,int *param_10)
 
 {
@@ -45250,11 +45250,11 @@ int FUN_180026a20(undefined4 *param_1,longlong param_2,int param_3,int param_4,u
 
 
 
-/* FUN_1800270c0 @ 0x1800270c0 */
+/* bipred_ssd_sse2 @ 0x1800270c0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int FUN_1800270c0(ulonglong *param_1,longlong param_2,int param_3,int param_4,ulonglong *param_5,
+int bipred_ssd_sse2(ulonglong *param_1,longlong param_2,int param_3,int param_4,ulonglong *param_5,
                  longlong param_6,undefined1 *param_7,longlong param_8,int param_9,int *param_10)
 
 {
@@ -48488,10 +48488,10 @@ int FUN_1800270c0(ulonglong *param_1,longlong param_2,int param_3,int param_4,ul
 
 
 
-/* FUN_1800285b0 @ 0x1800285b0 */
+/* deblock_smooth_filter @ 0x1800285b0 */
 
 undefined8
-FUN_1800285b0(undefined1 (*param_1) [16],undefined1 (*param_2) [16],uint param_3,uint param_4,
+deblock_smooth_filter(undefined1 (*param_1) [16],undefined1 (*param_2) [16],uint param_3,uint param_4,
              int param_5,undefined8 *param_6,int param_7)
 
 {
@@ -48926,9 +48926,9 @@ FUN_1800285b0(undefined1 (*param_1) [16],undefined1 (*param_2) [16],uint param_3
 
 
 
-/* FUN_180028893 @ 0x180028893 */
+/* local_variance_noise_reduce @ 0x180028893 */
 
-void FUN_180028893(undefined8 *param_1,int param_2,undefined8 param_3,int param_4,int param_5)
+void local_variance_noise_reduce(undefined8 *param_1,int param_2,undefined8 param_3,int param_4,int param_5)
 
 {
   undefined8 uVar1;
@@ -49390,11 +49390,11 @@ void FUN_180028893(undefined8 *param_1,int param_2,undefined8 param_3,int param_
 
 
 
-/* FUN_180028ade @ 0x180028ade */
+/* local_variance_noise_reduce_h @ 0x180028ade */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined8 FUN_180028ade(undefined8 *param_1,int param_2,int param_3,int param_4,int param_5)
+undefined8 local_variance_noise_reduce_h(undefined8 *param_1,int param_2,int param_3,int param_4,int param_5)
 
 {
   byte bVar1;
@@ -49564,9 +49564,9 @@ undefined8 FUN_180028ade(undefined8 *param_1,int param_2,int param_3,int param_4
 
 
 
-/* FUN_180028cc5 @ 0x180028cc5 */
+/* film_grain_noise_add @ 0x180028cc5 */
 
-void FUN_180028cc5(longlong param_1,longlong param_2,undefined1 (*param_3) [16],undefined8 param_4,
+void film_grain_noise_add(longlong param_1,longlong param_2,undefined1 (*param_3) [16],undefined8 param_4,
                   undefined8 param_5,int param_6,int param_7,int param_8)
 
 {
@@ -49648,11 +49648,11 @@ void FUN_180028cc5(longlong param_1,longlong param_2,undefined1 (*param_3) [16],
 
 
 
-/* FUN_180029620 @ 0x180029620 */
+/* color_matrix_transform_block @ 0x180029620 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180029620(undefined4 *param_1,short *param_2,ulonglong *param_3,int param_4)
+void color_matrix_transform_block(undefined4 *param_1,short *param_2,ulonglong *param_3,int param_4)
 
 {
   undefined8 *puVar1;
@@ -50011,11 +50011,11 @@ void FUN_180029620(undefined4 *param_1,short *param_2,ulonglong *param_3,int par
 
 
 
-/* FUN_1800296e1 @ 0x1800296e1 */
+/* idct_add_block @ 0x1800296e1 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1800296e1(undefined1 (*param_1) [16],short *param_2,ulonglong *param_3,int param_4)
+void idct_add_block(undefined1 (*param_1) [16],short *param_2,ulonglong *param_3,int param_4)
 
 {
   ulonglong uVar1;
@@ -50598,11 +50598,11 @@ void FUN_1800296e1(undefined1 (*param_1) [16],short *param_2,ulonglong *param_3,
 
 
 
-/* FUN_18002acc0 @ 0x18002acc0 */
+/* deblock_edge_filter @ 0x18002acc0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002acc0(undefined1 (*param_1) [16],longlong param_2,undefined1 (*param_3) [16],
+void deblock_edge_filter(undefined1 (*param_1) [16],longlong param_2,undefined1 (*param_3) [16],
                   undefined1 (*param_4) [16],undefined1 (*param_5) [16])
 
 {
@@ -51693,11 +51693,11 @@ void FUN_18002acc0(undefined1 (*param_1) [16],longlong param_2,undefined1 (*para
 
 
 
-/* FUN_18002c0d0 @ 0x18002c0d0 */
+/* resample_scanline_16 @ 0x18002c0d0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002c0d0(undefined1 (*param_1) [16],longlong param_2,undefined1 (*param_3) [16],
+void resample_scanline_16(undefined1 (*param_1) [16],longlong param_2,undefined1 (*param_3) [16],
                   longlong param_4,uint param_5)
 
 {
@@ -51885,11 +51885,11 @@ void FUN_18002c0d0(undefined1 (*param_1) [16],longlong param_2,undefined1 (*para
 
 
 
-/* FUN_18002c199 @ 0x18002c199 */
+/* resample_scanline_8 @ 0x18002c199 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002c199(ulonglong *param_1,longlong param_2,ulonglong *param_3,longlong param_4,
+void resample_scanline_8(ulonglong *param_1,longlong param_2,ulonglong *param_3,longlong param_4,
                   uint param_5)
 
 {
@@ -52062,11 +52062,11 @@ void FUN_18002c199(ulonglong *param_1,longlong param_2,ulonglong *param_3,longlo
 
 
 
-/* FUN_18002c340 @ 0x18002c340 */
+/* register_resource_type_ade300 @ 0x18002c340 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002c340(void)
+void register_resource_type_ade300(void)
 
 {
   char cVar1;
@@ -52084,7 +52084,7 @@ void FUN_18002c340(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ade318;
   uVar5 = _DAT_180ade310;
   uVar4 = _UNK_180ade308;
@@ -52108,8 +52108,8 @@ void FUN_18002c340(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ade300,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -52123,11 +52123,11 @@ void FUN_18002c340(void)
 
 
 
-/* FUN_18002c440 @ 0x18002c440 */
+/* register_type_mesh_vertex_stream @ 0x18002c440 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002c440(void)
+void register_type_mesh_vertex_stream(void)
 
 {
   char cVar1;
@@ -52145,7 +52145,7 @@ void FUN_18002c440(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ade340;
   puVar5 = PTR_s_Mesh_vertex_stream_180ade338;
   uVar4 = _UNK_180ade330;
@@ -52169,8 +52169,8 @@ void FUN_18002c440(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ade328,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -52184,11 +52184,11 @@ void FUN_18002c440(void)
 
 
 
-/* FUN_18002c540 @ 0x18002c540 */
+/* register_type_cloth_cook @ 0x18002c540 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002c540(void)
+void register_type_cloth_cook(void)
 
 {
   char cVar1;
@@ -52206,7 +52206,7 @@ void FUN_18002c540(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180a6e3b0;
   puVar5 = PTR_s_Cloth_cook_180a6e3a8;
   uVar4 = _UNK_180a6e3a0;
@@ -52230,8 +52230,8 @@ void FUN_18002c540(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180a6e398,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -52245,11 +52245,11 @@ void FUN_18002c540(void)
 
 
 
-/* FUN_18002c640 @ 0x18002c640 */
+/* register_type_cloth_map @ 0x18002c640 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002c640(void)
+void register_type_cloth_map(void)
 
 {
   char cVar1;
@@ -52267,7 +52267,7 @@ void FUN_18002c640(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180a6e338;
   puVar5 = PTR_s_Cloth_map_180a6e330;
   uVar4 = _UNK_180a6e328;
@@ -52291,8 +52291,8 @@ void FUN_18002c640(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180a6e320,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -52306,11 +52306,11 @@ void FUN_18002c640(void)
 
 
 
-/* FUN_18002c740 @ 0x18002c740 */
+/* register_type_metamesh_editmode_misc @ 0x18002c740 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002c740(void)
+void register_type_metamesh_editmode_misc(void)
 
 {
   char cVar1;
@@ -52328,7 +52328,7 @@ void FUN_18002c740(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180a6e310;
   puVar5 = PTR_s_Metamesh_Editmode_Misc_180a6e308;
   uVar4 = _UNK_180a6e300;
@@ -52352,8 +52352,8 @@ void FUN_18002c740(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180a6e2f8,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -52367,11 +52367,11 @@ void FUN_18002c740(void)
 
 
 
-/* FUN_18002c840 @ 0x18002c840 */
+/* register_type_physics_sphere_static_cook @ 0x18002c840 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002c840(void)
+void register_type_physics_sphere_static_cook(void)
 
 {
   char cVar1;
@@ -52389,7 +52389,7 @@ void FUN_18002c840(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180a6e360;
   puVar5 = PTR_s_Physics_sphere_static_cook_180a6e358;
   uVar4 = _UNK_180a6e350;
@@ -52413,8 +52413,8 @@ void FUN_18002c840(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180a6e348,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -52428,11 +52428,11 @@ void FUN_18002c840(void)
 
 
 
-/* FUN_18002c940 @ 0x18002c940 */
+/* register_type_physics_sphere_dynamic_cook @ 0x18002c940 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002c940(void)
+void register_type_physics_sphere_dynamic_cook(void)
 
 {
   char cVar1;
@@ -52450,7 +52450,7 @@ void FUN_18002c940(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180a6e388;
   puVar5 = PTR_s_Physics_sphere_dynamic_cook_180a6e380;
   uVar4 = _UNK_180a6e378;
@@ -52474,8 +52474,8 @@ void FUN_18002c940(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180a6e370,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -52489,11 +52489,11 @@ void FUN_18002c940(void)
 
 
 
-/* FUN_18002ca40 @ 0x18002ca40 */
+/* register_type_thumbnail_2d @ 0x18002ca40 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002ca40(void)
+void register_type_thumbnail_2d(void)
 
 {
   char cVar1;
@@ -52511,7 +52511,7 @@ void FUN_18002ca40(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180a6e3d8;
   puVar5 = PTR_s_Thumbnail_2D_180a6e3d0;
   uVar4 = _UNK_180a6e3c8;
@@ -52535,8 +52535,8 @@ void FUN_18002ca40(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180a6e3c0,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -52550,11 +52550,11 @@ void FUN_18002ca40(void)
 
 
 
-/* FUN_18002cb40 @ 0x18002cb40 */
+/* register_type_animation_definition @ 0x18002cb40 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002cb40(void)
+void register_type_animation_definition(void)
 
 {
   char cVar1;
@@ -52572,7 +52572,7 @@ void FUN_18002cb40(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180a6e2e8;
   puVar5 = PTR_s_Animation_definition_180a6e2e0;
   uVar4 = _UNK_180a6e2d8;
@@ -52596,8 +52596,8 @@ void FUN_18002cb40(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180a6e2d0,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -52611,11 +52611,11 @@ void FUN_18002cb40(void)
 
 
 
-/* FUN_18002cc40 @ 0x18002cc40 */
+/* register_type_particle_effect @ 0x18002cc40 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002cc40(void)
+void register_type_particle_effect(void)
 
 {
   char cVar1;
@@ -52633,7 +52633,7 @@ void FUN_18002cc40(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180a6e2c0;
   puVar5 = PTR_s_Particle_effect_180a6e2b8;
   uVar4 = _UNK_180a6e2b0;
@@ -52657,8 +52657,8 @@ void FUN_18002cc40(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180a6e2a8,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -52672,11 +52672,11 @@ void FUN_18002cc40(void)
 
 
 
-/* FUN_18002cd40 @ 0x18002cd40 */
+/* init_global_varstring @ 0x18002cd40 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002cd40(void)
+void init_global_varstring(void)
 
 {
   DAT_180cff4f8 = 0;
@@ -52702,11 +52702,11 @@ void FUN_18002cd40(void)
 
 
 
-/* FUN_18002ce30 @ 0x18002ce30 */
+/* init_global_conststring_1024_a @ 0x18002ce30 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002ce30(void)
+void init_global_conststring_1024_a(void)
 
 {
   PTR_vftable_180cff5b0 = (undefined *)rglConstString<1024>::vftable;
@@ -52720,11 +52720,11 @@ void FUN_18002ce30(void)
 
 
 
-/* FUN_18002ce80 @ 0x18002ce80 */
+/* init_global_conststring_1024_b @ 0x18002ce80 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002ce80(void)
+void init_global_conststring_1024_b(void)
 
 {
   PTR_vftable_180cffa00 = (undefined *)rglConstString<1024>::vftable;
@@ -52738,9 +52738,9 @@ void FUN_18002ce80(void)
 
 
 
-/* FUN_18002ced0 @ 0x18002ced0 */
+/* init_global_conststring_32 @ 0x18002ced0 */
 
-void FUN_18002ced0(void)
+void init_global_conststring_32(void)
 
 {
   PTR_vftable_180cff578 = (undefined *)rglConstString<32>::vftable;
@@ -52754,9 +52754,9 @@ void FUN_18002ced0(void)
 
 
 
-/* FUN_18002cf20 @ 0x18002cf20 */
+/* init_global_conststring_64 @ 0x18002cf20 */
 
-void FUN_18002cf20(void)
+void init_global_conststring_64(void)
 
 {
   PTR_vftable_180cffe50 = (undefined *)rglConstString<64>::vftable;
@@ -52770,11 +52770,11 @@ void FUN_18002cf20(void)
 
 
 
-/* FUN_18002cf70 @ 0x18002cf70 */
+/* init_global_conststring_1024_c @ 0x18002cf70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002cf70(void)
+void init_global_conststring_1024_c(void)
 
 {
   PTR_vftable_180cffee0 = (undefined *)rglConstString<1024>::vftable;
@@ -52788,11 +52788,11 @@ void FUN_18002cf70(void)
 
 
 
-/* FUN_18002cfc0 @ 0x18002cfc0 */
+/* init_global_conststring_1024_d @ 0x18002cfc0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002cfc0(void)
+void init_global_conststring_1024_d(void)
 
 {
   PTR_vftable_180d00330 = (undefined *)rglConstString<1024>::vftable;
@@ -52806,9 +52806,9 @@ void FUN_18002cfc0(void)
 
 
 
-/* FUN_18002d010 @ 0x18002d010 */
+/* init_global_mutex_condvar_1 @ 0x18002d010 */
 
-void FUN_18002d010(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void init_global_mutex_condvar_1(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 uVar1;
@@ -52824,9 +52824,9 @@ void FUN_18002d010(undefined8 param_1,undefined8 param_2,undefined8 param_3,unde
 
 
 
-/* FUN_18002d060 @ 0x18002d060 */
+/* init_global_mutex_condvar_2 @ 0x18002d060 */
 
-void FUN_18002d060(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void init_global_mutex_condvar_2(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 uVar1;
@@ -52842,9 +52842,9 @@ void FUN_18002d060(undefined8 param_1,undefined8 param_2,undefined8 param_3,unde
 
 
 
-/* FUN_18002d0b0 @ 0x18002d0b0 */
+/* init_global_mutex_condvar_3 @ 0x18002d0b0 */
 
-void FUN_18002d0b0(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void init_global_mutex_condvar_3(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 uVar1;
@@ -52860,9 +52860,9 @@ void FUN_18002d0b0(undefined8 param_1,undefined8 param_2,undefined8 param_3,unde
 
 
 
-/* FUN_18002d100 @ 0x18002d100 */
+/* init_global_mutex_condvar_4 @ 0x18002d100 */
 
-void FUN_18002d100(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void init_global_mutex_condvar_4(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 uVar1;
@@ -52878,11 +52878,11 @@ void FUN_18002d100(undefined8 param_1,undefined8 param_2,undefined8 param_3,unde
 
 
 
-/* FUN_18002d150 @ 0x18002d150 */
+/* register_type_vector_field_vector_data @ 0x18002d150 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002d150(void)
+void register_type_vector_field_vector_data(void)
 
 {
   char cVar1;
@@ -52900,7 +52900,7 @@ void FUN_18002d150(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae0360;
   puVar5 = PTR_s_Vector_field_vector_data_180ae0358;
   uVar4 = _UNK_180ae0350;
@@ -52924,8 +52924,8 @@ void FUN_18002d150(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae0348,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -52939,12 +52939,12 @@ void FUN_18002d150(void)
 
 
 
-/* FUN_18002d260 @ 0x18002d260 */
+/* construct_static_array_0370 @ 0x18002d260 */
 
-void FUN_18002d260(void)
+void construct_static_array_0370(void)
 
 {
-  _eh_vector_constructor_iterator_(&DAT_180da0370,0x20,9,FUN_18006a430,FUN_18005f2d0);
+  _eh_vector_constructor_iterator_(&DAT_180da0370,0x20,9,functor_set_invoker,config_field_invoke_deleter_b);
   atexit((_func_5014 *)&LAB_180a26fb0);
   return;
 }
@@ -52952,12 +52952,12 @@ void FUN_18002d260(void)
 
 
 
-/* FUN_18002d2a0 @ 0x18002d2a0 */
+/* construct_static_array_0490 @ 0x18002d2a0 */
 
-void FUN_18002d2a0(void)
+void construct_static_array_0490(void)
 
 {
-  _eh_vector_constructor_iterator_(&DAT_180da0490,0x20,9,FUN_18006a460,FUN_18005f2d0);
+  _eh_vector_constructor_iterator_(&DAT_180da0490,0x20,9,functor_set_guard,config_field_invoke_deleter_b);
   atexit((_func_5014 *)&LAB_180a26fd0);
   return;
 }
@@ -52965,9 +52965,9 @@ void FUN_18002d2a0(void)
 
 
 
-/* FUN_18002d2e0 @ 0x18002d2e0 */
+/* init_global_semaphore @ 0x18002d2e0 */
 
-void FUN_18002d2e0(void)
+void init_global_semaphore(void)
 
 {
   DAT_180d9fcc8 = CreateSemaphoreW((LPSECURITY_ATTRIBUTES)0x0,1,0x7fffffff,(LPCWSTR)0x0);
@@ -52978,11 +52978,11 @@ void FUN_18002d2e0(void)
 
 
 
-/* FUN_18002d320 @ 0x18002d320 */
+/* register_type_skeleton_definition @ 0x18002d320 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002d320(void)
+void register_type_skeleton_definition(void)
 
 {
   char cVar1;
@@ -53000,7 +53000,7 @@ void FUN_18002d320(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae1d70;
   puVar5 = PTR_s_Skeleton_definition_180ae1d68;
   uVar4 = _UNK_180ae1d60;
@@ -53024,8 +53024,8 @@ void FUN_18002d320(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae1d58,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -53039,11 +53039,11 @@ void FUN_18002d320(void)
 
 
 
-/* FUN_18002d420 @ 0x18002d420 */
+/* register_type_user_data @ 0x18002d420 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002d420(void)
+void register_type_user_data(void)
 
 {
   char cVar1;
@@ -53061,7 +53061,7 @@ void FUN_18002d420(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae1d48;
   puVar5 = PTR_s_User_data_180ae1d40;
   uVar4 = _UNK_180ae1d38;
@@ -53085,8 +53085,8 @@ void FUN_18002d420(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae1d30,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -53100,9 +53100,9 @@ void FUN_18002d420(void)
 
 
 
-/* FUN_18002d520 @ 0x18002d520 */
+/* init_global_mutex_05b0 @ 0x18002d520 */
 
-void FUN_18002d520(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void init_global_mutex_05b0(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   _Mtx_init_in_situ(&DAT_180da05b0,2,param_3,param_4,0xfffffffffffffffe);
@@ -53135,11 +53135,11 @@ void rgl_mesh_register(void)
 
 
 
-/* FUN_18002d5e0 @ 0x18002d5e0 */
+/* register_type_texture_source_header @ 0x18002d5e0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002d5e0(void)
+void register_type_texture_source_header(void)
 
 {
   char cVar1;
@@ -53157,7 +53157,7 @@ void FUN_18002d5e0(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34f0;
   puVar5 = PTR_s_Texture_source_header_180ae34e8;
   uVar4 = _UNK_180ae34e0;
@@ -53181,8 +53181,8 @@ void FUN_18002d5e0(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae34d8,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -53196,11 +53196,11 @@ void FUN_18002d5e0(void)
 
 
 
-/* FUN_18002d6e0 @ 0x18002d6e0 */
+/* register_type_texture_import_settings @ 0x18002d6e0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002d6e0(void)
+void register_type_texture_import_settings(void)
 
 {
   char cVar1;
@@ -53218,7 +53218,7 @@ void FUN_18002d6e0(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34c8;
   puVar5 = PTR_s_Texture_import_settings_180ae34c0;
   uVar4 = _UNK_180ae34b8;
@@ -53242,8 +53242,8 @@ void FUN_18002d6e0(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae34b0,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -53257,11 +53257,11 @@ void FUN_18002d6e0(void)
 
 
 
-/* FUN_18002d7e0 @ 0x18002d7e0 */
+/* register_type_texture_pixel_data @ 0x18002d7e0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002d7e0(void)
+void register_type_texture_pixel_data(void)
 
 {
   char cVar1;
@@ -53279,7 +53279,7 @@ void FUN_18002d7e0(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34a0;
   puVar5 = PTR_s_Texture_pixel_data_180ae3498;
   uVar4 = DAT_180ae3490;
@@ -53303,8 +53303,8 @@ void FUN_18002d7e0(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3488,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -53318,11 +53318,11 @@ void FUN_18002d7e0(void)
 
 
 
-/* FUN_18002d8e0 @ 0x18002d8e0 */
+/* register_type_source_file_info @ 0x18002d8e0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002d8e0(void)
+void register_type_source_file_info(void)
 
 {
   char cVar1;
@@ -53340,7 +53340,7 @@ void FUN_18002d8e0(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3478;
   puVar5 = PTR_s_Source_file_info_180ae3470;
   uVar4 = _UNK_180ae3468;
@@ -53364,8 +53364,8 @@ void FUN_18002d8e0(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3460,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -53379,11 +53379,11 @@ void FUN_18002d8e0(void)
 
 
 
-/* FUN_18002d9e0 @ 0x18002d9e0 */
+/* register_type_procedural_pixel_data @ 0x18002d9e0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002d9e0(void)
+void register_type_procedural_pixel_data(void)
 
 {
   char cVar1;
@@ -53401,7 +53401,7 @@ void FUN_18002d9e0(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3450;
   puVar5 = PTR_s_Procedural_pixel_data_180ae3448;
   uVar4 = _UNK_180ae3440;
@@ -53425,8 +53425,8 @@ void FUN_18002d9e0(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3438,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -53440,11 +53440,11 @@ void FUN_18002d9e0(void)
 
 
 
-/* FUN_18002dae0 @ 0x18002dae0 */
+/* register_type_procedural_source_info @ 0x18002dae0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002dae0(void)
+void register_type_procedural_source_info(void)
 
 {
   char cVar1;
@@ -53462,7 +53462,7 @@ void FUN_18002dae0(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3428;
   puVar5 = PTR_s_Procedural_source_info_180ae3420;
   uVar4 = _UNK_180ae3418;
@@ -53486,8 +53486,8 @@ void FUN_18002dae0(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3410,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -53501,11 +53501,11 @@ void FUN_18002dae0(void)
 
 
 
-/* FUN_18002dbe0 @ 0x18002dbe0 */
+/* register_type_lowres_mipchain @ 0x18002dbe0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002dbe0(void)
+void register_type_lowres_mipchain(void)
 
 {
   char cVar1;
@@ -53523,7 +53523,7 @@ void FUN_18002dbe0(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3400;
   puVar5 = PTR_s_Lowres_mipchain_180ae33f8;
   uVar4 = _UNK_180ae33f0;
@@ -53547,8 +53547,8 @@ void FUN_18002dbe0(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae33e8,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -53562,11 +53562,11 @@ void FUN_18002dbe0(void)
 
 
 
-/* FUN_18002dce0 @ 0x18002dce0 */
+/* register_type_morph_animation_definition @ 0x18002dce0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002dce0(void)
+void register_type_morph_animation_definition(void)
 
 {
   char cVar1;
@@ -53584,7 +53584,7 @@ void FUN_18002dce0(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3278;
   puVar5 = PTR_s_Morph_animation_definition_180ae3270;
   uVar4 = _UNK_180ae3268;
@@ -53608,8 +53608,8 @@ void FUN_18002dce0(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3260,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -53623,11 +53623,11 @@ void FUN_18002dce0(void)
 
 
 
-/* FUN_18002dde0 @ 0x18002dde0 */
+/* register_type_physics_sphere_description @ 0x18002dde0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002dde0(void)
+void register_type_physics_sphere_description(void)
 
 {
   char cVar1;
@@ -53645,7 +53645,7 @@ void FUN_18002dde0(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3198;
   puVar5 = PTR_s_Physics_sphere_description_180ae3190;
   uVar4 = _UNK_180ae3188;
@@ -53669,8 +53669,8 @@ void FUN_18002dde0(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3180,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -53684,11 +53684,11 @@ void FUN_18002dde0(void)
 
 
 
-/* FUN_18002dee0 @ 0x18002dee0 */
+/* register_type_skeleton_definition_2 @ 0x18002dee0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002dee0(void)
+void register_type_skeleton_definition_2(void)
 
 {
   char cVar1;
@@ -53706,7 +53706,7 @@ void FUN_18002dee0(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae1d70;
   puVar5 = PTR_s_Skeleton_definition_180ae1d68;
   uVar4 = _UNK_180ae1d60;
@@ -53730,8 +53730,8 @@ void FUN_18002dee0(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae1d58,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -53745,11 +53745,11 @@ void FUN_18002dee0(void)
 
 
 
-/* FUN_18002dfe0 @ 0x18002dfe0 */
+/* register_type_user_data_2 @ 0x18002dfe0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002dfe0(void)
+void register_type_user_data_2(void)
 
 {
   char cVar1;
@@ -53767,7 +53767,7 @@ void FUN_18002dfe0(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae1d48;
   puVar5 = PTR_s_User_data_180ae1d40;
   uVar4 = _UNK_180ae1d38;
@@ -53791,8 +53791,8 @@ void FUN_18002dfe0(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae1d30,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -53806,11 +53806,11 @@ void FUN_18002dfe0(void)
 
 
 
-/* FUN_18002e0e0 @ 0x18002e0e0 */
+/* register_type_vector_field_vector_data_2 @ 0x18002e0e0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002e0e0(void)
+void register_type_vector_field_vector_data_2(void)
 
 {
   char cVar1;
@@ -53828,7 +53828,7 @@ void FUN_18002e0e0(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae0360;
   puVar5 = PTR_s_Vector_field_vector_data_180ae0358;
   uVar4 = _UNK_180ae0350;
@@ -53852,8 +53852,8 @@ void FUN_18002e0e0(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae0348,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -53867,11 +53867,11 @@ void FUN_18002e0e0(void)
 
 
 
-/* FUN_18002e1e0 @ 0x18002e1e0 */
+/* register_type_fbx_import_settings @ 0x18002e1e0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002e1e0(void)
+void register_type_fbx_import_settings(void)
 
 {
   char cVar1;
@@ -53889,7 +53889,7 @@ void FUN_18002e1e0(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae2f48;
   puVar5 = PTR_s_Fbx_import_settings_180ae2f40;
   uVar4 = _UNK_180ae2f38;
@@ -53913,8 +53913,8 @@ void FUN_18002e1e0(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae2f30,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -53928,11 +53928,11 @@ void FUN_18002e1e0(void)
 
 
 
-/* FUN_18002e2e0 @ 0x18002e2e0 */
+/* register_type_metamesh_import_settings @ 0x18002e2e0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002e2e0(void)
+void register_type_metamesh_import_settings(void)
 
 {
   char cVar1;
@@ -53950,7 +53950,7 @@ void FUN_18002e2e0(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae2f20;
   puVar5 = PTR_s_Metamesh_import_settings_180ae2f18;
   uVar4 = _UNK_180ae2f10;
@@ -53974,8 +53974,8 @@ void FUN_18002e2e0(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae2f08,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -54196,9 +54196,9 @@ void asset_dir_slideshow(void)
 
 
 
-/* FUN_18002e8b0 @ 0x18002e8b0 */
+/* init_global_mutex_0610 @ 0x18002e8b0 */
 
-void FUN_18002e8b0(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void init_global_mutex_0610(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   _Mtx_init_in_situ(&DAT_180da0610,0x102,param_3,param_4,0xfffffffffffffffe);
@@ -54231,11 +54231,11 @@ void rgl_resource_register(void)
 
 
 
-/* FUN_18002e970 @ 0x18002e970 */
+/* register_type_texture_source_header_2 @ 0x18002e970 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002e970(void)
+void register_type_texture_source_header_2(void)
 
 {
   char cVar1;
@@ -54253,7 +54253,7 @@ void FUN_18002e970(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34f0;
   puVar5 = PTR_s_Texture_source_header_180ae34e8;
   uVar4 = _UNK_180ae34e0;
@@ -54277,8 +54277,8 @@ void FUN_18002e970(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae34d8,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -54292,11 +54292,11 @@ void FUN_18002e970(void)
 
 
 
-/* FUN_18002ea70 @ 0x18002ea70 */
+/* register_type_texture_import_settings_2 @ 0x18002ea70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002ea70(void)
+void register_type_texture_import_settings_2(void)
 
 {
   char cVar1;
@@ -54314,7 +54314,7 @@ void FUN_18002ea70(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34c8;
   puVar5 = PTR_s_Texture_import_settings_180ae34c0;
   uVar4 = _UNK_180ae34b8;
@@ -54338,8 +54338,8 @@ void FUN_18002ea70(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae34b0,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -54353,11 +54353,11 @@ void FUN_18002ea70(void)
 
 
 
-/* FUN_18002eb70 @ 0x18002eb70 */
+/* register_type_texture_pixel_data_2 @ 0x18002eb70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002eb70(void)
+void register_type_texture_pixel_data_2(void)
 
 {
   char cVar1;
@@ -54375,7 +54375,7 @@ void FUN_18002eb70(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34a0;
   puVar5 = PTR_s_Texture_pixel_data_180ae3498;
   uVar4 = DAT_180ae3490;
@@ -54399,8 +54399,8 @@ void FUN_18002eb70(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3488,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -54414,11 +54414,11 @@ void FUN_18002eb70(void)
 
 
 
-/* FUN_18002ec70 @ 0x18002ec70 */
+/* register_type_source_file_info_2 @ 0x18002ec70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002ec70(void)
+void register_type_source_file_info_2(void)
 
 {
   char cVar1;
@@ -54436,7 +54436,7 @@ void FUN_18002ec70(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3478;
   puVar5 = PTR_s_Source_file_info_180ae3470;
   uVar4 = _UNK_180ae3468;
@@ -54460,8 +54460,8 @@ void FUN_18002ec70(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3460,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -54475,11 +54475,11 @@ void FUN_18002ec70(void)
 
 
 
-/* FUN_18002ed70 @ 0x18002ed70 */
+/* register_type_procedural_pixel_data_2 @ 0x18002ed70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002ed70(void)
+void register_type_procedural_pixel_data_2(void)
 
 {
   char cVar1;
@@ -54497,7 +54497,7 @@ void FUN_18002ed70(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3450;
   puVar5 = PTR_s_Procedural_pixel_data_180ae3448;
   uVar4 = _UNK_180ae3440;
@@ -54521,8 +54521,8 @@ void FUN_18002ed70(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3438,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -54536,11 +54536,11 @@ void FUN_18002ed70(void)
 
 
 
-/* FUN_18002ee70 @ 0x18002ee70 */
+/* register_procedural_source_info @ 0x18002ee70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002ee70(void)
+void register_procedural_source_info(void)
 
 {
   char cVar1;
@@ -54558,7 +54558,7 @@ void FUN_18002ee70(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3428;
   puVar5 = PTR_s_Procedural_source_info_180ae3420;
   uVar4 = _UNK_180ae3418;
@@ -54582,8 +54582,8 @@ void FUN_18002ee70(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3410,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -54597,11 +54597,11 @@ void FUN_18002ee70(void)
 
 
 
-/* FUN_18002ef70 @ 0x18002ef70 */
+/* register_lowres_mipchain @ 0x18002ef70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002ef70(void)
+void register_lowres_mipchain(void)
 
 {
   char cVar1;
@@ -54619,7 +54619,7 @@ void FUN_18002ef70(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3400;
   puVar5 = PTR_s_Lowres_mipchain_180ae33f8;
   uVar4 = _UNK_180ae33f0;
@@ -54643,8 +54643,8 @@ void FUN_18002ef70(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae33e8,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -54658,11 +54658,11 @@ void FUN_18002ef70(void)
 
 
 
-/* FUN_18002f070 @ 0x18002f070 */
+/* register_texture_source_header @ 0x18002f070 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002f070(void)
+void register_texture_source_header(void)
 
 {
   char cVar1;
@@ -54680,7 +54680,7 @@ void FUN_18002f070(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34f0;
   puVar5 = PTR_s_Texture_source_header_180ae34e8;
   uVar4 = _UNK_180ae34e0;
@@ -54704,8 +54704,8 @@ void FUN_18002f070(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae34d8,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -54719,11 +54719,11 @@ void FUN_18002f070(void)
 
 
 
-/* FUN_18002f170 @ 0x18002f170 */
+/* register_texture_import_settings @ 0x18002f170 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002f170(void)
+void register_texture_import_settings(void)
 
 {
   char cVar1;
@@ -54741,7 +54741,7 @@ void FUN_18002f170(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34c8;
   puVar5 = PTR_s_Texture_import_settings_180ae34c0;
   uVar4 = _UNK_180ae34b8;
@@ -54765,8 +54765,8 @@ void FUN_18002f170(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae34b0,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -54780,11 +54780,11 @@ void FUN_18002f170(void)
 
 
 
-/* FUN_18002f270 @ 0x18002f270 */
+/* register_texture_pixel_data @ 0x18002f270 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002f270(void)
+void register_texture_pixel_data(void)
 
 {
   char cVar1;
@@ -54802,7 +54802,7 @@ void FUN_18002f270(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34a0;
   puVar5 = PTR_s_Texture_pixel_data_180ae3498;
   uVar4 = DAT_180ae3490;
@@ -54826,8 +54826,8 @@ void FUN_18002f270(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3488,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -54841,11 +54841,11 @@ void FUN_18002f270(void)
 
 
 
-/* FUN_18002f370 @ 0x18002f370 */
+/* register_source_file_info @ 0x18002f370 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002f370(void)
+void register_source_file_info(void)
 
 {
   char cVar1;
@@ -54863,7 +54863,7 @@ void FUN_18002f370(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3478;
   puVar5 = PTR_s_Source_file_info_180ae3470;
   uVar4 = _UNK_180ae3468;
@@ -54887,8 +54887,8 @@ void FUN_18002f370(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3460,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -54902,11 +54902,11 @@ void FUN_18002f370(void)
 
 
 
-/* FUN_18002f470 @ 0x18002f470 */
+/* register_procedural_pixel_data @ 0x18002f470 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002f470(void)
+void register_procedural_pixel_data(void)
 
 {
   char cVar1;
@@ -54924,7 +54924,7 @@ void FUN_18002f470(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3450;
   puVar5 = PTR_s_Procedural_pixel_data_180ae3448;
   uVar4 = _UNK_180ae3440;
@@ -54948,8 +54948,8 @@ void FUN_18002f470(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3438,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -54963,11 +54963,11 @@ void FUN_18002f470(void)
 
 
 
-/* FUN_18002f570 @ 0x18002f570 */
+/* register_procedural_source_info_2 @ 0x18002f570 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002f570(void)
+void register_procedural_source_info_2(void)
 
 {
   char cVar1;
@@ -54985,7 +54985,7 @@ void FUN_18002f570(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3428;
   puVar5 = PTR_s_Procedural_source_info_180ae3420;
   uVar4 = _UNK_180ae3418;
@@ -55009,8 +55009,8 @@ void FUN_18002f570(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3410,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -55024,11 +55024,11 @@ void FUN_18002f570(void)
 
 
 
-/* FUN_18002f670 @ 0x18002f670 */
+/* register_lowres_mipchain_2 @ 0x18002f670 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002f670(void)
+void register_lowres_mipchain_2(void)
 
 {
   char cVar1;
@@ -55046,7 +55046,7 @@ void FUN_18002f670(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3400;
   puVar5 = PTR_s_Lowres_mipchain_180ae33f8;
   uVar4 = _UNK_180ae33f0;
@@ -55070,8 +55070,8 @@ void FUN_18002f670(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae33e8,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -55085,11 +55085,11 @@ void FUN_18002f670(void)
 
 
 
-/* FUN_18002f770 @ 0x18002f770 */
+/* register_vector_field_vector_data @ 0x18002f770 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002f770(void)
+void register_vector_field_vector_data(void)
 
 {
   char cVar1;
@@ -55107,7 +55107,7 @@ void FUN_18002f770(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae0360;
   puVar5 = PTR_s_Vector_field_vector_data_180ae0358;
   uVar4 = _UNK_180ae0350;
@@ -55131,8 +55131,8 @@ void FUN_18002f770(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae0348,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -55146,11 +55146,11 @@ void FUN_18002f770(void)
 
 
 
-/* FUN_18002f870 @ 0x18002f870 */
+/* register_physics_sphere_desc @ 0x18002f870 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002f870(void)
+void register_physics_sphere_desc(void)
 
 {
   char cVar1;
@@ -55168,7 +55168,7 @@ void FUN_18002f870(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3198;
   puVar5 = PTR_s_Physics_sphere_description_180ae3190;
   uVar4 = _UNK_180ae3188;
@@ -55192,8 +55192,8 @@ void FUN_18002f870(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3180,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -55207,11 +55207,11 @@ void FUN_18002f870(void)
 
 
 
-/* FUN_18002f970 @ 0x18002f970 */
+/* register_texture_source_header_2 @ 0x18002f970 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002f970(void)
+void register_texture_source_header_2(void)
 
 {
   char cVar1;
@@ -55229,7 +55229,7 @@ void FUN_18002f970(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34f0;
   puVar5 = PTR_s_Texture_source_header_180ae34e8;
   uVar4 = _UNK_180ae34e0;
@@ -55253,8 +55253,8 @@ void FUN_18002f970(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae34d8,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -55268,11 +55268,11 @@ void FUN_18002f970(void)
 
 
 
-/* FUN_18002fa70 @ 0x18002fa70 */
+/* register_texture_import_settings_2 @ 0x18002fa70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002fa70(void)
+void register_texture_import_settings_2(void)
 
 {
   char cVar1;
@@ -55290,7 +55290,7 @@ void FUN_18002fa70(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34c8;
   puVar5 = PTR_s_Texture_import_settings_180ae34c0;
   uVar4 = _UNK_180ae34b8;
@@ -55314,8 +55314,8 @@ void FUN_18002fa70(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae34b0,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -55329,11 +55329,11 @@ void FUN_18002fa70(void)
 
 
 
-/* FUN_18002fb70 @ 0x18002fb70 */
+/* register_texture_pixel_data_2 @ 0x18002fb70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002fb70(void)
+void register_texture_pixel_data_2(void)
 
 {
   char cVar1;
@@ -55351,7 +55351,7 @@ void FUN_18002fb70(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34a0;
   puVar5 = PTR_s_Texture_pixel_data_180ae3498;
   uVar4 = DAT_180ae3490;
@@ -55375,8 +55375,8 @@ void FUN_18002fb70(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3488,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -55390,11 +55390,11 @@ void FUN_18002fb70(void)
 
 
 
-/* FUN_18002fc70 @ 0x18002fc70 */
+/* register_source_file_info_2 @ 0x18002fc70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002fc70(void)
+void register_source_file_info_2(void)
 
 {
   char cVar1;
@@ -55412,7 +55412,7 @@ void FUN_18002fc70(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3478;
   puVar5 = PTR_s_Source_file_info_180ae3470;
   uVar4 = _UNK_180ae3468;
@@ -55436,8 +55436,8 @@ void FUN_18002fc70(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3460,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -55451,11 +55451,11 @@ void FUN_18002fc70(void)
 
 
 
-/* FUN_18002fd70 @ 0x18002fd70 */
+/* register_procedural_pixel_data_2 @ 0x18002fd70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002fd70(void)
+void register_procedural_pixel_data_2(void)
 
 {
   char cVar1;
@@ -55473,7 +55473,7 @@ void FUN_18002fd70(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3450;
   puVar5 = PTR_s_Procedural_pixel_data_180ae3448;
   uVar4 = _UNK_180ae3440;
@@ -55497,8 +55497,8 @@ void FUN_18002fd70(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3438,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -55512,11 +55512,11 @@ void FUN_18002fd70(void)
 
 
 
-/* FUN_18002fe70 @ 0x18002fe70 */
+/* register_procedural_source_info_3 @ 0x18002fe70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002fe70(void)
+void register_procedural_source_info_3(void)
 
 {
   char cVar1;
@@ -55534,7 +55534,7 @@ void FUN_18002fe70(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3428;
   puVar5 = PTR_s_Procedural_source_info_180ae3420;
   uVar4 = _UNK_180ae3418;
@@ -55558,8 +55558,8 @@ void FUN_18002fe70(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3410,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -55573,11 +55573,11 @@ void FUN_18002fe70(void)
 
 
 
-/* FUN_18002ff70 @ 0x18002ff70 */
+/* register_lowres_mipchain_3 @ 0x18002ff70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18002ff70(void)
+void register_lowres_mipchain_3(void)
 
 {
   char cVar1;
@@ -55595,7 +55595,7 @@ void FUN_18002ff70(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3400;
   puVar5 = PTR_s_Lowres_mipchain_180ae33f8;
   uVar4 = _UNK_180ae33f0;
@@ -55619,8 +55619,8 @@ void FUN_18002ff70(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae33e8,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -55634,11 +55634,11 @@ void FUN_18002ff70(void)
 
 
 
-/* FUN_180030070 @ 0x180030070 */
+/* register_texture_source_header_3 @ 0x180030070 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180030070(void)
+void register_texture_source_header_3(void)
 
 {
   char cVar1;
@@ -55656,7 +55656,7 @@ void FUN_180030070(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34f0;
   puVar5 = PTR_s_Texture_source_header_180ae34e8;
   uVar4 = _UNK_180ae34e0;
@@ -55680,8 +55680,8 @@ void FUN_180030070(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae34d8,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -55695,11 +55695,11 @@ void FUN_180030070(void)
 
 
 
-/* FUN_180030170 @ 0x180030170 */
+/* register_texture_import_settings_3 @ 0x180030170 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180030170(void)
+void register_texture_import_settings_3(void)
 
 {
   char cVar1;
@@ -55717,7 +55717,7 @@ void FUN_180030170(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34c8;
   puVar5 = PTR_s_Texture_import_settings_180ae34c0;
   uVar4 = _UNK_180ae34b8;
@@ -55741,8 +55741,8 @@ void FUN_180030170(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae34b0,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -55756,11 +55756,11 @@ void FUN_180030170(void)
 
 
 
-/* FUN_180030270 @ 0x180030270 */
+/* register_texture_pixel_data_3 @ 0x180030270 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180030270(void)
+void register_texture_pixel_data_3(void)
 
 {
   char cVar1;
@@ -55778,7 +55778,7 @@ void FUN_180030270(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34a0;
   puVar5 = PTR_s_Texture_pixel_data_180ae3498;
   uVar4 = DAT_180ae3490;
@@ -55802,8 +55802,8 @@ void FUN_180030270(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3488,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -55817,11 +55817,11 @@ void FUN_180030270(void)
 
 
 
-/* FUN_180030370 @ 0x180030370 */
+/* register_source_file_info_3 @ 0x180030370 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180030370(void)
+void register_source_file_info_3(void)
 
 {
   char cVar1;
@@ -55839,7 +55839,7 @@ void FUN_180030370(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3478;
   puVar5 = PTR_s_Source_file_info_180ae3470;
   uVar4 = _UNK_180ae3468;
@@ -55863,8 +55863,8 @@ void FUN_180030370(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3460,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -55878,11 +55878,11 @@ void FUN_180030370(void)
 
 
 
-/* FUN_180030470 @ 0x180030470 */
+/* register_procedural_pixel_data_3 @ 0x180030470 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180030470(void)
+void register_procedural_pixel_data_3(void)
 
 {
   char cVar1;
@@ -55900,7 +55900,7 @@ void FUN_180030470(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3450;
   puVar5 = PTR_s_Procedural_pixel_data_180ae3448;
   uVar4 = _UNK_180ae3440;
@@ -55924,8 +55924,8 @@ void FUN_180030470(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3438,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -55939,11 +55939,11 @@ void FUN_180030470(void)
 
 
 
-/* FUN_180030570 @ 0x180030570 */
+/* register_procedural_source_info_4 @ 0x180030570 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180030570(void)
+void register_procedural_source_info_4(void)
 
 {
   char cVar1;
@@ -55961,7 +55961,7 @@ void FUN_180030570(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3428;
   puVar5 = PTR_s_Procedural_source_info_180ae3420;
   uVar4 = _UNK_180ae3418;
@@ -55985,8 +55985,8 @@ void FUN_180030570(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3410,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -56000,11 +56000,11 @@ void FUN_180030570(void)
 
 
 
-/* FUN_180030670 @ 0x180030670 */
+/* register_lowres_mipchain_4 @ 0x180030670 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180030670(void)
+void register_lowres_mipchain_4(void)
 
 {
   char cVar1;
@@ -56022,7 +56022,7 @@ void FUN_180030670(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3400;
   puVar5 = PTR_s_Lowres_mipchain_180ae33f8;
   uVar4 = _UNK_180ae33f0;
@@ -56046,8 +56046,8 @@ void FUN_180030670(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae33e8,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -56061,11 +56061,11 @@ void FUN_180030670(void)
 
 
 
-/* FUN_180030770 @ 0x180030770 */
+/* register_vector_field_vector_data_2 @ 0x180030770 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180030770(void)
+void register_vector_field_vector_data_2(void)
 
 {
   char cVar1;
@@ -56083,7 +56083,7 @@ void FUN_180030770(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae0360;
   puVar5 = PTR_s_Vector_field_vector_data_180ae0358;
   uVar4 = _UNK_180ae0350;
@@ -56107,8 +56107,8 @@ void FUN_180030770(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae0348,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -56122,11 +56122,11 @@ void FUN_180030770(void)
 
 
 
-/* FUN_180030870 @ 0x180030870 */
+/* register_physics_sphere_desc_2 @ 0x180030870 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180030870(void)
+void register_physics_sphere_desc_2(void)
 
 {
   char cVar1;
@@ -56144,7 +56144,7 @@ void FUN_180030870(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3198;
   puVar5 = PTR_s_Physics_sphere_description_180ae3190;
   uVar4 = _UNK_180ae3188;
@@ -56168,8 +56168,8 @@ void FUN_180030870(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3180,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -56183,11 +56183,11 @@ void FUN_180030870(void)
 
 
 
-/* FUN_180030970 @ 0x180030970 */
+/* register_texture_source_header_4 @ 0x180030970 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180030970(void)
+void register_texture_source_header_4(void)
 
 {
   char cVar1;
@@ -56205,7 +56205,7 @@ void FUN_180030970(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34f0;
   puVar5 = PTR_s_Texture_source_header_180ae34e8;
   uVar4 = _UNK_180ae34e0;
@@ -56229,8 +56229,8 @@ void FUN_180030970(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae34d8,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -56244,11 +56244,11 @@ void FUN_180030970(void)
 
 
 
-/* FUN_180030a70 @ 0x180030a70 */
+/* register_texture_import_settings_4 @ 0x180030a70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180030a70(void)
+void register_texture_import_settings_4(void)
 
 {
   char cVar1;
@@ -56266,7 +56266,7 @@ void FUN_180030a70(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34c8;
   puVar5 = PTR_s_Texture_import_settings_180ae34c0;
   uVar4 = _UNK_180ae34b8;
@@ -56290,8 +56290,8 @@ void FUN_180030a70(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae34b0,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -56305,11 +56305,11 @@ void FUN_180030a70(void)
 
 
 
-/* FUN_180030b70 @ 0x180030b70 */
+/* register_texture_pixel_data_4 @ 0x180030b70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180030b70(void)
+void register_texture_pixel_data_4(void)
 
 {
   char cVar1;
@@ -56327,7 +56327,7 @@ void FUN_180030b70(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34a0;
   puVar5 = PTR_s_Texture_pixel_data_180ae3498;
   uVar4 = DAT_180ae3490;
@@ -56351,8 +56351,8 @@ void FUN_180030b70(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3488,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -56366,11 +56366,11 @@ void FUN_180030b70(void)
 
 
 
-/* FUN_180030c70 @ 0x180030c70 */
+/* register_source_file_info_4 @ 0x180030c70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180030c70(void)
+void register_source_file_info_4(void)
 
 {
   char cVar1;
@@ -56388,7 +56388,7 @@ void FUN_180030c70(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3478;
   puVar5 = PTR_s_Source_file_info_180ae3470;
   uVar4 = _UNK_180ae3468;
@@ -56412,8 +56412,8 @@ void FUN_180030c70(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3460,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -56427,11 +56427,11 @@ void FUN_180030c70(void)
 
 
 
-/* FUN_180030d70 @ 0x180030d70 */
+/* register_procedural_pixel_data_4 @ 0x180030d70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180030d70(void)
+void register_procedural_pixel_data_4(void)
 
 {
   char cVar1;
@@ -56449,7 +56449,7 @@ void FUN_180030d70(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3450;
   puVar5 = PTR_s_Procedural_pixel_data_180ae3448;
   uVar4 = _UNK_180ae3440;
@@ -56473,8 +56473,8 @@ void FUN_180030d70(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3438,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -56488,11 +56488,11 @@ void FUN_180030d70(void)
 
 
 
-/* FUN_180030e70 @ 0x180030e70 */
+/* register_procedural_source_info_5 @ 0x180030e70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180030e70(void)
+void register_procedural_source_info_5(void)
 
 {
   char cVar1;
@@ -56510,7 +56510,7 @@ void FUN_180030e70(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3428;
   puVar5 = PTR_s_Procedural_source_info_180ae3420;
   uVar4 = _UNK_180ae3418;
@@ -56534,8 +56534,8 @@ void FUN_180030e70(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3410,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -56549,11 +56549,11 @@ void FUN_180030e70(void)
 
 
 
-/* FUN_180030f70 @ 0x180030f70 */
+/* register_lowres_mipchain_5 @ 0x180030f70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180030f70(void)
+void register_lowres_mipchain_5(void)
 
 {
   char cVar1;
@@ -56571,7 +56571,7 @@ void FUN_180030f70(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3400;
   puVar5 = PTR_s_Lowres_mipchain_180ae33f8;
   uVar4 = _UNK_180ae33f0;
@@ -56595,8 +56595,8 @@ void FUN_180030f70(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae33e8,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -56957,11 +56957,11 @@ void render_vertex_buffer_names(void)
 
 
 
-/* FUN_180032210 @ 0x180032210 */
+/* register_physics_sphere_desc_3 @ 0x180032210 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180032210(void)
+void register_physics_sphere_desc_3(void)
 
 {
   char cVar1;
@@ -56979,7 +56979,7 @@ void FUN_180032210(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3198;
   puVar5 = PTR_s_Physics_sphere_description_180ae3190;
   uVar4 = _UNK_180ae3188;
@@ -57003,8 +57003,8 @@ void FUN_180032210(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3180,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -57018,11 +57018,11 @@ void FUN_180032210(void)
 
 
 
-/* FUN_180032310 @ 0x180032310 */
+/* register_skeleton_definition @ 0x180032310 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180032310(void)
+void register_skeleton_definition(void)
 
 {
   char cVar1;
@@ -57040,7 +57040,7 @@ void FUN_180032310(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae1d70;
   puVar5 = PTR_s_Skeleton_definition_180ae1d68;
   uVar4 = _UNK_180ae1d60;
@@ -57064,8 +57064,8 @@ void FUN_180032310(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae1d58,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -57079,11 +57079,11 @@ void FUN_180032310(void)
 
 
 
-/* FUN_180032410 @ 0x180032410 */
+/* register_user_data @ 0x180032410 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180032410(void)
+void register_user_data(void)
 
 {
   char cVar1;
@@ -57101,7 +57101,7 @@ void FUN_180032410(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae1d48;
   puVar5 = PTR_s_User_data_180ae1d40;
   uVar4 = _UNK_180ae1d38;
@@ -57125,8 +57125,8 @@ void FUN_180032410(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae1d30,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -57140,11 +57140,11 @@ void FUN_180032410(void)
 
 
 
-/* FUN_180032510 @ 0x180032510 */
+/* register_skeleton_definition_2 @ 0x180032510 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180032510(void)
+void register_skeleton_definition_2(void)
 
 {
   char cVar1;
@@ -57162,7 +57162,7 @@ void FUN_180032510(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae1d70;
   puVar5 = PTR_s_Skeleton_definition_180ae1d68;
   uVar4 = _UNK_180ae1d60;
@@ -57186,8 +57186,8 @@ void FUN_180032510(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae1d58,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -57201,11 +57201,11 @@ void FUN_180032510(void)
 
 
 
-/* FUN_180032610 @ 0x180032610 */
+/* register_user_data_2 @ 0x180032610 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180032610(void)
+void register_user_data_2(void)
 
 {
   char cVar1;
@@ -57223,7 +57223,7 @@ void FUN_180032610(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae1d48;
   puVar5 = PTR_s_User_data_180ae1d40;
   uVar4 = _UNK_180ae1d38;
@@ -57247,8 +57247,8 @@ void FUN_180032610(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae1d30,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -57262,11 +57262,11 @@ void FUN_180032610(void)
 
 
 
-/* FUN_180032710 @ 0x180032710 */
+/* register_texture_source_header_5 @ 0x180032710 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180032710(void)
+void register_texture_source_header_5(void)
 
 {
   char cVar1;
@@ -57284,7 +57284,7 @@ void FUN_180032710(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34f0;
   puVar5 = PTR_s_Texture_source_header_180ae34e8;
   uVar4 = _UNK_180ae34e0;
@@ -57308,8 +57308,8 @@ void FUN_180032710(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae34d8,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -57323,11 +57323,11 @@ void FUN_180032710(void)
 
 
 
-/* FUN_180032810 @ 0x180032810 */
+/* register_texture_import_settings_5 @ 0x180032810 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180032810(void)
+void register_texture_import_settings_5(void)
 
 {
   char cVar1;
@@ -57345,7 +57345,7 @@ void FUN_180032810(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34c8;
   puVar5 = PTR_s_Texture_import_settings_180ae34c0;
   uVar4 = _UNK_180ae34b8;
@@ -57369,8 +57369,8 @@ void FUN_180032810(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae34b0,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -57384,11 +57384,11 @@ void FUN_180032810(void)
 
 
 
-/* FUN_180032910 @ 0x180032910 */
+/* register_texture_pixel_data_5 @ 0x180032910 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180032910(void)
+void register_texture_pixel_data_5(void)
 
 {
   char cVar1;
@@ -57406,7 +57406,7 @@ void FUN_180032910(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34a0;
   puVar5 = PTR_s_Texture_pixel_data_180ae3498;
   uVar4 = DAT_180ae3490;
@@ -57430,8 +57430,8 @@ void FUN_180032910(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3488,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -57445,11 +57445,11 @@ void FUN_180032910(void)
 
 
 
-/* FUN_180032a10 @ 0x180032a10 */
+/* register_source_file_info_field @ 0x180032a10 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180032a10(void)
+void register_source_file_info_field(void)
 
 {
   char cVar1;
@@ -57467,7 +57467,7 @@ void FUN_180032a10(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3478;
   puVar5 = PTR_s_Source_file_info_180ae3470;
   uVar4 = _UNK_180ae3468;
@@ -57491,8 +57491,8 @@ void FUN_180032a10(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3460,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -57506,11 +57506,11 @@ void FUN_180032a10(void)
 
 
 
-/* FUN_180032b10 @ 0x180032b10 */
+/* register_procedural_pixel_data_field @ 0x180032b10 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180032b10(void)
+void register_procedural_pixel_data_field(void)
 
 {
   char cVar1;
@@ -57528,7 +57528,7 @@ void FUN_180032b10(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3450;
   puVar5 = PTR_s_Procedural_pixel_data_180ae3448;
   uVar4 = _UNK_180ae3440;
@@ -57552,8 +57552,8 @@ void FUN_180032b10(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3438,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -57567,11 +57567,11 @@ void FUN_180032b10(void)
 
 
 
-/* FUN_180032c10 @ 0x180032c10 */
+/* register_procedural_source_info_field @ 0x180032c10 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180032c10(void)
+void register_procedural_source_info_field(void)
 
 {
   char cVar1;
@@ -57589,7 +57589,7 @@ void FUN_180032c10(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3428;
   puVar5 = PTR_s_Procedural_source_info_180ae3420;
   uVar4 = _UNK_180ae3418;
@@ -57613,8 +57613,8 @@ void FUN_180032c10(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3410,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -57628,11 +57628,11 @@ void FUN_180032c10(void)
 
 
 
-/* FUN_180032d10 @ 0x180032d10 */
+/* register_lowres_mipchain_field @ 0x180032d10 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180032d10(void)
+void register_lowres_mipchain_field(void)
 
 {
   char cVar1;
@@ -57650,7 +57650,7 @@ void FUN_180032d10(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3400;
   puVar5 = PTR_s_Lowres_mipchain_180ae33f8;
   uVar4 = _UNK_180ae33f0;
@@ -57674,8 +57674,8 @@ void FUN_180032d10(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae33e8,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -57711,11 +57711,11 @@ void rgl_material_register(void)
 
 
 
-/* FUN_180032ea0 @ 0x180032ea0 */
+/* register_texture_source_header_field @ 0x180032ea0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180032ea0(void)
+void register_texture_source_header_field(void)
 
 {
   char cVar1;
@@ -57733,7 +57733,7 @@ void FUN_180032ea0(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34f0;
   puVar5 = PTR_s_Texture_source_header_180ae34e8;
   uVar4 = _UNK_180ae34e0;
@@ -57757,8 +57757,8 @@ void FUN_180032ea0(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae34d8,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -57772,11 +57772,11 @@ void FUN_180032ea0(void)
 
 
 
-/* FUN_180032fa0 @ 0x180032fa0 */
+/* register_texture_import_settings_field @ 0x180032fa0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180032fa0(void)
+void register_texture_import_settings_field(void)
 
 {
   char cVar1;
@@ -57794,7 +57794,7 @@ void FUN_180032fa0(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34c8;
   puVar5 = PTR_s_Texture_import_settings_180ae34c0;
   uVar4 = _UNK_180ae34b8;
@@ -57818,8 +57818,8 @@ void FUN_180032fa0(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae34b0,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -57833,11 +57833,11 @@ void FUN_180032fa0(void)
 
 
 
-/* FUN_1800330a0 @ 0x1800330a0 */
+/* register_texture_pixel_data_field @ 0x1800330a0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1800330a0(void)
+void register_texture_pixel_data_field(void)
 
 {
   char cVar1;
@@ -57855,7 +57855,7 @@ void FUN_1800330a0(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34a0;
   puVar5 = PTR_s_Texture_pixel_data_180ae3498;
   uVar4 = DAT_180ae3490;
@@ -57879,8 +57879,8 @@ void FUN_1800330a0(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3488,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -57916,7 +57916,7 @@ void FUN_1800331a0(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3478;
   puVar5 = PTR_s_Source_file_info_180ae3470;
   uVar4 = _UNK_180ae3468;
@@ -57940,8 +57940,8 @@ void FUN_1800331a0(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3460,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -57977,7 +57977,7 @@ void FUN_1800332a0(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3450;
   puVar5 = PTR_s_Procedural_pixel_data_180ae3448;
   uVar4 = _UNK_180ae3440;
@@ -58001,8 +58001,8 @@ void FUN_1800332a0(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3438,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -58038,7 +58038,7 @@ void FUN_1800333a0(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3428;
   puVar5 = PTR_s_Procedural_source_info_180ae3420;
   uVar4 = _UNK_180ae3418;
@@ -58062,8 +58062,8 @@ void FUN_1800333a0(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3410,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -58099,7 +58099,7 @@ void FUN_1800334a0(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3400;
   puVar5 = PTR_s_Lowres_mipchain_180ae33f8;
   uVar4 = _UNK_180ae33f0;
@@ -58123,8 +58123,8 @@ void FUN_1800334a0(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae33e8,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -58444,11 +58444,11 @@ void rgl_entity_component_register(void)
 
 
 
-/* FUN_180034350 @ 0x180034350 */
+/* register_fbx_import_settings_field @ 0x180034350 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180034350(void)
+void register_fbx_import_settings_field(void)
 
 {
   char cVar1;
@@ -58466,7 +58466,7 @@ void FUN_180034350(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae2f48;
   puVar5 = PTR_s_Fbx_import_settings_180ae2f40;
   uVar4 = _UNK_180ae2f38;
@@ -58490,8 +58490,8 @@ void FUN_180034350(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae2f30,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -58505,11 +58505,11 @@ void FUN_180034350(void)
 
 
 
-/* FUN_180034450 @ 0x180034450 */
+/* register_metamesh_import_settings_field @ 0x180034450 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180034450(void)
+void register_metamesh_import_settings_field(void)
 
 {
   char cVar1;
@@ -58527,7 +58527,7 @@ void FUN_180034450(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae2f20;
   puVar5 = PTR_s_Metamesh_import_settings_180ae2f18;
   uVar4 = _UNK_180ae2f10;
@@ -58551,8 +58551,8 @@ void FUN_180034450(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae2f08,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -58588,7 +58588,7 @@ void FUN_180034550(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34f0;
   puVar5 = PTR_s_Texture_source_header_180ae34e8;
   uVar4 = _UNK_180ae34e0;
@@ -58612,8 +58612,8 @@ void FUN_180034550(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae34d8,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -58649,7 +58649,7 @@ void FUN_180034650(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34c8;
   puVar5 = PTR_s_Texture_import_settings_180ae34c0;
   uVar4 = _UNK_180ae34b8;
@@ -58673,8 +58673,8 @@ void FUN_180034650(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae34b0,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -58710,7 +58710,7 @@ void FUN_180034750(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34a0;
   puVar5 = PTR_s_Texture_pixel_data_180ae3498;
   uVar4 = DAT_180ae3490;
@@ -58734,8 +58734,8 @@ void FUN_180034750(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3488,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -58771,7 +58771,7 @@ void FUN_180034850(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3478;
   puVar5 = PTR_s_Source_file_info_180ae3470;
   uVar4 = _UNK_180ae3468;
@@ -58795,8 +58795,8 @@ void FUN_180034850(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3460,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -58832,7 +58832,7 @@ void FUN_180034950(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3450;
   puVar5 = PTR_s_Procedural_pixel_data_180ae3448;
   uVar4 = _UNK_180ae3440;
@@ -58856,8 +58856,8 @@ void FUN_180034950(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3438,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -58893,7 +58893,7 @@ void FUN_180034a50(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3428;
   puVar5 = PTR_s_Procedural_source_info_180ae3420;
   uVar4 = _UNK_180ae3418;
@@ -58917,8 +58917,8 @@ void FUN_180034a50(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3410,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -58954,7 +58954,7 @@ void FUN_180034b50(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3400;
   puVar5 = PTR_s_Lowres_mipchain_180ae33f8;
   uVar4 = _UNK_180ae33f0;
@@ -58978,8 +58978,8 @@ void FUN_180034b50(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae33e8,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -59015,7 +59015,7 @@ void FUN_180034c50(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34f0;
   puVar5 = PTR_s_Texture_source_header_180ae34e8;
   uVar4 = _UNK_180ae34e0;
@@ -59039,8 +59039,8 @@ void FUN_180034c50(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae34d8,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -59076,7 +59076,7 @@ void FUN_180034d50(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34c8;
   puVar5 = PTR_s_Texture_import_settings_180ae34c0;
   uVar4 = _UNK_180ae34b8;
@@ -59100,8 +59100,8 @@ void FUN_180034d50(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae34b0,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -59137,7 +59137,7 @@ void FUN_180034e50(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34a0;
   puVar5 = PTR_s_Texture_pixel_data_180ae3498;
   uVar4 = DAT_180ae3490;
@@ -59161,8 +59161,8 @@ void FUN_180034e50(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3488,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -59198,7 +59198,7 @@ void FUN_180034f50(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3478;
   puVar5 = PTR_s_Source_file_info_180ae3470;
   uVar4 = _UNK_180ae3468;
@@ -59222,8 +59222,8 @@ void FUN_180034f50(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3460,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -59259,7 +59259,7 @@ void FUN_180035050(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3450;
   puVar5 = PTR_s_Procedural_pixel_data_180ae3448;
   uVar4 = _UNK_180ae3440;
@@ -59283,8 +59283,8 @@ void FUN_180035050(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3438,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -59320,7 +59320,7 @@ void FUN_180035150(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3428;
   puVar5 = PTR_s_Procedural_source_info_180ae3420;
   uVar4 = _UNK_180ae3418;
@@ -59344,8 +59344,8 @@ void FUN_180035150(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3410,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -59381,7 +59381,7 @@ void FUN_180035250(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3400;
   puVar5 = PTR_s_Lowres_mipchain_180ae33f8;
   uVar4 = _UNK_180ae33f0;
@@ -59405,8 +59405,8 @@ void FUN_180035250(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae33e8,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -59420,9 +59420,9 @@ void FUN_180035250(void)
 
 
 
-/* FUN_180035350 @ 0x180035350 */
+/* generate_filter_kernel_table @ 0x180035350 */
 
-void FUN_180035350(void)
+void generate_filter_kernel_table(void)
 
 {
   float fVar1;
@@ -59478,11 +59478,11 @@ void FUN_180035350(void)
 
 
 
-/* FUN_180035440 @ 0x180035440 */
+/* register_physics_sphere_desc_field @ 0x180035440 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180035440(void)
+void register_physics_sphere_desc_field(void)
 
 {
   char cVar1;
@@ -59500,7 +59500,7 @@ void FUN_180035440(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3198;
   puVar5 = PTR_s_Physics_sphere_description_180ae3190;
   uVar4 = _UNK_180ae3188;
@@ -59524,8 +59524,8 @@ void FUN_180035440(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3180,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -59539,11 +59539,11 @@ void FUN_180035440(void)
 
 
 
-/* FUN_180035540 @ 0x180035540 */
+/* register_morph_anim_def_field @ 0x180035540 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180035540(void)
+void register_morph_anim_def_field(void)
 
 {
   char cVar1;
@@ -59561,7 +59561,7 @@ void FUN_180035540(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3278;
   puVar5 = PTR_s_Morph_animation_definition_180ae3270;
   uVar4 = _UNK_180ae3268;
@@ -59585,8 +59585,8 @@ void FUN_180035540(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3260,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -59600,11 +59600,11 @@ void FUN_180035540(void)
 
 
 
-/* FUN_180035640 @ 0x180035640 */
+/* register_skeleton_definition_field @ 0x180035640 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180035640(void)
+void register_skeleton_definition_field(void)
 
 {
   char cVar1;
@@ -59622,7 +59622,7 @@ void FUN_180035640(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae1d70;
   puVar5 = PTR_s_Skeleton_definition_180ae1d68;
   uVar4 = _UNK_180ae1d60;
@@ -59646,8 +59646,8 @@ void FUN_180035640(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae1d58,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -59661,11 +59661,11 @@ void FUN_180035640(void)
 
 
 
-/* FUN_180035740 @ 0x180035740 */
+/* register_user_data_field @ 0x180035740 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180035740(void)
+void register_user_data_field(void)
 
 {
   char cVar1;
@@ -59683,7 +59683,7 @@ void FUN_180035740(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae1d48;
   puVar5 = PTR_s_User_data_180ae1d40;
   uVar4 = _UNK_180ae1d38;
@@ -59707,8 +59707,8 @@ void FUN_180035740(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae1d30,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -59744,7 +59744,7 @@ void FUN_180035840(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34f0;
   puVar5 = PTR_s_Texture_source_header_180ae34e8;
   uVar4 = _UNK_180ae34e0;
@@ -59768,8 +59768,8 @@ void FUN_180035840(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae34d8,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -59805,7 +59805,7 @@ void FUN_180035940(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34c8;
   puVar5 = PTR_s_Texture_import_settings_180ae34c0;
   uVar4 = _UNK_180ae34b8;
@@ -59829,8 +59829,8 @@ void FUN_180035940(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae34b0,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -59866,7 +59866,7 @@ void FUN_180035a40(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34a0;
   puVar5 = PTR_s_Texture_pixel_data_180ae3498;
   uVar4 = DAT_180ae3490;
@@ -59890,8 +59890,8 @@ void FUN_180035a40(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3488,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -59927,7 +59927,7 @@ void FUN_180035b40(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3478;
   puVar5 = PTR_s_Source_file_info_180ae3470;
   uVar4 = _UNK_180ae3468;
@@ -59951,8 +59951,8 @@ void FUN_180035b40(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3460,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -59988,7 +59988,7 @@ void FUN_180035c40(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3450;
   puVar5 = PTR_s_Procedural_pixel_data_180ae3448;
   uVar4 = _UNK_180ae3440;
@@ -60012,8 +60012,8 @@ void FUN_180035c40(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3438,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -60049,7 +60049,7 @@ void FUN_180035d40(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3428;
   puVar5 = PTR_s_Procedural_source_info_180ae3420;
   uVar4 = _UNK_180ae3418;
@@ -60073,8 +60073,8 @@ void FUN_180035d40(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3410,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -60110,7 +60110,7 @@ void FUN_180035e40(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3400;
   puVar5 = PTR_s_Lowres_mipchain_180ae33f8;
   uVar4 = _UNK_180ae33f0;
@@ -60134,8 +60134,8 @@ void FUN_180035e40(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae33e8,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -60171,7 +60171,7 @@ void FUN_180035f40(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae2f48;
   puVar5 = PTR_s_Fbx_import_settings_180ae2f40;
   uVar4 = _UNK_180ae2f38;
@@ -60195,8 +60195,8 @@ void FUN_180035f40(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae2f30,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -60232,7 +60232,7 @@ void FUN_180036040(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae2f20;
   puVar5 = PTR_s_Metamesh_import_settings_180ae2f18;
   uVar4 = _UNK_180ae2f10;
@@ -60256,8 +60256,8 @@ void FUN_180036040(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae2f08,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -60293,7 +60293,7 @@ void FUN_180036140(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34f0;
   puVar5 = PTR_s_Texture_source_header_180ae34e8;
   uVar4 = _UNK_180ae34e0;
@@ -60317,8 +60317,8 @@ void FUN_180036140(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae34d8,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -60332,11 +60332,11 @@ void FUN_180036140(void)
 
 
 
-/* FUN_180036240 @ 0x180036240 */
+/* register_texture_import_settings_type @ 0x180036240 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180036240(void)
+void register_texture_import_settings_type(void)
 
 {
   char cVar1;
@@ -60354,7 +60354,7 @@ void FUN_180036240(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34c8;
   puVar5 = PTR_s_Texture_import_settings_180ae34c0;
   uVar4 = _UNK_180ae34b8;
@@ -60378,8 +60378,8 @@ void FUN_180036240(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae34b0,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -60393,11 +60393,11 @@ void FUN_180036240(void)
 
 
 
-/* FUN_180036340 @ 0x180036340 */
+/* register_texture_pixel_data_type @ 0x180036340 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180036340(void)
+void register_texture_pixel_data_type(void)
 
 {
   char cVar1;
@@ -60415,7 +60415,7 @@ void FUN_180036340(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae34a0;
   puVar5 = PTR_s_Texture_pixel_data_180ae3498;
   uVar4 = DAT_180ae3490;
@@ -60439,8 +60439,8 @@ void FUN_180036340(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3488,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -60454,11 +60454,11 @@ void FUN_180036340(void)
 
 
 
-/* FUN_180036440 @ 0x180036440 */
+/* register_source_file_info_type @ 0x180036440 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180036440(void)
+void register_source_file_info_type(void)
 
 {
   char cVar1;
@@ -60476,7 +60476,7 @@ void FUN_180036440(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3478;
   puVar5 = PTR_s_Source_file_info_180ae3470;
   uVar4 = _UNK_180ae3468;
@@ -60500,8 +60500,8 @@ void FUN_180036440(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3460,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -60515,11 +60515,11 @@ void FUN_180036440(void)
 
 
 
-/* FUN_180036540 @ 0x180036540 */
+/* register_procedural_pixel_data_type @ 0x180036540 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180036540(void)
+void register_procedural_pixel_data_type(void)
 
 {
   char cVar1;
@@ -60537,7 +60537,7 @@ void FUN_180036540(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3450;
   puVar5 = PTR_s_Procedural_pixel_data_180ae3448;
   uVar4 = _UNK_180ae3440;
@@ -60561,8 +60561,8 @@ void FUN_180036540(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3438,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -60576,11 +60576,11 @@ void FUN_180036540(void)
 
 
 
-/* FUN_180036640 @ 0x180036640 */
+/* register_procedural_source_info_type @ 0x180036640 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180036640(void)
+void register_procedural_source_info_type(void)
 
 {
   char cVar1;
@@ -60598,7 +60598,7 @@ void FUN_180036640(void)
   undefined8 *local_res10;
   undefined *local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3428;
   puVar5 = PTR_s_Procedural_source_info_180ae3420;
   uVar4 = _UNK_180ae3418;
@@ -60622,8 +60622,8 @@ void FUN_180036640(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae3410,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -60637,11 +60637,11 @@ void FUN_180036640(void)
 
 
 
-/* FUN_180036740 @ 0x180036740 */
+/* register_lowres_mipchain_type @ 0x180036740 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180036740(void)
+void register_lowres_mipchain_type(void)
 
 {
   char cVar1;
@@ -60659,7 +60659,7 @@ void FUN_180036740(void)
   undefined8 *local_res10;
   undefined8 local_res18;
   
-  plVar8 = (longlong *)FUN_180096d50();
+  plVar8 = (longlong *)singleton_get_instance();
   uVar6 = _UNK_180ae3400;
   puVar5 = PTR_s_Lowres_mipchain_180ae33f8;
   uVar4 = _UNK_180ae33f0;
@@ -60683,8 +60683,8 @@ void FUN_180036740(void)
     cVar1 = *(char *)((longlong)puVar12 + 0x19);
   }
   if ((puVar11 == puVar2) || (iVar7 = memcmp(&DAT_180ae33e8,puVar11 + 4,0x10), iVar7 < 0)) {
-    lVar9 = FUN_180098e50(plVar8);
-    FUN_180098ec0(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
+    lVar9 = map_head_init_with_key(plVar8);
+    map_checked_lookup(plVar8,&local_res10,puVar11,lVar9 + 0x20,lVar9);
     puVar11 = local_res10;
   }
   puVar11[6] = uVar3;
@@ -60698,9 +60698,9 @@ void FUN_180036740(void)
 
 
 
-/* FUN_180036840 @ 0x180036840 */
+/* init_three_registry_entries @ 0x180036840 */
 
-void FUN_180036840(void)
+void init_three_registry_entries(void)
 
 {
   longlong lVar1;

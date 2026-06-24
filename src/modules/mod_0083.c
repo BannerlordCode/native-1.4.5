@@ -282,7 +282,7 @@ void FUN_18076e0f0(longlong param_1,longlong param_2,longlong param_3,undefined8
     local_278 = 2;
     puVar20 = &local_2c8;
     do {
-      FUN_180061ed0(puVar20);
+      pointer_init_null(puVar20);
       puVar20 = puVar20 + 1;
       lVar19 = lVar19 + -1;
     } while (lVar19 != 0);
@@ -768,7 +768,7 @@ LAB_18076e94a:
           pfVar25 = param_15;
           local_128 = fVar34;
           fStack_124 = fVar38;
-          FUN_18008d850(&local_1f8,&local_188);
+          matrix4_inverse(&local_1f8,&local_188);
           fVar36 = local_188 * fVar34 + local_178 * fVar38 + local_158;
           fVar39 = local_184 * fVar34 + local_174 * fVar38 + local_154;
           fStack_214 = local_17c * fVar34 + local_16c * fVar38 + local_14c;
@@ -1499,7 +1499,7 @@ void FUN_1807701e0(longlong param_1,longlong param_2,longlong param_3,longlong p
       local_220 = 0;
       local_228 = 0x2051b189;
       uStack_1e0._0_4_ = fVar41;
-      FUN_1801d2d40(local_1c0,&local_1e8,param_3,local_188);
+      scene_get_height_at_position(local_1c0,&local_1e8,param_3,local_188);
       fVar41 = (float)uStack_1e0;
       *(float *)(param_1 + 0x28) = local_158 - (float)uStack_1e0;
       fVar23 = (float)((uint)(local_158 - (float)uStack_1e0) & uVar46);
@@ -1508,7 +1508,7 @@ void FUN_1807701e0(longlong param_1,longlong param_2,longlong param_3,longlong p
       }
       local_220 = 0;
       local_228 = 0x2051b189;
-      FUN_1801d2d40(local_1c0,&local_1d0);
+      scene_get_height_at_position(local_1c0,&local_1d0);
       *(float *)(param_1 + 0x30) = local_158 - local_1c8;
       fVar23 = (float)((uint)(local_158 - local_1c8) & uVar46);
       if (*(float *)(param_1 + 0x24) <= fVar23 && fVar23 != *(float *)(param_1 + 0x24)) {
@@ -1672,7 +1672,7 @@ void FUN_1807701e0(longlong param_1,longlong param_2,longlong param_3,longlong p
         local_228 = 0x2051b189;
         local_220 = bVar22;
         local_114 = bVar22;
-        FUN_1801d2d40(local_1c0,&local_1f8,lVar17,local_148);
+        scene_get_height_at_position(local_1c0,&local_1f8,lVar17,local_148);
         fStack_200 = (float)uStack_1e0 - local_1c8;
         local_208._4_4_ = fVar43;
         local_208._0_4_ = fVar41;
@@ -2097,9 +2097,9 @@ void FUN_180771630(longlong param_1,longlong param_2,float *param_3,float *param
   if (param_2 != 0) {
     local_res8[0] = 0.0;
     if (*(longlong *)(param_2 + 0x2bf0) == 0) {
-      FUN_1801d2c10(param_2,&local_a8,0x2031b189,local_res8);
+      physics_raycast_single(param_2,&local_a8,0x2031b189,local_res8);
       fStack_90 = local_res8[0] + DAT_180b26924;
-      FUN_1801d2c10(param_2,&local_98,0x2031b189,local_res8);
+      physics_raycast_single(param_2,&local_98,0x2031b189,local_res8);
       fVar4 = local_res8[0];
     }
     else {
@@ -2113,7 +2113,7 @@ void FUN_180771630(longlong param_1,longlong param_2,float *param_3,float *param
       fStack_94 = fStack_a4;
       fStack_90 = fStack_a0;
       fStack_8c = fStack_9c;
-      FUN_1801d2d40(param_2,&local_98,0,&local_88,0,1,uVar7);
+      scene_get_height_at_position(param_2,&local_98,0,&local_88,0,1,uVar7);
       if (local_54 == '\0') {
         local_58 = 0.0;
       }
@@ -2127,7 +2127,7 @@ void FUN_180771630(longlong param_1,longlong param_2,float *param_3,float *param
       fStack_8c = 3.4028235e+38;
       local_98 = fVar5;
       fStack_94 = fVar6;
-      FUN_1801d2d40(param_2,&local_98,0,&local_88,0,1,uVar7);
+      scene_get_height_at_position(param_2,&local_98,0,&local_88,0,1,uVar7);
       fVar4 = 0.0;
       if (local_54 != '\0') {
         fVar4 = local_58;
@@ -2155,7 +2155,7 @@ void FUN_180771630(longlong param_1,longlong param_2,float *param_3,float *param
   }
   plVar1 = (longlong *)(lVar3 + param_1);
   if ((plVar1 != (longlong *)0x0) && ((ulonglong)((plVar1[1] - *plVar1) / 0x30) < 10000)) {
-    FUN_18009db50(plVar1,&local_88);
+    render_item_vector_push(plVar1,&local_88);
   }
   iVar2 = _Mtx_unlock(param_1);
   if (iVar2 != 0) {
@@ -2335,7 +2335,7 @@ void FUN_180771910(ulonglong param_1,longlong param_2,float *param_3,undefined8 
       if (param_2 != 0) {
         local_368 = local_368 & 0xffffffff00000000;
         if (*(longlong *)(param_2 + 0x2bf0) == 0) {
-          FUN_1801d2c10(param_2,pfVar3,0x2031b189,&local_368);
+          physics_raycast_single(param_2,pfVar3,0x2031b189,&local_368);
           fVar20 = (float)local_368;
         }
         else {
@@ -2349,7 +2349,7 @@ void FUN_180771910(ulonglong param_1,longlong param_2,float *param_3,undefined8 
           uStack_350 = CONCAT44(uStack_370._4_4_,fVar28);
           local_380 = CONCAT31(local_380._1_3_,1);
           local_388 = 0;
-          FUN_1801d2d40(param_2,&local_358);
+          scene_get_height_at_position(param_2,&local_358);
           fVar20 = local_318;
           if (local_314 == '\0') {
             fVar20 = 0.0;
@@ -2413,7 +2413,7 @@ void FUN_180771910(ulonglong param_1,longlong param_2,float *param_3,undefined8 
       do {
         local_368 = local_368 & 0xffffffff00000000;
         if (*(longlong *)(param_2 + 0x2bf0) == 0) {
-          FUN_1801d2c10(param_2,pfVar6,0x2031b189,&local_368);
+          physics_raycast_single(param_2,pfVar6,0x2031b189,&local_368);
           fVar12 = (float)local_368;
         }
         else {
@@ -2427,7 +2427,7 @@ void FUN_180771910(ulonglong param_1,longlong param_2,float *param_3,undefined8 
           uStack_350 = *(undefined8 *)pfVar3;
           local_380 = CONCAT31(local_380._1_3_,1);
           local_388 = 0;
-          FUN_1801d2d40(param_2,&local_358);
+          scene_get_height_at_position(param_2,&local_358);
           fVar12 = local_318;
           if (local_314 == '\0') {
             fVar12 = 0.0;
@@ -4087,7 +4087,7 @@ void FUN_180773d60(int *param_1,int param_2,longlong param_3,undefined8 param_4)
   local_res20 = param_4;
   if (param_3 != 0) {
     param_1[1] = 1;
-    puVar1 = (ulonglong *)FUN_18004dfb0();
+    puVar1 = (ulonglong *)get_stdio_options_ptr();
     __stdio_common_vsprintf(*puVar1 | 2,param_1 + 2,0x4f,param_3,0,&local_res20);
     *(undefined1 *)((longlong)param_1 + 0x57) = 0;
   }

@@ -202,7 +202,7 @@ void FUN_18030f760(longlong param_1)
   local_500 = 0;
   local_4f8 = 0;
   local_4f0 = 0;
-  _eh_vector_constructor_iterator_(local_4e8,8,2,FUN_18004dcb0,FUN_180047830);
+  _eh_vector_constructor_iterator_(local_4e8,8,2,ptr_holder_init_null,refcounted_release);
   local_4d8 = 0;
   local_4d0 = 0;
   local_4c8 = 0;
@@ -1914,7 +1914,7 @@ void water_sim_render(longlong *param_1,longlong *param_2,undefined8 *param_3)
       local_aa8 = 0;
       lVar9 = local_a88[0x2b7];
       local_ab0 = local_778;
-      uVar12 = FUN_1800a8cf0(local_778,&local_8b8);
+      uVar12 = resource_desc_copy(local_778,&local_8b8);
       local_a28 = render_find_shader_from_sack(lVar9,param_1,uVar12,&local_aa8);
       local_a11 = 4;
       FUN_1802df9e0(*(undefined8 *)(DAT_180d91cf8 + 0x1cd8),&local_a28);
@@ -1928,7 +1928,7 @@ void water_sim_render(longlong *param_1,longlong *param_2,undefined8 *param_3)
       iStack_a70 = (int)local_9a0;
       lVar9 = param_2[0x1e];
       if ((*(byte *)(lVar9 + 0xfd) & 0x20) == 0) {
-        lVar9 = FUN_18008eff0(*(undefined8 *)(lVar9 + 0x1b0));
+        lVar9 = find_ancestor_flag_0x20(*(undefined8 *)(lVar9 + 0x1b0));
       }
       lVar9 = *(longlong *)(lVar9 + 0x1e0);
       FUN_1802dfcb0(*(undefined8 *)(DAT_180d91cf8 + 0x1cd8),&local_9a8,&local_a78);
@@ -1949,7 +1949,7 @@ void water_sim_render(longlong *param_1,longlong *param_2,undefined8 *param_3)
       lVar9 = *(longlong *)(DAT_180d91cf8 + 0x1cd8);
       lVar10 = param_2[0x1e];
       if ((*(byte *)(lVar10 + 0xfd) & 0x20) == 0) {
-        lVar10 = FUN_18008eff0(*(undefined8 *)(lVar10 + 0x1b0));
+        lVar10 = find_ancestor_flag_0x20(*(undefined8 *)(lVar10 + 0x1b0));
       }
       if (DAT_180d8dcd0 == '\0') {
         plVar1 = *(longlong **)(lVar9 + 0x8420);
@@ -1958,7 +1958,7 @@ void water_sim_render(longlong *param_1,longlong *param_2,undefined8 *param_3)
       }
       *(undefined8 *)(*(longlong *)(lVar13 + 0x1cd8) + 0x83d8) = 0;
       FUN_1802e0a80(*(undefined8 *)(lVar13 + 0x1cd8),1);
-      FUN_1800a8d70(&local_8b8);
+      resource_desc_destruct(&local_8b8);
       if (local_a88 != (longlong *)0x0) {
         (**(code **)(*local_a88 + 0x38))();
       }
@@ -2028,7 +2028,7 @@ void water_sim_render(longlong *param_1,longlong *param_2,undefined8 *param_3)
         local_aa7[0] = 0;
         lVar9 = local_a30[0x2b7];
         local_ab0 = local_718;
-        uVar12 = FUN_1800a8cf0(local_718,&local_858);
+        uVar12 = resource_desc_copy(local_718,&local_858);
         lVar10 = render_find_shader_from_sack(lVar9,param_1,uVar12,local_aa7);
         local_9d1 = 4;
         local_9e8 = lVar10;
@@ -2043,7 +2043,7 @@ void water_sim_render(longlong *param_1,longlong *param_2,undefined8 *param_3)
         iStack_a60 = (int)local_988;
         lVar9 = param_2[0x1e];
         if ((*(byte *)(lVar9 + 0xfd) & 0x20) == 0) {
-          lVar9 = FUN_18008eff0(*(undefined8 *)(lVar9 + 0x1b0));
+          lVar9 = find_ancestor_flag_0x20(*(undefined8 *)(lVar9 + 0x1b0));
         }
         lVar9 = *(longlong *)(lVar9 + 0x1e0);
         FUN_1802dfcb0(*(undefined8 *)(DAT_180d91cf8 + 0x1cd8),&local_990,&local_a68);
@@ -2056,7 +2056,7 @@ void water_sim_render(longlong *param_1,longlong *param_2,undefined8 *param_3)
         lVar9 = *(longlong *)(DAT_180d91cf8 + 0x1cd8);
         lVar10 = param_2[0x1e];
         if ((*(byte *)(lVar10 + 0xfd) & 0x20) == 0) {
-          lVar10 = FUN_18008eff0(*(undefined8 *)(lVar10 + 0x1b0));
+          lVar10 = find_ancestor_flag_0x20(*(undefined8 *)(lVar10 + 0x1b0));
         }
         if (DAT_180d8dcd0 == '\0') {
           plVar1 = *(longlong **)(lVar9 + 0x8420);
@@ -2065,7 +2065,7 @@ void water_sim_render(longlong *param_1,longlong *param_2,undefined8 *param_3)
         }
         *(undefined8 *)(*(longlong *)(lVar13 + 0x1cd8) + 0x83d8) = 0;
         FUN_1802e0a80(*(undefined8 *)(lVar13 + 0x1cd8),1);
-        FUN_1800a8d70(&local_858);
+        resource_desc_destruct(&local_858);
         if (local_a30 != (longlong *)0x0) {
           (**(code **)(*local_a30 + 0x38))();
         }

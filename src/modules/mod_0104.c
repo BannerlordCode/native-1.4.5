@@ -1,10 +1,29 @@
-/* Module 104: address range 0x1808e78a0 .. 0x1808fbcf0 */
-/* 114 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
+/*
+ * Module: audio_codec (Module 104)
+ * Purpose: Audio codec decoding — bitstream reading, Huffman decoding, IMDCT,
+ *          spectrum decoding, audio frame decoding, and music channel management.
+ * Context: Part of TaleWorlds.Native.dll reverse-engineered via Ghidra 12.1.2.
+ *          This module implements the core audio decoding pipeline: bit reading
+ *          (audio_bit_read), channel mixing, Huffman table setup and decoding,
+ *          spectrum decoding, IMDCT transform, window function initialization,
+ *          and two large audio frame decoders (~700 lines each). Music system
+ *          functions handle channel assignment, speed control, allocation, and
+ *          flushing. Later functions handle PCM output, sample rate conversion,
+ *          and audio device interaction.
+ * Notes: Already-named functions in this file: music, fmod_music_init.
+ *        Many functions have same-file call sites (e.g., audio_bit_read is
+ *        called by multiple decoders). Call sites are renamed via replaceAll.
+ */
 #include "../TaleWorlds.Native.h"
 
-/* FUN_1808e78a0 @ 0x1808e78a0 */
+/*
+ * audio_codec_01
+ * Purpose: Deserialize audio codec data from a byte stream.
+ * Notes: Parses structured audio data from a binary buffer.
+ */
+/* audio_codec_01 @ 0x1808e78a0 */
 
-ulonglong FUN_1808e78a0(longlong param_1,undefined8 param_2)
+ulonglong audio_codec_01(longlong param_1,undefined8 param_2)
 
 {
   byte bVar1;
@@ -23,7 +42,7 @@ ulonglong FUN_1808e78a0(longlong param_1,undefined8 param_2)
   if (lVar2 == 0) {
     return 0xffffff7f;
   }
-  iVar5 = FUN_1808e7e00(param_2,8);
+  iVar5 = audio_codec_05(param_2,8);
   *(int *)(lVar2 + 0x18) = iVar5 + 1;
   uVar7 = FUN_18088d7b0(0x10,(iVar5 + 1) * 0x78);
   uVar8 = 0;
@@ -39,13 +58,13 @@ ulonglong FUN_1808e78a0(longlong param_1,undefined8 param_2)
       uVar9 = (ulonglong)uVar10;
     } while ((int)uVar10 < *(int *)(lVar2 + 0x18));
   }
-  for (iVar5 = FUN_1808e7e00(param_2,6); -1 < iVar5; iVar5 = iVar5 + -1) {
-    iVar6 = FUN_1808e7e00(param_2,0x10);
+  for (iVar5 = audio_codec_05(param_2,6); -1 < iVar5; iVar5 = iVar5 + -1) {
+    iVar6 = audio_codec_05(param_2,0x10);
     if (iVar6 != 0) {
       return 0xffffff7b;
     }
   }
-  iVar5 = FUN_1808e7e00(param_2,6);
+  iVar5 = audio_codec_05(param_2,6);
   *(int *)(lVar2 + 0x10) = iVar5 + 1;
   uVar7 = FUN_18088d760((iVar5 + 1) * 8);
   *(undefined8 *)(lVar2 + 0x38) = uVar7;
@@ -56,7 +75,7 @@ ulonglong FUN_1808e78a0(longlong param_1,undefined8 param_2)
   if (0 < *(int *)(lVar2 + 0x10)) {
     do {
       lVar3 = *(longlong *)(lVar2 + 0x30);
-      uVar4 = FUN_1808e7e00(param_2,0x10);
+      uVar4 = audio_codec_05(param_2,0x10);
       *(undefined1 *)(lVar3 + uVar11) = uVar4;
       bVar1 = *(byte *)(uVar11 + *(longlong *)(lVar2 + 0x30));
       if (1 < bVar1) {
@@ -74,7 +93,7 @@ ulonglong FUN_1808e78a0(longlong param_1,undefined8 param_2)
       uVar11 = uVar11 + 1;
     } while ((int)uVar10 < *(int *)(lVar2 + 0x10));
   }
-  iVar5 = FUN_1808e7e00(param_2,6);
+  iVar5 = audio_codec_05(param_2,6);
   *(int *)(lVar2 + 0x14) = iVar5 + 1;
   uVar7 = FUN_18088d760((iVar5 + 1) * 0x28);
   *(undefined8 *)(lVar2 + 0x40) = uVar7;
@@ -90,14 +109,14 @@ ulonglong FUN_1808e78a0(longlong param_1,undefined8 param_2)
       uVar9 = (ulonglong)uVar10;
     } while ((int)uVar10 < *(int *)(lVar2 + 0x14));
   }
-  iVar5 = FUN_1808e7e00(param_2,6);
+  iVar5 = audio_codec_05(param_2,6);
   *(int *)(lVar2 + 0xc) = iVar5 + 1;
   uVar7 = FUN_18088d760((iVar5 + 1) * 0x28);
   *(undefined8 *)(lVar2 + 0x28) = uVar7;
   uVar9 = uVar8;
   if (0 < *(int *)(lVar2 + 0xc)) {
     do {
-      iVar5 = FUN_1808e7e00(param_2,0x10);
+      iVar5 = audio_codec_05(param_2,0x10);
       if (iVar5 != 0) {
         return 0xffffff7b;
       }
@@ -110,7 +129,7 @@ ulonglong FUN_1808e78a0(longlong param_1,undefined8 param_2)
       uVar9 = (ulonglong)uVar10;
     } while ((int)uVar10 < *(int *)(lVar2 + 0xc));
   }
-  iVar5 = FUN_1808e7e00(param_2,6);
+  iVar5 = audio_codec_05(param_2,6);
   *(int *)(lVar2 + 8) = iVar5 + 1;
   uVar7 = FUN_18088d760((iVar5 + 1) * 2);
   *(undefined8 *)(lVar2 + 0x20) = uVar7;
@@ -119,14 +138,14 @@ ulonglong FUN_1808e78a0(longlong param_1,undefined8 param_2)
   if (0 < *(int *)(lVar2 + 8)) {
     do {
       lVar3 = *(longlong *)(lVar2 + 0x20);
-      uVar4 = FUN_1808e7e00(param_2,1);
+      uVar4 = audio_codec_05(param_2,1);
       *(undefined1 *)(lVar3 + uVar11) = uVar4;
-      iVar5 = FUN_1808e7e00(param_2,0x10);
-      if ((iVar5 != 0) || (iVar5 = FUN_1808e7e00(param_2,0x10), iVar5 != 0)) {
+      iVar5 = audio_codec_05(param_2,0x10);
+      if ((iVar5 != 0) || (iVar5 = audio_codec_05(param_2,0x10), iVar5 != 0)) {
         return 0xffffff7b;
       }
       lVar3 = *(longlong *)(lVar2 + 0x20);
-      uVar4 = FUN_1808e7e00(param_2,8);
+      uVar4 = audio_codec_05(param_2,8);
       *(undefined1 *)(lVar3 + 1 + uVar11) = uVar4;
       if (*(int *)(lVar2 + 0xc) <= (int)(uint)*(byte *)(uVar11 + 1 + *(longlong *)(lVar2 + 0x20))) {
         return 0xffffff7b;
@@ -136,7 +155,7 @@ ulonglong FUN_1808e78a0(longlong param_1,undefined8 param_2)
       uVar11 = uVar11 + 2;
     } while ((int)uVar10 < *(int *)(lVar2 + 8));
   }
-  iVar5 = FUN_1808e7e00(param_2,1);
+  iVar5 = audio_codec_05(param_2,1);
   if (iVar5 != 1) {
     uVar8 = 0xffffff7b;
   }
@@ -146,9 +165,14 @@ ulonglong FUN_1808e78a0(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_1808e7bb0 @ 0x1808e7bb0 */
+/*
+ * audio_codec_02
+ * Purpose: Calculate serialized size of audio codec data.
+ * Notes: Computes the byte size required for serialization.
+ */
+/* audio_codec_02 @ 0x1808e7bb0 */
 
-uint FUN_1808e7bb0(undefined8 param_1,longlong *param_2)
+uint audio_codec_02(undefined8 param_1,longlong *param_2)
 
 {
   uint uVar1;
@@ -163,7 +187,7 @@ uint FUN_1808e7bb0(undefined8 param_1,longlong *param_2)
   ulonglong uVar10;
   int iVar11;
   
-  iVar2 = FUN_1808e7e00(param_2,8);
+  iVar2 = audio_codec_05(param_2,8);
   iVar8 = 0;
   iVar9 = 0;
   iVar2 = iVar2 + 1;
@@ -178,7 +202,7 @@ uint FUN_1808e7bb0(undefined8 param_1,longlong *param_2)
       iVar11 = (iVar11 + 0xfU & 0xfffffff0) + iVar3;
     } while (iVar9 < iVar2);
   }
-  iVar2 = FUN_1808e7e00(param_2,6);
+  iVar2 = audio_codec_05(param_2,6);
   if (-1 < iVar2) {
     uVar6 = *(uint *)(param_2 + 2);
     lVar5 = *param_2;
@@ -191,13 +215,13 @@ uint FUN_1808e7bb0(undefined8 param_1,longlong *param_2)
     *param_2 = lVar5;
     *(uint *)(param_2 + 2) = uVar6;
   }
-  iVar2 = FUN_1808e7e00(param_2,6);
+  iVar2 = audio_codec_05(param_2,6);
   iVar2 = iVar2 + 1;
   iVar9 = 0;
   uVar6 = iVar2 * 9 + 3 + (iVar11 + 3U & 0xfffffffc) & 0xfffffffc;
   if (0 < iVar2) {
     do {
-      FUN_1808e7e00(param_2,0x10);
+      audio_codec_05(param_2,0x10);
       iVar11 = FUN_180905ad0(param_1,param_2);
       if (iVar11 < 0) {
         return 0xffffffff;
@@ -206,7 +230,7 @@ uint FUN_1808e7bb0(undefined8 param_1,longlong *param_2)
       uVar6 = uVar6 + (iVar11 + 3U & 0xfffffffc);
     } while (iVar9 < iVar2);
   }
-  iVar2 = FUN_1808e7e00(param_2,6);
+  iVar2 = audio_codec_05(param_2,6);
   iVar2 = iVar2 + 1;
   uVar6 = iVar2 * 0x28 + uVar6;
   if (0 < iVar2) {
@@ -219,7 +243,7 @@ uint FUN_1808e7bb0(undefined8 param_1,longlong *param_2)
       uVar6 = uVar6 + 3 + iVar9 & 0xfffffffc;
     } while (iVar8 < iVar2);
   }
-  iVar2 = FUN_1808e7e00(param_2,6);
+  iVar2 = audio_codec_05(param_2,6);
   uVar4 = iVar2 + 1;
   uVar6 = uVar6 + uVar4 * 0x28;
   if (0 < (int)uVar4) {
@@ -233,7 +257,7 @@ uint FUN_1808e7bb0(undefined8 param_1,longlong *param_2)
       uVar10 = uVar10 - 1;
     } while (uVar10 != 0);
   }
-  iVar2 = FUN_1808e7e00(param_2,6);
+  iVar2 = audio_codec_05(param_2,6);
   uVar4 = iVar2 + 1;
   if (0 < (int)uVar4) {
     uVar7 = *(uint *)(param_2 + 2);
@@ -254,9 +278,14 @@ uint FUN_1808e7bb0(undefined8 param_1,longlong *param_2)
 
 
 
-/* FUN_1808e7dd0 @ 0x1808e7dd0 */
+/*
+ * audio_codec_03
+ * Purpose: Compare two audio codec objects.
+ * Notes: Returns comparison result (negative/zero/positive).
+ */
+/* audio_codec_03 @ 0x1808e7dd0 */
 
-int FUN_1808e7dd0(ulonglong *param_1)
+int audio_codec_03(ulonglong *param_1)
 
 {
   return (*param_1 < param_1[1]) - 1;
@@ -265,9 +294,14 @@ int FUN_1808e7dd0(ulonglong *param_1)
 
 
 
-/* FUN_1808e7de0 @ 0x1808e7de0 */
+/*
+ * audio_codec_04
+ * Purpose: Initialize a range of audio codec data.
+ * Notes: Sets up a contiguous range with given bounds.
+ */
+/* audio_codec_04 @ 0x1808e7de0 */
 
-void FUN_1808e7de0(longlong *param_1,longlong param_2,int param_3)
+void audio_codec_04(longlong *param_1,longlong param_2,int param_3)
 
 {
   param_1[2] = 0;
@@ -280,9 +314,15 @@ void FUN_1808e7de0(longlong *param_1,longlong param_2,int param_3)
 
 
 
-/* FUN_1808e7e00 @ 0x1808e7e00 */
+/*
+ * audio_codec_05
+ * Purpose: Read N bits from a bitstream.
+ * Notes: Core bit reader used by multiple decode functions. Reads param_2 bits
+ *        from the stream at param_1. Called by audio_codec_01, _07, _10, _12.
+ */
+/* audio_codec_05 @ 0x1808e7e00 */
 
-uint FUN_1808e7e00(longlong *param_1,int param_2)
+uint audio_codec_05(longlong *param_1,int param_2)
 
 {
   int iVar1;
@@ -306,9 +346,14 @@ uint FUN_1808e7e00(longlong *param_1,int param_2)
 
 
 
-/* FUN_1808e7e70 @ 0x1808e7e70 */
+/*
+ * audio_codec_06
+ * Purpose: Mix 8-channel audio samples with gain and interpolation.
+ * Notes: Processes float arrays for multi-channel audio mixing.
+ */
+/* audio_codec_06 @ 0x1808e7e70 */
 
-void FUN_1808e7e70(longlong param_1,float *param_2,longlong param_3,float *param_4,int param_5,
+void audio_codec_06(longlong param_1,float *param_2,longlong param_3,float *param_4,int param_5,
                   int param_6,uint param_7,uint param_8,uint param_9,uint param_10,uint param_11)
 
 {
@@ -523,9 +568,15 @@ void FUN_1808e7e70(longlong param_1,float *param_2,longlong param_3,float *param
 
 
 
-/* FUN_1808e8450 @ 0x1808e8450 */
+/*
+ * audio_codec_07
+ * Purpose: Decode an audio frame from bitstream.
+ * Notes: Reads frame header, decodes coefficients, applies to output.
+ *        Calls audio_codec_05 (bit reader) and audio_codec_06 (mixer).
+ */
+/* audio_codec_07 @ 0x1808e8450 */
 
-int FUN_1808e8450(longlong *param_1,longlong param_2,int param_3)
+int audio_codec_07(longlong *param_1,longlong param_2,int param_3)
 
 {
   undefined4 uVar1;
@@ -572,7 +623,7 @@ int FUN_1808e8450(longlong *param_1,longlong param_2,int param_3)
       puVar11 = local_res8;
       puVar9 = local_res20;
       puVar7 = &local_48;
-      FUN_1808e88f0(param_1,iVar3,iVar3 + iVar6,&local_44,puVar7,puVar9,puVar11,puVar13,puVar15,
+      audio_codec_11(param_1,iVar3,iVar3 + iVar6,&local_44,puVar7,puVar9,puVar11,puVar13,puVar15,
                     piVar17,piVar19);
       uVar8 = (undefined4)((ulonglong)puVar7 >> 0x20);
       uVar10 = (undefined4)((ulonglong)puVar9 >> 0x20);
@@ -597,7 +648,7 @@ int FUN_1808e8450(longlong *param_1,longlong param_2,int param_3)
         iVar3 = FUN_180842160(0);
         uVar1 = *(undefined4 *)(lVar2 + 4);
         if (iVar3 == 0) {
-          FUN_1808e7e70(param_1,param_2,puVar5,puVar4,CONCAT44(uVar8,local_3c),
+          audio_codec_06(param_1,param_2,puVar5,puVar4,CONCAT44(uVar8,local_3c),
                         CONCAT44(uVar10,local_40),CONCAT44(uVar12,uVar1),CONCAT44(uVar14,local_44),
                         CONCAT44(uVar16,local_48),CONCAT44(uVar18,local_res20[0]),
                         CONCAT44(uVar20,local_res8[0]));
@@ -622,9 +673,13 @@ int FUN_1808e8450(longlong *param_1,longlong param_2,int param_3)
 
 
 
-/* FUN_1808e8620 @ 0x1808e8620 */
+/*
+ * audio_codec_08
+ * Purpose: Get audio codec parameter_180880e10 by index.
+ */
+/* audio_codec_08 @ 0x1808e8620 */
 
-undefined8 FUN_1808e8620(longlong param_1,int param_2)
+undefined8 audio_codec_08(longlong param_1,int param_2)
 
 {
   if ((param_2 != 0) && (*(int *)(param_1 + 0x1c) < *(int *)(param_1 + 0x18) + param_2)) {
@@ -637,9 +692,13 @@ undefined8 FUN_1808e8620(longlong param_1,int param_2)
 
 
 
-/* FUN_1808e8640 @ 0x1808e8640 */
+/*
+ * audio_codec_09
+ * Purpose: Get audio codec state pointer.
+ */
+/* audio_codec_09 @ 0x1808e8640 */
 
-undefined8 FUN_1808e8640(longlong *param_1)
+undefined8 audio_codec_09(longlong *param_1)
 
 {
   longlong lVar1;
@@ -660,9 +719,14 @@ undefined8 FUN_1808e8640(longlong *param_1)
 
 
 
-/* FUN_1808e8690 @ 0x1808e8690 */
+/*
+ * audio_codec_10
+ * Purpose: Decode audio parameters from bitstream.
+ * Notes: Calls audio_codec_05 (bit reader) for parameter_180880e10 extraction.
+ */
+/* audio_codec_10 @ 0x1808e8690 */
 
-undefined8 FUN_1808e8690(longlong *param_1,undefined8 param_2,int param_3)
+undefined8 audio_codec_10(longlong *param_1,undefined8 param_2,int param_3)
 
 {
   ulonglong *puVar1;
@@ -682,7 +746,7 @@ undefined8 FUN_1808e8690(longlong *param_1,undefined8 param_2,int param_3)
   
   lVar3 = *param_1;
   lVar4 = *(longlong *)(lVar3 + 0x20);
-  iVar5 = FUN_1808e7e00(param_2,1);
+  iVar5 = audio_codec_05(param_2,1);
   if (iVar5 != 0) {
     return 0xffffff79;
   }
@@ -696,7 +760,7 @@ undefined8 FUN_1808e8690(longlong *param_1,undefined8 param_2,int param_3)
   for (; uVar10 != 0; uVar10 = uVar10 >> 1) {
     uVar8 = (ulonglong)((int)uVar8 + 1);
   }
-  iVar6 = FUN_1808e7e00(param_2,uVar8);
+  iVar6 = audio_codec_05(param_2,uVar8);
   if ((iVar6 == -1) || (*(int *)(lVar4 + 8) <= iVar6)) {
 LAB_1808e88c9:
     uVar9 = 0xffffff78;
@@ -720,8 +784,8 @@ LAB_1808e88c9:
       } while ((int)uVar10 < *(int *)(lVar3 + 4));
     }
     if ((int)param_1[5] != 0) {
-      FUN_1808e7e00(param_2,1);
-      iVar7 = FUN_1808e7e00(param_2,1);
+      audio_codec_05(param_2,1);
+      iVar7 = audio_codec_05(param_2,1);
       if (iVar7 == -1) goto LAB_1808e88c9;
     }
     if (param_3 != 0) {
@@ -771,9 +835,14 @@ LAB_1808e88c9:
 
 
 
-/* FUN_1808e88f0 @ 0x1808e88f0 */
+/*
+ * audio_codec_11
+ * Purpose: Calculate audio frame parameters (band info, channel mapping).
+ * Notes: Multi-line signature. Computes decoding parameters from headers.
+ */
+/* audio_codec_11 @ 0x1808e88f0 */
 
-void FUN_1808e88f0(longlong *param_1,int param_2,int param_3,int *param_4,int *param_5,int *param_6,
+void audio_codec_11(longlong *param_1,int param_2,int param_3,int *param_4,int *param_5,int *param_6,
                   int *param_7,int *param_8,int *param_9,int *param_10,int *param_11)
 
 {
@@ -985,9 +1054,14 @@ void FUN_1808e88f0(longlong *param_1,int param_2,int param_3,int *param_4,int *p
 
 
 
-/* FUN_1808e8bb0 @ 0x1808e8bb0 */
+/*
+ * audio_codec_12
+ * Purpose: Read a value from the bitstream.
+ * Notes: Calls audio_codec_05 (bit reader) for value extraction.
+ */
+/* audio_codec_12 @ 0x1808e8bb0 */
 
-undefined4 FUN_1808e8bb0(longlong param_1,undefined8 param_2)
+undefined4 audio_codec_12(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -999,7 +1073,7 @@ undefined4 FUN_1808e8bb0(longlong param_1,undefined8 param_2)
   lVar1 = *(longlong *)(param_1 + 0x20);
   iVar5 = 0;
   uVar4 = *(uint *)(lVar1 + 8);
-  iVar2 = FUN_1808e7e00(param_2,1);
+  iVar2 = audio_codec_05(param_2,1);
   if (iVar2 == 0) {
     if (1 < (int)uVar4) {
       do {
@@ -1007,7 +1081,7 @@ undefined4 FUN_1808e8bb0(longlong param_1,undefined8 param_2)
         uVar4 = uVar4 >> 1;
       } while (1 < uVar4);
     }
-    iVar2 = FUN_1808e7e00(param_2,iVar5);
+    iVar2 = audio_codec_05(param_2,iVar5);
     if (iVar2 == -1) {
       uVar3 = 0xffffff78;
     }
@@ -1026,9 +1100,14 @@ undefined4 FUN_1808e8bb0(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_1808e8c40 @ 0x1808e8c40 */
+/*
+ * audio_codec_13
+ * Purpose: Reset/cleanup audio codec state.
+ * Notes: Calls audio_codec_09 for state cleanup.
+ */
+/* audio_codec_13 @ 0x1808e8c40 */
 
-undefined8 FUN_1808e8c40(longlong *param_1)
+undefined8 audio_codec_13(longlong *param_1)
 
 {
   longlong *plVar1;
@@ -1181,9 +1260,14 @@ undefined8 music(longlong param_1)
 
 
 
-/* FUN_1808e9030 @ 0x1808e9030 */
+/*
+ * audio_codec_14
+ * Purpose: Frequency table lookup for audio decoding.
+ * Notes: Retrieves frequency table entries for spectrum analysis.
+ */
+/* audio_codec_14 @ 0x1808e9030 */
 
-undefined8 FUN_1808e9030(undefined8 param_1,undefined1 param_2,undefined4 *param_3)
+undefined8 audio_codec_14(undefined8 param_1,undefined1 param_2,undefined4 *param_3)
 
 {
   if (param_3 == (undefined4 *)0x0) {
@@ -1337,9 +1421,14 @@ undefined8 fmod_music_init(longlong param_1,int param_2)
 
 
 
-/* FUN_1808e94b0 @ 0x1808e94b0 */
+/*
+ * audio_codec_15
+ * Purpose: Reset music system state.
+ * Notes: Clears music channels, resets playback state. Calls audio_codec_19.
+ */
+/* audio_codec_15 @ 0x1808e94b0 */
 
-undefined8 FUN_1808e94b0(longlong param_1,char param_2)
+undefined8 audio_codec_15(longlong param_1,char param_2)
 
 {
   longlong *plVar1;
@@ -1359,7 +1448,7 @@ undefined8 FUN_1808e94b0(longlong param_1,char param_2)
   undefined4 uVar15;
   ulonglong uVar12;
   
-  uVar6 = FUN_1808e9ae0();
+  uVar6 = audio_codec_19();
   if ((int)uVar6 == 0) {
     uVar9 = 0;
     *(uint *)(param_1 + 0xbe0) = (uint)*(byte *)(param_1 + 0x8e8);
@@ -1453,9 +1542,14 @@ undefined8 FUN_1808e94b0(longlong param_1,char param_2)
 
 
 
-/* FUN_1808e9760 @ 0x1808e9760 */
+/*
+ * audio_codec_16
+ * Purpose: Assign music channels for playback.
+ * Notes: Multi-line signature. Manages channel-to-stream mapping.
+ */
+/* audio_codec_16 @ 0x1808e9760 */
 
-ulonglong FUN_1808e9760(longlong param_1,undefined8 *param_2,longlong param_3,char param_4,
+ulonglong audio_codec_16(longlong param_1,undefined8 *param_2,longlong param_3,char param_4,
                        longlong param_5)
 
 {
@@ -1525,9 +1619,14 @@ ulonglong FUN_1808e9760(longlong param_1,undefined8 *param_2,longlong param_3,ch
 
 
 
-/* FUN_1808e98f0 @ 0x1808e98f0 */
+/*
+ * audio_codec_17
+ * Purpose: Set music playback speed.
+ * Notes: Adjusts tempo/playback rate for the music system.
+ */
+/* audio_codec_17 @ 0x1808e98f0 */
 
-undefined8 FUN_1808e98f0(longlong param_1,int param_2)
+undefined8 audio_codec_17(longlong param_1,int param_2)
 
 {
   int iVar1;
@@ -1548,9 +1647,14 @@ undefined8 FUN_1808e98f0(longlong param_1,int param_2)
 
 
 
-/* FUN_1808e99e0 @ 0x1808e99e0 */
+/*
+ * audio_codec_18
+ * Purpose: Allocate a music channel for playback.
+ * Notes: Finds or creates a channel for a new music voice.
+ */
+/* audio_codec_18 @ 0x1808e99e0 */
 
-undefined8 FUN_1808e99e0(longlong param_1,longlong param_2,undefined8 param_3,undefined8 *param_4)
+undefined8 audio_codec_18(longlong param_1,longlong param_2,undefined8 param_3,undefined8 *param_4)
 
 {
   longlong lVar1;
@@ -1604,9 +1708,14 @@ undefined8 FUN_1808e99e0(longlong param_1,longlong param_2,undefined8 param_3,un
 
 
 
-/* FUN_1808e9ae0 @ 0x1808e9ae0 */
+/*
+ * audio_codec_19
+ * Purpose: Flush music system buffers.
+ * Notes: Stops playback, clears channel buffers. Called by audio_codec_15.
+ */
+/* audio_codec_19 @ 0x1808e9ae0 */
 
-undefined8 FUN_1808e9ae0(longlong param_1)
+undefined8 audio_codec_19(longlong param_1)
 
 {
   longlong lVar1;
@@ -1679,11 +1788,17 @@ undefined8 FUN_1808e9ae0(longlong param_1)
 
 
 
-/* FUN_1808e9c90 @ 0x1808e9c90 */
+/*
+ * audio_codec_20
+ * Purpose: Huffman decode for audio spectrum coefficients.
+ * Notes: Decodes Huffman-coded spectral data. Calls audio_codec_05.
+ *        Called by audio_codec_21 and audio_codec_22. Uses security cookie.
+ */
+/* audio_codec_20 @ 0x1808e9c90 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-undefined8 FUN_1808e9c90(longlong param_1,int *param_2,undefined4 *param_3)
+undefined8 audio_codec_20(longlong param_1,int *param_2,undefined4 *param_3)
 
 {
   short sVar1;
@@ -1718,7 +1833,7 @@ undefined8 FUN_1808e9c90(longlong param_1,int *param_2,undefined4 *param_3)
     if (iVar2 != 0) {
       do {
         sVar1 = *psVar12;
-        cVar6 = FUN_1808f2230(param_1,(int)sVar1);
+        cVar6 = audio_codec_38(param_1,(int)sVar1);
         param_3 = local_150;
         *piVar10 = (int)cVar6;
         psVar12 = psVar12 + (longlong)(1 << ((byte)sVar1 & 0x1f)) * 2;
@@ -1732,7 +1847,7 @@ undefined8 FUN_1808e9c90(longlong param_1,int *param_2,undefined4 *param_3)
         iVar3 = *piVar10;
         piVar10 = piVar10 + 1;
         if (iVar3 != 0) {
-          cVar6 = FUN_1808f22c0(param_1,2);
+          cVar6 = audio_codec_39(param_1,2);
           *piVar9 = (int)cVar6;
           piVar9 = piVar9 + 1;
         }
@@ -1746,9 +1861,9 @@ undefined8 FUN_1808e9c90(longlong param_1,int *param_2,undefined4 *param_3)
     piVar10 = param_2;
     for (; local_150 = param_3, iVar8 != 0; iVar8 = iVar8 + -1) {
       sVar1 = *psVar12;
-      cVar6 = FUN_1808f2230(param_1,(int)sVar1);
+      cVar6 = audio_codec_38(param_1,(int)sVar1);
       *piVar10 = (int)cVar6;
-      cVar6 = FUN_1808f2230(param_1,(int)sVar1);
+      cVar6 = audio_codec_38(param_1,(int)sVar1);
       piVar10[1] = (int)cVar6;
       piVar10 = piVar10 + 2;
       psVar12 = psVar12 + (longlong)(1 << ((byte)sVar1 & 0x1f)) * 2;
@@ -1756,7 +1871,7 @@ undefined8 FUN_1808e9c90(longlong param_1,int *param_2,undefined4 *param_3)
     }
     for (iVar8 = iVar2 - local_158; iVar8 != 0; iVar8 = iVar8 + -1) {
       sVar1 = *psVar12;
-      cVar6 = FUN_1808f2230(param_1,(int)sVar1);
+      cVar6 = audio_codec_38(param_1,(int)sVar1);
       *piVar10 = (int)cVar6;
       piVar10[1] = (int)cVar6;
       piVar10 = piVar10 + 2;
@@ -1771,7 +1886,7 @@ undefined8 FUN_1808e9c90(longlong param_1,int *param_2,undefined4 *param_3)
     if (iVar2 << bVar5 != 0) {
       do {
         if (*piVar9 != 0) {
-          cVar6 = FUN_1808f22c0(param_1,2);
+          cVar6 = audio_codec_39(param_1,2);
           *piVar10 = (int)cVar6;
           piVar10 = piVar10 + 1;
         }
@@ -1794,28 +1909,28 @@ LAB_1808e9e70:
       iVar2 = *piVar10;
       piVar10 = piVar10 + 1;
       if (iVar2 == 0) {
-        uVar7 = FUN_1808f22c0(param_1,6);
+        uVar7 = audio_codec_39(param_1,6);
         *param_3 = uVar7;
-        uVar7 = FUN_1808f22c0(param_1,6);
+        uVar7 = audio_codec_39(param_1,6);
 LAB_1808e9edc:
         param_3[1] = uVar7;
-        uVar7 = FUN_1808f22c0(param_1,6);
+        uVar7 = audio_codec_39(param_1,6);
       }
       else {
         if (iVar2 == 1) {
-          uVar7 = FUN_1808f22c0(param_1,6);
+          uVar7 = audio_codec_39(param_1,6);
           *param_3 = uVar7;
           goto LAB_1808e9edc;
         }
         if (iVar2 == 2) {
-          uVar7 = FUN_1808f22c0(param_1,6);
+          uVar7 = audio_codec_39(param_1,6);
           *param_3 = uVar7;
           param_3[1] = uVar7;
         }
         else {
-          uVar7 = FUN_1808f22c0(param_1,6);
+          uVar7 = audio_codec_39(param_1,6);
           *param_3 = uVar7;
-          uVar7 = FUN_1808f22c0(param_1,6);
+          uVar7 = audio_codec_39(param_1,6);
           param_3[1] = uVar7;
         }
       }
@@ -1832,10 +1947,16 @@ LAB_1808e9edc:
 
 
 
-/* FUN_1808e9f30 @ 0x1808e9f30 */
+/*
+ * audio_codec_21
+ * Purpose: Decode audio spectrum data from bitstream.
+ * Notes: Calls audio_codec_20 (Huffman decode) for coefficient extraction.
+ *        Multi-line signature (return type on separate line).
+ */
+/* audio_codec_21 @ 0x1808e9f30 */
 
 undefined8
-FUN_1808e9f30(longlong param_1,int *param_2,longlong param_3,longlong param_4,int param_5)
+audio_codec_21(longlong param_1,int *param_2,longlong param_3,longlong param_4,int param_5)
 
 {
   int *piVar1;
@@ -1899,12 +2020,12 @@ FUN_1808e9f30(longlong param_1,int *param_2,longlong param_3,longlong param_4,in
               fVar22 = *(float *)(&DAT_180d43220 +
                                  (uVar21 * 0x40 +
                                  (longlong)*(int *)(param_4 + (longlong)param_5 * 4)) * 4);
-              iVar6 = FUN_1808f2230(param_1,uVar21 & 0xffffffff);
+              iVar6 = audio_codec_38(param_1,uVar21 & 0xffffffff);
               iVar7 = (int)sVar3;
               pfVar14[-0x20] = (float)(iVar6 + iVar7) * fVar22;
-              iVar6 = FUN_1808f2230(param_1,(int)sVar4);
+              iVar6 = audio_codec_38(param_1,(int)sVar4);
               *pfVar14 = (float)(iVar6 + iVar7) * fVar22;
-              iVar6 = FUN_1808f2230(param_1,uVar21 & 0xffffffff);
+              iVar6 = audio_codec_38(param_1,uVar21 & 0xffffffff);
               param_4 = param_4 + 0xc;
               fVar22 = (float)(iVar6 + iVar7) * fVar22;
             }
@@ -1920,7 +2041,7 @@ FUN_1808e9f30(longlong param_1,int *param_2,longlong param_3,longlong param_4,in
               local_78 = 0;
               uStack_70 = 0;
               local_60 = &DAT_180d42620;
-              uVar8 = FUN_1808f2230(param_1,uVar21 & 0xffffffff);
+              uVar8 = audio_codec_38(param_1,uVar21 & 0xffffffff);
               param_4 = param_4 + 0xc;
               pbVar15 = (byte *)((ulonglong)uVar8 * 3 + local_a8[sVar3]);
               pfVar14[-0x20] =
@@ -1962,14 +2083,14 @@ FUN_1808e9f30(longlong param_1,int *param_2,longlong param_3,longlong param_4,in
           fVar22 = *(float *)(&DAT_180d43220 +
                              ((longlong)*(int *)(param_4 + 0xc + lVar17 * 4) +
                              (longlong)sVar4 * 0x40) * 4);
-          iVar7 = FUN_1808f2230(param_1,(int)sVar4);
+          iVar7 = audio_codec_38(param_1,(int)sVar4);
           iVar19 = (int)sVar3;
           pfVar11[-0xa0] = (float)(iVar7 + iVar19);
           pfVar11[-0x20] = (float)(iVar7 + iVar19) * fVar22;
-          iVar7 = FUN_1808f2230(param_1,iVar6);
+          iVar7 = audio_codec_38(param_1,iVar6);
           pfVar11[-0x80] = (float)(iVar7 + iVar19);
           *pfVar11 = (float)(iVar7 + iVar19) * fVar22;
-          iVar6 = FUN_1808f2230(param_1,iVar6);
+          iVar6 = audio_codec_38(param_1,iVar6);
           fVar23 = (float)(iVar6 + iVar19);
           pfVar11[-0x60] = fVar23;
           pfVar11[0x20] = fVar23 * fVar22;
@@ -1993,7 +2114,7 @@ FUN_1808e9f30(longlong param_1,int *param_2,longlong param_3,longlong param_4,in
           local_a8[1] = 0;
           local_78 = 0;
           uStack_70 = 0;
-          uVar8 = FUN_1808f2230(param_1,iVar6);
+          uVar8 = audio_codec_38(param_1,iVar6);
           param_4 = param_4 + 0x18;
           pbVar15 = (byte *)((ulonglong)uVar8 * 3 + local_a8[sVar3]);
           pfVar11[-0xa0] = *(float *)(&DAT_180d43220 + ((ulonglong)*pbVar15 * 0x40 + uVar21) * 4);
@@ -2035,11 +2156,17 @@ FUN_1808e9f30(longlong param_1,int *param_2,longlong param_3,longlong param_4,in
 
 
 
-/* FUN_1808ea540 @ 0x1808ea540 */
+/*
+ * audio_codec_22
+ * Purpose: Decode audio block data from bitstream.
+ * Notes: Calls audio_codec_05 (bit reader). Uses security cookie.
+ *        Called by audio_codec_26 (frame decode v1).
+ */
+/* audio_codec_22 @ 0x1808ea540 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-undefined8 FUN_1808ea540(longlong param_1,longlong param_2,int *param_3)
+undefined8 audio_codec_22(longlong param_1,longlong param_2,int *param_3)
 
 {
   int iVar1;
@@ -2057,19 +2184,19 @@ undefined8 FUN_1808ea540(longlong param_1,longlong param_2,int *param_3)
   
   local_38 = DAT_180cfa388 ^ (ulonglong)auStack_868;
   iVar1 = *(int *)(*(longlong *)(param_1 + 0x178) + 0x4850);
-  uVar3 = FUN_1808e9c90(param_1,local_838,local_338);
+  uVar3 = audio_codec_20(param_1,local_838,local_338);
   if ((int)uVar3 == 0) {
     uVar4 = 0;
     *param_3 = 0;
     do {
       local_848 = uVar4 >> 2;
-      FUN_1808e9f30(param_1,local_838,local_738,local_338);
+      audio_codec_21(param_1,local_838,local_738,local_338);
       iVar2 = *(int *)(*(longlong *)(param_1 + 8) + 0xc);
       local_848 = iVar1;
       if (2 < iVar2) {
         local_848 = iVar2;
       }
-      FUN_1808f2410(param_1,param_2,local_738,iVar1);
+      audio_codec_40(param_1,param_2,local_738,iVar1);
       if (param_2 != 0) {
         param_2 = param_2 + (longlong)(*(int *)(*(longlong *)(param_1 + 8) + 0xc) << 5) * 2;
       }
@@ -2079,7 +2206,7 @@ undefined8 FUN_1808ea540(longlong param_1,longlong param_2,int *param_3)
       if (2 < iVar2) {
         local_848 = iVar2;
       }
-      FUN_1808f2410(param_1,param_2,local_6b8,iVar1);
+      audio_codec_40(param_1,param_2,local_6b8,iVar1);
       if (param_2 != 0) {
         param_2 = param_2 + (longlong)(*(int *)(*(longlong *)(param_1 + 8) + 0xc) << 5) * 2;
       }
@@ -2089,7 +2216,7 @@ undefined8 FUN_1808ea540(longlong param_1,longlong param_2,int *param_3)
       if (2 < iVar2) {
         local_848 = iVar2;
       }
-      FUN_1808f2410(param_1,param_2,local_638,iVar1);
+      audio_codec_40(param_1,param_2,local_638,iVar1);
       if (param_2 != 0) {
         param_2 = param_2 + (longlong)(*(int *)(*(longlong *)(param_1 + 8) + 0xc) << 5) * 2;
       }
@@ -2104,11 +2231,17 @@ undefined8 FUN_1808ea540(longlong param_1,longlong param_2,int *param_3)
 
 
 
-/* FUN_1808ea6c0 @ 0x1808ea6c0 */
+/*
+ * audio_codec_23
+ * Purpose: Initialize audio codec global state.
+ * Notes: WARNING: Globals starting with '_' overlap smaller symbols.
+ *        Called by audio_codec_26 (frame decode v1).
+ */
+/* audio_codec_23 @ 0x1808ea6c0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined8 FUN_1808ea6c0(longlong param_1)
+undefined8 audio_codec_23(longlong param_1)
 
 {
   longlong lVar1;
@@ -2242,11 +2375,17 @@ undefined8 FUN_1808ea6c0(longlong param_1)
 
 
 
-/* FUN_1808ea870 @ 0x1808ea870 */
+/*
+ * audio_codec_24
+ * Purpose: Initialize audio codec windowing tables.
+ * Notes: WARNING: Globals starting with '_' overlap smaller symbols.
+ *        Generates sine window coefficients for IMDCT.
+ */
+/* audio_codec_24 @ 0x1808ea870 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined8 FUN_1808ea870(void)
+undefined8 audio_codec_24(void)
 
 {
   undefined1 *puVar1;
@@ -2401,11 +2540,18 @@ undefined8 FUN_1808ea870(void)
 
 
 
-/* FUN_1808eab50 @ 0x1808eab50 */
+/*
+ * audio_codec_25
+ * Purpose: IMDCT (Inverse Modified Discrete Cosine Transform) for audio.
+ * Notes: WARNING: Globals starting with '_' overlap smaller symbols.
+ *        Transforms frequency-domain coefficients to time-domain.
+ *        Called by audio_codec_26 (frame decode v1) and audio_codec_27 (frame decode v2).
+ */
+/* audio_codec_25 @ 0x1808eab50 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined8 FUN_1808eab50(undefined8 param_1,longlong param_2,longlong param_3)
+undefined8 audio_codec_25(undefined8 param_1,longlong param_2,longlong param_3)
 
 {
   float fVar1;
@@ -2463,12 +2609,19 @@ undefined8 FUN_1808eab50(undefined8 param_1,longlong param_2,longlong param_3)
 
 
 
-/* FUN_1808eadb0 @ 0x1808eadb0 */
+/*
+ * audio_codec_26
+ * Purpose: Decode audio frame (version 1) - main decoder path.
+ * Notes: Calls audio_codec_22 (block decode), audio_codec_25 (IMDCT),
+ *        audio_codec_28 (coefficient decode), audio_codec_29 (scale),
+ *        audio_codec_30 (spectrum scale). Uses security cookie.
+ */
+/* audio_codec_26 @ 0x1808eadb0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
 undefined8
-FUN_1808eadb0(longlong param_1,float *param_2,int *param_3,longlong param_4,int param_5,int param_6)
+audio_codec_26(longlong param_1,float *param_2,int *param_3,longlong param_4,int param_5,int param_6)
 
 {
   uint *puVar1;
@@ -2536,7 +2689,7 @@ FUN_1808eadb0(longlong param_1,float *param_2,int *param_3,longlong param_4,int 
   local_a8 = param_3;
   local_90 = param_1;
   local_80 = param_2;
-  iVar11 = FUN_1808f2230(param_1,uVar16);
+  iVar11 = audio_codec_38(param_1,uVar16);
   lVar10 = local_90;
   uVar9 = DAT_180b28980;
   local_c8 = local_c8 - uVar16;
@@ -3138,7 +3291,7 @@ LAB_1808ebaa5:
       uVar32 = (ulonglong)uVar12;
       iVar11 = iVar11 + uVar12 * -0x10;
       do {
-        FUN_1808f2230(lVar10,0x10);
+        audio_codec_38(lVar10,0x10);
         uVar32 = uVar32 - 1;
       } while (uVar32 != 0);
     }
@@ -3149,7 +3302,7 @@ LAB_1808ebaa5:
       }
     }
     else {
-      FUN_1808f2230(lVar10,iVar11);
+      audio_codec_38(lVar10,iVar11);
       uVar17 = 0;
     }
   }
@@ -3159,12 +3312,18 @@ LAB_1808ebaa5:
 
 
 
-/* FUN_1808ebbd0 @ 0x1808ebbd0 */
+/*
+ * audio_codec_27
+ * Purpose: Decode audio frame (version 2) - alternate decoder path.
+ * Notes: Similar to audio_codec_26 but for different frame format.
+ *        Calls audio_codec_25 (IMDCT). Uses security cookie.
+ */
+/* audio_codec_27 @ 0x1808ebbd0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
 undefined8
-FUN_1808ebbd0(longlong param_1,float *param_2,int *param_3,longlong param_4,int param_5,int param_6)
+audio_codec_27(longlong param_1,float *param_2,int *param_3,longlong param_4,int param_5,int param_6)
 
 {
   int *piVar1;
@@ -3328,7 +3487,7 @@ FUN_1808ebbd0(longlong param_1,float *param_2,int *param_3,longlong param_4,int 
           if (uVar5 >> 4 == 0xf) {
             *(uint *)((longlong)&local_68 + local_d0 * 4) = uVar18;
             param_6 = param_6 + (-1 - *local_b0);
-            iVar6 = FUN_1808f2230(param_1);
+            iVar6 = audio_codec_38(param_1);
             lVar10 = *(longlong *)(param_1 + 0x178);
             iVar7 = *(int *)(lVar10 + 0x48a8);
             cVar4 = **(char **)(lVar10 + 0x48b0);
@@ -3377,7 +3536,7 @@ FUN_1808ebbd0(longlong param_1,float *param_2,int *param_3,longlong param_4,int 
           if (uVar22 == 0xf) {
             *(uint *)((longlong)&local_68 + local_d0 * 4) = local_d8;
             param_6 = param_6 + (-1 - *local_b0);
-            iVar6 = FUN_1808f2230(param_1);
+            iVar6 = audio_codec_38(param_1);
             lVar10 = *(longlong *)(param_1 + 0x178);
             uVar16 = (ulonglong)local_d8;
             iVar7 = *(int *)(lVar10 + 0x48a8);
@@ -3624,7 +3783,7 @@ FUN_1808ebbd0(longlong param_1,float *param_2,int *param_3,longlong param_4,int 
         uVar20 = uVar5 & 0xf;
         if (uVar5 >> 4 == 0xf) {
           param_6 = param_6 + (-1 - *local_b0);
-          iVar7 = FUN_1808f2230(param_1);
+          iVar7 = audio_codec_38(param_1);
           lVar10 = *(longlong *)(param_1 + 0x178);
           iVar13 = *(int *)(lVar10 + 0x48a8);
           cVar4 = **(char **)(lVar10 + 0x48b0);
@@ -3671,7 +3830,7 @@ FUN_1808ebbd0(longlong param_1,float *param_2,int *param_3,longlong param_4,int 
         if (uVar20 == 0xf) {
           local_d8 = local_d4;
           param_6 = param_6 + (-1 - *local_b0);
-          iVar7 = FUN_1808f2230(param_1);
+          iVar7 = audio_codec_38(param_1);
           lVar10 = *(longlong *)(param_1 + 0x178);
           uVar11 = (ulonglong)local_d4;
           iVar13 = *(int *)(lVar10 + 0x48a8);
@@ -3822,7 +3981,7 @@ LAB_1808ecbea:
     uVar11 = (ulonglong)uVar22;
     param_6 = param_6 + uVar22 * -0x10;
     do {
-      FUN_1808f2230(param_1,0x10);
+      audio_codec_38(param_1,0x10);
       uVar11 = uVar11 - 1;
     } while (uVar11 != 0);
   }
@@ -3833,7 +3992,7 @@ LAB_1808ecbea:
     }
   }
   else {
-    FUN_1808f2230(param_1,param_6);
+    audio_codec_38(param_1,param_6);
     uVar9 = 0;
   }
   return uVar9;
@@ -3842,9 +4001,15 @@ LAB_1808ecbea:
 
 
 
-/* FUN_1808ecca0 @ 0x1808ecca0 */
+/*
+ * audio_codec_28
+ * Purpose: Decode audio block coefficients from bitstream.
+ * Notes: Calls audio_codec_05 (bit reader) for coefficient extraction.
+ *        Called by audio_codec_26 (frame decode v1) and audio_codec_27 (frame decode v2).
+ */
+/* audio_codec_28 @ 0x1808ecca0 */
 
-undefined8 FUN_1808ecca0(undefined8 param_1,undefined8 *param_2,uint *param_3,int *param_4)
+undefined8 audio_codec_28(undefined8 param_1,undefined8 *param_2,uint *param_3,int *param_4)
 
 {
   byte bVar1;
@@ -3864,35 +4029,35 @@ undefined8 FUN_1808ecca0(undefined8 param_1,undefined8 *param_2,uint *param_3,in
     iVar7 = 0x12;
     *param_4 = ((uint)bVar2 + (uint)bVar1) * 0x12;
     if (param_3[5] != 0) {
-      uVar4 = FUN_1808f22c0(param_1,bVar1);
+      uVar4 = audio_codec_39(param_1,bVar1);
       *(undefined4 *)param_2 = uVar4;
-      uVar4 = FUN_1808f22c0(param_1,bVar1);
+      uVar4 = audio_codec_39(param_1,bVar1);
       *(undefined4 *)((longlong)param_2 + 4) = uVar4;
-      uVar4 = FUN_1808f22c0(param_1,bVar1);
+      uVar4 = audio_codec_39(param_1,bVar1);
       *(undefined4 *)(param_2 + 1) = uVar4;
-      uVar4 = FUN_1808f22c0(param_1,bVar1);
+      uVar4 = audio_codec_39(param_1,bVar1);
       *(undefined4 *)((longlong)param_2 + 0xc) = uVar4;
-      uVar4 = FUN_1808f22c0(param_1,bVar1);
+      uVar4 = audio_codec_39(param_1,bVar1);
       *(undefined4 *)(param_2 + 2) = uVar4;
-      uVar4 = FUN_1808f22c0(param_1,bVar1);
+      uVar4 = audio_codec_39(param_1,bVar1);
       *(undefined4 *)((longlong)param_2 + 0x14) = uVar4;
-      uVar4 = FUN_1808f22c0(param_1,bVar1);
+      uVar4 = audio_codec_39(param_1,bVar1);
       *(undefined4 *)(param_2 + 3) = uVar4;
-      uVar4 = FUN_1808f22c0(param_1,bVar1);
+      uVar4 = audio_codec_39(param_1,bVar1);
       *(undefined4 *)((longlong)param_2 + 0x1c) = uVar4;
       iVar7 = 9;
       param_2 = param_2 + 4;
       *param_4 = *param_4 - (uint)bVar1;
     }
     do {
-      uVar4 = FUN_1808f22c0(param_1,bVar1);
+      uVar4 = audio_codec_39(param_1,bVar1);
       *(undefined4 *)param_2 = uVar4;
       param_2 = (undefined8 *)((longlong)param_2 + 4);
       iVar7 = iVar7 + -1;
     } while (iVar7 != 0);
     do {
       puVar5 = param_2;
-      uVar4 = FUN_1808f22c0(param_1,bVar2);
+      uVar4 = audio_codec_39(param_1,bVar2);
       *(undefined4 *)puVar5 = uVar4;
       iVar6 = iVar6 + -1;
       param_2 = (undefined8 *)((longlong)puVar5 + 4);
@@ -3905,14 +4070,14 @@ undefined8 FUN_1808ecca0(undefined8 param_1,undefined8 *param_2,uint *param_3,in
     if ((int)uVar3 < 0) {
       iVar7 = 0xb;
       do {
-        uVar4 = FUN_1808f22c0(param_1,bVar1);
+        uVar4 = audio_codec_39(param_1,bVar1);
         *(undefined4 *)param_2 = uVar4;
         param_2 = (undefined8 *)((longlong)param_2 + 4);
         iVar7 = iVar7 + -1;
       } while (iVar7 != 0);
       iVar7 = 10;
       do {
-        uVar4 = FUN_1808f22c0(param_1,bVar2);
+        uVar4 = audio_codec_39(param_1,bVar2);
         *(undefined4 *)param_2 = uVar4;
         param_2 = (undefined8 *)((longlong)param_2 + 4);
         iVar7 = iVar7 + -1;
@@ -3921,43 +4086,43 @@ undefined8 FUN_1808ecca0(undefined8 param_1,undefined8 *param_2,uint *param_3,in
     }
     else {
       if ((uVar3 & 8) == 0) {
-        uVar4 = FUN_1808f22c0(param_1,bVar1);
+        uVar4 = audio_codec_39(param_1,bVar1);
         *(undefined4 *)param_2 = uVar4;
-        uVar4 = FUN_1808f22c0(param_1,bVar1);
+        uVar4 = audio_codec_39(param_1,bVar1);
         *(undefined4 *)((longlong)param_2 + 4) = uVar4;
-        uVar4 = FUN_1808f22c0(param_1,bVar1);
+        uVar4 = audio_codec_39(param_1,bVar1);
         *(undefined4 *)(param_2 + 1) = uVar4;
-        uVar4 = FUN_1808f22c0(param_1,bVar1);
+        uVar4 = audio_codec_39(param_1,bVar1);
         *(undefined4 *)((longlong)param_2 + 0xc) = uVar4;
-        uVar4 = FUN_1808f22c0(param_1,bVar1);
+        uVar4 = audio_codec_39(param_1,bVar1);
         *(undefined4 *)(param_2 + 2) = uVar4;
-        uVar4 = FUN_1808f22c0(param_1,bVar1);
+        uVar4 = audio_codec_39(param_1,bVar1);
         *(undefined4 *)((longlong)param_2 + 0x14) = uVar4;
         *param_4 = *param_4 + ((uint)bVar1 + (uint)bVar1 * 2) * 2;
       }
       if ((uVar3 & 4) == 0) {
-        uVar4 = FUN_1808f22c0(param_1,bVar1);
+        uVar4 = audio_codec_39(param_1,bVar1);
         *(undefined4 *)(param_2 + 3) = uVar4;
-        uVar4 = FUN_1808f22c0(param_1,bVar1);
+        uVar4 = audio_codec_39(param_1,bVar1);
         *(undefined4 *)((longlong)param_2 + 0x1c) = uVar4;
-        uVar4 = FUN_1808f22c0(param_1,bVar1);
+        uVar4 = audio_codec_39(param_1,bVar1);
         *(undefined4 *)(param_2 + 4) = uVar4;
-        uVar4 = FUN_1808f22c0(param_1,bVar1);
+        uVar4 = audio_codec_39(param_1,bVar1);
         *(undefined4 *)((longlong)param_2 + 0x24) = uVar4;
-        uVar4 = FUN_1808f22c0(param_1,bVar1);
+        uVar4 = audio_codec_39(param_1,bVar1);
         *(undefined4 *)(param_2 + 5) = uVar4;
         *param_4 = *param_4 + (uint)bVar1 + (uint)bVar1 * 4;
       }
       if ((uVar3 & 2) == 0) {
-        uVar4 = FUN_1808f22c0(param_1,bVar2);
+        uVar4 = audio_codec_39(param_1,bVar2);
         *(undefined4 *)((longlong)param_2 + 0x2c) = uVar4;
-        uVar4 = FUN_1808f22c0(param_1,bVar2);
+        uVar4 = audio_codec_39(param_1,bVar2);
         *(undefined4 *)(param_2 + 6) = uVar4;
-        uVar4 = FUN_1808f22c0(param_1,bVar2);
+        uVar4 = audio_codec_39(param_1,bVar2);
         *(undefined4 *)((longlong)param_2 + 0x34) = uVar4;
-        uVar4 = FUN_1808f22c0(param_1,bVar2);
+        uVar4 = audio_codec_39(param_1,bVar2);
         *(undefined4 *)(param_2 + 7) = uVar4;
-        uVar4 = FUN_1808f22c0(param_1,bVar2);
+        uVar4 = audio_codec_39(param_1,bVar2);
         iVar7 = (uint)bVar2 + (uint)bVar2 * 4;
         *(undefined4 *)((longlong)param_2 + 0x3c) = uVar4;
         *param_4 = *param_4 + iVar7;
@@ -3966,15 +4131,15 @@ undefined8 FUN_1808ecca0(undefined8 param_1,undefined8 *param_2,uint *param_3,in
         iVar7 = (uint)bVar2 + (uint)bVar2 * 4;
       }
       if ((uVar3 & 1) == 0) {
-        uVar4 = FUN_1808f22c0(param_1,bVar2);
+        uVar4 = audio_codec_39(param_1,bVar2);
         *(undefined4 *)(param_2 + 8) = uVar4;
-        uVar4 = FUN_1808f22c0(param_1,bVar2);
+        uVar4 = audio_codec_39(param_1,bVar2);
         *(undefined4 *)((longlong)param_2 + 0x44) = uVar4;
-        uVar4 = FUN_1808f22c0(param_1,bVar2);
+        uVar4 = audio_codec_39(param_1,bVar2);
         *(undefined4 *)(param_2 + 9) = uVar4;
-        uVar4 = FUN_1808f22c0(param_1,bVar2);
+        uVar4 = audio_codec_39(param_1,bVar2);
         *(undefined4 *)((longlong)param_2 + 0x4c) = uVar4;
-        uVar4 = FUN_1808f22c0(param_1,bVar2);
+        uVar4 = audio_codec_39(param_1,bVar2);
         *(undefined4 *)(param_2 + 10) = uVar4;
         param_2 = (undefined8 *)((longlong)param_2 + 0x54);
         *param_4 = *param_4 + iVar7;
@@ -3991,10 +4156,15 @@ undefined8 FUN_1808ecca0(undefined8 param_1,undefined8 *param_2,uint *param_3,in
 
 
 
-/* FUN_1808ecfb0 @ 0x1808ecfb0 */
+/*
+ * audio_codec_29
+ * Purpose: Apply scale factors to audio block data.
+ * Notes: Multi-line signature. Called by audio_codec_26 (frame decode v1).
+ */
+/* audio_codec_29 @ 0x1808ecfb0 */
 
 undefined8
-FUN_1808ecfb0(undefined8 param_1,undefined4 *param_2,longlong param_3,int param_4,int *param_5)
+audio_codec_29(undefined8 param_1,undefined4 *param_2,longlong param_3,int param_4,int *param_5)
 
 {
   byte bVar1;
@@ -4040,7 +4210,7 @@ FUN_1808ecfb0(undefined8 param_1,undefined4 *param_2,longlong param_3,int param_
     bVar1 = 0;
     if ((&DAT_180cf5930)[lVar3] != '\0') {
       do {
-        uVar2 = FUN_1808f22c0(param_1);
+        uVar2 = audio_codec_39(param_1);
         *param_2 = uVar2;
         iVar4 = iVar4 + 1;
         bVar1 = (&DAT_180cf5930)[lVar3];
@@ -4065,7 +4235,7 @@ FUN_1808ecfb0(undefined8 param_1,undefined4 *param_2,longlong param_3,int param_
     bVar1 = 0;
     if ((&DAT_180cf5931)[lVar3] != '\0') {
       do {
-        uVar2 = FUN_1808f22c0(param_1);
+        uVar2 = audio_codec_39(param_1);
         *param_2 = uVar2;
         iVar4 = iVar4 + 1;
         bVar1 = (&DAT_180cf5931)[lVar3];
@@ -4090,7 +4260,7 @@ FUN_1808ecfb0(undefined8 param_1,undefined4 *param_2,longlong param_3,int param_
     bVar1 = 0;
     if ((&DAT_180cf5932)[lVar3] != '\0') {
       do {
-        uVar2 = FUN_1808f22c0(param_1);
+        uVar2 = audio_codec_39(param_1);
         *param_2 = uVar2;
         iVar4 = iVar4 + 1;
         bVar1 = (&DAT_180cf5932)[lVar3];
@@ -4114,7 +4284,7 @@ FUN_1808ecfb0(undefined8 param_1,undefined4 *param_2,longlong param_3,int param_
     bVar1 = 0;
     if ((&DAT_180cf5933)[lVar3] != '\0') {
       do {
-        uVar2 = FUN_1808f22c0(param_1);
+        uVar2 = audio_codec_39(param_1);
         *param_2 = uVar2;
         iVar6 = iVar6 + 1;
         bVar1 = (&DAT_180cf5933)[lVar3];
@@ -4130,9 +4300,15 @@ FUN_1808ecfb0(undefined8 param_1,undefined4 *param_2,longlong param_3,int param_
 
 
 
-/* FUN_1808ed290 @ 0x1808ed290 */
+/*
+ * audio_codec_30
+ * Purpose: Scale audio spectrum coefficients.
+ * Notes: Applies scale factors to spectrum data during decoding.
+ *        Called by audio_codec_26 (frame decode v1).
+ */
+/* audio_codec_30 @ 0x1808ed290 */
 
-undefined8 FUN_1808ed290(longlong param_1,undefined4 *param_2,int param_3,int param_4,int param_5)
+undefined8 audio_codec_30(longlong param_1,undefined4 *param_2,int param_3,int param_4,int param_5)
 
 {
   longlong *plVar1;
@@ -4152,20 +4328,20 @@ undefined8 FUN_1808ed290(longlong param_1,undefined4 *param_2,int param_3,int pa
   uint *puVar15;
   
   lVar10 = (longlong)param_3;
-  uVar5 = FUN_1808f2230(param_1,9);
+  uVar5 = audio_codec_38(param_1,9);
   *param_2 = uVar5;
   uVar9 = 5;
   if (param_3 != 1) {
     uVar9 = 3;
   }
-  uVar5 = FUN_1808f22c0(param_1,uVar9);
+  uVar5 = audio_codec_39(param_1,uVar9);
   param_2[1] = uVar5;
   if (0 < param_3) {
     puVar11 = param_2 + 0x20;
     lVar14 = lVar10;
     do {
       puVar11[-0x1e] = 0xffffffff;
-      uVar5 = FUN_1808f22c0(param_1,4);
+      uVar5 = audio_codec_39(param_1,4);
       *puVar11 = uVar5;
       puVar11 = puVar11 + 0x3c;
       lVar14 = lVar14 + -1;
@@ -4178,19 +4354,19 @@ undefined8 FUN_1808ed290(longlong param_1,undefined4 *param_2,int param_3,int pa
     puVar12 = puVar15;
     if (0 < lVar10) {
       do {
-        uVar6 = FUN_1808f2230(param_1,0xc);
+        uVar6 = audio_codec_38(param_1,0xc);
         *puVar12 = uVar6;
-        uVar6 = FUN_1808f22c0(param_1,9);
+        uVar6 = audio_codec_39(param_1,9);
         puVar12[1] = uVar6;
         if ((0x120 < uVar6) || (0x1000 < *puVar12)) {
           return 0xd;
         }
-        uVar6 = FUN_1808f22c0(param_1,8);
+        uVar6 = audio_codec_39(param_1,8);
         *(undefined **)(puVar12 + 0x1b) = &DAT_180d4d620 + (ulonglong)uVar6 * -4;
         if (param_4 != 0) {
           *(ulonglong *)(puVar12 + 0x1b) = (ulonglong)uVar6 * -4 + 0x180d4d628;
         }
-        uVar6 = FUN_1808f22c0(param_1,4);
+        uVar6 = audio_codec_39(param_1,4);
         puVar12[2] = uVar6;
         lVar4 = *(longlong *)(param_1 + 0x178);
         iVar7 = *(int *)(lVar4 + 0x48a8);
@@ -4201,7 +4377,7 @@ undefined8 FUN_1808ed290(longlong param_1,undefined4 *param_2,int param_3,int pa
         puVar2 = (uint *)(*(longlong *)(param_1 + 0x178) + 0x48a8);
         *puVar2 = *puVar2 & 7;
         if ((char)(cVar3 << ((byte)iVar7 & 0x1f)) < '\0') {
-          uVar6 = FUN_1808f22c0(param_1,2);
+          uVar6 = audio_codec_39(param_1,2);
           puVar12[3] = uVar6;
           lVar4 = *(longlong *)(param_1 + 0x178);
           iVar7 = *(int *)(lVar4 + 0x48a8);
@@ -4212,18 +4388,18 @@ undefined8 FUN_1808ed290(longlong param_1,undefined4 *param_2,int param_3,int pa
           puVar2 = (uint *)(*(longlong *)(param_1 + 0x178) + 0x48a8);
           *puVar2 = *puVar2 & 7;
           puVar12[4] = (uint)((byte)(cVar3 << ((byte)iVar7 & 0x1f)) >> 7);
-          uVar6 = FUN_1808f22c0(param_1,5);
+          uVar6 = audio_codec_39(param_1,5);
           puVar12[5] = uVar6;
-          uVar6 = FUN_1808f22c0(param_1,5);
+          uVar6 = audio_codec_39(param_1,5);
           puVar12[6] = uVar6;
           puVar12[7] = 0;
-          iVar7 = FUN_1808f22c0(param_1,3);
+          iVar7 = audio_codec_39(param_1,3);
           *(ulonglong *)(puVar12 + 0x15) =
                (ulonglong)(uint)(iVar7 << 3) * 4 + *(longlong *)(puVar12 + 0x1b);
-          iVar7 = FUN_1808f22c0(param_1,3);
+          iVar7 = audio_codec_39(param_1,3);
           *(ulonglong *)(puVar12 + 0x17) =
                (ulonglong)(uint)(iVar7 << 3) * 4 + *(longlong *)(puVar12 + 0x1b);
-          iVar7 = FUN_1808f22c0(param_1,3);
+          iVar7 = audio_codec_39(param_1,3);
           *(ulonglong *)(puVar12 + 0x19) =
                (ulonglong)(uint)(iVar7 << 3) * 4 + *(longlong *)(puVar12 + 0x1b);
           if (puVar12[3] == 0) {
@@ -4233,14 +4409,14 @@ undefined8 FUN_1808ed290(longlong param_1,undefined4 *param_2,int param_3,int pa
           puVar12[0x11] = 0x120;
         }
         else {
-          uVar6 = FUN_1808f22c0(param_1,5);
+          uVar6 = audio_codec_39(param_1,5);
           puVar12[5] = uVar6;
-          uVar6 = FUN_1808f22c0(param_1,5);
+          uVar6 = audio_codec_39(param_1,5);
           puVar12[6] = uVar6;
-          uVar6 = FUN_1808f22c0(param_1,5);
+          uVar6 = audio_codec_39(param_1,5);
           puVar12[7] = uVar6;
-          iVar7 = FUN_1808f22c0(param_1,4);
-          iVar8 = FUN_1808f22c0(param_1,3);
+          iVar7 = audio_codec_39(param_1,4);
+          iVar8 = audio_codec_39(param_1,3);
           puVar12[0x10] = (int)(&DAT_180cf3634)[(longlong)param_5 * 0x48 + (longlong)iVar7] >> 1;
           if (iVar8 + iVar7 + 2 < 0x17) {
             uVar6 = *(int *)(&DAT_180cf3638 +
@@ -4295,9 +4471,15 @@ undefined8 FUN_1808ed290(longlong param_1,undefined4 *param_2,int param_3,int pa
 
 
 
-/* FUN_1808ed6f0 @ 0x1808ed6f0 */
+/*
+ * audio_codec_31
+ * Purpose: Quantize audio spectrum coefficients.
+ * Notes: Applies quantization steps to decoded spectrum data.
+ *        Called by audio_codec_27 (frame decode v2).
+ */
+/* audio_codec_31 @ 0x1808ed6f0 */
 
-undefined8 FUN_1808ed6f0(longlong param_1,undefined4 *param_2,int param_3,int param_4,int param_5)
+undefined8 audio_codec_31(longlong param_1,undefined4 *param_2,int param_3,int param_4,int param_5)
 
 {
   uint *puVar1;
@@ -4313,7 +4495,7 @@ undefined8 FUN_1808ed6f0(longlong param_1,undefined4 *param_2,int param_3,int pa
   longlong *plVar11;
   longlong lVar12;
   
-  uVar5 = FUN_1808f2230(param_1,8);
+  uVar5 = audio_codec_38(param_1,8);
   *param_2 = uVar5;
   if (param_3 == 1) {
     lVar12 = *(longlong *)(param_1 + 0x178);
@@ -4327,7 +4509,7 @@ undefined8 FUN_1808ed6f0(longlong param_1,undefined4 *param_2,int param_3,int pa
     param_2[1] = (uint)((byte)(cVar4 << ((byte)iVar7 & 0x1f)) >> 7);
   }
   else {
-    uVar5 = FUN_1808f22c0(param_1,2);
+    uVar5 = audio_codec_39(param_1,2);
     param_2[1] = uVar5;
     if (param_3 < 1) {
       return 0;
@@ -4336,19 +4518,19 @@ undefined8 FUN_1808ed6f0(longlong param_1,undefined4 *param_2,int param_3,int pa
   lVar12 = 0;
   plVar11 = (longlong *)(param_2 + 0x1e);
   do {
-    uVar5 = FUN_1808f2230(param_1,0xc);
+    uVar5 = audio_codec_38(param_1,0xc);
     *(undefined4 *)((longlong)plVar11 + -0x6c) = uVar5;
-    uVar6 = FUN_1808f22c0(param_1,9);
+    uVar6 = audio_codec_39(param_1,9);
     *(uint *)(plVar11 + -0xd) = uVar6;
     if (0x120 < uVar6) {
       return 0xd;
     }
-    uVar6 = FUN_1808f22c0(param_1,8);
+    uVar6 = audio_codec_39(param_1,8);
     *plVar11 = (longlong)(&DAT_180d4d620 + (ulonglong)uVar6 * -4);
     if (param_4 != 0) {
       *plVar11 = (ulonglong)uVar6 * -4 + 0x180d4d628;
     }
-    uVar5 = FUN_1808f2230(param_1,9);
+    uVar5 = audio_codec_38(param_1,9);
     *(undefined4 *)((longlong)plVar11 + -100) = uVar5;
     plVar2 = (longlong *)(param_1 + 0x178);
     lVar9 = *plVar2;
@@ -4359,7 +4541,7 @@ undefined8 FUN_1808ed6f0(longlong param_1,undefined4 *param_2,int param_3,int pa
     *plVar3 = *plVar3 + ((longlong)*(int *)(*plVar2 + 0x48a8) >> 3);
     *(uint *)(*plVar2 + 0x48a8) = *(uint *)(*plVar2 + 0x48a8) & 7;
     if ((char)(cVar4 << ((byte)iVar7 & 0x1f)) < '\0') {
-      uVar5 = FUN_1808f22c0(param_1,2);
+      uVar5 = audio_codec_39(param_1,2);
       *(undefined4 *)(plVar11 + -0xc) = uVar5;
       lVar9 = *plVar2;
       iVar7 = *(int *)(lVar9 + 0x48a8);
@@ -4369,16 +4551,16 @@ undefined8 FUN_1808ed6f0(longlong param_1,undefined4 *param_2,int param_3,int pa
       *plVar3 = *plVar3 + ((longlong)*(int *)(*plVar2 + 0x48a8) >> 3);
       *(uint *)(*plVar2 + 0x48a8) = *(uint *)(*plVar2 + 0x48a8) & 7;
       *(uint *)((longlong)plVar11 + -0x5c) = (uint)((byte)(cVar4 << ((byte)iVar7 & 0x1f)) >> 7);
-      uVar5 = FUN_1808f22c0(param_1,5);
+      uVar5 = audio_codec_39(param_1,5);
       *(undefined4 *)(plVar11 + -0xb) = uVar5;
-      uVar5 = FUN_1808f22c0(param_1,5);
+      uVar5 = audio_codec_39(param_1,5);
       *(undefined4 *)((longlong)plVar11 + -0x54) = uVar5;
       *(undefined4 *)(plVar11 + -10) = 0;
-      iVar7 = FUN_1808f22c0(param_1,3);
+      iVar7 = audio_codec_39(param_1,3);
       plVar11[-3] = (ulonglong)(uint)(iVar7 << 3) * 4 + *plVar11;
-      iVar7 = FUN_1808f22c0(param_1,3);
+      iVar7 = audio_codec_39(param_1,3);
       plVar11[-2] = (ulonglong)(uint)(iVar7 << 3) * 4 + *plVar11;
-      iVar7 = FUN_1808f22c0(param_1,3);
+      iVar7 = audio_codec_39(param_1,3);
       plVar11[-1] = (ulonglong)(uint)(iVar7 << 3) * 4 + *plVar11;
       iVar7 = (int)plVar11[-0xc];
       if (iVar7 == 0) {
@@ -4405,14 +4587,14 @@ LAB_1808ed982:
       }
     }
     else {
-      uVar5 = FUN_1808f22c0(param_1,5);
+      uVar5 = audio_codec_39(param_1,5);
       *(undefined4 *)(plVar11 + -0xb) = uVar5;
-      uVar5 = FUN_1808f22c0(param_1,5);
+      uVar5 = audio_codec_39(param_1,5);
       *(undefined4 *)((longlong)plVar11 + -0x54) = uVar5;
-      uVar5 = FUN_1808f22c0(param_1,5);
+      uVar5 = audio_codec_39(param_1,5);
       *(undefined4 *)(plVar11 + -10) = uVar5;
-      iVar7 = FUN_1808f22c0(param_1,4);
-      iVar8 = FUN_1808f22c0(param_1,3);
+      iVar7 = audio_codec_39(param_1,4);
+      iVar8 = audio_codec_39(param_1,3);
       lVar9 = (longlong)param_5 * 0x48;
       *(int *)((longlong)plVar11 + -0x2c) = (int)(&DAT_180cf3634)[lVar9 + iVar7] >> 1;
       if (iVar8 + iVar7 + 2 < 0x17) {
@@ -4452,10 +4634,16 @@ LAB_1808ed982:
 
 
 
-/* FUN_1808edb40 @ 0x1808edb40 */
+/*
+ * audio_codec_32
+ * Purpose: Decode audio band data from bitstream.
+ * Notes: Multi-line signature. Called by audio_codec_27 (frame decode v2).
+ *        Calls audio_codec_34 and audio_codec_35 for band mixing.
+ */
+/* audio_codec_32 @ 0x1808edb40 */
 
 undefined8
-FUN_1808edb40(longlong param_1,longlong param_2,longlong param_3,int param_4,longlong param_5)
+audio_codec_32(longlong param_1,longlong param_2,longlong param_3,int param_4,longlong param_5)
 
 {
   int iVar1;
@@ -4479,8 +4667,8 @@ FUN_1808edb40(longlong param_1,longlong param_2,longlong param_3,int param_4,lon
   lVar6 = lVar6 + 0x2448 + (lVar10 + (longlong)iVar3 * 2) * 0x900;
   if (*(int *)(param_5 + 0x14) != 0) {
     iVar5 = 2;
-    FUN_1808eeb70(param_2,lVar7,lVar6,&DAT_180d4cda0,param_3);
-    FUN_1808eeb70(param_2 + 0x48,lVar7 + 0x48,lVar6 + 0x48,&DAT_180d4cfe0,param_3 + 4);
+    audio_codec_35(param_2,lVar7,lVar6,&DAT_180d4cda0,param_3);
+    audio_codec_35(param_2 + 0x48,lVar7 + 0x48,lVar6 + 0x48,&DAT_180d4cfe0,param_3 + 4);
     lVar7 = lVar7 + 0x90;
     lVar6 = lVar6 + 0x90;
     param_3 = param_3 + 8;
@@ -4489,8 +4677,8 @@ FUN_1808edb40(longlong param_1,longlong param_2,longlong param_3,int param_4,lon
   if (iVar5 < *(int *)(param_5 + 0x40)) {
     if (iVar1 == 2) {
       do {
-        FUN_1808ee5f0(param_2 + (longlong)iVar5 * 0x48,lVar7,lVar6,&DAT_180d4cec0,param_3);
-        FUN_1808ee5f0(param_2 + (longlong)(iVar5 + 1) * 0x48,lVar7 + 0x48,lVar6 + 0x48,
+        audio_codec_34(param_2 + (longlong)iVar5 * 0x48,lVar7,lVar6,&DAT_180d4cec0,param_3);
+        audio_codec_34(param_2 + (longlong)(iVar5 + 1) * 0x48,lVar7 + 0x48,lVar6 + 0x48,
                       &DAT_180d4d100,param_3 + 4);
         iVar5 = iVar5 + 2;
         param_3 = param_3 + 8;
@@ -4500,9 +4688,9 @@ FUN_1808edb40(longlong param_1,longlong param_2,longlong param_3,int param_4,lon
     }
     else {
       do {
-        FUN_1808eeb70(param_2 + (longlong)iVar5 * 0x48,lVar7,lVar6,
+        audio_codec_35(param_2 + (longlong)iVar5 * 0x48,lVar7,lVar6,
                       &DAT_180d4cda0 + (longlong)iVar1 * 0x24,param_3);
-        FUN_1808eeb70(param_2 + (longlong)(iVar5 + 1) * 0x48,lVar7 + 0x48,lVar6 + 0x48,
+        audio_codec_35(param_2 + (longlong)(iVar5 + 1) * 0x48,lVar7 + 0x48,lVar6 + 0x48,
                       &DAT_180d4cfe0 + (longlong)iVar1 * 0x24,param_3 + 4);
         iVar5 = iVar5 + 2;
         param_3 = param_3 + 8;
@@ -4565,10 +4753,15 @@ FUN_1808edb40(longlong param_1,longlong param_2,longlong param_3,int param_4,lon
 
 
 
-/* FUN_1808ede80 @ 0x1808ede80 */
+/*
+ * audio_codec_33
+ * Purpose: Decode audio frame data with channel coupling.
+ * Notes: Multi-line signature (7 params). Called by audio_codec_27 (frame decode v2).
+ */
+/* audio_codec_33 @ 0x1808ede80 */
 
 undefined8
-FUN_1808ede80(undefined8 param_1,longlong param_2,longlong param_3,longlong param_4,int param_5,
+audio_codec_33(undefined8 param_1,longlong param_2,longlong param_3,longlong param_4,int param_5,
              int param_6,int param_7)
 
 {
@@ -4924,11 +5117,17 @@ LAB_1808ee47c:
 
 
 
-/* FUN_1808ee5f0 @ 0x1808ee5f0 */
+/*
+ * audio_codec_34
+ * Purpose: Mix audio band data with interpolation.
+ * Notes: WARNING: Globals starting with '_' overlap. Multi-line signature.
+ *        Called by audio_codec_32 (band decode).
+ */
+/* audio_codec_34 @ 0x1808ee5f0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1808ee5f0(float *param_1,undefined4 *param_2,float *param_3,float *param_4,
+void audio_codec_34(float *param_1,undefined4 *param_2,float *param_3,float *param_4,
                   undefined4 *param_5)
 
 {
@@ -5059,11 +5258,17 @@ void FUN_1808ee5f0(float *param_1,undefined4 *param_2,float *param_3,float *para
 
 
 
-/* FUN_1808eeb70 @ 0x1808eeb70 */
+/*
+ * audio_codec_35
+ * Purpose: Mix audio band data (5-band variant).
+ * Notes: WARNING: Globals starting with '_' overlap.
+ *        Called by audio_codec_32 (band decode).
+ */
+/* audio_codec_35 @ 0x1808eeb70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1808eeb70(float *param_1,float *param_2,float *param_3,float *param_4,float *param_5)
+void audio_codec_35(float *param_1,float *param_2,float *param_3,float *param_4,float *param_5)
 
 {
   float fVar1;
@@ -5250,12 +5455,18 @@ void FUN_1808eeb70(float *param_1,float *param_2,float *param_3,float *param_4,f
 
 
 
-/* FUN_1808ef430 @ 0x1808ef430 */
+/*
+ * audio_codec_36
+ * Purpose: Decode audio frame with stack allocation.
+ * Notes: Uses _alloca_probe and __security_check_cookie.
+ *        Called by audio_codec_26 (frame decode v1).
+ */
+/* audio_codec_36 @ 0x1808ef430 */
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-undefined8 FUN_1808ef430(longlong param_1,longlong param_2,int *param_3)
+undefined8 audio_codec_36(longlong param_1,longlong param_2,int *param_3)
 
 {
   undefined4 uVar1;
@@ -5375,13 +5586,13 @@ undefined8 FUN_1808ef430(longlong param_1,longlong param_2,int *param_3)
   if (*(int *)(lVar11 + 0x485c) == 0) {
     iVar7 = 2;
     local_27b0 = 2;
-    uVar2 = FUN_1808ed290(param_1,local_2778,iVar10,uVar5);
+    uVar2 = audio_codec_30(param_1,local_2778,iVar10,uVar5);
     iVar4 = (int)uVar2;
   }
   else {
     iVar7 = 1;
     local_27b0 = 1;
-    uVar2 = FUN_1808ed6f0();
+    uVar2 = audio_codec_31();
     iVar4 = (int)uVar2;
   }
   if (iVar4 == 0) {
@@ -5406,39 +5617,39 @@ undefined8 FUN_1808ef430(longlong param_1,longlong param_2,int *param_3)
         puVar12 = local_2770 + (longlong)local_27a4 * 0x1e;
         local_2790 = puVar9;
         if (*(int *)(*(longlong *)(param_1 + 0x178) + 0x485c) == 0) {
-          FUN_1808ecca0(param_1,local_2588,puVar12,&local_27ac);
+          audio_codec_28(param_1,local_2588,puVar12,&local_27ac);
         }
         else {
           local_27d8 = &local_27ac;
-          FUN_1808ecfb0(param_1,local_2588,puVar12,0);
+          audio_codec_29(param_1,local_2588,puVar12,0);
         }
         local_27d0 = local_27ac;
         local_27d8 = (uint *)CONCAT44(local_27d8._4_4_,local_27b8);
-        uVar2 = FUN_1808eadb0(param_1,&local_2448,local_2588,puVar12);
+        uVar2 = audio_codec_26(param_1,&local_2448,local_2588,puVar12);
         if ((int)uVar2 != 0) {
           return uVar2;
         }
         if (iVar10 == 2) {
           if (*(int *)(*(longlong *)(param_1 + 0x178) + 0x485c) == 0) {
-            FUN_1808ecca0(param_1,local_24ec,puVar9,&local_27b4);
+            audio_codec_28(param_1,local_24ec,puVar9,&local_27b4);
           }
           else {
             local_27d8 = &local_27b4;
-            FUN_1808ecfb0(param_1,local_24ec,puVar9,uVar3);
+            audio_codec_29(param_1,local_24ec,puVar9,uVar3);
           }
           local_27d0 = local_27b4;
           local_27d8 = (uint *)CONCAT44(local_27d8._4_4_,local_27b8);
           if (uVar5 == 0) {
-            FUN_1808eadb0(param_1,local_1b48,local_24ec,puVar9);
+            audio_codec_26(param_1,local_1b48,local_24ec,puVar9);
           }
           else {
-            FUN_1808ebbd0(param_1,&local_2448);
+            audio_codec_27(param_1,&local_2448);
           }
           if (uVar3 != 0) {
             local_27c8 = *(undefined4 *)(*(longlong *)(param_1 + 0x178) + 0x485c);
             local_27d8 = (uint *)CONCAT44(local_27d8._4_4_,local_27b8);
             local_27d0 = uVar5;
-            FUN_1808ede80(param_1,&local_2448,local_24ec,puVar9);
+            audio_codec_33(param_1,&local_2448,local_24ec,puVar9);
           }
           if ((uVar5 == 0) && (uVar3 == 0)) goto LAB_1808ef7cb;
           if (*(uint *)(puVar9 + -0xb0) < *(uint *)(puVar9 + 0x40)) {
@@ -5452,9 +5663,9 @@ LAB_1808ef7d2:
           iVar4 = 0;
           lVar11 = 0;
           do {
-            FUN_1808eab50(param_1,(longlong)&local_2448 + lVar11,puVar12);
+            audio_codec_25(param_1,(longlong)&local_2448 + lVar11,puVar12);
             local_27d8 = puVar12;
-            FUN_1808edb40(param_1,(longlong)&local_2448 + lVar11,(longlong)&local_1248 + lVar11,
+            audio_codec_32(param_1,(longlong)&local_2448 + lVar11,(longlong)&local_1248 + lVar11,
                           iVar4);
             iVar4 = iVar4 + 1;
             puVar12 = puVar12 + 0x3c;
@@ -5476,7 +5687,7 @@ LAB_1808ef7cb:
             iVar4 = iVar7;
           }
           local_27d8 = (uint *)CONCAT44(local_27d8._4_4_,iVar4);
-          FUN_1808f2410(param_1,param_2,puVar6);
+          audio_codec_40(param_1,param_2,puVar6);
           if (param_2 != 0) {
             param_2 = param_2 + (longlong)(*(int *)(*(longlong *)(param_1 + 8) + 0xc) << 5) * 2;
           }
@@ -5500,11 +5711,16 @@ LAB_1808ef7cb:
 
 
 
-/* FUN_1808ef900 @ 0x1808ef900 */
+/*
+ * audio_codec_50
+ * Purpose: Initialize audio codec decode tables.
+ * Notes: WARNING: Globals starting with '_' overlap smaller symbols.
+ */
+/* audio_codec_50 @ 0x1808ef900 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined8 FUN_1808ef900(int param_1)
+undefined8 audio_codec_50(int param_1)
 
 {
   float fVar1;
@@ -6341,9 +6557,15 @@ undefined8 FUN_1808ef900(int param_1)
 
 
 
-/* FUN_1808f0980 @ 0x1808f0980 */
+/*
+ * audio_codec_37
+ * Purpose: Apply windowing/overlap-add to audio samples.
+ * Notes: Float matrix operations for time-domain windowing.
+ *        Called by audio_codec_26 (frame decode v1) and audio_codec_27 (frame decode v2).
+ */
+/* audio_codec_37 @ 0x1808f0980 */
 
-void FUN_1808f0980(float *param_1,float *param_2,float *param_3)
+void audio_codec_37(float *param_1,float *param_2,float *param_3)
 
 {
   float fVar1;
@@ -6604,9 +6826,14 @@ void FUN_1808f0980(float *param_1,float *param_2,float *param_3)
 
 
 
-/* FUN_1808f1820 @ 0x1808f1820 */
+/*
+ * audio_codec_51
+ * Purpose: Process audio codec channel mapping.
+ * Notes: Manages channel-to-speaker mapping for multi-channel audio.
+ */
+/* audio_codec_51 @ 0x1808f1820 */
 
-ulonglong FUN_1808f1820(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
+ulonglong audio_codec_51(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
 
 {
   longlong *plVar1;
@@ -6620,7 +6847,7 @@ ulonglong FUN_1808f1820(longlong param_1,longlong param_2,undefined8 param_3,und
   plVar1 = (longlong *)(param_1 + 0x178);
   uVar7 = 0;
   if (*(int *)(*plVar1 + 0x48c4) == 0) {
-    uVar6 = FUN_1808f1990(param_1,param_2,0,0,0);
+    uVar6 = audio_codec_52(param_1,param_2,0,0,0);
     uVar7 = uVar6 & 0xffffffff;
     if ((int)uVar6 != 0) {
       return uVar6;
@@ -6639,11 +6866,11 @@ ulonglong FUN_1808f1820(longlong param_1,longlong param_2,undefined8 param_3,und
     *(uint *)(*plVar1 + 0x48a8) = *(uint *)(*plVar1 + 0x48a8) & 7;
   }
   if (*(int *)(*plVar1 + 0x4868) == 2) {
-    uVar5 = FUN_1808ea540(param_1,param_3,param_4);
+    uVar5 = audio_codec_22(param_1,param_3,param_4);
   }
   else {
     if (*(int *)(*plVar1 + 0x4868) != 3) goto LAB_1808f194e;
-    uVar5 = FUN_1808ef430(param_1,param_3,param_4);
+    uVar5 = audio_codec_36(param_1,param_3,param_4);
   }
   uVar7 = (ulonglong)uVar5;
 LAB_1808f194e:
@@ -6656,10 +6883,15 @@ LAB_1808f194e:
 
 
 
-/* FUN_1808f1990 @ 0x1808f1990 */
+/*
+ * audio_codec_52
+ * Purpose: Parse audio codec stream metadata.
+ * Notes: Multi-line signature. Extracts metadata from audio stream headers.
+ */
+/* audio_codec_52 @ 0x1808f1990 */
 
 undefined8
-FUN_1808f1990(longlong param_1,undefined1 *param_2,undefined4 *param_3,undefined4 *param_4,
+audio_codec_52(longlong param_1,undefined1 *param_2,undefined4 *param_3,undefined4 *param_4,
              int *param_5)
 
 {
@@ -6775,7 +7007,7 @@ LAB_1808f1c63:
     }
     lVar5 = *(longlong *)(param_1 + 0x178);
     if (*(int *)(lVar5 + 0x4868) == 2) {
-      FUN_1808ea6c0(param_1);
+      audio_codec_23(param_1);
       lVar5 = *(longlong *)(param_1 + 0x178);
       if (*(int *)(lVar5 + 0x4880) == 1) {
         iVar9 = *(int *)(lVar5 + 0x4884) * 4 + 4;
@@ -6840,9 +7072,14 @@ LAB_1808f1c63:
 
 
 
-/* FUN_1808f1e80 @ 0x1808f1e80 */
+/*
+ * audio_codec_53
+ * Purpose: Parse audio codec element data.
+ * Notes: Extracts element-level data from audio bitstream.
+ */
+/* audio_codec_53 @ 0x1808f1e80 */
 
-undefined8 FUN_1808f1e80(longlong param_1,longlong param_2,undefined1 *param_3,undefined4 *param_4)
+undefined8 audio_codec_53(longlong param_1,longlong param_2,undefined1 *param_3,undefined4 *param_4)
 
 {
   byte bVar1;
@@ -6998,9 +7235,14 @@ undefined8 FUN_1808f1e80(longlong param_1,longlong param_2,undefined1 *param_3,u
 
 
 
-/* FUN_1808f2230 @ 0x1808f2230 */
+/*
+ * audio_codec_38
+ * Purpose: Read unsigned value from bitstream (variable length).
+ * Notes: Core bit reader for unsigned values. Called 28+ times throughout module.
+ */
+/* audio_codec_38 @ 0x1808f2230 */
 
-uint FUN_1808f2230(longlong param_1,int param_2)
+uint audio_codec_38(longlong param_1,int param_2)
 
 {
   longlong *plVar1;
@@ -7033,9 +7275,15 @@ uint FUN_1808f2230(longlong param_1,int param_2)
 
 
 
-/* FUN_1808f22c0 @ 0x1808f22c0 */
+/*
+ * audio_codec_39
+ * Purpose: Read signed value from bitstream (variable length).
+ * Notes: Core bit reader for signed values. Called 78+ times throughout module.
+ *        Most frequently called function in this module.
+ */
+/* audio_codec_39 @ 0x1808f22c0 */
 
-uint FUN_1808f22c0(longlong param_1,int param_2)
+uint audio_codec_39(longlong param_1,int param_2)
 
 {
   longlong *plVar1;
@@ -7061,9 +7309,14 @@ uint FUN_1808f22c0(longlong param_1,int param_2)
 
 
 
-/* FUN_1808f2330 @ 0x1808f2330 */
+/*
+ * audio_codec_54
+ * Purpose: Get audio codec stream info.
+ * Notes: Returns stream information for the given codec handle.
+ */
+/* audio_codec_54 @ 0x1808f2330 */
 
-undefined8 FUN_1808f2330(longlong param_1)
+undefined8 audio_codec_54(longlong param_1)
 
 {
   longlong lVar1;
@@ -7100,10 +7353,15 @@ undefined8 FUN_1808f2330(longlong param_1)
 
 
 
-/* FUN_1808f2410 @ 0x1808f2410 */
+/*
+ * audio_codec_40
+ * Purpose: Decode audio coupling channel data.
+ * Notes: Multi-line signature. Called by frame decoders.
+ */
+/* audio_codec_40 @ 0x1808f2410 */
 
 undefined8
-FUN_1808f2410(longlong param_1,longlong param_2,longlong param_3,uint param_4,undefined4 param_5)
+audio_codec_40(longlong param_1,longlong param_2,longlong param_3,uint param_4,undefined4 param_5)
 
 {
   int *piVar1;
@@ -7135,12 +7393,12 @@ FUN_1808f2410(longlong param_1,longlong param_2,longlong param_3,uint param_4,un
         lVar3 = *(longlong *)(param_1 + 0x178);
         lVar11 = *(longlong *)(lVar3 + 0x2440) + lVar5;
         if (*(int *)(lVar3 + 0x4868) == 2) {
-          FUN_1808f0980(lVar11 + ((ulonglong)(*(int *)(lVar3 + 0x48a4) + uVar7 & 0xf) +
+          audio_codec_37(lVar11 + ((ulonglong)(*(int *)(lVar3 + 0x48a4) + uVar7 & 0xf) +
                                  (ulonglong)(uVar7 * 0x120)) * 4,
                         lVar11 + ((longlong)iVar9 + (ulonglong)uVar4) * 4,lVar8);
         }
         if (*(int *)(*(longlong *)(param_1 + 0x178) + 0x4868) == 3) {
-          FUN_1808f0980(lVar11 + ((ulonglong)
+          audio_codec_37(lVar11 + ((ulonglong)
                                   (*(int *)(*(longlong *)(param_1 + 0x178) + 0x48a4) + uVar7 & 0xf)
                                  + (ulonglong)(uVar7 * 0x120)) * 4,
                         lVar11 + ((longlong)iVar9 + (ulonglong)uVar4) * 4,lVar5 + param_3);
@@ -7156,16 +7414,16 @@ FUN_1808f2410(longlong param_1,longlong param_2,longlong param_3,uint param_4,un
         lVar10 = *(longlong *)(lVar11 + 0x2440) + lVar5;
         lVar3 = (ulonglong)uVar4 * 4 + lVar10;
         if (*(int *)(lVar11 + 0x4868) == 2) {
-          FUN_1808f0980(lVar10 + ((ulonglong)(*(int *)(lVar11 + 0x48a4) + uVar7 & 0xf) +
+          audio_codec_37(lVar10 + ((ulonglong)(*(int *)(lVar11 + 0x48a4) + uVar7 & 0xf) +
                                  (ulonglong)(uVar7 * 0x120)) * 4,lVar3 + (longlong)iVar9 * 4,lVar8);
         }
         if (*(int *)(*(longlong *)(param_1 + 0x178) + 0x4868) == 3) {
-          FUN_1808f0980(lVar10 + ((ulonglong)
+          audio_codec_37(lVar10 + ((ulonglong)
                                   (*(int *)(*(longlong *)(param_1 + 0x178) + 0x48a4) + uVar7 & 0xf)
                                  + (ulonglong)(uVar7 * 0x120)) * 4,lVar3 + (longlong)iVar9 * 4,
                         lVar5 + param_3);
         }
-        FUN_1808f26a0(param_1,lVar3,iVar9,param_5,param_2);
+        audio_codec_55(param_1,lVar3,iVar9,param_5,param_2);
         lVar5 = lVar5 + 0x900;
         lVar8 = lVar8 + 0x200;
         param_2 = param_2 + 2;
@@ -7179,10 +7437,15 @@ FUN_1808f2410(longlong param_1,longlong param_2,longlong param_3,uint param_4,un
 
 
 
-/* FUN_1808f26a0 @ 0x1808f26a0 */
+/*
+ * audio_codec_55
+ * Purpose: Apply gain to audio samples.
+ * Notes: Multi-line signature. Applies gain factors to float sample arrays.
+ */
+/* audio_codec_55 @ 0x1808f26a0 */
 
 undefined8
-FUN_1808f26a0(undefined8 param_1,float *param_2,int param_3,int param_4,undefined2 *param_5)
+audio_codec_55(undefined8 param_1,float *param_2,int param_3,int param_4,undefined2 *param_5)
 
 {
   float fVar1;
@@ -7602,9 +7865,14 @@ joined_r0x0001808f349a:
 
 
 
-/* FUN_1808f36f0 @ 0x1808f36f0 */
+/*
+ * audio_codec_56
+ * Purpose: Seek to position in audio stream.
+ * Notes: Sets the read position for the audio codec stream.
+ */
+/* audio_codec_56 @ 0x1808f36f0 */
 
-void FUN_1808f36f0(undefined8 param_1,longlong *param_2)
+void audio_codec_56(undefined8 param_1,longlong *param_2)
 
 {
   longlong lVar1;
@@ -7642,9 +7910,14 @@ void FUN_1808f36f0(undefined8 param_1,longlong *param_2)
 
 
 
-/* FUN_1808f3790 @ 0x1808f3790 */
+/*
+ * audio_codec_57
+ * Purpose: Zero-fill audio codec buffer.
+ * Notes: Clears a small buffer to zeros (inline initialization).
+ */
+/* audio_codec_57 @ 0x1808f3790 */
 
-void FUN_1808f3790(undefined8 *param_1)
+void audio_codec_57(undefined8 *param_1)
 
 {
   *param_1 = 0;
@@ -7657,9 +7930,14 @@ void FUN_1808f3790(undefined8 *param_1)
 
 
 
-/* FUN_1808f37a0 @ 0x1808f37a0 */
+/*
+ * audio_codec_58
+ * Purpose: Initialize audio codec output buffer.
+ * Notes: Sets up output buffer for decoded audio data.
+ */
+/* audio_codec_58 @ 0x1808f37a0 */
 
-void FUN_1808f37a0(undefined8 param_1,undefined8 *param_2)
+void audio_codec_58(undefined8 param_1,undefined8 *param_2)
 
 {
   longlong lVar1;
@@ -7750,9 +8028,14 @@ void FUN_1808f37a0(undefined8 param_1,undefined8 *param_2)
 
 
 
-/* FUN_1808f3970 @ 0x1808f3970 */
+/*
+ * audio_codec_59
+ * Purpose: Allocate audio codec output buffer.
+ * Notes: Allocates or reuses buffer for decoded audio output.
+ */
+/* audio_codec_59 @ 0x1808f3970 */
 
-undefined8 FUN_1808f3970(undefined8 param_1,undefined8 *param_2)
+undefined8 audio_codec_59(undefined8 param_1,undefined8 *param_2)
 
 {
   longlong lVar1;
@@ -7846,7 +8129,7 @@ undefined8 fmod_codec_vorbis_init(undefined8 param_1,int *param_2,longlong param
              (iVar3 = FUN_180909ab0(local_68,1), iVar3 == 1)) {
             return 0;
           }
-          FUN_1808f37a0(param_1,param_2);
+          audio_codec_58(param_1,param_2);
           return 0xffffff7b;
         }
         return 0xffffff7a;
@@ -7854,12 +8137,12 @@ undefined8 fmod_codec_vorbis_init(undefined8 param_1,int *param_2,longlong param
     }
     else if (iVar3 == 3) {
       if (param_2[2] != 0) {
-        uVar7 = FUN_1808f4180(param_1,param_3,local_68);
+        uVar7 = audio_codec_61(param_1,param_3,local_68);
         return uVar7;
       }
     }
     else if (((iVar3 == 5) && (param_2[2] != 0)) && (*(longlong *)(param_3 + 0x18) != 0)) {
-      uVar7 = FUN_1808f3dd0(param_1,param_2,local_68);
+      uVar7 = audio_codec_41(param_1,param_2,local_68);
       return uVar7;
     }
   }
@@ -7915,9 +8198,14 @@ undefined8 fmod_codec_vorbis_close(undefined8 *param_1)
 
 
 
-/* FUN_1808f3d80 @ 0x1808f3d80 */
+/*
+ * audio_codec_60
+ * Purpose: Copy audio sample data to output buffer.
+ * Notes: Copies param_3 bytes from param_2 to param_1 output.
+ */
+/* audio_codec_60 @ 0x1808f3d80 */
 
-void FUN_1808f3d80(undefined8 param_1,undefined1 *param_2,int param_3)
+void audio_codec_60(undefined8 param_1,undefined1 *param_2,int param_3)
 
 {
   undefined1 uVar1;
@@ -7933,9 +8221,14 @@ void FUN_1808f3d80(undefined8 param_1,undefined1 *param_2,int param_3)
 
 
 
-/* FUN_1808f3dd0 @ 0x1808f3dd0 */
+/*
+ * audio_codec_41
+ * Purpose: Process audio codec data block.
+ * Notes: Called by frame decoders for additional data processing.
+ */
+/* audio_codec_41 @ 0x1808f3dd0 */
 
-int FUN_1808f3dd0(undefined8 param_1,longlong param_2,undefined8 param_3)
+int audio_codec_41(undefined8 param_1,longlong param_2,undefined8 param_3)
 
 {
   longlong lVar1;
@@ -8078,7 +8371,7 @@ int FUN_1808f3dd0(undefined8 param_1,longlong param_2,undefined8 param_3)
   }
 LAB_1808f4144:
   local_res10 = iVar3;
-  FUN_1808f37a0(param_1,param_2);
+  audio_codec_58(param_1,param_2);
   return local_res10;
 LAB_1808f413c:
   local_res10 = -0x8b;
@@ -8089,9 +8382,14 @@ LAB_1808f413c:
 
 
 
-/* FUN_1808f4180 @ 0x1808f4180 */
+/*
+ * audio_codec_61
+ * Purpose: Process audio codec output buffer.
+ * Notes: Manages output buffer state for decoded audio.
+ */
+/* audio_codec_61 @ 0x1808f4180 */
 
-undefined8 FUN_1808f4180(undefined8 param_1,longlong *param_2,longlong param_3)
+undefined8 audio_codec_61(undefined8 param_1,longlong *param_2,longlong param_3)
 
 {
   int iVar1;
@@ -8115,7 +8413,7 @@ undefined8 FUN_1808f4180(undefined8 param_1,longlong *param_2,longlong param_3)
     lVar6 = FUN_1808a0570(param_1,iVar4 + 1,1);
     param_2[3] = lVar6;
     if (lVar6 != 0) {
-      FUN_1808f3d80(param_3,lVar6,iVar4);
+      audio_codec_60(param_3,lVar6,iVar4);
       iVar4 = FUN_180909ab0(param_3,0x20);
       if ((iVar4 < 0) ||
          (iVar1 = *(int *)(param_3 + 0x18), iVar5 = FUN_1809099d0(param_3),
@@ -8197,9 +8495,14 @@ LAB_1808f434d:
 
 
 
-/* FUN_1808f43e0 @ 0x1808f43e0 */
+/*
+ * audio_codec_62
+ * Purpose: Free audio codec buffer resources.
+ * Notes: Releases buffer at param_2 if non-null.
+ */
+/* audio_codec_62 @ 0x1808f43e0 */
 
-undefined8 FUN_1808f43e0(undefined8 param_1,longlong *param_2)
+undefined8 audio_codec_62(undefined8 param_1,longlong *param_2)
 
 {
   int iVar1;
@@ -8212,8 +8515,8 @@ undefined8 FUN_1808f43e0(undefined8 param_1,longlong *param_2)
       iVar1 = 0;
       if (0 < (int)param_2[8]) {
         do {
-          FUN_1808f37a0(param_1,param_2[0xd] + (longlong)iVar1 * 0x28);
-          FUN_1808f36f0(param_1,(longlong)iVar1 * 0x20 + param_2[0xe]);
+          audio_codec_58(param_1,param_2[0xd] + (longlong)iVar1 * 0x28);
+          audio_codec_56(param_1,(longlong)iVar1 * 0x20 + param_2[0xe]);
           iVar1 = iVar1 + 1;
         } while (iVar1 < (int)param_2[8]);
       }
@@ -8244,9 +8547,14 @@ undefined8 FUN_1808f43e0(undefined8 param_1,longlong *param_2)
 
 
 
-/* FUN_1808f4520 @ 0x1808f4520 */
+/*
+ * audio_codec_63
+ * Purpose: Get audio sample at index.
+ * Notes: Bounds-checked sample retrieval from audio buffer.
+ */
+/* audio_codec_63 @ 0x1808f4520 */
 
-longlong FUN_1808f4520(longlong param_1,int param_2)
+longlong audio_codec_63(longlong param_1,int param_2)
 
 {
   if (*(int *)(param_1 + 8) != 0) {
@@ -8266,9 +8574,14 @@ longlong FUN_1808f4520(longlong param_1,int param_2)
 
 
 
-/* FUN_1808f4560 @ 0x1808f4560 */
+/*
+ * audio_codec_64
+ * Purpose: Get audio sample at index (interleaved variant).
+ * Notes: Bounds-checked sample retrieval for interleaved audio.
+ */
+/* audio_codec_64 @ 0x1808f4560 */
 
-longlong FUN_1808f4560(longlong param_1,int param_2)
+longlong audio_codec_64(longlong param_1,int param_2)
 
 {
   if (*(int *)(param_1 + 8) != 0) {
@@ -8288,9 +8601,14 @@ longlong FUN_1808f4560(longlong param_1,int param_2)
 
 
 
-/* FUN_1808f45b0 @ 0x1808f45b0 */
+/*
+ * audio_codec_42
+ * Purpose: Process audio block with output buffer.
+ * Notes: Multi-line signature (6 params). Writes decoded data to output buffers.
+ */
+/* audio_codec_42 @ 0x1808f45b0 */
 
-int FUN_1808f45b0(undefined8 param_1,longlong param_2,longlong *param_3,void *param_4,int param_5,
+int audio_codec_42(undefined8 param_1,longlong param_2,longlong *param_3,void *param_4,int param_5,
                  undefined4 *param_6)
 
 {
@@ -8356,12 +8674,12 @@ int FUN_1808f45b0(undefined8 param_1,longlong param_2,longlong *param_3,void *pa
     param_3[0xe] = lVar12;
     if (lVar12 != 0) {
       FUN_18090bd70(param_1,param_3 + 0x13,0xffffffff);
-      iVar10 = FUN_1808f6800(param_1,param_3,param_3[0xd],param_3[0xe],&local_res10,&param_6,0);
+      iVar10 = audio_codec_77(param_1,param_3,param_3[0xd],param_3[0xe],&local_res10,&param_6,0);
       iVar9 = (int)param_6;
       pvVar11 = local_res10;
       if (iVar10 < 0) {
         *param_3 = 0;
-        FUN_1808f43e0(param_1,param_3);
+        audio_codec_62(param_1,param_3);
 LAB_1808f47e0:
         if (pvVar11 != (void *)0x0) {
           FUN_1808a05d0(param_1,pvVar11);
@@ -8398,9 +8716,14 @@ LAB_1808f47e0:
 
 
 
-/* FUN_1808f4820 @ 0x1808f4820 */
+/*
+ * audio_codec_65
+ * Purpose: Get audio codec buffer size.
+ * Notes: Returns total buffer size in bytes.
+ */
+/* audio_codec_65 @ 0x1808f4820 */
 
-ulonglong FUN_1808f4820(undefined8 param_1,undefined8 *param_2)
+ulonglong audio_codec_65(undefined8 param_1,undefined8 *param_2)
 
 {
   undefined4 uVar1;
@@ -8425,7 +8748,7 @@ ulonglong FUN_1808f4820(undefined8 param_1,undefined8 *param_2)
   uVar1 = *(undefined4 *)(param_2 + 0x3f);
   local_res18[0] = 0xffffffffffffffff;
   local_res10[0] = uVar1;
-  lVar5 = FUN_1808f6ee0(param_1,param_2,param_2[0xd]);
+  lVar5 = audio_codec_80(param_1,param_2,param_2[0xd]);
   if (((code *)param_2[99] == (code *)0x0) || (param_2[0x65] == 0)) {
     param_2[3] = 0xffffffffffffffff;
     param_2[2] = 0xffffffffffffffff;
@@ -8439,14 +8762,14 @@ LAB_1808f49cc:
     param_2[3] = lVar7;
     param_2[2] = lVar7;
     if (lVar7 == -1) goto LAB_1808f49cc;
-    uVar6 = FUN_1808f6cf0(param_1,param_2,param_2[0xb] + 8,*(undefined4 *)(param_2[0xb] + 4),
+    uVar6 = audio_codec_79(param_1,param_2,param_2[0xb] + 8,*(undefined4 *)(param_2[0xb] + 4),
                           local_res10,local_res18);
     if ((longlong)uVar6 < 0) {
 LAB_1808f49b6:
       if ((int)uVar6 == 0) goto LAB_1808f49e3;
     }
     else {
-      iVar3 = FUN_1808f5da0(param_1,param_2,0,uVar2,param_2[2],local_res18[0],local_res10[0],
+      iVar3 = audio_codec_74(param_1,param_2,0,uVar2,param_2[2],local_res18[0],local_res10[0],
                             param_2[0xb] + 8,*(undefined4 *)(param_2[0xb] + 4),0);
       if (-1 < iVar3) {
         *(undefined8 *)param_2[9] = 0;
@@ -8454,7 +8777,7 @@ LAB_1808f49b6:
         *(undefined8 *)param_2[10] = uVar2;
         *(longlong *)param_2[0xc] = lVar5;
         *(longlong *)(param_2[0xc] + 8) = *(longlong *)(param_2[0xc] + 8) - lVar5;
-        uVar4 = FUN_1808f5550(param_1,param_2,uVar2);
+        uVar4 = audio_codec_70(param_1,param_2,uVar2);
         uVar6 = (ulonglong)uVar4;
         goto LAB_1808f49b6;
       }
@@ -8462,7 +8785,7 @@ LAB_1808f49b6:
     }
   }
   *param_2 = 0;
-  FUN_1808f43e0(param_1,param_2);
+  audio_codec_62(param_1,param_2);
 LAB_1808f49e3:
   return uVar6 & 0xffffffff;
 }
@@ -8470,16 +8793,21 @@ LAB_1808f49e3:
 
 
 
-/* FUN_1808f4a20 @ 0x1808f4a20 */
+/*
+ * audio_codec_66
+ * Purpose: Set audio codec output format.
+ * Notes: Configures output format for decoded audio stream.
+ */
+/* audio_codec_66 @ 0x1808f4a20 */
 
-void FUN_1808f4a20(undefined8 param_1,undefined8 param_2,undefined8 param_3)
+void audio_codec_66(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
   int iVar1;
   
-  iVar1 = FUN_1808f45b0();
+  iVar1 = audio_codec_42();
   if (iVar1 == 0) {
-    FUN_1808f4820(param_1,param_3);
+    audio_codec_65(param_1,param_3);
   }
   return;
 }
@@ -8487,9 +8815,14 @@ void FUN_1808f4a20(undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 
 
-/* FUN_1808f4a80 @ 0x1808f4a80 */
+/*
+ * audio_codec_67
+ * Purpose: Process audio codec stream data.
+ * Notes: Handles stream-level processing for the codec.
+ */
+/* audio_codec_67 @ 0x1808f4a80 */
 
-undefined8 FUN_1808f4a80(undefined8 param_1,longlong param_2,longlong param_3)
+undefined8 audio_codec_67(undefined8 param_1,longlong param_2,longlong param_3)
 
 {
   int iVar1;
@@ -8510,8 +8843,8 @@ undefined8 FUN_1808f4a80(undefined8 param_1,longlong param_2,longlong param_3)
   longlong local_40;
   
   uVar13 = 0;
-  uVar5 = FUN_1808f4df0();
-  if (((int)uVar5 < 0) || (uVar5 = FUN_1808f70f0(param_1,param_2), (int)uVar5 != 0)) {
+  uVar5 = audio_codec_68();
+  if (((int)uVar5 < 0) || (uVar5 = audio_codec_81(param_1,param_2), (int)uVar5 != 0)) {
     return uVar5;
   }
   lVar11 = param_2 + 0x98;
@@ -8542,7 +8875,7 @@ LAB_1808f4cf3:
           }
           FUN_18090d820(param_2 + 0x210);
           *(longlong *)(param_2 + 0x78) = *(longlong *)(param_2 + 0x78) + (longlong)iVar1;
-          if ((iVar1 < lVar11) && (iVar1 = FUN_1808f6410(param_1,param_2,0,1,1), iVar1 < 1)) {
+          if ((iVar1 < lVar11) && (iVar1 = audio_codec_76(param_1,param_2,0,1,1), iVar1 < 1)) {
             if ((*(int *)(param_2 + 0x80) < 2) ||
                ((*(int *)(param_2 + 8) == 0 || (iVar1 = *(int *)(param_2 + 0x40), iVar1 < 0)))) {
               uVar9 = 0xffffffffffffff7d;
@@ -8552,7 +8885,7 @@ LAB_1808f4cf3:
               uVar9 = uVar13;
               if (0 < iVar1) {
                 do {
-                  lVar11 = FUN_1808f54d0(param_2);
+                  lVar11 = audio_codec_69(param_2);
                   uVar9 = uVar9 + lVar11;
                   uVar2 = (int)uVar12 + 1;
                   uVar12 = (ulonglong)uVar2;
@@ -8595,7 +8928,7 @@ LAB_1808f4cf3:
     }
   }
   if ((((iVar1 + 0x80000000U & 0x80000000) == 0) && (iVar1 != -3)) ||
-     (lVar6 = FUN_1808f6ba0(param_1,param_2,local_78,0xffffffffffffffff), lVar6 < 0))
+     (lVar6 = audio_codec_78(param_1,param_2,local_78,0xffffffffffffffff), lVar6 < 0))
   goto LAB_1808f4cf3;
   iVar1 = FUN_18090bc40(local_78);
   if (iVar1 != 0) {
@@ -8626,7 +8959,7 @@ code_r0x0001808f4c69:
     uVar3 = FUN_18090bcd0(local_78);
     *(undefined4 *)(param_2 + 0x84) = uVar3;
     FUN_18090c430(lVar11,iVar1);
-    uVar5 = FUN_1808f70f0(param_1,param_2);
+    uVar5 = audio_codec_81(param_1,param_2);
     uVar9 = uVar13;
     if ((int)uVar5 != 0) {
       return uVar5;
@@ -8640,9 +8973,14 @@ LAB_1808f4ce1:
 
 
 
-/* FUN_1808f4df0 @ 0x1808f4df0 */
+/*
+ * audio_codec_68
+ * Purpose: Read audio codec stream data.
+ * Notes: Reads decoded data from codec stream into output buffer.
+ */
+/* audio_codec_68 @ 0x1808f4df0 */
 
-ulonglong FUN_1808f4df0(undefined8 param_1,longlong *param_2,longlong param_3)
+ulonglong audio_codec_68(undefined8 param_1,longlong *param_2,longlong param_3)
 
 {
   longlong lVar1;
@@ -8679,7 +9017,7 @@ ulonglong FUN_1808f4df0(undefined8 param_1,longlong *param_2,longlong param_3)
       iVar6 = 0;
       if (0 < iVar7) {
         do {
-          lVar1 = FUN_1808f54d0(param_2,iVar6);
+          lVar1 = audio_codec_69(param_2,iVar6);
           lVar10 = lVar10 + lVar1;
           iVar6 = iVar6 + 1;
         } while (iVar6 < iVar7);
@@ -8724,7 +9062,7 @@ LAB_1808f4f30:
             param_2[2] = uVar8;
             FUN_18090c790(param_2 + 4);
             do {
-              uVar2 = FUN_1808f6ba0(param_1,param_2,local_88,uVar5 - param_2[2]);
+              uVar2 = audio_codec_78(param_1,param_2,local_88,uVar5 - param_2[2]);
               uVar11 = uVar2;
               if (uVar2 == 0xffffffffffffff80) goto LAB_1808f5483;
               if ((longlong)uVar2 < 0) {
@@ -8762,7 +9100,7 @@ LAB_1808f4f30:
                     if ((longlong)uVar8 <= (longlong)uVar9) {
                       uVar8 = uVar9 + 1;
                     }
-                    iVar6 = FUN_1808f71e0(param_2,uVar8);
+                    iVar6 = audio_codec_44(param_2,uVar8);
                     uVar11 = (ulonglong)iVar6;
                     uVar5 = uVar2;
                     if (iVar6 != 0) goto LAB_1808f5483;
@@ -8777,17 +9115,17 @@ LAB_1808f4f30:
         goto LAB_1808f53b5;
       }
 LAB_1808f5116:
-      iVar6 = FUN_1808f71e0(param_2,local_b8);
+      iVar6 = audio_codec_44(param_2,local_b8);
       uVar11 = (ulonglong)iVar6;
       param_2[0xf] = -1;
       if ((iVar6 == 0) &&
-         (uVar11 = FUN_1808f6ba0(param_1,param_2,&local_b0,0xffffffffffffffff),
+         (uVar11 = audio_codec_78(param_1,param_2,&local_b0,0xffffffffffffffff),
          -1 < (longlong)uVar11)) {
         if (iVar7 == (int)param_2[0x11]) {
           FUN_18090d840(param_2 + 0x42);
         }
         else {
-          FUN_1808f63d0(param_1,param_2);
+          audio_codec_75(param_1,param_2);
           *(int *)(param_2 + 0x11) = iVar7;
           *(undefined4 *)((longlong)param_2 + 0x84) =
                *(undefined4 *)(param_2[0xb] + (longlong)iVar7 * 4);
@@ -8814,7 +9152,7 @@ LAB_1808f5116:
               iVar6 = 0;
               if (0 < iVar7) {
                 do {
-                  lVar1 = FUN_1808f54d0(param_2,iVar6);
+                  lVar1 = audio_codec_69(param_2,iVar6);
                   lVar10 = lVar10 + lVar1;
                   iVar6 = iVar6 + 1;
                 } while (iVar6 < iVar7);
@@ -8829,7 +9167,7 @@ LAB_1808f5116:
           FUN_18090be60(param_2 + 0x13,0);
           iVar7 = FUN_18090be80(param_2 + 0x13,local_68);
         }
-        iVar7 = FUN_1808f71e0(param_2,local_b8);
+        iVar7 = audio_codec_44(param_2,local_b8);
         uVar11 = (ulonglong)iVar7;
         if (-1 < iVar7) {
           while( true ) {
@@ -8862,7 +9200,7 @@ LAB_1808f5116:
                 uStack_a8 = 0;
                 local_a0 = 0;
                 uStack_98 = 0;
-                uVar5 = FUN_1808f6ba0(param_1,param_2,&local_b0,lVar10 - lVar4);
+                uVar5 = audio_codec_78(param_1,param_2,&local_b0,lVar10 - lVar4);
                 if (uVar5 == 0xffffffffffffff80) goto LAB_1808f547c;
                 if (uVar5 == 0xffffffffffffff75) {
                   uVar11 = 0xffffffffffffff75;
@@ -8878,10 +9216,10 @@ LAB_1808f5116:
 LAB_1808f53d7:
             uVar11 = uVar5;
             if ((int)uStack_a8 == 0) {
-              iVar7 = FUN_1808f71e0(param_2,uVar5);
+              iVar7 = audio_codec_44(param_2,uVar5);
               uVar11 = (longlong)iVar7;
               if ((iVar7 == 0) &&
-                 (lVar10 = FUN_1808f6ba0(param_1,param_2,&local_b0,0x2134), uVar11 = uVar5,
+                 (lVar10 = audio_codec_78(param_1,param_2,&local_b0,0x2134), uVar11 = uVar5,
                  lVar10 < 0)) goto LAB_1808f53b5;
             }
 LAB_1808f5420:
@@ -8891,7 +9229,7 @@ LAB_1808f5420:
             if ((iVar6 == iVar7) &&
                ((uVar9 = FUN_18090bc70(&local_b0), uVar9 < 0x8000000000000000 ||
                 (iVar7 = FUN_18090bc50(&local_b0), iVar7 == 0)))) {
-              uVar9 = FUN_1808f5550(param_1,param_2,uVar11);
+              uVar9 = audio_codec_70(param_1,param_2,uVar11);
               return uVar9;
             }
             param_2[2] = uVar11;
@@ -8921,9 +9259,14 @@ LAB_1808f5483:
 
 
 
-/* FUN_1808f54d0 @ 0x1808f54d0 */
+/*
+ * audio_codec_69
+ * Purpose: Get audio codec stream position.
+ * Notes: Returns current read position in the audio stream.
+ */
+/* audio_codec_69 @ 0x1808f54d0 */
 
-ulonglong FUN_1808f54d0(longlong param_1,int param_2)
+ulonglong audio_codec_69(longlong param_1,int param_2)
 
 {
   longlong lVar1;
@@ -8938,7 +9281,7 @@ ulonglong FUN_1808f54d0(longlong param_1,int param_2)
       uVar4 = uVar2;
       if (0 < *(int *)(param_1 + 0x40)) {
         do {
-          lVar1 = FUN_1808f54d0(param_1,uVar4);
+          lVar1 = audio_codec_69(param_1,uVar4);
           uVar2 = uVar2 + lVar1;
           uVar3 = (int)uVar4 + 1;
           uVar4 = (ulonglong)uVar3;
@@ -8954,11 +9297,16 @@ ulonglong FUN_1808f54d0(longlong param_1,int param_2)
 
 
 
-/* FUN_1808f5550 @ 0x1808f5550 */
+/*
+ * audio_codec_70
+ * Purpose: Decode audio frame data with security checks.
+ * Notes: Uses __security_check_cookie. Called by frame decoders.
+ */
+/* audio_codec_70 @ 0x1808f5550 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-undefined8 FUN_1808f5550(undefined8 param_1,longlong param_2,longlong param_3)
+undefined8 audio_codec_70(undefined8 param_1,longlong param_2,longlong param_3)
 
 {
   longlong lVar1;
@@ -9005,11 +9353,11 @@ undefined8 FUN_1808f5550(undefined8 param_1,longlong param_2,longlong param_3)
   lVar1 = param_2 + 0x98;
   FUN_18090c430(lVar1,*(undefined4 *)(param_2 + 0x84));
   FUN_18090d840(param_2 + 0x210);
-  iVar3 = FUN_1808f71e0(param_2,param_3);
+  iVar3 = audio_codec_44(param_2,param_3);
   if (iVar3 != 0) {
     *(undefined8 *)(param_2 + 0x78) = 0xffffffffffffffff;
     FUN_18090bd00();
-    FUN_1808f63d0(param_1,param_2);
+    audio_codec_75(param_1,param_2);
     return 0xffffff77;
   }
   iVar14 = 0;
@@ -9031,9 +9379,9 @@ LAB_1808f575f:
         *(undefined8 *)(param_2 + 0x78) = 0xffffffffffffffff;
         goto LAB_1808f5940;
       }
-      lVar18 = FUN_1808f6ba0(param_1,param_2,local_210);
+      lVar18 = audio_codec_78(param_1,param_2,local_210);
       if (lVar18 < 0) {
-        uVar8 = FUN_1808f54d0(param_2,0xffffffff);
+        uVar8 = audio_codec_69(param_2,0xffffffff);
         *(undefined8 *)(param_2 + 0x78) = uVar8;
         goto LAB_1808f5940;
       }
@@ -9145,9 +9493,14 @@ LAB_1808f5940:
 
 
 
-/* FUN_1808f5970 @ 0x1808f5970 */
+/*
+ * audio_codec_71
+ * Purpose: Get audio codec error code.
+ * Notes: Returns error code (default 0xffffffffffffff7d = -131 = FMOD_ERR_NOT_READY).
+ */
+/* audio_codec_71 @ 0x1808f5970 */
 
-undefined8 FUN_1808f5970(longlong param_1)
+undefined8 audio_codec_71(longlong param_1)
 
 {
   undefined8 uVar1;
@@ -9162,21 +9515,31 @@ undefined8 FUN_1808f5970(longlong param_1)
 
 
 
-/* FUN_1808f5990 @ 0x1808f5990 */
+/*
+ * audio_codec_72
+ * Purpose: Shutdown audio codec system.
+ * Notes: Wrapper that calls audio_codec_73 (shutdown implementation).
+ */
+/* audio_codec_72 @ 0x1808f5990 */
 
-void FUN_1808f5990(void)
+void audio_codec_72(void)
 
 {
-  FUN_1808f59e0();
+  audio_codec_73();
   return;
 }
 
 
 
 
-/* FUN_1808f59e0 @ 0x1808f59e0 */
+/*
+ * audio_codec_73
+ * Purpose: Audio codec system shutdown implementation.
+ * Notes: Multi-line signature (10 params). Full shutdown with callback support.
+ */
+/* audio_codec_73 @ 0x1808f59e0 */
 
-ulonglong FUN_1808f59e0(undefined8 param_1,longlong param_2,short *param_3,int param_4,int param_5,
+ulonglong audio_codec_73(undefined8 param_1,longlong param_2,short *param_3,int param_4,int param_5,
                        int param_6,int param_7,undefined4 *param_8,code *param_9,undefined8 param_10
                        )
 
@@ -9359,7 +9722,7 @@ LAB_1808f5d65:
           goto LAB_1808f5d65;
         }
       }
-      uVar7 = FUN_1808f6410(param_1,param_2,0,1,1);
+      uVar7 = audio_codec_76(param_1,param_2,0,1,1);
       if ((int)uVar7 == -2) {
         return 0;
       }
@@ -9371,9 +9734,14 @@ LAB_1808f5d65:
 
 
 
-/* FUN_1808f5d90 @ 0x1808f5d90 */
+/*
+ * audio_codec_43
+ * Purpose: Get audio codec status/flag.
+ * Notes: Returns status code for the codec state machine.
+ */
+/* audio_codec_43 @ 0x1808f5d90 */
 
-undefined4 FUN_1808f5d90(longlong param_1)
+undefined4 audio_codec_43(longlong param_1)
 
 {
   return *(undefined4 *)(param_1 + 0x40);
@@ -9382,10 +9750,15 @@ undefined4 FUN_1808f5d90(longlong param_1)
 
 
 
-/* FUN_1808f5da0 @ 0x1808f5da0 */
+/*
+ * audio_codec_74
+ * Purpose: Initialize audio codec system with full configuration.
+ * Notes: Multi-line signature (10 params). Sets up codec with all parameters.
+ */
+/* audio_codec_74 @ 0x1808f5da0 */
 
 undefined8
-FUN_1808f5da0(undefined8 param_1,longlong *param_2,undefined8 param_3,longlong param_4,
+audio_codec_74(undefined8 param_1,longlong *param_2,undefined8 param_3,longlong param_4,
              longlong param_5,undefined8 param_6,int param_7,int *param_8,int param_9,int param_10)
 
 {
@@ -9436,7 +9809,7 @@ FUN_1808f5da0(undefined8 param_1,longlong *param_2,undefined8 param_3,longlong p
       if (*piVar4 == param_7) {
         while (param_10 = iVar8, param_7 != iVar3) {
           param_7 = iVar3;
-          lVar13 = FUN_1808f6cf0(param_1,param_2,param_8,iVar6,&param_7,&param_6);
+          lVar13 = audio_codec_79(param_1,param_2,param_8,iVar6,&param_7,&param_6);
           param_2[2] = lVar13;
           iVar8 = param_10;
         }
@@ -9505,7 +9878,7 @@ FUN_1808f5da0(undefined8 param_1,longlong *param_2,undefined8 param_3,longlong p
       }
       param_2[2] = lVar12;
       FUN_18090c790(param_2 + 4);
-      lVar9 = FUN_1808f6ba0(param_1,param_2,local_c0,0xffffffffffffffff);
+      lVar9 = audio_codec_78(param_1,param_2,local_c0,0xffffffffffffffff);
       if (lVar9 == -0x80) {
         return 0xffffffffffffff80;
       }
@@ -9535,22 +9908,22 @@ FUN_1808f5da0(undefined8 param_1,longlong *param_2,undefined8 param_3,longlong p
     lVar12 = lVar13;
     if (iVar7 == iVar3) {
 LAB_1808f6252:
-      if ((lVar12 != local_res20) && (uVar14 = FUN_1808f71e0(param_2,local_res20), (int)uVar14 != 0)
+      if ((lVar12 != local_res20) && (uVar14 = audio_codec_44(param_2,local_res20), (int)uVar14 != 0)
          ) {
         return uVar14;
       }
       uVar15 = 0;
-      uVar14 = FUN_1808f6800(param_1,param_2,&local_a0,&local_58,&local_d0,&param_9,0);
+      uVar14 = audio_codec_77(param_1,param_2,&local_a0,&local_58,&local_d0,&param_9,0);
       if ((int)uVar14 != 0) {
         return uVar14;
       }
       lVar9 = param_2[0x3f];
       lVar12 = param_2[2];
-      lVar11 = FUN_1808f6ee0(param_1,param_2,&local_a0);
+      lVar11 = audio_codec_80(param_1,param_2,&local_a0);
       lVar10 = local_d0;
       iVar3 = param_10;
       lVar13 = (longlong)param_10;
-      uVar14 = FUN_1808f5da0(param_1,param_2,local_res20,param_2[2],param_5,param_6,
+      uVar14 = audio_codec_74(param_1,param_2,local_res20,param_2[2],param_5,param_6,
                              CONCAT44(uVar15,param_7),local_d0,param_9,param_10 + 1);
       if ((int)uVar14 == 0) {
         if (lVar10 != 0) {
@@ -9614,7 +9987,7 @@ LAB_1808f623a:
         lVar9 = lVar10;
       } while (lVar13 <= lVar11);
       while( true ) {
-        lVar10 = FUN_1808f6ba0(param_1,param_2,local_78,lVar13 - lVar11);
+        lVar10 = audio_codec_78(param_1,param_2,local_78,lVar13 - lVar11);
         if (lVar10 == -0x80) goto LAB_1808f623a;
         if (lVar10 == -0x8b) {
           lVar12 = -0x8b;
@@ -9659,9 +10032,14 @@ LAB_1808f620b:
 
 
 
-/* FUN_1808f63d0 @ 0x1808f63d0 */
+/*
+ * audio_codec_75
+ * Purpose: Initialize audio codec channel structures.
+ * Notes: Sets up channel state at known offsets within the codec structure.
+ */
+/* audio_codec_75 @ 0x1808f63d0 */
 
-void FUN_1808f63d0(undefined8 param_1,longlong param_2)
+void audio_codec_75(undefined8 param_1,longlong param_2)
 
 {
   FUN_18090ca30(param_1,param_2 + 0x210);
@@ -9673,10 +10051,15 @@ void FUN_1808f63d0(undefined8 param_1,longlong param_2)
 
 
 
-/* FUN_1808f6410 @ 0x1808f6410 */
+/*
+ * audio_codec_76
+ * Purpose: Configure audio codec stream parameters.
+ * Notes: Multi-line signature. Sets stream format and channel configuration.
+ */
+/* audio_codec_76 @ 0x1808f6410 */
 
 undefined8
-FUN_1808f6410(undefined8 param_1,longlong param_2,undefined1 *param_3,int param_4,int param_5)
+audio_codec_76(undefined8 param_1,longlong param_2,undefined1 *param_3,int param_4,int param_5)
 
 {
   uint uVar1;
@@ -9699,7 +10082,7 @@ FUN_1808f6410(undefined8 param_1,longlong param_2,undefined1 *param_3,int param_
   
   puVar9 = (undefined1 *)0x0;
 LAB_1808f6443:
-  if ((*(int *)(param_2 + 0x80) != 3) || (uVar5 = FUN_1808f70f0(param_1,param_2), -1 < (int)uVar5))
+  if ((*(int *)(param_2 + 0x80) != 3) || (uVar5 = audio_codec_81(param_1,param_2), -1 < (int)uVar5))
   {
     iVar3 = 0;
     if (*(int *)(param_2 + 0x80) == 4) {
@@ -9780,7 +10163,7 @@ LAB_1808f67a8:
     if (*(int *)(param_2 + 0x80) < 2) {
 LAB_1808f65de:
       if (*(int *)(param_2 + 8) != 0) goto code_r0x0001808f65e4;
-      uVar5 = FUN_1808f6800(param_1,param_2,*(undefined8 *)(param_2 + 0x68),
+      uVar5 = audio_codec_77(param_1,param_2,*(undefined8 *)(param_2 + 0x68),
                             *(undefined8 *)(param_2 + 0x70),0,0,local_78);
       if ((int)uVar5 == 0) {
         *(int *)(param_2 + 0x88) = *(int *)(param_2 + 0x88) + 1;
@@ -9793,7 +10176,7 @@ LAB_1808f65de:
     }
     else {
       do {
-        lVar12 = FUN_1808f6ba0(param_1,param_2,local_78,0xffffffffffffffff);
+        lVar12 = audio_codec_78(param_1,param_2,local_78,0xffffffffffffffff);
         if (lVar12 < 0) goto LAB_1808f67c8;
         *(float *)(param_2 + 0x8c) = (float)(local_70 * 8) + *(float *)(param_2 + 0x8c);
         if ((*(int *)(param_2 + 0x80) != 4) ||
@@ -9806,8 +10189,8 @@ LAB_1808f65de:
         FUN_18090c8e0(param_1,param_2 + 0x288);
         *(undefined4 *)(param_2 + 0x80) = 2;
         if (*(int *)(param_2 + 8) == 0) {
-          FUN_1808f37a0(param_1,*(undefined8 *)(param_2 + 0x68));
-          FUN_1808f36f0(param_1,*(undefined8 *)(param_2 + 0x70));
+          audio_codec_58(param_1,*(undefined8 *)(param_2 + 0x68));
+          audio_codec_56(param_1,*(undefined8 *)(param_2 + 0x70));
         }
 LAB_1808f65d1:
         if (*(int *)(param_2 + 0x80) < 3) goto LAB_1808f65de;
@@ -9847,9 +10230,14 @@ LAB_1808f6684:
 
 
 
-/* FUN_1808f6800 @ 0x1808f6800 */
+/*
+ * audio_codec_77
+ * Purpose: Read audio codec stream with channel mapping.
+ * Notes: Multi-line signature (7 params). Reads decoded samples with mapping.
+ */
+/* audio_codec_77 @ 0x1808f6800 */
 
-ulonglong FUN_1808f6800(undefined8 param_1,longlong param_2,undefined8 param_3,undefined8 param_4,
+ulonglong audio_codec_77(undefined8 param_1,longlong param_2,undefined8 param_3,undefined8 param_4,
                        longlong *param_5,int *param_6,undefined1 *param_7)
 
 {
@@ -9868,7 +10256,7 @@ ulonglong FUN_1808f6800(undefined8 param_1,longlong param_2,undefined8 param_3,u
   iVar9 = 0;
   uVar8 = 0xffffffffffffff75;
   if (param_7 == (undefined1 *)0x0) {
-    lVar5 = FUN_1808f6ba0(param_1,param_2,local_88,0x2134);
+    lVar5 = audio_codec_78(param_1,param_2,local_88,0x2134);
     if (lVar5 == -0x80) {
       return 0xffffffffffffff80;
     }
@@ -9878,9 +10266,9 @@ ulonglong FUN_1808f6800(undefined8 param_1,longlong param_2,undefined8 param_3,u
     }
     param_7 = local_88;
   }
-  iVar1 = FUN_1808f3970(param_1,param_3);
+  iVar1 = audio_codec_59(param_1,param_3);
   if (iVar1 != 0) goto LAB_1808f6af1;
-  FUN_1808f3790(param_4);
+  audio_codec_57(param_4);
   *(undefined4 *)(param_2 + 0x80) = 2;
   iVar1 = FUN_18090bc40(param_7);
   while (iVar1 != 0) {
@@ -9926,7 +10314,7 @@ ulonglong FUN_1808f6800(undefined8 param_1,longlong param_2,undefined8 param_3,u
         if (iVar1 != 0) goto LAB_1808f6ac1;
       }
     }
-    lVar5 = FUN_1808f6ba0(param_1,param_2,param_7,0x2134);
+    lVar5 = audio_codec_78(param_1,param_2,param_7,0x2134);
     if (lVar5 == -0x80) {
       uVar8 = 0xffffff80;
       goto LAB_1808f6ac6;
@@ -9956,7 +10344,7 @@ ulonglong FUN_1808f6800(undefined8 param_1,longlong param_2,undefined8 param_3,u
         }
       }
       while( true ) {
-        lVar5 = FUN_1808f6ba0(param_1,param_2,param_7,0x2134);
+        lVar5 = audio_codec_78(param_1,param_2,param_7,0x2134);
         if (lVar5 < 0) goto LAB_1808f6ac1;
         iVar2 = *(int *)(param_2 + 0x1f8);
         iVar4 = FUN_18090bcd0(param_7);
@@ -9976,8 +10364,8 @@ LAB_1808f6b22:
 LAB_1808f6ac1:
   uVar8 = 0xffffff7b;
 LAB_1808f6ac6:
-  FUN_1808f37a0(param_1,param_3);
-  FUN_1808f36f0(param_1,param_4);
+  audio_codec_58(param_1,param_3);
+  audio_codec_56(param_1,param_4);
   *(undefined4 *)(param_2 + 0x80) = 2;
 LAB_1808f6af1:
   return uVar8 & 0xffffffff;
@@ -9986,9 +10374,14 @@ LAB_1808f6af1:
 
 
 
-/* FUN_1808f6ba0 @ 0x1808f6ba0 */
+/*
+ * audio_codec_78
+ * Purpose: Get audio codec channel data pointer.
+ * Notes: Returns pointer to channel data within codec structure.
+ */
+/* audio_codec_78 @ 0x1808f6ba0 */
 
-longlong FUN_1808f6ba0(undefined8 param_1,longlong *param_2,undefined8 param_3,longlong param_4)
+longlong audio_codec_78(undefined8 param_1,longlong *param_2,undefined8 param_3,longlong param_4)
 
 {
   int iVar1;
@@ -10058,9 +10451,14 @@ LAB_1808f6c84:
 
 
 
-/* FUN_1808f6cf0 @ 0x1808f6cf0 */
+/*
+ * audio_codec_79
+ * Purpose: Get audio codec channel configuration.
+ * Notes: Multi-line signature (6 params). Retrieves channel config data.
+ */
+/* audio_codec_79 @ 0x1808f6cf0 */
 
-longlong FUN_1808f6cf0(undefined8 param_1,longlong *param_2,int *param_3,int param_4,int *param_5,
+longlong audio_codec_79(undefined8 param_1,longlong *param_2,int *param_3,int param_4,int *param_5,
                       undefined8 *param_6)
 
 {
@@ -10101,7 +10499,7 @@ longlong FUN_1808f6cf0(undefined8 param_1,longlong *param_2,int *param_3,int par
       lVar5 = param_2[2];
     } while (lVar1 <= lVar5);
     while( true ) {
-      lVar6 = FUN_1808f6ba0(param_1,param_2,local_60,lVar1 - lVar5);
+      lVar6 = audio_codec_78(param_1,param_2,local_60,lVar1 - lVar5);
       if (lVar6 == -0x80) {
         return -0x80;
       }
@@ -10143,9 +10541,14 @@ LAB_1808f6e83:
 
 
 
-/* FUN_1808f6ee0 @ 0x1808f6ee0 */
+/*
+ * audio_codec_80
+ * Purpose: Get audio codec channel format info.
+ * Notes: Retrieves format information for codec channel.
+ */
+/* audio_codec_80 @ 0x1808f6ee0 */
 
-longlong FUN_1808f6ee0(undefined8 param_1,longlong *param_2,undefined8 param_3)
+longlong audio_codec_80(undefined8 param_1,longlong *param_2,undefined8 param_3)
 
 {
   int iVar1;
@@ -10223,9 +10626,14 @@ LAB_1808f70cd:
 
 
 
-/* FUN_1808f70f0 @ 0x1808f70f0 */
+/*
+ * audio_codec_81
+ * Purpose: Set audio codec channel parameter_180880e10.
+ * Notes: Configures a parameter_180880e10 for the given codec channel.
+ */
+/* audio_codec_81 @ 0x1808f70f0 */
 
-undefined8 FUN_1808f70f0(undefined8 param_1,longlong param_2)
+undefined8 audio_codec_81(undefined8 param_1,longlong param_2)
 
 {
   int iVar1;
@@ -10262,9 +10670,14 @@ undefined8 FUN_1808f70f0(undefined8 param_1,longlong param_2)
 
 
 
-/* FUN_1808f71e0 @ 0x1808f71e0 */
+/*
+ * audio_codec_44
+ * Purpose: Process audio codec channel data.
+ * Notes: Called 8+ times throughout module.
+ */
+/* audio_codec_44 @ 0x1808f71e0 */
 
-undefined8 FUN_1808f71e0(longlong *param_1,longlong param_2)
+undefined8 audio_codec_44(longlong *param_1,longlong param_2)
 
 {
   int iVar1;
@@ -10286,9 +10699,14 @@ undefined8 FUN_1808f71e0(longlong *param_1,longlong param_2)
 
 
 
-/* FUN_1808f7250 @ 0x1808f7250 */
+/*
+ * audio_codec_82
+ * Purpose: Get audio format name string.
+ * Notes: Returns format name from a static pointer table.
+ */
+/* audio_codec_82 @ 0x1808f7250 */
 
-undefined * FUN_1808f7250(int param_1)
+undefined * audio_codec_82(int param_1)
 
 {
   return (&PTR_DAT_180cf5b30)[param_1];
@@ -10297,9 +10715,14 @@ undefined * FUN_1808f7250(int param_1)
 
 
 
-/* FUN_1808f7260 @ 0x1808f7260 */
+/*
+ * audio_codec_83
+ * Purpose: Initialize audio codec global coefficient tables.
+ * Notes: Generates sine/cosine tables for FFT-based transforms.
+ */
+/* audio_codec_83 @ 0x1808f7260 */
 
-void FUN_1808f7260(void)
+void audio_codec_83(void)
 
 {
   float fVar1;
@@ -10408,10 +10831,15 @@ LAB_1808f7454:
 
 
 
-/* FUN_1808f74b0 @ 0x1808f74b0 */
+/*
+ * audio_codec_84
+ * Purpose: Decode audio sample pairs from bitstream.
+ * Notes: Multi-line signature. Decodes paired sample data with dithering.
+ */
+/* audio_codec_84 @ 0x1808f74b0 */
 
 undefined8
-FUN_1808f74b0(uint *param_1,short *param_2,int param_3,uint param_4,int param_5,int param_6)
+audio_codec_84(uint *param_1,short *param_2,int param_3,uint param_4,int param_5,int param_6)
 
 {
   uint *puVar1;
@@ -10592,9 +11020,14 @@ LAB_1808f7735:
 
 
 
-/* FUN_1808f7850 @ 0x1808f7850 */
+/*
+ * audio_codec_85
+ * Purpose: Decode audio samples from bitstream.
+ * Notes: Decodes individual sample data with dithering.
+ */
+/* audio_codec_85 @ 0x1808f7850 */
 
-undefined8 FUN_1808f7850(uint *param_1,short *param_2,int param_3,uint param_4,int param_5)
+undefined8 audio_codec_85(uint *param_1,short *param_2,int param_3,uint param_4,int param_5)
 
 {
   uint *puVar1;
@@ -10797,9 +11230,14 @@ LAB_1808f7afe:
 
 
 
-/* FUN_1808f7c40 @ 0x1808f7c40 */
+/*
+ * audio_codec_86
+ * Purpose: Initialize audio codec linked list node.
+ * Notes: Sets up a self-referencing linked list node at param_1.
+ */
+/* audio_codec_86 @ 0x1808f7c40 */
 
-longlong FUN_1808f7c40(longlong param_1)
+longlong audio_codec_86(longlong param_1)
 
 {
   *(longlong *)(param_1 + 8) = param_1;
@@ -10869,9 +11307,14 @@ longlong FUN_1808f7c40(longlong param_1)
 
 
 
-/* FUN_1808f7de0 @ 0x1808f7de0 */
+/*
+ * audio_codec_45
+ * Purpose: Get audio codec parameter_180880e10 by index.
+ * Notes: Returns parameter_180880e10 value for the given index.
+ */
+/* audio_codec_45 @ 0x1808f7de0 */
 
-undefined4 FUN_1808f7de0(longlong param_1,int param_2)
+undefined4 audio_codec_45(longlong param_1,int param_2)
 
 {
   undefined8 uVar1;
@@ -10884,7 +11327,7 @@ undefined4 FUN_1808f7de0(longlong param_1,int param_2)
      param_2 == *(int *)(param_1 + 0xc))) {
     *(undefined8 *)(param_1 + 0xc) = 0;
   }
-  uVar2 = FUN_1808f8310(param_1);
+  uVar2 = audio_codec_47(param_1);
   FUN_1808423c0(uVar1);
   return uVar2;
 }
@@ -10892,9 +11335,14 @@ undefined4 FUN_1808f7de0(longlong param_1,int param_2)
 
 
 
-/* FUN_1808f7e40 @ 0x1808f7e40 */
+/*
+ * audio_codec_87
+ * Purpose: Process audio codec data with output.
+ * Notes: Processes codec data and writes results to param_2.
+ */
+/* audio_codec_87 @ 0x1808f7e40 */
 
-int FUN_1808f7e40(longlong param_1,int *param_2)
+int audio_codec_87(longlong param_1,int *param_2)
 
 {
   undefined8 uVar1;
@@ -10908,7 +11356,7 @@ int FUN_1808f7e40(longlong param_1,int *param_2)
      iVar2 == *(int *)(param_1 + 0x52c))) {
     *(undefined8 *)(param_1 + 0x52c) = 0;
   }
-  iVar2 = FUN_1808f8310(param_1 + 0x520);
+  iVar2 = audio_codec_47(param_1 + 0x520);
   if (iVar2 != 0) {
     FUN_1808423c0(uVar1);
     return iVar2;
@@ -10932,10 +11380,10 @@ void fmod_profile_thread_proc(longlong param_1,undefined8 param_2,undefined8 par
   iVar1 = fmod_profile_client_init(param_1 + 0x4d8,0x20000,1);
   if ((((iVar1 == 0) && (iVar1 = fmod_profile_client_init(param_1 + 0x520,0x20000,4), iVar1 == 0)) &&
       (iVar1 = fmod_os_get_thread_id(param_1 + 0x28,0), iVar1 == 0)) &&
-     ((iVar1 = FUN_1808f88c0(param_1,0,0,0xffffffff), iVar1 == 0 &&
-      (iVar1 = FUN_180841b20(param_1 + 0x30,"FMOD profiler thread (recv)",FUN_1808f8790,param_1,7,0,
+     ((iVar1 = audio_codec_49(param_1,0,0,0xffffffff), iVar1 == 0 &&
+      (iVar1 = FUN_180841b20(param_1 + 0x30,"FMOD profiler thread (recv)",audio_codec_92,param_1,7,0,
                              0,0,0), iVar1 == 0)))) {
-    FUN_180841b20(param_1 + 0x180,"FMOD profiler thread (send)",FUN_1808f8ba0,param_1,7,0,0,0,0);
+    FUN_180841b20(param_1 + 0x180,"FMOD profiler thread (send)",audio_codec_93,param_1,7,0,0,0,0);
   }
   return;
 }
@@ -10981,9 +11429,14 @@ undefined8 fmod_profile_client_init(longlong *param_1,undefined8 param_2,undefin
 
 
 
-/* FUN_1808f8070 @ 0x1808f8070 */
+/*
+ * audio_codec_88
+ * Purpose: Get audio codec string hash.
+ * Notes: Computes hash of param_2 string for codec lookup.
+ */
+/* audio_codec_88 @ 0x1808f8070 */
 
-ulonglong FUN_1808f8070(longlong param_1,char *param_2)
+ulonglong audio_codec_88(longlong param_1,char *param_2)
 
 {
   char cVar1;
@@ -11008,9 +11461,14 @@ ulonglong FUN_1808f8070(longlong param_1,char *param_2)
 
 
 
-/* FUN_1808f80c0 @ 0x1808f80c0 */
+/*
+ * audio_codec_89
+ * Purpose: Check audio codec string match.
+ * Notes: Compares param_2 string against codec registered names.
+ */
+/* audio_codec_89 @ 0x1808f80c0 */
 
-bool FUN_1808f80c0(longlong param_1,char *param_2)
+bool audio_codec_89(longlong param_1,char *param_2)
 
 {
   char cVar1;
@@ -11067,9 +11525,14 @@ LAB_1808f8139:
 
 
 
-/* FUN_1808f81c0 @ 0x1808f81c0 */
+/*
+ * audio_codec_46
+ * Purpose: Get audio codec channel count.
+ * Notes: Returns number of active channels.
+ */
+/* audio_codec_46 @ 0x1808f81c0 */
 
-int FUN_1808f81c0(longlong param_1)
+int audio_codec_46(longlong param_1)
 
 {
   char cVar1;
@@ -11109,7 +11572,7 @@ int FUN_1808f81c0(longlong param_1)
     if (iVar7 != 0) goto LAB_1808f82e2;
     iVar7 = FUN_180842bd0(*(undefined8 *)(param_1 + 0x508));
     if (iVar7 != 0) goto LAB_1808f82e2;
-    iVar7 = FUN_1808f8310(param_1 + 0x4d8);
+    iVar7 = audio_codec_47(param_1 + 0x4d8);
     if (iVar7 != 0) goto LAB_1808f82e2;
     *(undefined1 *)(param_1 + 0x538) = 1;
     iVar7 = FUN_180842bd0(*(undefined8 *)(param_1 + 0x548));
@@ -11117,7 +11580,7 @@ int FUN_1808f81c0(longlong param_1)
     if (iVar7 != 0) goto LAB_1808f82e2;
     iVar7 = FUN_180842bd0(*(undefined8 *)(param_1 + 0x550));
     if (iVar7 != 0) goto LAB_1808f82e2;
-    iVar7 = FUN_1808f8310(param_1 + 0x520);
+    iVar7 = audio_codec_47(param_1 + 0x520);
     if (iVar7 != 0) goto LAB_1808f82e2;
   }
   bVar4 = bVar6;
@@ -11132,9 +11595,14 @@ LAB_1808f82e2:
 
 
 
-/* FUN_1808f8310 @ 0x1808f8310 */
+/*
+ * audio_codec_47
+ * Purpose: Get audio codec sample rate.
+ * Notes: Returns sample rate for the codec stream.
+ */
+/* audio_codec_47 @ 0x1808f8310 */
 
-int FUN_1808f8310(longlong param_1)
+int audio_codec_47(longlong param_1)
 
 {
   undefined8 uVar1;
@@ -11161,9 +11629,14 @@ LAB_1808f835b:
 
 
 
-/* FUN_1808f8380 @ 0x1808f8380 */
+/*
+ * audio_codec_48
+ * Purpose: Get audio codec frame size.
+ * Notes: Returns frame size in samples.
+ */
+/* audio_codec_48 @ 0x1808f8380 */
 
-int FUN_1808f8380(longlong param_1)
+int audio_codec_48(longlong param_1)
 
 {
   undefined8 uVar1;
@@ -11190,9 +11663,14 @@ LAB_1808f83cf:
 
 
 
-/* FUN_1808f83f0 @ 0x1808f83f0 */
+/*
+ * audio_codec_90
+ * Purpose: Process audio codec output data.
+ * Notes: Handles output data processing with buffer management.
+ */
+/* audio_codec_90 @ 0x1808f83f0 */
 
-undefined8 FUN_1808f83f0(longlong param_1,longlong *param_2,longlong param_3)
+undefined8 audio_codec_90(longlong param_1,longlong *param_2,longlong param_3)
 
 {
   ulonglong uVar1;
@@ -11221,7 +11699,7 @@ undefined8 FUN_1808f83f0(longlong param_1,longlong *param_2,longlong param_3)
           piVar4 = piVar4 + 1) {
         iVar6 = iVar6 + 4;
       }
-      uVar3 = FUN_1808f7de0(param_1 + 0x520,iVar6);
+      uVar3 = audio_codec_45(param_1 + 0x520,iVar6);
       if ((int)uVar3 != 0) {
         return uVar3;
       }
@@ -11246,11 +11724,16 @@ undefined8 FUN_1808f83f0(longlong param_1,longlong *param_2,longlong param_3)
 
 
 
-/* FUN_1808f84d0 @ 0x1808f84d0 */
+/*
+ * audio_codec_91
+ * Purpose: Get audio codec system info.
+ * Notes: Uses __security_check_cookie. Returns system info for codec.
+ */
+/* audio_codec_91 @ 0x1808f84d0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-ulonglong FUN_1808f84d0(longlong param_1)
+ulonglong audio_codec_91(longlong param_1)
 
 {
   undefined8 uVar1;
@@ -11290,7 +11773,7 @@ LAB_1808f85d4:
         puStack_60 = (undefined8 *)0x0;
         local_68 = 0;
         local_70 = (undefined8 *)0x0;
-        uVar3 = FUN_1808f8db0(param_1 + 0x520,(int)local_48 + 3U & 0xfffffffc,1,&local_68);
+        uVar3 = audio_codec_94(param_1 + 0x520,(int)local_48 + 3U & 0xfffffffc,1,&local_68);
         puVar2 = local_58;
         uVar4 = (ulonglong)uVar3;
         if (uVar3 != 0) goto LAB_1808f8749;
@@ -11334,7 +11817,7 @@ LAB_1808f85d4:
       }
       if (*(char *)(local_70 + 1) == '\0') {
         if (*(char *)((longlong)local_70 + 9) == '\0') {
-          uVar3 = FUN_1808f88c0(param_1,*(undefined1 *)((longlong)local_70 + 0xc),
+          uVar3 = audio_codec_49(param_1,*(undefined1 *)((longlong)local_70 + 0xc),
                                 *(undefined1 *)((longlong)local_70 + 0xd),
                                 *(undefined4 *)((longlong)local_70 + 0xe));
           goto joined_r0x0001808f86c1;
@@ -11346,7 +11829,7 @@ LAB_1808f86c9:
         if (iVar6 + iVar7 != 0) {
           *(int *)(param_1 + 0x52c) = *(int *)(param_1 + 0x52c) + iVar6 + iVar7;
         }
-        uVar3 = FUN_1808f8380(param_1 + 0x520);
+        uVar3 = audio_codec_48(param_1 + 0x520);
         uVar4 = (ulonglong)uVar3;
         if (uVar3 != 0) {
           FUN_1808423c0(uVar1);
@@ -11383,16 +11866,21 @@ LAB_1808f8749:
 
 
 
-/* FUN_1808f8790 @ 0x1808f8790 */
+/*
+ * audio_codec_92
+ * Purpose: Close audio codec profile session.
+ * Notes: Calls audio_codec_33 to close profile session.
+ */
+/* audio_codec_92 @ 0x1808f8790 */
 
-void FUN_1808f8790(undefined8 param_1)
+void audio_codec_92(undefined8 param_1)
 
 {
   int iVar1;
   
-  iVar1 = FUN_1808f84d0();
+  iVar1 = audio_codec_91();
   if (iVar1 != 0) {
-    FUN_1808f81c0(param_1);
+    audio_codec_46(param_1);
     return;
   }
   return;
@@ -11408,7 +11896,7 @@ undefined8 fmod_profile_client_update(longlong param_1)
 {
   undefined8 uVar1;
   
-  uVar1 = FUN_1808f81c0();
+  uVar1 = audio_codec_46();
   if ((int)uVar1 == 0) {
     uVar1 = FUN_1808419f0(param_1 + 0x30);
     if ((int)uVar1 == 0) {
@@ -11459,9 +11947,14 @@ void fmod_profile_client_recv(undefined8 *param_1)
 
 
 
-/* FUN_1808f88c0 @ 0x1808f88c0 */
+/*
+ * audio_codec_49
+ * Purpose: Configure audio codec output format.
+ * Notes: Sets channel format, flags, and output parameters.
+ */
+/* audio_codec_49 @ 0x1808f88c0 */
 
-int FUN_1808f88c0(longlong param_1,char param_2,char param_3,undefined4 param_4)
+int audio_codec_49(longlong param_1,char param_2,char param_3,undefined4 param_4)
 
 {
   undefined8 uVar1;
@@ -11577,7 +12070,7 @@ LAB_1808f8b5e:
        iVar3 == *(int *)(param_1 + 0x4e4))) {
       *(undefined8 *)(param_1 + 0x4e4) = 0;
     }
-    FUN_1808f8310(lVar1);
+    audio_codec_47(lVar1);
     FUN_1808423c0(uVar2);
     *(int *)(param_1 + 0x568) = *(int *)(param_1 + 0x568) + iVar4;
     if (local_58 != 0) {
@@ -11601,16 +12094,21 @@ LAB_1808f8b5e:
 
 
 
-/* FUN_1808f8ba0 @ 0x1808f8ba0 */
+/*
+ * audio_codec_93
+ * Purpose: Send audio codec profile data.
+ * Notes: Calls fmod_profile_client_send to send profile data.
+ */
+/* audio_codec_93 @ 0x1808f8ba0 */
 
-void FUN_1808f8ba0(undefined8 param_1)
+void audio_codec_93(undefined8 param_1)
 
 {
   int iVar1;
   
   iVar1 = fmod_profile_client_send();
   if (iVar1 != 0) {
-    FUN_1808f81c0(param_1);
+    audio_codec_46(param_1);
     return;
   }
   return;
@@ -11717,9 +12215,14 @@ ulonglong fmod_profile_client_process(ulonglong *param_1,char param_2,ulonglong 
 
 
 
-/* FUN_1808f8db0 @ 0x1808f8db0 */
+/*
+ * audio_codec_94
+ * Purpose: Read audio codec profile data
+ * Notes: Reads profile data with character and longlong parameters
+ */
+/* audio_codec_94 @ 0x1808f8db0 */
 
-ulonglong FUN_1808f8db0(longlong *param_1,int param_2,char param_3,longlong *param_4)
+ulonglong audio_codec_94(longlong *param_1,int param_2,char param_3,longlong *param_4)
 
 {
   int iVar1;
@@ -11800,9 +12303,14 @@ ulonglong FUN_1808f8db0(longlong *param_1,int param_2,char param_3,longlong *par
 
 
 
-/* FUN_1808f8f00 @ 0x1808f8f00 */
+/*
+ * audio_codec_95
+ * Purpose: Get audio codec profile metric
+ * Notes: Returns metric value for given profile
+ */
+/* audio_codec_95 @ 0x1808f8f00 */
 
-ulonglong FUN_1808f8f00(longlong param_1,uint *param_2)
+ulonglong audio_codec_95(longlong param_1,uint *param_2)
 
 {
   undefined8 uVar1;
@@ -11827,7 +12335,7 @@ ulonglong FUN_1808f8f00(longlong param_1,uint *param_2)
   local_20 = 0;
   local_38 = 0;
   pvStack_30 = (void *)0x0;
-  uVar2 = FUN_1808f8db0(param_1 + 0x4d8,uVar3,0,&local_38);
+  uVar2 = audio_codec_94(param_1 + 0x4d8,uVar3,0,&local_38);
   uVar6 = (ulonglong)uVar2;
   if ((uVar2 == 0) && (uVar6 = uVar5, *(char *)(param_1 + 0x2d0) == '\0')) {
     uVar2 = FUN_180842e40(local_res10);
@@ -11859,7 +12367,7 @@ ulonglong FUN_1808f8f00(longlong param_1,uint *param_2)
       if (uVar3 != 0) {
         *(int *)(param_1 + 0x4e4) = *(int *)(param_1 + 0x4e4) + uVar3;
       }
-      uVar3 = FUN_1808f8380(param_1 + 0x4d8);
+      uVar3 = audio_codec_48(param_1 + 0x4d8);
       if (uVar3 == 0) {
         FUN_1808423c0(uVar1);
         if (local_38 != 0) {
@@ -11880,9 +12388,14 @@ ulonglong FUN_1808f8f00(longlong param_1,uint *param_2)
 
 
 
-/* FUN_1808f9090 @ 0x1808f9090 */
+/*
+ * audio_codec_96
+ * Purpose: Set audio codec profile parameter_180880e10
+ * Notes: Sets parameter_180880e10 with short values
+ */
+/* audio_codec_96 @ 0x1808f9090 */
 
-ulonglong FUN_1808f9090(undefined8 *param_1,int param_2)
+ulonglong audio_codec_96(undefined8 *param_1,int param_2)
 
 {
   short sVar1;
@@ -11934,57 +12447,57 @@ ulonglong FUN_1808f9090(undefined8 *param_1,int param_2)
   sVar4 = *(short *)(param_1 + 7);
   sVar5 = *(short *)(param_1 + 10);
   sVar6 = *(short *)((longlong)param_1 + 0x52);
-  uVar14 = FUN_1808f9d30(*(undefined2 *)((longlong)param_1 + 0x54));
+  uVar14 = audio_codec_97(*(undefined2 *)((longlong)param_1 + 0x54));
   uVar18 = uVar14 & 0xffffffff;
   if ((int)uVar14 < 1) {
     if (param_2 == 0) {
-      FUN_1808fa0e0(pfVar16,sVar20,pfVar22,sVar5,DAT_180e59ab0,&DAT_180e59a50,sVar3);
-      FUN_1808fa380(pfVar22,sVar5,pfVar22,sVar5,DAT_180e59aa8,&DAT_180e59a30,sVar3);
+      audio_codec_98(pfVar16,sVar20,pfVar22,sVar5,DAT_180e59ab0,&DAT_180e59a50,sVar3);
+      audio_codec_100(pfVar22,sVar5,pfVar22,sVar5,DAT_180e59aa8,&DAT_180e59a30,sVar3);
       pfVar16 = pfVar22;
       sVar20 = sVar5;
     }
-    FUN_1808fa240(pfVar16,sVar20,pfVar22,sVar5,DAT_180e59aa0,&DAT_180e59a08,sVar3);
-    FUN_1808fa240(pfVar22,sVar5,pfVar22,sVar5,DAT_180e59a98,&DAT_180e599f0,sVar3);
-    FUN_1808fa240(pfVar22,sVar5,pfVar22,sVar5,DAT_180e59a90,&DAT_180e599d8,sVar3);
-    FUN_1808fa240(pfVar22,sVar5,pfVar22,sVar5,DAT_180e59a88,&DAT_180e599c0,sVar3);
+    audio_codec_99(pfVar16,sVar20,pfVar22,sVar5,DAT_180e59aa0,&DAT_180e59a08,sVar3);
+    audio_codec_99(pfVar22,sVar5,pfVar22,sVar5,DAT_180e59a98,&DAT_180e599f0,sVar3);
+    audio_codec_99(pfVar22,sVar5,pfVar22,sVar5,DAT_180e59a90,&DAT_180e599d8,sVar3);
+    audio_codec_99(pfVar22,sVar5,pfVar22,sVar5,DAT_180e59a88,&DAT_180e599c0,sVar3);
     if (param_2 == 0) {
-      FUN_1808fa0e0(pfVar17,sVar21,pfVar23,sVar6,DAT_180e59ab0,&DAT_180e59a40,sVar3);
-      FUN_1808fa380(pfVar23,sVar6,pfVar23,sVar6,DAT_180e59aa8,&DAT_180e59a10,sVar3);
+      audio_codec_98(pfVar17,sVar21,pfVar23,sVar6,DAT_180e59ab0,&DAT_180e59a40,sVar3);
+      audio_codec_100(pfVar23,sVar6,pfVar23,sVar6,DAT_180e59aa8,&DAT_180e59a10,sVar3);
       pfVar17 = pfVar23;
       sVar21 = sVar6;
     }
-    FUN_1808fa240(pfVar17,sVar21,pfVar23,sVar6,DAT_180e59aa0,&DAT_180e599f8,sVar3);
-    FUN_1808fa240(pfVar23,sVar6,pfVar23,sVar6,DAT_180e59a98,&DAT_180e599e0,sVar3);
-    FUN_1808fa240(pfVar23,sVar6,pfVar23,sVar6,DAT_180e59a90,&DAT_180e599c8,sVar3);
-    FUN_1808fa240(pfVar23,sVar6,pfVar23,sVar6,DAT_180e59a88,&DAT_180e599b0,sVar3);
+    audio_codec_99(pfVar17,sVar21,pfVar23,sVar6,DAT_180e59aa0,&DAT_180e599f8,sVar3);
+    audio_codec_99(pfVar23,sVar6,pfVar23,sVar6,DAT_180e59a98,&DAT_180e599e0,sVar3);
+    audio_codec_99(pfVar23,sVar6,pfVar23,sVar6,DAT_180e59a90,&DAT_180e599c8,sVar3);
+    audio_codec_99(pfVar23,sVar6,pfVar23,sVar6,DAT_180e59a88,&DAT_180e599b0,sVar3);
     if (param_2 == 0) {
-      FUN_1808fa0e0(pfVar27,sVar1,pfVar27,sVar1,DAT_180e59ab0,&DAT_180e59a48,sVar3);
-      FUN_1808fa380(pfVar27,sVar1,pfVar27,sVar1,DAT_180e59aa8,&DAT_180e59a20,sVar3);
+      audio_codec_98(pfVar27,sVar1,pfVar27,sVar1,DAT_180e59ab0,&DAT_180e59a48,sVar3);
+      audio_codec_100(pfVar27,sVar1,pfVar27,sVar1,DAT_180e59aa8,&DAT_180e59a20,sVar3);
     }
-    FUN_1808fa240(pfVar27,sVar1,pfVar27,sVar1,DAT_180e59aa0,&DAT_180e59a00,sVar3);
-    FUN_1808fa240(pfVar27,sVar1,pfVar27,sVar1,DAT_180e59a98,&DAT_180e599e8,sVar3);
-    FUN_1808fa240(pfVar27,sVar1,pfVar27,sVar1,DAT_180e59a90,&DAT_180e599d0,sVar3);
-    FUN_1808fa240(pfVar27,sVar1,pfVar27,sVar1,DAT_180e59a88,&DAT_180e599b8,sVar3);
+    audio_codec_99(pfVar27,sVar1,pfVar27,sVar1,DAT_180e59aa0,&DAT_180e59a00,sVar3);
+    audio_codec_99(pfVar27,sVar1,pfVar27,sVar1,DAT_180e59a98,&DAT_180e599e8,sVar3);
+    audio_codec_99(pfVar27,sVar1,pfVar27,sVar1,DAT_180e59a90,&DAT_180e599d0,sVar3);
+    audio_codec_99(pfVar27,sVar1,pfVar27,sVar1,DAT_180e59a88,&DAT_180e599b8,sVar3);
     if (param_2 == 0) {
-      FUN_1808fa0e0(pfVar26,sVar2,pfVar26,sVar2,DAT_180e59a80,&DAT_180e599a8,sVar3);
-      FUN_1808fa0e0(pfVar26,sVar2,pfVar26,sVar2,DAT_180e59a80,&DAT_180e59998,sVar3);
-      FUN_1808fa380(pfVar26,sVar2,pfVar26,sVar2,DAT_180e59a78,&DAT_180e59980,sVar3);
-      FUN_1808fa380(pfVar26,sVar2,pfVar26,sVar2,DAT_180e59a78,&DAT_180e59960,sVar3);
+      audio_codec_98(pfVar26,sVar2,pfVar26,sVar2,DAT_180e59a80,&DAT_180e599a8,sVar3);
+      audio_codec_98(pfVar26,sVar2,pfVar26,sVar2,DAT_180e59a80,&DAT_180e59998,sVar3);
+      audio_codec_100(pfVar26,sVar2,pfVar26,sVar2,DAT_180e59a78,&DAT_180e59980,sVar3);
+      audio_codec_100(pfVar26,sVar2,pfVar26,sVar2,DAT_180e59a78,&DAT_180e59960,sVar3);
     }
-    FUN_1808fa240(pfVar26,sVar2,pfVar26,sVar2,DAT_180e59a70,&DAT_180e59948,sVar3);
-    FUN_1808fa240(pfVar26,sVar2,pfVar26,sVar2,DAT_180e59a68,&DAT_180e59938,sVar3);
-    FUN_1808fa240(pfVar26,sVar2,pfVar26,sVar2,DAT_180e59a60,&DAT_180e59928,sVar3);
-    FUN_1808fa240(pfVar26,sVar2,pfVar26,sVar2,DAT_180e59a58,&DAT_180e59918,sVar3);
+    audio_codec_99(pfVar26,sVar2,pfVar26,sVar2,DAT_180e59a70,&DAT_180e59948,sVar3);
+    audio_codec_99(pfVar26,sVar2,pfVar26,sVar2,DAT_180e59a68,&DAT_180e59938,sVar3);
+    audio_codec_99(pfVar26,sVar2,pfVar26,sVar2,DAT_180e59a60,&DAT_180e59928,sVar3);
+    audio_codec_99(pfVar26,sVar2,pfVar26,sVar2,DAT_180e59a58,&DAT_180e59918,sVar3);
     if (param_2 == 0) {
-      FUN_1808fa0e0(pfVar25,sVar4,pfVar25,sVar4,DAT_180e59a80,&DAT_180e599a0,sVar3);
-      FUN_1808fa0e0(pfVar25,sVar4,pfVar25,sVar4,DAT_180e59a80,&DAT_180e59990,sVar3);
-      FUN_1808fa380(pfVar25,sVar4,pfVar25,sVar4,DAT_180e59a78,&DAT_180e59970,sVar3);
-      FUN_1808fa380(pfVar25,sVar4,pfVar25,sVar4,DAT_180e59a78,&DAT_180e59950,sVar3);
+      audio_codec_98(pfVar25,sVar4,pfVar25,sVar4,DAT_180e59a80,&DAT_180e599a0,sVar3);
+      audio_codec_98(pfVar25,sVar4,pfVar25,sVar4,DAT_180e59a80,&DAT_180e59990,sVar3);
+      audio_codec_100(pfVar25,sVar4,pfVar25,sVar4,DAT_180e59a78,&DAT_180e59970,sVar3);
+      audio_codec_100(pfVar25,sVar4,pfVar25,sVar4,DAT_180e59a78,&DAT_180e59950,sVar3);
     }
-    FUN_1808fa240(pfVar25,sVar4,pfVar25,sVar4,DAT_180e59a70,&DAT_180e59940,sVar3);
-    FUN_1808fa240(pfVar25,sVar4,pfVar25,sVar4,DAT_180e59a68,&DAT_180e59930,sVar3);
-    FUN_1808fa240(pfVar25,sVar4,pfVar25,sVar4,DAT_180e59a60,&DAT_180e59920,sVar3);
-    FUN_1808fa240(pfVar25,sVar4,pfVar25,sVar4,DAT_180e59a58,&DAT_180e59910,sVar3);
+    audio_codec_99(pfVar25,sVar4,pfVar25,sVar4,DAT_180e59a70,&DAT_180e59940,sVar3);
+    audio_codec_99(pfVar25,sVar4,pfVar25,sVar4,DAT_180e59a68,&DAT_180e59930,sVar3);
+    audio_codec_99(pfVar25,sVar4,pfVar25,sVar4,DAT_180e59a60,&DAT_180e59920,sVar3);
+    audio_codec_99(pfVar25,sVar4,pfVar25,sVar4,DAT_180e59a58,&DAT_180e59910,sVar3);
     fVar11 = DAT_180b27698;
     fVar10 = DAT_180b26cf8;
     fVar9 = DAT_180a6201c;
@@ -12225,11 +12738,17 @@ ulonglong FUN_1808f9090(undefined8 *param_1,int param_2)
 
 
 
-/* FUN_1808f9d30 @ 0x1808f9d30 */
+/*
+ * audio_codec_97
+ * Purpose: Get audio codec format string
+ * Notes: WARNING: Globals starting with '_' overlap smaller symbols.
+ *        Returns format string based on param_1 index
+ */
+/* audio_codec_97 @ 0x1808f9d30 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined8 FUN_1808f9d30(short param_1)
+undefined8 audio_codec_97(short param_1)
 
 {
   if (DAT_180d59ed0 == 0) {
@@ -12323,10 +12842,15 @@ undefined8 FUN_1808f9d30(short param_1)
 
 
 
-/* FUN_1808fa0e0 @ 0x1808fa0e0 */
+/*
+ * audio_codec_98
+ * Purpose: Mix audio samples (7-channel, scalar gains)
+ * Notes: Multi-line signature. Mixes 7 float channels with scalar gains
+ */
+/* audio_codec_98 @ 0x1808fa0e0 */
 
 undefined8
-FUN_1808fa0e0(float *param_1,short param_2,float *param_3,short param_4,float *param_5,
+audio_codec_98(float *param_1,short param_2,float *param_3,short param_4,float *param_5,
              float *param_6,short param_7)
 
 {
@@ -12370,10 +12894,15 @@ FUN_1808fa0e0(float *param_1,short param_2,float *param_3,short param_4,float *p
 
 
 
-/* FUN_1808fa240 @ 0x1808fa240 */
+/*
+ * audio_codec_99
+ * Purpose: Mix audio samples (7-channel, variant 2)
+ * Notes: Multi-line signature. Mixes 7 float channels
+ */
+/* audio_codec_99 @ 0x1808fa240 */
 
 undefined8
-FUN_1808fa240(float *param_1,short param_2,float *param_3,short param_4,float *param_5,
+audio_codec_99(float *param_1,short param_2,float *param_3,short param_4,float *param_5,
              float *param_6,short param_7)
 
 {
@@ -12416,10 +12945,15 @@ FUN_1808fa240(float *param_1,short param_2,float *param_3,short param_4,float *p
 
 
 
-/* FUN_1808fa380 @ 0x1808fa380 */
+/*
+ * audio_codec_100
+ * Purpose: Mix audio samples (7-channel, variant 3)
+ * Notes: Multi-line signature. Mixes 7 float channels
+ */
+/* audio_codec_100 @ 0x1808fa380 */
 
 undefined8
-FUN_1808fa380(float *param_1,short param_2,float *param_3,short param_4,float *param_5,
+audio_codec_100(float *param_1,short param_2,float *param_3,short param_4,float *param_5,
              float *param_6,short param_7)
 
 {
@@ -12476,10 +13010,15 @@ FUN_1808fa380(float *param_1,short param_2,float *param_3,short param_4,float *p
 
 
 
-/* FUN_1808fa570 @ 0x1808fa570 */
+/*
+ * audio_codec_101
+ * Purpose: Mix audio samples (7-channel, with offsets)
+ * Notes: Mixes 7 float channels with longlong offsets
+ */
+/* audio_codec_101 @ 0x1808fa570 */
 
-void FUN_1808fa570(float *param_1,ulonglong param_2,longlong param_3,int param_4,ulonglong *param_5,
-                  longlong *param_6,int param_7)
+void audio_codec_101(float *param_1,ulonglong param_2,longlong param_3,int param_4,ulonglong *param_5,
+                   longlong *param_6,int param_7)
 
 {
   float fVar1;
@@ -12841,10 +13380,15 @@ void FUN_1808fa570(float *param_1,ulonglong param_2,longlong param_3,int param_4
 
 
 
-/* FUN_1808fb020 @ 0x1808fb020 */
+/*
+ * audio_codec_102
+ * Purpose: Mix audio samples (7-channel, with offsets v2)
+ * Notes: Mixes 7 float channels with longlong offsets
+ */
+/* audio_codec_102 @ 0x1808fb020 */
 
-void FUN_1808fb020(float *param_1,ulonglong param_2,longlong param_3,int param_4,ulonglong *param_5,
-                  longlong *param_6,int param_7)
+void audio_codec_102(float *param_1,ulonglong param_2,longlong param_3,int param_4,ulonglong *param_5,
+                   longlong *param_6,int param_7)
 
 {
   longlong lVar1;
@@ -13218,10 +13762,15 @@ LAB_1808fb4ef:
 
 
 
-/* FUN_1808fbcf0 @ 0x1808fbcf0 */
+/*
+ * audio_codec_103
+ * Purpose: Mix audio samples (8-channel, with uint param)
+ * Notes: Mixes 8 float channels with uint and longlong params
+ */
+/* audio_codec_103 @ 0x1808fbcf0 */
 
-void FUN_1808fbcf0(float *param_1,uint param_2,longlong param_3,int param_4,ulonglong *param_5,
-                  longlong *param_6,int param_7)
+void audio_codec_103(float *param_1,uint param_2,longlong param_3,int param_4,ulonglong *param_5,
+                   longlong *param_6,int param_7)
 
 {
   char cVar1;

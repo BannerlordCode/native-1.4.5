@@ -1,14 +1,36 @@
-/* Module 86: address range 0x180791a70 .. 0x180791a70 */
-/* 1 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
+/*
+ * Module: mod_0086
+ * Purpose: AVX2 SIMD pixel/block transform kernel using vpmaddwd_avx2
+ *          (packed multiply-add words) against constant coefficient tables
+ *          at _DAT_180a2c*. Processes 32-byte wide data blocks and writes
+ *          transformed coefficients to an output buffer.
+ *
+ * Context: Part of TaleWorlds.Native.dll reverse-engineered via Ghidra 12.1.2.
+ *          Single-function module; the AVX2 companion of the SSE variant
+ *          in mod_0084.c.
+ */
 #include "../TaleWorlds.Native.h"
 
-/* FUN_180791a70 @ 0x180791a70 */
+/*
+ * pixel_transform_simd_avx2
+ * Purpose: AVX2-accelerated pixel/block transform using vpmaddwd_avx2
+ *          multiply-add operations against constant coefficient vectors
+ *          at _DAT_180a2c*. Writes 16-byte chunks of transformed coefficients.
+ * Parameters:
+ *   param_1 -> source data buffer (32-byte aligned rows)
+ *   param_2 -> output buffer for transformed coefficients
+ *   param_3 -> row/block count
+ * Returns: void
+ * Notes: Uses _alloca_probe for large stack allocation and
+ *        __security_check_cookie for buffer protection.
+ */
+/* pixel_transform_simd_avx2 @ 0x180791a70 */
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180791a70(longlong param_1,longlong param_2,int param_3)
+void pixel_transform_simd_avx2(longlong param_1,longlong param_2,int param_3)
 
 {
   undefined1 auVar1 [32];

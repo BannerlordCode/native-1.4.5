@@ -2,9 +2,9 @@
 /* 21 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
 #include "../TaleWorlds.Native.h"
 
-/* FUN_180183430 @ 0x180183430 */
+/* hashtable_instance_clear @ 0x180183430 */
 
-void FUN_180183430(void)
+void hashtable_instance_clear(void)
 
 {
   FUN_180183d00();
@@ -26,9 +26,9 @@ void FUN_180183450(void)
 
 
 
-/* FUN_180183470 @ 0x180183470 */
+/* render_state_cache_get_or_insert @ 0x180183470 */
 
-void FUN_180183470(longlong param_1,int param_2,int *param_3)
+void render_state_cache_get_or_insert(longlong param_1,int param_2,int *param_3)
 
 {
   undefined8 uVar1;
@@ -158,7 +158,7 @@ LAB_1801835b4:
       uVar7 = *(undefined8 *)(param_3 + 8);
       uVar8 = *(undefined8 *)(param_3 + 10);
       uVar1 = *(undefined8 *)(param_3 + 0xc);
-      FUN_180183da0(param_1 + 0x50,local_60,piVar23,&local_res18,(longlong)param_2);
+      hashtable_insert_large_node(param_1 + 0x50,local_60,piVar23,&local_res18,(longlong)param_2);
       *(undefined8 *)(local_60[0] + 4) = uVar3;
       *(undefined8 *)(local_60[0] + 0xc) = uVar4;
       *(undefined8 *)(local_60[0] + 0x14) = uVar5;
@@ -222,9 +222,9 @@ LAB_180183795:
 
 
 
-/* FUN_1801837b0 @ 0x1801837b0 */
+/* hashtable_find_test_entry @ 0x1801837b0 */
 
-undefined8 FUN_1801837b0(undefined8 param_1,int param_2)
+undefined8 hashtable_find_test_entry(undefined8 param_1,int param_2)
 
 {
   longlong lVar1;
@@ -251,7 +251,7 @@ LAB_1801837f6:
         iVar7 = 0;
         if (uVar6 != 0) {
           do {
-            cVar2 = FUN_1801838a0();
+            cVar2 = float_range_predicate_test();
             if (cVar2 != '\0') {
               return 1;
             }
@@ -260,7 +260,7 @@ LAB_1801837f6:
         }
         return 0;
       }
-      uVar4 = FUN_1801838a0(lVar5,DAT_180d91d58,piVar3 + 1);
+      uVar4 = float_range_predicate_test(lVar5,DAT_180d91d58,piVar3 + 1);
       return uVar4;
     }
     if (param_2 == *piVar3) {
@@ -274,9 +274,9 @@ LAB_1801837f6:
 
 
 
-/* FUN_1801838a0 @ 0x1801838a0 */
+/* float_range_predicate_test @ 0x1801838a0 */
 
-void FUN_1801838a0(undefined8 param_1,longlong param_2,longlong param_3)
+void float_range_predicate_test(undefined8 param_1,longlong param_2,longlong param_3)
 
 {
   float *pfVar1;
@@ -376,9 +376,9 @@ LAB_180183958:
 
 
 
-/* FUN_180183a50 @ 0x180183a50 */
+/* init_descriptor_defaults @ 0x180183a50 */
 
-longlong FUN_180183a50(longlong param_1,undefined4 *param_2)
+longlong init_descriptor_defaults(longlong param_1,undefined4 *param_2)
 
 {
   *(undefined8 *)(param_1 + 0x10) = 0;
@@ -416,10 +416,10 @@ longlong FUN_180183ab0(longlong param_1,undefined4 *param_2)
 
 
 
-/* FUN_180183b10 @ 0x180183b10 */
+/* hashtable_insert_small_node @ 0x180183b10 */
 
 undefined8 *
-FUN_180183b10(longlong param_1,undefined8 *param_2,undefined8 param_3,int *param_4,ulonglong param_5
+hashtable_insert_small_node(longlong param_1,undefined8 *param_2,undefined8 param_3,int *param_4,ulonglong param_5
              )
 
 {
@@ -547,10 +547,10 @@ void FUN_180183d00(longlong param_1)
 
 
 
-/* FUN_180183da0 @ 0x180183da0 */
+/* hashtable_insert_large_node @ 0x180183da0 */
 
 undefined8 *
-FUN_180183da0(longlong param_1,undefined8 *param_2,undefined8 param_3,int *param_4,ulonglong param_5
+hashtable_insert_large_node(longlong param_1,undefined8 *param_2,undefined8 param_3,int *param_4,ulonglong param_5
              )
 
 {
@@ -719,7 +719,7 @@ options_apply_display_settings(undefined8 *param_1,undefined8 param_2,longlong *
       *(undefined4 *)((ulonglong)uVar1 + lVar2) = DAT_180aead94;
       *(undefined1 *)((undefined4 *)((ulonglong)uVar1 + lVar2) + 1) = DAT_180aead98;
       *(int *)(param_1 + 2) = iVar5 + 4;
-      uVar10 = FUN_1800ba930(DAT_180d91da8,&local_48,&local_68);
+      uVar10 = option_get_value_as_string(DAT_180d91da8,&local_48,&local_68);
       FUN_180723750(param_1,uVar10);
       local_48 = rglVarString::vftable;
       if (local_40 != (char *)0x0) {
@@ -796,7 +796,7 @@ options_apply_display_settings(undefined8 *param_1,undefined8 param_2,longlong *
     }
     else {
       iVar5 = atoi(local_40);
-      FUN_180121e30(extraout_XMM0_Da,iVar5);
+      config_apply_quality_preset(extraout_XMM0_Da,iVar5);
     }
     pcVar6 = "";
     if (local_60 != (char *)0x0) {
@@ -825,7 +825,7 @@ options_apply_display_settings(undefined8 *param_1,undefined8 param_2,longlong *
     else {
       uVar10 = 1;
     }
-    FUN_180124c90(extraout_XMM0_Da_00,uVar10);
+    config_dispatch_apply_task(extraout_XMM0_Da_00,uVar10);
     iVar5 = *(int *)(param_1 + 2);
     FUN_180722b50(param_1,iVar5 + 0x23);
     uVar4 = s_Engine_config_changed_successful_180aead30._12_4_;
@@ -961,7 +961,7 @@ options_set_screenshot_format(undefined8 *param_1,undefined8 param_2,longlong *p
     *(undefined4 *)((ulonglong)uVar1 + lVar5) = DAT_180aead94;
     *(undefined1 *)((undefined4 *)((ulonglong)uVar1 + lVar5) + 1) = DAT_180aead98;
     *(int *)(param_1 + 2) = iVar7 + 4;
-    lVar5 = FUN_1800ba930(DAT_180d95e50,&local_48,&local_68);
+    lVar5 = option_get_value_as_string(DAT_180d95e50,&local_48,&local_68);
     if (0 < *(int *)(lVar5 + 0x10)) {
       iVar7 = *(int *)(param_1 + 2) + *(int *)(lVar5 + 0x10);
       FUN_180722b50(param_1,iVar7);
@@ -1021,10 +1021,10 @@ options_set_screenshot_format(undefined8 *param_1,undefined8 param_2,longlong *p
 
 
 
-/* FUN_180184760 @ 0x180184760 */
+/* command_node_construct @ 0x180184760 */
 
 undefined8 *
-FUN_180184760(undefined8 *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+command_node_construct(undefined8 *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 uVar1;
@@ -1060,10 +1060,10 @@ FUN_180184760(undefined8 *param_1,undefined8 param_2,undefined8 param_3,undefine
 
 
 
-/* FUN_180184830 @ 0x180184830 */
+/* command_node_move_construct @ 0x180184830 */
 
 undefined8 *
-FUN_180184830(undefined8 *param_1,undefined8 param_2,undefined8 *param_3,undefined8 param_4)
+command_node_move_construct(undefined8 *param_1,undefined8 param_2,undefined8 *param_3,undefined8 param_4)
 
 {
   undefined8 *puVar1;
@@ -1111,9 +1111,9 @@ FUN_180184830(undefined8 *param_1,undefined8 param_2,undefined8 *param_3,undefin
 
 
 
-/* FUN_180184940 @ 0x180184940 */
+/* console_command_execute @ 0x180184940 */
 
-undefined8 * FUN_180184940(longlong param_1,undefined8 *param_2,undefined8 param_3)
+undefined8 * console_command_execute(longlong param_1,undefined8 *param_2,undefined8 param_3)
 
 {
   char *pcVar1;
@@ -1226,7 +1226,7 @@ undefined8 * FUN_180184940(longlong param_1,undefined8 *param_2,undefined8 param
           *(undefined4 *)(param_2 + 2) = 0x1a;
           return param_2;
         }
-        FUN_180185830(param_1,&local_a0);
+        command_build_full_name(param_1,&local_a0);
         FUN_180722d50(&local_80,param_3);
         FUN_18018d9e0(&local_60);
         local_80 = rglVarString::vftable;
@@ -1439,9 +1439,9 @@ LAB_180184bea:
 
 
 
-/* FUN_180185090 @ 0x180185090 */
+/* command_list_find_by_name @ 0x180185090 */
 
-longlong FUN_180185090(longlong param_1,longlong param_2)
+longlong command_list_find_by_name(longlong param_1,longlong param_2)
 
 {
   int iVar1;
@@ -1479,9 +1479,9 @@ LAB_1801850fa:
 
 
 
-/* FUN_180185140 @ 0x180185140 */
+/* command_list_add_unique @ 0x180185140 */
 
-void FUN_180185140(longlong param_1,longlong param_2)
+void command_list_add_unique(longlong param_1,longlong param_2)
 
 {
   byte *pbVar1;
@@ -1536,16 +1536,16 @@ LAB_1801851be:
     }
   }
   local_res10 = param_2;
-  FUN_180063870((longlong *)(param_1 + 0x28),&local_res10);
+  vector_push_back((longlong *)(param_1 + 0x28),&local_res10);
   return;
 }
 
 
 
 
-/* FUN_180185200 @ 0x180185200 */
+/* command_list_filter_by_substring @ 0x180185200 */
 
-longlong * FUN_180185200(longlong param_1,longlong *param_2,longlong param_3,undefined8 param_4)
+longlong * command_list_filter_by_substring(longlong param_1,longlong *param_2,longlong param_3,undefined8 param_4)
 
 {
   int iVar1;
@@ -1690,9 +1690,9 @@ LAB_1801853d4:
 
 
 
-/* FUN_1801854d0 @ 0x1801854d0 */
+/* command_tree_collect_qualified_names @ 0x1801854d0 */
 
-void FUN_1801854d0(longlong param_1,longlong param_2,undefined8 *param_3)
+void command_tree_collect_qualified_names(longlong param_1,longlong param_2,undefined8 *param_3)
 
 {
   uint uVar1;
@@ -1802,7 +1802,7 @@ LAB_180185698:
     FUN_180722e70();
   }
   else {
-    FUN_18005df60(param_2,&local_80);
+    var_string_vector_push_back_b(param_2,&local_80);
     local_res8 = local_68._4_4_;
     _Size = (ulonglong)local_70;
     _Dst = local_78;
@@ -1834,7 +1834,7 @@ LAB_1801856de:
         local_48 = CONCAT44(local_res8,(undefined4)local_48);
         local_50 = iVar3;
       }
-      FUN_1801854d0(uVar2,param_2,&local_60);
+      command_tree_collect_qualified_names(uVar2,param_2,&local_60);
       uVar8 = (int)uVar7 + 1;
       uVar7 = (ulonglong)uVar8;
       uVar9 = uVar9 + 8;
@@ -1862,10 +1862,10 @@ LAB_1801856de:
 
 
 
-/* FUN_180185830 @ 0x180185830 */
+/* command_build_full_name @ 0x180185830 */
 
 undefined8 *
-FUN_180185830(longlong param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
+command_build_full_name(longlong param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   longlong lVar1;
@@ -1884,7 +1884,7 @@ FUN_180185830(longlong param_1,undefined8 *param_2,undefined8 param_3,undefined8
   *(undefined4 *)(param_2 + 2) = 0;
   lVar1 = *(longlong *)(param_1 + 0x48);
   if ((lVar1 != 0) && (*(longlong *)(lVar1 + 0x48) != 0)) {
-    uVar2 = FUN_180185830(lVar1,&local_38,param_3,param_4,1,0xfffffffffffffffe);
+    uVar2 = command_build_full_name(lVar1,&local_38,param_3,param_4,1,0xfffffffffffffffe);
     FUN_180723750(param_2,uVar2);
     local_38 = rglVarString::vftable;
     if (local_30 != 0) {
@@ -1911,9 +1911,9 @@ FUN_180185830(longlong param_1,undefined8 *param_2,undefined8 param_3,undefined8
 
 
 
-/* FUN_180185950 @ 0x180185950 */
+/* command_registry_init @ 0x180185950 */
 
-void FUN_180185950(undefined ***param_1)
+void command_registry_init(undefined ***param_1)
 
 {
   undefined4 uVar1;
@@ -2030,7 +2030,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined2 *)(pcVar10 + 0x14) = s_INVISIBLE__ROOT__ITEM_180aeb198._20_2_;
   local_1b8 = 0x15;
   local_1b0._0_4_ = uVar7;
-  puVar11 = (undefined *)FUN_180184760(uVar9,&local_1c8);
+  puVar11 = (undefined *)command_node_construct(uVar9,&local_1c8);
   *ppuVar20 = puVar11;
   local_1c8 = rglVarString::vftable;
   FUN_18074b280(pcVar10);
@@ -2051,17 +2051,17 @@ void FUN_180185950(undefined ***param_1)
   pcVar10[6] = s_prefab_180aeb1fc[6];
   local_198 = 6;
   local_190._0_4_ = uVar8;
-  uVar9 = FUN_180184760(uVar9,&local_1a8);
+  uVar9 = command_node_construct(uVar9,&local_1a8);
   local_1a8 = rglVarString::vftable;
   FUN_18074b280(pcVar10);
   local_1a0 = (char *)0x0;
   local_190 = (ulonglong)local_190._4_4_ << 0x20;
   local_1a8 = rglString_base::vftable;
-  FUN_180185140(*ppuVar20,uVar9);
+  command_list_add_unique(*ppuVar20,uVar9);
   uVar9 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res8 = &local_248;
   local_238 = &LAB_180194000;
-  local_230 = FUN_180193f50;
+  local_230 = toggle_bool_global;
   local_188 = rglVarString::vftable;
   local_170 = 0;
   local_180 = (char *)0x0;
@@ -2074,13 +2074,13 @@ void FUN_180185950(undefined ***param_1)
   *(undefined2 *)(pcVar10 + 4) = s_close_180aeb1f4._4_2_;
   local_178 = 5;
   local_170._0_4_ = uVar8;
-  uVar9 = FUN_180184830(uVar9,&local_188,&local_248);
+  uVar9 = command_node_move_construct(uVar9,&local_188,&local_248);
   local_188 = rglVarString::vftable;
   FUN_18074b280(pcVar10);
   local_180 = (char *)0x0;
   local_170 = (ulonglong)local_170._4_4_ << 0x20;
   local_188 = rglString_base::vftable;
-  FUN_180185140(*ppuVar20,uVar9);
+  command_list_add_unique(*ppuVar20,uVar9);
   uVar9 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_1e8 = rglVarString::vftable;
   local_1d0 = (code *)0x0;
@@ -2095,7 +2095,7 @@ void FUN_180185950(undefined ***param_1)
   pcVar10[6] = s_config_180aeb208[6];
   local_1d8 = (undefined1 *)CONCAT44(local_1d8._4_4_,6);
   local_1d0._0_4_ = uVar8;
-  local_res8 = (undefined ***)FUN_180184760(uVar9,&local_1e8);
+  local_res8 = (undefined ***)command_node_construct(uVar9,&local_1e8);
   local_1e8 = rglVarString::vftable;
   FUN_18074b280(pcVar10);
   local_1e0 = (char *)0x0;
@@ -2105,7 +2105,7 @@ void FUN_180185950(undefined ***param_1)
   ppuStack_220 = (undefined **)0x0;
   local_218 = (undefined1 *)0x0;
   local_210 = (code *)CONCAT44(local_210._4_4_,3);
-  FUN_1800bb0f0(DAT_180d91da8,&local_228);
+  option_file_collect_entries(DAT_180d91da8,&local_228);
   ppuVar5 = local_228;
   pppuVar3 = local_res8;
   uVar19 = (longlong)ppuStack_220 - (longlong)local_228 >> 5;
@@ -2115,10 +2115,10 @@ void FUN_180185950(undefined ***param_1)
       uVar9 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
       local_res18 = (undefined8 ***)&local_248;
       local_238 = &LAB_180193f10;
-      local_230 = FUN_180193e20;
+      local_230 = take_string_from_arg;
       local_248 = (undefined **)options_apply_display_settings;
-      uVar9 = FUN_180184830(uVar9,ppuVar5 + uVar16 * 4,&local_248);
-      FUN_180185140(pppuVar3,uVar9);
+      uVar9 = command_node_move_construct(uVar9,ppuVar5 + uVar16 * 4,&local_248);
+      command_list_add_unique(pppuVar3,uVar9);
       uVar17 = (int)uVar15 + 1;
       uVar15 = (ulonglong)uVar17;
       uVar16 = (longlong)(int)uVar17;
@@ -2134,7 +2134,7 @@ void FUN_180185950(undefined ***param_1)
     FUN_18074b280(ppuVar5);
   }
   pppuVar3 = local_res8;
-  FUN_180185140(*ppuVar20,local_res8);
+  command_list_add_unique(*ppuVar20,local_res8);
   uVar9 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_1e8 = rglVarString::vftable;
   local_1d0 = (code *)0x0;
@@ -2147,7 +2147,7 @@ void FUN_180185950(undefined ***param_1)
   *puVar12 = DAT_180aeb204;
   local_1d8 = (undefined1 *)CONCAT44(local_1d8._4_4_,3);
   local_1d0._0_4_ = uVar8;
-  uVar9 = FUN_180184760(uVar9,&local_1e8);
+  uVar9 = command_node_construct(uVar9,&local_1e8);
   local_1e8 = rglVarString::vftable;
   FUN_18074b280(puVar12);
   local_1e0 = (char *)0x0;
@@ -2156,7 +2156,7 @@ void FUN_180185950(undefined ***param_1)
   uVar13 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res8 = &local_1e8;
   local_1d8 = &LAB_180193e00;
-  local_1d0 = FUN_180193d40;
+  local_1d0 = submit_render_blocking;
   local_188 = rglVarString::vftable;
   local_170 = 0;
   local_180 = (char *)0x0;
@@ -2175,17 +2175,17 @@ void FUN_180185950(undefined ***param_1)
   pcVar10[0x10] = s_intercept_enable_180aeb228[0x10];
   local_178 = 0x10;
   local_170._0_4_ = uVar7;
-  uVar13 = FUN_180184830(uVar13,&local_188,&local_1e8);
+  uVar13 = command_node_move_construct(uVar13,&local_188,&local_1e8);
   local_188 = rglVarString::vftable;
   FUN_18074b280(pcVar10);
   local_180 = (char *)0x0;
   local_170 = (ulonglong)local_170._4_4_ << 0x20;
   local_188 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
+  command_list_add_unique(uVar9,uVar13);
   uVar13 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res8 = &local_1e8;
   local_1d8 = &LAB_180193d20;
-  local_1d0 = FUN_180193c60;
+  local_1d0 = advance_state_to_2;
   local_1a8 = rglVarString::vftable;
   local_190 = 0;
   local_1a0 = (char *)0x0;
@@ -2204,18 +2204,18 @@ void FUN_180185950(undefined ***param_1)
   *(undefined2 *)(pcVar10 + 0x10) = s_intercept_disable_180aeb210._16_2_;
   local_198 = 0x11;
   local_190._0_4_ = uVar7;
-  uVar13 = FUN_180184830(uVar13,&local_1a8,&local_1e8);
+  uVar13 = command_node_move_construct(uVar13,&local_1a8,&local_1e8);
   local_1a8 = rglVarString::vftable;
   FUN_18074b280(pcVar10);
   local_1a0 = (char *)0x0;
   local_190 = (ulonglong)local_190._4_4_ << 0x20;
   local_1a8 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
-  FUN_180185140(*ppuVar20,uVar9);
+  command_list_add_unique(uVar9,uVar13);
+  command_list_add_unique(*ppuVar20,uVar9);
   uVar9 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res8 = &local_1e8;
   local_1d8 = &LAB_180193c40;
-  local_1d0 = FUN_180193be0;
+  local_1d0 = console_delegate_cmd;
   local_1c8 = rglVarString::vftable;
   local_1b0 = 0;
   local_1c0 = (char *)0x0;
@@ -2235,13 +2235,13 @@ void FUN_180185950(undefined ***param_1)
   *(undefined2 *)(pcVar10 + 0x14) = s_save_window_positions_180aeb248._20_2_;
   local_1b8 = 0x15;
   local_1b0._0_4_ = uVar7;
-  uVar9 = FUN_180184830(uVar9,&local_1c8,&local_1e8);
+  uVar9 = command_node_move_construct(uVar9,&local_1c8,&local_1e8);
   local_1c8 = rglVarString::vftable;
   FUN_18074b280(pcVar10);
   local_1c0 = (char *)0x0;
   local_1b0 = (ulonglong)local_1b0._4_4_ << 0x20;
   local_1c8 = rglString_base::vftable;
-  FUN_180185140(pppuVar3,uVar9);
+  command_list_add_unique(pppuVar3,uVar9);
   uVar9 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_128 = rglVarString::vftable;
   local_110 = (code *)0x0;
@@ -2255,7 +2255,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined2 *)(pcVar10 + 4) = s_debug_180aeb23c._4_2_;
   local_118 = (undefined1 *)CONCAT44(local_118._4_4_,5);
   local_110._0_4_ = uVar8;
-  uVar9 = FUN_180184760(uVar9,&local_128);
+  uVar9 = command_node_construct(uVar9,&local_128);
   local_128 = rglVarString::vftable;
   FUN_18074b280(pcVar10);
   local_120 = (char *)0x0;
@@ -2279,16 +2279,16 @@ void FUN_180185950(undefined ***param_1)
   pcVar10[10] = s_crash_test_180aeb280[10];
   local_158 = (undefined1 *)CONCAT44(local_158._4_4_,10);
   local_150._0_4_ = uVar8;
-  uVar13 = FUN_180184830(uVar13,&local_168,&local_128);
+  uVar13 = command_node_move_construct(uVar13,&local_168,&local_128);
   local_168 = (undefined ****)rglVarString::vftable;
   FUN_18074b280(pcVar10);
   local_160 = (char *)0x0;
   local_150 = (code *)((ulonglong)local_150._4_4_ << 0x20);
   local_168 = (undefined ****)rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
+  command_list_add_unique(uVar9,uVar13);
   uVar13 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_158 = &LAB_180193ab0;
-  local_150 = FUN_1801939a0;
+  local_150 = load_multiplayer_maps_async;
   local_168 = &local_res8;
   local_108 = rglVarString::vftable;
   local_f0 = (code *)0x0;
@@ -2311,17 +2311,17 @@ void FUN_180185950(undefined ***param_1)
   *(undefined2 *)(pcVar10 + 0x1c) = s_check_all_scenes_for_problems_180aeb260._28_2_;
   local_f8 = (undefined1 *)CONCAT44(local_f8._4_4_,0x1d);
   local_f0._0_4_ = uVar7;
-  uVar13 = FUN_180184830(uVar13,&local_108,&local_168);
+  uVar13 = command_node_move_construct(uVar13,&local_108,&local_168);
   local_108 = rglVarString::vftable;
   FUN_18074b280(pcVar10);
   local_100 = (char *)0x0;
   local_f0 = (code *)((ulonglong)local_f0._4_4_ << 0x20);
   local_108 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
+  command_list_add_unique(uVar9,uVar13);
   uVar13 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res18 = (undefined8 ***)&local_108;
   local_f8 = &LAB_180193980;
-  local_f0 = FUN_180193930;
+  local_f0 = format_crash_tags;
   local_e8 = rglVarString::vftable;
   local_d0 = (code *)0x0;
   local_e0 = (char *)0x0;
@@ -2340,17 +2340,17 @@ void FUN_180185950(undefined ***param_1)
   *(undefined2 *)(pcVar10 + 0x10) = s_watchdog_property_180aeb2a0._16_2_;
   local_d8 = (undefined1 *)CONCAT44(local_d8._4_4_,0x11);
   local_d0._0_4_ = uVar7;
-  uVar13 = FUN_180184830(uVar13,&local_e8,&local_108);
+  uVar13 = command_node_move_construct(uVar13,&local_e8,&local_108);
   local_e8 = rglVarString::vftable;
   FUN_18074b280(pcVar10);
   local_e0 = (char *)0x0;
   local_d0 = (code *)((ulonglong)local_d0._4_4_ << 0x20);
   local_e8 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
+  command_list_add_unique(uVar9,uVar13);
   uVar13 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res18 = (undefined8 ***)&local_e8;
   local_d8 = &LAB_180193910;
-  local_d0 = FUN_180193880;
+  local_d0 = invoke_global_callback;
   local_148 = (undefined ****)rglVarString::vftable;
   local_130 = (code *)0x0;
   local_140 = (char *)0x0;
@@ -2368,17 +2368,17 @@ void FUN_180185950(undefined ***param_1)
   *(undefined4 *)(pcVar10 + 0xc) = uVar2;
   local_138 = (undefined1 *)CONCAT44(local_138._4_4_,0xf);
   local_130._0_4_ = uVar7;
-  uVar13 = FUN_180184830(uVar13,&local_148,&local_e8);
+  uVar13 = command_node_move_construct(uVar13,&local_148,&local_e8);
   local_148 = (undefined ****)rglVarString::vftable;
   FUN_18074b280(pcVar10);
   local_140 = (char *)0x0;
   local_130 = (code *)((ulonglong)local_130._4_4_ << 0x20);
   local_148 = (undefined ****)rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
+  command_list_add_unique(uVar9,uVar13);
   uVar13 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res18 = &local_148;
   local_138 = &LAB_180193840;
-  local_130 = FUN_1801937e0;
+  local_130 = format_bool_string;
   local_148 = &local_res8;
   local_c8 = rglVarString::vftable;
   local_b0 = (code *)0x0;
@@ -2407,17 +2407,17 @@ void FUN_180185950(undefined ***param_1)
   pcVar10[0x26] = s_wait_for_check_all_scenes_for_pr_180aeb2d8[0x26];
   local_b8 = (undefined1 *)CONCAT44(local_b8._4_4_,0x26);
   local_b0._0_4_ = uVar7;
-  uVar13 = FUN_180184830(uVar13,&local_c8,&local_148);
+  uVar13 = command_node_move_construct(uVar13,&local_c8,&local_148);
   local_c8 = rglVarString::vftable;
   FUN_18074b280(pcVar10);
   local_c0 = (char *)0x0;
   local_b0 = (code *)((ulonglong)local_b0._4_4_ << 0x20);
   local_c8 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
+  command_list_add_unique(uVar9,uVar13);
   uVar13 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res18 = (undefined8 ***)&local_c8;
   local_b8 = &LAB_1801937c0;
-  local_b0 = FUN_180193730;
+  local_b0 = clear_input_flag;
   local_a8 = rglVarString::vftable;
   local_90 = (code *)0x0;
   local_a0 = (char *)0x0;
@@ -2442,17 +2442,17 @@ void FUN_180185950(undefined ***param_1)
   *(undefined4 *)(pcVar10 + 0x1c) = uVar2;
   local_98 = (undefined1 *)CONCAT44(local_98._4_4_,0x1f);
   local_90._0_4_ = uVar7;
-  uVar13 = FUN_180184830(uVar13,&local_a8,&local_c8);
+  uVar13 = command_node_move_construct(uVar13,&local_a8,&local_c8);
   local_a8 = rglVarString::vftable;
   FUN_18074b280(pcVar10);
   local_a0 = (char *)0x0;
   local_90 = (code *)((ulonglong)local_90._4_4_ << 0x20);
   local_a8 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
+  command_list_add_unique(uVar9,uVar13);
   uVar13 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res18 = (undefined8 ***)&local_a8;
   local_98 = &LAB_180193710;
-  local_90 = FUN_180193650;
+  local_90 = clear_varstring_list;
   local_88 = rglVarString::vftable;
   local_70 = (code *)0x0;
   local_80 = (char *)0x0;
@@ -2472,17 +2472,17 @@ void FUN_180185950(undefined ***param_1)
   *(undefined2 *)(pcVar10 + 0x14) = s_reset_ignored_asserts_180aeb328._20_2_;
   local_78 = (undefined1 *)CONCAT44(local_78._4_4_,0x15);
   local_70._0_4_ = uVar7;
-  uVar13 = FUN_180184830(uVar13,&local_88,&local_a8);
+  uVar13 = command_node_move_construct(uVar13,&local_88,&local_a8);
   local_88 = rglVarString::vftable;
   FUN_18074b280(pcVar10);
   local_80 = (char *)0x0;
   local_70 = (code *)((ulonglong)local_70._4_4_ << 0x20);
   local_88 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
+  command_list_add_unique(uVar9,uVar13);
   uVar13 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res18 = (undefined8 ***)&local_88;
   local_78 = &LAB_180193630;
-  local_70 = FUN_1801935a0;
+  local_70 = enable_render_option;
   local_68 = rglVarString::vftable;
   local_50 = (code *)0x0;
   local_60 = (char *)0x0;
@@ -2508,17 +2508,17 @@ void FUN_180185950(undefined ***param_1)
   *(undefined4 *)(pcVar10 + 0x20) = s_clear_permanent_debug_render_mes_180aeb300._32_4_;
   local_58 = (undefined1 *)CONCAT44(local_58._4_4_,0x23);
   local_50._0_4_ = uVar7;
-  uVar13 = FUN_180184830(uVar13,&local_68,&local_88);
+  uVar13 = command_node_move_construct(uVar13,&local_68,&local_88);
   local_68 = rglVarString::vftable;
   FUN_18074b280(pcVar10);
   local_60 = (char *)0x0;
   local_50 = (code *)((ulonglong)local_50._4_4_ << 0x20);
   local_68 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
+  command_list_add_unique(uVar9,uVar13);
   uVar13 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res18 = (undefined8 ***)&local_68;
   local_58 = &LAB_180193580;
-  local_50 = FUN_180193520;
+  local_50 = log_mesh_resource_count;
   local_208 = rglVarString::vftable;
   local_1f0 = (code *)0x0;
   local_200 = (char *)0x0;
@@ -2539,17 +2539,17 @@ void FUN_180185950(undefined ***param_1)
   pcVar10[0x16] = s_print_meshes_with_name_180aeb360[0x16];
   local_1f8 = (undefined1 *)CONCAT44(local_1f8._4_4_,0x16);
   local_1f0._0_4_ = uVar7;
-  uVar13 = FUN_180184830(uVar13,&local_208,&local_68);
+  uVar13 = command_node_move_construct(uVar13,&local_208,&local_68);
   local_208 = rglVarString::vftable;
   FUN_18074b280(pcVar10);
   local_200 = (char *)0x0;
   local_1f0 = (code *)((ulonglong)local_1f0._4_4_ << 0x20);
   local_208 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
+  command_list_add_unique(uVar9,uVar13);
   uVar13 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res18 = (undefined8 ***)&local_208;
   local_1f8 = &LAB_180193500;
-  local_1f0 = FUN_1801934a0;
+  local_1f0 = log_meta_mesh_resource_count;
   local_248 = rglVarString::vftable;
   local_230 = (code *)0x0;
   pacStack_240 = (char (*) [8])0x0;
@@ -2571,17 +2571,17 @@ void FUN_180185950(undefined ***param_1)
   pcVar10[0x1e] = s_print_meta_meshes_without_lods_180aeb340[0x1e];
   local_238 = (undefined1 *)CONCAT44(local_238._4_4_,0x1e);
   local_230._0_4_ = uVar7;
-  uVar13 = FUN_180184830(uVar13,&local_248,&local_208);
+  uVar13 = command_node_move_construct(uVar13,&local_248,&local_208);
   local_248 = rglVarString::vftable;
   FUN_18074b280(pcVar10);
   pacStack_240 = (char (*) [8])0x0;
   local_230 = (code *)((ulonglong)local_230._4_4_ << 0x20);
   local_248 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
+  command_list_add_unique(uVar9,uVar13);
   uVar13 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res18 = (undefined8 ***)&local_208;
   local_1f8 = &LAB_180193480;
-  local_1f0 = FUN_180193420;
+  local_1f0 = log_material_resource_count;
   local_228 = rglVarString::vftable;
   local_210 = (code *)0x0;
   ppuStack_220 = (undefined **)0x0;
@@ -2598,7 +2598,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined8 *)((longlong)ppuStack_220 + 0x10) = s_print_materials_with_name_180aeb398._16_8_;
   *(undefined2 *)((longlong)ppuStack_220 + 0x18) = s_print_materials_with_name_180aeb398._24_2_;
   local_218 = (undefined1 *)CONCAT44(local_218._4_4_,0x19);
-  uVar13 = FUN_180184830(uVar13,&local_228,&local_208);
+  uVar13 = command_node_move_construct(uVar13,&local_228,&local_208);
   local_228 = rglVarString::vftable;
   if (ppuVar5 != (undefined **)0x0) {
     FUN_18074b280(ppuVar5);
@@ -2606,11 +2606,11 @@ void FUN_180185950(undefined ***param_1)
   ppuStack_220 = (undefined **)0x0;
   local_210 = (code *)((ulonglong)local_210 & 0xffffffff00000000);
   local_228 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
+  command_list_add_unique(uVar9,uVar13);
   uVar13 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res18 = (undefined8 ***)&local_208;
   local_1f8 = &LAB_180193400;
-  local_1f0 = FUN_1801933a0;
+  local_1f0 = log_texture_resource_count;
   local_248 = rglVarString::vftable;
   local_230 = (code *)0x0;
   pacStack_240 = (char (*) [8])0x0;
@@ -2627,7 +2627,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined8 *)((longlong)pacStack_240 + 0x10) = s_print_textures_with_name_180aeb378._16_8_;
   *(char *)((longlong)pacStack_240 + 0x18) = s_print_textures_with_name_180aeb378[0x18];
   local_238 = (undefined1 *)CONCAT44(local_238._4_4_,0x18);
-  uVar13 = FUN_180184830(uVar13,&local_248,&local_208);
+  uVar13 = command_node_move_construct(uVar13,&local_248,&local_208);
   local_248 = rglVarString::vftable;
   if (pacVar4 != (char (*) [8])0x0) {
     FUN_18074b280(pacVar4);
@@ -2635,8 +2635,8 @@ void FUN_180185950(undefined ***param_1)
   pacStack_240 = (char (*) [8])0x0;
   local_230 = (code *)((ulonglong)local_230 & 0xffffffff00000000);
   local_248 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
-  FUN_180185140(*ppuVar20,uVar9);
+  command_list_add_unique(uVar9,uVar13);
+  command_list_add_unique(*ppuVar20,uVar9);
   uVar9 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_228 = rglVarString::vftable;
   local_210 = (code *)0x0;
@@ -2648,7 +2648,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined2 *)((longlong)ppuStack_220 + 4) = s_replay_180aeb3cc._4_2_;
   *(char *)((longlong)ppuStack_220 + 6) = s_replay_180aeb3cc[6];
   local_218 = (undefined1 *)CONCAT44(local_218._4_4_,6);
-  uVar9 = FUN_180184760(uVar9,&local_228);
+  uVar9 = command_node_construct(uVar9,&local_228);
   local_228 = rglVarString::vftable;
   if (ppuVar5 != (undefined **)0x0) {
     FUN_18074b280(ppuVar5);
@@ -2675,7 +2675,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined4 *)((longlong)pacStack_240 + 0xc) = uVar2;
   *(char *)((longlong)pacStack_240 + 0x10) = s_invisible_agents_180aeb3b8[0x10];
   local_238 = (undefined1 *)CONCAT44(local_238._4_4_,0x10);
-  uVar13 = FUN_180184830(uVar13,&local_248,&local_208);
+  uVar13 = command_node_move_construct(uVar13,&local_248,&local_208);
   local_248 = rglVarString::vftable;
   if (pacVar4 != (char (*) [8])0x0) {
     FUN_18074b280(pacVar4);
@@ -2683,7 +2683,7 @@ void FUN_180185950(undefined ***param_1)
   pacStack_240 = (char (*) [8])0x0;
   local_230 = (code *)((ulonglong)local_230 & 0xffffffff00000000);
   local_248 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
+  command_list_add_unique(uVar9,uVar13);
   uVar13 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res8 = &local_208;
   local_1f8 = &LAB_1801931d0;
@@ -2704,7 +2704,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined4 *)((longlong)ppuStack_220 + 0x10) = s_write_current_replay_180aeb3e8._16_4_;
   *(char *)((longlong)ppuStack_220 + 0x14) = s_write_current_replay_180aeb3e8[0x14];
   local_218 = (undefined1 *)CONCAT44(local_218._4_4_,0x14);
-  uVar13 = FUN_180184830(uVar13,&local_228,&local_208);
+  uVar13 = command_node_move_construct(uVar13,&local_228,&local_208);
   local_228 = rglVarString::vftable;
   if (ppuVar5 != (undefined **)0x0) {
     FUN_18074b280(ppuVar5);
@@ -2712,7 +2712,7 @@ void FUN_180185950(undefined ***param_1)
   ppuStack_220 = (undefined **)0x0;
   local_210 = (code *)((ulonglong)local_210 & 0xffffffff00000000);
   local_228 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
+  command_list_add_unique(uVar9,uVar13);
   uVar13 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res8 = &local_208;
   local_1f8 = &LAB_1801930d0;
@@ -2726,7 +2726,7 @@ void FUN_180185950(undefined ***param_1)
   *pacStack_240 = (char  [8])s_tick_replay_180aeb3d8._0_8_;
   *(undefined4 *)((longlong)pacStack_240 + 8) = s_tick_replay_180aeb3d8._8_4_;
   local_238 = (undefined1 *)CONCAT44(local_238._4_4_,0xb);
-  uVar13 = FUN_180184830(uVar13,&local_248,&local_208);
+  uVar13 = command_node_move_construct(uVar13,&local_248,&local_208);
   local_248 = rglVarString::vftable;
   if (pacVar4 != (char (*) [8])0x0) {
     FUN_18074b280(pacVar4);
@@ -2734,7 +2734,7 @@ void FUN_180185950(undefined ***param_1)
   pacStack_240 = (char (*) [8])0x0;
   local_230 = (code *)((ulonglong)local_230 & 0xffffffff00000000);
   local_248 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
+  command_list_add_unique(uVar9,uVar13);
   uVar13 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res8 = &local_208;
   local_1f8 = &LAB_180192ff0;
@@ -2749,7 +2749,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined2 *)((longlong)ppuStack_220 + 8) = s_seek_frame_180aeb418._8_2_;
   *(char *)((longlong)ppuStack_220 + 10) = s_seek_frame_180aeb418[10];
   local_218 = (undefined1 *)CONCAT44(local_218._4_4_,10);
-  uVar13 = FUN_180184830(uVar13,&local_228,&local_208);
+  uVar13 = command_node_move_construct(uVar13,&local_228,&local_208);
   local_228 = rglVarString::vftable;
   if (ppuVar5 != (undefined **)0x0) {
     FUN_18074b280(ppuVar5);
@@ -2757,7 +2757,7 @@ void FUN_180185950(undefined ***param_1)
   ppuStack_220 = (undefined **)0x0;
   local_210 = (code *)((ulonglong)local_210 & 0xffffffff00000000);
   local_228 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
+  command_list_add_unique(uVar9,uVar13);
   uVar13 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res8 = &local_208;
   local_1f8 = &LAB_180192df0;
@@ -2777,7 +2777,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined4 *)((longlong)pacStack_240 + 0xc) = uVar2;
   *(undefined4 *)((longlong)pacStack_240 + 0x10) = s_read_current_replay_180aeb400._16_4_;
   local_238 = (undefined1 *)CONCAT44(local_238._4_4_,0x13);
-  uVar13 = FUN_180184830(uVar13,&local_248,&local_208);
+  uVar13 = command_node_move_construct(uVar13,&local_248,&local_208);
   local_248 = rglVarString::vftable;
   if (pacVar4 != (char (*) [8])0x0) {
     FUN_18074b280(pacVar4);
@@ -2785,8 +2785,8 @@ void FUN_180185950(undefined ***param_1)
   pacStack_240 = (char (*) [8])0x0;
   local_230 = (code *)((ulonglong)local_230 & 0xffffffff00000000);
   local_248 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
-  FUN_180185140(*ppuVar20,uVar9);
+  command_list_add_unique(uVar9,uVar13);
+  command_list_add_unique(*ppuVar20,uVar9);
   uVar9 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_228 = rglVarString::vftable;
   local_210 = (code *)0x0;
@@ -2797,7 +2797,7 @@ void FUN_180185950(undefined ***param_1)
   *ppuStack_220 = (undefined *)s_resource_180aeb440._0_8_;
   *(char *)((longlong)ppuStack_220 + 8) = s_resource_180aeb440[8];
   local_218 = (undefined1 *)CONCAT44(local_218._4_4_,8);
-  uVar9 = FUN_180184760(uVar9,&local_228);
+  uVar9 = command_node_construct(uVar9,&local_228);
   local_228 = rglVarString::vftable;
   if (ppuVar5 != (undefined **)0x0) {
     FUN_18074b280(ppuVar5);
@@ -2825,7 +2825,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined4 *)((longlong)pacStack_240 + 0x10) = s_defrag_render_buffers_180aeb428._16_4_;
   *(undefined2 *)((longlong)pacStack_240 + 0x14) = s_defrag_render_buffers_180aeb428._20_2_;
   local_238 = (undefined1 *)CONCAT44(local_238._4_4_,0x15);
-  uVar13 = FUN_180184830(uVar13,&local_248,&local_208);
+  uVar13 = command_node_move_construct(uVar13,&local_248,&local_208);
   local_248 = rglVarString::vftable;
   if (pacVar4 != (char (*) [8])0x0) {
     FUN_18074b280(pacVar4);
@@ -2833,7 +2833,7 @@ void FUN_180185950(undefined ***param_1)
   pacStack_240 = (char (*) [8])0x0;
   local_230 = (code *)((ulonglong)local_230 & 0xffffffff00000000);
   local_248 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
+  command_list_add_unique(uVar9,uVar13);
   uVar13 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res8 = &local_208;
   local_1f8 = &LAB_180192ce0;
@@ -2859,7 +2859,7 @@ void FUN_180185950(undefined ***param_1)
   ;
   *(char *)((longlong)ppuStack_220 + 0x1e) = s_check_decal_usage_of_particles_180aeb480[0x1e];
   local_218 = (undefined1 *)CONCAT44(local_218._4_4_,0x1e);
-  uVar13 = FUN_180184830(uVar13,&local_228,&local_208);
+  uVar13 = command_node_move_construct(uVar13,&local_228,&local_208);
   local_228 = rglVarString::vftable;
   if (ppuVar5 != (undefined **)0x0) {
     FUN_18074b280(ppuVar5);
@@ -2867,7 +2867,7 @@ void FUN_180185950(undefined ***param_1)
   ppuStack_220 = (undefined **)0x0;
   local_210 = (code *)((ulonglong)local_210 & 0xffffffff00000000);
   local_228 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
+  command_list_add_unique(uVar9,uVar13);
   uVar14 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res8 = &local_208;
   local_1f8 = &LAB_180192c60;
@@ -2897,7 +2897,7 @@ void FUN_180185950(undefined ***param_1)
        s_set_visibility_distance_to_meshe_180aeb450._44_2_;
   *(char *)((longlong)pacStack_240 + 0x2e) = s_set_visibility_distance_to_meshe_180aeb450[0x2e];
   local_238 = (undefined1 *)CONCAT44(local_238._4_4_,0x2e);
-  uVar13 = FUN_180184830(uVar14,&local_248,&local_208);
+  uVar13 = command_node_move_construct(uVar14,&local_248,&local_208);
   local_248 = rglVarString::vftable;
   if (pacVar4 != (char (*) [8])0x0) {
     FUN_18074b280(pacVar4);
@@ -2905,7 +2905,7 @@ void FUN_180185950(undefined ***param_1)
   pacStack_240 = (char (*) [8])0x0;
   local_230 = (code *)((ulonglong)local_230 & 0xffffffff00000000);
   local_248 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
+  command_list_add_unique(uVar9,uVar13);
   uVar13 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res8 = &local_208;
   local_1f8 = &LAB_180192be0;
@@ -2926,7 +2926,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined4 *)((longlong)ppuStack_220 + 0x10) = s_add_new_water_prefab_180aeb4b8._16_4_;
   *(char *)((longlong)ppuStack_220 + 0x14) = s_add_new_water_prefab_180aeb4b8[0x14];
   local_218 = (undefined1 *)CONCAT44(local_218._4_4_,0x14);
-  uVar13 = FUN_180184830(uVar13,&local_228,&local_208);
+  uVar13 = command_node_move_construct(uVar13,&local_228,&local_208);
   local_228 = rglVarString::vftable;
   if (ppuVar5 != (undefined **)0x0) {
     FUN_18074b280(ppuVar5);
@@ -2934,7 +2934,7 @@ void FUN_180185950(undefined ***param_1)
   ppuStack_220 = (undefined **)0x0;
   local_210 = (code *)((ulonglong)local_210 & 0xffffffff00000000);
   local_228 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
+  command_list_add_unique(uVar9,uVar13);
   uVar13 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res8 = &local_208;
   local_1f8 = &LAB_180192b60;
@@ -2954,7 +2954,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined4 *)((longlong)pacStack_240 + 0xc) = uVar2;
   *(undefined2 *)((longlong)pacStack_240 + 0x10) = s_save_prefab_files_180aeb4a0._16_2_;
   local_238 = (undefined1 *)CONCAT44(local_238._4_4_,0x11);
-  uVar13 = FUN_180184830(uVar13,&local_248,&local_208);
+  uVar13 = command_node_move_construct(uVar13,&local_248,&local_208);
   local_248 = rglVarString::vftable;
   if (pacVar4 != (char (*) [8])0x0) {
     FUN_18074b280(pacVar4);
@@ -2962,7 +2962,7 @@ void FUN_180185950(undefined ***param_1)
   pacStack_240 = (char (*) [8])0x0;
   local_230 = (code *)((ulonglong)local_230 & 0xffffffff00000000);
   local_248 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
+  command_list_add_unique(uVar9,uVar13);
   uVar13 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res8 = &local_208;
   local_1f8 = &LAB_180192a00;
@@ -2991,7 +2991,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined2 *)((longlong)ppuStack_220 + 0x20) =
        s_add_default_levels_to_prefab_fil_180aeb4f8._32_2_;
   local_218 = (undefined1 *)CONCAT44(local_218._4_4_,0x21);
-  uVar13 = FUN_180184830(uVar13,&local_228,&local_208);
+  uVar13 = command_node_move_construct(uVar13,&local_228,&local_208);
   local_228 = rglVarString::vftable;
   if (ppuVar5 != (undefined **)0x0) {
     FUN_18074b280(ppuVar5);
@@ -2999,7 +2999,7 @@ void FUN_180185950(undefined ***param_1)
   ppuStack_220 = (undefined **)0x0;
   local_210 = (code *)((ulonglong)local_210 & 0xffffffff00000000);
   local_228 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
+  command_list_add_unique(uVar9,uVar13);
   uVar13 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_248 = rglVarString::vftable;
   local_230 = (code *)0x0;
@@ -3011,7 +3011,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined2 *)((longlong)pacStack_240 + 4) = s_shader_180aeb850._4_2_;
   *(char *)((longlong)pacStack_240 + 6) = s_shader_180aeb850[6];
   local_238 = (undefined1 *)CONCAT44(local_238._4_4_,6);
-  uVar13 = FUN_180184760(uVar13,&local_248);
+  uVar13 = command_node_construct(uVar13,&local_248);
   local_248 = rglVarString::vftable;
   if (pacVar4 != (char (*) [8])0x0) {
     FUN_18074b280(pacVar4);
@@ -3049,7 +3049,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined2 *)((longlong)ppuStack_220 + 0x24) =
        s_invalidate_temp_shader_cache_of__180aeb4d0._36_2_;
   local_218 = (undefined1 *)CONCAT44(local_218._4_4_,0x25);
-  uVar14 = FUN_180184830(uVar14,&local_228,&local_208);
+  uVar14 = command_node_move_construct(uVar14,&local_228,&local_208);
   local_228 = rglVarString::vftable;
   if (ppuVar5 != (undefined **)0x0) {
     FUN_18074b280(ppuVar5);
@@ -3057,7 +3057,7 @@ void FUN_180185950(undefined ***param_1)
   ppuStack_220 = (undefined **)0x0;
   local_210 = (code *)((ulonglong)local_210 & 0xffffffff00000000);
   local_228 = rglString_base::vftable;
-  FUN_180185140(uVar13,uVar14);
+  command_list_add_unique(uVar13,uVar14);
   uVar14 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res8 = &local_208;
   local_1f8 = &LAB_180192910;
@@ -3077,7 +3077,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined4 *)((longlong)pacStack_240 + 0xc) = uVar2;
   *(undefined8 *)((longlong)pacStack_240 + 0x10) = s_recompile_single_shader_180aeb538._16_8_;
   local_238 = (undefined1 *)CONCAT44(local_238._4_4_,0x17);
-  uVar14 = FUN_180184830(uVar14,&local_248,&local_208);
+  uVar14 = command_node_move_construct(uVar14,&local_248,&local_208);
   local_248 = rglVarString::vftable;
   if (pacVar4 != (char (*) [8])0x0) {
     FUN_18074b280(pacVar4);
@@ -3085,7 +3085,7 @@ void FUN_180185950(undefined ***param_1)
   pacStack_240 = (char (*) [8])0x0;
   local_230 = (code *)((ulonglong)local_230 & 0xffffffff00000000);
   local_248 = rglString_base::vftable;
-  FUN_180185140(uVar13,uVar14);
+  command_list_add_unique(uVar13,uVar14);
   uVar14 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res8 = &local_208;
   local_1f8 = &LAB_180192760;
@@ -3105,7 +3105,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined4 *)((longlong)ppuStack_220 + 0xc) = uVar2;
   *(char *)((longlong)ppuStack_220 + 0x10) = s_generate_shaders_180aeb520[0x10];
   local_218 = (undefined1 *)CONCAT44(local_218._4_4_,0x10);
-  uVar14 = FUN_180184830(uVar14,&local_228,&local_208);
+  uVar14 = command_node_move_construct(uVar14,&local_228,&local_208);
   local_228 = rglVarString::vftable;
   if (ppuVar5 != (undefined **)0x0) {
     FUN_18074b280(ppuVar5);
@@ -3113,7 +3113,7 @@ void FUN_180185950(undefined ***param_1)
   ppuStack_220 = (undefined **)0x0;
   local_210 = (code *)((ulonglong)local_210 & 0xffffffff00000000);
   local_228 = rglString_base::vftable;
-  FUN_180185140(uVar13,uVar14);
+  command_list_add_unique(uVar13,uVar14);
   uVar14 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res8 = &local_208;
   local_1f8 = &LAB_1801926f0;
@@ -3133,7 +3133,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined4 *)((longlong)pacStack_240 + 0xc) = uVar2;
   *(undefined8 *)((longlong)pacStack_240 + 0x10) = s_save_shader_identifiers_180aeb570._16_8_;
   local_238 = (undefined1 *)CONCAT44(local_238._4_4_,0x17);
-  uVar14 = FUN_180184830(uVar14,&local_248,&local_208);
+  uVar14 = command_node_move_construct(uVar14,&local_248,&local_208);
   local_248 = rglVarString::vftable;
   if (pacVar4 != (char (*) [8])0x0) {
     FUN_18074b280(pacVar4);
@@ -3141,7 +3141,7 @@ void FUN_180185950(undefined ***param_1)
   pacStack_240 = (char (*) [8])0x0;
   local_230 = (code *)((ulonglong)local_230 & 0xffffffff00000000);
   local_248 = rglString_base::vftable;
-  FUN_180185140(uVar13,uVar14);
+  command_list_add_unique(uVar13,uVar14);
   uVar14 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res8 = &local_208;
   local_1f8 = &LAB_180192670;
@@ -3162,7 +3162,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined8 *)((longlong)ppuStack_220 + 0x10) = s_save_shader_combinations_180aeb550._16_8_;
   *(char *)((longlong)ppuStack_220 + 0x18) = s_save_shader_combinations_180aeb550[0x18];
   local_218 = (undefined1 *)CONCAT44(local_218._4_4_,0x18);
-  uVar14 = FUN_180184830(uVar14,&local_228,&local_208);
+  uVar14 = command_node_move_construct(uVar14,&local_228,&local_208);
   local_228 = rglVarString::vftable;
   if (ppuVar5 != (undefined **)0x0) {
     FUN_18074b280(ppuVar5);
@@ -3170,7 +3170,7 @@ void FUN_180185950(undefined ***param_1)
   ppuStack_220 = (undefined **)0x0;
   local_210 = (code *)((ulonglong)local_210 & 0xffffffff00000000);
   local_228 = rglString_base::vftable;
-  FUN_180185140(uVar13,uVar14);
+  command_list_add_unique(uVar13,uVar14);
   uVar14 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res8 = &local_208;
   local_1f8 = &LAB_1801925f0;
@@ -3191,7 +3191,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined2 *)((longlong)pacStack_240 + 0x10) = s_clear_shader_cache_180aeb5a8._16_2_;
   *(char *)((longlong)pacStack_240 + 0x12) = s_clear_shader_cache_180aeb5a8[0x12];
   local_238 = (undefined1 *)CONCAT44(local_238._4_4_,0x12);
-  uVar14 = FUN_180184830(uVar14,&local_248,&local_208);
+  uVar14 = command_node_move_construct(uVar14,&local_248,&local_208);
   local_248 = rglVarString::vftable;
   if (pacVar4 != (char (*) [8])0x0) {
     FUN_18074b280(pacVar4);
@@ -3199,7 +3199,7 @@ void FUN_180185950(undefined ***param_1)
   pacStack_240 = (char (*) [8])0x0;
   local_230 = (code *)((ulonglong)local_230 & 0xffffffff00000000);
   local_248 = rglString_base::vftable;
-  FUN_180185140(uVar13,uVar14);
+  command_list_add_unique(uVar13,uVar14);
   uVar14 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res8 = &local_208;
   local_1f8 = &LAB_180192510;
@@ -3220,7 +3220,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined8 *)((longlong)ppuStack_220 + 0x10) = s_compile_shader_combinations_180aeb588._16_8_;
   *(undefined4 *)((longlong)ppuStack_220 + 0x18) = s_compile_shader_combinations_180aeb588._24_4_;
   local_218 = (undefined1 *)CONCAT44(local_218._4_4_,0x1b);
-  uVar14 = FUN_180184830(uVar14,&local_228,&local_208);
+  uVar14 = command_node_move_construct(uVar14,&local_228,&local_208);
   local_228 = rglVarString::vftable;
   if (ppuVar5 != (undefined **)0x0) {
     FUN_18074b280(ppuVar5);
@@ -3228,9 +3228,9 @@ void FUN_180185950(undefined ***param_1)
   ppuStack_220 = (undefined **)0x0;
   local_210 = (code *)((ulonglong)local_210 & 0xffffffff00000000);
   local_228 = rglString_base::vftable;
-  FUN_180185140(uVar13,uVar14);
-  FUN_180185140(uVar9,uVar13);
-  FUN_180185140(*ppuVar20,uVar9);
+  command_list_add_unique(uVar13,uVar14);
+  command_list_add_unique(uVar9,uVar13);
+  command_list_add_unique(*ppuVar20,uVar9);
   uVar9 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_248 = rglVarString::vftable;
   local_230 = (code *)0x0;
@@ -3240,7 +3240,7 @@ void FUN_180185950(undefined ***param_1)
   pacVar4 = pacStack_240;
   *pacStack_240 = s_granite_180aeb840;
   local_238 = (undefined1 *)CONCAT44(local_238._4_4_,7);
-  uVar9 = FUN_180184760(uVar9,&local_248);
+  uVar9 = command_node_construct(uVar9,&local_248);
   local_248 = rglVarString::vftable;
   if (pacVar4 != (char (*) [8])0x0) {
     FUN_18074b280(pacVar4);
@@ -3261,7 +3261,7 @@ void FUN_180185950(undefined ***param_1)
   *ppuStack_220 = (undefined *)s_clear_cache_180aeb5d0._0_8_;
   *(undefined4 *)((longlong)ppuStack_220 + 8) = s_clear_cache_180aeb5d0._8_4_;
   local_218 = (undefined1 *)CONCAT44(local_218._4_4_,0xb);
-  uVar13 = FUN_180184830(uVar13,&local_228,&local_208);
+  uVar13 = command_node_move_construct(uVar13,&local_228,&local_208);
   local_228 = rglVarString::vftable;
   if (ppuVar5 != (undefined **)0x0) {
     FUN_18074b280(ppuVar5);
@@ -3269,7 +3269,7 @@ void FUN_180185950(undefined ***param_1)
   ppuStack_220 = (undefined **)0x0;
   local_210 = (code *)((ulonglong)local_210 & 0xffffffff00000000);
   local_228 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
+  command_list_add_unique(uVar9,uVar13);
   uVar13 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res8 = &local_208;
   local_1f8 = &LAB_1801922d0;
@@ -3288,7 +3288,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined4 *)((longlong)pacStack_240 + 8) = uVar1;
   *(undefined4 *)((longlong)pacStack_240 + 0xc) = uVar2;
   local_238 = (undefined1 *)CONCAT44(local_238._4_4_,0xf);
-  uVar13 = FUN_180184830(uVar13,&local_248,&local_208);
+  uVar13 = command_node_move_construct(uVar13,&local_248,&local_208);
   local_248 = rglVarString::vftable;
   if (pacVar4 != (char (*) [8])0x0) {
     FUN_18074b280(pacVar4);
@@ -3296,7 +3296,7 @@ void FUN_180185950(undefined ***param_1)
   pacStack_240 = (char (*) [8])0x0;
   local_230 = (code *)((ulonglong)local_230 & 0xffffffff00000000);
   local_248 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
+  command_list_add_unique(uVar9,uVar13);
   uVar13 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res8 = &local_208;
   local_1f8 = &LAB_1801921e0;
@@ -3310,7 +3310,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined4 *)ppuStack_220 = s_pause_180aeb5fc._0_4_;
   *(undefined2 *)((longlong)ppuStack_220 + 4) = s_pause_180aeb5fc._4_2_;
   local_218 = (undefined1 *)CONCAT44(local_218._4_4_,5);
-  uVar13 = FUN_180184830(uVar13,&local_228,&local_208);
+  uVar13 = command_node_move_construct(uVar13,&local_228,&local_208);
   local_228 = rglVarString::vftable;
   if (ppuVar5 != (undefined **)0x0) {
     FUN_18074b280(ppuVar5);
@@ -3318,8 +3318,8 @@ void FUN_180185950(undefined ***param_1)
   ppuStack_220 = (undefined **)0x0;
   local_210 = (code *)((ulonglong)local_210 & 0xffffffff00000000);
   local_228 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
-  FUN_180185140(*ppuVar20,uVar9);
+  command_list_add_unique(uVar9,uVar13);
+  command_list_add_unique(*ppuVar20,uVar9);
   uVar9 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_248 = rglVarString::vftable;
   local_230 = (code *)0x0;
@@ -3331,7 +3331,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined2 *)((longlong)pacStack_240 + 4) = s_memory_180aeb848._4_2_;
   *(char *)((longlong)pacStack_240 + 6) = s_memory_180aeb848[6];
   local_238 = (undefined1 *)CONCAT44(local_238._4_4_,6);
-  uVar9 = FUN_180184760(uVar9,&local_248);
+  uVar9 = command_node_construct(uVar9,&local_248);
   local_248 = rglVarString::vftable;
   if (pacVar4 != (char (*) [8])0x0) {
     FUN_18074b280(pacVar4);
@@ -3359,7 +3359,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined8 *)((longlong)ppuStack_220 + 0x10) = s_check_two_full_screen_views_180aeb5e0._16_8_;
   *(undefined4 *)((longlong)ppuStack_220 + 0x18) = s_check_two_full_screen_views_180aeb5e0._24_4_;
   local_218 = (undefined1 *)CONCAT44(local_218._4_4_,0x1b);
-  uVar13 = FUN_180184830(uVar13,&local_228,&local_208);
+  uVar13 = command_node_move_construct(uVar13,&local_228,&local_208);
   local_228 = rglVarString::vftable;
   if (ppuVar5 != (undefined **)0x0) {
     FUN_18074b280(ppuVar5);
@@ -3367,7 +3367,7 @@ void FUN_180185950(undefined ***param_1)
   ppuStack_220 = (undefined **)0x0;
   local_210 = (code *)((ulonglong)local_210 & 0xffffffff00000000);
   local_228 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
+  command_list_add_unique(uVar9,uVar13);
   uVar13 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res8 = &local_208;
   local_1f8 = &LAB_180191f80;
@@ -3381,7 +3381,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined4 *)pacStack_240 = s_stats_180aeb61c._0_4_;
   *(undefined2 *)((longlong)pacStack_240 + 4) = s_stats_180aeb61c._4_2_;
   local_238 = (undefined1 *)CONCAT44(local_238._4_4_,5);
-  uVar13 = FUN_180184830(uVar13,&local_248,&local_208);
+  uVar13 = command_node_move_construct(uVar13,&local_248,&local_208);
   local_248 = rglVarString::vftable;
   if (pacVar4 != (char (*) [8])0x0) {
     FUN_18074b280(pacVar4);
@@ -3389,7 +3389,7 @@ void FUN_180185950(undefined ***param_1)
   pacStack_240 = (char (*) [8])0x0;
   local_230 = (code *)((ulonglong)local_230 & 0xffffffff00000000);
   local_248 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
+  command_list_add_unique(uVar9,uVar13);
   uVar13 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res8 = &local_208;
   local_1f8 = &LAB_180191e60;
@@ -3409,7 +3409,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined4 *)((longlong)ppuStack_220 + 0xc) = uVar2;
   *(undefined4 *)((longlong)ppuStack_220 + 0x10) = s_print_fragmentation_180aeb608._16_4_;
   local_218 = (undefined1 *)CONCAT44(local_218._4_4_,0x13);
-  uVar13 = FUN_180184830(uVar13,&local_228,&local_208);
+  uVar13 = command_node_move_construct(uVar13,&local_228,&local_208);
   local_228 = rglVarString::vftable;
   if (ppuVar5 != (undefined **)0x0) {
     FUN_18074b280(ppuVar5);
@@ -3417,7 +3417,7 @@ void FUN_180185950(undefined ***param_1)
   ppuStack_220 = (undefined **)0x0;
   local_210 = (code *)((ulonglong)local_210 & 0xffffffff00000000);
   local_228 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
+  command_list_add_unique(uVar9,uVar13);
   uVar13 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res8 = &local_208;
   local_1f8 = &LAB_180191de0;
@@ -3438,7 +3438,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined8 *)((longlong)pacStack_240 + 0x10) = s_gpu_allocator_print_stats_180aeb628._16_8_;
   *(undefined2 *)((longlong)pacStack_240 + 0x18) = s_gpu_allocator_print_stats_180aeb628._24_2_;
   local_238 = (undefined1 *)CONCAT44(local_238._4_4_,0x19);
-  uVar13 = FUN_180184830(uVar13,&local_248,&local_208);
+  uVar13 = command_node_move_construct(uVar13,&local_248,&local_208);
   local_248 = rglVarString::vftable;
   if (pacVar4 != (char (*) [8])0x0) {
     FUN_18074b280(pacVar4);
@@ -3446,8 +3446,8 @@ void FUN_180185950(undefined ***param_1)
   pacStack_240 = (char (*) [8])0x0;
   local_230 = (code *)((ulonglong)local_230 & 0xffffffff00000000);
   local_248 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
-  FUN_180185140(*ppuVar20,uVar9);
+  command_list_add_unique(uVar9,uVar13);
+  command_list_add_unique(*ppuVar20,uVar9);
   uVar9 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_228 = rglVarString::vftable;
   local_210 = (code *)0x0;
@@ -3457,7 +3457,7 @@ void FUN_180185950(undefined ***param_1)
   ppuVar5 = ppuStack_220;
   *(undefined4 *)ppuStack_220 = DAT_180aeb624;
   local_218 = (undefined1 *)CONCAT44(local_218._4_4_,3);
-  uVar9 = FUN_180184760(uVar9,&local_228);
+  uVar9 = command_node_construct(uVar9,&local_228);
   local_228 = rglVarString::vftable;
   if (ppuVar5 != (undefined **)0x0) {
     FUN_18074b280(ppuVar5);
@@ -3478,7 +3478,7 @@ void FUN_180185950(undefined ***param_1)
   *pacStack_240 = (char  [8])s_set_quality_180aeb650._0_8_;
   *(undefined4 *)((longlong)pacStack_240 + 8) = s_set_quality_180aeb650._8_4_;
   local_238 = (undefined1 *)CONCAT44(local_238._4_4_,0xb);
-  uVar13 = FUN_180184830(uVar13,&local_248,&local_208);
+  uVar13 = command_node_move_construct(uVar13,&local_248,&local_208);
   local_248 = rglVarString::vftable;
   if (pacVar4 != (char (*) [8])0x0) {
     FUN_18074b280(pacVar4);
@@ -3486,8 +3486,8 @@ void FUN_180185950(undefined ***param_1)
   pacStack_240 = (char (*) [8])0x0;
   local_230 = (code *)((ulonglong)local_230 & 0xffffffff00000000);
   local_248 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
-  FUN_180185140(*ppuVar20,uVar9);
+  command_list_add_unique(uVar9,uVar13);
+  command_list_add_unique(*ppuVar20,uVar9);
   uVar9 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_228 = rglVarString::vftable;
   local_210 = (code *)0x0;
@@ -3498,7 +3498,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined4 *)ppuStack_220 = s_cloth_180aeb644._0_4_;
   *(undefined2 *)((longlong)ppuStack_220 + 4) = s_cloth_180aeb644._4_2_;
   local_218 = (undefined1 *)CONCAT44(local_218._4_4_,5);
-  uVar9 = FUN_180184760(uVar9,&local_228);
+  uVar9 = command_node_construct(uVar9,&local_228);
   local_228 = rglVarString::vftable;
   if (ppuVar5 != (undefined **)0x0) {
     FUN_18074b280(ppuVar5);
@@ -3520,7 +3520,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined4 *)((longlong)pacStack_240 + 8) = s_reset_meshes_180aeb680._8_4_;
   *(char *)((longlong)pacStack_240 + 0xc) = s_reset_meshes_180aeb680[0xc];
   local_238 = (undefined1 *)CONCAT44(local_238._4_4_,0xc);
-  uVar13 = FUN_180184830(uVar13,&local_248,&local_208);
+  uVar13 = command_node_move_construct(uVar13,&local_248,&local_208);
   local_248 = rglVarString::vftable;
   if (pacVar4 != (char (*) [8])0x0) {
     FUN_18074b280(pacVar4);
@@ -3528,8 +3528,8 @@ void FUN_180185950(undefined ***param_1)
   pacStack_240 = (char (*) [8])0x0;
   local_230 = (code *)((ulonglong)local_230 & 0xffffffff00000000);
   local_248 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
-  FUN_180185140(*ppuVar20,uVar9);
+  command_list_add_unique(uVar9,uVar13);
+  command_list_add_unique(*ppuVar20,uVar9);
   uVar9 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_228 = rglVarString::vftable;
   local_210 = (code *)0x0;
@@ -3540,7 +3540,7 @@ void FUN_180185950(undefined ***param_1)
   *ppuStack_220 = (undefined *)s_profiler_180aeb830._0_8_;
   *(char *)((longlong)ppuStack_220 + 8) = s_profiler_180aeb830[8];
   local_218 = (undefined1 *)CONCAT44(local_218._4_4_,8);
-  uVar9 = FUN_180184760(uVar9,&local_228);
+  uVar9 = command_node_construct(uVar9,&local_228);
   local_228 = rglVarString::vftable;
   if (ppuVar5 != (undefined **)0x0) {
     FUN_18074b280(ppuVar5);
@@ -3568,7 +3568,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined8 *)((longlong)pacStack_240 + 0x10) = s_generate_performance_report_180aeb660._16_8_;
   *(undefined4 *)((longlong)pacStack_240 + 0x18) = s_generate_performance_report_180aeb660._24_4_;
   local_238 = (undefined1 *)CONCAT44(local_238._4_4_,0x1b);
-  uVar13 = FUN_180184830(uVar13,&local_248,&local_208);
+  uVar13 = command_node_move_construct(uVar13,&local_248,&local_208);
   local_248 = rglVarString::vftable;
   if (pacVar4 != (char (*) [8])0x0) {
     FUN_18074b280(pacVar4);
@@ -3576,7 +3576,7 @@ void FUN_180185950(undefined ***param_1)
   pacStack_240 = (char (*) [8])0x0;
   local_230 = (code *)((ulonglong)local_230 & 0xffffffff00000000);
   local_248 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
+  command_list_add_unique(uVar9,uVar13);
   uVar13 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res8 = &local_208;
   local_1f8 = &LAB_180191a90;
@@ -3597,7 +3597,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined4 *)((longlong)ppuStack_220 + 0x10) = s_start_task_profilinf_180aeb698._16_4_;
   *(char *)((longlong)ppuStack_220 + 0x14) = s_start_task_profilinf_180aeb698[0x14];
   local_218 = (undefined1 *)CONCAT44(local_218._4_4_,0x14);
-  uVar13 = FUN_180184830(uVar13,&local_228,&local_208);
+  uVar13 = command_node_move_construct(uVar13,&local_228,&local_208);
   local_228 = rglVarString::vftable;
   if (ppuVar5 != (undefined **)0x0) {
     FUN_18074b280(ppuVar5);
@@ -3605,8 +3605,8 @@ void FUN_180185950(undefined ***param_1)
   ppuStack_220 = (undefined **)0x0;
   local_210 = (code *)((ulonglong)local_210 & 0xffffffff00000000);
   local_228 = rglString_base::vftable;
-  FUN_180185140(uVar9,uVar13);
-  FUN_180185140(*ppuVar20,uVar9);
+  command_list_add_unique(uVar9,uVar13);
+  command_list_add_unique(*ppuVar20,uVar9);
   uVar9 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_res8 = &local_208;
   local_1f8 = &LAB_180191930;
@@ -3621,7 +3621,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined4 *)pacStack_240 = DAT_180aeb690;
   *(undefined1 *)((longlong)pacStack_240 + 4) = DAT_180aeb694;
   local_238 = (undefined1 *)CONCAT44(local_238._4_4_,4);
-  uVar9 = FUN_180184830(uVar9,&local_248,&local_208);
+  uVar9 = command_node_move_construct(uVar9,&local_248,&local_208);
   local_248 = rglVarString::vftable;
   if (pacVar4 != (char (*) [8])0x0) {
     FUN_18074b280(pacVar4);
@@ -3629,7 +3629,7 @@ void FUN_180185950(undefined ***param_1)
   pacStack_240 = (char (*) [8])0x0;
   local_230 = (code *)((ulonglong)local_230 & 0xffffffff00000000);
   local_248 = rglString_base::vftable;
-  FUN_180185140(*ppuVar20,uVar9);
+  command_list_add_unique(*ppuVar20,uVar9);
   uVar9 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
   local_228 = rglVarString::vftable;
   local_210 = (code *)0x0;
@@ -3648,7 +3648,7 @@ void FUN_180185950(undefined ***param_1)
   *(undefined2 *)((longlong)ppuStack_220 + 0x14) = s_rgl_module_ini_options_180aeb6d8._20_2_;
   *(char *)((longlong)ppuStack_220 + 0x16) = s_rgl_module_ini_options_180aeb6d8[0x16];
   local_218 = (undefined1 *)CONCAT44(local_218._4_4_,0x16);
-  uVar9 = FUN_180184760(uVar9,&local_228);
+  uVar9 = command_node_construct(uVar9,&local_228);
   local_228 = rglVarString::vftable;
   if (ppuVar5 != (undefined **)0x0) {
     FUN_18074b280(ppuVar5);
@@ -3660,17 +3660,17 @@ void FUN_180185950(undefined ***param_1)
   pacStack_240 = (char (*) [8])0x0;
   local_238 = (undefined1 *)0x0;
   local_230 = (code *)CONCAT44(local_230._4_4_,3);
-  FUN_1800bb0f0(DAT_180d95e50,&local_248);
+  option_file_collect_entries(DAT_180d95e50,&local_248);
   uVar15 = uVar16;
   if ((longlong)pacStack_240 - (longlong)local_248 >> 5 != 0) {
     do {
       uVar13 = crash_write_dump(DAT_180d9d9a8,0x88,8,3);
       local_res8 = &local_228;
       local_218 = &LAB_180193f10;
-      local_210 = FUN_180193e20;
+      local_210 = take_string_from_arg;
       local_228 = (undefined **)options_set_screenshot_format;
-      uVar13 = FUN_180184830(uVar13,local_248 + uVar15 * 4,&local_228);
-      FUN_180185140(uVar9,uVar13);
+      uVar13 = command_node_move_construct(uVar13,local_248 + uVar15 * 4,&local_228);
+      command_list_add_unique(uVar9,uVar13);
       uVar17 = (int)uVar16 + 1;
       uVar16 = (ulonglong)uVar17;
       uVar15 = (longlong)(int)uVar17;
@@ -3678,8 +3678,8 @@ void FUN_180185950(undefined ***param_1)
     } while ((ulonglong)(longlong)(int)uVar17 <
              (ulonglong)((longlong)pacStack_240 - (longlong)local_248 >> 5));
   }
-  FUN_180062070(&local_248);
-  FUN_180185140(*ppuVar20,uVar9);
+  array_delete_all_and_free(&local_248);
+  command_list_add_unique(*ppuVar20,uVar9);
   return;
 }
 

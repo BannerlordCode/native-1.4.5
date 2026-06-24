@@ -534,7 +534,7 @@ LAB_180207aeb:
                 FUN_180722e70(pppppuVar27);
               }
               else {
-                FUN_18005df60(ppppppuVar12,&local_1c8);
+                var_string_vector_push_back_b(ppppppuVar12,&local_1c8);
               }
               local_1c8 = (undefined *******)rglVarString::vftable;
               if (local_1c0 != (undefined *******)0x0) {
@@ -548,7 +548,7 @@ LAB_180207aeb:
             lVar26 = lVar26 + -1;
           } while (lVar26 != 0);
         }
-        FUN_180062070(&local_d8);
+        array_delete_all_and_free(&local_d8);
         local_198 = (undefined8 ****)rglVarString::vftable;
         if (local_190 != (undefined1 *)0x0) {
           FUN_18074b280();
@@ -596,7 +596,7 @@ LAB_180207be2:
         pppppppuVar15 = (undefined8 *******)*puVar14;
       }
       if (pppppppuVar15 + 5 != pppppppuVar23) {
-        FUN_18008b9a0(pppppppuVar15 + 5,*pppppppuVar23,pppppppuVar23[1]);
+        vector_assign_range_32byte(pppppppuVar15 + 5,*pppppppuVar23,pppppppuVar23[1]);
       }
       pppppppuVar15 = &local_178;
       if ((undefined8 *******)local_168 != (undefined8 *******)0x0) {
@@ -618,7 +618,7 @@ LAB_180207be2:
       ppppppuVar12 = pppppppuVar15[5];
       local_80 = ppppppuVar12;
       if (ppppppuVar12 != (undefined8 ******)0x0) {
-        FUN_180062070(ppppppuVar12);
+        array_delete_all_and_free(ppppppuVar12);
         FUN_18074b280(ppppppuVar12);
       }
       pppppppuVar15 = &local_178;
@@ -645,7 +645,7 @@ LAB_180207be2:
     } while (pppppppuVar16 != &local_178);
   }
   while (pppppppuVar1 != (undefined8 *******)0x0) {
-    FUN_18004d9e0(&local_178,*pppppppuVar1);
+    physx_callback_node_destroy_recursive(&local_178,*pppppppuVar1);
     pppppppuVar16 = (undefined8 *******)pppppppuVar1[1];
     FUN_18074b280(pppppppuVar1);
     pppppppuVar1 = pppppppuVar16;
@@ -686,28 +686,28 @@ LAB_180207be2:
   }
   lVar26 = local_90;
   uVar17 = FUN_18021f950(uVar17,&local_1c8,uVar18,param_2,param_3);
-  FUN_18005b0a0(lVar26 + 0x40,uVar17);
+  smart_ptr_assign_addref(lVar26 + 0x40,uVar17);
   uVar17 = DAT_180d8dce8;
   local_res18 = (undefined *******)&local_res10;
   local_res10 = *(undefined8 *******)(lVar26 + 0x40);
   if (local_res10 != (undefined8 ******)0x0) {
     (*(code *)(*local_res10)[5])();
   }
-  FUN_180062df0(uVar17,&local_res10);
+  thread_pool_submit_task(uVar17,&local_res10);
   pppppppuVar1 = (undefined8 *******)local_f8;
   while (local_res10 = pppppppuVar1, pppppppuVar1 != (undefined8 *******)0x0) {
     FUN_18021faf0(&local_108,*pppppppuVar1);
     pppppppuVar16 = (undefined8 *******)pppppppuVar1[1];
     local_res18 = (undefined *******)(pppppppuVar1 + 4);
     local_res8 = pppppppuVar1 + 5;
-    FUN_180062070();
+    array_delete_all_and_free();
     FUN_18074b280(pppppppuVar1);
     pppppppuVar1 = pppppppuVar16;
   }
-  FUN_180062070(&local_68);
+  array_delete_all_and_free(&local_68);
   ppppppuVar12 = local_168;
   while (ppppppuVar12 != (undefined8 ******)0x0) {
-    FUN_18004d9e0(&local_178,*ppppppuVar12);
+    physx_callback_node_destroy_recursive(&local_178,*ppppppuVar12);
     puVar14 = ppppppuVar12[1];
     FUN_18074b280(ppppppuVar12);
     ppppppuVar12 = (undefined8 ******)puVar14;
@@ -719,7 +719,7 @@ LAB_180207be2:
   local_120 = (undefined1 *)0x0;
   local_110 = local_110 & 0xffffffff00000000;
   local_128 = rglString_base::vftable;
-  FUN_180062070(&local_b8);
+  array_delete_all_and_free(&local_b8);
   return;
 }
 
@@ -864,7 +864,7 @@ void shader_write_terrain_header_data(undefined8 param_1,longlong param_2,longlo
   if (puVar6 != (undefined1 *)0x0) {
     puVar11 = puVar6;
   }
-  FUN_180067650(DAT_180d91db0,"Terrain shader header data:\n%s\n",puVar11);
+  log_message_default(DAT_180d91db0,"Terrain shader header data:\n%s\n",puVar11);
   local_488 = rglVarString::vftable;
   if (puVar6 != (undefined1 *)0x0) {
     FUN_18074b280(puVar6);
@@ -916,7 +916,7 @@ void shader_write_terrain_header_data(undefined8 param_1,longlong param_2,longlo
   local_380[0] = uVar9;
   FUN_180209320(plVar8);
   FUN_180209320(&local_358);
-  plVar8 = (longlong *)FUN_180072d40(uVar7,local_380);
+  plVar8 = (longlong *)simple_task_construct(uVar7,local_380);
   if (plVar8 != (longlong *)0x0) {
     local_400 = (longlong **)plVar8;
     (**(code **)(*plVar8 + 0x28))(plVar8);
@@ -933,7 +933,7 @@ void shader_write_terrain_header_data(undefined8 param_1,longlong param_2,longlo
   if (local_498 != (longlong *)0x0) {
     (**(code **)(*local_498 + 0x28))();
   }
-  FUN_180062df0(uVar7,&local_498);
+  thread_pool_submit_task(uVar7,&local_498);
   local_3e0 = rglVarString::vftable;
   if (local_3d8 != 0) {
     FUN_18074b280();
@@ -1464,7 +1464,7 @@ LAB_180208f35:
             (**(code **)(*plVar10 + 0x38))(plVar10);
             lVar18 = local_230;
             for (lVar9 = lVar4; lVar9 != lVar18; lVar9 = lVar9 + 0x68) {
-              FUN_1800a8d70(lVar9 + 8);
+              resource_desc_destruct(lVar9 + 8);
             }
             lVar9 = local_288;
             if (lVar4 != 0) {
@@ -1548,9 +1548,10 @@ LAB_180208f35:
 
 
 
-/* FUN_180209300 @ 0x180209300 */
+// Thunk that invokes the shader subsystem cleanup routine in another module.
+/* shader_cleanup_thunk @ 0x180209300 */
 
-void FUN_180209300(void)
+void shader_cleanup_thunk(void)
 
 {
   FUN_18021ae00();
@@ -1592,9 +1593,10 @@ void FUN_180209320(longlong param_1)
 
 
 
-/* FUN_1802093e0 @ 0x1802093e0 */
+// Dispatches worker-thread tasks by spinning on a thread-context lock and invoking registered callbacks.
+/* shader_worker_thread_dispatch @ 0x1802093e0 */
 
-void FUN_1802093e0(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void shader_worker_thread_dispatch(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   longlong *plVar1;
@@ -1613,13 +1615,13 @@ void FUN_1802093e0(longlong *param_1,undefined8 param_2,undefined8 param_3,undef
     lVar6 = 0x19;
     do {
       uVar2 = DAT_180d8dce8;
-      lVar4 = FUN_1800635c0(DAT_180d8dce8);
+      lVar4 = find_current_thread_context(DAT_180d8dce8);
       if (lVar4 == 0) {
 LAB_18020944f:
         Sleep(1);
       }
       else {
-        plVar5 = (longlong *)FUN_1800635c0(uVar2);
+        plVar5 = (longlong *)find_current_thread_context(uVar2);
         cVar3 = (**(code **)(*plVar5 + 0x20))(plVar5,0,*(code **)(*plVar5 + 0x20),param_4,uVar7);
         if (cVar3 == '\0') goto LAB_18020944f;
       }
@@ -1631,7 +1633,7 @@ LAB_18020944f:
       if (plVar5 != (longlong *)0x0) {
         local_res8 = plVar5;
         (**(code **)(*plVar5 + 0x28))();
-        FUN_1800633d0(uVar2,&local_res8,0);
+        worker_thread_run_loop_1800654c0(uVar2,&local_res8,0);
       }
       plVar1 = (longlong *)*plVar1;
       if (plVar1 != (longlong *)0x0) {
@@ -1645,9 +1647,10 @@ LAB_18020944f:
 
 
 
-/* FUN_1802094d0 @ 0x1802094d0 */
+// Blocks until a worker-thread termination flag clears, pumping the thread context lock each iteration.
+/* shader_worker_thread_wait_idle @ 0x1802094d0 */
 
-void FUN_1802094d0(longlong param_1)
+void shader_worker_thread_wait_idle(longlong param_1)
 
 {
   undefined8 uVar1;
@@ -1655,9 +1658,9 @@ void FUN_1802094d0(longlong param_1)
   longlong *plVar3;
   
   while (uVar1 = DAT_180d8dce8, *(int *)(param_1 + 0x30c) != 0) {
-    lVar2 = FUN_1800635c0(DAT_180d8dce8);
+    lVar2 = find_current_thread_context(DAT_180d8dce8);
     if (lVar2 != 0) {
-      plVar3 = (longlong *)FUN_1800635c0(uVar1);
+      plVar3 = (longlong *)find_current_thread_context(uVar1);
       (**(code **)(*plVar3 + 0x20))(plVar3,0);
     }
   }
@@ -2418,11 +2421,12 @@ LAB_18020a3a3:
 
 
 
-/* FUN_18020a490 @ 0x18020a490 */
+// Checks all shader resource variants (6 flag-bit combinations) against the cache; returns false if any miss.
+/* shader_check_all_variants_cached @ 0x18020a490 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-bool FUN_18020a490(undefined8 param_1,longlong param_2)
+bool shader_check_all_variants_cached(undefined8 param_1,longlong param_2)
 
 {
   undefined8 uVar1;
@@ -2446,7 +2450,7 @@ bool FUN_18020a490(undefined8 param_1,longlong param_2)
   local_28 = DAT_180cfa388 ^ (ulonglong)auStack_108;
   bVar5 = true;
   if ((*(byte *)(param_2 + 0xa8) & 1) != 0) {
-    FUN_1800a8cf0(local_d8);
+    resource_desc_copy(local_d8);
     FUN_180722e70(local_78,param_2 + 0x60);
     FUN_180722e70(local_58,param_2 + 0x80);
     local_38 = *(undefined4 *)(param_2 + 0xa0);
@@ -2462,7 +2466,7 @@ bool FUN_18020a490(undefined8 param_1,longlong param_2)
   }
   lVar3 = param_2 + 0x60;
   if ((*(byte *)(param_2 + 0xa8) & 4) != 0) {
-    FUN_1800a8cf0(local_d8,param_2);
+    resource_desc_copy(local_d8,param_2);
     FUN_180722e70(local_78,lVar3);
     FUN_180722e70(local_58,param_2 + 0x80);
     local_38 = *(undefined4 *)(param_2 + 0xa0);
@@ -2476,7 +2480,7 @@ bool FUN_18020a490(undefined8 param_1,longlong param_2)
   lVar4 = param_2 + 0x80;
   if (bVar5 != false) {
     if ((*(byte *)(param_2 + 0xa8) & 2) != 0) {
-      FUN_1800a8cf0(local_d8,param_2);
+      resource_desc_copy(local_d8,param_2);
       FUN_180722e70(local_78,lVar3);
       FUN_180722e70(local_58,lVar4);
       local_38 = *(undefined4 *)(param_2 + 0xa0);
@@ -2489,7 +2493,7 @@ bool FUN_18020a490(undefined8 param_1,longlong param_2)
     }
     if (bVar5 != false) {
       if ((*(byte *)(param_2 + 0xa8) & 8) != 0) {
-        FUN_1800a8cf0(local_d8,param_2);
+        resource_desc_copy(local_d8,param_2);
         FUN_180722e70(local_78,lVar3);
         FUN_180722e70(local_58,lVar4);
         local_38 = *(undefined4 *)(param_2 + 0xa0);
@@ -2502,7 +2506,7 @@ bool FUN_18020a490(undefined8 param_1,longlong param_2)
       }
       if (bVar5 != false) {
         if ((*(byte *)(param_2 + 0xa8) & 0x10) != 0) {
-          FUN_1800a8cf0(local_d8,param_2);
+          resource_desc_copy(local_d8,param_2);
           FUN_180722e70(local_78,lVar3);
           FUN_180722e70(local_58,lVar4);
           local_38 = *(undefined4 *)(param_2 + 0xa0);
@@ -2514,7 +2518,7 @@ bool FUN_18020a490(undefined8 param_1,longlong param_2)
           FUN_1801f9630(local_d8);
         }
         if ((bVar5 != false) && ((*(byte *)(param_2 + 0xa8) & 0x20) != 0)) {
-          FUN_1800a8cf0(local_d8,param_2);
+          resource_desc_copy(local_d8,param_2);
           FUN_180722e70(local_78,param_2 + 0x60);
           FUN_180722e70(local_58,lVar4);
           local_38 = *(undefined4 *)(param_2 + 0xa0);
@@ -2617,11 +2621,12 @@ bool FUN_18020a830(longlong param_1,longlong *param_2)
 
 
 
-/* FUN_18020aa20 @ 0x18020aa20 */
+// Checks all shader resource variants (6 flag-bit combinations) against loaded state; returns false if any missing.
+/* shader_check_all_variants_loaded @ 0x18020aa20 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-bool FUN_18020aa20(undefined8 param_1,longlong param_2)
+bool shader_check_all_variants_loaded(undefined8 param_1,longlong param_2)
 
 {
   undefined8 uVar1;
@@ -2645,7 +2650,7 @@ bool FUN_18020aa20(undefined8 param_1,longlong param_2)
   local_28 = DAT_180cfa388 ^ (ulonglong)auStack_108;
   bVar5 = true;
   if ((*(byte *)(param_2 + 0xa8) & 1) != 0) {
-    FUN_1800a8cf0(local_d8);
+    resource_desc_copy(local_d8);
     FUN_180722e70(local_78,param_2 + 0x60);
     FUN_180722e70(local_58,param_2 + 0x80);
     local_38 = *(undefined4 *)(param_2 + 0xa0);
@@ -2661,7 +2666,7 @@ bool FUN_18020aa20(undefined8 param_1,longlong param_2)
   }
   lVar3 = param_2 + 0x60;
   if ((*(byte *)(param_2 + 0xa8) & 4) != 0) {
-    FUN_1800a8cf0(local_d8,param_2);
+    resource_desc_copy(local_d8,param_2);
     FUN_180722e70(local_78,lVar3);
     FUN_180722e70(local_58,param_2 + 0x80);
     local_38 = *(undefined4 *)(param_2 + 0xa0);
@@ -2675,7 +2680,7 @@ bool FUN_18020aa20(undefined8 param_1,longlong param_2)
   lVar4 = param_2 + 0x80;
   if (bVar5 != false) {
     if ((*(byte *)(param_2 + 0xa8) & 2) != 0) {
-      FUN_1800a8cf0(local_d8,param_2);
+      resource_desc_copy(local_d8,param_2);
       FUN_180722e70(local_78,lVar3);
       FUN_180722e70(local_58,lVar4);
       local_38 = *(undefined4 *)(param_2 + 0xa0);
@@ -2688,7 +2693,7 @@ bool FUN_18020aa20(undefined8 param_1,longlong param_2)
     }
     if (bVar5 != false) {
       if ((*(byte *)(param_2 + 0xa8) & 8) != 0) {
-        FUN_1800a8cf0(local_d8,param_2);
+        resource_desc_copy(local_d8,param_2);
         FUN_180722e70(local_78,lVar3);
         FUN_180722e70(local_58,lVar4);
         local_38 = *(undefined4 *)(param_2 + 0xa0);
@@ -2701,7 +2706,7 @@ bool FUN_18020aa20(undefined8 param_1,longlong param_2)
       }
       if (bVar5 != false) {
         if ((*(byte *)(param_2 + 0xa8) & 0x10) != 0) {
-          FUN_1800a8cf0(local_d8,param_2);
+          resource_desc_copy(local_d8,param_2);
           FUN_180722e70(local_78,lVar3);
           FUN_180722e70(local_58,lVar4);
           local_38 = *(undefined4 *)(param_2 + 0xa0);
@@ -2713,7 +2718,7 @@ bool FUN_18020aa20(undefined8 param_1,longlong param_2)
           FUN_1801f9630(local_d8);
         }
         if ((bVar5 != false) && ((*(byte *)(param_2 + 0xa8) & 0x20) != 0)) {
-          FUN_1800a8cf0(local_d8,param_2);
+          resource_desc_copy(local_d8,param_2);
           FUN_180722e70(local_78,param_2 + 0x60);
           FUN_180722e70(local_58,lVar4);
           local_38 = *(undefined4 *)(param_2 + 0xa0);
@@ -3584,7 +3589,7 @@ int shader_stage_from_name(undefined8 param_1,undefined8 param_2,undefined8 para
     } while (uVar3 < (ulonglong)(lVar6 - lVar1));
   }
   uVar4 = FUN_1807250f0(param_2,&local_90,0,iVar9 + -1);
-  FUN_180061bb0(param_3,uVar4);
+  varstring_move_assign(param_3,uVar4);
   local_90 = rglVarString::vftable;
   if (local_88 != (uint *)0x0) {
     FUN_18074b280();
@@ -3895,7 +3900,7 @@ void material_set_particle_flags(longlong *param_1,longlong *param_2,char param_
                     crash_write_memory_dump_core(DAT_180d9d9a8,lVar24 << 5,
                                   CONCAT71((int7)((ulonglong)puVar18 >> 8),3));
         }
-        lVar11 = FUN_18005dec0(puVar15,puStack_1c8,puVar28);
+        lVar11 = var_string_move_range(puVar15,puStack_1c8,puVar28);
         FUN_180722e70(lVar11,plVar12 + 4);
         puVar14 = (undefined8 *)(lVar11 + 0x20);
         for (puVar21 = puVar15; puVar21 != puVar18; puVar21 = puVar21 + 4) {
@@ -3921,7 +3926,7 @@ void material_set_particle_flags(longlong *param_1,longlong *param_2,char param_
   if (uVar27 != 0) {
     uVar13 = 0;
     do {
-      FUN_1800cc8d0(DAT_180d91df0,&local_1f0,puVar21 + uVar13 * 4);
+      particle_effect_find_by_name(DAT_180d91df0,&local_1f0,puVar21 + uVar13 * 4);
       FUN_1802fc190(local_1f0,&local_e8);
       if (local_1f0 != (longlong *)0x0) {
         (**(code **)(*local_1f0 + 0x38))();
@@ -4018,7 +4023,7 @@ void material_set_particle_flags(longlong *param_1,longlong *param_2,char param_
     uVar27 = 0;
     do {
       iVar20 = local_1e4;
-      FUN_1800cc8d0(DAT_180d91df0,&local_1d8,puVar21 + uVar27 * 4);
+      particle_effect_find_by_name(DAT_180d91df0,&local_1d8,puVar21 + uVar27 * 4);
       local_128 = (longlong *)0x0;
       plStack_120 = (longlong *)0x0;
       local_118 = 0;
@@ -4184,7 +4189,7 @@ LAB_18020cb20:
     while (puVar14 != puVar15) {
       lVar11 = *(longlong *)(puVar14[6] + 0x20);
       if ((DAT_180ae2650 == DAT_180a6f210) && (DAT_180ae2658 == DAT_180a6f218)) {
-        lVar24 = FUN_180090860(lVar24,lVar11 + 0x2c);
+        lVar24 = asset_find_item_by_guid(lVar24,lVar11 + 0x2c);
 LAB_18020cc5e:
         if (lVar24 != 0) {
           lVar24 = *(longlong *)(lVar24 + 0xb0);
@@ -4320,7 +4325,7 @@ LAB_18020cd85:
     } while (pppppppuVar17 != &local_1b0);
   }
   while (puVar14 != (undefined8 *)0x0) {
-    FUN_18004d9e0(&local_1b0,*puVar14);
+    physx_callback_node_destroy_recursive(&local_1b0,*puVar14);
     puVar21 = (undefined8 *)puVar14[1];
     FUN_18074b280(puVar14);
     puVar14 = puVar21;
@@ -4488,21 +4493,21 @@ void material_set_gpu_particle_flags(longlong param_1,longlong param_2,ulonglong
   local_110 = 3;
   if (*(char *)(param_1 + 8) == '\0') {
     local_1a0._0_4_ = 0x200;
-    FUN_18005b390(local_128,&local_1a0);
+    vector_push_uint(local_128,&local_1a0);
     local_1a0 = (longlong **)CONCAT44(local_1a0._4_4_,0x400);
-    FUN_18005b390(local_128,&local_1a0);
+    vector_push_uint(local_128,&local_1a0);
   }
   if (!bVar19) {
     local_1a0._0_4_ = 0x2000;
-    FUN_18005b390(local_128,&local_1a0);
+    vector_push_uint(local_128,&local_1a0);
     local_1a0._0_4_ = 0x20;
-    FUN_18005b390(local_128,&local_1a0);
+    vector_push_uint(local_128,&local_1a0);
     local_1a0._0_4_ = 0x10;
-    FUN_18005b390(local_128,&local_1a0);
+    vector_push_uint(local_128,&local_1a0);
     local_1a0._0_4_ = 0x200000;
-    FUN_18005b390(local_128,&local_1a0);
+    vector_push_uint(local_128,&local_1a0);
     local_1a0 = (longlong **)CONCAT44(local_1a0._4_4_,0x80000000);
-    FUN_18005b390(local_128,&local_1a0);
+    vector_push_uint(local_128,&local_1a0);
   }
   uVar10 = *(uint *)(param_1 + 0xc) | 0x8000;
   if (param_4 == '\0') {
@@ -4647,7 +4652,7 @@ void material_set_gpu_particle_flags(longlong param_1,longlong param_2,ulonglong
   if (local_128[0] != 0) {
     FUN_18074b280();
   }
-  FUN_180089b60(&local_e8);
+  vector_string_destroy(&local_e8);
   return;
 }
 
@@ -4803,7 +4808,7 @@ void FUN_18020d690(undefined8 param_1,undefined8 *param_2,undefined8 param_3,und
   lStack_78 = 0;
   local_70 = 0;
   local_68 = 3;
-  FUN_1800c3470(0,&local_80,param_3,param_4,0);
+  resource_collect_all_meta_meshes(0,&local_80,param_3,param_4,0);
   local_res20 = 0;
   local_b0 = lStack_78 - (longlong)local_80 >> 3;
   plVar7 = local_80;
@@ -5169,42 +5174,42 @@ void shader_set_compile_flags(undefined8 param_1,undefined8 param_2)
   local_13d0 = 0;
   local_13cc = 0;
   local_1370 = param_1;
-  uVar2 = FUN_180048370(local_12b0,"tiled_culling");
+  uVar2 = const_string32_init_from_cstr(local_12b0,"tiled_culling");
   puVar3 = (ulonglong *)resource_find_shader_warn(DAT_180d91db8,&local_1378,uVar2,1);
   local_1398 = *puVar3;
   FUN_180219a00(param_2,&local_1398,&local_13d8);
-  FUN_180047830(&local_1378);
+  refcounted_release(&local_1378);
   local_12b0[0] = rglString_base::vftable;
-  uVar2 = FUN_18008f770(local_1238,"cloth_simulation");
+  uVar2 = const_string_128_init_cstr(local_1238,"cloth_simulation");
   puVar4 = (undefined8 *)resource_find_shader_warn(DAT_180d91db8,&local_1398,uVar2,0);
   local_13e0 = *puVar4;
-  FUN_180047830(&local_1398);
+  refcounted_release(&local_1398);
   local_1238[0] = rglString_base::vftable;
-  FUN_18008b3d0(&local_12e8);
-  FUN_18008b3d0(&local_13b8);
-  uVar2 = FUN_18008f770(local_1238,"skinned_mesh");
+  vector_init_32byte(&local_12e8);
+  vector_init_32byte(&local_13b8);
+  uVar2 = const_string_128_init_cstr(local_1238,"skinned_mesh");
   local_1398 = shader_parse_flag(local_13e0,uVar2,0);
-  FUN_180063870(&local_13b8,&local_1398);
+  vector_push_back(&local_13b8,&local_1398);
   local_1238[0] = rglString_base::vftable;
-  uVar2 = FUN_18008f770(local_1238,"use_collision");
+  uVar2 = const_string_128_init_cstr(local_1238,"use_collision");
   local_1398 = shader_parse_flag(local_13e0,uVar2,0);
-  FUN_180063870(&local_13b8,&local_1398);
+  vector_push_back(&local_13b8,&local_1398);
   local_1238[0] = rglString_base::vftable;
-  uVar2 = FUN_18008f770(local_1238,"use_shared_memory");
+  uVar2 = const_string_128_init_cstr(local_1238,"use_shared_memory");
   local_1398 = shader_parse_flag(local_13e0,uVar2,0);
-  FUN_180063870(&local_13b8,&local_1398);
+  vector_push_back(&local_13b8,&local_1398);
   local_1238[0] = rglString_base::vftable;
-  uVar2 = FUN_18008f770(local_1238,"precise_simulation");
+  uVar2 = const_string_128_init_cstr(local_1238,"precise_simulation");
   local_1398 = shader_parse_flag(local_13e0,uVar2,0);
-  FUN_180063870(&local_13b8,&local_1398);
+  vector_push_back(&local_13b8,&local_1398);
   local_1238[0] = rglString_base::vftable;
-  uVar2 = FUN_18008f770(local_1238,"dummy_collision_particles");
+  uVar2 = const_string_128_init_cstr(local_1238,"dummy_collision_particles");
   local_1398 = shader_parse_flag(local_13e0,uVar2,0);
-  FUN_180063870(&local_13b8,&local_1398);
+  vector_push_back(&local_13b8,&local_1398);
   local_1238[0] = rglString_base::vftable;
-  uVar2 = FUN_18008f770(local_1238,"morphed_rest_positions");
+  uVar2 = const_string_128_init_cstr(local_1238,"morphed_rest_positions");
   local_1398 = shader_parse_flag(local_13e0,uVar2,0);
-  FUN_180063870(&local_13b8,&local_1398);
+  vector_push_back(&local_13b8,&local_1398);
   local_1238[0] = rglString_base::vftable;
   local_13f8 = local_13e0;
   FUN_180209b80(param_1,0,&local_12e8,&local_13b8);
@@ -5226,41 +5231,41 @@ void shader_set_compile_flags(undefined8 param_1,undefined8 param_2)
   local_13d8 = 0;
   local_13d0 = 0;
   local_13cc = 0;
-  uVar2 = FUN_180048370(local_12b0,"dxt1_compress");
+  uVar2 = const_string32_init_from_cstr(local_12b0,"dxt1_compress");
   puVar3 = (ulonglong *)resource_find_shader_warn(DAT_180d91db8,&local_1378,uVar2,1);
   local_1398 = *puVar3;
   FUN_180219a00(param_2,&local_1398,&local_13d8);
-  FUN_180047830(&local_1378);
+  refcounted_release(&local_1378);
   local_12b0[0] = rglString_base::vftable;
   uVar2 = render_set_generate_mipmaps_flag(DAT_180d91d28);
-  uVar5 = FUN_18008f770(local_1238,"power_of_two");
+  uVar5 = const_string_128_init_cstr(local_1238,"power_of_two");
   uVar6 = shader_parse_flag(uVar2,uVar5,0);
   local_1238[0] = rglString_base::vftable;
-  uVar5 = FUN_18008f770(local_1238,"non_power_of_two_x");
+  uVar5 = const_string_128_init_cstr(local_1238,"non_power_of_two_x");
   uVar7 = shader_parse_flag(uVar2,uVar5,0);
   local_1238[0] = rglString_base::vftable;
-  uVar5 = FUN_18008f770(local_1238,"non_power_of_two_y");
+  uVar5 = const_string_128_init_cstr(local_1238,"non_power_of_two_y");
   uVar8 = shader_parse_flag(uVar2,uVar5,0);
   local_1238[0] = rglString_base::vftable;
-  uVar5 = FUN_18008f770(local_1238,"non_power_of_two_xy");
+  uVar5 = const_string_128_init_cstr(local_1238,"non_power_of_two_xy");
   local_1378 = shader_parse_flag(uVar2,uVar5,0);
   local_1238[0] = rglString_base::vftable;
-  uVar5 = FUN_18008f770(local_1238,"convert_to_srgb");
+  uVar5 = const_string_128_init_cstr(local_1238,"convert_to_srgb");
   local_13e8 = shader_parse_flag(uVar2,uVar5,0);
   local_1238[0] = rglString_base::vftable;
-  uVar5 = FUN_18008f770(local_1238,"texture_array");
+  uVar5 = const_string_128_init_cstr(local_1238,"texture_array");
   local_1388 = shader_parse_flag(uVar2,uVar5,0);
   local_1238[0] = rglString_base::vftable;
-  FUN_18008b3d0(&local_13b8);
-  FUN_18008b3d0(&local_12e8);
-  FUN_180063870(&local_12e8,&local_13e8);
-  FUN_180063870(&local_12e8,&local_1388);
+  vector_init_32byte(&local_13b8);
+  vector_init_32byte(&local_12e8);
+  vector_push_back(&local_12e8,&local_13e8);
+  vector_push_back(&local_12e8,&local_1388);
   local_13f8 = uVar2;
   FUN_180209b80(param_1,0,&local_13b8,&local_12e8);
-  uVar2 = FUN_180048370(local_12b0,"generate_mipmaps");
+  uVar2 = const_string32_init_from_cstr(local_12b0,"generate_mipmaps");
   puVar4 = (undefined8 *)resource_find_shader_warn(DAT_180d91db8,&local_1398,uVar2,1);
   local_13e0 = *puVar4;
-  FUN_180047830();
+  refcounted_release();
   uVar9 = local_1378;
   local_12b0[0] = rglString_base::vftable;
   iVar12 = 0;
@@ -5294,32 +5299,32 @@ void shader_set_compile_flags(undefined8 param_1,undefined8 param_2)
   local_13d8 = 0;
   local_13d0 = 0;
   local_13cc = 0;
-  uVar2 = FUN_180048370(local_12b0,"filter_skycolor_to_bases");
+  uVar2 = const_string32_init_from_cstr(local_12b0,"filter_skycolor_to_bases");
   puVar4 = (undefined8 *)resource_find_shader_warn(DAT_180d91db8,&local_1398,uVar2,1);
   local_1388 = *puVar4;
   FUN_180219a00(param_2,&local_1388,&local_13d8);
-  FUN_180047830(&local_1398);
+  refcounted_release(&local_1398);
   local_12b0[0] = rglString_base::vftable;
   local_13d8 = 0;
   local_13d0 = 0;
   local_13cc = 0;
-  uVar2 = FUN_180048370(local_12b0,"calculate_sh_of_cubemap");
+  uVar2 = const_string32_init_from_cstr(local_12b0,"calculate_sh_of_cubemap");
   puVar4 = (undefined8 *)resource_find_shader_warn(DAT_180d91db8,&local_1398,uVar2,1);
   local_1388 = *puVar4;
   FUN_180219a00(param_2,&local_1388,&local_13d8);
-  FUN_180047830(&local_1398);
+  refcounted_release(&local_1398);
   local_12b0[0] = rglString_base::vftable;
-  uVar2 = FUN_18004c160(local_1158,"postfx_histogram_shader");
+  uVar2 = const_string64_init_from_cstr(local_1158,"postfx_histogram_shader");
   puVar4 = (undefined8 *)resource_find_shader_warn(DAT_180d91db8,&local_1388,uVar2,1);
   local_13e0 = *puVar4;
-  FUN_180047830(&local_1388);
+  refcounted_release(&local_1388);
   local_1158[0] = rglString_base::vftable;
-  uVar2 = FUN_18004c160(local_1158,"postfx_histogram_clear");
+  uVar2 = const_string64_init_from_cstr(local_1158,"postfx_histogram_clear");
   puVar3 = (ulonglong *)resource_find_shader_warn(DAT_180d91db8,&local_1388,uVar2,1);
   local_1398 = *puVar3;
-  FUN_180047830(&local_1388);
+  refcounted_release(&local_1388);
   local_1158[0] = rglString_base::vftable;
-  uVar2 = FUN_180048370(local_12b0,"use_pre_exposure");
+  uVar2 = const_string32_init_from_cstr(local_12b0,"use_pre_exposure");
   uVar9 = shader_parse_flag(local_13e0,uVar2,1);
   local_12b0[0] = rglString_base::vftable;
   local_13d8 = 0;
@@ -5334,34 +5339,34 @@ void shader_set_compile_flags(undefined8 param_1,undefined8 param_2)
   local_13d0 = 0;
   local_13cc = 0;
   FUN_180219a00(param_2,&local_1398,&local_13d8);
-  uVar2 = FUN_18004c160(local_1158,"particle_shading_atlas_generation");
+  uVar2 = const_string64_init_from_cstr(local_1158,"particle_shading_atlas_generation");
   puVar4 = (undefined8 *)resource_find_shader_warn(DAT_180d91db8,&local_1388,uVar2,1);
   local_13e0 = *puVar4;
-  FUN_180047830(&local_1388);
+  refcounted_release(&local_1388);
   local_1158[0] = rglString_base::vftable;
-  uVar2 = FUN_180048370(&local_12e8,"group_batch_count_2");
+  uVar2 = const_string32_init_from_cstr(&local_12e8,"group_batch_count_2");
   uVar9 = shader_parse_flag(local_13e0,uVar2,1);
   local_12e8 = rglString_base::vftable;
   local_1368 = uVar9;
-  uVar2 = FUN_180048370(&local_12e8,"group_batch_count_4");
+  uVar2 = const_string32_init_from_cstr(&local_12e8,"group_batch_count_4");
   uVar6 = shader_parse_flag(local_13e0,uVar2,1);
   local_12e8 = rglString_base::vftable;
   local_13c8 = uVar6;
-  uVar2 = FUN_180048370(&local_12e8,"group_batch_count_8");
+  uVar2 = const_string32_init_from_cstr(&local_12e8,"group_batch_count_8");
   local_1378 = shader_parse_flag(local_13e0,uVar2,1);
   local_12e8 = rglString_base::vftable;
-  uVar2 = FUN_180048370(&local_12e8,"group_batch_count_32");
+  uVar2 = const_string32_init_from_cstr(&local_12e8,"group_batch_count_32");
   local_1398 = shader_parse_flag(local_13e0,uVar2,1);
   local_12e8 = rglString_base::vftable;
-  uVar2 = FUN_180048370(&local_12e8,"enable_pointlights");
+  uVar2 = const_string32_init_from_cstr(&local_12e8,"enable_pointlights");
   uVar7 = shader_parse_flag(local_13e0,uVar2,1);
   local_12e8 = rglString_base::vftable;
-  FUN_18008b3d0(local_12b0);
-  FUN_18008b3d0(&local_13b8);
+  vector_init_32byte(local_12b0);
+  vector_init_32byte(&local_13b8);
   local_13e8._0_4_ = 0x80000000;
-  FUN_18005b390(local_12b0,&local_13e8);
+  vector_push_uint(local_12b0,&local_13e8);
   local_13e8 = CONCAT44(local_13e8._4_4_,0x200);
-  FUN_18005b390(local_12b0,&local_13e8);
+  vector_push_uint(local_12b0,&local_13e8);
   local_13f8 = local_13e0;
   FUN_1802099c0(param_1,0,&local_13b8,local_12b0);
   if (local_13b0 - local_13b8 >> 2 != 0) {
@@ -5382,19 +5387,19 @@ void shader_set_compile_flags(undefined8 param_1,undefined8 param_2)
       local_133c = 0;
       local_1340 = uVar1;
       FUN_180219a00(param_2,&local_13e0,&local_1348);
-      uVar2 = FUN_1800a8ef0(local_1328,local_1378,uVar1,0);
+      uVar2 = pod_init_3field(local_1328,local_1378,uVar1,0);
       FUN_180219a00(param_2,&local_13e0,uVar2);
-      uVar2 = FUN_1800a8ef0(local_1318,local_1398,uVar1);
+      uVar2 = pod_init_3field(local_1318,local_1398,uVar1);
       FUN_180219a00(param_2,&local_13e0,uVar2);
-      uVar2 = FUN_1800a8ef0(local_1308,uVar7,uVar1);
+      uVar2 = pod_init_3field(local_1308,uVar7,uVar1);
       FUN_180219a00(param_2,&local_13e0,uVar2);
-      uVar2 = FUN_1800a8ef0(local_12f8,uVar7 | uVar9,uVar1);
+      uVar2 = pod_init_3field(local_12f8,uVar7 | uVar9,uVar1);
       FUN_180219a00(param_2,&local_13e0,uVar2);
-      uVar2 = FUN_1800a8ef0(local_1198,uVar7 | uVar6,uVar1);
+      uVar2 = pod_init_3field(local_1198,uVar7 | uVar6,uVar1);
       FUN_180219a00(param_2,&local_13e0,uVar2);
-      uVar2 = FUN_1800a8ef0(local_1278,local_13e8,uVar1);
+      uVar2 = pod_init_3field(local_1278,local_13e8,uVar1);
       FUN_180219a00(param_2,&local_13e0,uVar2);
-      uVar2 = FUN_1800a8ef0(&local_12e8,local_13d8,uVar1);
+      uVar2 = pod_init_3field(&local_12e8,local_13d8,uVar1);
       FUN_180219a00(param_2,&local_13e0,uVar2);
       iVar12 = iVar12 + 1;
       lVar10 = lVar10 + 4;
@@ -5402,37 +5407,37 @@ void shader_set_compile_flags(undefined8 param_1,undefined8 param_2)
     } while ((ulonglong)(longlong)iVar12 < (ulonglong)(local_13b0 - local_13b8 >> 2));
   }
   uVar7 = 0;
-  FUN_180048600(&local_13b8);
-  FUN_180048600(local_12b0);
-  FUN_18005af20(&local_13b8);
-  FUN_18005af20(local_1278);
-  uVar2 = FUN_1800a8df0(DAT_180d91db8,&local_13d8,"gpuskinning",1);
-  uVar2 = FUN_18008d0b0(uVar2);
-  FUN_180047830(&local_13d8);
-  uVar5 = FUN_180048370(local_12b0,"indirect_skinning");
+  free_if_nonnull(&local_13b8);
+  free_if_nonnull(local_12b0);
+  intrusive_list_head_init_3(&local_13b8);
+  intrusive_list_head_init_3(local_1278);
+  uVar2 = find_shader_warn(DAT_180d91db8,&local_13d8,"gpuskinning",1);
+  uVar2 = smart_ptr_get(uVar2);
+  refcounted_release(&local_13d8);
+  uVar5 = const_string32_init_from_cstr(local_12b0,"indirect_skinning");
   local_13c8 = shader_parse_flag(uVar2,uVar5,1);
-  FUN_180063870(&local_13b8,&local_13c8);
-  FUN_180046510(local_12b0);
-  uVar5 = FUN_180048370(local_12b0,"morphed_skinning");
+  vector_push_back(&local_13b8,&local_13c8);
+  rgl_string_base_dtor(local_12b0);
+  uVar5 = const_string32_init_from_cstr(local_12b0,"morphed_skinning");
   local_13c8 = shader_parse_flag(uVar2,uVar5,1);
-  FUN_180063870(&local_13b8,&local_13c8);
-  FUN_180046510(local_12b0);
-  uVar5 = FUN_180048370(local_12b0,"identity_skinning");
+  vector_push_back(&local_13b8,&local_13c8);
+  rgl_string_base_dtor(local_12b0);
+  uVar5 = const_string32_init_from_cstr(local_12b0,"identity_skinning");
   local_13c8 = shader_parse_flag(uVar2,uVar5,1);
-  FUN_180063870(&local_13b8,&local_13c8);
-  FUN_180046510(local_12b0);
-  uVar5 = FUN_180048370(local_12b0,"tangent_skinning");
+  vector_push_back(&local_13b8,&local_13c8);
+  rgl_string_base_dtor(local_12b0);
+  uVar5 = const_string32_init_from_cstr(local_12b0,"tangent_skinning");
   local_13c8 = shader_parse_flag(uVar2,uVar5,1);
-  FUN_180063870(&local_13b8,&local_13c8);
-  FUN_180046510(local_12b0);
-  uVar5 = FUN_180048370(local_12b0,"morphed_normals");
+  vector_push_back(&local_13b8,&local_13c8);
+  rgl_string_base_dtor(local_12b0);
+  uVar5 = const_string32_init_from_cstr(local_12b0,"morphed_normals");
   local_13c8 = shader_parse_flag(uVar2,uVar5,1);
-  FUN_180063870(&local_13b8,&local_13c8);
-  FUN_180046510(local_12b0);
-  uVar5 = FUN_180048370(local_12b0,"precise_skinning");
+  vector_push_back(&local_13b8,&local_13c8);
+  rgl_string_base_dtor(local_12b0);
+  uVar5 = const_string32_init_from_cstr(local_12b0,"precise_skinning");
   local_13c8 = shader_parse_flag(uVar2,uVar5,1);
-  FUN_180063870(&local_13b8,&local_13c8);
-  FUN_180046510(local_12b0);
+  vector_push_back(&local_13b8,&local_13c8);
+  rgl_string_base_dtor(local_12b0);
   local_13f8 = uVar2;
   FUN_180209b80(param_1,0,local_1278,&local_13b8);
   lVar10 = FUN_180213df0(local_1278);
@@ -5441,26 +5446,26 @@ void shader_set_compile_flags(undefined8 param_1,undefined8 param_2)
   if (lVar10 != 0) {
     do {
       puVar4 = (undefined8 *)FUN_180213e00(local_1278,uVar6);
-      FUN_1800a8ef0(&local_12e8,*puVar4,0,0);
-      uVar2 = FUN_180048370(local_12b0,"gpuskinning");
+      pod_init_3field(&local_12e8,*puVar4,0,0);
+      uVar2 = const_string32_init_from_cstr(local_12b0,"gpuskinning");
       uVar2 = resource_find_shader_warn(DAT_180d91db8,&local_13c8,uVar2);
-      local_13d8 = FUN_18008d0b0(uVar2);
+      local_13d8 = smart_ptr_get(uVar2);
       FUN_180219a00(param_2,&local_13d8);
-      FUN_180047830(&local_13c8);
-      FUN_180046510(local_12b0);
+      refcounted_release(&local_13c8);
+      rgl_string_base_dtor(local_12b0);
       uVar11 = (int)uVar9 + 1;
       uVar8 = FUN_180213df0(local_1278);
       uVar9 = (ulonglong)uVar11;
       uVar6 = (longlong)(int)uVar11;
     } while ((ulonglong)(longlong)(int)uVar11 < uVar8);
   }
-  FUN_180048600(local_1278);
-  FUN_180048600(&local_13b8);
-  FUN_18005af20(local_12b0);
-  FUN_18005af20(&local_13b8);
-  uVar2 = FUN_1800a8df0(DAT_180d91db8,&local_13d8,"gpu_particle_culling",1);
-  uVar2 = FUN_18008d0b0(uVar2);
-  FUN_180047830(&local_13d8);
+  free_if_nonnull(local_1278);
+  free_if_nonnull(&local_13b8);
+  intrusive_list_head_init_3(local_12b0);
+  intrusive_list_head_init_3(&local_13b8);
+  uVar2 = find_shader_warn(DAT_180d91db8,&local_13d8,"gpu_particle_culling",1);
+  uVar2 = smart_ptr_get(uVar2);
+  refcounted_release(&local_13d8);
   local_13f8 = uVar2;
   FUN_180209b80(param_1,0,&local_13b8,local_12b0);
   lVar10 = FUN_180213df0(&local_13b8);
@@ -5469,30 +5474,30 @@ void shader_set_compile_flags(undefined8 param_1,undefined8 param_2)
   if (lVar10 != 0) {
     do {
       puVar4 = (undefined8 *)FUN_180213e00(&local_13b8,uVar6);
-      FUN_1800a8ef0(&local_12e8,*puVar4,0,0);
-      uVar2 = FUN_180048370(local_1278,"gpu_particle_culling");
+      pod_init_3field(&local_12e8,*puVar4,0,0);
+      uVar2 = const_string32_init_from_cstr(local_1278,"gpu_particle_culling");
       uVar2 = resource_find_shader_warn(DAT_180d91db8,&local_13c8,uVar2);
-      local_13d8 = FUN_18008d0b0(uVar2);
+      local_13d8 = smart_ptr_get(uVar2);
       FUN_180219a00(param_2,&local_13d8);
-      FUN_180047830(&local_13c8);
-      FUN_180046510(local_1278);
+      refcounted_release(&local_13c8);
+      rgl_string_base_dtor(local_1278);
       uVar11 = (int)uVar9 + 1;
       uVar8 = FUN_180213df0(&local_13b8);
       uVar9 = (ulonglong)uVar11;
       uVar6 = (longlong)(int)uVar11;
     } while ((ulonglong)(longlong)(int)uVar11 < uVar8);
   }
-  FUN_180048600(&local_13b8);
-  FUN_180048600(local_12b0);
-  FUN_18005af20(local_12b0);
-  FUN_18005af20(&local_13b8);
-  uVar2 = FUN_1800a8df0(DAT_180d91db8,&local_13d8,"gpu_particle_emission",1);
-  uVar2 = FUN_18008d0b0(uVar2);
-  FUN_180047830(&local_13d8);
-  uVar5 = FUN_180048370(&local_12e8,"gpu_populated_ticks");
+  free_if_nonnull(&local_13b8);
+  free_if_nonnull(local_12b0);
+  intrusive_list_head_init_3(local_12b0);
+  intrusive_list_head_init_3(&local_13b8);
+  uVar2 = find_shader_warn(DAT_180d91db8,&local_13d8,"gpu_particle_emission",1);
+  uVar2 = smart_ptr_get(uVar2);
+  refcounted_release(&local_13d8);
+  uVar5 = const_string32_init_from_cstr(&local_12e8,"gpu_populated_ticks");
   local_13c8 = shader_parse_flag(uVar2,uVar5,1);
-  FUN_180063870(local_12b0,&local_13c8);
-  FUN_180046510(&local_12e8);
+  vector_push_back(local_12b0,&local_13c8);
+  rgl_string_base_dtor(&local_12e8);
   local_13f8 = uVar2;
   FUN_180209b80(param_1,0,&local_13b8,local_12b0);
   lVar10 = FUN_180213df0(&local_13b8);
@@ -5501,34 +5506,34 @@ void shader_set_compile_flags(undefined8 param_1,undefined8 param_2)
   if (lVar10 != 0) {
     do {
       puVar4 = (undefined8 *)FUN_180213e00(&local_13b8,uVar6);
-      FUN_1800a8ef0(&local_12e8,*puVar4,0,0);
-      uVar2 = FUN_180048370(local_1278,"gpu_particle_emission");
+      pod_init_3field(&local_12e8,*puVar4,0,0);
+      uVar2 = const_string32_init_from_cstr(local_1278,"gpu_particle_emission");
       uVar2 = resource_find_shader_warn(DAT_180d91db8,&local_13c8,uVar2);
-      local_13d8 = FUN_18008d0b0(uVar2);
+      local_13d8 = smart_ptr_get(uVar2);
       FUN_180219a00(param_2,&local_13d8);
-      FUN_180047830(&local_13c8);
-      FUN_180046510(local_1278);
+      refcounted_release(&local_13c8);
+      rgl_string_base_dtor(local_1278);
       uVar11 = (int)uVar9 + 1;
       uVar8 = FUN_180213df0(&local_13b8);
       uVar9 = (ulonglong)uVar11;
       uVar6 = (longlong)(int)uVar11;
     } while ((ulonglong)(longlong)(int)uVar11 < uVar8);
   }
-  FUN_180048600(&local_13b8);
-  FUN_180048600(local_12b0);
-  FUN_18005af20(local_12b0);
-  FUN_18005af20(&local_13b8);
-  uVar2 = FUN_1800a8df0(DAT_180d91db8,&local_13d8,"gpu_particle_fill_proxy",1);
-  uVar2 = FUN_18008d0b0(uVar2);
-  FUN_180047830(&local_13d8);
-  uVar5 = FUN_180048370(&local_12e8,"write_debug_info");
+  free_if_nonnull(&local_13b8);
+  free_if_nonnull(local_12b0);
+  intrusive_list_head_init_3(local_12b0);
+  intrusive_list_head_init_3(&local_13b8);
+  uVar2 = find_shader_warn(DAT_180d91db8,&local_13d8,"gpu_particle_fill_proxy",1);
+  uVar2 = smart_ptr_get(uVar2);
+  refcounted_release(&local_13d8);
+  uVar5 = const_string32_init_from_cstr(&local_12e8,"write_debug_info");
   local_13c8 = shader_parse_flag(uVar2,uVar5,1);
-  FUN_180063870(local_12b0,&local_13c8);
-  FUN_180046510(&local_12e8);
-  uVar5 = FUN_180048370(&local_12e8,"gpu_particle_fast_shading");
+  vector_push_back(local_12b0,&local_13c8);
+  rgl_string_base_dtor(&local_12e8);
+  uVar5 = const_string32_init_from_cstr(&local_12e8,"gpu_particle_fast_shading");
   local_13c8 = shader_parse_flag(uVar2,uVar5,1);
-  FUN_180063870(local_12b0,&local_13c8);
-  FUN_180046510(&local_12e8);
+  vector_push_back(local_12b0,&local_13c8);
+  rgl_string_base_dtor(&local_12e8);
   local_13f8 = uVar2;
   FUN_180209b80(param_1,0,&local_13b8,local_12b0);
   lVar10 = FUN_180213df0(&local_13b8);
@@ -5537,44 +5542,44 @@ void shader_set_compile_flags(undefined8 param_1,undefined8 param_2)
   if (lVar10 != 0) {
     do {
       puVar4 = (undefined8 *)FUN_180213e00(&local_13b8,uVar6);
-      FUN_1800a8ef0(&local_12e8,*puVar4,0,0);
-      uVar2 = FUN_180048370(local_1278,"gpu_particle_fill_proxy");
+      pod_init_3field(&local_12e8,*puVar4,0,0);
+      uVar2 = const_string32_init_from_cstr(local_1278,"gpu_particle_fill_proxy");
       uVar2 = resource_find_shader_warn(DAT_180d91db8,&local_13c8,uVar2);
-      local_13d8 = FUN_18008d0b0(uVar2);
+      local_13d8 = smart_ptr_get(uVar2);
       FUN_180219a00(param_2,&local_13d8);
-      FUN_180047830(&local_13c8);
-      FUN_180046510(local_1278);
+      refcounted_release(&local_13c8);
+      rgl_string_base_dtor(local_1278);
       uVar11 = (int)uVar9 + 1;
       uVar8 = FUN_180213df0(&local_13b8);
       uVar9 = (ulonglong)uVar11;
       uVar6 = (longlong)(int)uVar11;
     } while ((ulonglong)(longlong)(int)uVar11 < uVar8);
   }
-  FUN_180048600(&local_13b8);
-  FUN_180048600(local_12b0);
-  uVar2 = FUN_1800a8df0(DAT_180d91db8,&local_13d8,"gpu_particle_indirect_arg",1);
-  local_13e0 = FUN_18008d0b0(uVar2);
-  FUN_180047830(&local_13d8);
-  uVar2 = FUN_180048370(local_12b0,"simulation_param_pass");
+  free_if_nonnull(&local_13b8);
+  free_if_nonnull(local_12b0);
+  uVar2 = find_shader_warn(DAT_180d91db8,&local_13d8,"gpu_particle_indirect_arg",1);
+  local_13e0 = smart_ptr_get(uVar2);
+  refcounted_release(&local_13d8);
+  uVar2 = const_string32_init_from_cstr(local_12b0,"simulation_param_pass");
   uVar2 = shader_parse_flag(local_13e0,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar2,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar2,0,0);
   FUN_180219a00(param_2,&local_13e0,uVar2);
-  FUN_180046510(local_12b0);
-  uVar2 = FUN_180048370(local_12b0,"render_param_pass");
+  rgl_string_base_dtor(local_12b0);
+  uVar2 = const_string32_init_from_cstr(local_12b0,"render_param_pass");
   uVar2 = shader_parse_flag(local_13e0,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar2,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar2,0,0);
   FUN_180219a00(param_2,&local_13e0,uVar2);
-  FUN_180046510(local_12b0);
-  uVar2 = FUN_180048370(local_12b0,"gpu_tick_param_pass");
+  rgl_string_base_dtor(local_12b0);
+  uVar2 = const_string32_init_from_cstr(local_12b0,"gpu_tick_param_pass");
   uVar2 = shader_parse_flag(local_13e0,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar2,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar2,0,0);
   FUN_180219a00(param_2,&local_13e0,uVar2);
-  FUN_180046510(local_12b0);
-  FUN_18005af20(local_12b0);
-  FUN_18005af20(&local_13b8);
-  uVar2 = FUN_1800a8df0(DAT_180d91db8,&local_13d8,"gpu_particle_inner_sort",1);
-  uVar2 = FUN_18008d0b0(uVar2);
-  FUN_180047830(&local_13d8);
+  rgl_string_base_dtor(local_12b0);
+  intrusive_list_head_init_3(local_12b0);
+  intrusive_list_head_init_3(&local_13b8);
+  uVar2 = find_shader_warn(DAT_180d91db8,&local_13d8,"gpu_particle_inner_sort",1);
+  uVar2 = smart_ptr_get(uVar2);
+  refcounted_release(&local_13d8);
   local_13f8 = uVar2;
   FUN_180209b80(param_1,0,&local_13b8,local_12b0);
   lVar10 = FUN_180213df0(&local_13b8);
@@ -5583,26 +5588,26 @@ void shader_set_compile_flags(undefined8 param_1,undefined8 param_2)
   if (lVar10 != 0) {
     do {
       puVar4 = (undefined8 *)FUN_180213e00(&local_13b8,uVar6);
-      FUN_1800a8ef0(&local_12e8,*puVar4,0,0);
-      uVar2 = FUN_180048370(local_1278,"gpu_particle_inner_sort");
+      pod_init_3field(&local_12e8,*puVar4,0,0);
+      uVar2 = const_string32_init_from_cstr(local_1278,"gpu_particle_inner_sort");
       uVar2 = resource_find_shader_warn(DAT_180d91db8,&local_13c8,uVar2);
-      local_13d8 = FUN_18008d0b0(uVar2);
+      local_13d8 = smart_ptr_get(uVar2);
       FUN_180219a00(param_2,&local_13d8);
-      FUN_180047830(&local_13c8);
-      FUN_180046510(local_1278);
+      refcounted_release(&local_13c8);
+      rgl_string_base_dtor(local_1278);
       uVar11 = (int)uVar9 + 1;
       uVar8 = FUN_180213df0(&local_13b8);
       uVar9 = (ulonglong)uVar11;
       uVar6 = (longlong)(int)uVar11;
     } while ((ulonglong)(longlong)(int)uVar11 < uVar8);
   }
-  FUN_180048600(&local_13b8);
-  FUN_180048600(local_12b0);
-  FUN_18005af20(local_12b0);
-  FUN_18005af20(&local_13b8);
-  uVar2 = FUN_1800a8df0(DAT_180d91db8,&local_13d8,"gpu_particle_outer_sort",1);
-  uVar2 = FUN_18008d0b0(uVar2);
-  FUN_180047830(&local_13d8);
+  free_if_nonnull(&local_13b8);
+  free_if_nonnull(local_12b0);
+  intrusive_list_head_init_3(local_12b0);
+  intrusive_list_head_init_3(&local_13b8);
+  uVar2 = find_shader_warn(DAT_180d91db8,&local_13d8,"gpu_particle_outer_sort",1);
+  uVar2 = smart_ptr_get(uVar2);
+  refcounted_release(&local_13d8);
   local_13f8 = uVar2;
   FUN_180209b80(param_1,0,&local_13b8,local_12b0);
   lVar10 = FUN_180213df0(&local_13b8);
@@ -5611,26 +5616,26 @@ void shader_set_compile_flags(undefined8 param_1,undefined8 param_2)
   if (lVar10 != 0) {
     do {
       puVar4 = (undefined8 *)FUN_180213e00(&local_13b8,uVar6);
-      FUN_1800a8ef0(&local_12e8,*puVar4,0,0);
-      uVar2 = FUN_180048370(local_1278,"gpu_particle_outer_sort");
+      pod_init_3field(&local_12e8,*puVar4,0,0);
+      uVar2 = const_string32_init_from_cstr(local_1278,"gpu_particle_outer_sort");
       uVar2 = resource_find_shader_warn(DAT_180d91db8,&local_13c8,uVar2);
-      local_13d8 = FUN_18008d0b0(uVar2);
+      local_13d8 = smart_ptr_get(uVar2);
       FUN_180219a00(param_2,&local_13d8);
-      FUN_180047830(&local_13c8);
-      FUN_180046510(local_1278);
+      refcounted_release(&local_13c8);
+      rgl_string_base_dtor(local_1278);
       uVar11 = (int)uVar9 + 1;
       uVar8 = FUN_180213df0(&local_13b8);
       uVar9 = (ulonglong)uVar11;
       uVar6 = (longlong)(int)uVar11;
     } while ((ulonglong)(longlong)(int)uVar11 < uVar8);
   }
-  FUN_180048600(&local_13b8);
-  FUN_180048600(local_12b0);
-  FUN_18005af20(local_1278);
-  FUN_18005af20(&local_13b8);
-  uVar2 = FUN_1800a8df0(DAT_180d91db8,&local_13d8,"gpu_particle_pre_sort",1);
-  uVar2 = FUN_18008d0b0(uVar2);
-  FUN_180047830(&local_13d8);
+  free_if_nonnull(&local_13b8);
+  free_if_nonnull(local_12b0);
+  intrusive_list_head_init_3(local_1278);
+  intrusive_list_head_init_3(&local_13b8);
+  uVar2 = find_shader_warn(DAT_180d91db8,&local_13d8,"gpu_particle_pre_sort",1);
+  uVar2 = smart_ptr_get(uVar2);
+  refcounted_release(&local_13d8);
   local_13f8 = uVar2;
   FUN_180209b80(param_1,0,&local_13b8,local_1278);
   lVar10 = FUN_180213df0(&local_13b8);
@@ -5639,34 +5644,34 @@ void shader_set_compile_flags(undefined8 param_1,undefined8 param_2)
   if (lVar10 != 0) {
     do {
       puVar4 = (undefined8 *)FUN_180213e00(&local_13b8,uVar6);
-      FUN_1800a8ef0(&local_12e8,*puVar4,0,0);
-      uVar2 = FUN_180048370(local_12b0,"gpu_particle_pre_sort");
+      pod_init_3field(&local_12e8,*puVar4,0,0);
+      uVar2 = const_string32_init_from_cstr(local_12b0,"gpu_particle_pre_sort");
       uVar2 = resource_find_shader_warn(DAT_180d91db8,&local_13c8,uVar2);
-      local_13d8 = FUN_18008d0b0(uVar2);
+      local_13d8 = smart_ptr_get(uVar2);
       FUN_180219a00(param_2,&local_13d8);
-      FUN_180047830(&local_13c8);
-      FUN_180046510(local_12b0);
+      refcounted_release(&local_13c8);
+      rgl_string_base_dtor(local_12b0);
       uVar11 = (int)uVar9 + 1;
       uVar8 = FUN_180213df0(&local_13b8);
       uVar9 = (ulonglong)uVar11;
       uVar6 = (longlong)(int)uVar11;
     } while ((ulonglong)(longlong)(int)uVar11 < uVar8);
   }
-  FUN_180048600(&local_13b8);
-  FUN_180048600(local_1278);
-  FUN_18005af20(local_12b0);
-  FUN_18005af20(&local_13b8);
-  uVar2 = FUN_1800a8df0(DAT_180d91db8,&local_13d8,"gpu_particle_simulator",1);
-  uVar2 = FUN_18008d0b0(uVar2);
-  FUN_180047830(&local_13d8);
-  uVar5 = FUN_180048370(&local_12e8,"use_vector_field_turbulence");
+  free_if_nonnull(&local_13b8);
+  free_if_nonnull(local_1278);
+  intrusive_list_head_init_3(local_12b0);
+  intrusive_list_head_init_3(&local_13b8);
+  uVar2 = find_shader_warn(DAT_180d91db8,&local_13d8,"gpu_particle_simulator",1);
+  uVar2 = smart_ptr_get(uVar2);
+  refcounted_release(&local_13d8);
+  uVar5 = const_string32_init_from_cstr(&local_12e8,"use_vector_field_turbulence");
   local_13c8 = shader_parse_flag(uVar2,uVar5,1);
-  FUN_180063870(local_12b0,&local_13c8);
-  FUN_180046510(&local_12e8);
-  uVar5 = FUN_180048370(local_1198,"kill_by_water_height");
+  vector_push_back(local_12b0,&local_13c8);
+  rgl_string_base_dtor(&local_12e8);
+  uVar5 = const_string32_init_from_cstr(local_1198,"kill_by_water_height");
   local_13c8 = shader_parse_flag(uVar2,uVar5,1);
-  FUN_180063870(local_12b0,&local_13c8);
-  FUN_180046510(local_1198);
+  vector_push_back(local_12b0,&local_13c8);
+  rgl_string_base_dtor(local_1198);
   local_13f8 = uVar2;
   FUN_180209b80(param_1,0,&local_13b8,local_12b0);
   lVar10 = FUN_180213df0(&local_13b8);
@@ -5675,26 +5680,26 @@ void shader_set_compile_flags(undefined8 param_1,undefined8 param_2)
   if (lVar10 != 0) {
     do {
       puVar4 = (undefined8 *)FUN_180213e00(&local_13b8,uVar6);
-      FUN_1800a8ef0(&local_12e8,*puVar4,0,0);
-      uVar2 = FUN_180048370(local_1278,"gpu_particle_simulator");
+      pod_init_3field(&local_12e8,*puVar4,0,0);
+      uVar2 = const_string32_init_from_cstr(local_1278,"gpu_particle_simulator");
       uVar2 = resource_find_shader_warn(DAT_180d91db8,&local_13c8,uVar2);
-      local_13d8 = FUN_18008d0b0(uVar2);
+      local_13d8 = smart_ptr_get(uVar2);
       FUN_180219a00(param_2,&local_13d8);
-      FUN_180047830(&local_13c8);
-      FUN_180046510(local_1278);
+      refcounted_release(&local_13c8);
+      rgl_string_base_dtor(local_1278);
       uVar11 = (int)uVar9 + 1;
       uVar8 = FUN_180213df0(&local_13b8);
       uVar9 = (ulonglong)uVar11;
       uVar6 = (longlong)(int)uVar11;
     } while ((ulonglong)(longlong)(int)uVar11 < uVar8);
   }
-  FUN_180048600(&local_13b8);
-  FUN_180048600(local_12b0);
-  FUN_18005af20(local_1198);
-  FUN_18005af20(local_1278);
-  uVar2 = FUN_1800a8df0(DAT_180d91db8,&local_13d8,"gpu_particle_fillrate_analyzer",1);
-  uVar2 = FUN_18008d0b0(uVar2);
-  FUN_180047830(&local_13d8);
+  free_if_nonnull(&local_13b8);
+  free_if_nonnull(local_12b0);
+  intrusive_list_head_init_3(local_1198);
+  intrusive_list_head_init_3(local_1278);
+  uVar2 = find_shader_warn(DAT_180d91db8,&local_13d8,"gpu_particle_fillrate_analyzer",1);
+  uVar2 = smart_ptr_get(uVar2);
+  refcounted_release(&local_13d8);
   local_13f8 = uVar2;
   FUN_180209b80(param_1,0,local_1278,local_1198);
   lVar10 = FUN_180213df0(local_1278);
@@ -5703,339 +5708,339 @@ void shader_set_compile_flags(undefined8 param_1,undefined8 param_2)
   if (lVar10 != 0) {
     do {
       puVar4 = (undefined8 *)FUN_180213e00(local_1278,uVar6);
-      FUN_1800a8ef0(&local_12e8,*puVar4,0,0);
-      uVar2 = FUN_180048370(local_12b0,"gpu_particle_fillrate_analyzer");
+      pod_init_3field(&local_12e8,*puVar4,0,0);
+      uVar2 = const_string32_init_from_cstr(local_12b0,"gpu_particle_fillrate_analyzer");
       uVar2 = resource_find_shader_warn(DAT_180d91db8,&local_13c8,uVar2);
-      local_13d8 = FUN_18008d0b0(uVar2);
+      local_13d8 = smart_ptr_get(uVar2);
       FUN_180219a00(param_2,&local_13d8);
-      FUN_180047830(&local_13c8);
-      FUN_180046510(local_12b0);
+      refcounted_release(&local_13c8);
+      rgl_string_base_dtor(local_12b0);
       uVar11 = (int)uVar9 + 1;
       uVar8 = FUN_180213df0(local_1278);
       uVar9 = (ulonglong)uVar11;
       uVar6 = (longlong)(int)uVar11;
     } while ((ulonglong)(longlong)(int)uVar11 < uVar8);
   }
-  FUN_180048600(local_1278);
-  FUN_180048600(local_1198);
-  FUN_18005af20(&local_13b8);
-  uVar2 = FUN_1800a8df0(DAT_180d91db8,&local_13d8,"adaptive_terrain_compute",1);
-  uVar2 = FUN_18008d0b0(uVar2);
-  FUN_180047830(&local_13d8);
-  uVar5 = FUN_18004c160(local_1158,"subd_terrain_lod");
+  free_if_nonnull(local_1278);
+  free_if_nonnull(local_1198);
+  intrusive_list_head_init_3(&local_13b8);
+  uVar2 = find_shader_warn(DAT_180d91db8,&local_13d8,"adaptive_terrain_compute",1);
+  uVar2 = smart_ptr_get(uVar2);
+  refcounted_release(&local_13d8);
+  uVar5 = const_string64_init_from_cstr(local_1158,"subd_terrain_lod");
   local_13c8 = shader_parse_flag(uVar2,uVar5,1);
-  FUN_180063870(&local_13b8,&local_13c8);
-  FUN_180046510(local_1158);
-  uVar5 = FUN_18004c160(local_f78,"subd_terrain_init");
+  vector_push_back(&local_13b8,&local_13c8);
+  rgl_string_base_dtor(local_1158);
+  uVar5 = const_string64_init_from_cstr(local_f78,"subd_terrain_init");
   local_13c8 = shader_parse_flag(uVar2,uVar5,1);
-  FUN_180063870(&local_13b8,&local_13c8);
-  FUN_180046510(local_f78);
-  uVar5 = FUN_18004c160(local_fd8,"subd_terrain_update_indirect");
+  vector_push_back(&local_13b8,&local_13c8);
+  rgl_string_base_dtor(local_f78);
+  uVar5 = const_string64_init_from_cstr(local_fd8,"subd_terrain_update_indirect");
   local_13c8 = shader_parse_flag(uVar2,uVar5,1);
-  FUN_180063870(&local_13b8,&local_13c8);
-  FUN_180046510(local_fd8);
-  uVar5 = FUN_18004c160(local_1038,"subd_terrain_update_draw");
+  vector_push_back(&local_13b8,&local_13c8);
+  rgl_string_base_dtor(local_fd8);
+  uVar5 = const_string64_init_from_cstr(local_1038,"subd_terrain_update_draw");
   local_13c8 = shader_parse_flag(uVar2,uVar5,1);
-  FUN_180063870(&local_13b8,&local_13c8);
-  FUN_180046510(local_1038);
-  uVar5 = FUN_18004c160(local_1098,"subd_terrain_update_child_keys_pass");
+  vector_push_back(&local_13b8,&local_13c8);
+  rgl_string_base_dtor(local_1038);
+  uVar5 = const_string64_init_from_cstr(local_1098,"subd_terrain_update_child_keys_pass");
   local_13c8 = shader_parse_flag(uVar2,uVar5,1);
-  FUN_180063870(&local_13b8,&local_13c8);
-  FUN_180046510(local_1098);
-  uVar5 = FUN_18004c160(local_10f8,"subd_terrain_update_child_keys_indirect_params");
+  vector_push_back(&local_13b8,&local_13c8);
+  rgl_string_base_dtor(local_1098);
+  uVar5 = const_string64_init_from_cstr(local_10f8,"subd_terrain_update_child_keys_indirect_params");
   local_13c8 = shader_parse_flag(uVar2,uVar5,1);
-  FUN_180063870(&local_13b8,&local_13c8);
-  FUN_180046510(local_10f8);
+  vector_push_back(&local_13b8,&local_13c8);
+  rgl_string_base_dtor(local_10f8);
   lVar10 = FUN_180213df0(&local_13b8);
   uVar9 = uVar7;
   if (lVar10 != 0) {
     do {
       puVar4 = (undefined8 *)FUN_180213e00(&local_13b8,uVar9);
-      FUN_1800a8ef0(&local_12e8,*puVar4,0,0);
-      uVar2 = FUN_180048370(local_12b0,"adaptive_terrain_compute");
+      pod_init_3field(&local_12e8,*puVar4,0,0);
+      uVar2 = const_string32_init_from_cstr(local_12b0,"adaptive_terrain_compute");
       uVar2 = resource_find_shader_warn(DAT_180d91db8,&local_13c8,uVar2);
-      local_13d8 = FUN_18008d0b0(uVar2);
+      local_13d8 = smart_ptr_get(uVar2);
       FUN_180219a00(param_2,&local_13d8);
-      FUN_180047830(&local_13c8);
-      FUN_180046510(local_12b0);
+      refcounted_release(&local_13c8);
+      rgl_string_base_dtor(local_12b0);
       uVar11 = (int)uVar7 + 1;
       uVar7 = (ulonglong)uVar11;
       uVar6 = FUN_180213df0(&local_13b8);
       uVar9 = (longlong)(int)uVar11;
     } while ((ulonglong)(longlong)(int)uVar11 < uVar6);
   }
-  FUN_180048600(&local_13b8);
-  uVar2 = FUN_1800a8df0(DAT_180d91db8,&local_13d8,"water_simulation",1);
-  local_13e0 = FUN_18008d0b0(uVar2);
-  FUN_180047830(&local_13d8);
-  uVar2 = FUN_180048370(local_12b0,"h0_pass");
+  free_if_nonnull(&local_13b8);
+  uVar2 = find_shader_warn(DAT_180d91db8,&local_13d8,"water_simulation",1);
+  local_13e0 = smart_ptr_get(uVar2);
+  refcounted_release(&local_13d8);
+  uVar2 = const_string32_init_from_cstr(local_12b0,"h0_pass");
   uVar2 = shader_parse_flag(local_13e0,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar2,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar2,0,0);
   FUN_180219a00(param_2,&local_13e0,uVar2);
-  FUN_180046510(local_12b0);
-  uVar2 = FUN_180048370(local_f18,"ht_pass");
+  rgl_string_base_dtor(local_12b0);
+  uVar2 = const_string32_init_from_cstr(local_f18,"ht_pass");
   uVar2 = shader_parse_flag(local_13e0,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar2,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar2,0,0);
   FUN_180219a00(param_2,&local_13e0,uVar2);
-  FUN_180046510(local_f18);
-  uVar2 = FUN_180048370(local_ee0,"fft_pass");
+  rgl_string_base_dtor(local_f18);
+  uVar2 = const_string32_init_from_cstr(local_ee0,"fft_pass");
   uVar2 = shader_parse_flag(local_13e0,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar2,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar2,0,0);
   FUN_180219a00(param_2,&local_13e0,uVar2);
-  FUN_180046510(local_ee0);
-  uVar2 = FUN_180048370(local_ea8,"disp_gen");
+  rgl_string_base_dtor(local_ee0);
+  uVar2 = const_string32_init_from_cstr(local_ea8,"disp_gen");
   uVar2 = shader_parse_flag(local_13e0,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar2,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar2,0,0);
   FUN_180219a00(param_2,&local_13e0,uVar2);
-  FUN_180046510(local_ea8);
-  uVar2 = FUN_180048370(local_e70,"deform_process");
+  rgl_string_base_dtor(local_ea8);
+  uVar2 = const_string32_init_from_cstr(local_e70,"deform_process");
   uVar2 = shader_parse_flag(local_13e0,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar2,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar2,0,0);
   FUN_180219a00(param_2,&local_13e0,uVar2);
-  FUN_180046510(local_e70);
-  uVar2 = FUN_180048370(local_e38,"grad_fold_gen");
+  rgl_string_base_dtor(local_e70);
+  uVar2 = const_string32_init_from_cstr(local_e38,"grad_fold_gen");
   uVar2 = shader_parse_flag(local_13e0,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar2,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar2,0,0);
   FUN_180219a00(param_2,&local_13e0,uVar2);
-  FUN_180046510(local_e38);
-  uVar2 = FUN_180048370(local_e00,"mip_gen");
+  rgl_string_base_dtor(local_e38);
+  uVar2 = const_string32_init_from_cstr(local_e00,"mip_gen");
   uVar2 = shader_parse_flag(local_13e0,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar2,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar2,0,0);
   FUN_180219a00(param_2,&local_13e0,uVar2);
-  FUN_180046510(local_e00);
-  uVar2 = FUN_180048370(local_10f8,"deform_clear");
+  rgl_string_base_dtor(local_e00);
+  uVar2 = const_string32_init_from_cstr(local_10f8,"deform_clear");
   uVar2 = shader_parse_flag(local_13e0,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar2,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar2,0,0);
   FUN_180219a00(param_2,&local_13e0,uVar2);
-  FUN_180046510(local_10f8);
-  uVar2 = FUN_180048370(local_1098,"blur_foam");
+  rgl_string_base_dtor(local_10f8);
+  uVar2 = const_string32_init_from_cstr(local_1098,"blur_foam");
   uVar2 = shader_parse_flag(local_13e0,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar2,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar2,0,0);
   FUN_180219a00(param_2,&local_13e0,uVar2);
-  FUN_180046510(local_1098);
-  uVar2 = FUN_180048370(local_1038,"transpose_fft");
+  rgl_string_base_dtor(local_1098);
+  uVar2 = const_string32_init_from_cstr(local_1038,"transpose_fft");
   uVar2 = shader_parse_flag(local_13e0,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar2,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar2,0,0);
   FUN_180219a00(param_2,&local_13e0,uVar2);
-  FUN_180046510(local_1038);
-  uVar2 = FUN_18004c160(local_6a8,"generate_displaced_water_heightmap");
+  rgl_string_base_dtor(local_1038);
+  uVar2 = const_string64_init_from_cstr(local_6a8,"generate_displaced_water_heightmap");
   uVar2 = resource_find_shader_warn(DAT_180d91db8,&local_13d8,uVar2,1);
-  local_13c8 = FUN_18008d0b0(uVar2);
-  FUN_180047830(&local_13d8);
-  FUN_180046510(local_6a8);
-  uVar2 = FUN_1800a8ef0(local_1278,0,0,1);
+  local_13c8 = smart_ptr_get(uVar2);
+  refcounted_release(&local_13d8);
+  rgl_string_base_dtor(local_6a8);
+  uVar2 = pod_init_3field(local_1278,0,0,1);
   FUN_180219a00(param_2,&local_13c8,uVar2);
-  uVar2 = FUN_1800a8df0(DAT_180d91db8,&local_1368,"water_simulation_macro",1);
-  local_13e8 = FUN_18008d0b0(uVar2);
-  FUN_180047830(&local_1368);
-  uVar2 = FUN_18004c160(local_dc8,"low_resolution");
+  uVar2 = find_shader_warn(DAT_180d91db8,&local_1368,"water_simulation_macro",1);
+  local_13e8 = smart_ptr_get(uVar2);
+  refcounted_release(&local_1368);
+  uVar2 = const_string64_init_from_cstr(local_dc8,"low_resolution");
   uVar9 = shader_parse_flag(local_13e8,uVar2,1);
-  FUN_180046510(local_dc8);
-  uVar2 = FUN_18004c160(local_d68,"h0_pass");
+  rgl_string_base_dtor(local_dc8);
+  uVar2 = const_string64_init_from_cstr(local_d68,"h0_pass");
   uVar2 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar2,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar2,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_d68);
-  uVar2 = FUN_18004c160(local_d08,"ht_pass");
+  rgl_string_base_dtor(local_d68);
+  uVar2 = const_string64_init_from_cstr(local_d08,"ht_pass");
   uVar2 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar2,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar2,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_d08);
-  uVar2 = FUN_18004c160(local_ca8,"fft_pass");
+  rgl_string_base_dtor(local_d08);
+  uVar2 = const_string64_init_from_cstr(local_ca8,"fft_pass");
   uVar2 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar2,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar2,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_ca8);
-  uVar2 = FUN_18004c160(local_c48,"transpose_fft");
+  rgl_string_base_dtor(local_ca8);
+  uVar2 = const_string64_init_from_cstr(local_c48,"transpose_fft");
   uVar2 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar2,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar2,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_c48);
-  uVar2 = FUN_18004c160(local_be8,"disp_gen");
+  rgl_string_base_dtor(local_c48);
+  uVar2 = const_string64_init_from_cstr(local_be8,"disp_gen");
   uVar2 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar2,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar2,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_be8);
-  uVar2 = FUN_18004c160(local_b88,"deform_process");
+  rgl_string_base_dtor(local_be8);
+  uVar2 = const_string64_init_from_cstr(local_b88,"deform_process");
   uVar2 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar2,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar2,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_b88);
-  uVar2 = FUN_18004c160(local_b28,"grad_fold_gen");
+  rgl_string_base_dtor(local_b88);
+  uVar2 = const_string64_init_from_cstr(local_b28,"grad_fold_gen");
   uVar2 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar2,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar2,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_b28);
-  uVar2 = FUN_18004c160(local_ac8,"grad_fold_clear");
+  rgl_string_base_dtor(local_b28);
+  uVar2 = const_string64_init_from_cstr(local_ac8,"grad_fold_clear");
   uVar2 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar2,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar2,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_ac8);
-  uVar2 = FUN_18004c160(local_a68,"mip_gen");
+  rgl_string_base_dtor(local_ac8);
+  uVar2 = const_string64_init_from_cstr(local_a68,"mip_gen");
   uVar2 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar2,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar2,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_a68);
-  uVar2 = FUN_18004c160(local_a08,"transform_wake");
+  rgl_string_base_dtor(local_a68);
+  uVar2 = const_string64_init_from_cstr(local_a08,"transform_wake");
   uVar2 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar2,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar2,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_a08);
-  uVar2 = FUN_18004c160(local_9a8,"inject_wake");
+  rgl_string_base_dtor(local_a08);
+  uVar2 = const_string64_init_from_cstr(local_9a8,"inject_wake");
   uVar2 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar2,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar2,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_9a8);
-  uVar2 = FUN_18004c160(local_948,"blur_wake");
+  rgl_string_base_dtor(local_9a8);
+  uVar2 = const_string64_init_from_cstr(local_948,"blur_wake");
   uVar2 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar2,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar2,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_948);
-  uVar2 = FUN_18004c160(local_8e8,"generate_wake_normals");
+  rgl_string_base_dtor(local_948);
+  uVar2 = const_string64_init_from_cstr(local_8e8,"generate_wake_normals");
   uVar2 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar2,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar2,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_8e8);
-  uVar2 = FUN_18004c160(local_888,"blur_foam");
+  rgl_string_base_dtor(local_8e8);
+  uVar2 = const_string64_init_from_cstr(local_888,"blur_foam");
   uVar2 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar2,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar2,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_888);
-  uVar2 = FUN_18004c160(local_828,"deform_clear");
+  rgl_string_base_dtor(local_888);
+  uVar2 = const_string64_init_from_cstr(local_828,"deform_clear");
   uVar2 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar2,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar2,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_828);
-  uVar2 = FUN_18004c160(local_7c8,"calculate_water_scattering_transmittance");
+  rgl_string_base_dtor(local_828);
+  uVar2 = const_string64_init_from_cstr(local_7c8,"calculate_water_scattering_transmittance");
   uVar2 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar2,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar2,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_7c8);
-  uVar2 = FUN_18004c160(local_768,"h0_pass");
+  rgl_string_base_dtor(local_7c8);
+  uVar2 = const_string64_init_from_cstr(local_768,"h0_pass");
   uVar6 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar6 | uVar9,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar6 | uVar9,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_768);
-  uVar2 = FUN_18004c160(local_708,"ht_pass");
+  rgl_string_base_dtor(local_768);
+  uVar2 = const_string64_init_from_cstr(local_708,"ht_pass");
   uVar6 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar6 | uVar9,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar6 | uVar9,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_708);
-  uVar2 = FUN_18004c160(local_3a8,"fft_pass");
+  rgl_string_base_dtor(local_708);
+  uVar2 = const_string64_init_from_cstr(local_3a8,"fft_pass");
   uVar6 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar6 | uVar9,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar6 | uVar9,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_3a8);
-  uVar2 = FUN_18004c160(local_648,"transpose_fft");
+  rgl_string_base_dtor(local_3a8);
+  uVar2 = const_string64_init_from_cstr(local_648,"transpose_fft");
   uVar6 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar6 | uVar9,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar6 | uVar9,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_648);
-  uVar2 = FUN_18004c160(local_5e8,"disp_gen");
+  rgl_string_base_dtor(local_648);
+  uVar2 = const_string64_init_from_cstr(local_5e8,"disp_gen");
   uVar6 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar6 | uVar9,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar6 | uVar9,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_5e8);
-  uVar2 = FUN_18004c160(local_588,"deform_process");
+  rgl_string_base_dtor(local_5e8);
+  uVar2 = const_string64_init_from_cstr(local_588,"deform_process");
   uVar6 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar6 | uVar9,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar6 | uVar9,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_588);
-  uVar2 = FUN_18004c160(local_528,"grad_fold_gen");
+  rgl_string_base_dtor(local_588);
+  uVar2 = const_string64_init_from_cstr(local_528,"grad_fold_gen");
   uVar6 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar6 | uVar9,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar6 | uVar9,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_528);
-  uVar2 = FUN_18004c160(local_4c8,"grad_fold_clear");
+  rgl_string_base_dtor(local_528);
+  uVar2 = const_string64_init_from_cstr(local_4c8,"grad_fold_clear");
   uVar6 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar6 | uVar9,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar6 | uVar9,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_4c8);
-  uVar2 = FUN_18004c160(local_468,"mip_gen");
+  rgl_string_base_dtor(local_4c8);
+  uVar2 = const_string64_init_from_cstr(local_468,"mip_gen");
   uVar6 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar6 | uVar9,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar6 | uVar9,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_468);
-  uVar2 = FUN_18004c160(local_408,"transform_wake");
+  rgl_string_base_dtor(local_468);
+  uVar2 = const_string64_init_from_cstr(local_408,"transform_wake");
   uVar6 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar6 | uVar9,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar6 | uVar9,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_408);
-  uVar2 = FUN_18004c160(local_a8,"inject_wake");
+  rgl_string_base_dtor(local_408);
+  uVar2 = const_string64_init_from_cstr(local_a8,"inject_wake");
   uVar6 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar6 | uVar9,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar6 | uVar9,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_a8);
-  uVar2 = FUN_18004c160(local_348,"blur_wake");
+  rgl_string_base_dtor(local_a8);
+  uVar2 = const_string64_init_from_cstr(local_348,"blur_wake");
   uVar6 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar6 | uVar9,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar6 | uVar9,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_348);
-  uVar2 = FUN_18004c160(local_2e8,"generate_wake_normals");
+  rgl_string_base_dtor(local_348);
+  uVar2 = const_string64_init_from_cstr(local_2e8,"generate_wake_normals");
   uVar6 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar6 | uVar9,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar6 | uVar9,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_2e8);
-  uVar2 = FUN_18004c160(local_288,"blur_foam");
+  rgl_string_base_dtor(local_2e8);
+  uVar2 = const_string64_init_from_cstr(local_288,"blur_foam");
   uVar6 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar6 | uVar9,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar6 | uVar9,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_288);
-  uVar2 = FUN_18004c160(local_228,"deform_clear");
+  rgl_string_base_dtor(local_288);
+  uVar2 = const_string64_init_from_cstr(local_228,"deform_clear");
   uVar6 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar6 | uVar9,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar6 | uVar9,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_228);
-  uVar2 = FUN_18004c160(local_1c8,"calculate_water_scattering_transmittance");
+  rgl_string_base_dtor(local_228);
+  uVar2 = const_string64_init_from_cstr(local_1c8,"calculate_water_scattering_transmittance");
   uVar6 = shader_parse_flag(local_13e8,uVar2,1);
-  uVar2 = FUN_1800a8ef0(&local_12e8,uVar6 | uVar9,0,0);
+  uVar2 = pod_init_3field(&local_12e8,uVar6 | uVar9,0,0);
   FUN_180219a00(param_2,&local_13e8,uVar2);
-  FUN_180046510(local_1c8);
-  uVar2 = FUN_1800a8df0(DAT_180d91db8,&local_1388,"underwater_volume",1);
-  local_13d8 = FUN_18008d0b0(uVar2);
-  FUN_180047830(&local_1388);
-  uVar2 = FUN_1800a8ef0(local_1198,0,0,4);
+  rgl_string_base_dtor(local_1c8);
+  uVar2 = find_shader_warn(DAT_180d91db8,&local_1388,"underwater_volume",1);
+  local_13d8 = smart_ptr_get(uVar2);
+  refcounted_release(&local_1388);
+  uVar2 = pod_init_3field(local_1198,0,0,4);
   FUN_180219a00(param_2,&local_13d8,uVar2);
-  uVar2 = FUN_1800a8df0(DAT_180d91db8,&local_1370,"caustic_generation",1);
-  local_13c8 = FUN_18008d0b0(uVar2);
-  FUN_180047830(&local_1370);
-  uVar2 = FUN_1800a8ef0(local_12f8,0,0,1);
+  uVar2 = find_shader_warn(DAT_180d91db8,&local_1370,"caustic_generation",1);
+  local_13c8 = smart_ptr_get(uVar2);
+  refcounted_release(&local_1370);
+  uVar2 = pod_init_3field(local_12f8,0,0,1);
   FUN_180219a00(param_2,&local_13c8,uVar2);
-  uVar2 = FUN_18004c160(local_168,"postfx_cas_cs");
+  uVar2 = const_string64_init_from_cstr(local_168,"postfx_cas_cs");
   uVar2 = resource_find_shader_warn(DAT_180d91db8,&local_13d8,uVar2,1);
-  local_13e0 = FUN_18008d0b0(uVar2);
-  FUN_180047830(&local_13d8);
-  FUN_180046510(local_168);
-  uVar2 = FUN_180048370(local_fd8,"supports_half");
+  local_13e0 = smart_ptr_get(uVar2);
+  refcounted_release(&local_13d8);
+  rgl_string_base_dtor(local_168);
+  uVar2 = const_string32_init_from_cstr(local_fd8,"supports_half");
   uVar2 = shader_parse_flag(local_13e0,uVar2,1);
-  FUN_180046510(local_fd8);
-  uVar5 = FUN_1800a8ef0(local_1308,0,0,4);
+  rgl_string_base_dtor(local_fd8);
+  uVar5 = pod_init_3field(local_1308,0,0,4);
   FUN_180219a00(param_2,&local_13e0,uVar5);
-  uVar2 = FUN_1800a8ef0(local_1318,uVar2,0,4);
+  uVar2 = pod_init_3field(local_1318,uVar2,0,4);
   FUN_180219a00(param_2,&local_13e0,uVar2);
-  uVar2 = FUN_18004c160(local_108,"postfx_fsr_upsample_cs");
+  uVar2 = const_string64_init_from_cstr(local_108,"postfx_fsr_upsample_cs");
   uVar2 = resource_find_shader_warn(DAT_180d91db8,&local_13d8,uVar2,1);
-  local_13e0 = FUN_18008d0b0(uVar2);
-  FUN_180047830(&local_13d8);
-  FUN_180046510(local_108);
-  uVar2 = FUN_180048370(local_f78,"supports_half");
+  local_13e0 = smart_ptr_get(uVar2);
+  refcounted_release(&local_13d8);
+  rgl_string_base_dtor(local_108);
+  uVar2 = const_string32_init_from_cstr(local_f78,"supports_half");
   uVar2 = shader_parse_flag(local_13e0,uVar2,1);
-  FUN_180046510(local_f78);
-  uVar5 = FUN_1800a8ef0(local_1328,0,0,4);
+  rgl_string_base_dtor(local_f78);
+  uVar5 = pod_init_3field(local_1328,0,0,4);
   FUN_180219a00(param_2,&local_13e0,uVar5);
-  uVar2 = FUN_1800a8ef0(&local_1348,uVar2,0,4);
+  uVar2 = pod_init_3field(&local_1348,uVar2,0,4);
   FUN_180219a00(param_2,&local_13e0,uVar2);
-  uVar2 = FUN_18004c160(local_1238,"postfx_fsr_sharpen_cs");
+  uVar2 = const_string64_init_from_cstr(local_1238,"postfx_fsr_sharpen_cs");
   uVar2 = resource_find_shader_warn(DAT_180d91db8,&local_13d8,uVar2,1);
-  local_13e8 = FUN_18008d0b0(uVar2);
-  FUN_180047830(&local_13d8);
-  FUN_180046510(local_1238);
-  uVar2 = FUN_180048370(local_1158,"supports_half");
+  local_13e8 = smart_ptr_get(uVar2);
+  refcounted_release(&local_13d8);
+  rgl_string_base_dtor(local_1238);
+  uVar2 = const_string32_init_from_cstr(local_1158,"supports_half");
   uVar2 = shader_parse_flag(local_13e8,uVar2,1);
-  FUN_180046510(local_1158);
-  uVar5 = FUN_1800a8ef0(&local_1358,0,0,4);
+  rgl_string_base_dtor(local_1158);
+  uVar5 = pod_init_3field(&local_1358,0,0,4);
   FUN_180219a00(param_2,&local_13e8,uVar5);
-  uVar2 = FUN_1800a8ef0(&local_1398,uVar2,0,4);
+  uVar2 = pod_init_3field(&local_1398,uVar2,0,4);
   FUN_180219a00(param_2,&local_13e8,uVar2);
   return;
 }

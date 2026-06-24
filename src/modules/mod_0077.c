@@ -70,7 +70,7 @@ void FUN_18072ea80(longlong param_1,undefined4 *param_2,longlong param_3,undefin
       *(undefined4 *)(puVar3 + 0x48) = local_30;
     }
     else {
-      FUN_18009dcf0((longlong *)(param_1 + 0x178),local_78);
+      render_item_string_vector_push((longlong *)(param_1 + 0x178),local_78);
     }
     local_60 = rglVarString::vftable;
     if (local_58 != 0) {
@@ -123,7 +123,7 @@ void FUN_18072ec80(longlong param_1,float param_2,undefined8 param_3,undefined4 
       local_58 = 0xffffffff;
       if (*(ulonglong *)(param_1 + 0x180) < *(ulonglong *)(param_1 + 0x188)) {
         *(ulonglong *)(param_1 + 0x180) = *(ulonglong *)(param_1 + 0x180) + 0x50;
-        FUN_18009df70();
+        render_item_move_construct();
       }
       else {
         FUN_1807332c0(plVar3,local_90);
@@ -1591,10 +1591,10 @@ LAB_180731496:
     do {
       if (*(ulonglong *)(param_1 + 0x180) < *(ulonglong *)(param_1 + 0x188)) {
         *(ulonglong *)(param_1 + 0x180) = *(ulonglong *)(param_1 + 0x180) + 0x50;
-        FUN_18009e010();
+        render_item_copy_construct();
       }
       else {
-        FUN_18009dcf0(param_1 + 0x178,(longlong)puVar13 * 0x50 + lVar14);
+        render_item_string_vector_push(param_1 + 0x178,(longlong)puVar13 * 0x50 + lVar14);
       }
       uVar18 = (int)puVar15 + 1;
       lVar14 = *(longlong *)(lVar7 + 0x178);
@@ -2065,7 +2065,7 @@ void FUN_180731b30(longlong param_1,float *param_2,float param_3)
   fStack_f4 = param_2[9];
   fStack_f0 = param_2[10];
   fStack_ec = param_2[0xb];
-  FUN_18008ee20(&local_118,DAT_180b276c8);
+  matrix_rotate_axis_3(&local_118,DAT_180b276c8);
   fStack_1d0 = param_3 * param_2[2] + param_2[0xe];
   fStack_1d4 = param_3 * param_2[1] + param_2[0xd];
   local_1d8 = param_3 * *param_2 + *pfVar1;
@@ -2102,7 +2102,7 @@ void FUN_180731b30(longlong param_1,float *param_2,float param_3)
   fStack_f4 = param_2[9];
   fStack_f0 = param_2[10];
   fStack_ec = param_2[0xb];
-  FUN_18008eb80(&local_118,DAT_180b26f54);
+  matrix_rotate_axis_1(&local_118,DAT_180b26f54);
   fStack_1d0 = param_3 * param_2[10] + param_2[0xe];
   fStack_1d4 = param_3 * param_2[9] + param_2[0xd];
   local_1d8 = param_3 * param_2[8] + *pfVar1;
@@ -2436,7 +2436,7 @@ void FUN_180732680(longlong param_1,undefined8 *param_2,float *param_3,float *pa
   local_138 = *(float *)ppuVar2;
   fStack_134 = *(float *)((longlong)ppuVar2 + 4);
   uStack_130 = ppuVar2[1];
-  FUN_18008dc30(&local_158);
+  matrix3_orthonormalize(&local_158);
   local_1a0 = SQRT(*param_3 * *param_3 + param_3[1] * param_3[1] + param_3[2] * param_3[2]);
   fVar3 = local_1a0 * DAT_180b26ad8;
   local_194 = (float)uStack_120 + fVar3 * fStack_140;
@@ -3123,7 +3123,7 @@ longlong * FUN_180733850(longlong *param_1,undefined1 param_2)
   if (iVar3 != 0) {
     std::_Throw_C_error(iVar3);
   }
-  FUN_180065460(local_a8,&DAT_180adebe8,param_2);
+  vsnprintf_format_buffer(local_a8,&DAT_180adebe8,param_2);
   lVar2 = -1;
   do {
     lVar4 = lVar2;
@@ -3175,7 +3175,7 @@ longlong * FUN_180733960(longlong *param_1,undefined2 param_2)
   if (iVar3 != 0) {
     std::_Throw_C_error(iVar3);
   }
-  FUN_180065460(local_a8,&DAT_180adebe8,param_2);
+  vsnprintf_format_buffer(local_a8,&DAT_180adebe8,param_2);
   lVar2 = -1;
   do {
     lVar4 = lVar2;
@@ -3227,7 +3227,7 @@ longlong * FUN_180733a70(longlong *param_1,short param_2)
   if (iVar3 != 0) {
     std::_Throw_C_error(iVar3);
   }
-  FUN_180065460(local_a8,&DAT_180adebe8,(int)param_2);
+  vsnprintf_format_buffer(local_a8,&DAT_180adebe8,(int)param_2);
   lVar2 = -1;
   do {
     lVar4 = lVar2;
@@ -3279,7 +3279,7 @@ longlong * FUN_180733b80(longlong *param_1,undefined4 param_2)
   if (iVar3 != 0) {
     std::_Throw_C_error(iVar3);
   }
-  FUN_180065460(local_a8,&DAT_180adebe8,param_2);
+  vsnprintf_format_buffer(local_a8,&DAT_180adebe8,param_2);
   lVar2 = -1;
   do {
     lVar4 = lVar2;
@@ -5527,7 +5527,7 @@ void FUN_180736670(undefined4 *param_1,undefined4 *param_2,float *param_3)
   param_2[0x1c] = param_1[4];
   param_2[0x1d] = param_1[1];
   param_2[0x1e] = param_1[2];
-  cVar13 = FUN_18008f420(param_3);
+  cVar13 = matrix_is_identity(param_3);
   fVar12 = DAT_180b27598;
   if (cVar13 != '\0') {
     param_2[3] = 0x3f800000;
@@ -7588,7 +7588,7 @@ void guid_to_string_alloc(longlong param_1,undefined8 param_2,undefined1 (*param
     FUN_180722e70();
   }
   else {
-    FUN_18005df60(param_1,&local_238);
+    var_string_vector_push_back_b(param_1,&local_238);
     lVar6 = local_230;
   }
   local_238 = rglVarString::vftable;
@@ -7672,7 +7672,7 @@ void FUN_180739980(longlong param_1,longlong param_2,longlong param_3,longlong p
     FUN_180722e70();
   }
   else {
-    FUN_18005df60(param_1,&local_50);
+    var_string_vector_push_back_b(param_1,&local_50);
     lVar3 = local_48;
   }
   local_50 = rglVarString::vftable;
@@ -7763,7 +7763,7 @@ ulonglong FUN_180739bb0(undefined8 param_1,longlong *param_2)
   local_d08 = 0xfffffffffffffffe;
   local_48 = DAT_180cfa388 ^ (ulonglong)auStack_de8;
   local_d30 = param_2;
-  FUN_18005b2c0();
+  vector_destruct_elements_0x20();
   local_d00 = &DAT_180da5480;
   iVar5 = _Mtx_lock(&DAT_180da5480);
   if (iVar5 != 0) {
@@ -8465,7 +8465,7 @@ void ** FUN_18073adc0(void **param_1,longlong *param_2,undefined8 param_3,undefi
   pvVar3 = _Dst;
   local_48 = pvVar5;
   if (param_1 != &local_50) {
-    FUN_18005c720(param_1);
+    var_string_move_assign(param_1);
     pvVar3 = *param_1;
     *param_1 = _Dst;
     local_48 = param_1[1];
@@ -8771,7 +8771,7 @@ undefined1 FUN_18073b400(undefined8 param_1,float *param_2,undefined8 param_3,fl
   puVar2 = &local_e8;
   local_138[2] = 8;
   do {
-    FUN_180061ed0(puVar2);
+    pointer_init_null(puVar2);
     puVar2 = puVar2 + 1;
     local_138[2] = local_138[2] + -1;
   } while (local_138[2] != 0);

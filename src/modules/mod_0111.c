@@ -1,10 +1,33 @@
-/* Module 111: address range 0x18096fbf0 .. 0x180973e00 */
-/* 92 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
+/*
+ * Module: fmod_runtime_manager (Module 111)
+ * Purpose: FMOD runtime manager vtable dispatch thunks, cached property setters,
+ *          GUID-keyed hash table lookups, and bank loader dispatch.
+ * Context: Part of TaleWorlds.Native.dll reverse-engineered via Ghidra 12.1.2.
+ *          This module implements the FMOD runtime manager's virtual method
+ *          dispatch layer. Group 1 functions retrieve the runtime context via
+ *          FUN_18091bf60() and forward to system vtable slots. Group 2 functions
+ *          check a property cache (via FUN_18096c560) before dispatching to
+ *          setter vtable slots. Group 4 functions perform GUID-keyed hash table
+ *          lookups across 29 different FMOD system sub-tables, each guarded by
+ *          a per-table mutex. FUN_180972930 is a large bank-loader dispatch
+ *          switch. FUN_180973ba0 retrieves software format; FUN_180973c20
+ *          inserts into a GUID hash table.
+ * Notes: Ghidra could not recover most indirect jump tables (annotated as
+ *        "WARNING: Could not recover jumptable"). All vtable offsets are
+ *        encoded in function names for traceability. Already-named functions
+ *        in this file: fmod_runtime_manager_load_bank_async,
+ *        fmod_runtime_manager_load_bank, fmod_memory_update_all.
+ */
 #include "../TaleWorlds.Native.h"
 
-/* FUN_18096fbf0 @ 0x18096fbf0 */
+/*
+ * fmod_runtime_dispatch_v1d0
+ * Purpose: Vtable dispatch to FMOD system slot 0x1d0.
+ * Notes: Calls FUN_18091bf60() for runtime context, then dispatches.
+ */
+/* fmod_runtime_dispatch_v1d0 @ 0x18096fbf0 */
 
-void FUN_18096fbf0(longlong *param_1)
+void fmod_runtime_dispatch_v1d0(longlong *param_1)
 
 {
   undefined8 uVar1;
@@ -19,9 +42,14 @@ void FUN_18096fbf0(longlong *param_1)
 
 
 
-/* FUN_18096fc20 @ 0x18096fc20 */
+/*
+ * fmod_runtime_dispatch_v1a8
+ * Purpose: Vtable dispatch to FMOD system slot 0x1a8.
+ * Notes: Calls FUN_18091bf60() for runtime context, then dispatches.
+ */
+/* fmod_runtime_dispatch_v1a8 @ 0x18096fc20 */
 
-void FUN_18096fc20(longlong *param_1)
+void fmod_runtime_dispatch_v1a8(longlong *param_1)
 
 {
   undefined8 uVar1;
@@ -36,9 +64,14 @@ void FUN_18096fc20(longlong *param_1)
 
 
 
-/* FUN_18096fc50 @ 0x18096fc50 */
+/*
+ * fmod_runtime_dispatch_v178
+ * Purpose: Vtable dispatch to FMOD system slot 0x178.
+ * Notes: Calls FUN_18091bf60() for runtime context, then dispatches.
+ */
+/* fmod_runtime_dispatch_v178 @ 0x18096fc50 */
 
-void FUN_18096fc50(longlong *param_1)
+void fmod_runtime_dispatch_v178(longlong *param_1)
 
 {
   undefined8 uVar1;
@@ -53,9 +86,14 @@ void FUN_18096fc50(longlong *param_1)
 
 
 
-/* FUN_18096fc80 @ 0x18096fc80 */
+/*
+ * fmod_runtime_dispatch_v1e0
+ * Purpose: Vtable dispatch to FMOD system slot 0x1e0.
+ * Notes: Calls FUN_18091bf60() for runtime context, then dispatches.
+ */
+/* fmod_runtime_dispatch_v1e0 @ 0x18096fc80 */
 
-void FUN_18096fc80(longlong *param_1)
+void fmod_runtime_dispatch_v1e0(longlong *param_1)
 
 {
   undefined8 uVar1;
@@ -70,9 +108,14 @@ void FUN_18096fc80(longlong *param_1)
 
 
 
-/* FUN_18096fcb0 @ 0x18096fcb0 */
+/*
+ * fmod_runtime_dispatch_v1a0
+ * Purpose: Vtable dispatch to FMOD system slot 0x1a0.
+ * Notes: Calls FUN_18091bf60() for runtime context, then dispatches.
+ */
+/* fmod_runtime_dispatch_v1a0 @ 0x18096fcb0 */
 
-void FUN_18096fcb0(longlong *param_1)
+void fmod_runtime_dispatch_v1a0(longlong *param_1)
 
 {
   undefined8 uVar1;
@@ -87,9 +130,14 @@ void FUN_18096fcb0(longlong *param_1)
 
 
 
-/* FUN_18096fce0 @ 0x18096fce0 */
+/*
+ * fmod_runtime_dispatch_v1d8
+ * Purpose: Vtable dispatch to FMOD system slot 0x1d8.
+ * Notes: Calls FUN_18091bf60() for runtime context, then dispatches.
+ */
+/* fmod_runtime_dispatch_v1d8 @ 0x18096fce0 */
 
-void FUN_18096fce0(longlong *param_1)
+void fmod_runtime_dispatch_v1d8(longlong *param_1)
 
 {
   undefined8 uVar1;
@@ -104,9 +152,14 @@ void FUN_18096fce0(longlong *param_1)
 
 
 
-/* FUN_18096fd10 @ 0x18096fd10 */
+/*
+ * fmod_runtime_dispatch_v240
+ * Purpose: Vtable dispatch to FMOD system slot 0x240.
+ * Notes: Calls FUN_18091bf60() for runtime context, then dispatches.
+ */
+/* fmod_runtime_dispatch_v240 @ 0x18096fd10 */
 
-void FUN_18096fd10(longlong *param_1)
+void fmod_runtime_dispatch_v240(longlong *param_1)
 
 {
   undefined8 uVar1;
@@ -121,9 +174,14 @@ void FUN_18096fd10(longlong *param_1)
 
 
 
-/* FUN_18096fd40 @ 0x18096fd40 */
+/*
+ * fmod_runtime_dispatch_v248
+ * Purpose: Vtable dispatch to FMOD system slot 0x248.
+ * Notes: Calls FUN_18091bf60() for runtime context, then dispatches.
+ */
+/* fmod_runtime_dispatch_v248 @ 0x18096fd40 */
 
-void FUN_18096fd40(longlong *param_1)
+void fmod_runtime_dispatch_v248(longlong *param_1)
 
 {
   undefined8 uVar1;
@@ -138,9 +196,14 @@ void FUN_18096fd40(longlong *param_1)
 
 
 
-/* FUN_18096fd70 @ 0x18096fd70 */
+/*
+ * fmod_runtime_dispatch_v1b8
+ * Purpose: Vtable dispatch to FMOD system slot 0x1b8.
+ * Notes: Calls FUN_18091bf60() for runtime context, then dispatches.
+ */
+/* fmod_runtime_dispatch_v1b8 @ 0x18096fd70 */
 
-void FUN_18096fd70(longlong *param_1)
+void fmod_runtime_dispatch_v1b8(longlong *param_1)
 
 {
   undefined8 uVar1;
@@ -155,9 +218,14 @@ void FUN_18096fd70(longlong *param_1)
 
 
 
-/* FUN_18096fda0 @ 0x18096fda0 */
+/*
+ * fmod_runtime_dispatch_v170
+ * Purpose: Vtable dispatch to FMOD system slot 0x170.
+ * Notes: Calls FUN_18091bf60() for runtime context, then dispatches.
+ */
+/* fmod_runtime_dispatch_v170 @ 0x18096fda0 */
 
-void FUN_18096fda0(longlong *param_1)
+void fmod_runtime_dispatch_v170(longlong *param_1)
 
 {
   undefined8 uVar1;
@@ -172,9 +240,14 @@ void FUN_18096fda0(longlong *param_1)
 
 
 
-/* FUN_18096fdd0 @ 0x18096fdd0 */
+/*
+ * fmod_runtime_dispatch_v238
+ * Purpose: Vtable dispatch to FMOD system slot 0x238.
+ * Notes: Calls FUN_18091bf60() for runtime context, then dispatches.
+ */
+/* fmod_runtime_dispatch_v238 @ 0x18096fdd0 */
 
-void FUN_18096fdd0(longlong *param_1)
+void fmod_runtime_dispatch_v238(longlong *param_1)
 
 {
   undefined8 uVar1;
@@ -189,9 +262,14 @@ void FUN_18096fdd0(longlong *param_1)
 
 
 
-/* FUN_18096fe00 @ 0x18096fe00 */
+/*
+ * fmod_runtime_dispatch_v168
+ * Purpose: Vtable dispatch to FMOD system slot 0x168.
+ * Notes: Calls FUN_18091bf60() for runtime context, then dispatches.
+ */
+/* fmod_runtime_dispatch_v168 @ 0x18096fe00 */
 
-void FUN_18096fe00(longlong *param_1)
+void fmod_runtime_dispatch_v168(longlong *param_1)
 
 {
   undefined8 uVar1;
@@ -206,9 +284,14 @@ void FUN_18096fe00(longlong *param_1)
 
 
 
-/* FUN_18096fe30 @ 0x18096fe30 */
+/*
+ * fmod_runtime_dispatch_v1f0
+ * Purpose: Vtable dispatch to FMOD system slot 0x1f0.
+ * Notes: Calls FUN_18091bf60() for runtime context, then dispatches.
+ */
+/* fmod_runtime_dispatch_v1f0 @ 0x18096fe30 */
 
-void FUN_18096fe30(longlong *param_1)
+void fmod_runtime_dispatch_v1f0(longlong *param_1)
 
 {
   undefined8 uVar1;
@@ -223,9 +306,14 @@ void FUN_18096fe30(longlong *param_1)
 
 
 
-/* FUN_18096fe60 @ 0x18096fe60 */
+/*
+ * fmod_runtime_dispatch_v228
+ * Purpose: Vtable dispatch to FMOD system slot 0x228.
+ * Notes: Calls FUN_18091bf60() for runtime context, then dispatches.
+ */
+/* fmod_runtime_dispatch_v228 @ 0x18096fe60 */
 
-void FUN_18096fe60(longlong *param_1)
+void fmod_runtime_dispatch_v228(longlong *param_1)
 
 {
   undefined8 uVar1;
@@ -240,9 +328,14 @@ void FUN_18096fe60(longlong *param_1)
 
 
 
-/* FUN_18096fe90 @ 0x18096fe90 */
+/*
+ * fmod_runtime_dispatch_v188
+ * Purpose: Vtable dispatch to FMOD system slot 0x188.
+ * Notes: Calls FUN_18091bf60() for runtime context, then dispatches.
+ */
+/* fmod_runtime_dispatch_v188 @ 0x18096fe90 */
 
-void FUN_18096fe90(longlong *param_1)
+void fmod_runtime_dispatch_v188(longlong *param_1)
 
 {
   undefined8 uVar1;
@@ -257,9 +350,14 @@ void FUN_18096fe90(longlong *param_1)
 
 
 
-/* FUN_18096fec0 @ 0x18096fec0 */
+/*
+ * fmod_runtime_dispatch_v180
+ * Purpose: Vtable dispatch to FMOD system slot 0x180.
+ * Notes: Calls FUN_18091bf60() for runtime context, then dispatches.
+ */
+/* fmod_runtime_dispatch_v180 @ 0x18096fec0 */
 
-void FUN_18096fec0(longlong *param_1)
+void fmod_runtime_dispatch_v180(longlong *param_1)
 
 {
   undefined8 uVar1;
@@ -274,9 +372,14 @@ void FUN_18096fec0(longlong *param_1)
 
 
 
-/* FUN_18096fef0 @ 0x18096fef0 */
+/*
+ * fmod_runtime_dispatch_v218
+ * Purpose: Vtable dispatch to FMOD system slot 0x218.
+ * Notes: Calls FUN_18091bf60() for runtime context, then dispatches.
+ */
+/* fmod_runtime_dispatch_v218 @ 0x18096fef0 */
 
-void FUN_18096fef0(longlong *param_1)
+void fmod_runtime_dispatch_v218(longlong *param_1)
 
 {
   undefined8 uVar1;
@@ -291,9 +394,14 @@ void FUN_18096fef0(longlong *param_1)
 
 
 
-/* FUN_18096ff20 @ 0x18096ff20 */
+/*
+ * fmod_runtime_dispatch_v1f8
+ * Purpose: Vtable dispatch to FMOD system slot 0x1f8.
+ * Notes: Calls FUN_18091bf60() for runtime context, then dispatches.
+ */
+/* fmod_runtime_dispatch_v1f8 @ 0x18096ff20 */
 
-void FUN_18096ff20(longlong *param_1)
+void fmod_runtime_dispatch_v1f8(longlong *param_1)
 
 {
   undefined8 uVar1;
@@ -308,9 +416,14 @@ void FUN_18096ff20(longlong *param_1)
 
 
 
-/* FUN_18096ff50 @ 0x18096ff50 */
+/*
+ * fmod_runtime_dispatch_v230
+ * Purpose: Vtable dispatch to FMOD system slot 0x230.
+ * Notes: Calls FUN_18091bf60() for runtime context, then dispatches.
+ */
+/* fmod_runtime_dispatch_v230 @ 0x18096ff50 */
 
-void FUN_18096ff50(longlong *param_1)
+void fmod_runtime_dispatch_v230(longlong *param_1)
 
 {
   undefined8 uVar1;
@@ -325,9 +438,14 @@ void FUN_18096ff50(longlong *param_1)
 
 
 
-/* FUN_18096ff80 @ 0x18096ff80 */
+/*
+ * fmod_runtime_dispatch_v160
+ * Purpose: Vtable dispatch to FMOD system slot 0x160.
+ * Notes: Calls FUN_18091bf60() for runtime context, then dispatches.
+ */
+/* fmod_runtime_dispatch_v160 @ 0x18096ff80 */
 
-void FUN_18096ff80(longlong *param_1)
+void fmod_runtime_dispatch_v160(longlong *param_1)
 
 {
   undefined8 uVar1;
@@ -342,9 +460,14 @@ void FUN_18096ff80(longlong *param_1)
 
 
 
-/* FUN_18096ffb0 @ 0x18096ffb0 */
+/*
+ * fmod_runtime_dispatch_v1e8
+ * Purpose: Vtable dispatch to FMOD system slot 0x1e8.
+ * Notes: Calls FUN_18091bf60() for runtime context, then dispatches.
+ */
+/* fmod_runtime_dispatch_v1e8 @ 0x18096ffb0 */
 
-void FUN_18096ffb0(longlong *param_1)
+void fmod_runtime_dispatch_v1e8(longlong *param_1)
 
 {
   undefined8 uVar1;
@@ -359,9 +482,14 @@ void FUN_18096ffb0(longlong *param_1)
 
 
 
-/* FUN_18096ffe0 @ 0x18096ffe0 */
+/*
+ * fmod_runtime_dispatch_v210
+ * Purpose: Vtable dispatch to FMOD system slot 0x210.
+ * Notes: Calls FUN_18091bf60() for runtime context, then dispatches.
+ */
+/* fmod_runtime_dispatch_v210 @ 0x18096ffe0 */
 
-void FUN_18096ffe0(longlong *param_1)
+void fmod_runtime_dispatch_v210(longlong *param_1)
 
 {
   undefined8 uVar1;
@@ -376,9 +504,14 @@ void FUN_18096ffe0(longlong *param_1)
 
 
 
-/* FUN_180970010 @ 0x180970010 */
+/*
+ * fmod_runtime_dispatch_v208
+ * Purpose: Vtable dispatch to FMOD system slot 0x208.
+ * Notes: Calls FUN_18091bf60() for runtime context, then dispatches.
+ */
+/* fmod_runtime_dispatch_v208 @ 0x180970010 */
 
-void FUN_180970010(longlong *param_1)
+void fmod_runtime_dispatch_v208(longlong *param_1)
 
 {
   undefined8 uVar1;
@@ -393,9 +526,14 @@ void FUN_180970010(longlong *param_1)
 
 
 
-/* FUN_180970040 @ 0x180970040 */
+/*
+ * fmod_runtime_dispatch_v1c8
+ * Purpose: Vtable dispatch to FMOD system slot 0x1c8.
+ * Notes: Calls FUN_18091bf60() for runtime context, then dispatches.
+ */
+/* fmod_runtime_dispatch_v1c8 @ 0x180970040 */
 
-void FUN_180970040(longlong *param_1)
+void fmod_runtime_dispatch_v1c8(longlong *param_1)
 
 {
   undefined8 uVar1;
@@ -410,9 +548,14 @@ void FUN_180970040(longlong *param_1)
 
 
 
-/* FUN_180970070 @ 0x180970070 */
+/*
+ * fmod_runtime_dispatch_v198
+ * Purpose: Vtable dispatch to FMOD system slot 0x198.
+ * Notes: Calls FUN_18091bf60() for runtime context, then dispatches.
+ */
+/* fmod_runtime_dispatch_v198 @ 0x180970070 */
 
-void FUN_180970070(longlong *param_1)
+void fmod_runtime_dispatch_v198(longlong *param_1)
 
 {
   undefined8 uVar1;
@@ -427,9 +570,14 @@ void FUN_180970070(longlong *param_1)
 
 
 
-/* FUN_1809700a0 @ 0x1809700a0 */
+/*
+ * fmod_runtime_dispatch_v190
+ * Purpose: Vtable dispatch to FMOD system slot 0x190.
+ * Notes: Calls FUN_18091bf60() for runtime context, then dispatches.
+ */
+/* fmod_runtime_dispatch_v190 @ 0x1809700a0 */
 
-void FUN_1809700a0(longlong *param_1)
+void fmod_runtime_dispatch_v190(longlong *param_1)
 
 {
   undefined8 uVar1;
@@ -444,9 +592,14 @@ void FUN_1809700a0(longlong *param_1)
 
 
 
-/* FUN_1809700d0 @ 0x1809700d0 */
+/*
+ * fmod_runtime_dispatch_v200
+ * Purpose: Vtable dispatch to FMOD system slot 0x200.
+ * Notes: Calls FUN_18091bf60() for runtime context, then dispatches.
+ */
+/* fmod_runtime_dispatch_v200 @ 0x1809700d0 */
 
-void FUN_1809700d0(longlong *param_1)
+void fmod_runtime_dispatch_v200(longlong *param_1)
 
 {
   undefined8 uVar1;
@@ -461,9 +614,14 @@ void FUN_1809700d0(longlong *param_1)
 
 
 
-/* FUN_180970100 @ 0x180970100 */
+/*
+ * fmod_runtime_dispatch_v1c0
+ * Purpose: Vtable dispatch to FMOD system slot 0x1c0.
+ * Notes: Calls FUN_18091bf60() for runtime context, then dispatches.
+ */
+/* fmod_runtime_dispatch_v1c0 @ 0x180970100 */
 
-void FUN_180970100(longlong *param_1)
+void fmod_runtime_dispatch_v1c0(longlong *param_1)
 
 {
   undefined8 uVar1;
@@ -478,9 +636,15 @@ void FUN_180970100(longlong *param_1)
 
 
 
-/* FUN_180970130 @ 0x180970130 */
+/*
+ * fmod_runtime_find_guid_sorted
+ * Purpose: Binary-search for a 16-byte GUID in a sorted array, with vtable fallback.
+ * Notes: Searches the sorted array at offset 0x140 (count at 0x148). If not
+ *        found, falls back to vtable slot 0x298 on the system object.
+ */
+/* fmod_runtime_find_guid_sorted @ 0x180970130 */
 
-longlong FUN_180970130(longlong param_1,void *param_2)
+longlong fmod_runtime_find_guid_sorted(longlong param_1,void *param_2)
 
 {
   longlong lVar1;
@@ -531,9 +695,14 @@ longlong FUN_180970130(longlong param_1,void *param_2)
 
 
 
-/* FUN_180970220 @ 0x180970220 */
+/*
+ * fmod_runtime_set_v310
+ * Purpose: Set FMOD system property via vtable slot 0x310, with cache check.
+ * Notes: Checks cache at offset 0x80 via FUN_18096c560() before dispatching.
+ */
+/* fmod_runtime_set_v310 @ 0x180970220 */
 
-void FUN_180970220(longlong param_1,undefined8 param_2)
+void fmod_runtime_set_v310(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -549,9 +718,14 @@ void FUN_180970220(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_180970270 @ 0x180970270 */
+/*
+ * fmod_runtime_set_v2d0
+ * Purpose: Set FMOD system property via vtable slot 0x2d0, with cache check.
+ * Notes: Checks cache at offset 0x110 via FUN_18096c560() before dispatching.
+ */
+/* fmod_runtime_set_v2d0 @ 0x180970270 */
 
-void FUN_180970270(longlong param_1,undefined8 param_2)
+void fmod_runtime_set_v2d0(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -567,9 +741,14 @@ void FUN_180970270(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_1809702c0 @ 0x1809702c0 */
+/*
+ * fmod_runtime_set_v290
+ * Purpose: Set FMOD system property via vtable slot 0x290, with cache check.
+ * Notes: Checks cache at offset 0x180 via FUN_18096c560() before dispatching.
+ */
+/* fmod_runtime_set_v290 @ 0x1809702c0 */
 
-void FUN_1809702c0(longlong param_1,undefined8 param_2)
+void fmod_runtime_set_v290(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -585,9 +764,14 @@ void FUN_1809702c0(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_180970310 @ 0x180970310 */
+/*
+ * fmod_runtime_set_v260
+ * Purpose: Set FMOD system property via vtable slot 0x260, with cache check.
+ * Notes: Checks cache at offset 0x1d0 via FUN_18096c560() before dispatching.
+ */
+/* fmod_runtime_set_v260 @ 0x180970310 */
 
-void FUN_180970310(longlong param_1,undefined8 param_2)
+void fmod_runtime_set_v260(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -603,9 +787,14 @@ void FUN_180970310(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_180970360 @ 0x180970360 */
+/*
+ * fmod_runtime_set_v2d8
+ * Purpose: Set FMOD system property via vtable slot 0x2d8, with cache check.
+ * Notes: Checks cache at offset 0x100 via FUN_18096c560() before dispatching.
+ */
+/* fmod_runtime_set_v2d8 @ 0x180970360 */
 
-void FUN_180970360(longlong param_1,undefined8 param_2)
+void fmod_runtime_set_v2d8(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -621,9 +810,14 @@ void FUN_180970360(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_1809703b0 @ 0x1809703b0 */
+/*
+ * fmod_runtime_set_v2e0
+ * Purpose: Set FMOD system property via vtable slot 0x2e0, with cache check.
+ * Notes: Checks cache at offset 0xe0 via FUN_18096c560() before dispatching.
+ */
+/* fmod_runtime_set_v2e0 @ 0x1809703b0 */
 
-void FUN_1809703b0(longlong param_1,undefined8 param_2)
+void fmod_runtime_set_v2e0(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -639,9 +833,14 @@ void FUN_1809703b0(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_180970400 @ 0x180970400 */
+/*
+ * fmod_runtime_set_v280
+ * Purpose: Set FMOD system property via vtable slot 0x280, with cache check.
+ * Notes: Checks cache at offset 0x1a0 via FUN_18096c560() before dispatching.
+ */
+/* fmod_runtime_set_v280 @ 0x180970400 */
 
-void FUN_180970400(longlong param_1,undefined8 param_2)
+void fmod_runtime_set_v280(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -657,9 +856,14 @@ void FUN_180970400(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_180970450 @ 0x180970450 */
+/*
+ * fmod_runtime_set_v330
+ * Purpose: Set FMOD system property via vtable slot 0x330, with cache check.
+ * Notes: Checks cache at offset 0x40 via FUN_18096c560() before dispatching.
+ */
+/* fmod_runtime_set_v330 @ 0x180970450 */
 
-void FUN_180970450(longlong param_1,undefined8 param_2)
+void fmod_runtime_set_v330(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -675,9 +879,14 @@ void FUN_180970450(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_1809704a0 @ 0x1809704a0 */
+/*
+ * fmod_runtime_set_v338
+ * Purpose: Set FMOD system property via vtable slot 0x338, with cache check.
+ * Notes: Checks cache at offset 0x30 via FUN_18096c560() before dispatching.
+ */
+/* fmod_runtime_set_v338 @ 0x1809704a0 */
 
-void FUN_1809704a0(longlong param_1,undefined8 param_2)
+void fmod_runtime_set_v338(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -693,9 +902,14 @@ void FUN_1809704a0(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_1809704f0 @ 0x1809704f0 */
+/*
+ * fmod_runtime_set_v2a0
+ * Purpose: Set FMOD system property via vtable slot 0x2a0, with cache check.
+ * Notes: Checks cache at offset 0x130 via FUN_18096c560() before dispatching.
+ */
+/* fmod_runtime_set_v2a0 @ 0x1809704f0 */
 
-void FUN_1809704f0(longlong param_1,undefined8 param_2)
+void fmod_runtime_set_v2a0(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -711,9 +925,14 @@ void FUN_1809704f0(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_180970540 @ 0x180970540 */
+/*
+ * fmod_runtime_set_v258
+ * Purpose: Set FMOD system property via vtable slot 0x258, with cache check.
+ * Notes: Checks cache at offset 0x1e0 via FUN_18096c560() before dispatching.
+ */
+/* fmod_runtime_set_v258 @ 0x180970540 */
 
-void FUN_180970540(longlong param_1,undefined8 param_2)
+void fmod_runtime_set_v258(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -729,9 +948,14 @@ void FUN_180970540(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_180970590 @ 0x180970590 */
+/*
+ * fmod_runtime_set_v328
+ * Purpose: Set FMOD system property via vtable slot 0x328, with cache check.
+ * Notes: Checks cache at offset 0x60 via FUN_18096c560() before dispatching.
+ */
+/* fmod_runtime_set_v328 @ 0x180970590 */
 
-void FUN_180970590(longlong param_1,undefined8 param_2)
+void fmod_runtime_set_v328(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -747,9 +971,14 @@ void FUN_180970590(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_1809705e0 @ 0x1809705e0 */
+/*
+ * fmod_runtime_set_v288
+ * Purpose: Set FMOD system property via vtable slot 0x288, with cache check.
+ * Notes: Checks cache at offset 0x190 via FUN_18096c560() before dispatching.
+ */
+/* fmod_runtime_set_v288 @ 0x1809705e0 */
 
-void FUN_1809705e0(longlong param_1,undefined8 param_2)
+void fmod_runtime_set_v288(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -765,9 +994,14 @@ void FUN_1809705e0(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_180970630 @ 0x180970630 */
+/*
+ * fmod_runtime_set_v2b8
+ * Purpose: Set FMOD system property via vtable slot 0x2b8, with cache check.
+ * Notes: Checks cache at offset 0x150 via FUN_18096c560() before dispatching.
+ */
+/* fmod_runtime_set_v2b8 @ 0x180970630 */
 
-void FUN_180970630(longlong param_1,undefined8 param_2)
+void fmod_runtime_set_v2b8(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -783,9 +1017,14 @@ void FUN_180970630(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_180970680 @ 0x180970680 */
+/*
+ * fmod_runtime_set_v318
+ * Purpose: Set FMOD system property via vtable slot 0x318, with cache check.
+ * Notes: Checks cache at offset 0x70 via FUN_18096c560() before dispatching.
+ */
+/* fmod_runtime_set_v318 @ 0x180970680 */
 
-void FUN_180970680(longlong param_1,undefined8 param_2)
+void fmod_runtime_set_v318(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -801,9 +1040,14 @@ void FUN_180970680(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_1809706d0 @ 0x1809706d0 */
+/*
+ * fmod_runtime_set_v268
+ * Purpose: Set FMOD system property via vtable slot 0x268, with cache check.
+ * Notes: Checks cache at offset 0x1c0 via FUN_18096c560() before dispatching.
+ */
+/* fmod_runtime_set_v268 @ 0x1809706d0 */
 
-void FUN_1809706d0(longlong param_1,undefined8 param_2)
+void fmod_runtime_set_v268(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -819,9 +1063,14 @@ void FUN_1809706d0(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_180970720 @ 0x180970720 */
+/*
+ * fmod_runtime_set_v270
+ * Purpose: Set FMOD system property via vtable slot 0x270, with cache check.
+ * Notes: Checks cache at offset 0x1b0 via FUN_18096c560() before dispatching.
+ */
+/* fmod_runtime_set_v270 @ 0x180970720 */
 
-void FUN_180970720(longlong param_1,undefined8 param_2)
+void fmod_runtime_set_v270(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -837,9 +1086,14 @@ void FUN_180970720(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_180970770 @ 0x180970770 */
+/*
+ * fmod_runtime_set_v308
+ * Purpose: Set FMOD system property via vtable slot 0x308, with cache check.
+ * Notes: Checks cache at offset 0x90 via FUN_18096c560() before dispatching.
+ */
+/* fmod_runtime_set_v308 @ 0x180970770 */
 
-void FUN_180970770(longlong param_1,undefined8 param_2)
+void fmod_runtime_set_v308(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -855,9 +1109,14 @@ void FUN_180970770(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_1809707c0 @ 0x1809707c0 */
+/*
+ * fmod_runtime_set_v2a8
+ * Purpose: Set FMOD system property via vtable slot 0x2a8, with cache check.
+ * Notes: Checks cache at offset 0x170 via FUN_18096c560() before dispatching.
+ */
+/* fmod_runtime_set_v2a8 @ 0x1809707c0 */
 
-void FUN_1809707c0(longlong param_1,undefined8 param_2)
+void fmod_runtime_set_v2a8(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -873,9 +1132,14 @@ void FUN_1809707c0(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_180970810 @ 0x180970810 */
+/*
+ * fmod_runtime_set_v320
+ * Purpose: Set FMOD system property via vtable slot 0x320, with cache check.
+ * Notes: Checks cache at offset 0x50 via FUN_18096c560() before dispatching.
+ */
+/* fmod_runtime_set_v320 @ 0x180970810 */
 
-void FUN_180970810(longlong param_1,undefined8 param_2)
+void fmod_runtime_set_v320(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -891,11 +1155,17 @@ void FUN_180970810(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_180970860 @ 0x180970860 */
+/*
+ * fmod_runtime_find_guid_or_string
+ * Purpose: Look up a GUID via vtable slot 0x250, with string fallback.
+ * Notes: If the vtable lookup returns 0, converts the GUID to a string via
+ *        fmod_guid_to_string_180946ee0() for diagnostic purposes. Uses security cookie.
+ */
+/* fmod_runtime_find_guid_or_string @ 0x180970860 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-longlong FUN_180970860(longlong param_1,undefined8 param_2)
+longlong fmod_runtime_find_guid_or_string(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -907,7 +1177,7 @@ longlong FUN_180970860(longlong param_1,undefined8 param_2)
   lVar1 = (**(code **)(**(longlong **)(param_1 + 8) + 0x250))(*(longlong **)(param_1 + 8),param_2,1)
   ;
   if (lVar1 == 0) {
-    fmod_guid_to_string(param_2,local_38);
+    fmod_guid_to_string_180946ee0(param_2,local_38);
   }
   return lVar1;
 }
@@ -915,9 +1185,14 @@ longlong FUN_180970860(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_1809708c0 @ 0x1809708c0 */
+/*
+ * fmod_runtime_set_v2b0
+ * Purpose: Set FMOD system property via vtable slot 0x2b0, with cache check.
+ * Notes: Checks cache at offset 0x160 via FUN_18096c560() before dispatching.
+ */
+/* fmod_runtime_set_v2b0 @ 0x1809708c0 */
 
-void FUN_1809708c0(longlong param_1,undefined8 param_2)
+void fmod_runtime_set_v2b0(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -933,9 +1208,14 @@ void FUN_1809708c0(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_180970910 @ 0x180970910 */
+/*
+ * fmod_runtime_set_v300
+ * Purpose: Set FMOD system property via vtable slot 0x300, with cache check.
+ * Notes: Checks cache at offset 0xa0 via FUN_18096c560() before dispatching.
+ */
+/* fmod_runtime_set_v300 @ 0x180970910 */
 
-void FUN_180970910(longlong param_1,undefined8 param_2)
+void fmod_runtime_set_v300(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -951,9 +1231,14 @@ void FUN_180970910(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_180970960 @ 0x180970960 */
+/*
+ * fmod_runtime_set_v2f8
+ * Purpose: Set FMOD system property via vtable slot 0x2f8, with cache check.
+ * Notes: Checks cache at offset 0xb0 via FUN_18096c560() before dispatching.
+ */
+/* fmod_runtime_set_v2f8 @ 0x180970960 */
 
-void FUN_180970960(longlong param_1,undefined8 param_2)
+void fmod_runtime_set_v2f8(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -969,9 +1254,14 @@ void FUN_180970960(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_1809709b0 @ 0x1809709b0 */
+/*
+ * fmod_runtime_set_v2c8
+ * Purpose: Set FMOD system property via vtable slot 0x2c8, with cache check.
+ * Notes: Checks cache at offset 0x120 via FUN_18096c560() before dispatching.
+ */
+/* fmod_runtime_set_v2c8 @ 0x1809709b0 */
 
-void FUN_1809709b0(longlong param_1,undefined8 param_2)
+void fmod_runtime_set_v2c8(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -987,9 +1277,14 @@ void FUN_1809709b0(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_180970a00 @ 0x180970a00 */
+/*
+ * fmod_runtime_set_v278
+ * Purpose: Set FMOD system property via vtable slot 0x278, with cache check.
+ * Notes: Checks cache at offset 0x1f0 via FUN_18096c560() before dispatching.
+ */
+/* fmod_runtime_set_v278 @ 0x180970a00 */
 
-void FUN_180970a00(longlong param_1,undefined8 param_2)
+void fmod_runtime_set_v278(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -1005,9 +1300,14 @@ void FUN_180970a00(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_180970a50 @ 0x180970a50 */
+/*
+ * fmod_runtime_set_v2e8
+ * Purpose: Set FMOD system property via vtable slot 0x2e8, with cache check.
+ * Notes: Checks cache at offset 0xd0 via FUN_18096c560() before dispatching.
+ */
+/* fmod_runtime_set_v2e8 @ 0x180970a50 */
 
-void FUN_180970a50(longlong param_1,undefined8 param_2)
+void fmod_runtime_set_v2e8(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -1023,9 +1323,14 @@ void FUN_180970a50(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_180970aa0 @ 0x180970aa0 */
+/*
+ * fmod_runtime_set_v2f0
+ * Purpose: Set FMOD system property via vtable slot 0x2f0, with cache check.
+ * Notes: Checks cache at offset 0xc0 via FUN_18096c560() before dispatching.
+ */
+/* fmod_runtime_set_v2f0 @ 0x180970aa0 */
 
-void FUN_180970aa0(longlong param_1,undefined8 param_2)
+void fmod_runtime_set_v2f0(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -1041,9 +1346,14 @@ void FUN_180970aa0(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_180970af0 @ 0x180970af0 */
+/*
+ * fmod_runtime_set_v2c0
+ * Purpose: Set FMOD system property via vtable slot 0x2c0, with cache check.
+ * Notes: Checks cache at offset 0xf0 via FUN_18096c560() before dispatching.
+ */
+/* fmod_runtime_set_v2c0 @ 0x180970af0 */
 
-void FUN_180970af0(longlong param_1,undefined8 param_2)
+void fmod_runtime_set_v2c0(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -1059,9 +1369,15 @@ void FUN_180970af0(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_180970b60 @ 0x180970b60 */
+/*
+ * fmod_runtime_lookup_h710
+ * Purpose: Look up a GUID in FMOD system hash table at lock offset 0x710.
+ * Notes: Locks mutex, computes hash from 4 uint32s, searches entry chain.
+ *        Uses lVar5 for system object, lVar1 for lock.
+ */
+/* fmod_runtime_lookup_h710 @ 0x180970b60 */
 
-longlong FUN_180970b60(longlong param_1,uint *param_2,char param_3)
+longlong fmod_runtime_lookup_h710(longlong param_1,uint *param_2,char param_3)
 
 {
   longlong lVar1;
@@ -1107,9 +1423,15 @@ LAB_180970c16:
 
 
 
-/* FUN_180970c60 @ 0x180970c60 */
+/*
+ * fmod_runtime_lookup_h440
+ * Purpose: Look up a 16-byte GUID in FMOD system hash table at lock offset 0x440.
+ * Notes: Locks mutex, computes hash, searches entry chain. Accepts GUID as
+ *        undefined1 (*)[16]. Uses lVar6 for system object, lVar2 for lock.
+ */
+/* fmod_runtime_lookup_h440 @ 0x180970c60 */
 
-longlong FUN_180970c60(longlong param_1,undefined1 (*param_2) [16],char param_3)
+longlong fmod_runtime_lookup_h440(longlong param_1,undefined1 (*param_2) [16],char param_3)
 
 {
   undefined1 auVar1 [16];
@@ -1161,9 +1483,14 @@ LAB_180970d2f:
 
 
 
-/* FUN_180970d70 @ 0x180970d70 */
+/*
+ * fmod_runtime_lookup_h5c0
+ * Purpose: Look up a GUID in FMOD system hash table at lock offset 0x5c0.
+ * Notes: Locks mutex, computes hash from 4 uint32s, searches entry chain.
+ */
+/* fmod_runtime_lookup_h5c0 @ 0x180970d70 */
 
-longlong FUN_180970d70(longlong param_1,uint *param_2,char param_3)
+longlong fmod_runtime_lookup_h5c0(longlong param_1,uint *param_2,char param_3)
 
 {
   longlong lVar1;
@@ -1209,9 +1536,14 @@ LAB_180970e26:
 
 
 
-/* FUN_180970e70 @ 0x180970e70 */
+/*
+ * fmod_runtime_lookup_h740
+ * Purpose: Look up a GUID in FMOD system hash table at lock offset 0x740.
+ * Notes: Locks mutex, computes hash from 4 uint32s, searches entry chain.
+ */
+/* fmod_runtime_lookup_h740 @ 0x180970e70 */
 
-longlong FUN_180970e70(longlong param_1,uint *param_2,char param_3)
+longlong fmod_runtime_lookup_h740(longlong param_1,uint *param_2,char param_3)
 
 {
   longlong lVar1;
@@ -1257,9 +1589,14 @@ LAB_180970f26:
 
 
 
-/* FUN_180970f70 @ 0x180970f70 */
+/*
+ * fmod_runtime_lookup_h860
+ * Purpose: Look up a GUID in FMOD system hash table at lock offset 0x860.
+ * Notes: Locks mutex, computes hash from 4 uint32s, searches entry chain.
+ */
+/* fmod_runtime_lookup_h860 @ 0x180970f70 */
 
-longlong FUN_180970f70(longlong param_1,uint *param_2,char param_3)
+longlong fmod_runtime_lookup_h860(longlong param_1,uint *param_2,char param_3)
 
 {
   longlong lVar1;
@@ -1305,9 +1642,14 @@ LAB_180971026:
 
 
 
-/* FUN_180971070 @ 0x180971070 */
+/*
+ * fmod_runtime_lookup_h590
+ * Purpose: Look up a GUID in FMOD system hash table at lock offset 0x590.
+ * Notes: Locks mutex, computes hash from 4 uint32s, searches entry chain.
+ */
+/* fmod_runtime_lookup_h590 @ 0x180971070 */
 
-longlong FUN_180971070(longlong param_1,uint *param_2,char param_3)
+longlong fmod_runtime_lookup_h590(longlong param_1,uint *param_2,char param_3)
 
 {
   longlong lVar1;
@@ -1353,9 +1695,14 @@ LAB_180971126:
 
 
 
-/* FUN_180971190 @ 0x180971190 */
+/*
+ * fmod_runtime_lookup_h680
+ * Purpose: Look up a GUID in FMOD system hash table at lock offset 0x680.
+ * Notes: Locks mutex, computes hash from 4 uint32s, searches entry chain.
+ */
+/* fmod_runtime_lookup_h680 @ 0x180971190 */
 
-longlong FUN_180971190(longlong param_1,uint *param_2,char param_3)
+longlong fmod_runtime_lookup_h680(longlong param_1,uint *param_2,char param_3)
 
 {
   longlong lVar1;
@@ -1401,9 +1748,14 @@ LAB_180971246:
 
 
 
-/* FUN_180971270 @ 0x180971270 */
+/*
+ * fmod_runtime_lookup_h7a0
+ * Purpose: Look up a GUID in FMOD system hash table at lock offset 0x7a0.
+ * Notes: Locks mutex, computes hash from 4 uint32s, searches entry chain.
+ */
+/* fmod_runtime_lookup_h7a0 @ 0x180971270 */
 
-longlong FUN_180971270(longlong param_1,uint *param_2,char param_3)
+longlong fmod_runtime_lookup_h7a0(longlong param_1,uint *param_2,char param_3)
 
 {
   longlong lVar1;
@@ -1449,9 +1801,15 @@ LAB_180971326:
 
 
 
-/* FUN_180971370 @ 0x180971370 */
+/*
+ * fmod_runtime_lookup_h380
+ * Purpose: Look up a 16-byte GUID in FMOD system hash table at lock offset 0x380.
+ * Notes: Locks mutex, computes hash, searches entry chain. Accepts GUID as
+ *        undefined1 (*)[16]. Uses lVar6 for system object, lVar2 for lock.
+ */
+/* fmod_runtime_lookup_h380 @ 0x180971370 */
 
-longlong FUN_180971370(longlong param_1,undefined1 (*param_2) [16],char param_3)
+longlong fmod_runtime_lookup_h380(longlong param_1,undefined1 (*param_2) [16],char param_3)
 
 {
   undefined1 auVar1 [16];
@@ -1503,9 +1861,15 @@ LAB_18097143f:
 
 
 
-/* FUN_180971480 @ 0x180971480 */
+/*
+ * fmod_runtime_lookup_h350
+ * Purpose: Look up a 16-byte GUID in FMOD system hash table at lock offset 0x350.
+ * Notes: Locks mutex, computes hash, searches entry chain. Accepts GUID as
+ *        undefined1 (*)[16]. Uses lVar6 for system object, lVar2 for lock.
+ */
+/* fmod_runtime_lookup_h350 @ 0x180971480 */
 
-longlong FUN_180971480(longlong param_1,undefined1 (*param_2) [16],char param_3)
+longlong fmod_runtime_lookup_h350(longlong param_1,undefined1 (*param_2) [16],char param_3)
 
 {
   undefined1 auVar1 [16];
@@ -1557,9 +1921,14 @@ LAB_18097154f:
 
 
 
-/* FUN_180971590 @ 0x180971590 */
+/*
+ * fmod_runtime_lookup_h6e0
+ * Purpose: Look up a GUID in FMOD system hash table at lock offset 0x6e0.
+ * Notes: Locks mutex, computes hash from 4 uint32s, searches entry chain.
+ */
+/* fmod_runtime_lookup_h6e0 @ 0x180971590 */
 
-longlong FUN_180971590(longlong param_1,uint *param_2,char param_3)
+longlong fmod_runtime_lookup_h6e0(longlong param_1,uint *param_2,char param_3)
 
 {
   longlong lVar1;
@@ -1605,9 +1974,14 @@ LAB_180971646:
 
 
 
-/* FUN_180971690 @ 0x180971690 */
+/*
+ * fmod_runtime_lookup_h890
+ * Purpose: Look up a GUID in FMOD system hash table at lock offset 0x890.
+ * Notes: Locks mutex, computes hash from 4 uint32s, searches entry chain.
+ */
+/* fmod_runtime_lookup_h890 @ 0x180971690 */
 
-longlong FUN_180971690(longlong param_1,uint *param_2,char param_3)
+longlong fmod_runtime_lookup_h890(longlong param_1,uint *param_2,char param_3)
 
 {
   longlong lVar1;
@@ -1653,9 +2027,15 @@ LAB_180971746:
 
 
 
-/* FUN_180971790 @ 0x180971790 */
+/*
+ * fmod_runtime_lookup_h3e0
+ * Purpose: Look up a 16-byte GUID in FMOD system hash table at lock offset 0x3e0.
+ * Notes: Locks mutex, computes hash, searches entry chain. Accepts GUID as
+ *        undefined1 (*)[16]. Uses lVar6 for system object, lVar2 for lock.
+ */
+/* fmod_runtime_lookup_h3e0 @ 0x180971790 */
 
-longlong FUN_180971790(longlong param_1,undefined1 (*param_2) [16],char param_3)
+longlong fmod_runtime_lookup_h3e0(longlong param_1,undefined1 (*param_2) [16],char param_3)
 
 {
   undefined1 auVar1 [16];
@@ -1707,9 +2087,14 @@ LAB_18097185f:
 
 
 
-/* FUN_1809718a0 @ 0x1809718a0 */
+/*
+ * fmod_runtime_lookup_h770
+ * Purpose: Look up a GUID in FMOD system hash table at lock offset 0x770.
+ * Notes: Locks mutex, computes hash from 4 uint32s, searches entry chain.
+ */
+/* fmod_runtime_lookup_h770 @ 0x1809718a0 */
 
-longlong FUN_1809718a0(longlong param_1,uint *param_2,char param_3)
+longlong fmod_runtime_lookup_h770(longlong param_1,uint *param_2,char param_3)
 
 {
   longlong lVar1;
@@ -1755,9 +2140,14 @@ LAB_180971956:
 
 
 
-/* FUN_1809719a0 @ 0x1809719a0 */
+/*
+ * fmod_runtime_lookup_h620
+ * Purpose: Look up a GUID in FMOD system hash table at lock offset 0x620.
+ * Notes: Locks mutex, computes hash from 4 uint32s, searches entry chain.
+ */
+/* fmod_runtime_lookup_h620 @ 0x1809719a0 */
 
-longlong FUN_1809719a0(longlong param_1,uint *param_2,char param_3)
+longlong fmod_runtime_lookup_h620(longlong param_1,uint *param_2,char param_3)
 
 {
   longlong lVar1;
@@ -1803,9 +2193,15 @@ LAB_180971a56:
 
 
 
-/* FUN_180971aa0 @ 0x180971aa0 */
+/*
+ * fmod_runtime_lookup_h410
+ * Purpose: Look up a 16-byte GUID in FMOD system hash table at lock offset 0x410.
+ * Notes: Locks mutex, computes hash, searches entry chain. Accepts GUID as
+ *        undefined1 (*)[16]. Uses lVar6 for system object, lVar2 for lock.
+ */
+/* fmod_runtime_lookup_h410 @ 0x180971aa0 */
 
-longlong FUN_180971aa0(longlong param_1,undefined1 (*param_2) [16],char param_3)
+longlong fmod_runtime_lookup_h410(longlong param_1,undefined1 (*param_2) [16],char param_3)
 
 {
   undefined1 auVar1 [16];
@@ -1857,9 +2253,14 @@ LAB_180971b6f:
 
 
 
-/* FUN_180971bd0 @ 0x180971bd0 */
+/*
+ * fmod_runtime_lookup_h830
+ * Purpose: Look up a GUID in FMOD system hash table at lock offset 0x830.
+ * Notes: Locks mutex, computes hash from 4 uint32s, searches entry chain.
+ */
+/* fmod_runtime_lookup_h830 @ 0x180971bd0 */
 
-longlong FUN_180971bd0(longlong param_1,uint *param_2,char param_3)
+longlong fmod_runtime_lookup_h830(longlong param_1,uint *param_2,char param_3)
 
 {
   longlong lVar1;
@@ -1905,9 +2306,14 @@ LAB_180971c86:
 
 
 
-/* FUN_180971cb0 @ 0x180971cb0 */
+/*
+ * fmod_runtime_lookup_h800
+ * Purpose: Look up a GUID in FMOD system hash table at lock offset 0x800.
+ * Notes: Locks mutex, computes hash from 4 uint32s, searches entry chain.
+ */
+/* fmod_runtime_lookup_h800 @ 0x180971cb0 */
 
-longlong FUN_180971cb0(longlong param_1,uint *param_2,char param_3)
+longlong fmod_runtime_lookup_h800(longlong param_1,uint *param_2,char param_3)
 
 {
   longlong lVar1;
@@ -1953,9 +2359,15 @@ LAB_180971d66:
 
 
 
-/* FUN_180971dd0 @ 0x180971dd0 */
+/*
+ * fmod_runtime_lookup_h470
+ * Purpose: Look up a 16-byte GUID in FMOD system hash table at lock offset 0x470.
+ * Notes: Locks mutex, computes hash, searches entry chain. Accepts GUID as
+ *        undefined1 (*)[16]. Uses lVar6 for system object, lVar2 for lock.
+ */
+/* fmod_runtime_lookup_h470 @ 0x180971dd0 */
 
-longlong FUN_180971dd0(longlong param_1,undefined1 (*param_2) [16],char param_3)
+longlong fmod_runtime_lookup_h470(longlong param_1,undefined1 (*param_2) [16],char param_3)
 
 {
   undefined1 auVar1 [16];
@@ -2007,9 +2419,14 @@ LAB_180971e9f:
 
 
 
-/* FUN_180971ee0 @ 0x180971ee0 */
+/*
+ * fmod_runtime_lookup_h560
+ * Purpose: Look up a GUID in FMOD system hash table at lock offset 0x560.
+ * Notes: Locks mutex, computes hash from 4 uint32s, searches entry chain.
+ */
+/* fmod_runtime_lookup_h560 @ 0x180971ee0 */
 
-longlong FUN_180971ee0(longlong param_1,uint *param_2,char param_3)
+longlong fmod_runtime_lookup_h560(longlong param_1,uint *param_2,char param_3)
 
 {
   longlong lVar1;
@@ -2055,9 +2472,15 @@ LAB_180971f96:
 
 
 
-/* FUN_180971fe0 @ 0x180971fe0 */
+/*
+ * fmod_runtime_lookup_h3b0
+ * Purpose: Look up a 16-byte GUID in FMOD system hash table at lock offset 0x3b0.
+ * Notes: Locks mutex, computes hash, searches entry chain. Accepts GUID as
+ *        undefined1 (*)[16]. Uses lVar6 for system object, lVar2 for lock.
+ */
+/* fmod_runtime_lookup_h3b0 @ 0x180971fe0 */
 
-longlong FUN_180971fe0(longlong param_1,undefined1 (*param_2) [16],char param_3)
+longlong fmod_runtime_lookup_h3b0(longlong param_1,undefined1 (*param_2) [16],char param_3)
 
 {
   undefined1 auVar1 [16];
@@ -2109,9 +2532,14 @@ LAB_1809720af:
 
 
 
-/* FUN_180972130 @ 0x180972130 */
+/*
+ * fmod_runtime_lookup_h650
+ * Purpose: Look up a GUID in FMOD system hash table at lock offset 0x650.
+ * Notes: Locks mutex, computes hash from 4 uint32s, searches entry chain.
+ */
+/* fmod_runtime_lookup_h650 @ 0x180972130 */
 
-longlong FUN_180972130(longlong param_1,uint *param_2,char param_3)
+longlong fmod_runtime_lookup_h650(longlong param_1,uint *param_2,char param_3)
 
 {
   longlong lVar1;
@@ -2157,9 +2585,15 @@ LAB_1809721e6:
 
 
 
-/* FUN_180972230 @ 0x180972230 */
+/*
+ * fmod_runtime_lookup_h4a0
+ * Purpose: Look up a 16-byte GUID in FMOD system hash table at lock offset 0x4a0.
+ * Notes: Locks mutex, computes hash, searches entry chain. Accepts GUID as
+ *        undefined1 (*)[16]. Uses lVar6 for system object, lVar2 for lock.
+ */
+/* fmod_runtime_lookup_h4a0 @ 0x180972230 */
 
-longlong FUN_180972230(longlong param_1,undefined1 (*param_2) [16],char param_3)
+longlong fmod_runtime_lookup_h4a0(longlong param_1,undefined1 (*param_2) [16],char param_3)
 
 {
   undefined1 auVar1 [16];
@@ -2211,9 +2645,15 @@ LAB_1809722ff:
 
 
 
-/* FUN_180972340 @ 0x180972340 */
+/*
+ * fmod_runtime_lookup_h4d0
+ * Purpose: Look up a 16-byte GUID in FMOD system hash table at lock offset 0x4d0.
+ * Notes: Locks mutex, computes hash, searches entry chain. Accepts GUID as
+ *        undefined1 (*)[16]. Uses lVar6 for system object, lVar2 for lock.
+ */
+/* fmod_runtime_lookup_h4d0 @ 0x180972340 */
 
-longlong FUN_180972340(longlong param_1,undefined1 (*param_2) [16],char param_3)
+longlong fmod_runtime_lookup_h4d0(longlong param_1,undefined1 (*param_2) [16],char param_3)
 
 {
   undefined1 auVar1 [16];
@@ -2265,9 +2705,14 @@ LAB_18097240f:
 
 
 
-/* FUN_180972450 @ 0x180972450 */
+/*
+ * fmod_runtime_lookup_h5f0
+ * Purpose: Look up a GUID in FMOD system hash table at lock offset 0x5f0.
+ * Notes: Locks mutex, computes hash from 4 uint32s, searches entry chain.
+ */
+/* fmod_runtime_lookup_h5f0 @ 0x180972450 */
 
-longlong FUN_180972450(longlong param_1,uint *param_2,char param_3)
+longlong fmod_runtime_lookup_h5f0(longlong param_1,uint *param_2,char param_3)
 
 {
   longlong lVar1;
@@ -2313,9 +2758,15 @@ LAB_180972506:
 
 
 
-/* FUN_180972550 @ 0x180972550 */
+/*
+ * fmod_runtime_lookup_h7d0
+ * Purpose: Look up a GUID in FMOD system hash table at lock offset 0x7d0.
+ * Notes: Locks mutex, computes hash from 4 uint32s, searches entry chain.
+ *        Lock offset 2000 (decimal) = 0x7d0.
+ */
+/* fmod_runtime_lookup_h7d0 @ 0x180972550 */
 
-longlong FUN_180972550(longlong param_1,uint *param_2,char param_3)
+longlong fmod_runtime_lookup_h7d0(longlong param_1,uint *param_2,char param_3)
 
 {
   longlong lVar1;
@@ -2361,9 +2812,14 @@ LAB_180972606:
 
 
 
-/* FUN_180972650 @ 0x180972650 */
+/*
+ * fmod_runtime_lookup_h530
+ * Purpose: Look up a GUID in FMOD system hash table at lock offset 0x530.
+ * Notes: Locks mutex, computes hash from 4 uint32s, searches entry chain.
+ */
+/* fmod_runtime_lookup_h530 @ 0x180972650 */
 
-longlong FUN_180972650(longlong param_1,uint *param_2,char param_3)
+longlong fmod_runtime_lookup_h530(longlong param_1,uint *param_2,char param_3)
 
 {
   longlong lVar1;
@@ -2409,9 +2865,14 @@ LAB_180972706:
 
 
 
-/* FUN_180972750 @ 0x180972750 */
+/*
+ * fmod_runtime_lookup_h500
+ * Purpose: Look up a GUID in FMOD system hash table at lock offset 0x500.
+ * Notes: Locks mutex, computes hash from 4 uint32s, searches entry chain.
+ */
+/* fmod_runtime_lookup_h500 @ 0x180972750 */
 
-longlong FUN_180972750(longlong param_1,uint *param_2,char param_3)
+longlong fmod_runtime_lookup_h500(longlong param_1,uint *param_2,char param_3)
 
 {
   longlong lVar1;
@@ -2457,9 +2918,14 @@ LAB_180972806:
 
 
 
-/* FUN_180972850 @ 0x180972850 */
+/*
+ * fmod_runtime_lookup_h6b0
+ * Purpose: Look up a GUID in FMOD system hash table at lock offset 0x6b0.
+ * Notes: Locks mutex, computes hash from 4 uint32s, searches entry chain.
+ */
+/* fmod_runtime_lookup_h6b0 @ 0x180972850 */
 
-longlong FUN_180972850(longlong param_1,uint *param_2,char param_3)
+longlong fmod_runtime_lookup_h6b0(longlong param_1,uint *param_2,char param_3)
 
 {
   longlong lVar1;
@@ -2505,9 +2971,15 @@ LAB_180972906:
 
 
 
-/* FUN_180972930 @ 0x180972930 */
+/*
+ * fmod_runtime_try_bank_loaders
+ * Purpose: Large dispatch function that tries multiple FMOD bank loader paths.
+ * Notes: Contains a switch/dispatch table that attempts to load banks through
+ *        various FUN_18096xxxx loader functions. Handles async and sync paths.
+ */
+/* fmod_runtime_try_bank_loaders @ 0x180972930 */
 
-void FUN_180972930(undefined8 param_1,undefined8 param_2)
+void fmod_runtime_try_bank_loaders(undefined8 param_1,undefined8 param_2)
 
 {
   int iVar1;
@@ -3176,9 +3648,14 @@ LAB_180973b68:
 
 
 
-/* FUN_180973ba0 @ 0x180973ba0 */
+/*
+ * fmod_runtime_get_software_format
+ * Purpose: Retrieve FMOD system software format (sample rate, speakers, etc.).
+ * Notes: Calls fmod_system_get_software_format to get output format info.
+ */
+/* fmod_runtime_get_software_format @ 0x180973ba0 */
 
-undefined8 FUN_180973ba0(longlong param_1,undefined8 param_2,undefined8 param_3)
+undefined8 fmod_runtime_get_software_format(longlong param_1,undefined8 param_2,undefined8 param_3)
 
 {
   undefined8 uVar1;
@@ -3200,9 +3677,15 @@ undefined8 FUN_180973ba0(longlong param_1,undefined8 param_2,undefined8 param_3)
 
 
 
-/* FUN_180973c20 @ 0x180973c20 */
+/*
+ * fmod_runtime_hash_insert
+ * Purpose: Insert a GUID-keyed entry into a hash table on the FMOD system object.
+ * Notes: Computes hash from 4 uint32s, allocates entry, links into chain.
+ *        Called by fmod_memory_update_all during bank loading.
+ */
+/* fmod_runtime_hash_insert @ 0x180973c20 */
 
-undefined8 FUN_180973c20(longlong *param_1,uint *param_2,undefined8 *param_3)
+undefined8 fmod_runtime_hash_insert(longlong *param_1,uint *param_2,undefined8 *param_3)
 
 {
   longlong *plVar1;

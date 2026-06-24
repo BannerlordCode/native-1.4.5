@@ -2,11 +2,13 @@
 /* 250 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
 #include "../TaleWorlds.Native.h"
 
-/* FUN_180741cc0 @ 0x180741cc0 */
+// Function: vec_transform_midpoint
+// Purpose: Transform midpoint of two vectors
+// Description: Computes midpoint between param_2 and param_3, stores in param_1, returns param_1
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-float * FUN_180741cc0(float *param_1,float *param_2,float *param_3,float *param_4)
+float * vec_transform_midpoint(float *param_1,float *param_2,float *param_3,float *param_4)
 
 {
   float fVar1;
@@ -80,9 +82,11 @@ float * FUN_180741cc0(float *param_1,float *param_2,float *param_3,float *param_
 
 
 
-/* FUN_180741ef0 @ 0x180741ef0 */
+// Function: hash_combine
+// Purpose: Combine two hash values
+// Description: Merges two ulonglong hash values into a single hash
 
-ulonglong FUN_180741ef0(ulonglong param_1,ulonglong param_2)
+ulonglong hash_combine(ulonglong param_1,ulonglong param_2)
 
 {
   longlong lVar1;
@@ -146,9 +150,11 @@ ulonglong FUN_180741ef0(ulonglong param_1,ulonglong param_2)
 
 
 
-/* FUN_180742010 @ 0x180742010 */
+// Function: vec_dot_product_3d
+// Purpose: Compute 3D dot product
+// Description: Returns dot product of two float vectors
 
-float FUN_180742010(float *param_1,float *param_2,float *param_3)
+float vec_dot_product_3d(float *param_1,float *param_2,float *param_3)
 
 {
   float fVar1;
@@ -193,9 +199,11 @@ float FUN_180742010(float *param_1,float *param_2,float *param_3)
 
 
 
-/* FUN_180742170 @ 0x180742170 */
+// Function: matrix_decompose
+// Purpose: Decompose a matrix
+// Description: Extracts components from a 4x4 matrix into output float arrays
 
-void FUN_180742170(float *param_1,float *param_2,float *param_3,float *param_4,float *param_5,
+void matrix_decompose(float *param_1,float *param_2,float *param_3,float *param_4,float *param_5,
                   float *param_6)
 
 {
@@ -315,9 +323,11 @@ LAB_18074248c:
 
 
 
-/* FUN_1807424e0 @ 0x1807424e0 */
+// Function: game_object_destructor
+// Purpose: Destroy game object
+// Description: Destructor for rglSimple_game_object, releases resources
 
-void FUN_1807424e0(undefined8 *param_1)
+void game_object_destructor(undefined8 *param_1)
 
 {
   *param_1 = rglSimple_game_object::vftable;
@@ -327,9 +337,11 @@ void FUN_1807424e0(undefined8 *param_1)
 
 
 
-/* FUN_1807424f0 @ 0x1807424f0 */
+// Function: net_resolve_host
+// Purpose: Resolve hostname to address
+// Description: Uses gethostbyname, htons, inet_addr to resolve a network hostname
 
-ulonglong FUN_1807424f0(undefined8 *param_1,char *param_2,u_short param_3)
+ulonglong net_resolve_host(undefined8 *param_1,char *param_2,u_short param_3)
 
 {
   u_short uVar1;
@@ -522,9 +534,11 @@ undefined8 compression_encode_uint64_safe(longlong param_1,ulonglong param_2,ulo
 
 
 
-/* FUN_180742920 @ 0x180742920 */
+// Function: bitstream_encode_float
+// Purpose: Encode float into bitstream
+// Description: Calls float_compression_encode_safe to write a float value
 
-undefined8 FUN_180742920(longlong param_1,undefined8 param_2,longlong param_3)
+undefined8 bitstream_encode_float(longlong param_1,undefined8 param_2,longlong param_3)
 
 {
   ulonglong *puVar1;
@@ -549,9 +563,11 @@ undefined8 FUN_180742920(longlong param_1,undefined8 param_2,longlong param_3)
 
 
 
-/* FUN_180742990 @ 0x180742990 */
+// Function: bitstream_encode_uint
+// Purpose: Encode uint into bitstream
+// Description: Wrapper calling compression_encode_int_safe for unsigned int
 
-undefined1 FUN_180742990(undefined8 param_1,longlong param_2,int param_3)
+undefined1 bitstream_encode_uint(undefined8 param_1,longlong param_2,int param_3)
 
 {
   int iVar1;
@@ -567,7 +583,7 @@ undefined1 FUN_180742990(undefined8 param_1,longlong param_2,int param_3)
   }
   compression_encode_int_safe(param_1,iVar1,&DAT_180adcde8);
   if (0 < iVar1) {
-    FUN_180742cf0(param_1,param_2,iVar1 * 8);
+    bitstream_write_array(param_1,param_2,iVar1 * 8);
   }
   return 1;
 }
@@ -575,9 +591,11 @@ undefined1 FUN_180742990(undefined8 param_1,longlong param_2,int param_3)
 
 
 
-/* FUN_180742a00 @ 0x180742a00 */
+// Function: bitstream_encode_int
+// Purpose: Encode int into bitstream
+// Description: Calls compression_encode_int_safe to write an int value
 
-char FUN_180742a00(undefined8 param_1,int *param_2)
+char bitstream_encode_int(undefined8 param_1,int *param_2)
 
 {
   int iVar1;
@@ -614,9 +632,11 @@ char FUN_180742a00(undefined8 param_1,int *param_2)
 
 
 
-/* FUN_180742ac0 @ 0x180742ac0 */
+// Function: bitstream_encode_buffer
+// Purpose: Encode raw buffer into bitstream
+// Description: Writes a raw byte buffer with length prefix into the bitstream
 
-longlong FUN_180742ac0(longlong param_1,ulonglong *param_2,int param_3)
+longlong bitstream_encode_buffer(longlong param_1,ulonglong *param_2,int param_3)
 
 {
   ulonglong uVar1;
@@ -649,9 +669,11 @@ longlong FUN_180742ac0(longlong param_1,ulonglong *param_2,int param_3)
 
 
 
-/* FUN_180742b80 @ 0x180742b80 */
+// Function: bitstream_write_bytes
+// Purpose: Write raw bytes to bitstream
+// Description: Uses memcpy to copy bytes into the bitstream buffer
 
-void FUN_180742b80(longlong param_1,longlong param_2,uint param_3)
+void bitstream_write_bytes(longlong param_1,longlong param_2,uint param_3)
 
 {
   ulonglong *puVar1;
@@ -722,9 +744,11 @@ void FUN_180742b80(longlong param_1,longlong param_2,uint param_3)
 
 
 
-/* FUN_180742cf0 @ 0x180742cf0 */
+// Function: bitstream_write_array
+// Purpose: Write uint array to bitstream
+// Description: Uses memcpy to copy a uint array into the bitstream
 
-void FUN_180742cf0(longlong param_1,uint *param_2,uint param_3)
+void bitstream_write_array(longlong param_1,uint *param_2,uint param_3)
 
 {
   ulonglong *puVar1;
@@ -872,7 +896,7 @@ undefined8 compression_decode_int64_safe(undefined8 param_1,ulonglong *param_2,l
   ulonglong local_res20;
   
   local_res20 = 0;
-  cVar4 = FUN_180742ac0(param_1,&local_res20,(int)param_3[2]);
+  cVar4 = bitstream_encode_buffer(param_1,&local_res20,(int)param_3[2]);
   if (cVar4 != '\0') {
     if (((int)param_3[2] == 0x40) && (*param_3 == -0x8000000000000000)) {
       bVar3 = true;
@@ -972,9 +996,11 @@ undefined8 compression_decode_float_safe(longlong param_1,float *param_2,float *
 
 
 
-/* FUN_180743210 @ 0x180743210 */
+// Function: bitstream_decode_int_array
+// Purpose: Decode int array from bitstream
+// Description: Uses memcpy/memset and integer_compression_decode_safe to decode array
 
-undefined8 FUN_180743210(longlong param_1,undefined4 *param_2,int param_3,uint *param_4)
+undefined8 bitstream_decode_int_array(longlong param_1,undefined4 *param_2,int param_3,uint *param_4)
 
 {
   uint uVar1;
@@ -1056,9 +1082,11 @@ undefined8 FUN_180743210(longlong param_1,undefined4 *param_2,int param_3,uint *
 
 
 
-/* FUN_1807433e0 @ 0x1807433e0 */
+// Function: bitstream_decode_uint
+// Purpose: Decode uint from bitstream
+// Description: Wrapper calling compression_decode_uint_safe
 
-undefined1 FUN_1807433e0(undefined8 param_1,int param_2,uint *param_3)
+undefined1 bitstream_decode_uint(undefined8 param_1,int param_2,uint *param_3)
 
 {
   uint uVar1;
@@ -1103,9 +1131,11 @@ undefined1 FUN_1807433e0(undefined8 param_1,int param_2,uint *param_3)
 
 
 
-/* FUN_1807434d0 @ 0x1807434d0 */
+// Function: bitstream_decode_int
+// Purpose: Decode int from bitstream
+// Description: Calls integer_compression_decode_safe to read an int value
 
-char FUN_1807434d0(undefined8 param_1,undefined8 param_2,undefined4 *param_3)
+char bitstream_decode_int(undefined8 param_1,undefined8 param_2,undefined4 *param_3)
 
 {
   char cVar1;
@@ -1116,7 +1146,7 @@ char FUN_1807434d0(undefined8 param_1,undefined8 param_2,undefined4 *param_3)
   local_res20[0] = 0;
   local_18[0] = 0;
   local_res18[0] = 0;
-  cVar1 = FUN_1807433e0(param_1,param_2,local_res20);
+  cVar1 = bitstream_decode_uint(param_1,param_2,local_res20);
   if (cVar1 == '\0') {
 LAB_180743518:
     cVar1 = '\0';
@@ -1145,9 +1175,11 @@ LAB_180743543:
 
 
 
-/* FUN_180743560 @ 0x180743560 */
+// Function: net_create_socket
+// Purpose: Create and bind a socket
+// Description: Creates a UDP socket with bind, sets up host/port via htons
 
-ulonglong FUN_180743560(longlong param_1,longlong param_2)
+ulonglong net_create_socket(longlong param_1,longlong param_2)
 
 {
   u_short uVar1;
@@ -1184,9 +1216,11 @@ ulonglong FUN_180743560(longlong param_1,longlong param_2)
 
 
 
-/* FUN_180743620 @ 0x180743620 */
+// Function: net_set_socket_option
+// Purpose: Set socket option
+// Description: Uses ioctlsocket and setsockopt to configure socket parameters
 
-bool FUN_180743620(longlong param_1,int param_2,u_long param_3)
+bool net_set_socket_option(longlong param_1,int param_2,u_long param_3)
 
 {
   int iVar1;
@@ -1219,9 +1253,11 @@ bool FUN_180743620(longlong param_1,int param_2,u_long param_3)
 
 
 
-/* FUN_180743710 @ 0x180743710 */
+// Function: net_close_socket
+// Purpose: Close a socket
+// Description: Shuts down and closes a socket via closesocket and shutdown
 
-void FUN_180743710(longlong param_1)
+void net_close_socket(longlong param_1)
 
 {
   if (*(SOCKET *)(param_1 + 8) != 0xffffffffffffffff) {
@@ -1235,9 +1271,11 @@ void FUN_180743710(longlong param_1)
 
 
 
-/* FUN_180743750 @ 0x180743750 */
+// Function: net_send_to
+// Purpose: Send data via UDP
+// Description: Uses WSASendTo to send datagrams to a remote address
 
-int FUN_180743750(longlong param_1,longlong param_2,undefined4 param_3,undefined8 param_4)
+int net_send_to(longlong param_1,longlong param_2,undefined4 param_3,undefined8 param_4)
 
 {
   int iVar1;
@@ -1258,9 +1296,11 @@ int FUN_180743750(longlong param_1,longlong param_2,undefined4 param_3,undefined
 
 
 
-/* FUN_1807437c0 @ 0x1807437c0 */
+// Function: net_recv_from
+// Purpose: Receive data via UDP
+// Description: Uses WSARecvFrom and ntohs to receive datagrams
 
-ulonglong FUN_1807437c0(longlong param_1,int *param_2,undefined4 *param_3,longlong param_4)
+ulonglong net_recv_from(longlong param_1,int *param_2,undefined4 *param_3,longlong param_4)
 
 {
   u_short uVar1;
@@ -1294,9 +1334,11 @@ ulonglong FUN_1807437c0(longlong param_1,int *param_2,undefined4 *param_3,longlo
 
 
 
-/* FUN_180743870 @ 0x180743870 */
+// Function: net_get_error
+// Purpose: Get network error code
+// Description: Returns error code for a network operation
 
-ulonglong FUN_180743870(ulonglong param_1,ulonglong param_2)
+ulonglong net_get_error(ulonglong param_1,ulonglong param_2)
 
 {
   longlong lVar1;
@@ -1350,9 +1392,11 @@ longlong mi_detect_numa(void)
 
 
 
-/* FUN_180743930 @ 0x180743930 */
+// Function: mem_copy
+// Purpose: Copy memory
+// Description: Uses memcpy to copy a memory block
 
-void FUN_180743930(undefined1 *param_1,undefined1 *param_2,size_t param_3)
+void mem_copy(undefined1 *param_1,undefined1 *param_2,size_t param_3)
 
 {
   if (DAT_180d9dc80 == '\0') {
@@ -1370,9 +1414,11 @@ void FUN_180743930(undefined1 *param_1,undefined1 *param_2,size_t param_3)
 
 
 
-/* FUN_180743970 @ 0x180743970 */
+// Function: mem_swap
+// Purpose: Swap two values
+// Description: Swaps two longlong values through a temporary
 
-void FUN_180743970(longlong *param_1,longlong param_2)
+void mem_swap(longlong *param_1,longlong param_2)
 
 {
   longlong *plVar1;
@@ -1426,9 +1472,11 @@ void FUN_180743970(longlong *param_1,longlong param_2)
 
 
 
-/* FUN_1807439e0 @ 0x1807439e0 */
+// Function: mem_swap_ptr
+// Purpose: Swap two pointers
+// Description: Swaps two longlong pointer values
 
-void FUN_1807439e0(longlong *param_1,longlong *param_2)
+void mem_swap_ptr(longlong *param_1,longlong *param_2)
 
 {
   if ((param_1 != param_2) && ((*param_2 != 0 || (param_2[1] != 0)))) {
@@ -1451,9 +1499,11 @@ void FUN_1807439e0(longlong *param_1,longlong *param_2)
 
 
 
-/* FUN_180743a20 @ 0x180743a20 */
+// Function: mem_align_ptr
+// Purpose: Align a pointer
+// Description: Returns an aligned pointer based on input and alignment
 
-undefined8 * FUN_180743a20(undefined8 param_1,longlong *param_2)
+undefined8 * mem_align_ptr(undefined8 param_1,longlong *param_2)
 
 {
   longlong lVar1;
@@ -1640,8 +1690,8 @@ undefined8 * FUN_180743a20(undefined8 param_1,longlong *param_2)
       DAT_180d9db70 = DAT_180d9db70 + param_2[0x26];
       UNLOCK();
     }
-    FUN_1807439e0(&DAT_180d9db80,param_2 + 0x28);
-    FUN_1807439e0(&DAT_180d9dba0,param_2 + 0x2c);
+    mem_swap_ptr(&DAT_180d9db80,param_2 + 0x28);
+    mem_swap_ptr(&DAT_180d9dba0,param_2 + 0x2c);
     if (param_2 + 0x38 != &DAT_180d9dc00) {
       LOCK();
       DAT_180d9dc00 = DAT_180d9dc00 + param_2[0x38];
@@ -1755,7 +1805,7 @@ void mi_format_size_string(ulonglong param_1,longlong param_2,undefined8 param_3
   lVar10 = (param_1 ^ (longlong)param_1 >> 0x3f) - ((longlong)param_1 >> 0x3f);
   if (lVar10 < (longlong)uVar9) {
     local_58 = puVar7;
-    FUN_18006a230(local_38,0x20,"%d %s ");
+    string_format_vsnprintf(local_38,0x20,"%d %s ");
   }
   else {
     uVar4 = uVar9 * uVar9;
@@ -1782,21 +1832,23 @@ void mi_format_size_string(ulonglong param_1,longlong param_2,undefined8 param_3
     uVar5 = (int)uVar8 >> 0x1f;
     local_58 = (undefined2 *)CONCAT44(local_58._4_4_,(uVar8 ^ uVar5) - uVar5);
     local_48 = puVar7;
-    FUN_18006a230(local_38,0x20,"%ld.%ld %s%s");
+    string_format_vsnprintf(local_38,0x20,"%ld.%ld %s%s");
   }
   if (param_5 == (undefined *)0x0) {
     param_5 = &DAT_180b25350;
   }
-  FUN_18074cc30(FUN_1807441d0,param_4,param_5,local_38);
+  mi_register_realloc(pool_set_name,param_4,param_5,local_38);
   return;
 }
 
 
 
 
-/* FUN_180744100 @ 0x180744100 */
+// Function: pool_init
+// Purpose: Initialize memory pool
+// Description: Initializes a memory pool structure
 
-void FUN_180744100(undefined8 *param_1)
+void pool_init(undefined8 *param_1)
 
 {
   undefined8 uVar1;
@@ -1826,7 +1878,7 @@ void FUN_180744100(undefined8 *param_1)
     *pcVar5 = '\x01';
     pcVar4 = DAT_180dad5c8;
     if (DAT_180dad5c8 == (code *)0x0) {
-      pcVar4 = FUN_18074c960;
+      pcVar4 = mi_option_set;
     }
     (*pcVar4)(uVar1,uVar2);
     *pcVar5 = '\0';
@@ -1839,9 +1891,11 @@ LAB_1807441a4:
 
 
 
-/* FUN_1807441d0 @ 0x1807441d0 */
+// Function: pool_set_name
+// Purpose: Set pool name
+// Description: Sets the name of a memory pool from a string
 
-void FUN_1807441d0(char *param_1,longlong param_2)
+void pool_set_name(char *param_1,longlong param_2)
 
 {
   char *pcVar1;
@@ -1853,13 +1907,13 @@ void FUN_1807441d0(char *param_1,longlong param_2)
     while (cVar2 != '\0') {
       uVar3 = *(ulonglong *)(param_2 + 0x18);
       if (*(ulonglong *)(param_2 + 0x20) <= uVar3) {
-        FUN_180744100(param_2);
+        pool_init(param_2);
         uVar3 = *(ulonglong *)(param_2 + 0x18);
       }
       *(char *)(uVar3 + *(longlong *)(param_2 + 0x10)) = cVar2;
       *(longlong *)(param_2 + 0x18) = *(longlong *)(param_2 + 0x18) + 1;
       if (cVar2 == '\n') {
-        FUN_180744100(param_2);
+        pool_init(param_2);
       }
       pcVar1 = param_1 + 1;
       param_1 = param_1 + 1;
@@ -1908,136 +1962,136 @@ void mi_print_heap_stats(undefined8 param_1,undefined8 param_2)
   local_1c0 = 0;
   local_1b8 = 0xff;
   local_1d8 = param_2;
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,"%10s: %10s %10s %10s %10s %10s %10s\n","heap stats");
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,"%10s:","reserved");
+  mi_register_realloc(pool_set_name,&local_1d8,"%10s: %10s %10s %10s %10s %10s %10s\n","heap stats");
+  mi_register_realloc(pool_set_name,&local_1d8,"%10s:","reserved");
   mi_format_size_string(DAT_180d9da90,1);
   mi_format_size_string(DAT_180d9da80,1);
   mi_format_size_string(DAT_180d9da88,1);
   mi_format_size_string(DAT_180d9da98,1);
   mi_format_size_string(1,1);
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,&DAT_180b25350,&DAT_180ade4a4);
+  mi_register_realloc(pool_set_name,&local_1d8,&DAT_180b25350,&DAT_180ade4a4);
   pcVar2 = "  not all freed!\n";
   if (DAT_180d9da80 <= DAT_180d9da88) {
     pcVar2 = "  ok\n";
   }
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,pcVar2);
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,"%10s:","committed");
+  mi_register_realloc(pool_set_name,&local_1d8,pcVar2);
+  mi_register_realloc(pool_set_name,&local_1d8,"%10s:","committed");
   mi_format_size_string(DAT_180d9dab0,1);
   mi_format_size_string(DAT_180d9daa0,1);
   mi_format_size_string(DAT_180d9daa8,1);
   mi_format_size_string(DAT_180d9dab8,1);
   mi_format_size_string(1,1);
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,&DAT_180b25350,&DAT_180ade4a4);
+  mi_register_realloc(pool_set_name,&local_1d8,&DAT_180b25350,&DAT_180ade4a4);
   pcVar2 = "  not all freed!\n";
   if (DAT_180d9daa0 <= DAT_180d9daa8) {
     pcVar2 = "  ok\n";
   }
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,pcVar2);
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,"%10s:","reset");
+  mi_register_realloc(pool_set_name,&local_1d8,pcVar2);
+  mi_register_realloc(pool_set_name,&local_1d8,"%10s:","reset");
   mi_format_size_string(DAT_180d9dad0,1);
   mi_format_size_string(DAT_180d9dac0,1);
   mi_format_size_string(DAT_180d9dac8,1);
   mi_format_size_string(DAT_180d9dad8,1);
   mi_format_size_string(1,1);
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,&DAT_180b25350,&DAT_180ade4a4);
+  mi_register_realloc(pool_set_name,&local_1d8,&DAT_180b25350,&DAT_180ade4a4);
   pcVar2 = "  not all freed!\n";
   if (DAT_180d9dac0 <= DAT_180d9dac8) {
     pcVar2 = "  ok\n";
   }
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,pcVar2);
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,"%10s:","touched");
+  mi_register_realloc(pool_set_name,&local_1d8,pcVar2);
+  mi_register_realloc(pool_set_name,&local_1d8,"%10s:","touched");
   mi_format_size_string(DAT_180d9daf0,1);
   mi_format_size_string(DAT_180d9dae0,1);
   mi_format_size_string(DAT_180d9dae8,1);
   mi_format_size_string(DAT_180d9daf8,1);
   mi_format_size_string(1,1);
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,&DAT_180b25350,&DAT_180ade4a4);
+  mi_register_realloc(pool_set_name,&local_1d8,&DAT_180b25350,&DAT_180ade4a4);
   pcVar2 = "  not all freed!\n";
   if (DAT_180d9dae0 <= DAT_180d9dae8) {
     pcVar2 = "  ok\n";
   }
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,pcVar2);
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,"%10s:","segments");
+  mi_register_realloc(pool_set_name,&local_1d8,pcVar2);
+  mi_register_realloc(pool_set_name,&local_1d8,"%10s:","segments");
   mi_format_size_string(DAT_180d9da50,0xffffffffffffffff);
   mi_format_size_string(DAT_180d9da40,0xffffffffffffffff);
   mi_format_size_string(DAT_180d9da48,0xffffffffffffffff);
   mi_format_size_string(DAT_180d9da58,0xffffffffffffffff);
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,&DAT_180b25318,&DAT_180a6d643);
+  mi_register_realloc(pool_set_name,&local_1d8,&DAT_180b25318,&DAT_180a6d643);
   pcVar2 = "  not all freed!\n";
   if (DAT_180d9da40 <= DAT_180d9da48) {
     pcVar2 = "  ok\n";
   }
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,pcVar2);
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,"%10s:","-abandoned");
+  mi_register_realloc(pool_set_name,&local_1d8,pcVar2);
+  mi_register_realloc(pool_set_name,&local_1d8,"%10s:","-abandoned");
   mi_format_size_string(DAT_180d9db10,0xffffffffffffffff);
   mi_format_size_string(DAT_180d9db00,0xffffffffffffffff);
   mi_format_size_string(DAT_180d9db08,0xffffffffffffffff);
   mi_format_size_string(DAT_180d9db18,0xffffffffffffffff);
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,&DAT_180b25318,&DAT_180a6d643);
+  mi_register_realloc(pool_set_name,&local_1d8,&DAT_180b25318,&DAT_180a6d643);
   pcVar2 = "  not all freed!\n";
   if (DAT_180d9db00 <= DAT_180d9db08) {
     pcVar2 = "  ok\n";
   }
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,pcVar2);
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,"%10s:","-cached");
+  mi_register_realloc(pool_set_name,&local_1d8,pcVar2);
+  mi_register_realloc(pool_set_name,&local_1d8,"%10s:","-cached");
   mi_format_size_string(DAT_180d9dbf0,0xffffffffffffffff);
   mi_format_size_string(DAT_180d9dbe0,0xffffffffffffffff);
   mi_format_size_string(DAT_180d9dbe8,0xffffffffffffffff);
   mi_format_size_string(DAT_180d9dbf8,0xffffffffffffffff);
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,&DAT_180b25318,&DAT_180a6d643);
+  mi_register_realloc(pool_set_name,&local_1d8,&DAT_180b25318,&DAT_180a6d643);
   pcVar2 = "  not all freed!\n";
   if (DAT_180d9dbe0 <= DAT_180d9dbe8) {
     pcVar2 = "  ok\n";
   }
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,pcVar2);
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,"%10s:","pages");
+  mi_register_realloc(pool_set_name,&local_1d8,pcVar2);
+  mi_register_realloc(pool_set_name,&local_1d8,"%10s:","pages");
   mi_format_size_string(DAT_180d9da70,0xffffffffffffffff);
   mi_format_size_string(DAT_180d9da60,0xffffffffffffffff);
   mi_format_size_string(DAT_180d9da68,0xffffffffffffffff);
   mi_format_size_string(DAT_180d9da78,0xffffffffffffffff);
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,&DAT_180b25318,&DAT_180a6d643);
+  mi_register_realloc(pool_set_name,&local_1d8,&DAT_180b25318,&DAT_180a6d643);
   pcVar2 = "  not all freed!\n";
   if (DAT_180d9da60 <= DAT_180d9da68) {
     pcVar2 = "  ok\n";
   }
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,pcVar2);
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,"%10s:","-abandoned");
+  mi_register_realloc(pool_set_name,&local_1d8,pcVar2);
+  mi_register_realloc(pool_set_name,&local_1d8,"%10s:","-abandoned");
   mi_format_size_string(DAT_180d9db30,0xffffffffffffffff);
   mi_format_size_string(DAT_180d9db20,0xffffffffffffffff);
   mi_format_size_string(DAT_180d9db28,0xffffffffffffffff);
   mi_format_size_string(DAT_180d9db38,0xffffffffffffffff);
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,&DAT_180b25318,&DAT_180a6d643);
+  mi_register_realloc(pool_set_name,&local_1d8,&DAT_180b25318,&DAT_180a6d643);
   pcVar2 = "  not all freed!\n";
   if (DAT_180d9db20 <= DAT_180d9db28) {
     pcVar2 = "  ok\n";
   }
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,pcVar2);
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,"%10s:","-extended");
+  mi_register_realloc(pool_set_name,&local_1d8,pcVar2);
+  mi_register_realloc(pool_set_name,&local_1d8,"%10s:","-extended");
   mi_format_size_string(DAT_180d9dc00,0xffffffffffffffff);
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,&DAT_180ade7e8);
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,"%10s:","-noretire");
+  mi_register_realloc(pool_set_name,&local_1d8,&DAT_180ade7e8);
+  mi_register_realloc(pool_set_name,&local_1d8,"%10s:","-noretire");
   mi_format_size_string(DAT_180d9dc30,0xffffffffffffffff);
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,&DAT_180ade7e8);
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,"%10s:","mmaps");
+  mi_register_realloc(pool_set_name,&local_1d8,&DAT_180ade7e8);
+  mi_register_realloc(pool_set_name,&local_1d8,"%10s:","mmaps");
   mi_format_size_string(DAT_180d9dc10,0xffffffffffffffff);
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,&DAT_180ade7e8);
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,"%10s:","commits");
+  mi_register_realloc(pool_set_name,&local_1d8,&DAT_180ade7e8);
+  mi_register_realloc(pool_set_name,&local_1d8,"%10s:","commits");
   mi_format_size_string(DAT_180d9dc20,0xffffffffffffffff);
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,&DAT_180ade7e8);
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,"%10s:","threads");
+  mi_register_realloc(pool_set_name,&local_1d8,&DAT_180ade7e8);
+  mi_register_realloc(pool_set_name,&local_1d8,"%10s:","threads");
   mi_format_size_string(DAT_180d9db50,0xffffffffffffffff);
   mi_format_size_string(DAT_180d9db40,0xffffffffffffffff);
   mi_format_size_string(DAT_180d9db48,0xffffffffffffffff);
   mi_format_size_string(DAT_180d9db58,0xffffffffffffffff);
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,&DAT_180b25318,&DAT_180a6d643);
+  mi_register_realloc(pool_set_name,&local_1d8,&DAT_180b25318,&DAT_180a6d643);
   pcVar2 = "  not all freed!\n";
   if (DAT_180d9db40 <= DAT_180d9db48) {
     pcVar2 = "  ok\n";
   }
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,pcVar2);
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,"%10s: %5ld.%ld avg\n","searches");
+  mi_register_realloc(pool_set_name,&local_1d8,pcVar2);
+  mi_register_realloc(pool_set_name,&local_1d8,"%10s: %5ld.%ld avg\n","searches");
   mi_detect_numa();
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,"%10s: %7i\n","numa nodes");
+  mi_register_realloc(pool_set_name,&local_1d8,"%10s: %7i\n","numa nodes");
   QueryPerformanceCounter(&local_1b0);
   if (DAT_180e58fd0 == 0) {
     QueryPerformanceFrequency(&local_1a8);
@@ -2050,26 +2104,28 @@ void mi_print_heap_stats(undefined8 param_1,undefined8 param_2)
   GetProcessTimes(pvVar1,&local_180,&local_188,&local_198,&local_1a0);
   pvVar1 = GetCurrentProcess();
   K32GetProcessMemoryInfo(pvVar1,local_178,0x48);
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,"%10s: %7ld.%03ld s\n","elapsed");
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,
+  mi_register_realloc(pool_set_name,&local_1d8,"%10s: %7ld.%03ld s\n","elapsed");
+  mi_register_realloc(pool_set_name,&local_1d8,
                 "%10s: user: %ld.%03ld s, system: %ld.%03ld s, faults: %lu, rss: ","process");
   mi_format_size_string(local_170,1);
   if (local_138 != 0) {
-    FUN_18074cc30(FUN_1807441d0,&local_1d8,", commit: ");
+    mi_register_realloc(pool_set_name,&local_1d8,", commit: ");
     mi_format_size_string(local_138,1);
   }
-  FUN_18074cc30(FUN_1807441d0,&local_1d8,&DAT_180ade7e8);
+  mi_register_realloc(pool_set_name,&local_1d8,&DAT_180ade7e8);
   return;
 }
 
 
 
 
-/* FUN_180745070 @ 0x180745070 */
+// Function: mi_os_clock
+// Purpose: Get OS performance clock
+// Description: Uses QueryPerformanceCounter and QueryPerformanceFrequency
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-longlong FUN_180745070(void)
+longlong mi_os_clock(void)
 
 {
   LARGE_INTEGER LVar1;
@@ -2129,9 +2185,9 @@ undefined4 mi_munmap(LPVOID param_1,longlong param_2,char param_3)
     cVar5 = BVar1 == 0;
     lVar4 = -param_2;
     if (param_3 != '\0') {
-      FUN_180743970(&DAT_180d9daa0,lVar4);
+      mem_swap(&DAT_180d9daa0,lVar4);
     }
-    FUN_180743970(&DAT_180d9da80,lVar4);
+    mem_swap(&DAT_180d9da80,lVar4);
     if (cVar5 != '\0') {
       piVar2 = _errno();
       pcVar3 = strerror(*piVar2);
@@ -2145,9 +2201,11 @@ undefined4 mi_munmap(LPVOID param_1,longlong param_2,char param_3)
 
 
 
-/* FUN_180745270 @ 0x180745270 */
+// Function: mi_os_alloc_aligned
+// Purpose: Allocate aligned OS memory
+// Description: Uses VirtualAlloc with GetLastError for aligned allocation
 
-LPVOID FUN_180745270(LPVOID param_1,ulonglong param_2,ulonglong param_3,DWORD param_4)
+LPVOID mi_os_alloc_aligned(LPVOID param_1,ulonglong param_2,ulonglong param_3,DWORD param_4)
 
 {
   ulonglong uVar1;
@@ -2175,7 +2233,7 @@ LPVOID FUN_180745270(LPVOID param_1,ulonglong param_2,ulonglong param_3,DWORD pa
                0x10);
       iVar8 = *(int *)(lVar4 + 0xbc0);
       if (*(int *)(lVar4 + 0xbc0) < 1) {
-        FUN_18074b6d0(lVar4 + 0xb40);
+        mi_page_free(lVar4 + 0xb40);
         *(undefined4 *)(lVar4 + 0xbc0) = 0x10;
         iVar8 = 0x10;
       }
@@ -2184,7 +2242,7 @@ LPVOID FUN_180745270(LPVOID param_1,ulonglong param_2,ulonglong param_3,DWORD pa
       iVar8 = *(int *)(lVar4 + 0xbc0) + -1;
       *(int *)(lVar4 + 0xbc0) = iVar8;
       if (iVar8 < 1) {
-        FUN_18074b6d0(lVar4 + 0xb40);
+        mi_page_free(lVar4 + 0xb40);
         *(undefined4 *)(lVar4 + 0xbc0) = 0x10;
         iVar8 = 0x10;
       }
@@ -2226,11 +2284,13 @@ LPVOID FUN_180745270(LPVOID param_1,ulonglong param_2,ulonglong param_3,DWORD pa
 
 
 
-/* FUN_180745450 @ 0x180745450 */
+// Function: mi_os_alloc_large
+// Purpose: Allocate large OS memory
+// Description: Uses GetLastError, calls mi_log_warning and mi_parse_environment_options
 
 /* WARNING: Removing unreachable block (ram,0x0001807454ea) */
 
-longlong FUN_180745450(undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4,
+longlong mi_os_alloc_large(undefined8 param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4,
                       undefined8 param_5,char param_6,byte *param_7)
 
 {
@@ -2252,7 +2312,7 @@ longlong FUN_180745450(undefined8 param_1,ulonglong param_2,ulonglong param_3,ul
         ((uVar5 >> 0xd & 1) != 0)))) {
       if (DAT_180e58fc8 == 0) {
         *param_7 = 1;
-        lVar4 = FUN_180745270(param_1,param_2,param_3,uVar5 | 0x20000000);
+        lVar4 = mi_os_alloc_aligned(param_1,param_2,param_3,uVar5 | 0x20000000);
         if (lVar4 != 0) {
           return lVar4;
         }
@@ -2266,7 +2326,7 @@ longlong FUN_180745450(undefined8 param_1,ulonglong param_2,ulonglong param_3,ul
     }
   }
   *param_7 = (byte)((param_4 & 0xffffffff) >> 0x1d) & 1;
-  lVar4 = FUN_180745270(param_1,param_2,param_3,param_4 & 0xffffffff);
+  lVar4 = mi_os_alloc_aligned(param_1,param_2,param_3,param_4 & 0xffffffff);
   if (lVar4 == 0) {
     DVar3 = GetLastError();
     mi_log_warning("unable to allocate OS memory (%zu bytes, error code: %i, address: %p, large only: %d, allow large: %d)\n"
@@ -2278,9 +2338,11 @@ longlong FUN_180745450(undefined8 param_1,ulonglong param_2,ulonglong param_3,ul
 
 
 
-/* FUN_180745590 @ 0x180745590 */
+// Function: mi_os_alloc
+// Purpose: Allocate OS memory
+// Description: Uses VirtualAlloc for memory allocation
 
-LPVOID FUN_180745590(SIZE_T param_1,undefined8 param_2,char param_3)
+LPVOID mi_os_alloc(SIZE_T param_1,undefined8 param_2,char param_3)
 
 {
   LPVOID lpAddress;
@@ -2288,14 +2350,14 @@ LPVOID FUN_180745590(SIZE_T param_1,undefined8 param_2,char param_3)
   if (param_1 == 0) {
     return (LPVOID)0x0;
   }
-  lpAddress = (LPVOID)FUN_180745450(0,param_1 + 0x3fffff & 0xffffffffffc00000,param_2,0x2000);
+  lpAddress = (LPVOID)mi_os_alloc_large(0,param_1 + 0x3fffff & 0xffffffffffc00000,param_2,0x2000);
   if (param_3 != '\0') {
     lpAddress = VirtualAlloc(lpAddress,param_1,0x1000,4);
   }
   if (lpAddress != (LPVOID)0x0) {
-    FUN_180743970(&DAT_180d9da80,param_1);
+    mem_swap(&DAT_180d9da80,param_1);
     if (param_3 != '\0') {
-      FUN_180743970(&DAT_180d9daa0,param_1);
+      mem_swap(&DAT_180d9daa0,param_1);
     }
   }
   return lpAddress;
@@ -2304,9 +2366,11 @@ LPVOID FUN_180745590(SIZE_T param_1,undefined8 param_2,char param_3)
 
 
 
-/* FUN_180745640 @ 0x180745640 */
+// Function: mi_os_commit_unaligned
+// Purpose: Commit unaligned OS memory
+// Description: Calls mi_munmap and mi_os_decommit for memory management
 
-ulonglong FUN_180745640(longlong param_1,ulonglong param_2,byte param_3,byte param_4,
+ulonglong mi_os_commit_unaligned(longlong param_1,ulonglong param_2,byte param_3,byte param_4,
                        undefined8 param_5)
 
 {
@@ -2325,7 +2389,7 @@ ulonglong FUN_180745640(longlong param_1,ulonglong param_2,byte param_3,byte par
     else {
       uVar5 = ((uVar5 + param_1) / DAT_180d01598) * DAT_180d01598;
     }
-    uVar2 = FUN_180745590(uVar5,param_2,param_3,param_3 & param_4,param_5);
+    uVar2 = mi_os_alloc(uVar5,param_2,param_3,param_3 & param_4,param_5);
     if (uVar2 != 0) {
       if (uVar2 % param_2 == 0) {
         return uVar2;
@@ -2333,7 +2397,7 @@ ulonglong FUN_180745640(longlong param_1,ulonglong param_2,byte param_3,byte par
       mi_munmap(uVar2,uVar5,param_3);
       if (uVar5 < ~param_2) {
         iVar4 = 0;
-        while (uVar6 = param_5, uVar2 = FUN_180745590(uVar5 + param_2,param_2,param_3,0,param_5),
+        while (uVar6 = param_5, uVar2 = mi_os_alloc(uVar5 + param_2,param_2,param_3,0,param_5),
               uVar2 != 0) {
           if (uVar2 % param_2 == 0) {
             mi_os_decommit(uVar2 + uVar5,param_2);
@@ -2347,7 +2411,7 @@ ulonglong FUN_180745640(longlong param_1,ulonglong param_2,byte param_3,byte par
           else {
             uVar2 = uVar2 - uVar2 % param_2;
           }
-          uVar3 = FUN_180745450(uVar2,uVar5,param_2,(param_3 + 2) * 0x1000,uVar6,param_3 & param_4,
+          uVar3 = mi_os_alloc_large(uVar2,uVar5,param_2,(param_3 + 2) * 0x1000,uVar6,param_3 & param_4,
                                 param_5);
           if (uVar3 == uVar2) {
             return uVar3;
@@ -2369,9 +2433,11 @@ ulonglong FUN_180745640(longlong param_1,ulonglong param_2,byte param_3,byte par
 
 
 
-/* FUN_180745820 @ 0x180745820 */
+// Function: mi_os_alloc_aligned2
+// Purpose: Allocate aligned OS memory variant
+// Description: Uses VirtualAlloc for aligned allocation
 
-LPVOID FUN_180745820(ulonglong param_1)
+LPVOID mi_os_alloc_aligned2(ulonglong param_1)
 
 {
   ulonglong uVar1;
@@ -2389,11 +2455,11 @@ LPVOID FUN_180745820(ulonglong param_1)
   if (param_1 == 0) {
     return (LPVOID)0x0;
   }
-  pvVar2 = (LPVOID)FUN_180745450(0,param_1 + 0x3fffff & 0xffffffffffc00000,0,0x2000);
+  pvVar2 = (LPVOID)mi_os_alloc_large(0,param_1 + 0x3fffff & 0xffffffffffc00000,0,0x2000);
   pvVar2 = VirtualAlloc(pvVar2,param_1,0x1000,4);
   if (pvVar2 != (LPVOID)0x0) {
-    FUN_180743970(&DAT_180d9da80,param_1);
-    FUN_180743970(&DAT_180d9daa0,param_1);
+    mem_swap(&DAT_180d9da80,param_1);
+    mem_swap(&DAT_180d9daa0,param_1);
   }
   return pvVar2;
 }
@@ -2401,9 +2467,11 @@ LPVOID FUN_180745820(ulonglong param_1)
 
 
 
-/* FUN_1807458f0 @ 0x1807458f0 */
+// Function: mi_os_free
+// Purpose: Free OS memory
+// Description: Calls mi_munmap to release OS memory
 
-void FUN_1807458f0(longlong param_1,ulonglong param_2,undefined1 param_3)
+void mi_os_free(longlong param_1,ulonglong param_2,undefined1 param_3)
 
 {
   ulonglong uVar1;
@@ -2427,9 +2495,11 @@ void FUN_1807458f0(longlong param_1,ulonglong param_2,undefined1 param_3)
 
 
 
-/* FUN_180745950 @ 0x180745950 */
+// Function: mi_os_page_size_init
+// Purpose: Initialize OS page size
+// Description: Detects and stores the OS page size
 
-void FUN_180745950(ulonglong param_1,undefined1 param_2,byte *param_3)
+void mi_os_page_size_init(ulonglong param_1,undefined1 param_2,byte *param_3)
 
 {
   byte *pbVar1;
@@ -2461,7 +2531,7 @@ void FUN_180745950(ulonglong param_1,undefined1 param_2,byte *param_3)
     *param_3 = 0;
     pbVar1 = param_3;
   }
-  FUN_180745640(param_1,uVar2,param_2,uVar3,pbVar1);
+  mi_os_commit_unaligned(param_1,uVar2,param_2,uVar3,pbVar1);
   return;
 }
 
@@ -2500,7 +2570,7 @@ bool mi_os_commit(ulonglong param_1,longlong param_2,undefined1 *param_3)
     }
     dwSize = uVar3 - (longlong)lpAddress;
     if (0 < (longlong)dwSize) {
-      FUN_180743970(&DAT_180d9daa0,param_2);
+      mem_swap(&DAT_180d9daa0,param_2);
       LOCK();
       DAT_180d9dc28 = DAT_180d9dc28 + 1;
       UNLOCK();
@@ -2552,7 +2622,7 @@ bool mi_os_decommit(longlong param_1,longlong param_2)
     }
     dwSize = uVar3 - (longlong)lpAddress;
     if (0 < (longlong)dwSize) {
-      FUN_180743970(&DAT_180d9daa0,-param_2);
+      mem_swap(&DAT_180d9daa0,-param_2);
       BVar1 = VirtualFree(lpAddress,dwSize,0x4000);
       if (BVar1 != 0) {
         return true;
@@ -2571,9 +2641,11 @@ bool mi_os_decommit(longlong param_1,longlong param_2)
 
 
 
-/* FUN_180745c40 @ 0x180745c40 */
+// Function: mi_os_commit_mask
+// Purpose: Get OS commit mask
+// Description: Returns commit mask for OS memory region
 
-undefined8 FUN_180745c40(longlong param_1,longlong param_2)
+undefined8 mi_os_commit_mask(longlong param_1,longlong param_2)
 
 {
   ulonglong uVar1;
@@ -2594,7 +2666,7 @@ undefined8 FUN_180745c40(longlong param_1,longlong param_2)
       uVar2 = ((ulonglong)(param_1 + param_2) / DAT_180d01598) * DAT_180d01598;
     }
     if (0 < (longlong)(uVar2 - uVar1)) {
-      FUN_180743970(&DAT_180d9dac0,uVar2 - uVar1);
+      mem_swap(&DAT_180d9dac0,uVar2 - uVar1);
       return 0;
     }
   }
@@ -2604,9 +2676,11 @@ undefined8 FUN_180745c40(longlong param_1,longlong param_2)
 
 
 
-/* FUN_180745cd0 @ 0x180745cd0 */
+// Function: mi_os_commit_range
+// Purpose: Commit OS memory range
+// Description: Commits a range of OS memory, returns status
 
-ulonglong FUN_180745cd0(longlong param_1,longlong param_2,ulonglong param_3,longlong *param_4)
+ulonglong mi_os_commit_range(longlong param_1,longlong param_2,ulonglong param_3,longlong *param_4)
 
 {
   ulonglong *puVar1;
@@ -2682,10 +2756,12 @@ ulonglong FUN_180745cd0(longlong param_1,longlong param_2,ulonglong param_3,long
 
 
 
-/* FUN_180745dc0 @ 0x180745dc0 */
+// Function: mi_os_reset
+// Purpose: Reset OS memory
+// Description: Resets OS memory region state
 
 undefined8
-FUN_180745dc0(longlong param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4,
+mi_os_reset(longlong param_1,ulonglong param_2,ulonglong param_3,ulonglong param_4,
              longlong *param_5)
 
 {
@@ -2772,9 +2848,11 @@ FUN_180745dc0(longlong param_1,ulonglong param_2,ulonglong param_3,ulonglong par
 
 
 
-/* FUN_180745ee0 @ 0x180745ee0 */
+// Function: mi_os_reserve
+// Purpose: Reserve OS memory
+// Description: Reserves a region of OS memory
 
-undefined8 FUN_180745ee0(longlong param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4)
+undefined8 mi_os_reserve(longlong param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4)
 
 {
   ulonglong *puVar1;
@@ -2808,10 +2886,12 @@ undefined8 FUN_180745ee0(longlong param_1,undefined8 param_2,ulonglong param_3,u
 
 
 
-/* FUN_180745f40 @ 0x180745f40 */
+// Function: mi_os_unreserve
+// Purpose: Unreserve OS memory
+// Description: Releases a reserved OS memory region
 
 undefined8
-FUN_180745f40(longlong param_1,longlong param_2,longlong param_3,ulonglong param_4,ulonglong param_5
+mi_os_unreserve(longlong param_1,longlong param_2,longlong param_3,ulonglong param_4,ulonglong param_5
              ,longlong *param_6)
 
 {
@@ -2847,7 +2927,7 @@ FUN_180745f40(longlong param_1,longlong param_2,longlong param_3,ulonglong param
     }
     uVar4 = (ulonglong)uVar8;
     if (param_4 <= uVar4) {
-      uVar5 = FUN_180745cd0(param_1,param_3,param_4,param_6);
+      uVar5 = mi_os_commit_range(param_1,param_3,param_4,param_6);
       return uVar5;
     }
     uVar9 = uVar4;
@@ -2949,9 +3029,11 @@ joined_r0x000180746099:
 
 
 
-/* FUN_180746130 @ 0x180746130 */
+// Function: mi_os_commit_aligned
+// Purpose: Commit aligned OS memory
+// Description: Commits aligned OS memory region, returns bool
 
-bool FUN_180746130(longlong param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4)
+bool mi_os_commit_aligned(longlong param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4)
 
 {
   ulonglong uVar1;
@@ -3063,9 +3145,11 @@ bool FUN_180746130(longlong param_1,undefined8 param_2,ulonglong param_3,ulonglo
 
 
 
-/* FUN_1807462b0 @ 0x1807462b0 */
+// Function: mi_os_commit_aligned2
+// Purpose: Commit aligned OS memory variant
+// Description: Commits aligned OS memory with extended parameters
 
-bool FUN_1807462b0(longlong param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4,
+bool mi_os_commit_aligned2(longlong param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4,
                   undefined1 *param_5)
 
 {
@@ -3183,9 +3267,11 @@ bool FUN_1807462b0(longlong param_1,undefined8 param_2,ulonglong param_3,ulonglo
 
 
 
-/* FUN_180746450 @ 0x180746450 */
+// Function: mi_os_decommit_aligned
+// Purpose: Decommit aligned OS memory
+// Description: Decommits aligned OS memory region
 
-bool FUN_180746450(longlong param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4)
+bool mi_os_decommit_aligned(longlong param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4)
 
 {
   ulonglong *puVar1;
@@ -3250,9 +3336,11 @@ bool FUN_180746450(longlong param_1,undefined8 param_2,ulonglong param_3,ulonglo
 
 
 
-/* FUN_180746590 @ 0x180746590 */
+// Function: mi_os_decommit_range
+// Purpose: Decommit OS memory range
+// Description: Decommits a range of OS memory
 
-ulonglong FUN_180746590(longlong param_1,ulonglong param_2,ulonglong *param_3)
+ulonglong mi_os_decommit_range(longlong param_1,ulonglong param_2,ulonglong *param_3)
 
 {
   ulonglong *puVar1;
@@ -3270,7 +3358,7 @@ ulonglong FUN_180746590(longlong param_1,ulonglong param_2,ulonglong *param_3)
   
   uVar2 = *(ulonglong *)(param_1 + 0x10);
   if (param_2 == 1) {
-    uVar4 = FUN_180745dc0(param_1 + 0x38,uVar2,0,1,param_3);
+    uVar4 = mi_os_reset(param_1 + 0x38,uVar2,0,1,param_3);
     if ((char)uVar4 != '\0') {
 LAB_180746697:
       uVar2 = *param_3;
@@ -3339,7 +3427,7 @@ LAB_180746697:
             }
           }
         }
-        cVar3 = FUN_180745f40(param_1 + 0x38,uVar2,uVar8,param_2,0,param_3);
+        cVar3 = mi_os_unreserve(param_1 + 0x38,uVar2,uVar8,param_2,0,param_3);
         if (cVar3 != '\0') goto LAB_180746697;
         uVar9 = uVar9 + 1;
         uVar4 = uVar8 + 1;
@@ -3352,9 +3440,11 @@ LAB_180746697:
 
 
 
-/* FUN_180746710 @ 0x180746710 */
+// Function: mi_arena_commit
+// Purpose: Commit arena memory
+// Description: Calls mi_os_commit to commit arena memory
 
-longlong FUN_180746710(longlong *param_1,char param_2,longlong param_3,char *param_4,
+longlong mi_arena_commit(longlong *param_1,char param_2,longlong param_3,char *param_4,
                       undefined1 *param_5,undefined1 *param_6,undefined1 *param_7,ulonglong *param_8
                       ,char param_9)
 
@@ -3366,13 +3456,13 @@ longlong FUN_180746710(longlong *param_1,char param_2,longlong param_3,char *par
   char local_28 [8];
   longlong local_20;
   
-  cVar2 = FUN_180746590(param_1,param_3,&local_20);
+  cVar2 = mi_os_decommit_range(param_1,param_3,&local_20);
   if (cVar2 == '\0') {
     return 0;
   }
   lVar4 = local_20 * 0x400000 + *param_1;
   *param_8 = (ulonglong)(byte)(param_2 + 1) | local_20 << 8;
-  uVar3 = FUN_1807462b0(param_1[5]);
+  uVar3 = mi_os_commit_aligned2(param_1[5]);
   uVar1 = *(undefined1 *)((longlong)param_1 + 0x1e);
   *param_7 = uVar3;
   *param_5 = uVar1;
@@ -3388,11 +3478,11 @@ longlong FUN_180746710(longlong *param_1,char param_2,longlong param_3,char *par
     }
   }
   if (*param_4 == '\0') {
-    cVar2 = FUN_180746450(param_1[6]);
+    cVar2 = mi_os_decommit_aligned(param_1[6]);
     *param_4 = cVar2;
   }
   else {
-    FUN_1807462b0();
+    mi_os_commit_aligned2();
     if ((param_9 != '\0') && (mi_os_commit(lVar4,param_3 << 0x16,local_28), local_28[0] != '\0')) {
       *param_7 = 1;
     }
@@ -3403,9 +3493,11 @@ longlong FUN_180746710(longlong *param_1,char param_2,longlong param_3,char *par
 
 
 
-/* FUN_180746850 @ 0x180746850 */
+// Function: mi_arena_alloc
+// Purpose: Allocate arena memory
+// Description: Allocates memory from an arena
 
-longlong FUN_180746850(int param_1,longlong param_2,undefined8 param_3,undefined8 param_4,
+longlong mi_arena_alloc(int param_1,longlong param_2,undefined8 param_3,undefined8 param_4,
                       char *param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
@@ -3423,7 +3515,7 @@ longlong FUN_180746850(int param_1,longlong param_2,undefined8 param_3,undefined
       if (lVar2 == 0) break;
       if ((((*(int *)(lVar2 + 0x18) < 0) || (*(int *)(lVar2 + 0x18) == param_1)) &&
           ((*param_5 != '\0' || (*(char *)(lVar2 + 0x1e) == '\0')))) &&
-         (lVar2 = FUN_180746710(lVar2,uVar3,uVar5,param_4,param_5,param_6,param_7,param_8),
+         (lVar2 = mi_arena_commit(lVar2,uVar3,uVar5,param_4,param_5,param_6,param_7,param_8),
          lVar2 != 0)) {
         return lVar2;
       }
@@ -3437,7 +3529,7 @@ longlong FUN_180746850(int param_1,longlong param_2,undefined8 param_3,undefined
         }
         if (((-1 < *(int *)(lVar2 + 0x18)) && (*(int *)(lVar2 + 0x18) != param_1)) &&
            (((*param_5 != '\0' || (*(char *)(lVar2 + 0x1e) == '\0')) &&
-            (lVar2 = FUN_180746710(lVar2,uVar4,uVar5,param_4,param_5,param_6,param_7,param_8),
+            (lVar2 = mi_arena_commit(lVar2,uVar4,uVar5,param_4,param_5,param_6,param_7,param_8),
             lVar2 != 0)))) {
           return lVar2;
         }
@@ -3451,10 +3543,12 @@ longlong FUN_180746850(int param_1,longlong param_2,undefined8 param_3,undefined
 
 
 
-/* FUN_1807469c0 @ 0x1807469c0 */
+// Function: mi_arena_init
+// Purpose: Initialize arena
+// Description: Initializes arena data structures
 
 undefined8
-FUN_1807469c0(undefined8 param_1,longlong param_2,byte param_3,char param_4,undefined8 param_5,
+mi_arena_init(undefined8 param_1,longlong param_2,byte param_3,char param_4,undefined8 param_5,
              undefined4 param_6)
 
 {
@@ -3473,7 +3567,7 @@ FUN_1807469c0(undefined8 param_1,longlong param_2,byte param_3,char param_4,unde
   }
   uVar4 = param_2 + 0x3fffffU >> 0x16;
   uVar6 = uVar4 + 0x3f >> 6;
-  puVar2 = (undefined8 *)FUN_180745820((((ulonglong)bVar7 ^ 1) + 2) * uVar6 * 8 + 0x40);
+  puVar2 = (undefined8 *)mi_os_alloc_aligned2((((ulonglong)bVar7 ^ 1) + 2) * uVar6 * 8 + 0x40);
   uVar3 = 0;
   if (puVar2 != (undefined8 *)0x0) {
     puVar2[1] = uVar4;
@@ -3494,7 +3588,7 @@ FUN_1807469c0(undefined8 param_1,longlong param_2,byte param_3,char param_4,unde
     }
     puVar2[6] = puVar5;
     if (0 < (longlong)(uVar6 * 0x40 - uVar4)) {
-      FUN_180745ee0(puVar2 + 7);
+      mi_os_reserve(puVar2 + 7);
     }
     LOCK();
     UNLOCK();
@@ -3559,9 +3653,9 @@ undefined8 mi_os_reserve(ulonglong param_1)
     }
     local_res18[0] = '\0';
     pcVar3 = local_res18;
-    lVar2 = FUN_180745640(uVar4,uVar5,1,1,pcVar3);
+    lVar2 = mi_os_commit_unaligned(uVar4,uVar5,1,1,pcVar3);
     if (lVar2 != 0) {
-      cVar1 = FUN_1807469c0(lVar2,param_1,1,local_res18[0],pcVar3,0xffffffff,uVar6);
+      cVar1 = mi_arena_init(lVar2,param_1,1,local_res18[0],pcVar3,0xffffffff,uVar6);
       if (cVar1 != '\0') {
         pcVar3 = "";
         if (local_res18[0] != '\0') {
@@ -3634,7 +3728,7 @@ undefined8 mi_reserve_huge_pages(ulonglong param_1,ulonglong param_2)
     UNLOCK();
   } while (bVar9);
   if (uVar8 != 0) {
-    FUN_180745070();
+    mi_os_clock();
     uVar3 = 0;
     lVar5 = DAT_180d9da90;
     lVar4 = DAT_180d9dab0;
@@ -3686,7 +3780,7 @@ undefined8 mi_reserve_huge_pages(ulonglong param_1,ulonglong param_2)
     if ((uVar8 != 0) && (uVar3 != 0)) {
       mi_log_message("numa node %i: reserved %zu gb huge pages (of the %zu gb requested)\n",
                     uVar7 & 0xffffffff,uVar3,param_1);
-      cVar2 = FUN_1807469c0(uVar8,uVar3 << 0x1e,1);
+      cVar2 = mi_arena_init(uVar8,uVar3 << 0x1e,1);
       if (cVar2 != '\0') {
         return 0;
       }
@@ -3718,9 +3812,11 @@ undefined8 mi_reserve_huge_pages(ulonglong param_1,ulonglong param_2)
 
 
 
-/* FUN_180746ec0 @ 0x180746ec0 */
+// Function: mi_arena_reserve
+// Purpose: Reserve arena memory
+// Description: Calls mi_detect_numa and mi_reserve_huge_pages
 
-undefined8 FUN_180746ec0(ulonglong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+undefined8 mi_arena_reserve(ulonglong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   ulonglong uVar1;
@@ -3771,10 +3867,12 @@ undefined8 FUN_180746ec0(ulonglong param_1,undefined8 param_2,undefined8 param_3
 
 
 
-/* FUN_180746f70 @ 0x180746f70 */
+// Function: mi_arena_detect_numa
+// Purpose: Detect NUMA for arena
+// Description: Calls mi_detect_numa to set up NUMA awareness
 
 undefined8
-FUN_180746f70(longlong param_1,undefined8 *param_2,char *param_3,undefined1 *param_4,
+mi_arena_detect_numa(longlong param_1,undefined8 *param_2,char *param_3,undefined1 *param_4,
              undefined1 *param_5,undefined8 *param_6)
 
 {
@@ -3955,7 +4053,7 @@ void mi_os_decommit_pages(ulonglong *param_1,longlong param_2)
         }
         dwSize = uVar6 - (longlong)lpAddress;
         if (0 < (longlong)dwSize) {
-          FUN_180743970(&DAT_180d9daa0,lVar7 * -0x10000);
+          mem_swap(&DAT_180d9daa0,lVar7 * -0x10000);
           BVar1 = VirtualFree(lpAddress,dwSize,0x4000);
           uVar8 = DAT_180d01598;
           if ((BVar1 == 0) && (DVar2 = GetLastError(), uVar8 = DAT_180d01598, DVar2 != 0)) {
@@ -3976,9 +4074,11 @@ void mi_os_decommit_pages(ulonglong *param_1,longlong param_2)
 
 
 
-/* FUN_180747320 @ 0x180747320 */
+// Function: mi_arena_decommit
+// Purpose: Decommit arena memory
+// Description: Calls mi_os_decommit_pages to release arena pages
 
-void FUN_180747320(LARGE_INTEGER param_1)
+void mi_arena_decommit(LARGE_INTEGER param_1)
 
 {
   LARGE_INTEGER LVar1;
@@ -4067,9 +4167,11 @@ void FUN_180747320(LARGE_INTEGER param_1)
 
 
 
-/* FUN_180747500 @ 0x180747500 */
+// Function: mi_arena_purge
+// Purpose: Purge arena memory
+// Description: Calls mi_detect_numa, mi_os_decommit_pages, mi_parse_environment_options
 
-ulonglong FUN_180747500(ulonglong param_1,longlong param_2,undefined8 param_3,longlong param_4,
+ulonglong mi_arena_purge(ulonglong param_1,longlong param_2,undefined8 param_3,longlong param_4,
                        char param_5,char param_6,LARGE_INTEGER param_7)
 
 {
@@ -4091,7 +4193,7 @@ ulonglong FUN_180747500(ulonglong param_1,longlong param_2,undefined8 param_3,lo
     if (DAT_180d9da08 != 1) {
       mi_detect_numa();
     }
-    FUN_180747320();
+    mi_arena_decommit();
     in_RAX = 0;
     uVar10 = 0;
     do {
@@ -4132,7 +4234,7 @@ ulonglong FUN_180747500(ulonglong param_1,longlong param_2,undefined8 param_3,lo
                   mi_parse_environment_options(&DAT_180d06a10);
                 }
                 if (DAT_180d06a10 != 0) {
-                  iVar4 = FUN_18074c910(0x10);
+                  iVar4 = mi_option_get(0x10);
                   if (iVar4 == 0) {
                     while (DAT_180dad640 != 0) {
                       _Thrd_yield();
@@ -4179,9 +4281,11 @@ ulonglong FUN_180747500(ulonglong param_1,longlong param_2,undefined8 param_3,lo
 
 
 
-/* FUN_180747760 @ 0x180747760 */
+// Function: mi_arena_acquire
+// Purpose: Acquire arena memory
+// Description: Acquires memory from an arena
 
-longlong FUN_180747760(ulonglong param_1,longlong param_2)
+longlong mi_arena_acquire(ulonglong param_1,longlong param_2)
 
 {
   longlong lVar1;
@@ -4212,9 +4316,11 @@ longlong FUN_180747760(ulonglong param_1,longlong param_2)
 
 
 
-/* FUN_1807477c0 @ 0x1807477c0 */
+// Function: mi_arena_release
+// Purpose: Release arena memory
+// Description: Releases arena memory back to the pool
 
-void FUN_1807477c0(int param_1,longlong param_2)
+void mi_arena_release(int param_1,longlong param_2)
 
 {
   ulonglong uVar1;
@@ -4222,7 +4328,7 @@ void FUN_1807477c0(int param_1,longlong param_2)
   
   lVar2 = (longlong)param_1;
   uVar1 = lVar2 >> 0x3f & 0xfffffffffffffffe;
-  FUN_180743970(*(undefined8 *)(param_2 + 0x398),uVar1 + 1);
+  mem_swap(*(undefined8 *)(param_2 + 0x398),uVar1 + 1);
   *(longlong *)(param_2 + 0x360) = *(longlong *)(param_2 + 0x360) + uVar1 + 1;
   if (*(ulonglong *)(param_2 + 0x368) < *(ulonglong *)(param_2 + 0x360)) {
     *(ulonglong *)(param_2 + 0x368) = *(ulonglong *)(param_2 + 0x360);
@@ -4272,11 +4378,11 @@ void mi_free_arena_block(ulonglong *param_1,undefined8 param_2)
       } while (!bVar8);
     }
   }
-  FUN_1807477c0((int)param_1[0xb] * -0x10000,param_2);
+  mi_arena_release((int)param_1[0xb] * -0x10000,param_2);
   uVar3 = param_1[0xb];
   lVar6 = uVar3 << 0x10;
   if ((lVar6 == 0x400000) &&
-     (cVar2 = FUN_180747500(param_1,0x400000,*param_1,param_1[4],
+     (cVar2 = mi_arena_purge(param_1,0x400000,*param_1,param_1[4],
                             *(undefined1 *)((longlong)param_1 + 9),(char)param_1[1]), cVar2 != '\0')
      ) {
     return;
@@ -4333,7 +4439,7 @@ LAB_180747974:
   lVar6 = param_1[0xb] * 0x10000;
   if (lVar6 != 0) {
     if (uVar3 == 0) {
-      FUN_1807458f0(param_1,lVar6,(char)param_1[1]);
+      mi_os_free(param_1,lVar6,(char)param_1[1]);
     }
     else {
       lVar7 = *(longlong *)(&DAT_180dad678 + (uVar3 & 0xff) * 8);
@@ -4344,9 +4450,9 @@ LAB_180747974:
       else if (uVar3 >> 0xe < *(ulonglong *)(lVar7 + 0x10)) {
         if (*(char *)(lVar7 + 0x1d) == '\0') {
           mi_os_decommit(param_1,lVar6 + 0x3fffffU & 0xffffffffffc00000);
-          FUN_180746130(*(undefined8 *)(lVar7 + 0x30));
+          mi_os_commit_aligned(*(undefined8 *)(lVar7 + 0x30));
         }
-        cVar2 = FUN_180746130(lVar7 + 0x38);
+        cVar2 = mi_os_commit_aligned(lVar7 + 0x38);
         if (cVar2 == '\0') {
           mi_log_error(0xb,"trying to free an already freed block: %p, size %zu\n",param_1,lVar6);
         }
@@ -4417,10 +4523,12 @@ ulonglong mi_commit_mask_overflow(longlong param_1,char param_2,ulonglong param_
 
 
 
-/* FUN_180747bb0 @ 0x180747bb0 */
+// Function: mi_arena_set_commit
+// Purpose: Set arena commit state
+// Description: Calls mi_commit_mask_overflow, mi_os_commit, mi_os_decommit
 
 undefined1
-FUN_180747bb0(longlong param_1,ulonglong param_2,undefined8 param_3,longlong param_4,
+mi_arena_set_commit(longlong param_1,ulonglong param_2,undefined8 param_3,longlong param_4,
              longlong param_5)
 
 {
@@ -4444,7 +4552,7 @@ FUN_180747bb0(longlong param_1,ulonglong param_2,undefined8 param_3,longlong par
     uVar1 = *(ulonglong *)(param_1 + 0x20);
     if ((char)param_2 == '\0') {
       if ((uVar1 & uVar5) != 0) {
-        lVar6 = FUN_180743870(uVar1 & uVar5,0x400000);
+        lVar6 = net_get_error(uVar1 & uVar5,0x400000);
         lVar6 = param_5 - lVar6;
         if (lVar6 != 0) {
           LOCK();
@@ -4484,7 +4592,7 @@ FUN_180747bb0(longlong param_1,ulonglong param_2,undefined8 param_3,longlong par
     else {
       if ((uVar1 & uVar5) != uVar5) {
         local_res20[0] = 0;
-        lVar6 = FUN_180743870(~uVar1 & uVar5,0x400000);
+        lVar6 = net_get_error(~uVar1 & uVar5,0x400000);
         lVar8 = -lVar6;
         if (lVar8 != 0) {
           LOCK();
@@ -4531,7 +4639,7 @@ FUN_180747bb0(longlong param_1,ulonglong param_2,undefined8 param_3,longlong par
           }
         }
         lVar6 = local_20.QuadPart / DAT_180e58fd0;
-        iVar4 = FUN_18074c910(0xf,local_20.QuadPart % DAT_180e58fd0);
+        iVar4 = mi_option_get(0xf,local_20.QuadPart % DAT_180e58fd0);
         *(longlong *)(param_1 + 0x10) = iVar4 + lVar6;
       }
     }
@@ -4543,9 +4651,11 @@ FUN_180747bb0(longlong param_1,ulonglong param_2,undefined8 param_3,longlong par
 
 
 
-/* FUN_180747de0 @ 0x180747de0 */
+// Function: mi_arena_set_commit_mask
+// Purpose: Set arena commit mask
+// Description: Sets commit mask for an arena region
 
-void FUN_180747de0(longlong param_1,char param_2,LARGE_INTEGER param_3)
+void mi_arena_set_commit_mask(longlong param_1,char param_2,LARGE_INTEGER param_3)
 
 {
   LARGE_INTEGER LVar1;
@@ -4579,7 +4689,7 @@ void FUN_180747de0(longlong param_1,char param_2,LARGE_INTEGER param_3)
             lVar5 = lVar5 + 1;
           }
           if (lVar5 != 0) {
-            FUN_180747bb0(param_1,0,lVar4 * 0x10000 + param_1,lVar5 << 0x10);
+            mi_arena_set_commit(param_1,0,lVar4 * 0x10000 + param_1,lVar5 << 0x10);
           }
           uVar3 = uVar2 >> 1;
           lVar4 = lVar4 + 1 + lVar5;
@@ -4593,9 +4703,11 @@ void FUN_180747de0(longlong param_1,char param_2,LARGE_INTEGER param_3)
 
 
 
-/* FUN_180747f10 @ 0x180747f10 */
+// Function: mi_arena_commit_mask
+// Purpose: Get arena commit mask
+// Description: Calls mi_commit_mask_overflow and mi_parse_environment_options
 
-ulonglong FUN_180747f10(longlong param_1,longlong param_2,ulonglong param_3,undefined8 param_4)
+ulonglong mi_arena_commit_mask(longlong param_1,longlong param_2,ulonglong param_3,undefined8 param_4)
 
 {
   int *piVar1;
@@ -4611,7 +4723,7 @@ ulonglong FUN_180747f10(longlong param_1,longlong param_2,ulonglong param_3,unde
   
   puVar2 = (ulonglong *)0x0;
   if ((*(int *)(param_1 + 0x68) != 1) && (*(longlong *)(param_1 + 0x70) != 0)) {
-    puVar2 = (ulonglong *)FUN_180747760(param_3,param_4);
+    puVar2 = (ulonglong *)mi_arena_acquire(param_3,param_4);
   }
   uVar3 = 1;
   if (param_3 != 0) {
@@ -4636,7 +4748,7 @@ ulonglong FUN_180747f10(longlong param_1,longlong param_2,ulonglong param_3,unde
       uVar3 = mi_parse_environment_options(&DAT_180d06a28);
     }
     if (DAT_180d06a28 == 0) {
-      uVar3 = FUN_180747bb0(param_1,0,lVar4,lVar5);
+      uVar3 = mi_arena_set_commit(param_1,0,lVar4,lVar5);
     }
     else if (((lVar5 != 0) &&
              (uVar3 = mi_commit_mask_overflow(param_1,1,lVar4,lVar5,local_res20,&local_res8), uVar3 != 0)) &&
@@ -4652,7 +4764,7 @@ ulonglong FUN_180747f10(longlong param_1,longlong param_2,ulonglong param_3,unde
         }
       }
       lVar4 = local_res10.QuadPart / DAT_180e58fd0;
-      uVar3 = FUN_18074c910(0xf,local_res10.QuadPart % DAT_180e58fd0);
+      uVar3 = mi_option_get(0xf,local_res10.QuadPart % DAT_180e58fd0);
       *(longlong *)(param_1 + 0x10) = (int)uVar3 + lVar4;
     }
   }
@@ -4675,14 +4787,16 @@ ulonglong FUN_180747f10(longlong param_1,longlong param_2,ulonglong param_3,unde
 
 
 
-/* FUN_180748140 @ 0x180748140 */
+// Function: mi_heap_reset
+// Purpose: Reset heap
+// Description: Resets heap internal state
 
-void FUN_180748140(undefined4 *param_1)
+void mi_heap_reset(undefined4 *param_1)
 
 {
   undefined8 *puVar1;
   
-  puVar1 = (undefined8 *)FUN_180747760(*param_1);
+  puVar1 = (undefined8 *)mi_arena_acquire(*param_1);
   if (*(longlong *)(param_1 + 0x10) != 0) {
     *(undefined8 *)(*(longlong *)(param_1 + 0x10) + 0x38) = *(undefined8 *)(param_1 + 0xe);
   }
@@ -4704,9 +4818,11 @@ void FUN_180748140(undefined4 *param_1)
 
 
 
-/* FUN_1807481b0 @ 0x1807481b0 */
+// Function: mi_heap_acquire_page
+// Purpose: Acquire heap page
+// Description: Acquires a page from the heap
 
-uint * FUN_1807481b0(uint *param_1,undefined8 param_2)
+uint * mi_heap_acquire_page(uint *param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -4721,14 +4837,14 @@ uint * FUN_1807481b0(uint *param_1,undefined8 param_2)
     puVar3 = param_1 + uVar4 * 0x14;
     if (((puVar3 < (uint *)(uVar2 + 0x80 + *(longlong *)(uVar2 + 0x78) * 0x50)) && (puVar3[7] == 0))
        && (uVar4 = uVar4 + *puVar3, lVar1 != 0)) {
-      FUN_180748140(puVar3,param_2);
+      mi_heap_reset(puVar3,param_2);
     }
     if ((((uint *)(uVar2 + 0x80) < param_1) &&
         (puVar3 = (uint *)((longlong)param_1 + (-0x50 - (ulonglong)param_1[-0x13])), puVar3[7] == 0)
         ) && (uVar4 = uVar4 + *puVar3, param_1 = puVar3, lVar1 != 0)) {
-      FUN_180748140(puVar3,param_2);
+      mi_heap_reset(puVar3,param_2);
     }
-    FUN_180747f10(uVar2,(longlong)((ulonglong)((uint)param_1 & 0x3fffff) - 0x80) / 0x50,uVar4,
+    mi_arena_commit_mask(uVar2,(longlong)((ulonglong)((uint)param_1 & 0x3fffff) - 0x80) / 0x50,uVar4,
                   param_2);
     return param_1;
   }
@@ -4739,9 +4855,11 @@ uint * FUN_1807481b0(uint *param_1,undefined8 param_2)
 
 
 
-/* FUN_1807482c0 @ 0x1807482c0 */
+// Function: mi_heap_find_page
+// Purpose: Find heap page
+// Description: Finds a page in the heap by address
 
-int * FUN_1807482c0(longlong param_1,ulonglong param_2,longlong param_3)
+int * mi_heap_find_page(longlong param_1,ulonglong param_2,longlong param_3)
 
 {
   longlong lVar1;
@@ -4759,7 +4877,7 @@ int * FUN_1807482c0(longlong param_1,ulonglong param_2,longlong param_3)
   if (((*(longlong *)(param_1 + 0x20) == -1) && (*(longlong *)(param_1 + 0x18) == 0)) ||
      (lVar4 = (longlong)piVar7 + (-0x80 - param_1), lVar1 = lVar4 >> 0x3f,
      lVar4 = lVar4 / 0x50 + lVar1,
-     cVar2 = FUN_180747bb0(param_1,CONCAT71((int7)((ulonglong)lVar4 >> 8),1),
+     cVar2 = mi_arena_set_commit(param_1,CONCAT71((int7)((ulonglong)lVar4 >> 8),1),
                            (lVar4 - lVar1) * 0x10000 + param_1,param_3 << 0x10), cVar2 != '\0')) {
     *piVar7 = (int)param_3;
     piVar7[1] = 0;
@@ -4805,10 +4923,12 @@ int * FUN_1807482c0(longlong param_1,ulonglong param_2,longlong param_3)
 
 
 
-/* FUN_180748460 @ 0x180748460 */
+// Function: mi_heap_init
+// Purpose: Initialize heap
+// Description: Uses memset, calls mi_detect_numa, mi_os_commit, mi_parse_environment_options
 
 longlong *
-FUN_180748460(longlong *param_1,longlong param_2,longlong param_3,ulonglong param_4,
+mi_heap_init(longlong *param_1,longlong param_2,longlong param_3,ulonglong param_4,
              undefined8 *param_5)
 
 {
@@ -4892,7 +5012,7 @@ LAB_180748562:
     local_88 = uVar7 <= uVar9;
     local_80 = param_1;
     param_1 = (longlong *)
-              FUN_180746f70(uVar10,&local_78,&local_88,&local_res20,local_res8,&local_80);
+              mi_arena_detect_numa(uVar10,&local_78,&local_88,&local_res20,local_res8,&local_80);
     if (param_1 == (longlong *)0x0) {
       local_res8[0] = '\0';
       local_res20 = local_res20 & 0xffffffffffffff00;
@@ -4902,7 +5022,7 @@ LAB_180748562:
         mi_detect_numa();
       }
       if ((uVar10 < 0x200000) ||
-         (param_1 = (longlong *)FUN_180746850(0), cVar1 = local_87, param_1 == (longlong *)0x0)) {
+         (param_1 = (longlong *)mi_arena_alloc(0), cVar1 = local_87, param_1 == (longlong *)0x0)) {
         if (DAT_180d06a74 == 0) {
           mi_parse_environment_options(&DAT_180d06a70);
         }
@@ -4918,7 +5038,7 @@ LAB_180748562:
           param_1 = (longlong *)0x0;
         }
         else {
-          param_1 = (longlong *)FUN_180745950(uVar10,local_87,&local_88);
+          param_1 = (longlong *)mi_os_page_size_init(uVar10,local_87,&local_88);
           uVar5 = (undefined1)local_res20;
           if (param_1 != (longlong *)0x0) {
             uVar5 = local_88;
@@ -4965,7 +5085,7 @@ LAB_180748562:
     *(undefined1 *)(param_1 + 1) = (undefined1)local_res20;
     *(undefined1 *)((longlong)param_1 + 9) = local_88;
     *(bool *)((longlong)param_1 + 10) = local_78 == 0xffffffffffffffff;
-    FUN_1807477c0(uVar10 & 0xffffffff);
+    mi_arena_release(uVar10 & 0xffffffff);
     if (param_1 < (longlong *)0x140000000000) {
       uVar10 = (ulonglong)param_1 >> 0x1c;
       if (uVar10 != 0) {
@@ -5020,28 +5140,30 @@ LAB_180748562:
   param_1[10] = DAT_180cff408 ^ (ulonglong)param_1;
   param_1[0xf] = local_60;
   *(uint *)(param_1 + 0xd) = (uint)(local_res10 != 0);
-  FUN_180743970(*(longlong *)(lVar8 + 0x398) + 0xa0,param_1[0xc] << 0x10);
+  mem_swap(*(longlong *)(lVar8 + 0x398) + 0xa0,param_1[0xc] << 0x10);
   uVar11 = local_70;
-  lVar3 = FUN_1807482c0(param_1,0,local_70);
+  lVar3 = mi_heap_find_page(param_1,0,local_70);
   if (lVar3 == 0) {
     return (longlong *)0x0;
   }
   param_1[9] = 0;
   if ((int)param_1[0xd] != 0) {
-    uVar4 = FUN_1807482c0(param_1,uVar11,uVar13 - uVar11);
+    uVar4 = mi_heap_find_page(param_1,uVar11,uVar13 - uVar11);
     *param_5 = uVar4;
     return param_1;
   }
-  FUN_180747f10(param_1,uVar11,param_1[0xf] - uVar11,lVar8);
+  mi_arena_commit_mask(param_1,uVar11,param_1[0xf] - uVar11,lVar8);
   return param_1;
 }
 
 
 
 
-/* FUN_1807488e0 @ 0x1807488e0 */
+// Function: mi_heap_free_page
+// Purpose: Free heap page
+// Description: Calls mi_free_arena_block and mi_parse_environment_options
 
-void FUN_1807488e0(longlong param_1,char param_2,longlong param_3)
+void mi_heap_free_page(longlong param_1,char param_2,longlong param_3)
 
 {
   longlong *plVar1;
@@ -5061,7 +5183,7 @@ void FUN_1807488e0(longlong param_1,char param_2,longlong param_3)
   puVar6 = (uint *)(param_1 + 0x80);
   do {
     if ((uint *)(param_1 + 0x80 + lVar4 * 0x50) <= puVar6) {
-      FUN_180743970(*(longlong *)(param_3 + 0x398) + 0xa0,*(longlong *)(param_1 + 0x60) * -0x10000);
+      mem_swap(*(longlong *)(param_3 + 0x398) + 0xa0,*(longlong *)(param_1 + 0x60) * -0x10000);
       if ((param_2 == '\0') && (*(longlong *)(param_1 + 0x58) == 0x40)) {
         if (DAT_180d0699c == 0) {
           mi_parse_environment_options(&DAT_180d06998);
@@ -5072,7 +5194,7 @@ void FUN_1807488e0(longlong param_1,char param_2,longlong param_3)
           *(undefined8 *)(param_1 + 0x30) = *(undefined8 *)(param_3 + 0x390);
           *(longlong *)(param_3 + 0x380) = *(longlong *)(param_3 + 0x380) + 1;
           *(longlong *)(param_3 + 0x390) = param_1;
-          FUN_180743970(*(longlong *)(param_3 + 0x398) + 0x1a0,1);
+          mem_swap(*(longlong *)(param_3 + 0x398) + 0x1a0,1);
           return;
         }
         while (uVar9 < uVar10) {
@@ -5166,9 +5288,11 @@ LAB_18074896a:
 
 
 
-/* FUN_180748ba0 @ 0x180748ba0 */
+// Function: mi_heap_decommit
+// Purpose: Decommit heap memory
+// Description: Calls mi_os_decommit and mi_parse_environment_options
 
-void FUN_180748ba0(uint *param_1,longlong param_2)
+void mi_heap_decommit(uint *param_1,longlong param_2)
 
 {
   uint uVar1;
@@ -5180,9 +5304,9 @@ void FUN_180748ba0(uint *param_1,longlong param_2)
   if (0x3ffffff < uVar2) {
     uVar2 = (ulonglong)*param_1 << 0x10;
   }
-  FUN_180743970(*(longlong *)(param_2 + 0x398) + 0xa0,-(*(ushort *)((longlong)param_1 + 10) * uVar2)
+  mem_swap(*(longlong *)(param_2 + 0x398) + 0xa0,-(*(ushort *)((longlong)param_1 + 10) * uVar2)
                );
-  FUN_180743970(*(longlong *)(param_2 + 0x398) + 0x20,0xffffffffffffffff);
+  mem_swap(*(longlong *)(param_2 + 0x398) + 0x20,0xffffffffffffffff);
   if ((*(char *)(uVar3 + 8) == '\0') && ((param_1[2] & 1) == 0)) {
     if (DAT_180d069b4 == 0) {
       mi_parse_environment_options(&DAT_180d069b0);
@@ -5194,7 +5318,7 @@ void FUN_180748ba0(uint *param_1,longlong param_2)
         mi_parse_environment_options(&DAT_180d06938);
       }
       if (DAT_180d06938 == 0) {
-        FUN_180745c40(((longlong)((longlong)param_1 + (-0x80 - uVar3)) / 0x50) * 0x10000 + uVar3,
+        mi_os_commit_mask(((longlong)((longlong)param_1 + (-0x80 - uVar3)) / 0x50) * 0x10000 + uVar3,
                       (ulonglong)uVar1 << 0x10);
       }
       else {
@@ -5219,7 +5343,7 @@ void FUN_180748ba0(uint *param_1,longlong param_2)
   param_1[0x12] = 0;
   param_1[0x13] = 0;
   param_1[7] = 1;
-  FUN_1807481b0(param_1,param_2);
+  mi_heap_acquire_page(param_1,param_2);
   *(longlong *)(uVar3 + 0x48) = *(longlong *)(uVar3 + 0x48) + -1;
   return;
 }
@@ -5227,21 +5351,23 @@ void FUN_180748ba0(uint *param_1,longlong param_2)
 
 
 
-/* FUN_180748d10 @ 0x180748d10 */
+// Function: mi_heap_release
+// Purpose: Release heap
+// Description: Releases heap resources
 
-void FUN_180748d10(ulonglong param_1,undefined1 param_2,undefined8 param_3)
+void mi_heap_release(ulonglong param_1,undefined1 param_2,undefined8 param_3)
 
 {
   ulonglong uVar1;
   
   uVar1 = param_1 & 0xffffffffffc00000;
-  FUN_180748ba0(param_1,param_3);
+  mi_heap_decommit(param_1,param_3);
   if (*(longlong *)(uVar1 + 0x48) == 0) {
-    FUN_1807488e0(uVar1,param_2,param_3);
+    mi_heap_free_page(uVar1,param_2,param_3);
     return;
   }
   if (*(longlong *)(uVar1 + 0x48) == *(longlong *)(uVar1 + 0x38)) {
-    FUN_180748ef0(uVar1,param_3);
+    mi_thread_init(uVar1,param_3);
   }
   return;
 }
@@ -5249,11 +5375,13 @@ void FUN_180748d10(ulonglong param_1,undefined1 param_2,undefined8 param_3)
 
 
 
-/* FUN_180748d80 @ 0x180748d80 */
+// Function: mi_heap_get_default
+// Purpose: Get default heap
+// Description: Returns the default heap pointer
 
 /* WARNING: Removing unreachable block (ram,0x000180748dd9) */
 
-ulonglong FUN_180748d80(void)
+ulonglong mi_heap_get_default(void)
 
 {
   longlong lVar1;
@@ -5344,9 +5472,11 @@ LAB_180748e00:
 
 
 
-/* FUN_180748ef0 @ 0x180748ef0 */
+// Function: mi_thread_init
+// Purpose: Initialize mimalloc thread
+// Description: Calls mi_parse_environment_options to initialize thread-local state
 
-void FUN_180748ef0(ulonglong param_1,longlong param_2)
+void mi_thread_init(ulonglong param_1,longlong param_2)
 
 {
   undefined8 *puVar1;
@@ -5365,9 +5495,9 @@ void FUN_180748ef0(ulonglong param_1,longlong param_2)
       if (DAT_180d069cc == 0) {
         mi_parse_environment_options(&DAT_180d069c8);
       }
-      FUN_180747de0(param_1,DAT_180d069c8 != 0);
-      FUN_180743970(*(longlong *)(param_2 + 0x398) + 0xc0,1);
-      FUN_1807477c0(*(int *)(param_1 + 0x58) * -0x10000,param_2);
+      mi_arena_set_commit_mask(param_1,DAT_180d069c8 != 0);
+      mem_swap(*(longlong *)(param_2 + 0x398) + 0xc0,1);
+      mi_arena_release(*(int *)(param_1 + 0x58) * -0x10000,param_2);
       LOCK();
       *(undefined8 *)(param_1 + 0x70) = 0;
       UNLOCK();
@@ -5545,7 +5675,7 @@ LAB_180749187:
           UNLOCK();
         }
         *(longlong *)(param_1 + 0x38) = *(longlong *)(param_1 + 0x38) + -1;
-        puVar10 = (uint *)FUN_180748ba0(puVar10,param_4);
+        puVar10 = (uint *)mi_heap_decommit(puVar10,param_4);
         if (param_2 <= *puVar10) {
           uVar11 = (ulonglong)*puVar10;
           uVar14 = 1;
@@ -5596,20 +5726,20 @@ longlong mi_thread_free_list_pop(longlong param_1,longlong param_2,ulonglong par
   *(void **)(param_1 + 0x70) = Self;
   UNLOCK();
   *(undefined8 *)(param_1 + 0x40) = 0;
-  FUN_1807477c0(*(int *)(param_1 + 0x58) << 0x10,param_5);
-  FUN_180743970(*(longlong *)(param_5 + 0x398) + 0xc0,0xffffffffffffffff);
+  mi_arena_release(*(int *)(param_1 + 0x58) << 0x10,param_5);
+  mem_swap(*(longlong *)(param_5 + 0x398) + 0xc0,0xffffffffffffffff);
   lVar3 = *(longlong *)(param_1 + 0x78);
   puVar12 = (uint *)(param_1 + 0x80) + (ulonglong)*(uint *)(param_1 + 0x80) * 0x14;
   do {
     if ((uint *)(param_1 + 0x80 + lVar3 * 0x50) <= puVar12) {
       if (*(longlong *)(param_1 + 0x48) == 0) {
-        FUN_1807488e0(param_1,0,param_5);
+        mi_heap_free_page(param_1,0,param_5);
         param_1 = 0;
       }
       return param_1;
     }
     if (puVar12[7] == 0) {
-      puVar12 = (uint *)FUN_1807481b0(puVar12,param_5);
+      puVar12 = (uint *)mi_heap_acquire_page(puVar12,param_5);
     }
     else {
       lVar4 = *(longlong *)(param_5 + 0x398);
@@ -5701,10 +5831,10 @@ LAB_180749467:
         puVar12[9] = 0;
       }
       if (puVar12[6] == 0) {
-        puVar12 = (uint *)FUN_180748ba0(puVar12,param_5);
+        puVar12 = (uint *)mi_heap_decommit(puVar12,param_5);
       }
       else {
-        bVar7 = FUN_180749830();
+        bVar7 = mi_thread_free_check();
         plVar1 = (longlong *)(param_2 + 0x410 + (ulonglong)bVar7 * 0x18);
         *(byte *)((longlong)puVar12 + 0xe) =
              *(longlong *)(param_2 + 0x420 + (ulonglong)bVar7 * 0x18) == 0x4010 |
@@ -5719,7 +5849,7 @@ LAB_180749467:
           *(uint **)(*plVar1 + 0x40) = puVar12;
         }
         *plVar1 = (longlong)puVar12;
-        FUN_1807498a0(param_2);
+        mi_thread_free_set_list(param_2);
         *(longlong *)(param_2 + 0xbc8) = *(longlong *)(param_2 + 0xbc8) + 1;
         if ((param_3 == puVar12[7]) &&
            (((puVar12[6] < (uint)(ushort)puVar12[3] ||
@@ -5736,9 +5866,11 @@ LAB_180749467:
 
 
 
-/* FUN_1807495c0 @ 0x1807495c0 */
+// Function: mi_thread_free_pop_block
+// Purpose: Pop block from thread free list
+// Description: Calls mi_check_thread_free_list and mi_thread_free_list_pop
 
-ulonglong FUN_1807495c0(undefined8 param_1,uint param_2,longlong param_3,undefined8 param_4,
+ulonglong mi_thread_free_pop_block(undefined8 param_1,uint param_2,longlong param_3,undefined8 param_4,
                        longlong param_5)
 
 {
@@ -5764,7 +5896,7 @@ ulonglong FUN_1807495c0(undefined8 param_1,uint param_2,longlong param_3,undefin
 LAB_180749602:
   do {
     uVar11 = 0;
-    puVar4 = (undefined8 *)FUN_180747760(uVar12,param_5);
+    puVar4 = (undefined8 *)mi_arena_acquire(uVar12,param_5);
     uVar5 = uVar12;
     if (uVar12 == 0) {
       uVar5 = 1;
@@ -5790,17 +5922,17 @@ LAB_180749602:
           *(undefined8 *)(puVar1 + 0x10) = uVar11;
           *(undefined8 *)(puVar1 + 0xe) = uVar11;
           if (uVar5 < uVar10) {
-            FUN_180747f10(uVar8,(longlong)((longlong)puVar1 + (-0x80 - uVar8)) / 0x50 + uVar5,
+            mi_arena_commit_mask(uVar8,(longlong)((longlong)puVar1 + (-0x80 - uVar8)) / 0x50 + uVar5,
                           uVar10 - uVar5,param_5);
             uVar10 = uVar5 & 0xffffffff;
             *puVar1 = (uint)uVar5;
           }
-          uVar5 = FUN_1807482c0(uVar8,(longlong)((longlong)puVar1 + (-0x80 - uVar8)) / 0x50,uVar10);
+          uVar5 = mi_heap_find_page(uVar8,(longlong)((longlong)puVar1 + (-0x80 - uVar8)) / 0x50,uVar10);
           if (uVar5 != 0) {
-            FUN_180747de0(uVar5 & 0xffffffffffc00000,0);
+            mi_arena_set_commit_mask(uVar5 & 0xffffffffffc00000,0);
             return uVar5;
           }
-          FUN_1807481b0(puVar1,param_5);
+          mi_heap_acquire_page(puVar1,param_5);
           param_4 = local_res20;
           goto LAB_18074972b;
         }
@@ -5811,7 +5943,7 @@ LAB_18074972b:
     iVar9 = 8;
     do {
       iVar9 = iVar9 + -1;
-      lVar6 = FUN_180748d80();
+      lVar6 = mi_heap_get_default();
       if (lVar6 == 0) break;
       *(longlong *)(lVar6 + 0x40) = *(longlong *)(lVar6 + 0x40) + 1;
       cVar3 = mi_check_thread_free_list(lVar6,uVar12,param_4,param_5);
@@ -5829,7 +5961,7 @@ LAB_18074979d:
           break;
         }
         if (3 < *(ulonglong *)(lVar6 + 0x40)) goto LAB_18074979d;
-        FUN_180747de0(lVar6,0);
+        mi_arena_set_commit_mask(lVar6,0);
         lVar7 = DAT_180dad600;
         do {
           *(longlong *)(lVar6 + 0x28) = lVar7;
@@ -5848,7 +5980,7 @@ LAB_18074979d:
         UNLOCK();
       }
     } while (0 < iVar9);
-    lVar6 = FUN_180748460(0,0,param_5);
+    lVar6 = mi_heap_init(0,0,param_5);
     if (lVar6 == 0) {
       return 0;
     }
@@ -5858,9 +5990,11 @@ LAB_18074979d:
 
 
 
-/* FUN_180749830 @ 0x180749830 */
+// Function: mi_thread_free_check
+// Purpose: Check thread free list
+// Description: Validates thread free list state
 
-uint FUN_180749830(longlong param_1)
+uint mi_thread_free_check(longlong param_1)
 
 {
   longlong lVar1;
@@ -5895,9 +6029,11 @@ uint FUN_180749830(longlong param_1)
 
 
 
-/* FUN_1807498a0 @ 0x1807498a0 */
+// Function: mi_thread_free_set_list
+// Purpose: Set thread free list
+// Description: Sets the thread free list pointer
 
-void FUN_1807498a0(longlong param_1,undefined8 *param_2)
+void mi_thread_free_set_list(longlong param_1,undefined8 *param_2)
 
 {
   longlong lVar1;
@@ -5988,9 +6124,11 @@ void FUN_1807498a0(longlong param_1,undefined8 *param_2)
 
 
 
-/* FUN_180749a10 @ 0x180749a10 */
+// Function: mi_thread_free_init
+// Purpose: Initialize thread free list
+// Description: Initializes thread free list structure
 
-void FUN_180749a10(longlong *param_1,longlong param_2)
+void mi_thread_free_init(longlong *param_1,longlong param_2)
 
 {
   longlong *plVar1;
@@ -6008,7 +6146,7 @@ void FUN_180749a10(longlong *param_1,longlong param_2)
   }
   if (param_2 == *param_1) {
     *param_1 = *(longlong *)(param_2 + 0x38);
-    FUN_1807498a0(lVar2,param_1);
+    mi_thread_free_set_list(lVar2,param_1);
   }
   plVar1 = (longlong *)(lVar2 + 0xbc8);
   *plVar1 = *plVar1 + -1;
@@ -6021,9 +6159,11 @@ void FUN_180749a10(longlong *param_1,longlong param_2)
 
 
 
-/* FUN_180749a90 @ 0x180749a90 */
+// Function: mi_thread_free_append
+// Purpose: Append to thread free list
+// Description: Appends a block to the thread free list
 
-void FUN_180749a90(longlong param_1,longlong *param_2,longlong param_3)
+void mi_thread_free_append(longlong param_1,longlong *param_2,longlong param_3)
 
 {
   *(byte *)(param_3 + 0xe) = param_2[2] == 0x4010 | *(byte *)(param_3 + 0xe) & 0xfe;
@@ -6036,7 +6176,7 @@ void FUN_180749a90(longlong param_1,longlong *param_2,longlong param_3)
     *(longlong *)(*param_2 + 0x40) = param_3;
   }
   *param_2 = param_3;
-  FUN_1807498a0();
+  mi_thread_free_set_list();
   *(longlong *)(param_1 + 0xbc8) = *(longlong *)(param_1 + 0xbc8) + 1;
   return;
 }
@@ -6044,9 +6184,11 @@ void FUN_180749a90(longlong param_1,longlong *param_2,longlong param_3)
 
 
 
-/* FUN_180749af0 @ 0x180749af0 */
+// Function: mi_thread_free_transfer
+// Purpose: Transfer thread free list
+// Description: Transfers blocks between thread free lists
 
-void FUN_180749af0(longlong *param_1,longlong *param_2,longlong param_3)
+void mi_thread_free_transfer(longlong *param_1,longlong *param_2,longlong param_3)
 
 {
   undefined8 uVar1;
@@ -6063,14 +6205,14 @@ void FUN_180749af0(longlong *param_1,longlong *param_2,longlong param_3)
   }
   if (param_3 == *param_2) {
     *param_2 = *(longlong *)(param_3 + 0x38);
-    FUN_1807498a0(uVar1);
+    mi_thread_free_set_list(uVar1);
   }
   *(longlong *)(param_3 + 0x40) = param_1[1];
   *(undefined8 *)(param_3 + 0x38) = 0;
   if (param_1[1] == 0) {
     *param_1 = param_3;
     param_1[1] = param_3;
-    FUN_1807498a0(uVar1,param_1);
+    mi_thread_free_set_list(uVar1,param_1);
   }
   else {
     *(longlong *)(param_1[1] + 0x38) = param_3;
@@ -6156,11 +6298,13 @@ LAB_180749c27:
 
 
 
-/* FUN_180749ca0 @ 0x180749ca0 */
+// Function: mi_thread_free_pop
+// Purpose: Pop from thread free list
+// Description: Pops a block from the thread free list
 
 /* WARNING: Removing unreachable block (ram,0x000180749d12) */
 
-uint * FUN_180749ca0(longlong *param_1,longlong param_2,ulonglong param_3)
+uint * mi_thread_free_pop(longlong *param_1,longlong param_2,ulonglong param_3)
 
 {
   undefined1 auVar1 [16];
@@ -6168,7 +6312,7 @@ uint * FUN_180749ca0(longlong *param_1,longlong param_2,ulonglong param_3)
   uint *puVar3;
   
   if ((param_3 < 0x4001) || (param_3 < 0x200001)) {
-    puVar3 = (uint *)FUN_1807495c0(param_1,param_2,param_3,param_3,*param_1 + 0x20);
+    puVar3 = (uint *)mi_thread_free_pop_block(param_1,param_2,param_3,param_3,*param_1 + 0x20);
     if (puVar3 != (uint *)0x0) {
       *(longlong **)(puVar3 + 0xc) = param_1;
       uVar2 = 0x4000000;
@@ -6182,17 +6326,17 @@ uint * FUN_180749ca0(longlong *param_1,longlong param_2,ulonglong param_3)
       *(short *)(puVar3 + 3) = SUB162((ZEXT416(*puVar3) << 0x10) / auVar1,0);
       *(byte *)((longlong)puVar3 + 0xf) =
            *(byte *)((longlong)puVar3 + 0xf) | (byte)puVar3[2] >> 2 & 1;
-      FUN_18074a200();
-      FUN_180743970(*param_1 + 0x3f8,1);
+      mi_thread_free_push_block();
+      mem_swap(*param_1 + 0x3f8,1);
       if (param_2 == 0) {
         return puVar3;
       }
-      FUN_180749a90(param_1,param_2,puVar3);
+      mi_thread_free_append(param_1,param_2,puVar3);
       return puVar3;
     }
   }
   else {
-    FUN_180748460(0);
+    mi_heap_init(0);
   }
   return (uint *)0x0;
 }
@@ -6290,7 +6434,7 @@ LAB_180749e97:
       *(longlong *)(lVar8 + 0x10) = *(longlong *)(lVar8 + 0x20);
       *(undefined8 *)(lVar8 + 0x20) = 0;
     }
-    FUN_18074b110(lVar8,1,plVar9);
+    mi_arena_set_owner(lVar8,1,plVar9);
     plVar9 = plVar4;
     if (plVar4 == (longlong *)0x0) {
       return;
@@ -6301,9 +6445,11 @@ LAB_180749e97:
 
 
 
-/* FUN_180749f10 @ 0x180749f10 */
+// Function: mi_thread_free_push
+// Purpose: Push to thread free list
+// Description: Pushes a block onto the thread free list
 
-void FUN_180749f10(uint *param_1,undefined8 param_2,undefined1 param_3)
+void mi_thread_free_push(uint *param_1,undefined8 param_2,undefined1 param_3)
 
 {
   longlong *plVar1;
@@ -6324,22 +6470,24 @@ void FUN_180749f10(uint *param_1,undefined8 param_2,undefined1 param_3)
     else {
       lVar3 = lVar3 + 0x518;
     }
-    FUN_180743970(lVar3,-uVar2);
+    mem_swap(lVar3,-uVar2);
   }
   lVar3 = *plVar1;
-  FUN_180749a10(param_2,param_1);
+  mi_thread_free_init(param_2,param_1);
   param_1[0xc] = 0;
   param_1[0xd] = 0;
-  FUN_180748d10(param_1,param_3,lVar3 + 0x20);
+  mi_heap_release(param_1,param_3,lVar3 + 0x20);
   return;
 }
 
 
 
 
-/* FUN_180749fb0 @ 0x180749fb0 */
+// Function: mi_thread_free_reset
+// Purpose: Reset thread free list
+// Description: Resets the thread free list state
 
-void FUN_180749fb0(longlong param_1)
+void mi_thread_free_reset(longlong param_1)
 
 {
   longlong lVar1;
@@ -6349,7 +6497,7 @@ void FUN_180749fb0(longlong param_1)
   
   *(byte *)(param_1 + 0xe) = *(byte *)(param_1 + 0xe) & 0xfd;
   if ((*(byte *)(param_1 + 0xe) & 1) == 0) {
-    bVar3 = FUN_180749830(*(undefined4 *)(param_1 + 0x1c));
+    bVar3 = mi_thread_free_check(*(undefined4 *)(param_1 + 0x1c));
   }
   else {
     bVar3 = 0x4a;
@@ -6358,7 +6506,7 @@ void FUN_180749fb0(longlong param_1)
   plVar4 = (longlong *)(lVar1 + 0x410);
   if ((((0x4000 < *(uint *)(param_1 + 0x1c)) || ((*(byte *)(param_1 + 0xe) & 1) != 0)) ||
       (*(longlong *)(lVar1 + 0x418) != param_1)) || (*plVar4 != param_1)) {
-    FUN_180749f10(param_1,plVar4,0);
+    mi_thread_free_push(param_1,plVar4,0);
     return;
   }
   *(byte *)(param_1 + 0xf) = *(byte *)(param_1 + 0xf) & 1;
@@ -6378,9 +6526,11 @@ void FUN_180749fb0(longlong param_1)
 
 
 
-/* FUN_18074a070 @ 0x18074a070 */
+// Function: mi_thread_free_set_flag
+// Purpose: Set thread free list flag
+// Description: Sets a flag on the thread free list
 
-void FUN_18074a070(longlong param_1,char param_2)
+void mi_thread_free_set_flag(longlong param_1,char param_2)
 
 {
   longlong lVar1;
@@ -6417,7 +6567,7 @@ void FUN_18074a070(longlong param_1,char param_2)
             }
           }
           else {
-            FUN_180749f10(*(undefined8 *)(lVar1 + 0x410),lVar1 + 0x410,param_2);
+            mi_thread_free_push(*(undefined8 *)(lVar1 + 0x410),lVar1 + 0x410,param_2);
           }
         }
         else {
@@ -6435,9 +6585,11 @@ void FUN_18074a070(longlong param_1,char param_2)
 
 
 
-/* FUN_18074a170 @ 0x18074a170 */
+// Function: mi_thread_free_append2
+// Purpose: Append block to thread free list variant
+// Description: Appends a block with extended parameters
 
-void FUN_18074a170(ulonglong param_1,longlong param_2,longlong param_3)
+void mi_thread_free_append2(ulonglong param_1,longlong param_2,longlong param_3)
 
 {
   longlong *plVar1;
@@ -6462,9 +6614,11 @@ void FUN_18074a170(ulonglong param_1,longlong param_2,longlong param_3)
 
 
 
-/* FUN_18074a200 @ 0x18074a200 */
+// Function: mi_thread_free_push_block
+// Purpose: Push block to thread free list
+// Description: Pushes a specific block onto the free list
 
-void FUN_18074a200(undefined8 param_1,uint *param_2)
+void mi_thread_free_push_block(undefined8 param_1,uint *param_2)
 
 {
   ulonglong uVar1;
@@ -6492,7 +6646,7 @@ void FUN_18074a200(undefined8 param_1,uint *param_2)
         uVar4 = 1;
       }
       sVar3 = (short)uVar4;
-      FUN_18074a170(param_2,uVar2);
+      mi_thread_free_append2(param_2,uVar2);
       *(short *)((longlong)param_2 + 10) = *(short *)((longlong)param_2 + 10) + sVar3;
       if ((param_2[2] & 4) == 0) {
         *(byte *)((longlong)param_2 + 0xf) = *(byte *)((longlong)param_2 + 0xf) & 0xfe;
@@ -6524,8 +6678,8 @@ longlong mi_thread_free_list_defer(undefined8 param_1,longlong *param_2,char par
   do {
     lVar3 = lVar6;
     if (lVar3 == 0) {
-      FUN_18074a070(param_1,0);
-      lVar6 = FUN_180749ca0(param_1,param_2,param_2[2]);
+      mi_thread_free_set_flag(param_1,0);
+      lVar6 = mi_thread_free_pop(param_1,param_2,param_2[2]);
       if ((lVar6 == 0) && (lVar6 = 0, param_3 != '\0')) {
         lVar6 = mi_thread_free_list_defer(param_1,param_2,0);
       }
@@ -6578,11 +6732,11 @@ LAB_18074a49a:
       return lVar3;
     }
     if (*(ushort *)(lVar3 + 10) < *(ushort *)(lVar3 + 0xc)) {
-      FUN_18074a200();
+      mi_thread_free_push_block();
       goto LAB_18074a49a;
     }
     if ((*(byte *)(lVar3 + 0xe) & 1) == 0) {
-      FUN_180749af0(*(longlong *)(lVar3 + 0x30) + 0xb00,param_2,lVar3);
+      mi_thread_free_transfer(*(longlong *)(lVar3 + 0x30) + 0xb00,param_2,lVar3);
       if ((*(ulonglong *)(lVar3 + 0x28) & 0xfffffffffffffffc) != 0) {
         uVar4 = *(ulonglong *)(lVar3 + 0x28);
         do {
@@ -6629,9 +6783,11 @@ LAB_18074a417:
 
 
 
-/* FUN_18074a4c0 @ 0x18074a4c0 */
+// Function: mi_thread_free_clear
+// Purpose: Clear thread free list
+// Description: Clears the thread free list
 
-void FUN_18074a4c0(longlong *param_1,undefined1 param_2)
+void mi_thread_free_clear(longlong *param_1,undefined1 param_2)
 
 {
   *(longlong *)*param_1 = *(longlong *)*param_1 + 1;
@@ -6646,9 +6802,11 @@ void FUN_18074a4c0(longlong *param_1,undefined1 param_2)
 
 
 
-/* FUN_18074a520 @ 0x18074a520 */
+// Function: mi_thread_free_acquire
+// Purpose: Acquire from thread free list
+// Description: Acquires memory from the thread free list
 
-uint * FUN_18074a520(longlong *param_1,ulonglong param_2)
+uint * mi_thread_free_acquire(longlong *param_1,ulonglong param_2)
 
 {
   byte bVar1;
@@ -6667,13 +6825,13 @@ uint * FUN_18074a520(longlong *param_1,ulonglong param_2)
     }
   }
   if (param_2 < 0x200001) {
-    bVar1 = FUN_180749830(param_2);
+    bVar1 = mi_thread_free_check(param_2);
     plVar4 = param_1 + (ulonglong)bVar1 * 3 + 0x82;
   }
   else {
     plVar4 = (longlong *)0x0;
   }
-  puVar2 = (uint *)FUN_180749ca0(param_1,plVar4,param_2);
+  puVar2 = (uint *)mi_thread_free_pop(param_1,plVar4,param_2);
   if (puVar2 == (uint *)0x0) {
     return (uint *)0x0;
   }
@@ -6686,12 +6844,12 @@ uint * FUN_18074a520(longlong *param_1,ulonglong param_2)
     puVar2[0xd] = 0;
   }
   if (uVar3 < 0x200001) {
-    FUN_180743970(*param_1 + 0x538);
+    mem_swap(*param_1 + 0x538);
     plVar4 = (longlong *)(*param_1 + 0x608);
     if (plVar4 <= (longlong *)((longlong)&DAT_180d9da38 + 7)) goto LAB_18074a5fd;
   }
   else {
-    FUN_180743970(*param_1 + 0x518);
+    mem_swap(*param_1 + 0x518);
     plVar4 = (longlong *)(*param_1 + 0x5f8);
     if (plVar4 <= (longlong *)((longlong)&DAT_180d9da38 + 7)) goto LAB_18074a5fd;
   }
@@ -6723,7 +6881,7 @@ longlong mi_reject_oversized_allocation(longlong param_1,ulonglong param_2,undef
   longlong lVar3;
   
   if (param_2 < 0x4001) {
-    bVar2 = FUN_180749830(param_2);
+    bVar2 = mi_thread_free_check(param_2);
     lVar3 = param_1 + (ulonglong)bVar2 * 0x18;
     lVar1 = *(longlong *)(lVar3 + 0x410);
     if (lVar1 != 0) {
@@ -6741,7 +6899,7 @@ longlong mi_reject_oversized_allocation(longlong param_1,ulonglong param_2,undef
                   0xfffffffffffffffe);
     return 0;
   }
-  lVar3 = FUN_18074a520();
+  lVar3 = mi_thread_free_acquire();
   return lVar3;
 }
 
@@ -6760,7 +6918,7 @@ mi_out_of_memory(longlong *param_1,undefined8 param_2,undefined8 param_3,undefin
   
   uVar3 = 0xfffffffffffffffe;
   if (param_1 == (longlong *)&DAT_180adcf00) {
-    FUN_18074c300();
+    mi_process_init_heap();
     param_1 = *(longlong **)
                (*(longlong *)((longlong)ThreadLocalStoragePointer + (ulonglong)_tls_index * 8) +
                0x10);
@@ -6777,7 +6935,7 @@ mi_out_of_memory(longlong *param_1,undefined8 param_2,undefined8 param_3,undefin
   mi_thread_free_list_append(param_1);
   lVar1 = mi_reject_oversized_allocation(param_1,param_2);
   if (lVar1 == 0) {
-    FUN_18074aa50(param_1,1);
+    mi_thread_free_process(param_1,1);
     lVar1 = mi_reject_oversized_allocation(param_1,param_2);
     if (lVar1 == 0) {
       mi_log_error(0xc,"unable to allocate memory (%zu bytes)\n",param_2);
@@ -6797,9 +6955,11 @@ mi_out_of_memory(longlong *param_1,undefined8 param_2,undefined8 param_3,undefin
 
 
 
-/* FUN_18074a890 @ 0x18074a890 */
+// Function: mi_thread_free_count
+// Purpose: Count thread free list items
+// Description: Returns count of items in thread free list
 
-undefined1 FUN_18074a890(longlong param_1,code *param_2,undefined8 param_3)
+undefined1 mi_thread_free_count(longlong param_1,code *param_2,undefined8 param_3)
 
 {
   longlong lVar1;
@@ -6835,9 +6995,11 @@ LAB_18074a915:
 
 
 
-/* FUN_18074a940 @ 0x18074a940 */
+// Function: mi_thread_free_push2
+// Purpose: Push to thread free list variant
+// Description: Calls mi_thread_free_list_push
 
-undefined8 FUN_18074a940(undefined8 param_1,undefined8 param_2,ulonglong param_3,int *param_4)
+undefined8 mi_thread_free_push2(undefined8 param_1,undefined8 param_2,ulonglong param_3,int *param_4)
 
 {
   int iVar1;
@@ -6846,17 +7008,17 @@ undefined8 FUN_18074a940(undefined8 param_1,undefined8 param_2,ulonglong param_3
   iVar1 = *param_4;
   mi_thread_free_list_push(param_3,0 < iVar1);
   if (*(int *)(param_3 + 0x18) == 0) {
-    FUN_180749f10(param_3,param_2,0 < iVar1);
+    mi_thread_free_push(param_3,param_2,0 < iVar1);
   }
   else if (iVar1 == 2) {
     lVar2 = **(longlong **)(param_3 + 0x30);
-    FUN_180749a10(param_2,param_3);
+    mi_thread_free_init(param_2,param_3);
     *(undefined8 *)(param_3 + 0x30) = 0;
     param_3 = param_3 & 0xffffffffffc00000;
     *(longlong *)(param_3 + 0x38) = *(longlong *)(param_3 + 0x38) + 1;
-    FUN_180743970(*(longlong *)(lVar2 + 0x3b8) + 0xe0,1);
+    mem_swap(*(longlong *)(lVar2 + 0x3b8) + 0xe0,1);
     if (*(longlong *)(param_3 + 0x48) == *(longlong *)(param_3 + 0x38)) {
-      FUN_180748ef0(param_3,lVar2 + 0x20);
+      mi_thread_init(param_3,lVar2 + 0x20);
     }
   }
   return 1;
@@ -6865,9 +7027,11 @@ undefined8 FUN_18074a940(undefined8 param_1,undefined8 param_2,ulonglong param_3
 
 
 
-/* FUN_18074aa00 @ 0x18074aa00 */
+// Function: mi_thread_free_transfer2
+// Purpose: Transfer thread free list variant
+// Description: Transfers blocks between free lists
 
-undefined8 FUN_18074aa00(undefined8 param_1,undefined8 param_2,longlong param_3)
+undefined8 mi_thread_free_transfer2(undefined8 param_1,undefined8 param_2,longlong param_3)
 
 {
   ulonglong uVar1;
@@ -6899,9 +7063,11 @@ undefined8 FUN_18074aa00(undefined8 param_1,undefined8 param_2,longlong param_3)
 
 
 
-/* FUN_18074aa50 @ 0x18074aa50 */
+// Function: mi_thread_free_process
+// Purpose: Process thread free list
+// Description: Calls mi_free_arena_block, mi_thread_free_list_append, mi_thread_free_list_pop
 
-void FUN_18074aa50(longlong *param_1,int param_2)
+void mi_thread_free_process(longlong *param_1,int param_2)
 
 {
   longlong *plVar1;
@@ -6921,24 +7087,24 @@ void FUN_18074aa50(longlong *param_1,int param_2)
     return;
   }
   local_res10[0] = param_2;
-  FUN_18074a4c0(param_1,0 < param_2);
+  mi_thread_free_clear(param_1,0 < param_2);
   if (local_res10[0] == 1) {
     if ((((DAT_180cff400 != (void *)0x0) && (DAT_180cff400 != Self)) ||
         (lVar3 = *param_1, *(longlong **)(lVar3 + 0x10) != param_1)) ||
        ((char)param_1[0x17d] != '\0')) goto LAB_18074ab09;
-    lVar5 = FUN_180748d80();
+    lVar5 = mi_heap_get_default();
     while (lVar5 != 0) {
       mi_thread_free_list_pop(lVar5,param_1,0,0,lVar3 + 0x20);
-      lVar5 = FUN_180748d80();
+      lVar5 = mi_heap_get_default();
     }
   }
   if (local_res10[0] == 2) {
-    FUN_18074a890(param_1,FUN_18074aa00,0);
+    mi_thread_free_count(param_1,mi_thread_free_transfer2,0);
   }
 LAB_18074ab09:
   mi_thread_free_list_append(param_1);
-  FUN_18074a070(param_1,0 < local_res10[0]);
-  FUN_18074a890(param_1,FUN_18074a940,local_res10);
+  mi_thread_free_set_flag(param_1,0 < local_res10[0]);
+  mi_thread_free_count(param_1,mi_thread_free_push2,local_res10);
   if (0 < local_res10[0]) {
     lVar3 = *param_1;
     while (lVar5 = *(longlong *)(lVar3 + 0x3b0), lVar5 != 0) {
@@ -6987,12 +7153,14 @@ LAB_18074ab09:
 
 
 
-/* FUN_18074ac20 @ 0x18074ac20 */
+// Function: mi_thread_get_default
+// Purpose: Get default mimalloc thread
+// Description: Returns the default thread-local heap
 
-undefined8 FUN_18074ac20(void)
+undefined8 mi_thread_get_default(void)
 
 {
-  FUN_18074c300();
+  mi_process_init_heap();
   return *(undefined8 *)
           (*(longlong *)((longlong)ThreadLocalStoragePointer + (ulonglong)_tls_index * 8) + 0x10);
 }
@@ -7000,9 +7168,11 @@ undefined8 FUN_18074ac20(void)
 
 
 
-/* FUN_18074ac50 @ 0x18074ac50 */
+// Function: mi_thread_init_heap
+// Purpose: Initialize thread heap
+// Description: Uses memcpy and memset to set up thread heap
 
-undefined8 FUN_18074ac50(longlong param_1)
+undefined8 mi_thread_init_heap(longlong param_1)
 
 {
   undefined8 uVar1;
@@ -7034,9 +7204,11 @@ undefined8 FUN_18074ac50(longlong param_1)
 
 
 
-/* FUN_18074acd0 @ 0x18074acd0 */
+// Function: mi_arena_free_block
+// Purpose: Free arena block
+// Description: Frees a block in the arena
 
-void FUN_18074acd0(longlong *param_1)
+void mi_arena_free_block(longlong *param_1)
 
 {
   longlong *plVar1;
@@ -7049,7 +7221,7 @@ void FUN_18074acd0(longlong *param_1)
     if (param_1 ==
         *(longlong **)
          (*(longlong *)((longlong)ThreadLocalStoragePointer + (ulonglong)_tls_index * 8) + 0x10)) {
-      FUN_18074c510();
+      mi_segment_init();
       lVar4 = *param_1;
     }
     plVar3 = *(longlong **)(lVar4 + 0x18);
@@ -7061,12 +7233,12 @@ void FUN_18074acd0(longlong *param_1)
     }
     if (plVar2 != (longlong *)0x0) {
       plVar2[0x17c] = param_1[0x17c];
-      FUN_18074b280(param_1);
+      mi_page_reset(param_1);
       return;
     }
     *(longlong *)(lVar4 + 0x18) = param_1[0x17c];
 LAB_18074ad6d:
-    FUN_18074b280(param_1);
+    mi_page_reset(param_1);
   }
   return;
 }
@@ -7074,9 +7246,11 @@ LAB_18074ad6d:
 
 
 
-/* FUN_18074ad80 @ 0x18074ad80 */
+// Function: mi_arena_free_block_list
+// Purpose: Free arena block list
+// Description: Calls mi_thread_free_list_append to free a list of blocks
 
-void FUN_18074ad80(longlong *param_1)
+void mi_arena_free_block_list(longlong *param_1)
 
 {
   longlong *plVar1;
@@ -7092,7 +7266,7 @@ void FUN_18074ad80(longlong *param_1)
   if ((param_1 != (longlong *)0x0) && (param_1 != (longlong *)&DAT_180adcf00)) {
     plVar2 = *(longlong **)(*param_1 + 0x10);
     if (plVar2 == param_1) {
-      FUN_18074aa50(param_1,2);
+      mi_thread_free_process(param_1,2);
     }
     else if (param_1[0x179] != 0) {
       mi_thread_free_list_append();
@@ -7126,7 +7300,7 @@ void FUN_18074ad80(longlong *param_1)
           if (plVar1[1] == 0) {
             *plVar1 = *plVar8;
             plVar1[1] = plVar8[1];
-            FUN_1807498a0(plVar2,plVar1);
+            mi_thread_free_set_list(plVar2,plVar1);
           }
           else {
             *(longlong *)(plVar1[1] + 0x38) = *plVar8;
@@ -7140,13 +7314,13 @@ void FUN_18074ad80(longlong *param_1)
         lVar7 = lVar7 + -1;
         if (lVar7 == 0) {
           mi_thread_free_list_append(param_1);
-          FUN_18074ac50(param_1);
-          FUN_18074acd0(param_1);
+          mi_thread_init_heap(param_1);
+          mi_arena_free_block(param_1);
           return;
         }
       } while( true );
     }
-    FUN_18074acd0(param_1);
+    mi_arena_free_block(param_1);
   }
   return;
 }
@@ -7154,9 +7328,11 @@ void FUN_18074ad80(longlong *param_1)
 
 
 
-/* FUN_18074af20 @ 0x18074af20 */
+// Function: mi_arena_alloc_zero
+// Purpose: Allocate zeroed arena memory
+// Description: Uses memset, calls mi_out_of_memory on failure
 
-undefined8 * FUN_18074af20(longlong param_1,ulonglong param_2,char param_3)
+undefined8 * mi_arena_alloc_zero(longlong param_1,ulonglong param_2,char param_3)
 
 {
   undefined8 *_Dst;
@@ -7181,7 +7357,7 @@ LAB_18074af60:
       *_Dst = 0;
       return _Dst;
     }
-    _Size = FUN_18074b310(_Dst);
+    _Size = mi_page_get_heap(_Dst);
     memset(_Dst,0,_Size);
   }
   return _Dst;
@@ -7190,9 +7366,11 @@ LAB_18074af60:
 
 
 
-/* FUN_18074aff0 @ 0x18074aff0 */
+// Function: mi_arena_alloc_block
+// Purpose: Allocate arena block
+// Description: Allocates a block from the arena
 
-ulonglong FUN_18074aff0(ulonglong param_1,ulonglong *param_2)
+ulonglong mi_arena_alloc_block(ulonglong param_1,ulonglong *param_2)
 
 {
   ulonglong *puVar1;
@@ -7205,7 +7383,7 @@ ulonglong FUN_18074aff0(ulonglong param_1,ulonglong *param_2)
   bool bVar8;
   
   if (*(int *)((param_1 & 0xffffffffffc00000) + 0x68) == 1) {
-    FUN_18074c300();
+    mi_process_init_heap();
     plVar2 = *(longlong **)
               (*(longlong *)((longlong)ThreadLocalStoragePointer + (ulonglong)_tls_index * 8) + 0x10
               );
@@ -7224,7 +7402,7 @@ ulonglong FUN_18074aff0(ulonglong param_1,ulonglong *param_2)
       *(int *)(param_1 + 0x18) = *(int *)(param_1 + 0x18) + -1;
       *(byte *)(param_1 + 0xf) = *(byte *)(param_1 + 0xf) & 0xfe;
       *(ulonglong **)(param_1 + 0x10) = param_2;
-      uVar4 = FUN_180748d10(param_1,CONCAT71((int7)(uVar4 >> 8),1),*plVar2 + 0x20);
+      uVar4 = mi_heap_release(param_1,CONCAT71((int7)(uVar4 >> 8),1),*plVar2 + 0x20);
       return uVar4;
     }
   }
@@ -7286,9 +7464,11 @@ ulonglong FUN_18074aff0(ulonglong param_1,ulonglong *param_2)
 
 
 
-/* FUN_18074b110 @ 0x18074b110 */
+// Function: mi_arena_set_owner
+// Purpose: Set arena block owner
+// Description: Sets the owning thread for an arena block
 
-void FUN_18074b110(longlong param_1,undefined8 param_2,undefined8 *param_3)
+void mi_arena_set_owner(longlong param_1,undefined8 param_2,undefined8 *param_3)
 
 {
   int *piVar1;
@@ -7296,7 +7476,7 @@ void FUN_18074b110(longlong param_1,undefined8 param_2,undefined8 *param_3)
   longlong lVar3;
   
   if ((char)param_2 == '\0') {
-    FUN_18074aff0(param_1,param_3);
+    mi_arena_alloc_block(param_1,param_3);
     return;
   }
   *param_3 = *(undefined8 *)(param_1 + 0x20);
@@ -7304,15 +7484,15 @@ void FUN_18074b110(longlong param_1,undefined8 param_2,undefined8 *param_3)
   *piVar1 = *piVar1 + -1;
   *(undefined8 **)(param_1 + 0x20) = param_3;
   if (*piVar1 == 0) {
-    FUN_180749fb0();
+    mi_thread_free_reset();
     return;
   }
   if ((*(byte *)(param_1 + 0xe) & 1) != 0) {
     lVar3 = *(longlong *)(param_1 + 0x30);
     *(byte *)(param_1 + 0xe) = *(byte *)(param_1 + 0xe) & 0xfe;
-    bVar2 = FUN_180749830(*(undefined4 *)(param_1 + 0x1c),param_2,param_3,lVar3);
+    bVar2 = mi_thread_free_check(*(undefined4 *)(param_1 + 0x1c),param_2,param_3,lVar3);
     *(byte *)(param_1 + 0xe) = *(byte *)(param_1 + 0xe) | 1;
-    FUN_180749af0(lVar3 + (ulonglong)bVar2 * 0x18 + 0x410,lVar3 + 0xb00,param_1);
+    mi_thread_free_transfer(lVar3 + (ulonglong)bVar2 * 0x18 + 0x410,lVar3 + 0xb00,param_1);
     return;
   }
   return;
@@ -7321,9 +7501,11 @@ void FUN_18074b110(longlong param_1,undefined8 param_2,undefined8 *param_3)
 
 
 
-/* FUN_18074b190 @ 0x18074b190 */
+// Function: mi_arena_acquire_block
+// Purpose: Acquire arena block
+// Description: Acquires a block from the arena
 
-longlong FUN_18074b190(longlong param_1,uint *param_2,longlong param_3)
+longlong mi_arena_acquire_block(longlong param_1,uint *param_2,longlong param_3)
 
 {
   ulonglong uVar1;
@@ -7340,9 +7522,11 @@ longlong FUN_18074b190(longlong param_1,uint *param_2,longlong param_3)
 
 
 
-/* FUN_18074b1f0 @ 0x18074b1f0 */
+// Function: mi_arena_release_block
+// Purpose: Release arena block
+// Description: Releases a block back to the arena
 
-void FUN_18074b1f0(longlong param_1,undefined1 param_2,longlong param_3)
+void mi_arena_release_block(longlong param_1,undefined1 param_2,longlong param_3)
 
 {
   ulonglong uVar1;
@@ -7360,16 +7544,18 @@ void FUN_18074b1f0(longlong param_1,undefined1 param_2,longlong param_3)
                         ((param_3 + (((longlong)puVar3 + (-0x80 - param_1)) / 0x50) * -0x10000) -
                         param_1) % uVar1;
   }
-  FUN_18074b110(puVar3,param_2,param_3);
+  mi_arena_set_owner(puVar3,param_2,param_3);
   return;
 }
 
 
 
 
-/* FUN_18074b280 @ 0x18074b280 */
+// Function: mi_page_reset
+// Purpose: Reset mimalloc page
+// Description: Resets a mimalloc page structure
 
-void FUN_18074b280(undefined8 *param_1)
+void mi_page_reset(undefined8 *param_1)
 
 {
   int *piVar1;
@@ -7386,12 +7572,12 @@ void FUN_18074b280(undefined8 *param_1)
       piVar1 = (int *)(lVar2 + 0x18);
       *piVar1 = *piVar1 + -1;
       if (*piVar1 == 0) {
-        FUN_180749fb0();
+        mi_thread_free_reset();
         return;
       }
     }
     else {
-      FUN_18074b1f0(uVar3,CONCAT71((int7)((ulonglong)Self >> 8),Self == *(void **)(uVar3 + 0x70)),
+      mi_arena_release_block(uVar3,CONCAT71((int7)((ulonglong)Self >> 8),Self == *(void **)(uVar3 + 0x70)),
                     param_1,uVar3,0xfffffffffffffffe);
     }
   }
@@ -7401,9 +7587,11 @@ void FUN_18074b280(undefined8 *param_1)
 
 
 
-/* FUN_18074b310 @ 0x18074b310 */
+// Function: mi_page_get_heap
+// Purpose: Get page heap
+// Description: Returns the heap owning a page
 
-ulonglong FUN_18074b310(ulonglong param_1)
+ulonglong mi_page_get_heap(ulonglong param_1)
 
 {
   ulonglong uVar1;
@@ -7417,7 +7605,7 @@ ulonglong FUN_18074b310(ulonglong param_1)
   lVar2 = uVar1 + 0x80 + (param_1 - uVar1 >> 0x10) * 0x50;
   puVar3 = (uint *)(lVar2 - (ulonglong)*(uint *)(lVar2 + 4));
   if ((*(byte *)((longlong)puVar3 + 0xe) & 2) != 0) {
-    lVar2 = FUN_18074b190(uVar1,puVar3,param_1);
+    lVar2 = mi_arena_acquire_block(uVar1,puVar3,param_1);
     uVar1 = (ulonglong)puVar3[7];
     if (0x3ffffff < uVar1) {
       uVar1 = (ulonglong)*puVar3 << 0x10;
@@ -7434,9 +7622,11 @@ ulonglong FUN_18074b310(ulonglong param_1)
 
 
 
-/* FUN_18074b3a0 @ 0x18074b3a0 */
+// Function: mi_page_alloc_zero
+// Purpose: Allocate zeroed page memory
+// Description: Uses memcpy, calls mi_out_of_memory on failure
 
-undefined8 * FUN_18074b3a0(longlong param_1,undefined8 *param_2,ulonglong param_3)
+undefined8 * mi_page_alloc_zero(longlong param_1,undefined8 *param_2,ulonglong param_3)
 
 {
   longlong lVar1;
@@ -7446,10 +7636,10 @@ undefined8 * FUN_18074b3a0(longlong param_1,undefined8 *param_2,ulonglong param_
   undefined8 *puVar5;
   
   if (param_2 == (undefined8 *)0x0) {
-    puVar2 = (undefined8 *)FUN_18074af20(param_1,param_3,0);
+    puVar2 = (undefined8 *)mi_arena_alloc_zero(param_1,param_3,0);
     return puVar2;
   }
-  uVar3 = FUN_18074b310(param_2);
+  uVar3 = mi_page_get_heap(param_2);
   if ((param_3 <= uVar3) && (uVar3 >> 1 <= param_3)) {
     return param_2;
   }
@@ -7480,7 +7670,7 @@ LAB_18074b43a:
         puVar5 = (undefined8 *)((longlong)puVar5 + 1);
       }
     }
-    FUN_18074b280(param_2);
+    mi_page_reset(param_2);
   }
   return puVar2;
 }
@@ -7488,9 +7678,11 @@ LAB_18074b43a:
 
 
 
-/* FUN_18074b490 @ 0x18074b490 */
+// Function: mi_page_alloc_aligned
+// Purpose: Allocate aligned page memory
+// Description: Allocates aligned memory from a page
 
-undefined8 * FUN_18074b490(longlong param_1,ulonglong param_2,ulonglong param_3,longlong param_4)
+undefined8 * mi_page_alloc_aligned(longlong param_1,ulonglong param_2,ulonglong param_3,longlong param_4)
 
 {
   byte *pbVar1;
@@ -7512,10 +7704,10 @@ undefined8 * FUN_18074b490(longlong param_1,ulonglong param_2,ulonglong param_3,
     }
     if (((param_4 == 0) && ((param_3 <= param_2 && (param_2 < 0x4001)))) && ((param_2 & uVar4) == 0)
        ) {
-      puVar3 = (undefined8 *)FUN_18074af20(param_1,param_2,0);
+      puVar3 = (undefined8 *)mi_arena_alloc_zero(param_1,param_2,0);
       return puVar3;
     }
-    puVar3 = (undefined8 *)FUN_18074af20(param_1,(param_2 - 1) + param_3,0);
+    puVar3 = (undefined8 *)mi_arena_alloc_zero(param_1,(param_2 - 1) + param_3,0);
     if (puVar3 != (undefined8 *)0x0) {
       uVar4 = param_3 - ((longlong)puVar3 + param_4 & uVar4);
       if (uVar4 == param_3) {
@@ -7537,10 +7729,12 @@ undefined8 * FUN_18074b490(longlong param_1,ulonglong param_2,ulonglong param_3,
 
 
 
-/* FUN_18074b5e0 @ 0x18074b5e0 */
+// Function: mi_page_copy
+// Purpose: Copy page data
+// Description: Uses memcpy to copy page data
 
 undefined1 *
-FUN_18074b5e0(undefined8 param_1,undefined1 *param_2,ulonglong param_3,ulonglong param_4,
+mi_page_copy(undefined8 param_1,undefined1 *param_2,ulonglong param_3,ulonglong param_4,
              longlong param_5)
 
 {
@@ -7550,16 +7744,16 @@ FUN_18074b5e0(undefined8 param_1,undefined1 *param_2,ulonglong param_3,ulonglong
   undefined1 *puVar3;
   
   if (param_4 < 9) {
-    _Dst = (undefined1 *)FUN_18074b3a0();
+    _Dst = (undefined1 *)mi_page_alloc_zero();
   }
   else if (param_2 == (undefined1 *)0x0) {
-    _Dst = (undefined1 *)FUN_18074b490(param_1,param_3,param_4,param_5);
+    _Dst = (undefined1 *)mi_page_alloc_aligned(param_1,param_3,param_4,param_5);
   }
   else {
-    uVar1 = FUN_18074b310(param_2);
+    uVar1 = mi_page_get_heap(param_2);
     if ((((uVar1 < param_3) || (param_3 < uVar1 - (uVar1 >> 1))) ||
         (_Dst = param_2, (ulonglong)(param_2 + param_5) % param_4 != 0)) &&
-       (_Dst = (undefined1 *)FUN_18074b490(param_1,param_3,param_4), _Dst != (undefined1 *)0x0)) {
+       (_Dst = (undefined1 *)mi_page_alloc_aligned(param_1,param_3,param_4), _Dst != (undefined1 *)0x0)) {
       if (uVar1 < param_3) {
         param_3 = uVar1;
       }
@@ -7575,7 +7769,7 @@ FUN_18074b5e0(undefined8 param_1,undefined1 *param_2,ulonglong param_3,ulonglong
           puVar3 = puVar3 + 1;
         }
       }
-      FUN_18074b280(param_2);
+      mi_page_reset(param_2);
     }
   }
   return _Dst;
@@ -7584,9 +7778,11 @@ FUN_18074b5e0(undefined8 param_1,undefined1 *param_2,ulonglong param_3,ulonglong
 
 
 
-/* FUN_18074b6d0 @ 0x18074b6d0 */
+// Function: mi_page_free
+// Purpose: Free mimalloc page
+// Description: Frees a mimalloc page
 
-void FUN_18074b6d0(uint *param_1)
+void mi_page_free(uint *param_1)
 
 {
   uint *puVar1;
@@ -7754,9 +7950,11 @@ void FUN_18074b6d0(uint *param_1)
 
 
 
-/* FUN_18074ba10 @ 0x18074ba10 */
+// Function: mi_page_init
+// Purpose: Initialize mimalloc page
+// Description: Uses memset to initialize page structure
 
-void FUN_18074ba10(undefined4 *param_1,undefined4 *param_2,undefined8 param_3)
+void mi_page_init(undefined4 *param_1,undefined4 *param_2,undefined8 param_3)
 
 {
   memset(param_1 + 4,0,0x74);
@@ -7781,9 +7979,11 @@ void FUN_18074ba10(undefined4 *param_1,undefined4 *param_2,undefined8 param_3)
 
 
 
-/* FUN_18074bb90 @ 0x18074bb90 */
+// Function: mi_page_stats
+// Purpose: Update page statistics
+// Description: Uses QueryPerformanceCounter to track page stats
 
-void FUN_18074bb90(ulonglong param_1)
+void mi_page_stats(ulonglong param_1)
 
 {
   ulonglong uVar1;
@@ -7831,7 +8031,7 @@ void mi_secure_random_init(undefined8 param_1)
   NVar1 = BCryptGenRandom((BCRYPT_ALG_HANDLE)0x0,(PUCHAR)&local_38,0x20,2);
   if (NVar1 < 0) {
     mi_log_warning("unable to use secure randomness\n");
-    uVar2 = FUN_18074bb90(0);
+    uVar2 = mi_page_stats(0);
     if (uVar2 == 0) {
       uVar2 = 0x11;
     }
@@ -7888,18 +8088,20 @@ void mi_secure_random_init(undefined8 param_1)
     uVar2 = (uVar2 >> 0x1b ^ uVar2) * -0x6b2fb644ecceee15;
     local_1c = (uint)(uVar2 >> 0x1f) ^ (uint)uVar2;
   }
-  FUN_18074ba10(param_1,&local_38,param_1);
+  mi_page_init(param_1,&local_38,param_1);
   return;
 }
 
 
 
 
-/* FUN_18074be30 @ 0x18074be30 */
+// Function: mi_secure_init
+// Purpose: Initialize secure random
+// Description: Calls mi_secure_random_init for secure random state
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18074be30(void)
+void mi_secure_init(void)
 
 {
   undefined4 uVar1;
@@ -7907,17 +8109,17 @@ void FUN_18074be30(void)
   
   if (DAT_180cff408 == 0) {
     DAT_180cff400 = Self;
-    DAT_180cff408 = FUN_18074bb90(FUN_18074be30);
+    DAT_180cff408 = mi_page_stats(mi_secure_init);
     mi_secure_random_init(&DAT_180cff420);
     if (DAT_180cff4a0 < 1) {
-      FUN_18074b6d0(&DAT_180cff420);
+      mi_page_free(&DAT_180cff420);
       DAT_180cff4a0 = 0x10;
     }
     uVar1 = (&DAT_180cff460)[0x10 - DAT_180cff4a0];
     (&DAT_180cff460)[0x10 - DAT_180cff4a0] = 0;
     DAT_180cff4a0 = DAT_180cff4a0 + -1;
     if (DAT_180cff4a0 < 1) {
-      FUN_18074b6d0(&DAT_180cff420);
+      mi_page_free(&DAT_180cff420);
       DAT_180cff4a0 = 0x10;
     }
     uVar2 = (&DAT_180cff460)[0x10 - DAT_180cff4a0];
@@ -7925,14 +8127,14 @@ void FUN_18074be30(void)
     DAT_180cff4a0 = DAT_180cff4a0 + -1;
     _DAT_180cff410 = CONCAT44(uVar1,uVar2);
     if (DAT_180cff4a0 < 1) {
-      FUN_18074b6d0(&DAT_180cff420);
+      mi_page_free(&DAT_180cff420);
       DAT_180cff4a0 = 0x10;
     }
     uVar1 = (&DAT_180cff460)[0x10 - DAT_180cff4a0];
     (&DAT_180cff460)[0x10 - DAT_180cff4a0] = 0;
     DAT_180cff4a0 = DAT_180cff4a0 + -1;
     if (DAT_180cff4a0 < 1) {
-      FUN_18074b6d0(&DAT_180cff420);
+      mi_page_free(&DAT_180cff420);
       DAT_180cff4a0 = 0x10;
     }
     uVar2 = (&DAT_180cff460)[0x10 - DAT_180cff4a0];
@@ -7972,9 +8174,9 @@ ulonglong mi_thread_heap_allocate(void)
     return CONCAT71((int7)((ulonglong)lVar7 >> 8),1);
   }
   if ((DAT_180cff400 != (void *)0x0) && (DAT_180cff400 != Self)) {
-    _Dst_00 = (undefined8 *)FUN_180745820(0x1208);
+    _Dst_00 = (undefined8 *)mi_os_alloc_aligned2(0x1208);
     if ((_Dst_00 == (undefined8 *)0x0) &&
-       (_Dst_00 = (undefined8 *)FUN_180745820(0x1208), _Dst_00 == (undefined8 *)0x0)) {
+       (_Dst_00 = (undefined8 *)mi_os_alloc_aligned2(0x1208), _Dst_00 == (undefined8 *)0x0)) {
       uVar5 = mi_log_error(0xc,"unable to allocate thread local heap metadata (%zu bytes)\n",0x1208
                            );
       return uVar5 & 0xffffffffffffff00;
@@ -8005,7 +8207,7 @@ ulonglong mi_thread_heap_allocate(void)
     mi_secure_random_init(puVar9);
     iVar6 = *(int *)(_Dst_00 + 0x178);
     if (iVar6 < 1) {
-      FUN_18074b6d0(puVar9);
+      mi_page_free(puVar9);
       iVar6 = 0x10;
       *(undefined4 *)(_Dst_00 + 0x178) = 0x10;
     }
@@ -8014,7 +8216,7 @@ ulonglong mi_thread_heap_allocate(void)
     iVar6 = *(int *)(_Dst_00 + 0x178) + -1;
     *(int *)(_Dst_00 + 0x178) = iVar6;
     if (iVar6 < 1) {
-      FUN_18074b6d0(puVar9);
+      mi_page_free(puVar9);
       iVar6 = 0x10;
       *(undefined4 *)(_Dst_00 + 0x178) = 0x10;
     }
@@ -8024,7 +8226,7 @@ ulonglong mi_thread_heap_allocate(void)
     _Dst_00[0x165] = CONCAT44(uVar1,uVar2) | 1;
     iVar6 = *(int *)(_Dst_00 + 0x178);
     if (iVar6 < 1) {
-      FUN_18074b6d0(puVar9);
+      mi_page_free(puVar9);
       iVar6 = 0x10;
       *(undefined4 *)(_Dst_00 + 0x178) = 0x10;
     }
@@ -8033,7 +8235,7 @@ ulonglong mi_thread_heap_allocate(void)
     iVar6 = *(int *)(_Dst_00 + 0x178) + -1;
     *(int *)(_Dst_00 + 0x178) = iVar6;
     if (iVar6 < 1) {
-      FUN_18074b6d0(puVar9);
+      mi_page_free(puVar9);
       iVar6 = 0x10;
       *(undefined4 *)(_Dst_00 + 0x178) = 0x10;
     }
@@ -8043,7 +8245,7 @@ ulonglong mi_thread_heap_allocate(void)
     _Dst_00[0x166] = CONCAT44(uVar1,uVar2);
     iVar6 = *(int *)(_Dst_00 + 0x178);
     if (iVar6 < 1) {
-      FUN_18074b6d0(puVar9);
+      mi_page_free(puVar9);
       iVar6 = 0x10;
       *(undefined4 *)(_Dst_00 + 0x178) = 0x10;
     }
@@ -8052,7 +8254,7 @@ ulonglong mi_thread_heap_allocate(void)
     iVar6 = *(int *)(_Dst_00 + 0x178) + -1;
     *(int *)(_Dst_00 + 0x178) = iVar6;
     if (iVar6 < 1) {
-      FUN_18074b6d0(puVar9);
+      mi_page_free(puVar9);
       iVar6 = 0x10;
       *(undefined4 *)(_Dst_00 + 0x178) = 0x10;
     }
@@ -8071,7 +8273,7 @@ ulonglong mi_thread_heap_allocate(void)
     _Dst_00[0x1f5] = _Dst_00 + 0x1f9;
     return CONCAT44(extraout_var,BVar4) & 0xffffffffffffff00;
   }
-  FUN_18074be30();
+  mi_secure_init();
   DVar3 = DAT_180d0099c;
   *puVar10 = &PTR_DAT_180cfe8e0;
   BVar4 = FlsSetValue(DVar3,&PTR_DAT_180cfe8e0);
@@ -8081,9 +8283,11 @@ ulonglong mi_thread_heap_allocate(void)
 
 
 
-/* FUN_18074c300 @ 0x18074c300 */
+// Function: mi_process_init_heap
+// Purpose: Initialize process heap
+// Description: Calls mi_process_init and mi_thread_heap_allocate
 
-void FUN_18074c300(void)
+void mi_process_init_heap(void)
 
 {
   longlong lVar1;
@@ -8120,9 +8324,11 @@ void FUN_18074c300(void)
 
 
 
-/* FUN_18074c360 @ 0x18074c360 */
+// Function: mi_segment_free
+// Purpose: Free mimalloc segment
+// Description: Uses memset, calls mi_munmap to release segment
 
-undefined8 * FUN_18074c360(undefined8 *param_1)
+undefined8 * mi_segment_free(undefined8 *param_1)
 
 {
   undefined **ppuVar1;
@@ -8185,16 +8391,16 @@ undefined8 * FUN_18074c360(undefined8 *param_1)
         bVar9 = ppuVar3 != ppuVar8;
         ppuVar3 = ppuVar1;
         if (bVar9) {
-          FUN_18074ad80();
+          mi_arena_free_block_list();
         }
       }
       if (ppuVar8 != &PTR_DAT_180cfe8e0) {
-        FUN_18074aa50(ppuVar8,2);
+        mi_thread_free_process(ppuVar8,2);
       }
       puVar6 = &DAT_180d9da40;
       _Dst = (undefined8 *)(*ppuVar8 + 0x3d8);
       if (_Dst != &DAT_180d9da40) {
-        FUN_180743a20();
+        mem_align_ptr();
         puVar6 = memset(_Dst,0,0x240);
       }
       lVar5 = (longlong)DAT_180d9db48;
@@ -8221,9 +8427,11 @@ undefined8 * FUN_18074c360(undefined8 *param_1)
 
 
 
-/* FUN_18074c510 @ 0x18074c510 */
+// Function: mi_segment_init
+// Purpose: Initialize mimalloc segment
+// Description: Initializes a mimalloc segment
 
-void FUN_18074c510(PVOID param_1)
+void mi_segment_init(PVOID param_1)
 
 {
   *(PVOID *)(*(longlong *)((longlong)ThreadLocalStoragePointer + (ulonglong)_tls_index * 8) + 0x10)
@@ -8246,12 +8454,12 @@ void mi_print_options(void)
   longlong lVar2;
   longlong lVar3;
   
-  FUN_18074be30();
+  mi_secure_init();
   DAT_180d015f8 = 0;
   atexit(mi_process_done);
-  FUN_18074c9d0(&LAB_18074c940);
+  mi_option_set_callback(&LAB_18074c940);
   lVar3 = 0;
-  DAT_180dad5c8 = FUN_18074ca30;
+  DAT_180dad5c8 = mi_option_set_string;
   puVar1 = &DAT_180d068c0;
   lVar2 = 0x16;
   do {
@@ -8314,16 +8522,16 @@ void mi_process_init(void)
     if (local_40.dwPageSize != 0) {
       DAT_180d01598 = (ulonglong)local_40.dwPageSize;
     }
-    FUN_18074be30();
+    mi_secure_init();
     mi_log_message("secure level: %d\n");
-    FUN_18074c300();
-    plVar3 = (longlong *)FUN_18074ac20();
+    mi_process_init_heap();
+    plVar3 = (longlong *)mi_thread_get_default();
     if ((undefined8 *)(*plVar3 + 0x3d8) != &DAT_180d9da40) {
       memset((undefined8 *)(*plVar3 + 0x3d8),0,0x240);
     }
     memset(&DAT_180d9da40,0,0x240);
     if (DAT_180dad5d0 == 0) {
-      DAT_180dad5d0 = FUN_180745070();
+      DAT_180dad5d0 = mi_os_clock();
     }
     iVar2 = (int)DAT_180d0696c;
     if (iVar2 == 0) {
@@ -8334,7 +8542,7 @@ void mi_process_init(void)
       if (iVar2 == 0) {
         mi_parse_environment_options(&DAT_180d06968);
       }
-      FUN_180746ec0((longlong)DAT_180d06968);
+      mi_arena_reserve((longlong)DAT_180d06968);
     }
     if ((int)DAT_180d06984 == 0) {
       mi_parse_environment_options(&DAT_180d06980);
@@ -8372,7 +8580,7 @@ void mi_process_done(void)
   DAT_180e57f81 = 1;
   FlsSetValue(DAT_180d0099c,(PVOID)0x0);
   FlsFree(DAT_180d0099c);
-  FUN_18074aa50(*(undefined8 *)
+  mi_thread_free_process(*(undefined8 *)
                  (*(longlong *)((longlong)ThreadLocalStoragePointer + (ulonglong)_tls_index * 8) +
                  0x10),1);
   if (DAT_180d068dc == 0) {
@@ -8384,10 +8592,10 @@ void mi_process_done(void)
     }
     if (DAT_180d068f0 == 0) goto LAB_18074c8ec;
   }
-  plVar1 = (longlong *)FUN_18074ac20();
+  plVar1 = (longlong *)mi_thread_get_default();
   _Dst = (undefined8 *)(*plVar1 + 0x3d8);
   if (_Dst != &DAT_180d9da40) {
-    FUN_180743a20();
+    mem_align_ptr();
     memset(_Dst,0,0x240);
   }
   mi_print_heap_stats();
@@ -8400,9 +8608,11 @@ LAB_18074c8ec:
 
 
 
-/* FUN_18074c910 @ 0x18074c910 */
+// Function: mi_option_get
+// Purpose: Get mimalloc option
+// Description: Calls mi_parse_environment_options to read option value
 
-undefined4 FUN_18074c910(int param_1)
+undefined4 mi_option_get(int param_1)
 
 {
   if ((&DAT_180d068c4)[(longlong)param_1 * 6] == 0) {
@@ -8414,9 +8624,11 @@ undefined4 FUN_18074c910(int param_1)
 
 
 
-/* FUN_18074c960 @ 0x18074c960 */
+// Function: mi_option_set
+// Purpose: Set mimalloc option
+// Description: Sets a mimalloc option value
 
-void FUN_18074c960(longlong param_1)
+void mi_option_set(longlong param_1)
 
 {
   ulonglong uVar1;
@@ -8441,7 +8653,7 @@ void FUN_18074c960(longlong param_1)
         }
         puVar3 = &DAT_180da55c0 + DAT_180dad888;
         DAT_180dad888 = DAT_180dad888 + lVar2;
-        FUN_180743930(puVar3,param_1,lVar4);
+        mem_copy(puVar3,param_1,lVar4);
         return;
       }
     }
@@ -8453,9 +8665,11 @@ void FUN_18074c960(longlong param_1)
 
 
 
-/* FUN_18074c9d0 @ 0x18074c9d0 */
+// Function: mi_option_set_callback
+// Purpose: Set option callback
+// Description: Registers a callback for option changes
 
-void FUN_18074c9d0(code *param_1)
+void mi_option_set_callback(code *param_1)
 
 {
   ulonglong uVar1;
@@ -8483,24 +8697,28 @@ void FUN_18074c9d0(code *param_1)
 
 
 
-/* FUN_18074ca30 @ 0x18074ca30 */
+// Function: mi_option_set_string
+// Purpose: Set option from string
+// Description: Sets a mimalloc option from a string value
 
-void FUN_18074ca30(char *param_1,undefined8 param_2)
+void mi_option_set_string(char *param_1,undefined8 param_2)
 
 {
   if (DAT_180d015f8 == '\0') {
     _cputs(param_1);
   }
-  FUN_18074c960(param_1,param_2);
+  mi_option_set(param_1,param_2);
   return;
 }
 
 
 
 
-/* FUN_18074ca70 @ 0x18074ca70 */
+// Function: mi_register_alloc
+// Purpose: Register allocation callback
+// Description: Registers a callback for memory allocation
 
-void FUN_18074ca70(code *param_1,undefined8 param_2,longlong param_3,undefined8 param_4)
+void mi_register_alloc(code *param_1,undefined8 param_2,longlong param_3,undefined8 param_4)
 
 {
   undefined8 uVar1;
@@ -8522,7 +8740,7 @@ void FUN_18074ca70(code *param_1,undefined8 param_2,longlong param_3,undefined8 
     *pcVar3 = '\x01';
     pcVar2 = DAT_180dad5c8;
     if (DAT_180dad5c8 == (code *)0x0) {
-      pcVar2 = FUN_18074c960;
+      pcVar2 = mi_option_set;
     }
     if (param_3 != 0) {
       (*pcVar2)(param_3,uVar1);
@@ -8536,11 +8754,13 @@ void FUN_18074ca70(code *param_1,undefined8 param_2,longlong param_3,undefined8 
 
 
 
-/* FUN_18074cb50 @ 0x18074cb50 */
+// Function: mi_register_free
+// Purpose: Register free callback
+// Description: Registers a callback for memory deallocation
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_18074cb50(undefined8 param_1,undefined8 param_2,undefined8 param_3,longlong param_4,
+void mi_register_free(undefined8 param_1,undefined8 param_2,undefined8 param_3,longlong param_4,
                   undefined8 param_5)
 
 {
@@ -8558,12 +8778,12 @@ void FUN_18074cb50(undefined8 param_1,undefined8 param_2,undefined8 param_3,long
                      + 8);
     if (*pcVar2 == '\0') {
       *pcVar2 = '\x01';
-      puVar1 = (ulonglong *)FUN_18004dfb0();
+      puVar1 = (ulonglong *)get_stdio_options_ptr();
       local_250 = param_5;
       local_258 = 0;
       __stdio_common_vsprintf(*puVar1 | 2,local_248,0x1ff,param_4);
       *pcVar2 = '\0';
-      FUN_18074ca70(param_1,param_2,param_3,local_248);
+      mi_register_alloc(param_1,param_2,param_3,local_248);
     }
   }
   return;
@@ -8572,15 +8792,17 @@ void FUN_18074cb50(undefined8 param_1,undefined8 param_2,undefined8 param_3,long
 
 
 
-/* FUN_18074cc30 @ 0x18074cc30 */
+// Function: mi_register_realloc
+// Purpose: Register realloc callback
+// Description: Registers a callback for memory reallocation
 
-void FUN_18074cc30(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void mi_register_realloc(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 local_res20;
   
   local_res20 = param_4;
-  FUN_18074cb50(param_1,param_2,0,param_3,&local_res20);
+  mi_register_free(param_1,param_2,0,param_3,&local_res20);
   return;
 }
 
@@ -8603,7 +8825,7 @@ void mi_log_message(undefined8 param_1,undefined8 param_2,undefined8 param_3,und
     mi_parse_environment_options(&DAT_180d068f0);
   }
   if (DAT_180d068f0 != 0) {
-    FUN_18074cb50(0,0,"mimalloc: ",param_1,&local_res10);
+    mi_register_free(0,0,"mimalloc: ",param_1,&local_res10);
   }
   return;
 }
@@ -8642,7 +8864,7 @@ void mi_log_warning(undefined8 param_1,undefined8 param_2,undefined8 param_3,und
   bVar1 = DAT_180dad648 <= DAT_180d01658;
   DAT_180dad648 = lVar2;
   if (bVar1) {
-    FUN_18074cb50(0,0,"mimalloc: warning: ",param_1,&local_res10);
+    mi_register_free(0,0,"mimalloc: warning: ",param_1,&local_res10);
   }
   return;
 }
@@ -8677,7 +8899,7 @@ void mi_log_error(undefined4 param_1,undefined8 param_2,undefined8 param_3,undef
   bVar1 = DAT_180dad890 <= DAT_180d039d8;
   DAT_180dad890 = uVar2;
   if (bVar1) {
-    FUN_18074cb50(0,0,"mimalloc: error: ",param_2,&local_res18);
+    mi_register_free(0,0,"mimalloc: error: ",param_2,&local_res18);
   }
 LAB_18074cde4:
   if (DAT_180dad610 != (code *)0x0) {
@@ -8793,9 +9015,11 @@ void mi_parse_environment_options(long *param_1)
 
 
 
-/* FUN_18074d020 @ 0x18074d020 */
+// Function: dvec_equal
+// Purpose: Compare dynamic vectors
+// Description: Compares two float vector pairs for equality
 
-bool FUN_18074d020(float *param_1,float *param_2,float *param_3,float *param_4)
+bool dvec_equal(float *param_1,float *param_2,float *param_3,float *param_4)
 
 {
   float fVar1;
@@ -8857,9 +9081,11 @@ bool FUN_18074d020(float *param_1,float *param_2,float *param_3,float *param_4)
 
 
 
-/* FUN_18074d2d0 @ 0x18074d2d0 */
+// Function: dvec_assign
+// Purpose: Assign dynamic vector
+// Description: Assigns one dynamic vector to another
 
-void FUN_18074d2d0(longlong param_1,longlong param_2)
+void dvec_assign(longlong param_1,longlong param_2)
 
 {
   char cVar1;
@@ -8932,21 +9158,25 @@ void FUN_18074d2d0(longlong param_1,longlong param_2)
 
 
 
-/* FUN_18074d3f0 @ 0x18074d3f0 */
+// Function: dvec_swap
+// Purpose: Swap dynamic vectors
+// Description: Swaps two dynamic vectors
 
-void FUN_18074d3f0(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void dvec_swap(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-  FUN_18074e030(param_1,DAT_180da54e0,param_3,param_4,0xfffffffffffffffe);
+  crash_dump_thread(param_1,DAT_180da54e0,param_3,param_4,0xfffffffffffffffe);
   return;
 }
 
 
 
 
-/* FUN_18074d420 @ 0x18074d420 */
+// Function: dvec_length
+// Purpose: Get vector length
+// Description: Returns the length of a dynamic vector
 
-longlong FUN_18074d420(longlong param_1,longlong param_2)
+longlong dvec_length(longlong param_1,longlong param_2)
 
 {
   undefined8 uVar1;
@@ -8970,9 +9200,11 @@ longlong FUN_18074d420(longlong param_1,longlong param_2)
 
 
 
-/* FUN_18074d4b0 @ 0x18074d4b0 */
+// Function: dvec_resize
+// Purpose: Resize dynamic vector
+// Description: Resizes a dynamic vector to new length
 
-ulonglong FUN_18074d4b0(longlong param_1,longlong param_2,longlong param_3)
+ulonglong dvec_resize(longlong param_1,longlong param_2,longlong param_3)
 
 {
   uint uVar1;
@@ -9032,11 +9264,13 @@ LAB_18074d584:
 
 
 
-/* FUN_18074d5a0 @ 0x18074d5a0 */
+// Function: crash_memcpy_safe
+// Purpose: Safe memory copy for crash dumps
+// Description: Uses memcpy, calls crash_handle_exception and crash_write_memory_dump_core
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-HMODULE FUN_18074d5a0(longlong param_1)
+HMODULE crash_memcpy_safe(longlong param_1)
 
 {
   uint uVar1;
@@ -9088,7 +9322,7 @@ HMODULE FUN_18074d5a0(longlong param_1)
     }
   }
   local_208 = pHVar3;
-  FUN_18074d2d0(param_1,local_138);
+  dvec_assign(param_1,local_138);
   FUN_180739160(local_1e8);
   local_1a0 = pHVar3;
   (**(code **)(local_1e8[0] + 0x10))(local_1e8,local_138);
@@ -9107,7 +9341,7 @@ HMODULE FUN_18074d5a0(longlong param_1)
       local_218 = (HMODULE *)CONCAT71(local_218._1_7_,0x13);
       local_1c0 = (undefined1 *)crash_handle_exception(DAT_180d9d9a8,local_1c0,uVar2,0x10);
     }
-    local_1b0 = FUN_18074b310(local_1c0);
+    local_1b0 = mi_page_get_heap(local_1c0);
   }
 LAB_18074d6ef:
   if (uVar1 != 0) {
@@ -9119,7 +9353,7 @@ LAB_18074d6ef:
   local_1ac = *(undefined4 *)(param_1 + 0x1c);
   local_1b8 = uVar1;
   if ((short)local_1a0->unused == 0x5a4d) {
-    FUN_18074d4b0(local_1e8,local_1a0,local_1a0);
+    dvec_resize(local_1e8,local_1a0,local_1a0);
   }
   puVar6 = &DAT_180da54d0;
   puVar4 = DAT_180da54e0;
@@ -9134,10 +9368,10 @@ LAB_18074d6ef:
   }
   if ((puVar6 == &DAT_180da54d0) || (pHVar3 < (HMODULE)puVar6[4])) {
     local_218 = &local_208;
-    puVar6 = (undefined8 *)FUN_18074e0b0(puVar6,local_1f8);
+    puVar6 = (undefined8 *)crash_dump_module(puVar6,local_1f8);
     puVar6 = (undefined8 *)*puVar6;
   }
-  FUN_18074d420(puVar6 + 5,local_1e8);
+  dvec_length(puVar6 + 5,local_1e8);
   FUN_180739480(local_1e8);
   return pHVar3;
 }
@@ -9145,11 +9379,13 @@ LAB_18074d6ef:
 
 
 
-/* FUN_18074d7c0 @ 0x18074d7c0 */
+// Function: crash_write_dump
+// Purpose: Write crash dump
+// Description: Uses CloseHandle, GetLastError, memcpy, memset, calls crash_write_memory_dump_core
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-undefined8 FUN_18074d7c0(void)
+undefined8 crash_write_dump(void)
 
 {
   int iVar1;
@@ -9310,13 +9546,13 @@ LAB_18074d8f1:
         puVar5 = (undefined1 *)crash_write_memory_dump_core(DAT_180d9d9a8,(longlong)(int)uVar3,0x13);
         *puVar5 = 0;
         local_388 = puVar5;
-        uVar3 = FUN_18074b310(puVar5);
+        uVar3 = mi_page_get_heap(puVar5);
         local_378 = CONCAT44(local_378._4_4_,uVar3);
         memcpy(puVar5,local_2f8,(ulonglong)uVar8);
         local_380 = (int)puVar10;
       }
       if (local_e0 != (undefined1 *)0x0) {
-        FUN_18074b280();
+        mi_page_reset();
       }
       local_d8 = (uint)puVar10;
       local_e0 = puVar5;
@@ -9349,13 +9585,13 @@ LAB_18074d8f1:
         puVar5 = (undefined1 *)crash_write_memory_dump_core(DAT_180d9d9a8,(longlong)(int)uVar3,0x13);
         *puVar5 = 0;
         local_368 = puVar5;
-        uVar3 = FUN_18074b310(puVar5);
+        uVar3 = mi_page_get_heap(puVar5);
         local_358 = CONCAT44(local_358._4_4_,uVar3);
         memcpy(puVar5,local_1f8,(ulonglong)uVar8);
         local_360 = (int)puVar10;
       }
       if (local_c0 != (undefined1 *)0x0) {
-        FUN_18074b280();
+        mi_page_reset();
       }
       local_b8 = (uint)puVar10;
       local_b0 = (ulonglong)uVar3;
@@ -9365,7 +9601,7 @@ LAB_18074d8f1:
       local_370 = rglString_base::vftable;
       local_c0 = puVar5;
       if (*local_a0 == 0x5a4d) {
-        FUN_18074d4b0(&local_e8,local_a0,local_a0);
+        dvec_resize(&local_e8,local_a0,local_a0);
       }
       puVar6 = &DAT_180da54d0;
       puVar4 = DAT_180da54e0;
@@ -9380,7 +9616,7 @@ LAB_18074d8f1:
       }
       if ((puVar6 == &DAT_180da54d0) || (uVar11 < (ulonglong)puVar6[4])) {
         local_3a8 = &local_350;
-        puVar6 = (undefined8 *)FUN_18074e0b0(local_3a8,local_338);
+        puVar6 = (undefined8 *)crash_dump_module(local_3a8,local_338);
         puVar6 = (undefined8 *)*puVar6;
       }
       uVar3 = local_d8;
@@ -9448,7 +9684,7 @@ LAB_18074d8f1:
       local_398 = &local_70;
       local_70 = rglVarString::vftable;
       if (local_68 != (void *)0x0) {
-        FUN_18074b280();
+        mi_page_reset();
       }
       local_68 = (void *)0x0;
       local_58 = local_58 & 0xffffffff00000000;
@@ -9456,7 +9692,7 @@ LAB_18074d8f1:
       local_398 = &local_90;
       local_90 = rglVarString::vftable;
       if (local_88 != (void *)0x0) {
-        FUN_18074b280();
+        mi_page_reset();
       }
       local_88 = (void *)0x0;
       local_78 = local_78 & 0xffffffff00000000;
@@ -9464,7 +9700,7 @@ LAB_18074d8f1:
       local_398 = &local_c8;
       local_c8 = rglVarString::vftable;
       if (local_c0 != (undefined1 *)0x0) {
-        FUN_18074b280();
+        mi_page_reset();
       }
       local_c0 = (undefined1 *)0x0;
       local_b0 = local_b0 & 0xffffffff00000000;
@@ -9472,7 +9708,7 @@ LAB_18074d8f1:
       local_398 = &local_e8;
       local_e8 = rglVarString::vftable;
       if (local_e0 != (undefined1 *)0x0) {
-        FUN_18074b280();
+        mi_page_reset();
       }
       local_e0 = (undefined1 *)0x0;
       local_d0 = local_d0 & 0xffffffff00000000;
@@ -9495,21 +9731,25 @@ LAB_18074dfbf:
 
 
 
-/* FUN_18074e010 @ 0x18074e010 */
+// Function: crash_dump_context
+// Purpose: Set crash dump context
+// Description: Sets up context for crash dump generation
 
-void FUN_18074e010(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void crash_dump_context(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-  FUN_18074e030(param_1,DAT_180da54e0,param_3,param_4,0xfffffffffffffffe);
+  crash_dump_thread(param_1,DAT_180da54e0,param_3,param_4,0xfffffffffffffffe);
   return;
 }
 
 
 
 
-/* FUN_18074e030 @ 0x18074e030 */
+// Function: crash_dump_thread
+// Purpose: Dump thread state
+// Description: Writes thread state to crash dump
 
-void FUN_18074e030(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
+void crash_dump_thread(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 *puVar1;
@@ -9518,10 +9758,10 @@ void FUN_18074e030(undefined8 param_1,undefined8 *param_2,undefined8 param_3,und
   if (param_2 != (undefined8 *)0x0) {
     uVar2 = 0xfffffffffffffffe;
     do {
-      FUN_18074e030(&DAT_180da54d0,*param_2,param_3,param_4,uVar2);
+      crash_dump_thread(&DAT_180da54d0,*param_2,param_3,param_4,uVar2);
       puVar1 = (undefined8 *)param_2[1];
       FUN_180739480(param_2 + 5);
-      FUN_18074b280(param_2);
+      mi_page_reset(param_2);
       param_2 = puVar1;
     } while (puVar1 != (undefined8 *)0x0);
   }
@@ -9531,10 +9771,12 @@ void FUN_18074e030(undefined8 param_1,undefined8 *param_2,undefined8 param_3,und
 
 
 
-/* FUN_18074e0b0 @ 0x18074e0b0 */
+// Function: crash_dump_module
+// Purpose: Dump module info
+// Description: Calls crash_write_memory_dump_core to write module info
 
 undefined8 *
-FUN_18074e0b0(undefined8 param_1,undefined8 *param_2,undefined8 param_3,longlong *param_4,
+crash_dump_module(undefined8 param_1,undefined8 *param_2,undefined8 param_3,longlong *param_4,
              ulonglong *param_5)
 
 {
@@ -9557,7 +9799,7 @@ FUN_18074e0b0(undefined8 param_1,undefined8 *param_2,undefined8 param_3,longlong
       }
 LAB_18074e13c:
       if (param_4 != (longlong *)0x0) {
-        FUN_18074e240();
+        crash_dump_memory();
         return param_2;
       }
     }
@@ -9609,10 +9851,12 @@ LAB_18074e216:
 
 
 
-/* FUN_18074e240 @ 0x18074e240 */
+// Function: crash_dump_memory
+// Purpose: Dump memory region
+// Description: Calls crash_write_memory_dump_core to write memory region
 
 longlong *
-FUN_18074e240(undefined8 param_1,longlong *param_2,undefined8 *param_3,undefined8 param_4,
+crash_dump_memory(undefined8 param_1,longlong *param_2,undefined8 *param_3,undefined8 param_4,
              ulonglong *param_5)
 
 {
@@ -9638,9 +9882,11 @@ FUN_18074e240(undefined8 param_1,longlong *param_2,undefined8 *param_3,undefined
 
 
 
-/* FUN_18074e300 @ 0x18074e300 */
+// Function: crash_dump_finalize
+// Purpose: Finalize crash dump
+// Description: Finalizes and closes the crash dump
 
-void FUN_18074e300(longlong param_1)
+void crash_dump_finalize(longlong param_1)
 
 {
   FUN_180739480(param_1 + 8);
@@ -9650,9 +9896,11 @@ void FUN_18074e300(longlong param_1)
 
 
 
-/* FUN_18074e320 @ 0x18074e320 */
+// Function: managed_callbacks_dtor
+// Purpose: Destroy managed callbacks
+// Description: Destructor for Managed_library_callbacks vftable
 
-void FUN_18074e320(undefined8 *param_1)
+void managed_callbacks_dtor(undefined8 *param_1)
 
 {
   *param_1 = Managed_library_callbacks::vftable;
@@ -9662,9 +9910,11 @@ void FUN_18074e320(undefined8 *param_1)
 
 
 
-/* FUN_18074e330 @ 0x18074e330 */
+// Function: managed_callbacks_clone
+// Purpose: Clone managed callbacks
+// Description: Creates a copy of Managed_library_callbacks
 
-undefined8 * FUN_18074e330(undefined8 *param_1,ulonglong param_2)
+undefined8 * managed_callbacks_clone(undefined8 *param_1,ulonglong param_2)
 
 {
   *param_1 = Managed_library_callbacks::vftable;
@@ -9718,12 +9968,14 @@ void pass_managed_initialize_method_pointer(undefined8 param_1)
 
 
 
-/* FUN_18074e3a0 @ 0x18074e3a0 */
+// Function: managed_callbacks_init
+// Purpose: Initialize managed callbacks
+// Description: Initializes Managed_library_callbacks data
 
-void * FUN_18074e3a0(void *param_1,ulonglong param_2)
+void * managed_callbacks_init(void *param_1,ulonglong param_2)
 
 {
-  FUN_18074e3e0();
+  ftdn_interface_dtor();
   if ((param_2 & 1) != 0) {
     free(param_1);
   }
@@ -9733,15 +9985,17 @@ void * FUN_18074e3a0(void *param_1,ulonglong param_2)
 
 
 
-/* FUN_18074e3e0 @ 0x18074e3e0 */
+// Function: ftdn_interface_dtor
+// Purpose: Destroy ftdn interface
+// Description: Destructor for ftdnManaged_interface and Managed_library_callbacks
 
-void FUN_18074e3e0(undefined8 *param_1)
+void ftdn_interface_dtor(undefined8 *param_1)
 
 {
   *param_1 = ftdnManaged_interface::vftable;
   DAT_180d9da28 = 0;
   if (param_1[0x2d] != 0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   param_1[1] = Managed_library_callbacks::vftable;
   return;
@@ -9750,24 +10004,28 @@ void FUN_18074e3e0(undefined8 *param_1)
 
 
 
-/* FUN_18074e440 @ 0x18074e440 */
+// Function: ftdn_interface_register
+// Purpose: Register ftdn callback
+// Description: Calls vector_push_back to register a callback
 
-void FUN_18074e440(longlong param_1,undefined8 param_2)
+void ftdn_interface_register(longlong param_1,undefined8 param_2)
 
 {
   undefined8 local_res10 [3];
   
   local_res10[0] = param_2;
-  FUN_180063870(param_1 + 0x168,local_res10);
+  vector_push_back(param_1 + 0x168,local_res10);
   return;
 }
 
 
 
 
-/* FUN_18074e460 @ 0x18074e460 */
+// Function: ftdn_interface_add_string
+// Purpose: Add string to ftdn interface
+// Description: Calls vector_push_back with rglString to add a string
 
-void FUN_18074e460(longlong param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
+void ftdn_interface_add_string(longlong param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined1 *puVar1;
@@ -9780,7 +10038,7 @@ void FUN_18074e460(longlong param_1,longlong *param_2,undefined8 param_3,undefin
   undefined1 *local_28;
   
   local_res10 = param_2;
-  FUN_180063870(param_1 + 0x168,&local_res10,param_3,param_4,0xfffffffffffffffe);
+  vector_push_back(param_1 + 0x168,&local_res10,param_3,param_4,0xfffffffffffffffe);
   (**(code **)(*param_2 + 8))(param_2,&local_30);
   (**(code **)(*param_2 + 0x10))(param_2,&local_50);
   puVar2 = &DAT_180a6d643;
@@ -9795,14 +10053,14 @@ void FUN_18074e460(longlong param_1,longlong *param_2,undefined8 param_3,undefin
   (**(code **)*param_2)(param_2);
   local_50 = rglVarString::vftable;
   if (local_48 != (undefined1 *)0x0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   local_48 = (undefined1 *)0x0;
   local_38 = 0;
   local_50 = rglString_base::vftable;
   local_30 = rglVarString::vftable;
   if (local_28 != (undefined1 *)0x0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   return;
 }
@@ -9847,35 +10105,35 @@ LAB_18074e5df:
   *(longlong *)(param_1 + 0x10) = param_1;
   (**(code **)(param_1 + 0x78))(0,ftdn_register_type_descriptors);
   (**(code **)(param_1 + 0x78))(1,ftdn_register_builtin_types);
-  (**(code **)(param_1 + 0x78))(2,FUN_180752bd0);
-  (**(code **)(param_1 + 0x78))(3,FUN_180752c10);
+  (**(code **)(param_1 + 0x78))(2,ftdn_native_array_dtor);
+  (**(code **)(param_1 + 0x78))(3,ftdn_native_array_check);
   (**(code **)(param_1 + 0x78))(4,&LAB_180752c00);
-  (**(code **)(param_1 + 0x78))(5,FUN_18008d710);
+  (**(code **)(param_1 + 0x78))(5,refcounted_addref);
   (**(code **)(param_1 + 0x78))(6,&LAB_180752ce0);
   (**(code **)(param_1 + 0x78))(7,&LAB_180752f60);
-  (**(code **)(param_1 + 0x78))(8,FUN_180752f10);
-  (**(code **)(param_1 + 0x78))(9,FUN_180752ec0);
+  (**(code **)(param_1 + 0x78))(8,ftdn_object_array_push);
+  (**(code **)(param_1 + 0x78))(9,ftdn_object_array_set);
   (**(code **)(param_1 + 0x78))(10,&LAB_180752f70);
-  (**(code **)(param_1 + 0x78))(0xb,FUN_180752dd0);
+  (**(code **)(param_1 + 0x78))(0xb,ftdn_object_array_dtor);
   (**(code **)(param_1 + 0x78))(0xc,FUN_180173c70);
-  (**(code **)(param_1 + 0x78))(0xd,FUN_180752d00);
+  (**(code **)(param_1 + 0x78))(0xd,ftdn_native_array_vftable);
   (**(code **)(param_1 + 0x78))(0xe,&LAB_180752eb0);
   (**(code **)(param_1 + 0x78))(0xf,&LAB_1807530e0);
-  (**(code **)(param_1 + 0x78))(0x10,FUN_180753150);
-  (**(code **)(param_1 + 0x78))(0x11,FUN_180752f80);
+  (**(code **)(param_1 + 0x78))(0x10,ftdn_object_array_clear);
+  (**(code **)(param_1 + 0x78))(0x11,ftdn_object_array_clone);
   (**(code **)(param_1 + 0x78))(0x12,&LAB_1807530d0);
-  (**(code **)(param_1 + 0x78))(0x13,FUN_1807530f0);
-  (**(code **)(param_1 + 0x78))(0x14,FUN_1807531c0);
-  (**(code **)(param_1 + 0x78))(0x15,FUN_180753350);
-  (**(code **)(param_1 + 0x78))(0x16,FUN_1807533c0);
-  (**(code **)(param_1 + 0x78))(0x17,FUN_180753470);
-  (**(code **)(param_1 + 0x78))(0x18,FUN_180076af0);
+  (**(code **)(param_1 + 0x78))(0x13,ftdn_object_array_at);
+  (**(code **)(param_1 + 0x78))(0x14,ftdn_string_dtor);
+  (**(code **)(param_1 + 0x78))(0x15,ftdn_string_assign);
+  (**(code **)(param_1 + 0x78))(0x16,ftdn_string_copy);
+  (**(code **)(param_1 + 0x78))(0x17,ftdn_string_write_dump);
+  (**(code **)(param_1 + 0x78))(0x18,object_destructor_delete);
   (**(code **)(param_1 + 0x78))(0x19,&LAB_1807534b0);
   (**(code **)(param_1 + 0x78))(0x1a,FUN_180048420);
   (**(code **)(param_1 + 0x78))(0x1b,_guard_check_icall);
   (**(code **)(param_1 + 0x78))(0x1c,_guard_check_icall);
   (**(code **)(param_1 + 0x78))(0x1d,FUN_180071250);
-  (**(code **)(param_1 + 0x78))(0x1e,FUN_180047f70);
+  (**(code **)(param_1 + 0x78))(0x1e,stub_return_false);
   (**(code **)(param_1 + 0x78))(0x1f,_guard_check_icall);
   (**(code **)(param_1 + 0x78))(0x20,_guard_check_icall);
   (**(code **)(param_1 + 0x80))();
@@ -9888,9 +10146,11 @@ LAB_18074e5df:
 
 
 
-/* FUN_18074e7f0 @ 0x18074e7f0 */
+// Function: ftdn_interface_init
+// Purpose: Initialize ftdn interface
+// Description: Initializes the ftdn managed interface
 
-void FUN_18074e7f0(longlong param_1)
+void ftdn_interface_init(longlong param_1)
 
 {
   ulonglong uVar1;
@@ -9917,9 +10177,11 @@ void FUN_18074e7f0(longlong param_1)
 
 
 
-/* FUN_18074e880 @ 0x18074e880 */
+// Function: ftdn_interface_get
+// Purpose: Get ftdn interface instance
+// Description: Returns the ftdn interface singleton
 
-undefined1 FUN_18074e880(longlong param_1)
+undefined1 ftdn_interface_get(longlong param_1)
 
 {
   return *(undefined1 *)(param_1 + 0x188);
@@ -9928,9 +10190,11 @@ undefined1 FUN_18074e880(longlong param_1)
 
 
 
-/* FUN_18074e890 @ 0x18074e890 */
+// Function: ftdn_interface_shutdown
+// Purpose: Shutdown ftdn interface
+// Description: Shuts down the ftdn managed interface
 
-void FUN_18074e890(longlong param_1)
+void ftdn_interface_shutdown(longlong param_1)
 
 {
                     /* WARNING: Could not recover jumptable at 0x00018074e890. Too many branches */
@@ -9942,9 +10206,11 @@ void FUN_18074e890(longlong param_1)
 
 
 
-/* FUN_18074e8a0 @ 0x18074e8a0 */
+// Function: ftdn_interface_reset
+// Purpose: Reset ftdn interface
+// Description: Resets the ftdn managed interface state
 
-void FUN_18074e8a0(longlong param_1)
+void ftdn_interface_reset(longlong param_1)
 
 {
                     /* WARNING: Could not recover jumptable at 0x00018074e8a0. Too many branches */
@@ -9956,9 +10222,11 @@ void FUN_18074e8a0(longlong param_1)
 
 
 
-/* FUN_18074e8b0 @ 0x18074e8b0 */
+// Function: ftdn_interface_set_param
+// Purpose: Set ftdn interface parameter_180880e10
+// Description: Sets a parameter_180880e10 on the ftdn interface
 
-void FUN_18074e8b0(longlong param_1,undefined8 param_2)
+void ftdn_interface_set_param(longlong param_1,undefined8 param_2)
 
 {
   switch(*(undefined4 *)(param_1 + 0x18c)) {
@@ -10136,9 +10404,11 @@ void FUN_18074e8b0(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_18074ebb0 @ 0x18074ebb0 */
+// Function: ftdn_interface_check
+// Purpose: Check ftdn interface state
+// Description: Validates the ftdn interface state
 
-undefined1 FUN_18074ebb0(longlong param_1)
+undefined1 ftdn_interface_check(longlong param_1)
 
 {
   return *(undefined1 *)(param_1 + 0x189);
@@ -10147,9 +10417,11 @@ undefined1 FUN_18074ebb0(longlong param_1)
 
 
 
-/* FUN_18074ebc0 @ 0x18074ebc0 */
+// Function: ftdn_interface_call
+// Purpose: Call ftdn interface method
+// Description: Invokes a method on the ftdn interface
 
-void FUN_18074ebc0(longlong param_1,longlong param_2)
+void ftdn_interface_call(longlong param_1,longlong param_2)
 
 {
   undefined1 *puVar1;
@@ -10167,9 +10439,11 @@ void FUN_18074ebc0(longlong param_1,longlong param_2)
 
 
 
-/* FUN_18074ebe0 @ 0x18074ebe0 */
+// Function: ftdn_interface_invoke
+// Purpose: Invoke ftdn interface method
+// Description: Invokes a method with parameters on the ftdn interface
 
-undefined8 FUN_18074ebe0(longlong param_1,undefined8 param_2,undefined4 param_3)
+undefined8 ftdn_interface_invoke(longlong param_1,undefined8 param_2,undefined4 param_3)
 
 {
   longlong lVar1;
@@ -10187,9 +10461,11 @@ undefined8 FUN_18074ebe0(longlong param_1,undefined8 param_2,undefined4 param_3)
 
 
 
-/* FUN_18074ec40 @ 0x18074ec40 */
+// Function: ftdn_interface_dispatch
+// Purpose: Dispatch ftdn interface event
+// Description: Dispatches an event with two parameters
 
-void FUN_18074ec40(longlong param_1,undefined4 param_2,undefined4 param_3)
+void ftdn_interface_dispatch(longlong param_1,undefined4 param_2,undefined4 param_3)
 
 {
                     /* WARNING: Could not recover jumptable at 0x00018074ec50. Too many branches */
@@ -10255,7 +10531,7 @@ LAB_18074ecf8:
   }
   local_30 = rglVarString::vftable;
   if (local_28 != (void *)0x0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   return uVar4;
 }
@@ -10263,9 +10539,11 @@ LAB_18074ecf8:
 
 
 
-/* FUN_18074ed80 @ 0x18074ed80 */
+// Function: ftdn_interface_get_ptr
+// Purpose: Get ftdn interface pointer
+// Description: Returns a pointer from the ftdn interface
 
-undefined8 FUN_18074ed80(longlong param_1,longlong param_2)
+undefined8 ftdn_interface_get_ptr(longlong param_1,longlong param_2)
 
 {
   undefined1 *puVar1;
@@ -10281,9 +10559,11 @@ undefined8 FUN_18074ed80(longlong param_1,longlong param_2)
 
 
 
-/* FUN_18074edb0 @ 0x18074edb0 */
+// Function: ftdn_interface_get_data
+// Purpose: Get ftdn interface data
+// Description: Returns data from the ftdn interface
 
-undefined8 FUN_18074edb0(longlong param_1,longlong param_2)
+undefined8 ftdn_interface_get_data(longlong param_1,longlong param_2)
 
 {
   undefined1 *puVar1;
@@ -10299,9 +10579,11 @@ undefined8 FUN_18074edb0(longlong param_1,longlong param_2)
 
 
 
-/* FUN_18074ede0 @ 0x18074ede0 */
+// Function: ftdn_interface_get_array
+// Purpose: Get ftdn interface array
+// Description: Returns an array from the ftdn interface
 
-int * FUN_18074ede0(longlong param_1,int *param_2,longlong *param_3,undefined8 param_4)
+int * ftdn_interface_get_array(longlong param_1,int *param_2,longlong *param_3,undefined8 param_4)
 
 {
   undefined1 *puVar1;
@@ -10356,9 +10638,11 @@ undefined8 get_ftdn_managed_interface(void)
 
 
 
-/* FUN_18074eed0 @ 0x18074eed0 */
+// Function: ftdn_interface_parse
+// Purpose: Parse ftdn interface string
+// Description: Calls string_split_by_delimiters and crash_write_memory_dump_core
 
-void FUN_18074eed0(longlong *param_1,longlong param_2)
+void ftdn_interface_parse(longlong *param_1,longlong param_2)
 
 {
   undefined4 *puVar1;
@@ -10398,7 +10682,7 @@ void FUN_18074eed0(longlong *param_1,longlong param_2)
     local_80 = 3;
     local_res10[0] = 10;
     if (*(longlong *)(param_2 + 8) != 0) {
-      FUN_18005bd00(param_2,&local_98,local_res10);
+      string_split_by_delimiters(param_2,&local_98,local_res10);
     }
     uVar9 = (longlong)puStack_90 - (longlong)local_98 >> 5;
     puVar15 = local_98;
@@ -10414,7 +10698,7 @@ void FUN_18074eed0(longlong *param_1,longlong param_2)
         local_res10[0] = 0x40;
         local_res18 = uVar9;
         if (puVar15[1] != 0) {
-          FUN_18005bd00(puVar15,&local_58,local_res10);
+          string_split_by_delimiters(puVar15,&local_58,local_res10);
         }
         puVar6 = puStack_50;
         puVar5 = local_58;
@@ -10423,7 +10707,7 @@ void FUN_18074eed0(longlong *param_1,longlong param_2)
           FUN_180722e70(&local_78,local_58);
           iVar7 = atoi((char *)puVar5[5]);
           iVar8 = atoi((char *)puVar5[9]);
-          local_res20 = FUN_18074d5a0(&local_78);
+          local_res20 = crash_memcpy_safe(&local_78);
           puVar13 = (undefined8 *)param_1[1];
           if (puVar13 < (undefined8 *)param_1[2]) {
             *puVar13 = local_res20;
@@ -10468,7 +10752,7 @@ LAB_18074f05b:
             puVar13[1] = (longlong)iVar7;
             puVar13[2] = (longlong)iVar8;
             if (*param_1 != 0) {
-              FUN_18074b280();
+              mi_page_reset();
             }
             *param_1 = (longlong)puVar10;
             param_1[1] = (longlong)(puVar13 + 3);
@@ -10477,7 +10761,7 @@ LAB_18074f05b:
           }
           local_78 = rglVarString::vftable;
           if (local_70 != 0) {
-            FUN_18074b280();
+            mi_page_reset();
           }
           local_70 = 0;
           local_60 = 0;
@@ -10492,7 +10776,7 @@ LAB_18074f05b:
           }
         }
         if (puVar5 != (undefined8 *)0x0) {
-          FUN_18074b280(puVar5);
+          mi_page_reset(puVar5);
         }
         puVar15 = puVar15 + 4;
         uVar9 = uVar9 - 1;
@@ -10514,7 +10798,7 @@ LAB_18074f05b:
     if (local_98 != (undefined8 *)0x0) {
       local_98 = puVar13;
       puStack_90 = puVar5;
-      FUN_18074b280(puVar6);
+      mi_page_reset(puVar6);
     }
   }
   return;
@@ -10564,7 +10848,7 @@ void guid_to_string_alloc_2(longlong param_1,undefined8 param_2,undefined1 (*par
   local_218 = 0xfffffffffffffffe;
   local_58 = DAT_180cfa388 ^ (ulonglong)auStack_2a8;
   memset(local_178,0,0x118);
-  FUN_18074d2d0(param_2,local_178);
+  dvec_assign(param_2,local_178);
   local_208 = rglConstString<64>::vftable;
   local_200 = local_1f0;
   local_1f8 = 0;
@@ -10668,12 +10952,12 @@ void guid_to_string_alloc_2(longlong param_1,undefined8 param_2,undefined1 (*par
     FUN_180722e70();
   }
   else {
-    FUN_18005df60(param_1,&local_238);
+    var_string_vector_push_back_b(param_1,&local_238);
     lVar6 = local_230;
   }
   local_238 = rglVarString::vftable;
   if (lVar6 != 0) {
-    FUN_18074b280(lVar6);
+    mi_page_reset(lVar6);
   }
   return;
 }
@@ -10681,11 +10965,13 @@ void guid_to_string_alloc_2(longlong param_1,undefined8 param_2,undefined1 (*par
 
 
 
-/* FUN_18074f630 @ 0x18074f630 */
+// Function: ftdn_interface_dump
+// Purpose: Dump ftdn interface state
+// Description: Uses memcpy/memset, calls crash_handle_exception and string_alloc_2
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-ulonglong FUN_18074f630(undefined8 param_1,longlong *param_2)
+ulonglong ftdn_interface_dump(undefined8 param_1,longlong *param_2)
 
 {
   uint uVar1;
@@ -10760,7 +11046,7 @@ ulonglong FUN_18074f630(undefined8 param_1,longlong *param_2)
   local_d08 = 0xfffffffffffffffe;
   local_48 = DAT_180cfa388 ^ (ulonglong)auStack_de8;
   local_d30 = param_2;
-  FUN_18005b2c0();
+  vector_destruct_elements_0x20();
   local_d00 = &DAT_180da5480;
   iVar5 = _Mtx_lock(&DAT_180da5480);
   if (iVar5 != 0) {
@@ -10782,7 +11068,7 @@ ulonglong FUN_18074f630(undefined8 param_1,longlong *param_2)
         local_d40 = 0;
         local_d48 = (char *)crash_write_memory_dump_core(DAT_180d9d9a8,0x10,0x13);
         *local_d48 = '\0';
-        uVar6 = FUN_18074b310(local_d48);
+        uVar6 = mi_page_get_heap(local_d48);
         local_d38 = CONCAT44(local_d38._4_4_,uVar6);
         *(undefined8 *)local_d48 = s_unknown_line_180b25108._0_8_;
         *(undefined4 *)(local_d48 + 8) = s_unknown_line_180b25108._8_4_;
@@ -10795,7 +11081,7 @@ ulonglong FUN_18074f630(undefined8 param_1,longlong *param_2)
         _Dst = (char *)crash_write_memory_dump_core(DAT_180d9d9a8,0x10,0x13);
         *_Dst = '\0';
         local_d68 = _Dst;
-        uVar7 = FUN_18074b310(_Dst);
+        uVar7 = mi_page_get_heap(_Dst);
         local_d58 = CONCAT44(local_d58._4_4_,uVar7);
         *(undefined8 *)_Dst = s_unknown_module_180b25150._0_8_;
         *(undefined4 *)(_Dst + 8) = s_unknown_module_180b25150._8_4_;
@@ -10808,7 +11094,7 @@ ulonglong FUN_18074f630(undefined8 param_1,longlong *param_2)
         local_d80 = 0;
         local_d88 = (char *)crash_write_memory_dump_core(DAT_180d9d9a8,0x10,0x13);
         *local_d88 = '\0';
-        uVar6 = FUN_18074b310(local_d88);
+        uVar6 = mi_page_get_heap(local_d88);
         local_d78 = CONCAT44(local_d78._4_4_,uVar6);
         *(undefined8 *)local_d88 = s_unknown_source_180b25160._0_8_;
         *(undefined4 *)(local_d88 + 8) = s_unknown_source_180b25160._8_4_;
@@ -10821,7 +11107,7 @@ ulonglong FUN_18074f630(undefined8 param_1,longlong *param_2)
         local_da0 = 0;
         local_da8 = (char *)crash_write_memory_dump_core(DAT_180d9d9a8,0x11,0x13);
         *local_da8 = '\0';
-        uVar8 = FUN_18074b310(local_da8);
+        uVar8 = mi_page_get_heap(local_da8);
         uVar4 = s_unknown_function_180b25118._12_4_;
         uVar3 = s_unknown_function_180b25118._8_4_;
         uVar6 = s_unknown_function_180b25118._4_4_;
@@ -10867,7 +11153,7 @@ LAB_18074fd27:
           local_db8 = &local_c80;
           local_c80 = rglVarString::vftable;
           if (local_c78 != (void *)0x0) {
-            FUN_18074b280();
+            mi_page_reset();
           }
           local_c78 = (void *)0x0;
           local_c68 = local_c68 & 0xffffffff00000000;
@@ -10875,7 +11161,7 @@ LAB_18074fd27:
           local_db8 = &local_ca0;
           local_ca0 = rglVarString::vftable;
           if (local_c98 != (void *)0x0) {
-            FUN_18074b280();
+            mi_page_reset();
           }
           local_c98 = (void *)0x0;
           local_c88 = local_c88 & 0xffffffff00000000;
@@ -10883,7 +11169,7 @@ LAB_18074fd27:
           local_db8 = &local_cd8;
           local_cd8 = rglVarString::vftable;
           if (local_cd0 != (void *)0x0) {
-            FUN_18074b280();
+            mi_page_reset();
           }
           local_cd0 = (void *)0x0;
           local_cc0 = local_cc0 & 0xffffffff00000000;
@@ -10891,33 +11177,33 @@ LAB_18074fd27:
           local_db8 = &local_cf8;
           local_cf8 = rglVarString::vftable;
           if (local_cf0 != (void *)0x0) {
-            FUN_18074b280();
+            mi_page_reset();
           }
           local_cf0 = (void *)0x0;
           local_ce0 = local_ce0 & 0xffffffff00000000;
           local_cf8 = rglString_base::vftable;
           local_db0 = rglVarString::vftable;
           if (local_da8 != (char *)0x0) {
-            FUN_18074b280();
+            mi_page_reset();
           }
           local_da8 = (char *)0x0;
           local_d98 = local_d98 & 0xffffffff00000000;
           local_db0 = rglString_base::vftable;
           local_d90 = rglVarString::vftable;
           if (local_d88 != (char *)0x0) {
-            FUN_18074b280();
+            mi_page_reset();
           }
           local_d88 = (char *)0x0;
           local_d78 = local_d78 & 0xffffffff00000000;
           local_d90 = rglString_base::vftable;
           local_d70 = rglVarString::vftable;
-          FUN_18074b280(_Dst);
+          mi_page_reset(_Dst);
           local_d68 = (char *)0x0;
           local_d58 = local_d58 & 0xffffffff00000000;
           local_d70 = rglString_base::vftable;
           local_d50 = rglVarString::vftable;
           if (local_d48 != (char *)0x0) {
-            FUN_18074b280();
+            mi_page_reset();
           }
         }
         else {
@@ -11006,7 +11292,7 @@ LAB_18074fc1d:
               local_dc8 = (undefined ***)CONCAT71(local_dc8._1_7_,0x13);
               _Dst = (char *)crash_handle_exception(DAT_180d9d9a8,_Dst,local_ce8 + 1,0x10);
               local_d68 = _Dst;
-              uVar6 = FUN_18074b310(_Dst);
+              uVar6 = mi_page_get_heap(_Dst);
               local_d58 = CONCAT44(local_d58._4_4_,uVar6);
             }
             goto LAB_18074fc1d;
@@ -11023,28 +11309,28 @@ LAB_18074fc1d:
           FUN_180739480(&local_cf8);
           local_db0 = rglVarString::vftable;
           if (local_da8 != (char *)0x0) {
-            FUN_18074b280();
+            mi_page_reset();
           }
           local_da8 = (char *)0x0;
           local_d98 = local_d98 & 0xffffffff00000000;
           local_db0 = rglString_base::vftable;
           local_d90 = rglVarString::vftable;
           if (local_d88 != (char *)0x0) {
-            FUN_18074b280();
+            mi_page_reset();
           }
           local_d88 = (char *)0x0;
           local_d78 = local_d78 & 0xffffffff00000000;
           local_d90 = rglString_base::vftable;
           local_d70 = rglVarString::vftable;
           if (_Dst != (char *)0x0) {
-            FUN_18074b280(_Dst);
+            mi_page_reset(_Dst);
           }
           local_d68 = (char *)0x0;
           local_d58 = local_d58 & 0xffffffff00000000;
           local_d70 = rglString_base::vftable;
           local_d50 = rglVarString::vftable;
           if (local_d48 != (char *)0x0) {
-            FUN_18074b280();
+            mi_page_reset();
           }
         }
         local_d38 = local_d38 & 0xffffffff00000000;
@@ -11057,7 +11343,7 @@ LAB_18074fc1d:
     uVar11 = 1;
     local_d28 = rglVarString::vftable;
     if (local_d20 != 0) {
-      FUN_18074b280();
+      mi_page_reset();
     }
     local_d20 = 0;
     local_d10 = 0;
@@ -11073,10 +11359,12 @@ LAB_18074fc1d:
 
 
 
-/* FUN_18074ff20 @ 0x18074ff20 */
+// Function: ftdn_interface_format
+// Purpose: Format ftdn interface string
+// Description: Formats a string using rglString_base and rglVarString
 
 undefined8 *
-FUN_18074ff20(longlong *param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
+ftdn_interface_format(longlong *param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   char *pcVar1;
@@ -11135,7 +11423,7 @@ FUN_18074ff20(longlong *param_1,undefined8 *param_2,undefined8 param_3,undefined
       if (local_40 == 0) {
         return param_2;
       }
-      FUN_18074b280();
+      mi_page_reset();
       return param_2;
     }
     uVar7 = uVar7 & 0xffffffff;
@@ -11167,9 +11455,11 @@ FUN_18074ff20(longlong *param_1,undefined8 *param_2,undefined8 param_3,undefined
 
 
 
-/* FUN_1807500f0 @ 0x1807500f0 */
+// Function: ftdn_interface_memcpy
+// Purpose: Copy ftdn interface data
+// Description: Uses memcpy to copy interface data
 
-void FUN_1807500f0(void *param_1)
+void ftdn_interface_memcpy(void *param_1)
 
 {
   uint uVar1;
@@ -11201,10 +11491,12 @@ void FUN_1807500f0(void *param_1)
 
 
 
-/* FUN_180750170 @ 0x180750170 */
+// Function: ftdn_interface_to_utf8
+// Purpose: Convert ftdn string to UTF8
+// Description: Calls mono_string_to_utf8 and mono_free for string conversion
 
 undefined8 *
-FUN_180750170(undefined8 *param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
+ftdn_interface_to_utf8(undefined8 *param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 uVar1;
@@ -11245,7 +11537,7 @@ FUN_180750170(undefined8 *param_1,longlong param_2,undefined8 param_3,undefined8
 void mono_on_exception(LPCSTR param_1)
 
 {
-  FUN_1807500f0();
+  ftdn_interface_memcpy();
   OutputDebugStringA(param_1);
   FUN_180722280("Mono exception occurred");
   DAT_180d9dc90 = 0;
@@ -11255,18 +11547,20 @@ void mono_on_exception(LPCSTR param_1)
 
 
 
-/* FUN_1807502d0 @ 0x1807502d0 */
+// Function: crash_write_dump_short
+// Purpose: Write short crash dump
+// Description: Calls crash_write_memory_dump_core for a brief dump
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined8 FUN_1807502d0(undefined8 param_1)
+undefined8 crash_write_dump_short(undefined8 param_1)
 
 {
   undefined8 uVar1;
   longlong lVar2;
   
   uVar1 = crash_write_memory_dump_core(DAT_180d9d9a8,param_1,0x19);
-  lVar2 = FUN_18074b310(uVar1);
+  lVar2 = mi_page_get_heap(uVar1);
   LOCK();
   _DAT_180da5508 = _DAT_180da5508 + lVar2;
   UNLOCK();
@@ -11276,22 +11570,24 @@ undefined8 FUN_1807502d0(undefined8 param_1)
 
 
 
-/* FUN_180750310 @ 0x180750310 */
+// Function: crash_write_dump_tagged
+// Purpose: Write tagged crash dump
+// Description: Calls crash_write_dump_with_tag for a tagged dump
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined8 FUN_180750310(undefined8 param_1,undefined8 param_2)
+undefined8 crash_write_dump_tagged(undefined8 param_1,undefined8 param_2)
 
 {
   longlong lVar1;
   undefined8 uVar2;
   
-  lVar1 = FUN_18074b310();
+  lVar1 = mi_page_get_heap();
   uVar2 = crash_write_dump_with_tag(DAT_180d9d9a8,param_1,param_2,0x19);
   LOCK();
   _DAT_180da5508 = _DAT_180da5508 - lVar1;
   UNLOCK();
-  lVar1 = FUN_18074b310(uVar2);
+  lVar1 = mi_page_get_heap(uVar2);
   LOCK();
   _DAT_180da5508 = _DAT_180da5508 + lVar1;
   UNLOCK();
@@ -11301,24 +11597,26 @@ undefined8 FUN_180750310(undefined8 param_1,undefined8 param_2)
 
 
 
-/* FUN_180750380 @ 0x180750380 */
+// Function: ftdn_native_get_handle
+// Purpose: Get ftdn native handle
+// Description: Returns a handle from the ftdn native interface
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-longlong FUN_180750380(longlong param_1)
+longlong ftdn_native_get_handle(longlong param_1)
 
 {
   longlong lVar1;
   longlong lVar2;
   
-  lVar1 = FUN_18074b310();
+  lVar1 = mi_page_get_heap();
   LOCK();
   lVar1 = _DAT_180da5508 - lVar1;
   lVar2 = _DAT_180da5508;
   _DAT_180da5508 = lVar1;
   UNLOCK();
   if (param_1 != 0) {
-    lVar1 = FUN_18074b280(param_1);
+    lVar1 = mi_page_reset(param_1);
     return lVar1;
   }
   return lVar2;
@@ -11327,11 +11625,13 @@ longlong FUN_180750380(longlong param_1)
 
 
 
-/* FUN_1807503c0 @ 0x1807503c0 */
+// Function: crash_write_dump_zero
+// Purpose: Write zeroed crash dump
+// Description: Uses memset, calls crash_write_memory_dump_core
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void * FUN_1807503c0(longlong param_1,longlong param_2)
+void * crash_write_dump_zero(longlong param_1,longlong param_2)
 
 {
   void *_Dst;
@@ -11339,7 +11639,7 @@ void * FUN_1807503c0(longlong param_1,longlong param_2)
   
   _Dst = (void *)crash_write_memory_dump_core(DAT_180d9d9a8,param_1 * param_2,0x19);
   memset(_Dst,0,param_1 * param_2);
-  lVar1 = FUN_18074b310(_Dst);
+  lVar1 = mi_page_get_heap(_Dst);
   LOCK();
   _DAT_180da5508 = _DAT_180da5508 + lVar1;
   UNLOCK();
@@ -11365,14 +11665,14 @@ void mono_init_domain_config(void)
   
   puVar4 = (undefined8 *)crash_write_dump(DAT_180d9d9a8,0x28,8,3,0xfffffffffffffffe);
   *puVar4 = 1;
-  puVar4[1] = FUN_1807502d0;
-  puVar4[2] = FUN_180750310;
-  puVar4[3] = FUN_180750380;
-  puVar4[4] = FUN_1807503c0;
+  puVar4[1] = crash_write_dump_short;
+  puVar4[2] = crash_write_dump_tagged;
+  puVar4[3] = ftdn_native_get_handle;
+  puVar4[4] = crash_write_dump_zero;
   mono_set_allocator_vtable(puVar4);
   lpValue = (LPCSTR)crash_write_memory_dump_core(DAT_180d9d9a8,0x13,0x13);
   *lpValue = '\0';
-  FUN_18074b310(lpValue);
+  mi_page_get_heap(lpValue);
   uVar3 = s_nursery_size_8192k_180b25d08._12_4_;
   uVar2 = s_nursery_size_8192k_180b25d08._8_4_;
   uVar1 = s_nursery_size_8192k_180b25d08._4_4_;
@@ -11384,14 +11684,14 @@ void mono_init_domain_config(void)
   lpValue[0x12] = s_nursery_size_8192k_180b25d08[0x12];
   lpName = (LPCSTR)crash_write_memory_dump_core(DAT_180d9d9a8,0x10,0x13);
   *lpName = '\0';
-  FUN_18074b310(lpName);
+  mi_page_get_heap(lpName);
   *(undefined8 *)lpName = s_MONO_GC_PARAMS_180b25cd8._0_8_;
   *(undefined4 *)(lpName + 8) = s_MONO_GC_PARAMS_180b25cd8._8_4_;
   *(undefined2 *)(lpName + 0xc) = s_MONO_GC_PARAMS_180b25cd8._12_2_;
   lpName[0xe] = s_MONO_GC_PARAMS_180b25cd8[0xe];
   SetEnvironmentVariableA(lpName,lpValue);
-  FUN_18074b280(lpName);
-  FUN_18074b280(lpValue);
+  mi_page_reset(lpName);
+  mi_page_reset(lpValue);
   mono_set_dirs("mono/lib/","mono/etc/");
   if (DAT_180d9da30 == 0) {
     DAT_180d9da30 = mono_jit_init_version("MB3MonoDomain","v4.0.30319");
@@ -11482,7 +11782,7 @@ void mono_interface_init(void)
   lVar6 = mono_domain_assembly_open(DAT_180d9da30,pcVar7);
   local_b8 = rglVarString::vftable;
   if (pcVar8 != (undefined1 *)0x0) {
-    FUN_18074b280(pcVar8);
+    mi_page_reset(pcVar8);
   }
   local_b0 = (char *)0x0;
   local_a0 = local_a0 & 0xffffffff00000000;
@@ -11504,7 +11804,7 @@ void mono_interface_init(void)
   pcVar7 = (char *)crash_write_memory_dump_core(DAT_180d9d9a8,0x10,0x13);
   *pcVar7 = '\0';
   local_88 = pcVar7;
-  uVar4 = FUN_18074b310(pcVar7);
+  uVar4 = mi_page_get_heap(pcVar7);
   *(undefined8 *)pcVar7 = s_Controller_180b25d68._0_8_;
   *(undefined2 *)(pcVar7 + 8) = s_Controller_180b25d68._8_2_;
   pcVar7[10] = s_Controller_180b25d68[10];
@@ -11517,7 +11817,7 @@ void mono_interface_init(void)
   pcVar8 = (char *)crash_write_memory_dump_core(DAT_180d9d9a8,0x12,0x13);
   *pcVar8 = '\0';
   local_b0 = pcVar8;
-  uVar5 = FUN_18074b310(pcVar8);
+  uVar5 = mi_page_get_heap(pcVar8);
   uVar2 = s_TaleWorlds_DotNet_180b25d78._12_4_;
   uVar1 = s_TaleWorlds_DotNet_180b25d78._8_4_;
   uVar4 = s_TaleWorlds_DotNet_180b25d78._4_4_;
@@ -11530,12 +11830,12 @@ void mono_interface_init(void)
   local_a0._0_4_ = uVar5;
   uVar9 = mono_class_from_name(plVar3[1],pcVar8,pcVar7);
   local_b8 = rglVarString::vftable;
-  FUN_18074b280(pcVar8);
+  mi_page_reset(pcVar8);
   local_b0 = (char *)0x0;
   local_a0 = (ulonglong)local_a0._4_4_ << 0x20;
   local_b8 = rglString_base::vftable;
   local_90 = rglVarString::vftable;
-  FUN_18074b280(pcVar7);
+  mi_page_reset(pcVar7);
   local_88 = (undefined1 *)0x0;
   local_78 = (ulonglong)local_78._4_4_ << 0x20;
   local_90 = rglString_base::vftable;
@@ -11555,7 +11855,7 @@ void mono_interface_init(void)
     uVar10 = mono_method_desc_search_in_class(uVar9,uVar10);
     uVar10 = mono_object_get_virtual_method(lVar6,uVar10);
     uVar10 = mono_runtime_invoke(uVar10,lVar6,0,0);
-    FUN_180750170(&local_90,uVar10);
+    ftdn_interface_to_utf8(&local_90,uVar10);
     local_98 = 1;
     mono_free(uVar9);
     pcVar7 = &DAT_180a6d643;
@@ -11566,7 +11866,7 @@ void mono_interface_init(void)
     local_98 = 0;
     local_90 = rglVarString::vftable;
     if (local_88 != (undefined1 *)0x0) {
-      FUN_18074b280();
+      mi_page_reset();
     }
   }
   return;
@@ -11575,9 +11875,11 @@ void mono_interface_init(void)
 
 
 
-/* FUN_180750a20 @ 0x180750a20 */
+// Function: ftdn_native_get_status
+// Purpose: Get ftdn native status
+// Description: Returns status code from ftdn native interface
 
-undefined4 FUN_180750a20(void)
+undefined4 ftdn_native_get_status(void)
 
 {
   return DAT_180da4d5c;
@@ -11586,9 +11888,11 @@ undefined4 FUN_180750a20(void)
 
 
 
-/* FUN_180750a30 @ 0x180750a30 */
+// Function: ftdn_native_array_ctor
+// Purpose: Construct ftdn native array
+// Description: Uses strcpy_s with rglString_base, constructs ftdnNative_array
 
-undefined8 * FUN_180750a30(undefined8 param_1,undefined8 *param_2)
+undefined8 * ftdn_native_array_ctor(undefined8 param_1,undefined8 *param_2)
 
 {
   *param_2 = rglString_base::vftable;
@@ -11605,9 +11909,11 @@ undefined8 * FUN_180750a30(undefined8 param_1,undefined8 *param_2)
 
 
 
-/* FUN_180750ab0 @ 0x180750ab0 */
+// Function: crash_write_dump_block
+// Purpose: Write crash dump block
+// Description: Uses memcpy/memset, calls crash_write_memory_dump_core
 
-void FUN_180750ab0(longlong param_1,void *param_2,int param_3)
+void crash_write_dump_block(longlong param_1,void *param_2,int param_3)
 
 {
   undefined8 *puVar1;
@@ -11654,7 +11960,7 @@ void FUN_180750ab0(longlong param_1,void *param_2,int param_3)
         memset(pvVar2,0,uVar6);
       }
       if (*(longlong *)(param_1 + 0x10) != 0) {
-        FUN_18074b280();
+        mi_page_reset();
       }
       *(void **)(param_1 + 0x10) = _Dst;
       *(ulonglong *)(param_1 + 0x20) = (longlong)_Dst + uVar5;
@@ -11679,9 +11985,11 @@ void FUN_180750ab0(longlong param_1,void *param_2,int param_3)
 
 
 
-/* FUN_180750c10 @ 0x180750c10 */
+// Function: ftdn_native_array_init
+// Purpose: Initialize ftdn native array
+// Description: Initializes ftdnNative_array structure
 
-void FUN_180750c10(int *param_1)
+void ftdn_native_array_init(int *param_1)
 
 {
   if ((*param_1 != 0) && (DAT_180d9da28 != 0)) {
@@ -11824,7 +12132,7 @@ LAB_180750dd6:
     puVar12 = (undefined1 *)crash_write_memory_dump_core(DAT_180d9d9a8,(longlong)iVar6,0x13);
     *puVar12 = 0;
     local_268 = puVar12;
-    uVar5 = FUN_18074b310(puVar12);
+    uVar5 = mi_page_get_heap(puVar12);
     local_258 = CONCAT44(local_258._4_4_,uVar5);
     if (local_148 < 1) goto LAB_180750dd6;
     puVar18 = &DAT_180a6d643;
@@ -11841,7 +12149,7 @@ LAB_180750dd6:
   puVar13 = (undefined4 *)crash_write_memory_dump_core(DAT_180d9d9a8,0x10,0x13);
   *(undefined1 *)puVar13 = 0;
   local_2d0 = puVar13;
-  uVar5 = FUN_18074b310(puVar13);
+  uVar5 = mi_page_get_heap(puVar13);
   local_2c0 = CONCAT44(local_2c0._4_4_,uVar5);
   *puVar13 = DAT_180b25eb4;
   *(undefined1 *)(puVar13 + 1) = DAT_180b25eb8;
@@ -11870,7 +12178,7 @@ LAB_180750ed8:
     puVar15 = (undefined1 *)crash_write_memory_dump_core(DAT_180d9d9a8,(longlong)iVar6,0x13);
     *puVar15 = 0;
     local_2b0 = puVar15;
-    uVar7 = FUN_18074b310(puVar15);
+    uVar7 = mi_page_get_heap(puVar15);
     local_2a0 = CONCAT44(local_2a0._4_4_,uVar7);
     goto LAB_180750ed8;
   }
@@ -11894,7 +12202,7 @@ LAB_180750ed8:
       puVar15 = (undefined1 *)crash_handle_exception(DAT_180d9d9a8,puVar15,uVar7,0x10);
     }
     local_2b0 = puVar15;
-    uVar5 = FUN_18074b310(puVar15);
+    uVar5 = mi_page_get_heap(puVar15);
     local_2a0 = CONCAT44(local_2a0._4_4_,uVar5);
   }
 LAB_180750f6a:
@@ -11918,13 +12226,13 @@ LAB_180750f6a:
   puVar16 = (undefined2 *)crash_write_memory_dump_core(DAT_180d9d9a8,0x10,0x13);
   *(undefined1 *)puVar16 = 0;
   local_2f0 = (char *)puVar16;
-  uVar5 = FUN_18074b310(puVar16);
+  uVar5 = mi_page_get_heap(puVar16);
   *puVar16 = DAT_180ae0560;
   local_2e8 = 1;
   local_2e0._0_4_ = uVar5;
   FUN_180723070(&local_2b8,&local_210,&local_2f8);
   local_2f8 = rglVarString::vftable;
-  FUN_18074b280(puVar16);
+  mi_page_reset(puVar16);
   local_2f0 = (char *)0x0;
   uVar8 = 0;
   local_2e0 = (ulonglong)local_2e0._4_4_ << 0x20;
@@ -11932,26 +12240,26 @@ LAB_180750f6a:
   local_298 = 0;
   local_2b8 = rglVarString::vftable;
   if (puVar15 != (undefined1 *)0x0) {
-    FUN_18074b280(puVar15);
+    mi_page_reset(puVar15);
   }
   local_2b0 = (undefined1 *)0x0;
   local_2a0 = local_2a0 & 0xffffffff00000000;
   local_2b8 = rglString_base::vftable;
   local_180 = rglVarString::vftable;
   if (ppuStack_178 != (undefined **)0x0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   ppuStack_178 = (undefined **)0x0;
   local_168[0] = 0;
   local_180 = rglString_base::vftable;
   local_2d8 = rglVarString::vftable;
-  FUN_18074b280(puVar13);
+  mi_page_reset(puVar13);
   local_2d0 = (undefined4 *)0x0;
   local_2c0 = local_2c0 & 0xffffffff00000000;
   local_2d8 = rglString_base::vftable;
   local_270 = rglVarString::vftable;
   if (puVar12 != (undefined1 *)0x0) {
-    FUN_18074b280(puVar12);
+    mi_page_reset(puVar12);
   }
   local_268 = (undefined1 *)0x0;
   local_258 = local_258 & 0xffffffff00000000;
@@ -11975,7 +12283,7 @@ LAB_18075115e:
     puVar12 = (undefined1 *)crash_write_memory_dump_core(DAT_180d9d9a8,(longlong)iVar6,0x13);
     *puVar12 = 0;
     local_288 = puVar12;
-    uVar5 = FUN_18074b310(puVar12);
+    uVar5 = mi_page_get_heap(puVar12);
     local_278 = CONCAT44(local_278._4_4_,uVar5);
     if (local_148 < 1) goto LAB_18075115e;
     puVar15 = &DAT_180a6d643;
@@ -11992,20 +12300,20 @@ LAB_18075115e:
   pcVar17 = (char *)crash_write_memory_dump_core(DAT_180d9d9a8,0x10,0x13);
   *pcVar17 = '\0';
   local_2f0 = pcVar17;
-  uVar5 = FUN_18074b310(pcVar17);
+  uVar5 = mi_page_get_heap(pcVar17);
   *(undefined8 *)pcVar17 = s_Modules__180ae96c8._0_8_;
   pcVar17[8] = s_Modules__180ae96c8[8];
   local_2e8 = 8;
   local_2e0._0_4_ = uVar5;
   FUN_180723070(&local_290,&local_1c8,&local_2f8);
   local_2f8 = rglVarString::vftable;
-  FUN_18074b280(pcVar17);
+  mi_page_reset(pcVar17);
   local_2f0 = (undefined1 *)0x0;
   local_2e0 = (ulonglong)local_2e0._4_4_ << 0x20;
   local_2f8 = rglString_base::vftable;
   local_290 = rglVarString::vftable;
   if (puVar12 != (undefined1 *)0x0) {
-    FUN_18074b280(puVar12);
+    mi_page_reset(puVar12);
   }
   uVar11 = local_200;
   local_288 = (undefined1 *)0x0;
@@ -12024,7 +12332,7 @@ LAB_18075115e:
     puVar12 = (undefined1 *)crash_write_memory_dump_core(DAT_180d9d9a8,(longlong)iVar6,0x13);
     *puVar12 = 0;
     local_268 = puVar12;
-    uVar8 = FUN_18074b310(puVar12);
+    uVar8 = mi_page_get_heap(puVar12);
     local_258 = CONCAT44(local_258._4_4_,uVar8);
     memcpy(puVar12,local_208,(longlong)(int)(local_200 + 1));
     local_260 = uVar11;
@@ -12046,7 +12354,7 @@ LAB_18075115e:
       puVar12 = (undefined1 *)crash_handle_exception(DAT_180d9d9a8,puVar12,uVar9,0x10);
     }
     local_268 = puVar12;
-    uVar5 = FUN_18074b310(puVar12);
+    uVar5 = mi_page_get_heap(puVar12);
     local_258 = CONCAT44(local_258._4_4_,uVar5);
   }
 LAB_180751306:
@@ -12076,7 +12384,7 @@ LAB_180751306:
     puVar18 = (undefined1 *)crash_write_memory_dump_core(DAT_180d9d9a8,(longlong)iVar6,0x13);
     *puVar18 = 0;
     local_288 = puVar18;
-    uVar7 = FUN_18074b310(puVar18);
+    uVar7 = mi_page_get_heap(puVar18);
     local_278 = CONCAT44(local_278._4_4_,uVar7);
     memcpy(puVar18,local_208,(longlong)(int)(local_200 + 1));
     local_280 = uVar8;
@@ -12098,7 +12406,7 @@ LAB_180751306:
       puVar18 = (undefined1 *)crash_handle_exception(DAT_180d9d9a8,puVar18,uVar9,0x10);
     }
     local_288 = puVar18;
-    uVar5 = FUN_18074b310(puVar18);
+    uVar5 = mi_page_get_heap(puVar18);
     local_278 = CONCAT44(local_278._4_4_,uVar5);
   }
 LAB_18075141c:
@@ -12128,7 +12436,7 @@ LAB_18075141c:
     puVar15 = (undefined1 *)crash_write_memory_dump_core(DAT_180d9d9a8,(longlong)iVar6,0x13);
     *puVar15 = 0;
     local_228 = puVar15;
-    uVar8 = FUN_18074b310(puVar15);
+    uVar8 = mi_page_get_heap(puVar15);
     local_218 = CONCAT44(local_218._4_4_,uVar8);
     memcpy(puVar15,local_208,(longlong)(int)(local_200 + 1));
     local_220 = uVar7;
@@ -12150,7 +12458,7 @@ LAB_18075141c:
       puVar15 = (undefined1 *)crash_handle_exception(DAT_180d9d9a8,puVar15,uVar9,0x10);
     }
     local_228 = puVar15;
-    uVar5 = FUN_18074b310(puVar15);
+    uVar5 = mi_page_get_heap(puVar15);
     local_218 = CONCAT44(local_218._4_4_,uVar5);
   }
 LAB_180751542:
@@ -12179,7 +12487,7 @@ LAB_180751542:
     }
     local_2b0 = (undefined1 *)crash_write_memory_dump_core(DAT_180d9d9a8,(longlong)iVar10,0x13);
     *local_2b0 = 0;
-    uVar8 = FUN_18074b310(local_2b0);
+    uVar8 = mi_page_get_heap(local_2b0);
     local_2a0 = CONCAT44(local_2a0._4_4_,uVar8);
     memcpy(local_2b0,puVar12,(longlong)iVar6);
     local_2a8 = uVar30;
@@ -12196,14 +12504,14 @@ LAB_180751542:
       puVar19 = (undefined1 *)crash_write_memory_dump_core(DAT_180d9d9a8,(longlong)(int)uVar30,0x13);
       *puVar19 = 0;
       local_2b0 = puVar19;
-      uVar8 = FUN_18074b310(puVar19);
+      uVar8 = mi_page_get_heap(puVar19);
       local_2a0 = CONCAT44(local_2a0._4_4_,uVar8);
     }
     else if (uVar8 < uVar30) {
       local_318 = (undefined1 **)CONCAT71(local_318._1_7_,0x13);
       puVar19 = (undefined1 *)crash_handle_exception(DAT_180d9d9a8,local_2b0,uVar30,0x10);
       local_2b0 = puVar19;
-      uVar8 = FUN_18074b310(puVar19);
+      uVar8 = mi_page_get_heap(puVar19);
       local_2a0 = CONCAT44(local_2a0._4_4_,uVar8);
     }
   }
@@ -12224,7 +12532,7 @@ LAB_180751542:
       puVar19 = (undefined1 *)crash_handle_exception(DAT_180d9d9a8,puVar19,uVar30,0x10);
     }
     local_2b0 = puVar19;
-    uVar5 = FUN_18074b310(puVar19);
+    uVar5 = mi_page_get_heap(puVar19);
     local_2a0 = CONCAT44(local_2a0._4_4_,uVar5);
   }
 LAB_180751700:
@@ -12245,7 +12553,7 @@ LAB_180751700:
   *(HMODULE *)(local_1f0 + 0x10) = pHVar20;
   local_180 = rglVarString::vftable;
   if (ppuStack_178 != (undefined **)0x0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   uVar8 = 0;
   puVar22 = (undefined1 *)0x0;
@@ -12260,7 +12568,7 @@ LAB_180751700:
     lpProcName = (LPCSTR)crash_write_memory_dump_core(DAT_180d9d9a8,0x13,0x13);
     *lpProcName = '\0';
     local_2f0 = lpProcName;
-    uVar5 = FUN_18074b310(lpProcName);
+    uVar5 = mi_page_get_heap(lpProcName);
     uVar3 = s_coreclr_initialize_180b25e30._8_8_;
     *(undefined8 *)lpProcName = s_coreclr_initialize_180b25e30._0_8_;
     *(undefined8 *)(lpProcName + 8) = uVar3;
@@ -12271,7 +12579,7 @@ LAB_180751700:
     pFVar21 = GetProcAddress(*(HMODULE *)(lVar14 + 0x10),lpProcName);
     local_2f8 = rglVarString::vftable;
     local_1d0 = pFVar21;
-    FUN_18074b280(lpProcName);
+    mi_page_reset(lpProcName);
     local_2f0 = (undefined1 *)0x0;
     local_2e0 = (ulonglong)local_2e0._4_4_ << 0x20;
     local_2f8 = rglString_base::vftable;
@@ -12292,7 +12600,7 @@ LAB_180751700:
       puVar13 = (undefined4 *)crash_write_memory_dump_core(DAT_180d9d9a8,0x10,0x13);
       *(undefined1 *)puVar13 = 0;
       local_2d0 = puVar13;
-      uVar5 = FUN_18074b310(puVar13);
+      uVar5 = mi_page_get_heap(puVar13);
       local_2c0 = CONCAT44(local_2c0._4_4_,uVar5);
       *puVar13 = DAT_180b25e44;
       *(undefined1 *)(puVar13 + 1) = DAT_180b25e48;
@@ -12300,7 +12608,7 @@ LAB_180751700:
       FUN_1807284c0(&local_270,&local_180,&local_2d8);
       local_2d8 = rglVarString::vftable;
       if (local_2d0 != (undefined4 *)0x0) {
-        FUN_18074b280();
+        mi_page_reset();
       }
       local_2d0 = (undefined4 *)0x0;
       local_2c0 = local_2c0 & 0xffffffff00000000;
@@ -12312,7 +12620,7 @@ LAB_180751700:
       puVar13 = (undefined4 *)crash_write_memory_dump_core(DAT_180d9d9a8,0x10,0x13);
       *(undefined1 *)puVar13 = 0;
       local_2f0 = (char *)puVar13;
-      uVar5 = FUN_18074b310(puVar13);
+      uVar5 = mi_page_get_heap(puVar13);
       local_2e0 = CONCAT44(local_2e0._4_4_,uVar5);
       *puVar13 = DAT_180b25e44;
       *(undefined1 *)(puVar13 + 1) = DAT_180b25e48;
@@ -12320,7 +12628,7 @@ LAB_180751700:
       FUN_1807284c0(&local_290,&local_180,&local_2f8);
       local_2f8 = rglVarString::vftable;
       if (local_2f0 != (char *)0x0) {
-        FUN_18074b280();
+        mi_page_reset();
       }
       local_2f0 = (char *)0x0;
       local_2e0 = local_2e0 & 0xffffffff00000000;
@@ -12332,7 +12640,7 @@ LAB_180751700:
       puVar13 = (undefined4 *)crash_write_memory_dump_core(DAT_180d9d9a8,0x10,0x13);
       *(undefined1 *)puVar13 = 0;
       local_2d0 = puVar13;
-      uVar5 = FUN_18074b310(puVar13);
+      uVar5 = mi_page_get_heap(puVar13);
       local_2c0 = CONCAT44(local_2c0._4_4_,uVar5);
       *puVar13 = DAT_180b25e44;
       *(undefined1 *)(puVar13 + 1) = DAT_180b25e48;
@@ -12340,7 +12648,7 @@ LAB_180751700:
       FUN_1807284c0(&local_230,&local_180,&local_2d8);
       local_2d8 = rglVarString::vftable;
       if (local_2d0 != (undefined4 *)0x0) {
-        FUN_18074b280();
+        mi_page_reset();
       }
       local_2d0 = (undefined4 *)0x0;
       local_2c0 = local_2c0 & 0xffffffff00000000;
@@ -12352,7 +12660,7 @@ LAB_180751700:
       puVar13 = (undefined4 *)crash_write_memory_dump_core(DAT_180d9d9a8,0x10,0x13);
       *(undefined1 *)puVar13 = 0;
       local_2f0 = (char *)puVar13;
-      uVar5 = FUN_18074b310(puVar13);
+      uVar5 = mi_page_get_heap(puVar13);
       local_2e0 = CONCAT44(local_2e0._4_4_,uVar5);
       *puVar13 = DAT_180b25e44;
       *(undefined1 *)(puVar13 + 1) = DAT_180b25e48;
@@ -12360,7 +12668,7 @@ LAB_180751700:
       FUN_1807284c0(&local_210,&local_180,&local_2f8);
       local_2f8 = rglVarString::vftable;
       if (local_2f0 != (char *)0x0) {
-        FUN_18074b280();
+        mi_page_reset();
       }
       local_2f0 = (undefined1 *)0x0;
       local_2e0 = local_2e0 & 0xffffffff00000000;
@@ -12372,7 +12680,7 @@ LAB_180751700:
       puVar13 = (undefined4 *)crash_write_memory_dump_core(DAT_180d9d9a8,0x10,0x13);
       *(undefined1 *)puVar13 = 0;
       local_2d0 = puVar13;
-      uVar5 = FUN_18074b310(puVar13);
+      uVar5 = mi_page_get_heap(puVar13);
       local_2c0 = CONCAT44(local_2c0._4_4_,uVar5);
       *puVar13 = DAT_180b25e44;
       *(undefined1 *)(puVar13 + 1) = DAT_180b25e48;
@@ -12380,7 +12688,7 @@ LAB_180751700:
       FUN_1807287f0(&local_1c8,&local_180,&local_2d8);
       local_2d8 = rglVarString::vftable;
       if (local_2d0 != (undefined4 *)0x0) {
-        FUN_18074b280();
+        mi_page_reset();
       }
       local_2d0 = (undefined4 *)0x0;
       local_2c0 = local_2c0 & 0xffffffff00000000;
@@ -12425,14 +12733,14 @@ LAB_180751700:
                                         CONCAT71((uint7)(uint3)((uint)local_2e8 >> 8),0x13));
                 *puVar22 = 0;
                 local_248 = puVar22;
-                uVar11 = FUN_18074b310(puVar22);
+                uVar11 = mi_page_get_heap(puVar22);
               }
               else {
                 if (uVar30 <= uVar11) goto LAB_180751ce4;
                 local_318 = (undefined1 **)CONCAT71(local_318._1_7_,0x13);
                 puVar22 = (undefined1 *)crash_handle_exception(DAT_180d9d9a8,puVar22,uVar30,0x10);
                 local_248 = puVar22;
-                uVar11 = FUN_18074b310(puVar22);
+                uVar11 = mi_page_get_heap(puVar22);
               }
               local_238 = CONCAT44(local_238._4_4_,uVar11);
             }
@@ -12457,7 +12765,7 @@ LAB_180751ce4:
               puVar22 = (undefined1 *)crash_handle_exception(DAT_180d9d9a8,puVar22,uVar30,0x10);
             }
             local_248 = puVar22;
-            uVar11 = FUN_18074b310(puVar22);
+            uVar11 = mi_page_get_heap(puVar22);
             local_238 = CONCAT44(local_238._4_4_,uVar11);
           }
 LAB_180751d70:
@@ -12465,7 +12773,7 @@ LAB_180751d70:
           local_2f8 = rglVarString::vftable;
           local_240 = uVar8;
           if (local_2f0 != (undefined1 *)0x0) {
-            FUN_18074b280();
+            mi_page_reset();
           }
           local_2f0 = (undefined1 *)0x0;
           local_2e0 = local_2e0 & 0xffffffff00000000;
@@ -12495,11 +12803,11 @@ LAB_180751d70:
         (**(code **)*ppuVar28)(ppuVar28,0);
       }
       if (ppuVar25 != (undefined **)0x0) {
-        FUN_18074b280(ppuVar25);
+        mi_page_reset(ppuVar25);
       }
       local_250 = rglVarString::vftable;
       if (puVar22 != (undefined1 *)0x0) {
-        FUN_18074b280(puVar22);
+        mi_page_reset(puVar22);
       }
       local_248 = (undefined1 *)0x0;
       local_238 = local_238 & 0xffffffff00000000;
@@ -12515,42 +12823,42 @@ LAB_180751d70:
 LAB_180751ea4:
   local_2b8 = rglVarString::vftable;
   if (puVar19 != (undefined1 *)0x0) {
-    FUN_18074b280(puVar19);
+    mi_page_reset(puVar19);
   }
   local_2b0 = (undefined1 *)0x0;
   local_2a0 = local_2a0 & 0xffffffff00000000;
   local_2b8 = rglString_base::vftable;
   local_230 = rglVarString::vftable;
   if (puVar15 != (undefined1 *)0x0) {
-    FUN_18074b280(puVar15);
+    mi_page_reset(puVar15);
   }
   local_228 = (undefined1 *)0x0;
   local_218 = local_218 & 0xffffffff00000000;
   local_230 = rglString_base::vftable;
   local_290 = rglVarString::vftable;
   if (puVar18 != (undefined1 *)0x0) {
-    FUN_18074b280(puVar18);
+    mi_page_reset(puVar18);
   }
   local_288 = (undefined1 *)0x0;
   local_278 = local_278 & 0xffffffff00000000;
   local_290 = rglString_base::vftable;
   local_270 = rglVarString::vftable;
   if (puVar12 != (undefined1 *)0x0) {
-    FUN_18074b280(puVar12);
+    mi_page_reset(puVar12);
   }
   local_268 = (undefined1 *)0x0;
   local_258 = local_258 & 0xffffffff00000000;
   local_270 = rglString_base::vftable;
   local_1c8 = rglVarString::vftable;
   if (local_1c0 != 0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   local_1c0 = 0;
   local_1b0 = 0;
   local_1c8 = rglString_base::vftable;
   local_210 = rglVarString::vftable;
   if (local_208 != (undefined1 *)0x0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   local_208 = (undefined1 *)0x0;
   local_1f8 = 0;
@@ -12558,7 +12866,7 @@ LAB_180751ea4:
   local_158 = rglString_base::vftable;
   local_1a8 = rglVarString::vftable;
   if (local_1a0 != 0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   return bVar31;
 }
@@ -12566,13 +12874,15 @@ LAB_180751ea4:
 
 
 
-/* FUN_180751fd0 @ 0x180751fd0 */
+// Function: ftdn_native_array_clone
+// Purpose: Clone ftdn native array
+// Description: Creates a copy using Null_managed_interface vftable
 
-undefined8 * FUN_180751fd0(undefined8 *param_1,ulonglong param_2)
+undefined8 * ftdn_native_array_clone(undefined8 *param_1,ulonglong param_2)
 
 {
   *param_1 = Null_managed_interface::vftable;
-  FUN_18074e3e0();
+  ftdn_interface_dtor();
   if ((param_2 & 1) != 0) {
     free(param_1);
   }
@@ -12582,9 +12892,11 @@ undefined8 * FUN_180751fd0(undefined8 *param_1,ulonglong param_2)
 
 
 
-/* FUN_180752020 @ 0x180752020 */
+// Function: ftdn_native_array_get
+// Purpose: Get ftdn native array element
+// Description: Returns an element from ftdnNative_array
 
-undefined4 * FUN_180752020(undefined8 param_1,undefined4 *param_2)
+undefined4 * ftdn_native_array_get(undefined8 param_1,undefined4 *param_2)
 
 {
   *param_2 = 0;
@@ -12753,7 +13065,7 @@ LAB_180752325:
 LAB_180752327:
   local_30 = rglVarString::vftable;
   if (local_28 != (char *)0x0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   return iVar1;
   while (lVar3 = lVar2, lVar2 != 8) {
@@ -13076,14 +13388,14 @@ LAB_180752403:
 LAB_180752405:
   local_50 = rglVarString::vftable;
   if (local_48 != (char *)0x0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   local_48 = (char *)0x0;
   local_38 = 0;
   local_50 = rglString_base::vftable;
   local_30 = rglVarString::vftable;
   if (local_28 != (char *)0x0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   return uVar6;
 }
@@ -13091,9 +13403,11 @@ LAB_180752405:
 
 
 
-/* FUN_180752bd0 @ 0x180752bd0 */
+// Function: ftdn_native_array_dtor
+// Purpose: Destroy ftdn native array
+// Description: Destructor for ftdnNative_array
 
-void FUN_180752bd0(longlong *param_1)
+void ftdn_native_array_dtor(longlong *param_1)
 
 {
   if ((int)param_1[1] == 1) {
@@ -13108,9 +13422,11 @@ void FUN_180752bd0(longlong *param_1)
 
 
 
-/* FUN_180752c10 @ 0x180752c10 */
+// Function: ftdn_native_array_check
+// Purpose: Check ftdn native array bounds
+// Description: Calls vector_subscript_out_of_range for bounds checking
 
-void FUN_180752c10(int param_1,undefined8 *param_2)
+void ftdn_native_array_check(int param_1,undefined8 *param_2)
 
 {
   undefined8 *puVar1;
@@ -13188,10 +13504,12 @@ void FUN_180752c10(int param_1,undefined8 *param_2)
 
 
 
-/* FUN_180752d00 @ 0x180752d00 */
+// Function: ftdn_native_array_vftable
+// Purpose: Get ftdn native array vftable
+// Description: Returns the ftdnNative_array vftable
 
 undefined8
-FUN_180752d00(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+ftdn_native_array_vftable(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 local_res8;
@@ -13210,7 +13528,7 @@ FUN_180752d00(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined
   FUN_1801b9450(local_30,(longlong)&local_res8 + 3);
   local_res8 = local_30;
   if (local_30[0] != 0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   return 0x10;
 }
@@ -13218,9 +13536,11 @@ FUN_180752d00(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined
 
 
 
-/* FUN_180752dd0 @ 0x180752dd0 */
+// Function: ftdn_object_array_dtor
+// Purpose: Destroy ftdn object array
+// Description: Destructor using ftdnNative_array, ftlObject, rglReference_counted_object vftables, calls crash_write_dump
 
-undefined4 * FUN_180752dd0(undefined4 *param_1)
+undefined4 * ftdn_object_array_dtor(undefined4 *param_1)
 
 {
   undefined4 uVar1;
@@ -13259,28 +13579,11 @@ undefined4 * FUN_180752dd0(undefined4 *param_1)
 
 
 
-/* FUN_180752ec0 @ 0x180752ec0 */
+// Function: ftdn_object_array_set
+// Purpose: Set ftdn object array element
+// Description: Sets an element in the object array
 
-void FUN_180752ec0(longlong param_1,undefined4 param_2)
-
-{
-  undefined4 local_res10;
-  
-  param_1 = param_1 + 0x10;
-  local_res10 = param_2;
-  FUN_1801b9450(param_1,&local_res10);
-  FUN_1801b9450(param_1,(longlong)&local_res10 + 1);
-  FUN_1801b9450(param_1,(longlong)&local_res10 + 2);
-  FUN_1801b9450(param_1,(longlong)&local_res10 + 3);
-  return;
-}
-
-
-
-
-/* FUN_180752f10 @ 0x180752f10 */
-
-void FUN_180752f10(longlong param_1,undefined4 param_2)
+void ftdn_object_array_set(longlong param_1,undefined4 param_2)
 
 {
   undefined4 local_res10;
@@ -13297,9 +13600,32 @@ void FUN_180752f10(longlong param_1,undefined4 param_2)
 
 
 
-/* FUN_180752f80 @ 0x180752f80 */
+// Function: ftdn_object_array_push
+// Purpose: Push to ftdn object array
+// Description: Appends an element to the object array
 
-undefined4 * FUN_180752f80(undefined4 *param_1)
+void ftdn_object_array_push(longlong param_1,undefined4 param_2)
+
+{
+  undefined4 local_res10;
+  
+  param_1 = param_1 + 0x10;
+  local_res10 = param_2;
+  FUN_1801b9450(param_1,&local_res10);
+  FUN_1801b9450(param_1,(longlong)&local_res10 + 1);
+  FUN_1801b9450(param_1,(longlong)&local_res10 + 2);
+  FUN_1801b9450(param_1,(longlong)&local_res10 + 3);
+  return;
+}
+
+
+
+
+// Function: ftdn_object_array_clone
+// Purpose: Clone ftdn object array
+// Description: Clones using ftdnNative_object_array and ftlObject vftables, calls crash_write_dump
+
+undefined4 * ftdn_object_array_clone(undefined4 *param_1)
 
 {
   undefined4 uVar1;
@@ -13338,12 +13664,14 @@ undefined4 * FUN_180752f80(undefined4 *param_1)
 
 
 
-/* FUN_180753060 @ 0x180753060 */
+// Function: ftdn_object_array_release
+// Purpose: Release ftdn object array
+// Description: Calls vector_release_pointers to release array contents
 
-undefined8 * FUN_180753060(undefined8 *param_1,ulonglong param_2)
+undefined8 * ftdn_object_array_release(undefined8 *param_1,ulonglong param_2)
 
 {
-  FUN_18005bbb0();
+  vector_release_pointers();
   *param_1 = rglReference_counted_object::vftable;
   *param_1 = ftlObject::vftable;
   if ((param_2 & 1) != 0) {
@@ -13355,9 +13683,11 @@ undefined8 * FUN_180753060(undefined8 *param_1,ulonglong param_2)
 
 
 
-/* FUN_1807530f0 @ 0x1807530f0 */
+// Function: ftdn_object_array_at
+// Purpose: Get ftdn object array element
+// Description: Returns element at index from the object array
 
-longlong * FUN_1807530f0(longlong *param_1,longlong param_2,int param_3)
+longlong * ftdn_object_array_at(longlong *param_1,longlong param_2,int param_3)
 
 {
   longlong *plVar1;
@@ -13380,9 +13710,11 @@ longlong * FUN_1807530f0(longlong *param_1,longlong param_2,int param_3)
 
 
 
-/* FUN_180753150 @ 0x180753150 */
+// Function: ftdn_object_array_clear
+// Purpose: Clear ftdn object array
+// Description: Clears all elements from the object array
 
-void FUN_180753150(longlong param_1)
+void ftdn_object_array_clear(longlong param_1)
 
 {
   longlong *plVar1;
@@ -13407,9 +13739,11 @@ void FUN_180753150(longlong param_1)
 
 
 
-/* FUN_1807531c0 @ 0x1807531c0 */
+// Function: ftdn_string_dtor
+// Purpose: Destroy ftdn string
+// Description: Destructor using ftdnNative_string, ftlObject, rglReference_counted_object vftables, calls crash_write_dump
 
-undefined4 * FUN_1807531c0(undefined4 *param_1)
+undefined4 * ftdn_string_dtor(undefined4 *param_1)
 
 {
   undefined4 uVar1;
@@ -13451,14 +13785,16 @@ undefined4 * FUN_1807531c0(undefined4 *param_1)
 
 
 
-/* FUN_1807532b0 @ 0x1807532b0 */
+// Function: ftdn_string_clone
+// Purpose: Clone ftdn string
+// Description: Clones using ftlObject, rglReference_counted_object, rglString_base vftables
 
-undefined8 * FUN_1807532b0(undefined8 *param_1,ulonglong param_2)
+undefined8 * ftdn_string_clone(undefined8 *param_1,ulonglong param_2)
 
 {
   param_1[2] = rglVarString::vftable;
   if (param_1[3] != 0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   param_1[3] = 0;
   *(undefined4 *)(param_1 + 5) = 0;
@@ -13474,9 +13810,11 @@ undefined8 * FUN_1807532b0(undefined8 *param_1,ulonglong param_2)
 
 
 
-/* FUN_180753350 @ 0x180753350 */
+// Function: ftdn_string_assign
+// Purpose: Assign ftdn string
+// Description: Assigns a string using rglVarString vftable
 
-undefined4 FUN_180753350(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+undefined4 ftdn_string_assign(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined4 uVar1;
@@ -13487,7 +13825,7 @@ undefined4 FUN_180753350(longlong param_1,undefined8 param_2,undefined8 param_3,
   uVar1 = (**(code **)(*DAT_180d9da28 + 0x70))(DAT_180d9da28,&local_30);
   local_30 = rglVarString::vftable;
   if (local_28 != 0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   return uVar1;
 }
@@ -13495,9 +13833,11 @@ undefined4 FUN_180753350(longlong param_1,undefined8 param_2,undefined8 param_3,
 
 
 
-/* FUN_1807533c0 @ 0x1807533c0 */
+// Function: ftdn_string_copy
+// Purpose: Copy ftdn string
+// Description: Uses memcpy with rglVarString vftable to copy string data
 
-void FUN_1807533c0(longlong param_1)
+void ftdn_string_copy(longlong param_1)
 
 {
   ulonglong _Size;
@@ -13521,7 +13861,7 @@ void FUN_1807533c0(longlong param_1)
   *(undefined4 *)(param_1 + 0x2c) = local_14;
   local_30 = rglVarString::vftable;
   if (local_28 != (void *)0x0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   return;
 }
@@ -13529,9 +13869,11 @@ void FUN_1807533c0(longlong param_1)
 
 
 
-/* FUN_180753470 @ 0x180753470 */
+// Function: ftdn_string_write_dump
+// Purpose: Write ftdn string to dump
+// Description: Calls crash_write_dump to write string to crash dump
 
-void FUN_180753470(undefined8 param_1)
+void ftdn_string_write_dump(undefined8 param_1)
 
 {
   undefined8 uVar1;
@@ -13544,9 +13886,11 @@ void FUN_180753470(undefined8 param_1)
 
 
 
-/* FUN_1807534d0 @ 0x1807534d0 */
+// Function: ftdn_string_get_status
+// Purpose: Get ftdn string status
+// Description: Returns status code for ftdn string
 
-undefined4 FUN_1807534d0(void)
+undefined4 ftdn_string_get_status(void)
 
 {
   return DAT_180da5510;
@@ -13555,9 +13899,11 @@ undefined4 FUN_1807534d0(void)
 
 
 
-/* FUN_1807534e0 @ 0x1807534e0 */
+// Function: ftdn_string_from_array
+// Purpose: Create ftdn string from array
+// Description: Uses strcpy_s with rglString_base, constructs from ftdnNative_object_array
 
-undefined8 * FUN_1807534e0(undefined8 param_1,undefined8 *param_2)
+undefined8 * ftdn_string_from_array(undefined8 param_1,undefined8 *param_2)
 
 {
   *param_2 = rglString_base::vftable;
@@ -13574,9 +13920,11 @@ undefined8 * FUN_1807534e0(undefined8 param_1,undefined8 *param_2)
 
 
 
-/* FUN_180753560 @ 0x180753560 */
+// Function: ftdn_string_get_length
+// Purpose: Get ftdn string length
+// Description: Returns the length of an ftdn string
 
-undefined4 FUN_180753560(void)
+undefined4 ftdn_string_get_length(void)
 
 {
   return DAT_180da5514;
@@ -13585,9 +13933,11 @@ undefined4 FUN_180753560(void)
 
 
 
-/* FUN_180753570 @ 0x180753570 */
+// Function: ftdn_string_from_native
+// Purpose: Create ftdn string from native
+// Description: Uses strcpy_s with rglString_base, constructs from ftdnNative_string
 
-undefined8 * FUN_180753570(undefined8 param_1,undefined8 *param_2)
+undefined8 * ftdn_string_from_native(undefined8 param_1,undefined8 *param_2)
 
 {
   *param_2 = rglString_base::vftable;
@@ -13604,14 +13954,16 @@ undefined8 * FUN_180753570(undefined8 param_1,undefined8 *param_2)
 
 
 
-/* FUN_1807535f0 @ 0x1807535f0 */
+// Function: ftdn_string_format
+// Purpose: Format ftdn string
+// Description: Formats a string with multiple parameters
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1807535f0(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void ftdn_string_format(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-  FUN_180754af0(param_1,_DAT_180da5528,param_3,param_4,0xfffffffffffffffe);
+  ftdn_string_vector_set(param_1,_DAT_180da5528,param_3,param_4,0xfffffffffffffffe);
   return;
 }
 
@@ -13667,7 +14019,7 @@ void platform_detect(longlong *param_1)
   local_58 = 3;
   naval_dlc_init(&local_70);
   if (DAT_180d9fca0 != (longlong *)0x0) {
-    FUN_180754510(&local_70);
+    ftdn_string_vector_dump(&local_70);
   }
   uVar16 = lStack_68 - local_70 >> 3;
   if (uVar16 != 0) {
@@ -13699,7 +14051,7 @@ LAB_18075374c:
         _Dst = (byte *)crash_write_memory_dump_core(DAT_180d9d9a8,(longlong)iVar9,"dowsNoPlatform",0x10,uVar18);
         *_Dst = 0;
         local_88 = _Dst;
-        uVar4 = FUN_18074b310(_Dst);
+        uVar4 = mi_page_get_heap(_Dst);
         local_78 = CONCAT44(local_78._4_4_,uVar4);
         if (*(int *)(lVar2 + 0x10) == 0) goto LAB_18075374c;
         memcpy(_Dst,*(void **)(lVar2 + 8),(ulonglong)(*(int *)(lVar2 + 0x10) + 1));
@@ -13829,7 +14181,7 @@ LAB_180753a2f:
               }
             }
 LAB_180753a8c:
-            plVar7 = (longlong *)FUN_180754ba0();
+            plVar7 = (longlong *)ftdn_string_vector_at();
             if (local_res8 == '\0') goto LAB_180753b3b;
             if ((longlong **)plVar7 == &DAT_180da5518) {
 LAB_180753aef:
@@ -13930,7 +14282,7 @@ LAB_1807537f7:
 LAB_180753b3f:
       local_90 = rglVarString::vftable;
       if (_Dst != (byte *)0x0) {
-        FUN_18074b280(_Dst);
+        mi_page_reset(_Dst);
       }
       local_88 = (byte *)0x0;
       local_78 = local_78 & 0xffffffff00000000;
@@ -13940,7 +14292,7 @@ LAB_180753b3f:
     } while ((ulonglong)(longlong)iVar15 < uVar16);
   }
   if (local_70 != 0) {
-    FUN_18074b280(local_70);
+    mi_page_reset(local_70);
   }
   return;
 }
@@ -13948,11 +14300,13 @@ LAB_180753b3f:
 
 
 
-/* FUN_180753bb0 @ 0x180753bb0 */
+// Function: ftdn_string_destroy
+// Purpose: Destroy ftdn string
+// Description: Calls string_destroy, crash_handle_exception, crash_write_memory_dump_core
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180753bb0(undefined8 param_1)
+void ftdn_string_destroy(undefined8 param_1)
 
 {
   byte bVar1;
@@ -14004,7 +14358,7 @@ void FUN_180753bb0(undefined8 param_1)
       if (uVar8 <= local_88) goto LAB_180753c53;
       local_98 = (undefined1 *)crash_handle_exception(DAT_180d9d9a8,local_98,uVar8,0x10,0x13);
     }
-    local_88 = FUN_18074b310(local_98);
+    local_88 = mi_page_get_heap(local_98);
   }
 LAB_180753c53:
   pcVar7 = local_98 + local_90;
@@ -14049,9 +14403,9 @@ LAB_180753c53:
   local_68 = 0;
   *(undefined8 *)(lVar4 + 0x40) = local_60;
   local_res18 = local_res10;
-  puVar5 = (undefined8 *)FUN_180754ba0(extraout_XMM0_Qa,&local_res10,local_res10);
+  puVar5 = (undefined8 *)ftdn_string_vector_at(extraout_XMM0_Qa,&local_res10,local_res10);
   if ((char)local_res10 == '\0') {
-    FUN_180098800(extraout_XMM0_Qa_00,lVar4);
+    var_string_destroy(extraout_XMM0_Qa_00,lVar4);
   }
   else {
     if (puVar5 != &DAT_180da5518) {
@@ -14077,14 +14431,14 @@ LAB_180753dd7:
   local_res10 = &local_80;
   local_80 = rglVarString::vftable;
   if (local_78 != 0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   local_78 = 0;
   local_68 = local_68 & 0xffffffff00000000;
   local_80 = rglString_base::vftable;
   local_58 = rglVarString::vftable;
   if (local_50 != 0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   local_50 = 0;
   local_40 = 0;
@@ -14092,7 +14446,7 @@ LAB_180753dd7:
 LAB_180753e48:
   local_a0 = rglVarString::vftable;
   if (local_98 != (undefined1 *)0x0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   return;
 }
@@ -14191,7 +14545,7 @@ void naval_dlc_init(longlong *param_1)
       local_118 = 0x13;
       local_b0 = (undefined1 *)crash_handle_exception(DAT_180d9d9a8,local_b0,uVar21,0x10);
     }
-    local_a0 = FUN_18074b310(local_b0);
+    local_a0 = mi_page_get_heap(local_b0);
   }
 LAB_180753fac:
   *(undefined8 *)(local_b0 + local_a8) = s_Modules__180ae96c8._0_8_;
@@ -14240,7 +14594,7 @@ LAB_1807540ba:
         _Dst = (undefined1 *)crash_write_memory_dump_core(DAT_180d9d9a8,(longlong)iVar18,0x13);
         *_Dst = 0;
         local_d8 = _Dst;
-        uVar11 = FUN_18074b310(_Dst);
+        uVar11 = mi_page_get_heap(_Dst);
         local_c8 = CONCAT44(local_c8._4_4_,uVar11);
         if (*(uint *)ppuVar19 == 0) goto LAB_1807540ba;
         memcpy(_Dst,ppuVar19[-1],(ulonglong)(*(uint *)ppuVar19 + 1));
@@ -14270,7 +14624,7 @@ LAB_1807540ba:
         _Dst_00 = (undefined1 *)crash_write_memory_dump_core(DAT_180d9d9a8,(longlong)iVar18,0x13);
         *_Dst_00 = 0;
         local_100 = _Dst_00;
-        puVar12 = (undefined1 *)FUN_18074b310(_Dst_00);
+        puVar12 = (undefined1 *)mi_page_get_heap(_Dst_00);
         local_f0 = CONCAT44(local_f0._4_4_,(int)puVar12);
         memcpy(_Dst_00,_Dst,(ulonglong)((int)local_c0 + 1));
         local_f0 = CONCAT44(uVar22,(undefined4)local_f0);
@@ -14293,7 +14647,7 @@ LAB_1807540ba:
           _Dst_00 = (undefined1 *)crash_handle_exception(DAT_180d9d9a8,_Dst_00,uVar22,0x10);
         }
         local_100 = _Dst_00;
-        uVar11 = FUN_18074b310(_Dst_00);
+        uVar11 = mi_page_get_heap(_Dst_00);
         local_f0 = CONCAT44(local_f0._4_4_,uVar11);
       }
 LAB_1807541fd:
@@ -14308,14 +14662,14 @@ LAB_1807541fd:
 LAB_180754413:
         local_108 = rglVarString::vftable;
         if (local_100 != (undefined1 *)0x0) {
-          FUN_18074b280();
+          mi_page_reset();
         }
         local_100 = (undefined1 *)0x0;
         local_f0 = local_f0 & 0xffffffff00000000;
         local_108 = rglString_base::vftable;
         local_e0 = rglVarString::vftable;
         if (_Dst != (undefined1 *)0x0) {
-          FUN_18074b280(_Dst);
+          mi_page_reset(_Dst);
         }
       }
       else {
@@ -14352,7 +14706,7 @@ LAB_1807543a6:
           }
           *plVar16 = lVar13;
           if (*param_1 != 0) {
-            FUN_18074b280();
+            mi_page_reset();
           }
           *param_1 = (longlong)_Dst_01;
           param_1[1] = (longlong)(plVar16 + 1);
@@ -14383,14 +14737,14 @@ LAB_1807543a6:
         if (cVar10 != '\0') goto LAB_180754362;
         local_108 = rglVarString::vftable;
         if (local_100 != (undefined1 *)0x0) {
-          FUN_18074b280();
+          mi_page_reset();
         }
         local_100 = (undefined1 *)0x0;
         local_f0 = local_f0 & 0xffffffff00000000;
         local_108 = rglString_base::vftable;
         local_e0 = rglVarString::vftable;
         if (_Dst != (undefined1 *)0x0) {
-          FUN_18074b280(_Dst);
+          mi_page_reset(_Dst);
         }
       }
       local_c8 = local_c8 & 0xffffffff00000000;
@@ -14418,11 +14772,11 @@ LAB_1807543a6:
   local_60 = ppuVar4;
   ppuStack_58 = ppuVar5;
   if (bVar23) {
-    FUN_18074b280(ppuVar19);
+    mi_page_reset(ppuVar19);
   }
   local_b8 = rglVarString::vftable;
   if (local_b0 != (undefined1 *)0x0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   return;
 }
@@ -14430,9 +14784,11 @@ LAB_1807543a6:
 
 
 
-/* FUN_180754510 @ 0x180754510 */
+// Function: ftdn_string_vector_dump
+// Purpose: Dump ftdn string vector
+// Description: Uses memcpy, calls crash_handle_exception and crash_write_memory_dump_core
 
-void FUN_180754510(longlong *param_1)
+void ftdn_string_vector_dump(longlong *param_1)
 
 {
   char cVar1;
@@ -14507,7 +14863,7 @@ LAB_180754637:
         _Dst = (undefined1 *)crash_write_memory_dump_core(DAT_180d9d9a8,(longlong)iVar15);
         *_Dst = 0;
         local_78 = _Dst;
-        uVar2 = FUN_18074b310(_Dst);
+        uVar2 = mi_page_get_heap(_Dst);
         local_68 = CONCAT44(local_68._4_4_,uVar2);
         iVar15 = *(int *)(local_res18 + 0x10 + (longlong)puVar12);
         if (iVar15 == 0) goto LAB_180754637;
@@ -14538,7 +14894,7 @@ LAB_180754637:
         _Dst_00 = (undefined1 *)crash_write_memory_dump_core(DAT_180d9d9a8,(longlong)(int)uVar3,0x13);
         *_Dst_00 = 0;
         local_98 = _Dst_00;
-        uVar3 = FUN_18074b310(_Dst_00);
+        uVar3 = mi_page_get_heap(_Dst_00);
         local_88 = CONCAT44(local_88._4_4_,uVar3);
         memcpy(_Dst_00,_Dst,(ulonglong)uVar11);
         local_88 = CONCAT44(uVar13,(undefined4)local_88);
@@ -14560,7 +14916,7 @@ LAB_180754637:
           _Dst_00 = (undefined1 *)crash_handle_exception(DAT_180d9d9a8,_Dst_00,uVar14,0x10,0x13);
         }
         local_98 = _Dst_00;
-        uVar2 = FUN_18074b310(_Dst_00);
+        uVar2 = mi_page_get_heap(_Dst_00);
         local_88 = CONCAT44(local_88._4_4_,uVar2);
       }
 LAB_18075475b:
@@ -14601,7 +14957,7 @@ LAB_1807547ea:
           }
           *puVar8 = uVar4;
           if (*param_1 != 0) {
-            FUN_18074b280();
+            mi_page_reset();
           }
           *param_1 = (longlong)puVar6;
           param_1[1] = (longlong)(puVar8 + 1);
@@ -14610,14 +14966,14 @@ LAB_1807547ea:
       }
       local_a0 = rglVarString::vftable;
       if (local_98 != (undefined1 *)0x0) {
-        FUN_18074b280();
+        mi_page_reset();
       }
       local_98 = (undefined1 *)0x0;
       local_88 = local_88 & 0xffffffff00000000;
       local_a0 = rglString_base::vftable;
       local_80 = rglVarString::vftable;
       if (_Dst != (undefined1 *)0x0) {
-        FUN_18074b280(_Dst);
+        mi_page_reset(_Dst);
       }
       local_78 = (undefined1 *)0x0;
       local_68 = local_68 & 0xffffffff00000000;
@@ -14637,7 +14993,7 @@ LAB_1807547ea:
   }
   if (local_60 != (undefined8 *)0x0) {
     puStack_58 = puVar10;
-    FUN_18074b280();
+    mi_page_reset();
   }
   return;
 }
@@ -14645,10 +15001,12 @@ LAB_1807547ea:
 
 
 
-/* FUN_180754920 @ 0x180754920 */
+// Function: ftdn_string_vector_clear
+// Purpose: Clear ftdn string vector
+// Description: Clears a vector using rglVarString vftable
 
 undefined8
-FUN_180754920(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+ftdn_string_vector_clear(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   uint uVar1;
@@ -14671,7 +15029,7 @@ FUN_180754920(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined
       lVar3 = lVar3 + 1;
     } while (uVar1 < local_20);
   }
-  FUN_180754a00(uVar1,local_res10,&local_30);
+  ftdn_string_vector_push(uVar1,local_res10,&local_30);
   if (local_res10[0] == &DAT_180da5518) {
     uVar2 = 0;
   }
@@ -14680,7 +15038,7 @@ FUN_180754920(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined
   }
   local_30 = rglVarString::vftable;
   if (local_28 != 0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   return uVar2;
 }
@@ -14688,25 +15046,29 @@ FUN_180754920(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined
 
 
 
-/* FUN_1807549e0 @ 0x1807549e0 */
+// Function: ftdn_string_vector_init
+// Purpose: Initialize ftdn string vector
+// Description: Initializes a string vector with four parameters
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1807549e0(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void ftdn_string_vector_init(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-  FUN_180754af0(param_1,_DAT_180da5528,param_3,param_4,0xfffffffffffffffe);
+  ftdn_string_vector_set(param_1,_DAT_180da5528,param_3,param_4,0xfffffffffffffffe);
   return;
 }
 
 
 
 
-/* FUN_180754a00 @ 0x180754a00 */
+// Function: ftdn_string_vector_push
+// Purpose: Push to ftdn string vector
+// Description: Pushes a string onto the vector
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined8 * FUN_180754a00(undefined8 param_1,undefined8 *param_2,longlong param_3)
+undefined8 * ftdn_string_vector_push(undefined8 param_1,undefined8 *param_2,longlong param_3)
 
 {
   byte bVar1;
@@ -14783,9 +15145,11 @@ LAB_180754ac7:
 
 
 
-/* FUN_180754af0 @ 0x180754af0 */
+// Function: ftdn_string_vector_set
+// Purpose: Set ftdn string vector element
+// Description: Sets an element using rglString_base and rglVarString vftables
 
-void FUN_180754af0(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
+void ftdn_string_vector_set(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 *puVar1;
@@ -14794,16 +15158,16 @@ void FUN_180754af0(undefined8 param_1,undefined8 *param_2,undefined8 param_3,und
   if (param_2 != (undefined8 *)0x0) {
     uVar2 = 0xfffffffffffffffe;
     do {
-      FUN_180754af0(&DAT_180da5518,*param_2,param_3,param_4,uVar2);
+      ftdn_string_vector_set(&DAT_180da5518,*param_2,param_3,param_4,uVar2);
       puVar1 = (undefined8 *)param_2[1];
       param_2[4] = rglVarString::vftable;
       if (param_2[5] != 0) {
-        FUN_18074b280();
+        mi_page_reset();
       }
       param_2[5] = 0;
       *(undefined4 *)(param_2 + 7) = 0;
       param_2[4] = rglString_base::vftable;
-      FUN_18074b280(param_2);
+      mi_page_reset(param_2);
       param_2 = puVar1;
     } while (puVar1 != (undefined8 *)0x0);
   }
@@ -14813,11 +15177,13 @@ void FUN_180754af0(undefined8 param_1,undefined8 *param_2,undefined8 param_3,und
 
 
 
-/* FUN_180754ba0 @ 0x180754ba0 */
+// Function: ftdn_string_vector_at
+// Purpose: Get ftdn string vector element
+// Description: Returns element at index from string vector
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined8 * FUN_180754ba0(undefined8 param_1,undefined1 *param_2,longlong param_3)
+undefined8 * ftdn_string_vector_at(undefined8 param_1,undefined1 *param_2,longlong param_3)
 
 {
   byte bVar1;
@@ -14888,9 +15254,11 @@ LAB_180754ca4:
 
 
 
-/* FUN_180754cc0 @ 0x180754cc0 */
+// Function: module_ext_dtor
+// Purpose: Destroy module extension
+// Description: Destructor for ftmmModule_extension vftable
 
-void FUN_180754cc0(undefined8 *param_1)
+void module_ext_dtor(undefined8 *param_1)
 
 {
   *param_1 = ftmmModule_extension::vftable;
@@ -14907,7 +15275,7 @@ char * log_default_value_used(undefined8 param_1,undefined8 *param_2)
 {
   *param_2 = rglVarString::vftable;
   if (param_2[1] != 0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   param_2[1] = 0;
   *(undefined4 *)(param_2 + 3) = 0;
@@ -14918,9 +15286,11 @@ char * log_default_value_used(undefined8 param_1,undefined8 *param_2)
 
 
 
-/* FUN_180754d20 @ 0x180754d20 */
+// Function: module_ext_clone
+// Purpose: Clone module extension
+// Description: Creates a copy of ftmmModule_extension
 
-undefined8 * FUN_180754d20(undefined8 *param_1,ulonglong param_2)
+undefined8 * module_ext_clone(undefined8 *param_1,ulonglong param_2)
 
 {
   *param_1 = ftmmModule_extension::vftable;
@@ -14933,14 +15303,16 @@ undefined8 * FUN_180754d20(undefined8 *param_1,ulonglong param_2)
 
 
 
-/* FUN_180754d50 @ 0x180754d50 */
+// Function: module_ext_set_name
+// Purpose: Set module extension name
+// Description: Sets name using rglString_base and rglVarString vftables
 
-void FUN_180754d50(undefined8 param_1,undefined8 *param_2)
+void module_ext_set_name(undefined8 param_1,undefined8 *param_2)
 
 {
   *param_2 = rglVarString::vftable;
   if (param_2[1] != 0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   param_2[1] = 0;
   *(undefined4 *)(param_2 + 3) = 0;
@@ -15002,13 +15374,15 @@ void steam_get_ugc_interface(undefined8 *param_1)
 
 
 
-/* FUN_180754e30 @ 0x180754e30 */
+// Function: steam_ext_dtor
+// Purpose: Destroy Steam module extension
+// Description: Destructor for ftmmSteam_module_extension, calls array_delete_all_and_free
 
-undefined8 * FUN_180754e30(undefined8 *param_1,ulonglong param_2)
+undefined8 * steam_ext_dtor(undefined8 *param_1,ulonglong param_2)
 
 {
   *param_1 = ftmmSteam_module_extension::vftable;
-  FUN_180062070();
+  array_delete_all_and_free();
   *param_1 = ftmmModule_extension::vftable;
   if ((param_2 & 1) != 0) {
     free(param_1);
@@ -15019,12 +15393,14 @@ undefined8 * FUN_180754e30(undefined8 *param_1,ulonglong param_2)
 
 
 
-/* FUN_180754ea0 @ 0x180754ea0 */
+// Function: steam_ext_dump
+// Purpose: Dump Steam extension state
+// Description: Uses memcpy, calls crash_write_memory_dump_core and string_vector_push_back_b
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_180754ea0(longlong param_1)
+void steam_ext_dump(longlong param_1)
 
 {
   ulonglong uVar1;
@@ -15101,7 +15477,7 @@ void FUN_180754ea0(longlong param_1)
             _Dst = (undefined1 *)crash_write_memory_dump_core(DAT_180d9d9a8,(longlong)(int)uVar6,0x13);
             *_Dst = 0;
             local_8870 = _Dst;
-            uVar7 = FUN_18074b310(_Dst);
+            uVar7 = mi_page_get_heap(_Dst);
             local_8860 = CONCAT44(local_8860._4_4_,uVar7);
             memcpy(_Dst,local_838,(ulonglong)uVar10);
             local_8868 = iVar4;
@@ -15112,12 +15488,12 @@ void FUN_180754ea0(longlong param_1)
             FUN_180722e70(uVar1);
           }
           else {
-            FUN_18005df60(param_1 + 8,&local_8878);
+            var_string_vector_push_back_b(param_1 + 8,&local_8878);
             _Dst = local_8870;
           }
           local_8878 = rglVarString::vftable;
           if (_Dst != (undefined1 *)0x0) {
-            FUN_18074b280(_Dst);
+            mi_page_reset(_Dst);
           }
           local_8870 = (undefined1 *)0x0;
           local_8860 = local_8860 & 0xffffffff00000000;
@@ -15133,9 +15509,11 @@ void FUN_180754ea0(longlong param_1)
 
 
 
-/* FUN_180755100 @ 0x180755100 */
+// Function: steam_ext_dump2
+// Purpose: Dump Steam extension state variant
+// Description: Uses memcpy, calls crash_write_memory_dump_core and string_vector_push_back_b
 
-void FUN_180755100(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
+void steam_ext_dump2(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 *puVar1;
@@ -15189,7 +15567,7 @@ LAB_180755202:
         _Dst = (undefined1 *)crash_write_memory_dump_core(DAT_180d9d9a8,(longlong)iVar2,0x13,param_4,uVar10);
         *_Dst = 0;
         local_58 = _Dst;
-        uVar3 = FUN_18074b310(_Dst);
+        uVar3 = mi_page_get_heap(_Dst);
         local_48 = CONCAT44(local_48._4_4_,uVar3);
         iVar2 = *(int *)(lVar4 + 0x10 + uVar9);
         if (iVar2 == 0) goto LAB_180755202;
@@ -15227,12 +15605,12 @@ LAB_180755202:
         }
       }
       else {
-        FUN_18005df60(param_2,&local_60);
+        var_string_vector_push_back_b(param_2,&local_60);
         _Dst = local_58;
       }
       local_60 = rglVarString::vftable;
       if (_Dst != (undefined1 *)0x0) {
-        FUN_18074b280(_Dst);
+        mi_page_reset(_Dst);
       }
       uVar8 = (int)uVar7 + 1;
       uVar7 = (ulonglong)uVar8;
@@ -15247,11 +15625,13 @@ LAB_180755202:
 
 
 
-/* FUN_180755350 @ 0x180755350 */
+// Function: steam_ext_format
+// Purpose: Format Steam extension string
+// Description: Uses memcpy, calls crash_write_memory_dump_core
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-undefined8 FUN_180755350(undefined8 param_1,undefined8 *param_2)
+undefined8 steam_ext_format(undefined8 param_1,undefined8 *param_2)
 
 {
   bool bVar1;
@@ -15333,7 +15713,7 @@ LAB_18075550a:
           _Dst = (byte *)crash_write_memory_dump_core(DAT_180d9d9a8,(longlong)(int)uVar4,0x13);
           *_Dst = 0;
           local_100 = _Dst;
-          uVar5 = FUN_18074b310(_Dst);
+          uVar5 = mi_page_get_heap(_Dst);
           local_f0 = CONCAT44(local_f0._4_4_,uVar5);
           memcpy(_Dst,local_b8,(ulonglong)uVar12);
           pbVar7 = pbVar10;
@@ -15362,7 +15742,7 @@ LAB_18075550a:
         local_114 = 0;
         local_108 = rglVarString::vftable;
         if (_Dst != (byte *)0x0) {
-          FUN_18074b280(_Dst);
+          mi_page_reset(_Dst);
         }
         local_100 = (byte *)0x0;
         local_f0 = local_f0 & 0xffffffff00000000;
@@ -15380,7 +15760,7 @@ LAB_18075550a:
             local_e8 = rglString_base::vftable;
             *param_2 = rglVarString::vftable;
             if (param_2[1] != 0) {
-              FUN_18074b280();
+              mi_page_reset();
             }
             param_2[1] = 0;
             *(undefined4 *)(param_2 + 3) = 0;
@@ -15397,7 +15777,7 @@ LAB_18075550a:
   }
   *param_2 = rglVarString::vftable;
   if (param_2[1] != 0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   param_2[1] = 0;
   *(undefined4 *)(param_2 + 3) = 0;
@@ -15410,20 +15790,22 @@ LAB_1807555d3:
 
 
 
-/* FUN_180755640 @ 0x180755640 */
+// Function: epic_ext_dtor
+// Purpose: Destroy Epic module extension
+// Description: Destructor for ftmmEpic_module_extension, calls array_delete_all_and_free
 
-undefined8 * FUN_180755640(undefined8 *param_1,ulonglong param_2)
+undefined8 * epic_ext_dtor(undefined8 *param_1,ulonglong param_2)
 
 {
   *param_1 = ftmmEpic_module_extension::vftable;
   param_1[6] = rglVarString::vftable;
   if (param_1[7] != 0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   param_1[7] = 0;
   *(undefined4 *)(param_1 + 9) = 0;
   param_1[6] = rglString_base::vftable;
-  FUN_180062070();
+  array_delete_all_and_free();
   *param_1 = ftmmModule_extension::vftable;
   if ((param_2 & 1) != 0) {
     free(param_1);
@@ -15434,9 +15816,11 @@ undefined8 * FUN_180755640(undefined8 *param_1,ulonglong param_2)
 
 
 
-/* FUN_1807556f0 @ 0x1807556f0 */
+// Function: epic_ext_init
+// Purpose: Initialize Epic module extension
+// Description: Initializes Epic extension data
 
-void FUN_1807556f0(int *param_1)
+void epic_ext_init(int *param_1)
 
 {
   longlong lVar1;
@@ -15579,7 +15963,7 @@ void epic_games_launcher_init(longlong param_1,longlong param_2)
   pcVar10 = (char *)crash_write_memory_dump_core(DAT_180d9d9a8,0x14,0x13);
   *pcVar10 = '\0';
   local_1a0 = pcVar10;
-  uVar6 = FUN_18074b310(pcVar10);
+  uVar6 = mi_page_get_heap(pcVar10);
   uVar12 = s__PlatformInterface__180b26540._8_8_;
   local_190 = CONCAT44(local_190._4_4_,uVar6);
   *(undefined8 *)pcVar10 = s__PlatformInterface__180b26540._0_8_;
@@ -15606,7 +15990,7 @@ LAB_1807558ea:
   pcVar19 = (char *)crash_write_memory_dump_core(DAT_180d9d9a8,0x10,0x13);
   *pcVar19 = '\0';
   local_180 = pcVar19;
-  uVar6 = FUN_18074b310(pcVar19);
+  uVar6 = mi_page_get_heap(pcVar19);
   local_170 = CONCAT44(local_170._4_4_,uVar6);
   *(undefined8 *)pcVar19 = s__epicuserid__180b26558._0_8_;
   *(undefined4 *)(pcVar19 + 8) = s__epicuserid__180b26558._8_4_;
@@ -15642,7 +16026,7 @@ LAB_1807559ab:
     do {
       lVar21 = lVar21 + 1;
     } while (puVar17[lVar21] != '\0');
-    FUN_18006e4e0(&local_110);
+    basic_string_assign_grow(&local_110);
     piVar11 = _errno();
     ppppuVar16 = &local_110;
     if (0xf < uStack_f8) {
@@ -15741,7 +16125,7 @@ LAB_180755c05:
             local_160 = *(undefined8 *)(param_1 + 0x68);
             local_100 = &local_160;
             EOS_Ecom_QueryOwnershipBySandboxIds
-                      (*(undefined8 *)(param_1 + 0x60),&local_110,param_1,FUN_1807556f0);
+                      (*(undefined8 *)(param_1 + 0x60),&local_110,param_1,epic_ext_init);
           }
           iVar18 = iVar18 + 1;
           pcVar10 = local_1a0;
@@ -15752,25 +16136,25 @@ LAB_180755c05:
   }
   local_158 = rglVarString::vftable;
   if (local_150 != 0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   local_150 = 0;
   local_140 = 0;
   local_158 = rglString_base::vftable;
   local_188 = rglVarString::vftable;
-  FUN_18074b280(pcVar19);
+  mi_page_reset(pcVar19);
   local_180 = (char *)0x0;
   local_170 = local_170 & 0xffffffff00000000;
   local_188 = rglString_base::vftable;
   local_138 = rglVarString::vftable;
   if (local_130 != (undefined1 *)0x0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   local_130 = (undefined1 *)0x0;
   local_120 = 0;
   local_138 = rglString_base::vftable;
   local_1a8 = rglVarString::vftable;
-  FUN_18074b280(pcVar10);
+  mi_page_reset(pcVar10);
   return;
 }
 
@@ -15809,7 +16193,7 @@ ulonglong get_game_display_name(longlong param_1,undefined8 *param_2)
       iVar1 = *(int *)(param_1 + 0x54);
       *param_2 = rglVarString::vftable;
       if (param_2[1] != 0) {
-        FUN_18074b280();
+        mi_page_reset();
       }
       param_2[1] = 0;
       *(undefined4 *)(param_2 + 3) = 0;
@@ -15820,7 +16204,7 @@ ulonglong get_game_display_name(longlong param_1,undefined8 *param_2)
   ppuVar2 = rglVarString::vftable;
   *param_2 = rglVarString::vftable;
   if (param_2[1] != 0) {
-    ppuVar2 = (undefined **)FUN_18074b280();
+    ppuVar2 = (undefined **)mi_page_reset();
   }
   param_2[1] = 0;
   *(undefined4 *)(param_2 + 3) = 0;
@@ -15833,9 +16217,11 @@ LAB_180755e1a:
 
 
 
-/* FUN_180755e30 @ 0x180755e30 */
+// Function: epic_ext_format
+// Purpose: Format Epic extension string
+// Description: Formats string using rglString_base and rglVarString vftables
 
-undefined8 * FUN_180755e30(undefined8 *param_1)
+undefined8 * epic_ext_format(undefined8 *param_1)
 
 {
   *param_1 = rglString_base::vftable;
@@ -15963,7 +16349,7 @@ longlong parse_module_metadata(longlong param_1)
   local_3060 = local_3050;
   local_3058 = &local_50;
   local_50 = &LAB_18005e2c0;
-  local_48 = FUN_18005e2e0;
+  local_48 = pool_allocator_free;
   local_30f8[0] = 0;
   local_30f8[1] = 0;
   local_30f8[2] = 0;
@@ -16206,7 +16592,7 @@ LAB_1807563ae:
   FUN_180722ca0(&local_3198,puVar4);
   uVar15 = 0;
   if (pcVar13 == (char *)0x0) goto LAB_18075649a;
-  lVar10 = FUN_1800aa6d0(pcVar13,"value");
+  lVar10 = xml_find_attribute(pcVar13,"value");
   puVar4 = &DAT_180e57a6c;
   if (*(undefined1 **)(lVar10 + 8) != (undefined1 *)0x0) {
     puVar4 = *(undefined1 **)(lVar10 + 8);
@@ -16235,14 +16621,14 @@ LAB_180756450:
 LAB_18075646c:
   local_3118 = rglVarString::vftable;
   if (local_3110 != 0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   local_3110 = 0;
   local_3100 = 0;
   local_3118 = rglString_base::vftable;
 LAB_18075649a:
   uVar3 = crash_write_dump(DAT_180d9d9a8,0xa8,8,3);
-  lVar10 = FUN_180755e30(uVar3);
+  lVar10 = epic_ext_format(uVar3);
   uVar11 = (ulonglong)local_3128;
   if (local_3130 != (void *)0x0) {
     FUN_180722b50(lVar10 + 0x88,uVar11);
@@ -16295,32 +16681,32 @@ LAB_18075649a:
   (**(code **)(*(longlong *)(lVar10 + 0x60) + 0x10))((longlong *)(lVar10 + 0x60),&DAT_180b265b8);
   local_3198 = rglVarString::vftable;
   if (local_3190 != (void *)0x0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   local_3190 = (void *)0x0;
   local_3180 = 0;
   local_3198 = rglString_base::vftable;
   local_3178 = rglVarString::vftable;
   if (local_3170 != (void *)0x0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   local_3170 = (void *)0x0;
   local_3160 = 0;
   local_3178 = rglString_base::vftable;
   local_3158 = rglVarString::vftable;
   if (local_3150 != (void *)0x0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   local_3150 = (void *)0x0;
   local_3140 = 0;
   local_3158 = rglString_base::vftable;
   if (local_30f8[0] != 0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
-  FUN_18005b1a0(&local_3068);
+  memory_pool_clear(&local_3068);
   local_3138 = rglVarString::vftable;
   if (local_3130 != (void *)0x0) {
-    FUN_18074b280();
+    mi_page_reset();
   }
   return lVar10;
 }

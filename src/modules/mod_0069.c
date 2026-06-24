@@ -4834,7 +4834,7 @@ char FUN_180686a20(longlong param_1,int param_2,longlong param_3,undefined1 para
       local_530 = (longlong *)CONCAT44(local_530._4_4_,*(undefined4 *)(param_3 + 0x4c));
       local_538 = 
       "ERROR: combat_action %d arrived for an agent with index %d that cannot wield weapon.\n";
-      FUN_180067700(DAT_180d91db0,0,0x80000000000,3);
+      log_message_masked(DAT_180d91db0,0,0x80000000000,3);
     }
     piVar13 = (int *)FUN_180682430(param_1,*(undefined4 *)(param_3 + 0x50));
     if ((lVar12 != 0) &&
@@ -4882,7 +4882,7 @@ char FUN_180686a20(longlong param_1,int param_2,longlong param_3,undefined1 para
       local_530 = (longlong *)CONCAT44(local_530._4_4_,*(undefined4 *)(param_3 + 0x4c));
       local_538 = 
       "ERROR: combat_action %d arrived for an agent with index %d that cannot wield weapon.\n";
-      FUN_180067700(DAT_180d91db0,0,0x80000000000,3);
+      log_message_masked(DAT_180d91db0,0,0x80000000000,3);
     }
     local_538 = (char *)FUN_180682430(param_1,*(undefined4 *)(param_3 + 0x50));
     if (local_538 == (char *)0x0) {
@@ -4937,7 +4937,7 @@ char FUN_180686a20(longlong param_1,int param_2,longlong param_3,undefined1 para
       local_530 = (longlong *)CONCAT44(local_530._4_4_,5);
       local_538 = 
       "ERROR: combat_action %d arrived for an agent with index %d that cannot wield weapon.\n";
-      FUN_180067700(DAT_180d91db0,0,0x80000000000,3);
+      log_message_masked(DAT_180d91db0,0,0x80000000000,3);
     }
     lVar18 = FUN_180682750(param_1,*(undefined4 *)(param_3 + 0x50));
     if (lVar18 == 0) {

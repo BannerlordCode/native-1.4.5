@@ -97,7 +97,7 @@ void flora_save_kinds_xml(void)
   lVar26 = *DAT_180d91cf0;
   local_31a8 = &local_31a0;
   uVar10 = FUN_180722e70(&local_31a0);
-  iVar8 = FUN_1801658a0(lVar26,uVar10);
+  iVar8 = module_map_find_index(lVar26,uVar10);
   if ((iVar8 < 0) ||
      (lVar26 = *(longlong *)(*DAT_180d91cf0 + 0x888),
      (ulonglong)(*(longlong *)(*DAT_180d91cf0 + 0x890) - lVar26 >> 5) <= (ulonglong)(longlong)iVar8)
@@ -117,7 +117,7 @@ void flora_save_kinds_xml(void)
   local_3060 = local_3050;
   local_3058 = &local_50;
   local_50 = &LAB_18005e2c0;
-  local_48 = FUN_18005e2e0;
+  local_48 = pool_allocator_free;
   local_3108[0] = 0;
   local_3108[1] = 0;
   local_3108[2] = 0;
@@ -219,8 +219,8 @@ LAB_1800d0496:
   if (local_3108[0] != 0) {
     FUN_18074b280();
   }
-  FUN_18005b1a0(&local_3068);
-  FUN_180061c80(&local_3180,local_3170);
+  memory_pool_clear(&local_3068);
+  tree_nodes_recursive_free(&local_3180,local_3170);
   return;
 LAB_1800cff70:
   local_31a0 = rglVarString::vftable;
@@ -395,7 +395,7 @@ LAB_1800d0147:
   (*(code *)(*pppuVar15)[1])(pppuVar15,pcVar31);
   *(int *)(pppuVar15 + 0xd) = iVar8;
   local_31a8 = pppuVar15;
-  FUN_180063870(DAT_180d91df8 + 0x19,&local_31a8);
+  vector_push_back(DAT_180d91df8 + 0x19,&local_31a8);
   pppuVar16 = (undefined ***)crash_write_memory_dump_core(DAT_180d9d9a8,0x40,(undefined1)local_3158);
   pppuVar15 = pppuVar16 + 4;
   FUN_180722e70(pppuVar15,&local_31a0);
@@ -595,10 +595,10 @@ LAB_1800d05d3:
 
 
 
-/* FUN_1800d0630 @ 0x1800d0630 */
+/* basic_fstream_constructor @ 0x1800d0630 */
 
 basic_iostream<char,std::char_traits<char>_> *
-FUN_1800d0630(basic_iostream<char,std::char_traits<char>_> *param_1)
+basic_fstream_constructor(basic_iostream<char,std::char_traits<char>_> *param_1)
 
 {
   *(undefined **)param_1 = &DAT_180ae5f98;
@@ -611,22 +611,22 @@ FUN_1800d0630(basic_iostream<char,std::char_traits<char>_> *param_1)
        std::basic_fstream<char,std::char_traits<char>_>::vftable;
   *(int *)(param_1 + (longlong)*(int *)(*(longlong *)param_1 + 4) + -4) =
        *(int *)(*(longlong *)param_1 + 4) + -0xb8;
-  FUN_1800a9050(param_1 + 0x18);
+  basic_filebuf_ctor(param_1 + 0x18);
   return param_1;
 }
 
 
 
 
-/* FUN_1800d06d0 @ 0x1800d06d0 */
+/* basic_fstream_scalar_destructor @ 0x1800d06d0 */
 
-void * FUN_1800d06d0(longlong param_1,ulonglong param_2)
+void * basic_fstream_scalar_destructor(longlong param_1,ulonglong param_2)
 
 {
   void *_Memory;
   
   _Memory = (void *)(param_1 + -0xb8);
-  FUN_1800cf1f0(_Memory);
+  basic_fstream_destructor(_Memory);
   if ((param_2 & 1) != 0) {
     free(_Memory);
   }
@@ -636,10 +636,10 @@ void * FUN_1800d06d0(longlong param_1,ulonglong param_2)
 
 
 
-/* FUN_1800d0710 @ 0x1800d0710 */
+/* basic_filebuf_open @ 0x1800d0710 */
 
 basic_streambuf<char,std::char_traits<char>_> *
-FUN_1800d0710(basic_streambuf<char,std::char_traits<char>_> *param_1,char *param_2,int param_3)
+basic_filebuf_open(basic_streambuf<char,std::char_traits<char>_> *param_1,char *param_2,int param_3)
 
 {
   bool bVar1;
@@ -652,9 +652,9 @@ FUN_1800d0710(basic_streambuf<char,std::char_traits<char>_> *param_1,char *param
   if (*(longlong *)(param_1 + 0x80) == 0) {
     p_Var2 = std::_Fiopen(param_2,param_3,0x40);
     if (p_Var2 != (_iobuf *)0x0) {
-      FUN_1800abd50(param_1,p_Var2,1);
+      basic_filebuf_attach_file(param_1,p_Var2,1);
       uVar3 = std::basic_streambuf<char,std::char_traits<char>_>::getloc(param_1);
-      this = (codecvt_base *)FUN_1800a9e00(uVar3);
+      this = (codecvt_base *)use_facet_codecvt(uVar3);
       bVar1 = std::codecvt_base::always_noconv(this);
       if (bVar1) {
         *(undefined8 *)(param_1 + 0x68) = 0;
@@ -678,22 +678,22 @@ FUN_1800d0710(basic_streambuf<char,std::char_traits<char>_> *param_1,char *param
 
 
 
-/* FUN_1800d07e4 @ 0x1800d07e4 */
+/* basic_fstream_vector_deleting_destructor @ 0x1800d07e4 */
 
-void FUN_1800d07e4(longlong param_1)
+void basic_fstream_vector_deleting_destructor(longlong param_1)
 
 {
-  FUN_1800d06d0(param_1 - *(int *)(param_1 + -4));
+  basic_fstream_scalar_destructor(param_1 - *(int *)(param_1 + -4));
   return;
 }
 
 
 
 
-/* FUN_1800d07f0 @ 0x1800d07f0 */
+/* load_meta_mesh_resource @ 0x1800d07f0 */
 
 undefined8 *
-FUN_1800d07f0(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined1 param_4)
+load_meta_mesh_resource(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined1 param_4)
 
 {
   longlong lVar1;
@@ -711,9 +711,9 @@ FUN_1800d07f0(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefine
 
 
 
-/* FUN_1800d0850 @ 0x1800d0850 */
+/* zero_init_small_struct @ 0x1800d0850 */
 
-void FUN_1800d0850(undefined1 *param_1)
+void zero_init_small_struct(undefined1 *param_1)
 
 {
   *param_1 = 0;
@@ -728,9 +728,9 @@ void FUN_1800d0850(undefined1 *param_1)
 
 
 
-/* FUN_1800d0870 @ 0x1800d0870 */
+/* gpu_device_count_mesh_buffer_bytes @ 0x1800d0870 */
 
-longlong FUN_1800d0870(longlong param_1)
+longlong gpu_device_count_mesh_buffer_bytes(longlong param_1)
 
 {
   longlong *plVar1;
@@ -971,9 +971,9 @@ longlong FUN_1800d0870(longlong param_1)
 
 
 
-/* FUN_1800d0cb0 @ 0x1800d0cb0 */
+/* gpu_device_count_mesh_buffer_bytes_fast @ 0x1800d0cb0 */
 
-longlong FUN_1800d0cb0(longlong param_1)
+longlong gpu_device_count_mesh_buffer_bytes_fast(longlong param_1)
 
 {
   uint uVar1;
@@ -1108,9 +1108,9 @@ longlong FUN_1800d0cb0(longlong param_1)
 
 
 
-/* FUN_1800d0f30 @ 0x1800d0f30 */
+/* gpu_device_free_unused_mesh_buffers @ 0x1800d0f30 */
 
-ulonglong FUN_1800d0f30(longlong param_1)
+ulonglong gpu_device_free_unused_mesh_buffers(longlong param_1)
 
 {
   int iVar1;
@@ -1434,7 +1434,7 @@ void gpu_device_lock_mesh_gpu_buffers(longlong param_1)
       local_288 = local_288 & 0xffffffff00000000;
       local_290 = (longlong *)((ulonglong)local_290 & 0xffffffff00000000);
       local_298 = 0x41;
-      puVar8 = (undefined8 *)FUN_1800bbba0();
+      puVar8 = (undefined8 *)gpu_buffer_pool_acquire();
       uVar1 = *puVar8;
       *puVar8 = 0;
       local_230 = *(longlong **)(param_1 + 0x1590);
@@ -1459,7 +1459,7 @@ void gpu_device_lock_mesh_gpu_buffers(longlong param_1)
       local_288 = local_288 & 0xffffffff00000000;
       local_290 = (longlong *)CONCAT44(local_290._4_4_,3);
       local_298 = 0x1061;
-      puVar8 = (undefined8 *)FUN_1800bbba0();
+      puVar8 = (undefined8 *)gpu_buffer_pool_acquire();
       uVar1 = *puVar8;
       *puVar8 = 0;
       local_220 = *(longlong **)(param_1 + 0x15a8);
@@ -1472,7 +1472,7 @@ void gpu_device_lock_mesh_gpu_buffers(longlong param_1)
       }
       local_150 = rglString_base::vftable;
     }
-    gpu_device_lock_buffer(*(undefined8 *)(DAT_180d91cf8 + 0x1cd8),*(undefined8 *)(param_1 + 0x15a8),2,
+    gpu_device_lock_buffer_1802e0f30(*(undefined8 *)(DAT_180d91cf8 + 0x1cd8),*(undefined8 *)(param_1 + 0x15a8),2,
                   local_1b8);
     lVar12 = (longlong)iVar6 * 0xa0;
     uVar15 = (ulonglong)uVar9;
@@ -1552,7 +1552,7 @@ void gpu_device_lock_mesh_gpu_buffers(longlong param_1)
       local_288 = local_288 & 0xffffffff00000000;
       local_290 = (longlong *)((ulonglong)local_290 & 0xffffffff00000000);
       local_298 = 0x41;
-      puVar8 = (undefined8 *)FUN_1800bbba0();
+      puVar8 = (undefined8 *)gpu_buffer_pool_acquire();
       uVar1 = *puVar8;
       *puVar8 = 0;
       local_210 = *(longlong **)(param_1 + 0x1598);
@@ -1577,7 +1577,7 @@ void gpu_device_lock_mesh_gpu_buffers(longlong param_1)
       local_288 = local_288 & 0xffffffff00000000;
       local_290 = (longlong *)CONCAT44(local_290._4_4_,3);
       local_298 = 0x1061;
-      puVar8 = (undefined8 *)FUN_1800bbba0();
+      puVar8 = (undefined8 *)gpu_buffer_pool_acquire();
       uVar1 = *puVar8;
       *puVar8 = 0;
       local_200 = *(longlong **)(param_1 + 0x15b8);
@@ -1590,7 +1590,7 @@ void gpu_device_lock_mesh_gpu_buffers(longlong param_1)
       }
       local_e0 = rglString_base::vftable;
     }
-    gpu_device_lock_buffer(*(undefined8 *)(DAT_180d91cf8 + 0x1cd8),*(undefined8 *)(param_1 + 0x15b8),2,
+    gpu_device_lock_buffer_1802e0f30(*(undefined8 *)(DAT_180d91cf8 + 0x1cd8),*(undefined8 *)(param_1 + 0x15b8),2,
                   local_1a0);
     lVar12 = (longlong)iVar6 * 0x130;
     uVar15 = (ulonglong)uVar10;
@@ -1669,7 +1669,7 @@ void gpu_device_lock_mesh_gpu_buffers(longlong param_1)
       local_288 = local_288 & 0xffffffff00000000;
       local_290 = (longlong *)((ulonglong)local_290 & 0xffffffff00000000);
       local_298 = 0x41;
-      puVar8 = (undefined8 *)FUN_1800bbba0();
+      puVar8 = (undefined8 *)gpu_buffer_pool_acquire();
       uVar1 = *puVar8;
       *puVar8 = 0;
       local_1f0 = *(longlong **)(param_1 + 0x15a0);
@@ -1694,7 +1694,7 @@ void gpu_device_lock_mesh_gpu_buffers(longlong param_1)
       local_288 = local_288 & 0xffffffff00000000;
       local_290 = (longlong *)CONCAT44(local_290._4_4_,3);
       local_298 = 0x1061;
-      puVar8 = (undefined8 *)FUN_1800bbba0();
+      puVar8 = (undefined8 *)gpu_buffer_pool_acquire();
       uVar1 = *puVar8;
       *puVar8 = 0;
       local_1e0 = *(longlong **)(param_1 + 0x15c8);
@@ -1860,7 +1860,7 @@ void render_static_mesh_motion_vectors(undefined8 param_1,longlong param_2)
   fStack_a8 = 0.0;
   uStack_a4._0_2_ = 4;
   if (*(longlong *)(DAT_180d91d28 + 0x408) == 0) {
-    puVar5 = (undefined8 *)FUN_1800a8df0(uVar11,&local_c0,"write_static_motion_vectors");
+    puVar5 = (undefined8 *)find_shader_warn(uVar11,&local_c0,"write_static_motion_vectors");
     uVar11 = *puVar5;
     *puVar5 = 0;
     local_138 = *(undefined ****)(lVar8 + 0x408);
@@ -2113,7 +2113,7 @@ undefined8 render_process_render_contexts(undefined8 param_1,undefined8 param_2)
   plVar15 = (longlong *)0x0;
   local_490 = 0;
   local_488 = 3;
-  FUN_1800e72a0(DAT_180d91d18,param_2,&local_4a0);
+  collect_scene_nodes_for_draw(DAT_180d91d18,param_2,&local_4a0);
   uVar19 = lStack_498 - local_4a0 >> 3;
   local_518 = &local_3f8;
   local_3f8 = rglConstString<64>::vftable;
@@ -2149,11 +2149,11 @@ undefined8 render_process_render_contexts(undefined8 param_1,undefined8 param_2)
     do {
       lVar18 = *(longlong *)((longlong)plVar7 + local_4a0);
       uVar21 = cloth_simulate(uVar21,lVar18);
-      FUN_1800d5db0(uVar21,lVar18);
+      render_alloc_tiled_lighting_buffers(uVar21,lVar18);
       render_gpu_skinning_pass(lVar2,lVar18);
       if (*(char *)(lVar18 + 0x17618) != '\0') {
-        FUN_1800d94c0(lVar2,lVar18,0,0);
-        FUN_1800d4060(lVar2,lVar18);
+        render_set_render_context_states(lVar2,lVar18,0,0);
+        render_update_per_frame_constants(lVar2,lVar18);
         water_sim_render(lVar18,lVar18 + 0x17620);
       }
       uVar21 = water_wake_simulate(lVar18,lVar18 + 0x17b50);
@@ -2167,7 +2167,7 @@ undefined8 render_process_render_contexts(undefined8 param_1,undefined8 param_2)
       uVar20 = uVar20 - 1;
     } while (uVar20 != 0);
   }
-  FUN_180103cf0();
+  cloth_register_defaults();
   local_4c8 = (longlong *)0x0;
   plStack_4c0 = (longlong *)0x0;
   local_4b8 = (longlong *)0x0;
@@ -2347,16 +2347,16 @@ LAB_1800d2e9e:
           (*(code *)rglConstString<64>::vftable[2])(&local_398);
           FUN_180309e90(*(longlong *)(DAT_180d91cf8 + 0x1cd8) + 0x7f40,&local_398);
         }
-        FUN_1800d94c0(lVar2,lVar18,1);
+        render_set_render_context_states(lVar2,lVar18,1);
         local_1b8 = rglConstString<64>::vftable;
         local_1b0 = local_1a0;
         local_1a0[0] = '\0';
         local_1a8 = 7;
         strcpy_s(local_1a0,0x40,"Gbuffer");
         local_1b8 = rglString_base::vftable;
-        FUN_1800eb890(extraout_XMM0_Da,lVar18);
+        render_update_camera_constants(extraout_XMM0_Da,lVar18);
         uVar21 = render_deferred_passes(lVar2,lVar18);
-        FUN_1800ebb00(uVar21,lVar18);
+        render_update_view_constants(uVar21,lVar18);
         if (*(longlong *)(lVar18 + 0x1c0) != 0) {
           lVar9 = *(longlong *)(DAT_180d91cf8 + 0x1cd8);
           if (((*(longlong *)(lVar9 + 0x8550) != 0) || (*(int *)(lVar9 + 0x88d4) != -1)) ||
@@ -2378,7 +2378,7 @@ LAB_1800d2e9e:
           render_context_handle_blended_envmap(lVar18);
         }
         if (*(longlong *)(lVar18 + 0x84d8) != 0) {
-          FUN_1800d94c0(lVar2,lVar18,0,1);
+          render_set_render_context_states(lVar2,lVar18,0,1);
           render_water_mesh_pass(lVar2,lVar18,1);
         }
         render_tiled_culling_pass(lVar2,lVar18);
@@ -2551,11 +2551,11 @@ LAB_1800d2e9e:
 
 
 
-/* FUN_1800d3760 @ 0x1800d3760 */
+/* render_setup_shadow_cascade_matrices @ 0x1800d3760 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1800d3760(undefined8 param_1,longlong param_2)
+void render_setup_shadow_cascade_matrices(undefined8 param_1,longlong param_2)
 
 {
   undefined8 *puVar1;
@@ -2630,8 +2630,8 @@ void FUN_1800d3760(undefined8 param_1,longlong param_2)
       local_13c = 0;
       local_12c = 0;
       local_11c = 0x3f800000;
-      uVar6 = FUN_18009e630(local_158,local_58,local_98);
-      FUN_18009e630(uVar6,&local_d8);
+      uVar6 = matrix4_multiply(local_158,local_58,local_98);
+      matrix4_multiply(uVar6,&local_d8);
       lVar3 = *(longlong *)(lVar5 + 0x1cd8);
       iVar8 = iVar8 + 1;
       puVar10 = puVar10 + 0x54;
@@ -2664,11 +2664,11 @@ void FUN_1800d3760(undefined8 param_1,longlong param_2)
 
 
 
-/* FUN_1800d39c0 @ 0x1800d39c0 */
+/* render_setup_spot_shadow_matrix @ 0x1800d39c0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1800d39c0(undefined8 param_1,longlong param_2)
+void render_setup_spot_shadow_matrix(undefined8 param_1,longlong param_2)
 
 {
   longlong lVar1;
@@ -2724,8 +2724,8 @@ void FUN_1800d39c0(undefined8 param_1,longlong param_2)
     uStack_e4 = PTR_180ae2530._4_4_;
     uStack_e0 = _UNK_180ae2538;
     uStack_dc = _UNK_180ae253c;
-    uVar2 = FUN_18009e630(local_148,local_48,local_88);
-    FUN_18009e630(uVar2,&local_c8,&local_108);
+    uVar2 = matrix4_multiply(local_148,local_48,local_88);
+    matrix4_multiply(uVar2,&local_c8,&local_108);
     lVar1 = *(longlong *)(DAT_180d91cf8 + 0x1cd8);
     *(undefined8 *)(lVar1 + 0x1370) = local_c8;
     *(undefined8 *)(lVar1 + 0x1378) = uStack_c0;
@@ -2746,11 +2746,11 @@ void FUN_1800d39c0(undefined8 param_1,longlong param_2)
 
 
 
-/* FUN_1800d3b60 @ 0x1800d3b60 */
+/* render_set_environment_lighting_constants @ 0x1800d3b60 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1800d3b60(undefined8 param_1,longlong param_2)
+void render_set_environment_lighting_constants(undefined8 param_1,longlong param_2)
 
 {
   float fVar1;
@@ -2889,9 +2889,9 @@ void FUN_1800d3b60(undefined8 param_1,longlong param_2)
 
 
 
-/* FUN_1800d4060 @ 0x1800d4060 */
+/* render_update_per_frame_constants @ 0x1800d4060 */
 
-void FUN_1800d4060(longlong param_1,longlong param_2)
+void render_update_per_frame_constants(longlong param_1,longlong param_2)
 
 {
   undefined8 uVar1;
@@ -3061,7 +3061,7 @@ void FUN_1800d4060(longlong param_1,longlong param_2)
   *(undefined4 *)(*(longlong *)(lVar19 + 0x1cd8) + 0x174c) = *(undefined4 *)(param_2 + 0x18304);
   if ((*(byte *)(param_2 + 0x1be8) & 0x20) != 0) {
     FUN_18009e080(param_2 + 0x18140,&local_b8);
-    puVar17 = (undefined8 *)FUN_18009e630(&local_b8,local_78,param_2 + 0x181c0);
+    puVar17 = (undefined8 *)matrix4_multiply(&local_b8,local_78,param_2 + 0x181c0);
     uVar1 = puVar17[1];
     uVar20 = puVar17[2];
     uVar10 = puVar17[3];
@@ -3434,7 +3434,7 @@ LAB_1800d4a2a:
   FUN_1802dfd60(uVar9,0x13,lVar8);
   lVar6 = DAT_180d91d28;
   if (*(longlong *)(DAT_180d91d28 + 0x2a0) == 0) {
-    puVar3 = (undefined8 *)FUN_18009ef50();
+    puVar3 = (undefined8 *)find_material_resource();
     uVar9 = *puVar3;
     *puVar3 = 0;
     local_a0 = *(longlong **)(lVar6 + 0x2a0);
@@ -3450,14 +3450,14 @@ LAB_1800d4a2a:
     if (plVar2 != (longlong *)0x0) {
       (**(code **)(*plVar2 + 0x28))(plVar2);
     }
-    FUN_1800c00a0();
+    resource_prepare_for_render();
     if (plVar2 != (longlong *)0x0) {
       (**(code **)(*plVar2 + 0x38))(plVar2);
     }
     lVar7 = *(longlong *)(*(longlong *)(lVar6 + 0x2a0) + 0xb8);
     puVar1 = (uint *)(lVar7 + 0x328);
     *puVar1 = *puVar1 | 0x20000000;
-    FUN_1800c00a0(lVar7,*(undefined8 *)(*(longlong *)(lVar6 + 0x2a0) + 0xb8),
+    resource_prepare_for_render(lVar7,*(undefined8 *)(*(longlong *)(lVar6 + 0x2a0) + 0xb8),
                   *(undefined4 *)(lVar6 + 0x470));
   }
   plVar2 = *(longlong **)(lVar6 + 0x2a0);
@@ -3538,7 +3538,7 @@ LAB_1800d504a:
 LAB_1800d5085:
   lVar6 = DAT_180d91d28;
   if (*(longlong *)(DAT_180d91d28 + 0xa8) == 0) {
-    puVar3 = (undefined8 *)FUN_1800cc7d0();
+    puVar3 = (undefined8 *)resource_find_texture();
     uVar9 = *puVar3;
     *puVar3 = 0;
     local_90 = *(longlong **)(lVar6 + 0xa8);
@@ -3554,7 +3554,7 @@ LAB_1800d5085:
     if (plVar2 != (longlong *)0x0) {
       (**(code **)(*plVar2 + 0x28))(plVar2);
     }
-    FUN_1800c00a0();
+    resource_prepare_for_render();
     if (plVar2 != (longlong *)0x0) {
       (**(code **)(*plVar2 + 0x38))(plVar2);
     }
@@ -3877,9 +3877,9 @@ LAB_1800d5085:
 
 
 
-/* FUN_1800d5db0 @ 0x1800d5db0 */
+/* render_alloc_tiled_lighting_buffers @ 0x1800d5db0 */
 
-void FUN_1800d5db0(undefined8 param_1,longlong param_2)
+void render_alloc_tiled_lighting_buffers(undefined8 param_1,longlong param_2)
 
 {
   longlong *plVar1;
@@ -3952,7 +3952,7 @@ LAB_1800d5f15:
   pcVar7[0x18] = s__envmap_probe_tile_probe_180ae6138[0x18];
   local_50 = uVar3;
   puVar5 = (undefined8 *)
-           FUN_1800bbba0(pcVar7,&local_res10,0xffffffff,&local_60,5,0,0x2d,1,iVar6 * 0x10,0,1,1,
+           gpu_buffer_pool_acquire(pcVar7,&local_res10,0xffffffff,&local_60,5,0,0x2d,1,iVar6 * 0x10,0,1,1,
                          uVar11);
   uVar11 = *puVar5;
   *puVar5 = 0;
@@ -3998,7 +3998,7 @@ LAB_1800d606f:
   pcVar7[0x1a] = s_decal_tile_indices_buffer__180ae6118[0x1a];
   local_50 = uVar3;
   puVar5 = (undefined8 *)
-           FUN_1800bbba0(pcVar7,&local_res10,0xffffffff,&local_60,5,0,0x2e,2,iVar6 * 0x100,0,1,1);
+           gpu_buffer_pool_acquire(pcVar7,&local_res10,0xffffffff,&local_60,5,0,0x2e,2,iVar6 * 0x100,0,1,1);
   uVar11 = *puVar5;
   *puVar5 = 0;
   plVar1 = *(longlong **)(param_2 + 0xe740);
@@ -4041,7 +4041,7 @@ LAB_1800d61c7:
   *(undefined2 *)(pcVar7 + 0x10) = s_point_light_tiles_180ae6178._16_2_;
   local_50 = uVar3;
   puVar5 = (undefined8 *)
-           FUN_1800bbba0(pcVar7,&local_res10,0xffffffff,&local_60,5,0,0x2e,2,iVar6 * 0x80,0,1,1);
+           gpu_buffer_pool_acquire(pcVar7,&local_res10,0xffffffff,&local_60,5,0,0x2e,2,iVar6 * 0x80,0,1,1);
   uVar11 = *puVar5;
   *puVar5 = 0;
   plVar1 = *(longlong **)(param_2 + 0xe838);
@@ -4085,7 +4085,7 @@ LAB_1800d6303:
   pcVar7[0x18] = s_point_light_tiles_wDepth_180ae6158[0x18];
   local_50 = iVar8;
   puVar5 = (undefined8 *)
-           FUN_1800bbba0(pcVar7,&local_res10,0xffffffff,&local_60,5,0,0x2e,2,iVar6 * 0x80,0,1,1);
+           gpu_buffer_pool_acquire(pcVar7,&local_res10,0xffffffff,&local_60,5,0,0x2e,2,iVar6 * 0x80,0,1,1);
   uVar11 = *puVar5;
   *puVar5 = 0;
   plVar1 = *(longlong **)(param_2 + 0xe840);
@@ -4354,7 +4354,7 @@ void gpu_device_lock_particle_uavs(longlong param_1,longlong param_2)
       local_804 = (uint)uVar3;
       local_678 = local_860;
       strcpy_s(local_670,0x80,pcVar14);
-      FUN_1800e7eb0(&local_688,param_2 + 0xe6b0,&local_808);
+      depth_texture_pool_swap(&local_688,param_2 + 0xe6b0,&local_808);
       local_688 = rglString_base::vftable;
       local_870 = rglVarString::vftable;
       if (pcVar13 != (char *)0x0) {
@@ -4365,7 +4365,7 @@ void gpu_device_lock_particle_uavs(longlong param_1,longlong param_2)
       local_870 = rglString_base::vftable;
     }
   }
-  cVar7 = FUN_1800f2550(param_1,param_2);
+  cVar7 = render_depth_prepass_needed(param_1,param_2);
   if (cVar7 != '\0') {
     local_850 = *(undefined4 *)(param_2 + 0x8590);
     local_848 = (longlong *)CONCAT44(local_848._4_4_,*(undefined4 *)(param_2 + 0x8594));
@@ -4587,7 +4587,7 @@ LAB_1800d6abf:
       pcVar23 = pcVar13;
     }
     strcpy_s(local_5d0,0x80,pcVar23);
-    FUN_1800e7d60(&local_5e8,param_2 + 0xe6e0,&local_928);
+    render_texture_pool_swap(&local_5e8,param_2 + 0xe6e0,&local_928);
     local_5e8 = rglString_base::vftable;
     local_918 = 8;
     local_914 = _DAT_180ae2660;
@@ -4601,7 +4601,7 @@ LAB_1800d6abf:
       pcVar23 = pcVar14;
     }
     strcpy_s(local_530,0x80,pcVar23);
-    FUN_1800e7d60(&local_548,param_2 + 0xe6e8,&local_928);
+    render_texture_pool_swap(&local_548,param_2 + 0xe6e8,&local_928);
     local_548 = rglString_base::vftable;
     local_918 = 4;
     local_914 = _DAT_180ae2660;
@@ -4615,7 +4615,7 @@ LAB_1800d6abf:
       pcVar23 = pcVar15;
     }
     strcpy_s(local_490,0x80,pcVar23);
-    FUN_1800e7d60(&local_4a8,param_2 + 0xe6f0,&local_928);
+    render_texture_pool_swap(&local_4a8,param_2 + 0xe6f0,&local_928);
     local_4a8 = rglString_base::vftable;
     local_918 = 0x33;
     local_914 = _DAT_180ae2660;
@@ -4625,7 +4625,7 @@ LAB_1800d6abf:
     local_3f0[0] = '\0';
     local_3f8 = 0x19;
     strcpy_s(local_3f0,0x80,local_8c8);
-    FUN_1800e7d60(&local_408,param_2 + 0xe6f8,&local_928);
+    render_texture_pool_swap(&local_408,param_2 + 0xe6f8,&local_928);
     local_408 = rglString_base::vftable;
     local_918 = 4;
     local_914 = _DAT_180ae2660;
@@ -4639,7 +4639,7 @@ LAB_1800d6abf:
       pcVar23 = pcVar16;
     }
     strcpy_s(local_350,0x80,pcVar23);
-    FUN_1800e7d60(&local_368,param_2 + 0xe6d8,&local_928);
+    render_texture_pool_swap(&local_368,param_2 + 0xe6d8,&local_928);
     local_368 = rglString_base::vftable;
     local_918 = 8;
     local_2c8 = rglConstString<128>::vftable;
@@ -4651,7 +4651,7 @@ LAB_1800d6abf:
       pcVar23 = local_958;
     }
     strcpy_s(local_2b0,0x80,pcVar23);
-    FUN_1800e7d60(&local_2c8,param_2 + 0xe700,&local_928);
+    render_texture_pool_swap(&local_2c8,param_2 + 0xe700,&local_928);
     local_2c8 = rglString_base::vftable;
     local_960 = rglVarString::vftable;
     if (local_958 != (char *)0x0) {
@@ -4728,7 +4728,7 @@ LAB_1800d6abf:
     }
     strcpy_s(local_210,0x80,pcVar13);
     local_9f8 = CONCAT31(local_9f8._1_3_,1);
-    puVar17 = (undefined8 *)FUN_1800bd5c0(DAT_180d91db8,&local_850,&local_228,&local_840);
+    puVar17 = (undefined8 *)data_texture_pool_acquire(DAT_180d91db8,&local_850,&local_228,&local_840);
     uVar31 = *puVar17;
     *puVar17 = 0;
     local_848 = *(longlong **)(param_2 + 0xe8d8);
@@ -4756,7 +4756,7 @@ LAB_1800d6abf:
     }
     strcpy_s(local_170,0x80,pcVar13);
     local_9f8 = CONCAT31(local_9f8._1_3_,1);
-    puVar17 = (undefined8 *)FUN_1800bd5c0(DAT_180d91db8,&local_940,&local_188,&local_840);
+    puVar17 = (undefined8 *)data_texture_pool_acquire(DAT_180d91db8,&local_940,&local_188,&local_840);
     uVar31 = *puVar17;
     *puVar17 = 0;
     local_938 = *(longlong **)(param_2 + 0xe8e0);
@@ -4784,7 +4784,7 @@ LAB_1800d6abf:
     }
     strcpy_s(local_d0,0x80,pcVar13);
     local_9f8 = CONCAT31(local_9f8._1_3_,1);
-    puVar17 = (undefined8 *)FUN_1800bd5c0(DAT_180d91db8,&local_9a8,&local_e8,&local_840);
+    puVar17 = (undefined8 *)data_texture_pool_acquire(DAT_180d91db8,&local_9a8,&local_e8,&local_840);
     uVar31 = *puVar17;
     *puVar17 = 0;
     local_9b0 = *(longlong **)(param_2 + 0xe8e8);
@@ -4811,7 +4811,7 @@ LAB_1800d6abf:
     local_9f0 = (longlong *)((ulonglong)local_9f0._4_4_ << 0x20);
     local_9f8 = 5;
     puVar17 = (undefined8 *)
-              FUN_1800bbba0(extraout_XMM0_Qa,&local_7e8,*(undefined4 *)(param_2 + 0x1be4),&local_700
+              gpu_buffer_pool_acquire(extraout_XMM0_Qa,&local_7e8,*(undefined4 *)(param_2 + 0x1be4),&local_700
                            );
     uVar31 = *puVar17;
     *puVar17 = 0;
@@ -4983,8 +4983,8 @@ LAB_1800d7a32:
   local_9f0 = (longlong *)CONCAT44(local_9f0._4_4_,3);
   local_9f8 = 0x21;
   local_9d0 = plVar18;
-  uVar31 = FUN_1800bbba0(uVar31,&local_7d8,*(undefined4 *)(param_2 + 0x1be4),&local_980);
-  FUN_18005b050(param_2 + 0xe860,uVar31);
+  uVar31 = gpu_buffer_pool_acquire(uVar31,&local_7d8,*(undefined4 *)(param_2 + 0x1be4),&local_980);
+  smart_ptr_swap_release(param_2 + 0xe860,uVar31);
   if (local_7d8 != (longlong *)0x0) {
     (**(code **)(*local_7d8 + 0x38))();
   }
@@ -5024,9 +5024,9 @@ LAB_1800d7b61:
     local_9e8 = 0;
     local_9f0 = (longlong *)CONCAT44(local_9f0._4_4_,3);
     local_9f8 = 0x61;
-    uVar31 = FUN_1800bbba0(extraout_XMM0_Qa_01,&local_7d0,*(undefined4 *)(param_2 + 0x1be4),
+    uVar31 = gpu_buffer_pool_acquire(extraout_XMM0_Qa_01,&local_7d0,*(undefined4 *)(param_2 + 0x1be4),
                            &local_6c8);
-    FUN_18005b050((longlong *)(param_2 + 0xe8c8),uVar31);
+    smart_ptr_swap_release((longlong *)(param_2 + 0xe8c8),uVar31);
     if (local_7d0 != (longlong *)0x0) {
       (**(code **)(*local_7d0 + 0x38))();
     }
@@ -5077,9 +5077,9 @@ LAB_1800d7b61:
 
 
 
-/* FUN_1800d7e30 @ 0x1800d7e30 */
+/* render_bind_decal_envmap_tile_uavs @ 0x1800d7e30 */
 
-void FUN_1800d7e30(undefined8 param_1,longlong param_2)
+void render_bind_decal_envmap_tile_uavs(undefined8 param_1,longlong param_2)
 
 {
   longlong lVar1;
@@ -5542,8 +5542,8 @@ LAB_1800d8386:
       *(int *)(lVar10 + 0x82d4) = *(int *)(lVar10 + 0x82d4) + 1;
     }
   }
-  uVar17 = FUN_1800d9280(uVar17,param_2);
-  uVar8 = FUN_1800d7e30(uVar17,param_2);
+  uVar17 = render_bind_light_face_buffers(uVar17,param_2);
+  uVar8 = render_bind_decal_envmap_tile_uavs(uVar17,param_2);
   lVar10 = DAT_180d91cf8;
   auVar18._0_4_ = *(float *)(param_2 + 0x16c38) * DAT_180b269ec;
   auVar19._0_4_ = *(float *)(param_2 + 0x16c3c) * DAT_180b269ec;
@@ -5772,9 +5772,9 @@ LAB_1800d91a8:
 
 
 
-/* FUN_1800d9280 @ 0x1800d9280 */
+/* render_bind_light_face_buffers @ 0x1800d9280 */
 
-void FUN_1800d9280(undefined8 param_1,longlong param_2,byte param_3)
+void render_bind_light_face_buffers(undefined8 param_1,longlong param_2,byte param_3)
 
 {
   longlong lVar1;
@@ -5850,9 +5850,9 @@ void render_landscape_pass(undefined8 param_1,longlong param_2,undefined8 param_
 
 
 
-/* FUN_1800d94c0 @ 0x1800d94c0 */
+/* render_set_render_context_states @ 0x1800d94c0 */
 
-void FUN_1800d94c0(undefined8 param_1,longlong param_2,ulonglong param_3,undefined8 param_4)
+void render_set_render_context_states(undefined8 param_1,longlong param_2,ulonglong param_3,undefined8 param_4)
 
 {
   undefined8 *puVar1;
@@ -5922,11 +5922,11 @@ void FUN_1800d94c0(undefined8 param_1,longlong param_2,ulonglong param_3,undefin
   if (*(longlong *)(param_2 + 0xe9c8) != 0) {
     FUN_180321260(*(longlong *)(param_2 + 0xe9c8),param_2);
   }
-  uVar26 = FUN_1800d4060(param_1,param_2);
-  uVar26 = FUN_1800d3b60(uVar26,param_2);
+  uVar26 = render_update_per_frame_constants(param_1,param_2);
+  uVar26 = render_set_environment_lighting_constants(uVar26,param_2);
   uVar26 = render_set_flat_n_flag(uVar26,param_2);
-  uVar26 = FUN_1800d39c0(uVar26,param_2);
-  FUN_1800d3760(uVar26,param_2);
+  uVar26 = render_setup_spot_shadow_matrix(uVar26,param_2);
+  render_setup_shadow_cascade_matrices(uVar26,param_2);
   render_set_cloud_shadows_flag(param_1,param_2);
   lVar24 = DAT_180d91cf8;
   if ((*(char *)(param_2 + 0x20) != '\0') || (*(char *)(param_2 + 0x21) != '\0')) {
@@ -6187,13 +6187,13 @@ void render_execute_render_passes(longlong param_1,longlong param_2)
   local_890[0] = 0;
   (*(code *)rglConstString<64>::vftable[2])(&local_8a8,"Set Render Context States");
   FUN_180309e90(*(longlong *)(DAT_180d91cf8 + 0x1cd8) + 0x7f40,&local_8a8);
-  FUN_1800f2550(param_1,param_2);
-  FUN_1800d94c0(param_1);
+  render_depth_prepass_needed(param_1,param_2);
+  render_set_render_context_states(param_1);
   FUN_18030a520(&local_8a8);
   DAT_180d91ddc = DAT_180d91ddc + -1;
   (**(code **)(*DAT_180d91de8 + 0x20))();
   if ((((*(byte *)(param_2 + 0x1be8) & 0x20) != 0) && (*(char *)(param_2 + 0xea49) != '\0')) &&
-     (cVar9 = FUN_1800fd300(), cVar9 != '\0')) {
+     (cVar9 = check_render_path_active(), cVar9 != '\0')) {
     render_static_mesh_motion_vectors(extraout_XMM0_Qa,param_2);
   }
   lVar13 = DAT_180d91cf8;
@@ -6215,7 +6215,7 @@ void render_execute_render_passes(longlong param_1,longlong param_2)
     render_depth_chain_init(*(undefined8 *)(param_2 + 0xe9f8),param_2);
     profile_format_label(&local_947,"Virtual Texture Downsample");
     uVar20 = render_external_screen_injection(*(undefined8 *)(param_2 + 0xe9f8),param_2);
-    FUN_1800ed960(uVar20,param_2,0);
+    render_update_projection_constants(uVar20,param_2,0);
     *(undefined1 *)(param_1 + 0x1350) = 0;
     lVar13 = *(longlong *)(DAT_180d91cf8 + 0x1cd8);
     if (((*(longlong *)(lVar13 + 0x8560) != 0) || (*(int *)(lVar13 + 0x88dc) != -1)) ||
@@ -6273,7 +6273,7 @@ void render_execute_render_passes(longlong param_1,longlong param_2)
       *(int *)(lVar13 + 0x82d4) = *(int *)(lVar13 + 0x82d4) + 1;
     }
     uVar21 = render_external_screen_injection(*(undefined8 *)(param_2 + 0xe9d8),param_2);
-    FUN_1800ed960(uVar21,param_2,0);
+    render_update_projection_constants(uVar21,param_2,0);
     *(undefined1 *)(param_1 + 0x1350) = 0;
     lVar13 = *(longlong *)(DAT_180d91cf8 + 0x1cd8);
     if (((*(longlong *)(lVar13 + 0x8560) != 0) || (*(int *)(lVar13 + 0x88dc) != -1)) ||
@@ -6364,7 +6364,7 @@ void render_execute_render_passes(longlong param_1,longlong param_2)
     local_968 = 0xffffffff;
     FUN_1802dfd60(uVar20,0x21,uVar12);
     uVar20 = render_external_screen_injection(*(undefined8 *)(param_2 + 0xe9e0),param_2);
-    FUN_1800ed960(uVar20,param_2,0);
+    render_update_projection_constants(uVar20,param_2,0);
     *(undefined1 *)(param_1 + 0x1350) = 0;
     lVar13 = *(longlong *)(DAT_180d91cf8 + 0x1cd8);
     if (((*(longlong *)(lVar13 + 0x8560) != 0) || (*(int *)(lVar13 + 0x88dc) != -1)) ||
@@ -6465,7 +6465,7 @@ LAB_1800da227:
       *(undefined4 *)(lVar13 + 0x8adc) = 0x10;
       *(int *)(lVar13 + 0x82d4) = *(int *)(lVar13 + 0x82d4) + 1;
     }
-    FUN_1800ed960(uVar20,param_2,0);
+    render_update_projection_constants(uVar20,param_2,0);
     *(undefined1 *)(param_1 + 0x1350) = 0;
     lVar13 = *(longlong *)(DAT_180d91cf8 + 0x1cd8);
     if (((*(longlong *)(lVar13 + 0x84d8) != 0) || (*(int *)(lVar13 + 0x8898) != -1)) ||
@@ -6504,7 +6504,7 @@ LAB_1800da227:
       FUN_1802dfd60(*(undefined8 *)(DAT_180d91cf8 + 0x1cd8),0x1a,lVar13,0x10);
     }
   }
-  cVar9 = FUN_1800f2550(param_1,param_2);
+  cVar9 = render_depth_prepass_needed(param_1,param_2);
   if (cVar9 == '\0') {
     profile_format_label(&local_943,"Occlude Shadow Prepass");
     if ((*(int *)(DAT_180d95e50 + 0x4d0) != 0) && ((*(byte *)(param_2 + 0x85c8) & 1) != 0)) {
@@ -6526,7 +6526,7 @@ LAB_1800da227:
             FUN_1802ddc40(*(undefined8 *)(DAT_180d91cf8 + 0x1cd8),
                           *(undefined8 *)(*(longlong *)(lVar13 + 0x280) + 0x1d0));
           }
-          gpu_device_lock_buffer(param_1,lVar13,param_2);
+          gpu_device_lock_buffer_1802e0f30(param_1,lVar13,param_2);
           uVar16 = (int)uVar15 + 1;
           uVar15 = (ulonglong)uVar16;
         } while ((int)uVar16 < iVar14);
@@ -6538,8 +6538,8 @@ LAB_1800da227:
   else {
     if ((((*(int *)(param_2 + 0x2100) == 0) && (*(int *)(param_2 + 0x64f8) == 0)) &&
         (*(char *)(param_2 + 0x18039) == '\0')) && (*(int *)(param_2 + 0x37a8) == 0)) {
-      uVar21 = FUN_1800e3a50();
-      FUN_1800ed960(uVar21,param_2,0);
+      uVar21 = bind_render_targets_and_streams();
+      render_update_projection_constants(uVar21,param_2,0);
       lVar13 = DAT_180d91cf8;
       fVar2 = DAT_180b26c6c;
       *(float *)(*(longlong *)(DAT_180d91cf8 + 0x1cd8) + 0x1c00) =
@@ -6550,7 +6550,7 @@ LAB_1800da227:
            DAT_180b26e1c / (float)*(int *)(param_2 + 0x8588);
       *(float *)(*(longlong *)(lVar13 + 0x1cd8) + 0x1c0c) =
            DAT_180b26e1c / (float)*(int *)(param_2 + 0x858c);
-      FUN_1800e3eb0(lVar13,param_2);
+      reset_state_bind_default_targets(lVar13,param_2);
     }
     else {
       uVar16 = FUN_18028a760(param_2);
@@ -6636,9 +6636,9 @@ LAB_1800da227:
     local_3b8 = 0x15;
     strcpy_s(local_3b0,0x40,"Opaque Forward Meshes");
     local_3c8 = rglString_base::vftable;
-    FUN_1800eb890(extraout_XMM0_Qa_01,param_2);
-    uVar21 = FUN_1800ebcd0(param_1,param_2,*(byte *)(param_2 + 7) & 1);
-    FUN_1800ebb00(uVar21,param_2);
+    render_update_camera_constants(extraout_XMM0_Qa_01,param_2);
+    uVar21 = render_forward_mesh_list_pass(param_1,param_2,*(byte *)(param_2 + 7) & 1);
+    render_update_view_constants(uVar21,param_2);
     FUN_18030a520(&local_7e8);
     DAT_180d91ddc = DAT_180d91ddc + -1;
     (**(code **)(*DAT_180d91de8 + 0x20))();
@@ -6684,7 +6684,7 @@ LAB_1800da227:
           FUN_1802ddc40(*(undefined8 *)(DAT_180d91cf8 + 0x1cd8),
                         *(undefined8 *)(*(longlong *)(lVar13 + 0x280) + 0x1d0));
         }
-        gpu_device_lock_buffer(param_1,lVar13,param_2);
+        gpu_device_lock_buffer_1802e0f30(param_1,lVar13,param_2);
         *(undefined1 *)(lVar13 + 0xc0) = uVar3;
         *(undefined8 *)(lVar13 + 0x90) = uVar21;
         *(undefined2 *)(lVar13 + 0x98) = uVar4;
@@ -6790,9 +6790,9 @@ LAB_1800da227:
     FUN_180321260(*(undefined8 *)(param_2 + 0xe9f0),param_2);
     render_depth_chain_init(*(undefined8 *)(param_2 + 0xe9f0),param_2);
     uVar12 = render_external_screen_injection(*(undefined8 *)(param_2 + 0xe9f0),param_2);
-    FUN_1800ed960(uVar12,param_2,0);
+    render_update_projection_constants(uVar12,param_2,0);
     *(undefined1 *)(param_1 + 0x1350) = 0;
-    FUN_1800d94c0(param_1,param_2,0,1);
+    render_set_render_context_states(param_1,param_2,0,1);
     local_968 = 0xffffffff;
     FUN_1802dfd60(*(undefined8 *)(DAT_180d91cf8 + 0x1cd8),0x10,0);
     local_968 = 0xffffffff;
@@ -6893,7 +6893,7 @@ LAB_1800da227:
       lVar11 = render_create_screen_render_target(param_2);
       *(undefined4 *)(lVar13 + 0xa4) = *(undefined4 *)(lVar11 + 0x324);
       *(undefined4 *)(lVar13 + 0xa0) = 0;
-      gpu_device_lock_buffer(param_1,lVar13,param_2);
+      gpu_device_lock_buffer_1802e0f30(param_1,lVar13,param_2);
       uVar17 = (ulonglong)(iVar14 + 1);
     }
     DAT_180d91ddc = DAT_180d91ddc + -1;
@@ -6969,7 +6969,7 @@ LAB_1800da227:
       *(undefined4 *)(lVar13 + 0x1c10) = 0x42c80000;
     }
     uVar16 = *(uint *)(*(longlong *)(param_2 + 0xe9c8) + 0x9c);
-    FUN_1800ed960(lVar13,param_2,CONCAT31((uint3)(uVar16 >> 9),(char)(uVar16 >> 1)) & 0xffffff01);
+    render_update_projection_constants(lVar13,param_2,CONCAT31((uint3)(uVar16 >> 9),(char)(uVar16 >> 1)) & 0xffffff01);
     FUN_180320460(*(undefined8 *)(param_2 + 0xe9c8),param_2,fVar2);
     render_depth_chain_init(*(undefined8 *)(param_2 + 0xe9c8),param_2);
     render_external_screen_injection(*(undefined8 *)(param_2 + 0xe9c8),param_2);
@@ -6990,7 +6990,7 @@ LAB_1800da227:
   }
   if (((uVar16 >> 0x13 & 1) != 0) && (*(longlong *)(param_2 + 0xe698) != 0)) {
     FUN_1802e1c60(*(undefined8 *)(DAT_180d91cf8 + 0x1cd8));
-    uVar21 = FUN_1800c14c0(*(undefined8 *)(param_2 + 0xe698));
+    uVar21 = generated_texture_build_name(*(undefined8 *)(param_2 + 0xe698));
   }
   render_save_render_target_to_cache(uVar21,param_2);
   lVar13 = DAT_180d91cf8;

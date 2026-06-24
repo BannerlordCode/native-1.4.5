@@ -1,14 +1,35 @@
-/* Module 84: address range 0x180782e60 .. 0x180782e60 */
-/* 1 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
+/*
+ * Module: mod_0084
+ * Purpose: SSE SIMD pixel/block transform kernel using pmaddwd (packed
+ *          multiply-add words) against constant coefficient tables at
+ *          _DAT_180a2c*. Processes 16-byte wide data blocks and writes
+ *          transformed coefficients to an output buffer.
+ *
+ * Context: Part of TaleWorlds.Native.dll reverse-engineered via Ghidra 12.1.2.
+ *          Single-function module; the SSE companion of the AVX2 variant
+ *          in mod_0086.c.
+ */
 #include "../TaleWorlds.Native.h"
 
-/* FUN_180782e60 @ 0x180782e60 */
+/*
+ * pixel_transform_simd_sse
+ * Purpose: SSE-accelerated pixel/block transform using pmaddwd multiply-add
+ *          operations against constant coefficient vectors at _DAT_180a2c*.
+ * Parameters:
+ *   param_1 -> source data buffer (16-byte aligned rows)
+ *   param_2 -> output buffer for transformed coefficients
+ *   param_3 -> row/block count
+ * Returns: void
+ * Notes: Uses _alloca_probe for large stack allocation and
+ *        __security_check_cookie for buffer protection.
+ */
+/* pixel_transform_simd_sse @ 0x180782e60 */
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180782e60(longlong param_1,undefined8 *param_2,int param_3)
+void pixel_transform_simd_sse(longlong param_1,undefined8 *param_2,int param_3)
 
 {
   short *psVar1;

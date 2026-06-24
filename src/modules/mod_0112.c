@@ -8324,7 +8324,7 @@ LAB_18097fe38:
         uVar2 = fmod_autocleanup_release(*(undefined8 *)(param_1 + 0xa8),local_250);
         uVar3 = (ulonglong)uVar2;
         if (uVar2 == 0) {
-          iVar8 = fmod_memory_op_1(&local_218,0);
+          iVar8 = fmod_memory_op_1_180985d60(&local_218,0);
           if (iVar8 == 0) {
             if (iStack_20c < 0) {
               iStack_20c = -iStack_20c;
@@ -8338,7 +8338,7 @@ LAB_18097fe38:
       }
     }
   }
-  iVar8 = fmod_memory_op_1(&local_218,0);
+  iVar8 = fmod_memory_op_1_180985d60(&local_218,0);
   if (iVar8 != 0) {
     return uVar3;
   }
@@ -13367,9 +13367,9 @@ void FUN_180985cf0(longlong param_1,undefined8 param_2)
 
 
 
-/* fmod_memory_op_1 @ 0x180985d60 */
+/* fmod_memory_op_1_180985d60 @ 0x180985d60 */
 
-ulonglong fmod_memory_op_1(longlong param_1,undefined8 param_2)
+ulonglong fmod_memory_op_1_180985d60(longlong param_1,undefined8 param_2)
 
 {
   uint uVar1;
@@ -13897,9 +13897,9 @@ undefined8 FUN_180986790(longlong param_1,longlong param_2)
 
 
 
-/* fmod_memory_op_2 @ 0x1809867f0 */
+/* fmod_memory_op_2_1809867f0 @ 0x1809867f0 */
 
-void fmod_memory_op_2(longlong param_1,longlong param_2)
+void fmod_memory_op_2_1809867f0(longlong param_1,longlong param_2)
 
 {
   int iVar1;
@@ -14252,7 +14252,7 @@ undefined8 FUN_180986dd0(longlong param_1,longlong param_2)
       lVar3 = (**(code **)(**(longlong **)(param_2 + 800) + 0x2e8))
                         (*(longlong **)(param_2 + 800),lVar1,1);
       if (lVar3 == 0) {
-        fmod_guid_to_string(lVar1,local_40);
+        fmod_guid_to_string_180946ee0(lVar1,local_40);
         uVar2 = 0x1c;
       }
       else {
@@ -15353,9 +15353,9 @@ void FUN_180988200(longlong param_1,longlong param_2)
 
 
 
-/* fmod_memory_op_3 @ 0x180988270 */
+/* fmod_memory_op_3_180988270 @ 0x180988270 */
 
-int fmod_memory_op_3(longlong param_1,longlong param_2)
+int fmod_memory_op_3_180988270(longlong param_1,longlong param_2)
 
 {
   uint uVar1;
@@ -16358,25 +16358,25 @@ void FUN_1809898b0(longlong param_1)
   FUN_18091bc50(param_1 + 0xd8);
   iVar1 = fmod_memory_alloc(param_1 + 0x70);
   if (iVar1 == 0) {
-    iVar1 = fmod_memory_op_6(param_1 + 0x80);
+    iVar1 = fmod_memory_op_6_180989c90(param_1 + 0x80);
     if (iVar1 == 0) {
       *(undefined4 *)(param_1 + 0x90) = 0xffffffff;
       *(undefined4 *)(param_1 + 0x94) = 0;
     }
   }
-  fmod_memory_op_6(param_1 + 0x80);
+  fmod_memory_op_6_180989c90(param_1 + 0x80);
   fmod_memory_alloc(param_1 + 0x70);
   iVar1 = fmod_memory_alloc(param_1 + 0x28);
   if (iVar1 == 0) {
-    iVar1 = fmod_memory_op_5(param_1 + 0x38);
+    iVar1 = fmod_memory_op_5_180989b10(param_1 + 0x38);
     if (iVar1 == 0) {
       *(undefined4 *)(param_1 + 0x48) = 0xffffffff;
       *(undefined4 *)(param_1 + 0x4c) = 0;
     }
   }
-  fmod_memory_op_5(param_1 + 0x38);
+  fmod_memory_op_5_180989b10(param_1 + 0x38);
   fmod_memory_alloc(param_1 + 0x28);
-  fmod_memory_op_4(param_1 + 0x18);
+  fmod_memory_op_4_180989970(param_1 + 0x18);
   FUN_18091bc50(param_1 + 8);
   return;
 }
@@ -16384,7 +16384,7 @@ void FUN_1809898b0(longlong param_1)
 
 
 
-/* fmod_memory_op_4 @ 0x180989970 */
+/* fmod_memory_op_4_180989970 @ 0x180989970 */
 
 /* WARNING: Removing unreachable block (ram,0x000180989a2b) */
 /* WARNING: Removing unreachable block (ram,0x000180989a3f) */
@@ -16394,7 +16394,7 @@ void FUN_1809898b0(longlong param_1)
 /* WARNING: Removing unreachable block (ram,0x000180989a8c) */
 /* WARNING: Removing unreachable block (ram,0x000180989a90) */
 
-undefined8 fmod_memory_op_4(longlong *param_1)
+undefined8 fmod_memory_op_4_180989970(longlong *param_1)
 
 {
   int iVar1;
@@ -16441,7 +16441,7 @@ undefined8 fmod_memory_op_4(longlong *param_1)
 
 
 
-/* fmod_memory_op_5 @ 0x180989b10 */
+/* fmod_memory_op_5_180989b10 @ 0x180989b10 */
 
 /* WARNING: Removing unreachable block (ram,0x000180989bc5) */
 /* WARNING: Removing unreachable block (ram,0x000180989bd9) */
@@ -16449,7 +16449,7 @@ undefined8 fmod_memory_op_4(longlong *param_1)
 /* WARNING: Removing unreachable block (ram,0x000180989c0f) */
 /* WARNING: Removing unreachable block (ram,0x000180989c17) */
 
-undefined8 fmod_memory_op_5(longlong *param_1)
+undefined8 fmod_memory_op_5_180989b10(longlong *param_1)
 
 {
   int iVar1;
@@ -16494,7 +16494,7 @@ undefined8 fmod_memory_op_5(longlong *param_1)
 
 
 
-/* fmod_memory_op_6 @ 0x180989c90 */
+/* fmod_memory_op_6_180989c90 @ 0x180989c90 */
 
 /* WARNING: Removing unreachable block (ram,0x000180989d68) */
 /* WARNING: Removing unreachable block (ram,0x000180989d7b) */
@@ -16504,7 +16504,7 @@ undefined8 fmod_memory_op_5(longlong *param_1)
 /* WARNING: Removing unreachable block (ram,0x000180989dd0) */
 /* WARNING: Removing unreachable block (ram,0x000180989e33) */
 
-undefined8 fmod_memory_op_6(longlong *param_1)
+undefined8 fmod_memory_op_6_180989c90(longlong *param_1)
 
 {
   int iVar1;
@@ -16561,7 +16561,7 @@ undefined8 fmod_memory_op_6(longlong *param_1)
 
 
 
-/* fmod_memory_op_7 @ 0x180989e40 */
+/* fmod_memory_op_7_180989e40 @ 0x180989e40 */
 
 /* WARNING: Removing unreachable block (ram,0x000180989ef4) */
 /* WARNING: Removing unreachable block (ram,0x000180989f09) */
@@ -16571,7 +16571,7 @@ undefined8 fmod_memory_op_6(longlong *param_1)
 /* WARNING: Removing unreachable block (ram,0x000180989f56) */
 /* WARNING: Removing unreachable block (ram,0x000180989f60) */
 
-undefined8 fmod_memory_op_7(longlong *param_1)
+undefined8 fmod_memory_op_7_180989e40(longlong *param_1)
 
 {
   int iVar1;

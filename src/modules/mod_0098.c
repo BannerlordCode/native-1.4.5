@@ -512,9 +512,9 @@ LAB_180869755:
 
 
 
-/* FUN_1808697a0 @ 0x1808697a0 */
+/* fmod_sound_create @ 0x1808697a0 */
 
-undefined8 FUN_1808697a0(undefined8 param_1,undefined8 *param_2)
+undefined8 fmod_sound_create(undefined8 param_1,undefined8 *param_2)
 
 {
   undefined8 *puVar1;
@@ -544,9 +544,9 @@ undefined8 FUN_1808697a0(undefined8 param_1,undefined8 *param_2)
 
 
 
-/* FUN_180869860 @ 0x180869860 */
+/* fmod_sound_create_subsound @ 0x180869860 */
 
-int FUN_180869860(longlong param_1,uint param_2,longlong *param_3,longlong *param_4)
+int fmod_sound_create_subsound(longlong param_1,uint param_2,longlong *param_3,longlong *param_4)
 
 {
   uint uVar1;
@@ -1274,7 +1274,7 @@ LAB_18086a4ef:
                 uStack_4280 = CONCAT44((uint)local_4298,(undefined4)uStack_4280);
                 uStack_4270 = CONCAT44(uStack_4228._4_4_,uVar25);
                 local_4268 = (ulonglong)(uVar25 - 1) << 0x20;
-                uVar6 = FUN_180869860(local_42e0,local_4300 & 0xeffffdfa | 2,&local_4288,&local_42d0
+                uVar6 = fmod_sound_create_subsound(local_42e0,local_4300 & 0xeffffdfa | 2,&local_4288,&local_42d0
                                      );
                 plVar27 = plVar28;
                 plVar18 = plVar28;
@@ -1830,7 +1830,7 @@ LAB_18086b323:
                       local_4304[0] = '\x01';
                     }
                     local_4308 = uVar6;
-                    local_4308 = FUN_180869860(local_42e0,local_42f8,&local_4288,&local_42d0);
+                    local_4308 = fmod_sound_create_subsound(local_42e0,local_42f8,&local_4288,&local_42d0);
                     plVar27 = local_42d0;
                     if (local_4308 != 0) goto LAB_18086b71a;
                     plVar30 = (longlong *)0x0;

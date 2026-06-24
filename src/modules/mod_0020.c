@@ -1,10 +1,22 @@
-/* Module 20: address range 0x180179f20 .. 0x18017f6b0 */
-/* 73 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
+/*
+ * Module: mod_0020
+ * Purpose: Option-system lambda RTTI query functions, shared pointer/hash table
+ *          management, and sound registration helpers.
+ * Context: Part of TaleWorlds.Native.dll reverse-engineered via Ghidra 12.1.2.
+ *          Covers address range 0x180179f20 .. 0x18017f6b0 (73 functions).
+ *          Contains 26 lambda RTTI query stubs (MSVC _RTTICompleteObjectLocator
+ *          callbacks), shared_ptr clear/reset pairs for hash tables, and
+ *          sound_register_by_name registration logic.
+ * Notes: Functions renamed from Ghidra auto-names (FUN_<hex>) to descriptive
+ *        snake_case based on body analysis. The lambda RTTI functions are
+ *        numbered sequentially (_02 through _26) as their lambda hashes provide
+ *        no semantic naming basis.
+ */
 #include "../TaleWorlds.Native.h"
 
-/* FUN_180179f20 @ 0x180179f20 */
+/* option_lambda_rtti_query @ 0x180179f20 */
 
-TypeDescriptor * FUN_180179f20(TypeDescriptor *param_1,undefined8 param_2,int param_3)
+TypeDescriptor * option_lambda_rtti_query(TypeDescriptor *param_1,undefined8 param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -19,9 +31,14 @@ TypeDescriptor * FUN_180179f20(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
-/* FUN_180179f40 @ 0x180179f40 */
+// Function: option_lambda_rtti_query_02
+// Purpose: RTTI query for an option-system lambda.
+// Description: Returns the lambda's RTTI_Type_Descriptor when param_3==3, returns
+//              param_1 when param_3==4, and NULL otherwise. Standard MSVC RTTI pattern.
 
-TypeDescriptor * FUN_180179f40(TypeDescriptor *param_1,undefined8 param_2,int param_3)
+/* option_lambda_rtti_query_02 @ 0x180179f40 */
+
+TypeDescriptor * option_lambda_rtti_query_02(TypeDescriptor *param_1,undefined8 param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -36,9 +53,14 @@ TypeDescriptor * FUN_180179f40(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
-/* FUN_180179f60 @ 0x180179f60 */
+// Function: option_lambda_rtti_query_03
+// Purpose: RTTI query for an option-system lambda.
+// Description: Returns the lambda's RTTI_Type_Descriptor when param_3==3, returns
+//              param_1 when param_3==4, and NULL otherwise. Standard MSVC RTTI pattern.
 
-TypeDescriptor * FUN_180179f60(TypeDescriptor *param_1,undefined8 param_2,int param_3)
+/* option_lambda_rtti_query_03 @ 0x180179f60 */
+
+TypeDescriptor * option_lambda_rtti_query_03(TypeDescriptor *param_1,undefined8 param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -53,9 +75,14 @@ TypeDescriptor * FUN_180179f60(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
-/* FUN_180179f80 @ 0x180179f80 */
+// Function: option_lambda_rtti_query_04
+// Purpose: RTTI query for an option-system lambda.
+// Description: Returns the lambda's RTTI_Type_Descriptor when param_3==3, returns
+//              param_1 when param_3==4, and NULL otherwise. Standard MSVC RTTI pattern.
 
-TypeDescriptor * FUN_180179f80(TypeDescriptor *param_1,undefined8 param_2,int param_3)
+/* option_lambda_rtti_query_04 @ 0x180179f80 */
+
+TypeDescriptor * option_lambda_rtti_query_04(TypeDescriptor *param_1,undefined8 param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -70,9 +97,14 @@ TypeDescriptor * FUN_180179f80(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
-/* FUN_180179fa0 @ 0x180179fa0 */
+// Function: option_lambda_rtti_query_05
+// Purpose: RTTI query for an option-system lambda.
+// Description: Returns the lambda's RTTI_Type_Descriptor when param_3==3, returns
+//              param_1 when param_3==4, and NULL otherwise. Standard MSVC RTTI pattern.
 
-TypeDescriptor * FUN_180179fa0(TypeDescriptor *param_1,undefined8 param_2,int param_3)
+/* option_lambda_rtti_query_05 @ 0x180179fa0 */
+
+TypeDescriptor * option_lambda_rtti_query_05(TypeDescriptor *param_1,undefined8 param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -87,9 +119,14 @@ TypeDescriptor * FUN_180179fa0(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
-/* FUN_180179fc0 @ 0x180179fc0 */
+// Function: option_lambda_rtti_query_06
+// Purpose: RTTI query for an option-system lambda.
+// Description: Returns the lambda's RTTI_Type_Descriptor when param_3==3, returns
+//              param_1 when param_3==4, and NULL otherwise. Standard MSVC RTTI pattern.
 
-TypeDescriptor * FUN_180179fc0(TypeDescriptor *param_1,undefined8 param_2,int param_3)
+/* option_lambda_rtti_query_06 @ 0x180179fc0 */
+
+TypeDescriptor * option_lambda_rtti_query_06(TypeDescriptor *param_1,undefined8 param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -104,9 +141,14 @@ TypeDescriptor * FUN_180179fc0(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
-/* FUN_180179fe0 @ 0x180179fe0 */
+// Function: option_lambda_rtti_query_07
+// Purpose: RTTI query for an option-system lambda.
+// Description: Returns the lambda's RTTI_Type_Descriptor when param_3==3, returns
+//              param_1 when param_3==4, and NULL otherwise. Standard MSVC RTTI pattern.
 
-TypeDescriptor * FUN_180179fe0(TypeDescriptor *param_1,undefined8 param_2,int param_3)
+/* option_lambda_rtti_query_07 @ 0x180179fe0 */
+
+TypeDescriptor * option_lambda_rtti_query_07(TypeDescriptor *param_1,undefined8 param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -121,9 +163,14 @@ TypeDescriptor * FUN_180179fe0(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
-/* FUN_18017a000 @ 0x18017a000 */
+// Function: option_lambda_rtti_query_08
+// Purpose: RTTI query for an option-system lambda.
+// Description: Returns the lambda's RTTI_Type_Descriptor when param_3==3, returns
+//              param_1 when param_3==4, and NULL otherwise. Standard MSVC RTTI pattern.
 
-TypeDescriptor * FUN_18017a000(TypeDescriptor *param_1,undefined8 param_2,int param_3)
+/* option_lambda_rtti_query_08 @ 0x18017a000 */
+
+TypeDescriptor * option_lambda_rtti_query_08(TypeDescriptor *param_1,undefined8 param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -138,9 +185,14 @@ TypeDescriptor * FUN_18017a000(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
-/* FUN_18017a020 @ 0x18017a020 */
+// Function: option_lambda_rtti_query_09
+// Purpose: RTTI query for an option-system lambda.
+// Description: Returns the lambda's RTTI_Type_Descriptor when param_3==3, returns
+//              param_1 when param_3==4, and NULL otherwise. Standard MSVC RTTI pattern.
 
-TypeDescriptor * FUN_18017a020(TypeDescriptor *param_1,undefined8 param_2,int param_3)
+/* option_lambda_rtti_query_09 @ 0x18017a020 */
+
+TypeDescriptor * option_lambda_rtti_query_09(TypeDescriptor *param_1,undefined8 param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -155,9 +207,14 @@ TypeDescriptor * FUN_18017a020(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
-/* FUN_18017a040 @ 0x18017a040 */
+// Function: option_lambda_rtti_query_10
+// Purpose: RTTI query for an option-system lambda.
+// Description: Returns the lambda's RTTI_Type_Descriptor when param_3==3, returns
+//              param_1 when param_3==4, and NULL otherwise. Standard MSVC RTTI pattern.
 
-TypeDescriptor * FUN_18017a040(TypeDescriptor *param_1,undefined8 param_2,int param_3)
+/* option_lambda_rtti_query_10 @ 0x18017a040 */
+
+TypeDescriptor * option_lambda_rtti_query_10(TypeDescriptor *param_1,undefined8 param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -172,9 +229,14 @@ TypeDescriptor * FUN_18017a040(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
-/* FUN_18017a060 @ 0x18017a060 */
+// Function: option_lambda_rtti_query_11
+// Purpose: RTTI query for an option-system lambda.
+// Description: Returns the lambda's RTTI_Type_Descriptor when param_3==3, returns
+//              param_1 when param_3==4, and NULL otherwise. Standard MSVC RTTI pattern.
 
-TypeDescriptor * FUN_18017a060(TypeDescriptor *param_1,undefined8 param_2,int param_3)
+/* option_lambda_rtti_query_11 @ 0x18017a060 */
+
+TypeDescriptor * option_lambda_rtti_query_11(TypeDescriptor *param_1,undefined8 param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -189,9 +251,14 @@ TypeDescriptor * FUN_18017a060(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
-/* FUN_18017a080 @ 0x18017a080 */
+// Function: option_lambda_rtti_query_12
+// Purpose: RTTI query for an option-system lambda.
+// Description: Returns the lambda's RTTI_Type_Descriptor when param_3==3, returns
+//              param_1 when param_3==4, and NULL otherwise. Standard MSVC RTTI pattern.
 
-TypeDescriptor * FUN_18017a080(TypeDescriptor *param_1,undefined8 param_2,int param_3)
+/* option_lambda_rtti_query_12 @ 0x18017a080 */
+
+TypeDescriptor * option_lambda_rtti_query_12(TypeDescriptor *param_1,undefined8 param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -206,9 +273,14 @@ TypeDescriptor * FUN_18017a080(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
-/* FUN_18017a0a0 @ 0x18017a0a0 */
+// Function: option_lambda_rtti_query_13
+// Purpose: RTTI query for an option-system lambda.
+// Description: Returns the lambda's RTTI_Type_Descriptor when param_3==3, returns
+//              param_1 when param_3==4, and NULL otherwise. Standard MSVC RTTI pattern.
 
-TypeDescriptor * FUN_18017a0a0(TypeDescriptor *param_1,undefined8 param_2,int param_3)
+/* option_lambda_rtti_query_13 @ 0x18017a0a0 */
+
+TypeDescriptor * option_lambda_rtti_query_13(TypeDescriptor *param_1,undefined8 param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -223,9 +295,14 @@ TypeDescriptor * FUN_18017a0a0(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
-/* FUN_18017a0c0 @ 0x18017a0c0 */
+// Function: option_lambda_rtti_query_14
+// Purpose: RTTI query for an option-system lambda.
+// Description: Returns the lambda's RTTI_Type_Descriptor when param_3==3, returns
+//              param_1 when param_3==4, and NULL otherwise. Standard MSVC RTTI pattern.
 
-TypeDescriptor * FUN_18017a0c0(TypeDescriptor *param_1,undefined8 param_2,int param_3)
+/* option_lambda_rtti_query_14 @ 0x18017a0c0 */
+
+TypeDescriptor * option_lambda_rtti_query_14(TypeDescriptor *param_1,undefined8 param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -240,9 +317,14 @@ TypeDescriptor * FUN_18017a0c0(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
-/* FUN_18017a0e0 @ 0x18017a0e0 */
+// Function: option_lambda_rtti_query_15
+// Purpose: RTTI query for an option-system lambda.
+// Description: Returns the lambda's RTTI_Type_Descriptor when param_3==3, returns
+//              param_1 when param_3==4, and NULL otherwise. Standard MSVC RTTI pattern.
 
-TypeDescriptor * FUN_18017a0e0(TypeDescriptor *param_1,undefined8 param_2,int param_3)
+/* option_lambda_rtti_query_15 @ 0x18017a0e0 */
+
+TypeDescriptor * option_lambda_rtti_query_15(TypeDescriptor *param_1,undefined8 param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -257,9 +339,14 @@ TypeDescriptor * FUN_18017a0e0(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
-/* FUN_18017a100 @ 0x18017a100 */
+// Function: option_lambda_rtti_query_16
+// Purpose: RTTI query for an option-system lambda.
+// Description: Returns the lambda's RTTI_Type_Descriptor when param_3==3, returns
+//              param_1 when param_3==4, and NULL otherwise. Standard MSVC RTTI pattern.
 
-TypeDescriptor * FUN_18017a100(TypeDescriptor *param_1,undefined8 param_2,int param_3)
+/* option_lambda_rtti_query_16 @ 0x18017a100 */
+
+TypeDescriptor * option_lambda_rtti_query_16(TypeDescriptor *param_1,undefined8 param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -274,9 +361,14 @@ TypeDescriptor * FUN_18017a100(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
-/* FUN_18017a120 @ 0x18017a120 */
+// Function: option_lambda_rtti_query_17
+// Purpose: RTTI query for an option-system lambda.
+// Description: Returns the lambda's RTTI_Type_Descriptor when param_3==3, returns
+//              param_1 when param_3==4, and NULL otherwise. Standard MSVC RTTI pattern.
 
-TypeDescriptor * FUN_18017a120(TypeDescriptor *param_1,undefined8 param_2,int param_3)
+/* option_lambda_rtti_query_17 @ 0x18017a120 */
+
+TypeDescriptor * option_lambda_rtti_query_17(TypeDescriptor *param_1,undefined8 param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -291,9 +383,14 @@ TypeDescriptor * FUN_18017a120(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
-/* FUN_18017a140 @ 0x18017a140 */
+// Function: option_lambda_rtti_query_18
+// Purpose: RTTI query for an option-system lambda.
+// Description: Returns the lambda's RTTI_Type_Descriptor when param_3==3, returns
+//              param_1 when param_3==4, and NULL otherwise. Standard MSVC RTTI pattern.
 
-TypeDescriptor * FUN_18017a140(TypeDescriptor *param_1,undefined8 param_2,int param_3)
+/* option_lambda_rtti_query_18 @ 0x18017a140 */
+
+TypeDescriptor * option_lambda_rtti_query_18(TypeDescriptor *param_1,undefined8 param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -308,9 +405,14 @@ TypeDescriptor * FUN_18017a140(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
-/* FUN_18017a160 @ 0x18017a160 */
+// Function: option_lambda_rtti_query_19
+// Purpose: RTTI query for an option-system lambda.
+// Description: Returns the lambda's RTTI_Type_Descriptor when param_3==3, returns
+//              param_1 when param_3==4, and NULL otherwise. Standard MSVC RTTI pattern.
 
-TypeDescriptor * FUN_18017a160(TypeDescriptor *param_1,undefined8 param_2,int param_3)
+/* option_lambda_rtti_query_19 @ 0x18017a160 */
+
+TypeDescriptor * option_lambda_rtti_query_19(TypeDescriptor *param_1,undefined8 param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -325,9 +427,14 @@ TypeDescriptor * FUN_18017a160(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
-/* FUN_18017a180 @ 0x18017a180 */
+// Function: option_lambda_rtti_query_20
+// Purpose: RTTI query for an option-system lambda.
+// Description: Returns the lambda's RTTI_Type_Descriptor when param_3==3, returns
+//              param_1 when param_3==4, and NULL otherwise. Standard MSVC RTTI pattern.
 
-TypeDescriptor * FUN_18017a180(TypeDescriptor *param_1,undefined8 param_2,int param_3)
+/* option_lambda_rtti_query_20 @ 0x18017a180 */
+
+TypeDescriptor * option_lambda_rtti_query_20(TypeDescriptor *param_1,undefined8 param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -342,9 +449,14 @@ TypeDescriptor * FUN_18017a180(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
-/* FUN_18017a1a0 @ 0x18017a1a0 */
+// Function: option_lambda_rtti_query_21
+// Purpose: RTTI query for an option-system lambda.
+// Description: Returns the lambda's RTTI_Type_Descriptor when param_3==3, returns
+//              param_1 when param_3==4, and NULL otherwise. Standard MSVC RTTI pattern.
 
-TypeDescriptor * FUN_18017a1a0(TypeDescriptor *param_1,undefined8 param_2,int param_3)
+/* option_lambda_rtti_query_21 @ 0x18017a1a0 */
+
+TypeDescriptor * option_lambda_rtti_query_21(TypeDescriptor *param_1,undefined8 param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -359,9 +471,14 @@ TypeDescriptor * FUN_18017a1a0(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
-/* FUN_18017a1c0 @ 0x18017a1c0 */
+// Function: option_lambda_rtti_query_22
+// Purpose: RTTI query for an option-system lambda.
+// Description: Returns the lambda's RTTI_Type_Descriptor when param_3==3, returns
+//              param_1 when param_3==4, and NULL otherwise. Standard MSVC RTTI pattern.
 
-TypeDescriptor * FUN_18017a1c0(TypeDescriptor *param_1,undefined8 param_2,int param_3)
+/* option_lambda_rtti_query_22 @ 0x18017a1c0 */
+
+TypeDescriptor * option_lambda_rtti_query_22(TypeDescriptor *param_1,undefined8 param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -376,9 +493,14 @@ TypeDescriptor * FUN_18017a1c0(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
-/* FUN_18017a1e0 @ 0x18017a1e0 */
+// Function: option_lambda_rtti_query_23
+// Purpose: RTTI query for an option-system lambda.
+// Description: Returns the lambda's RTTI_Type_Descriptor when param_3==3, returns
+//              param_1 when param_3==4, and NULL otherwise. Standard MSVC RTTI pattern.
 
-TypeDescriptor * FUN_18017a1e0(TypeDescriptor *param_1,undefined8 param_2,int param_3)
+/* option_lambda_rtti_query_23 @ 0x18017a1e0 */
+
+TypeDescriptor * option_lambda_rtti_query_23(TypeDescriptor *param_1,undefined8 param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -393,9 +515,14 @@ TypeDescriptor * FUN_18017a1e0(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
-/* FUN_18017a200 @ 0x18017a200 */
+// Function: option_lambda_rtti_query_24
+// Purpose: RTTI query for an option-system lambda.
+// Description: Returns the lambda's RTTI_Type_Descriptor when param_3==3, returns
+//              param_1 when param_3==4, and NULL otherwise. Standard MSVC RTTI pattern.
 
-TypeDescriptor * FUN_18017a200(TypeDescriptor *param_1,undefined8 param_2,int param_3)
+/* option_lambda_rtti_query_24 @ 0x18017a200 */
+
+TypeDescriptor * option_lambda_rtti_query_24(TypeDescriptor *param_1,undefined8 param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -410,9 +537,14 @@ TypeDescriptor * FUN_18017a200(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
-/* FUN_18017a220 @ 0x18017a220 */
+// Function: option_lambda_rtti_query_25
+// Purpose: RTTI query for an option-system lambda.
+// Description: Returns the lambda's RTTI_Type_Descriptor when param_3==3, returns
+//              param_1 when param_3==4, and NULL otherwise. Standard MSVC RTTI pattern.
 
-TypeDescriptor * FUN_18017a220(TypeDescriptor *param_1,undefined8 param_2,int param_3)
+/* option_lambda_rtti_query_25 @ 0x18017a220 */
+
+TypeDescriptor * option_lambda_rtti_query_25(TypeDescriptor *param_1,undefined8 param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -427,9 +559,14 @@ TypeDescriptor * FUN_18017a220(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
-/* FUN_18017a240 @ 0x18017a240 */
+// Function: option_lambda_rtti_query_26
+// Purpose: RTTI query for an option-system lambda.
+// Description: Returns the lambda's RTTI_Type_Descriptor when param_3==3, returns
+//              param_1 when param_3==4, and NULL otherwise. Standard MSVC RTTI pattern.
 
-TypeDescriptor * FUN_18017a240(TypeDescriptor *param_1,undefined8 param_2,int param_3)
+/* option_lambda_rtti_query_26 @ 0x18017a240 */
+
+TypeDescriptor * option_lambda_rtti_query_26(TypeDescriptor *param_1,undefined8 param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -444,9 +581,9 @@ TypeDescriptor * FUN_18017a240(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
-/* FUN_18017a260 @ 0x18017a260 */
+/* drain_message_queue_filtered @ 0x18017a260 */
 
-void FUN_18017a260(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void drain_message_queue_filtered(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   char cVar1;
@@ -526,7 +663,7 @@ void FUN_18017a260(longlong *param_1,undefined8 param_2,undefined8 param_3,undef
   }
   puStack_68 = puVar5;
   puVar5 = local_70;
-  FUN_18017ef60(ppuVar11,&local_b0);
+  var_string_swap(ppuVar11,&local_b0);
   iVar2 = _Mtx_unlock(param_1 + 0xc);
   if (iVar2 != 0) {
     std::_Throw_C_error(iVar2);
@@ -758,14 +895,14 @@ video_create_encoder(undefined8 *param_1,undefined8 param_2,undefined8 param_3,u
   *(undefined4 *)((longlong)param_1 + 0x1cc) = uVar2;
   *(undefined4 *)(param_1 + 0x3a) = uVar3;
   *(undefined4 *)((longlong)param_1 + 0x1d4) = uVar4;
-  FUN_18017b090(param_1);
+  sound_manager_release_events(param_1);
   plVar6 = (longlong *)crash_write_dump(DAT_180d9d9a8,0x60,8,3);
   *plVar6 = (longlong)ftlObject::vftable;
   *plVar6 = (longlong)rglReference_counted_object::vftable;
   *(undefined4 *)(plVar6 + 1) = 0;
   *plVar6 = (longlong)rglSound_event::vftable;
   local_res20 = plVar6;
-  FUN_18017f520(plVar6 + 2);
+  sound_descriptor_init(plVar6 + 2);
   *plVar6 = (longlong)rglNullSound_event::vftable;
   *(undefined4 *)(plVar6 + 10) = 0xffffffff;
   plVar6[0xb] = 0;
@@ -795,12 +932,12 @@ video_create_encoder(undefined8 *param_1,undefined8 param_2,undefined8 param_3,u
 
 
 
-/* FUN_18017aa70 @ 0x18017aa70 */
+/* sound_manager_deleting_dtor @ 0x18017aa70 */
 
-void * FUN_18017aa70(void *param_1,ulonglong param_2)
+void * sound_manager_deleting_dtor(void *param_1,ulonglong param_2)
 
 {
-  FUN_18017b100();
+  sound_manager_destructor();
   if ((param_2 & 1) != 0) {
     free(param_1);
   }
@@ -810,12 +947,18 @@ void * FUN_18017aa70(void *param_1,ulonglong param_2)
 
 
 
-/* FUN_18017aab0 @ 0x18017aab0 */
+// Function: shared_ptr_clear
+// Purpose: Clear a refcounted hash table and deallocate if refcount drops to one.
+// Description: Calls hash_table_clear() then checks if refcount > 1 and the
+//              table pointer is non-NULL; if so, calls the deallocator. Matches
+//              the MSVC shared_ptr<> clear pattern for one type instantiation.
 
-void FUN_18017aab0(longlong param_1)
+/* shared_ptr_clear @ 0x18017aab0 */
+
+void shared_ptr_clear(longlong param_1)
 
 {
-  FUN_18017ee20();
+  hash_table_clear();
   if ((1 < *(ulonglong *)(param_1 + 0x10)) && (*(longlong *)(param_1 + 8) != 0)) {
     FUN_18074b280();
     return;
@@ -826,24 +969,30 @@ void FUN_18017aab0(longlong param_1)
 
 
 
-/* FUN_18017aaf0 @ 0x18017aaf0 */
+/* shared_ptr_reset @ 0x18017aaf0 */
 
-void FUN_18017aaf0(void)
+void shared_ptr_reset(void)
 
 {
-  FUN_18017eec0();
+  hash_table_destructor_no_release();
   return;
 }
 
 
 
 
-/* FUN_18017ab10 @ 0x18017ab10 */
+// Function: shared_ptr_clear_2
+// Purpose: Clear a refcounted hash table and deallocate if refcount drops to one.
+// Description: Identical body to shared_ptr_clear — a second shared_ptr<>
+//              instantiation for a different element type. Calls hash_table_clear()
+//              then conditionally invokes the deallocator when refcount > 1.
 
-void FUN_18017ab10(longlong param_1)
+/* shared_ptr_clear_2 @ 0x18017ab10 */
+
+void shared_ptr_clear_2(longlong param_1)
 
 {
-  FUN_18017ee20();
+  hash_table_clear();
   if ((1 < *(ulonglong *)(param_1 + 0x10)) && (*(longlong *)(param_1 + 8) != 0)) {
     FUN_18074b280();
     return;
@@ -854,21 +1003,26 @@ void FUN_18017ab10(longlong param_1)
 
 
 
-/* FUN_18017ab50 @ 0x18017ab50 */
+// Function: shared_ptr_reset_2
+// Purpose: Reset (destroy without release) a hash table shared pointer.
+// Description: Calls hash_table_destructor_no_release(). Identical body to
+//              shared_ptr_reset — a second instantiation for a different element type.
 
-void FUN_18017ab50(void)
+/* shared_ptr_reset_2 @ 0x18017ab50 */
+
+void shared_ptr_reset_2(void)
 
 {
-  FUN_18017eec0();
+  hash_table_destructor_no_release();
   return;
 }
 
 
 
 
-/* FUN_18017ab70 @ 0x18017ab70 */
+/* sound_register_by_name @ 0x18017ab70 */
 
-void FUN_18017ab70(undefined8 param_1,longlong param_2,longlong param_3,undefined1 param_4)
+void sound_register_by_name(undefined8 param_1,longlong param_2,longlong param_3,undefined1 param_4)
 
 {
   byte *pbVar1;
@@ -958,7 +1112,7 @@ LAB_18017acae:
     *(undefined1 *)(uVar15 + 0x20) = local_30;
   }
   else {
-    FUN_18017f2c0(plVar3 + 0x28,&local_50);
+    varstring_vector_grow_push(plVar3 + 0x28,&local_50);
   }
 LAB_18017acf6:
   local_70 = rglVarString::vftable;
@@ -1104,9 +1258,9 @@ LAB_18017b004:
 
 
 
-/* FUN_18017b090 @ 0x18017b090 */
+/* sound_manager_release_events @ 0x18017b090 */
 
-void FUN_18017b090(longlong param_1)
+void sound_manager_release_events(longlong param_1)
 
 {
   int iVar1;
@@ -1115,7 +1269,7 @@ void FUN_18017b090(longlong param_1)
   if (iVar1 != 0) {
     std::_Throw_C_error(iVar1);
   }
-  FUN_18017ee20(param_1 + 0x30);
+  hash_table_clear(param_1 + 0x30);
   iVar1 = _Mtx_unlock(param_1 + 0xd0);
   if (iVar1 != 0) {
     std::_Throw_C_error(iVar1);
@@ -1126,9 +1280,9 @@ void FUN_18017b090(longlong param_1)
 
 
 
-/* FUN_18017b100 @ 0x18017b100 */
+/* sound_manager_destructor @ 0x18017b100 */
 
-void FUN_18017b100(undefined8 *param_1)
+void sound_manager_destructor(undefined8 *param_1)
 
 {
   longlong *plVar1;
@@ -1177,7 +1331,7 @@ void FUN_18017b100(undefined8 *param_1)
       piVar6[5] = 0;
       if ((char)local_res10 != '\0') {
         uVar11 = uVar10 % ((ulonglong)local_res10 >> 0x20);
-        FUN_18017f1e0(param_1 + 6);
+        hash_table_rehash(param_1 + 6);
       }
       *(undefined8 *)(piVar6 + 4) = *(undefined8 *)(param_1[7] + uVar11 * 8);
       *(int **)(param_1[7] + uVar11 * 8) = piVar6;
@@ -1195,7 +1349,7 @@ LAB_18017b22f:
     } while ((ulonglong)(longlong)(int)uVar8 < (ulonglong)param_1[9]);
   }
   plVar1 = param_1 + 6;
-  FUN_18017ee20(plVar1);
+  hash_table_clear(plVar1);
   plVar3 = param_1 + 0x2d;
   plVar4 = (longlong *)param_1[0x2e];
   plVar7 = (longlong *)*plVar3;
@@ -1218,12 +1372,12 @@ LAB_18017b22f:
     param_1[0x49] = 0;
   }
   local_res10 = param_1 + 0x43;
-  FUN_18017eec0();
+  hash_table_destructor_no_release();
   if ((longlong *)param_1[0x3d] != (longlong *)0x0) {
     (**(code **)(*(longlong *)param_1[0x3d] + 0x38))();
   }
   local_res10 = plVar3;
-  FUN_18005bbb0(plVar3);
+  vector_release_pointers(plVar3);
   local_res10 = param_1 + 0x28;
   FUN_18004ac30();
   local_res10 = param_1 + 0x24;
@@ -1237,7 +1391,7 @@ LAB_18017b22f:
   local_res10 = param_1 + 0xc;
   _Mtx_destroy_in_situ();
   local_res10 = plVar1;
-  FUN_18017ee20(plVar1);
+  hash_table_clear(plVar1);
   if ((1 < (ulonglong)param_1[8]) && (param_1[7] != 0)) {
     FUN_18074b280();
   }
@@ -1250,12 +1404,12 @@ LAB_18017b22f:
 
 
 
-/* FUN_18017b3d0 @ 0x18017b3d0 */
+/* create_event_by_name @ 0x18017b3d0 */
 
 /* WARNING: Removing unreachable block (ram,0x00018017bb4e) */
 
 longlong *
-FUN_18017b3d0(longlong *param_1,longlong *param_2,longlong param_3,undefined8 param_4,char param_5)
+create_event_by_name(longlong *param_1,longlong *param_2,longlong param_3,undefined8 param_4,char param_5)
 
 {
   longlong *plVar1;
@@ -1367,7 +1521,7 @@ LAB_18017b5d3:
       pcVar13 = pcVar12;
     }
     local_b8 = iVar6;
-    FUN_180067700(DAT_180d91db0,0,0x1000000000000,3,pcVar13);
+    log_message_masked(DAT_180d91db0,0,0x1000000000000,3,pcVar13);
     local_c8 = rglVarString::vftable;
     if (pcVar12 != (char *)0x0) {
       FUN_18074b280(pcVar12);
@@ -1471,7 +1625,7 @@ LAB_18017b8a2:
       pcVar12 = local_c0;
     }
     local_b8 = iVar6;
-    FUN_180067700(DAT_180d91db0,0,0x1000000000000,3,pcVar12);
+    log_message_masked(DAT_180d91db0,0,0x1000000000000,3,pcVar12);
     local_c8 = rglVarString::vftable;
     if (local_c0 != (char *)0x0) {
       FUN_18074b280();
@@ -1483,7 +1637,7 @@ LAB_18017b8a2:
   local_70 = (undefined ***)CONCAT44(local_70._4_4_,(int)local_res8[10]);
   local_68 = local_res8;
   (**(code **)(*local_res8 + 0x28))();
-  FUN_18017f080(plVar2 + 6,&local_c8,&local_70);
+  hash_table_insert(plVar2 + 6,&local_c8,&local_70);
   if (local_68 != (longlong *)0x0) {
     (**(code **)(*local_68 + 0x38))();
   }
@@ -1587,13 +1741,13 @@ LAB_18017bb7b:
 
 
 
-/* FUN_18017bbb0 @ 0x18017bbb0 */
+/* create_event_by_id @ 0x18017bbb0 */
 
 /* WARNING: Removing unreachable block (ram,0x00018017bc8d) */
 /* WARNING: Removing unreachable block (ram,0x00018017bec8) */
 
 longlong *
-FUN_18017bbb0(longlong *param_1,longlong *param_2,int param_3,undefined8 param_4,char param_5)
+create_event_by_id(longlong *param_1,longlong *param_2,int param_3,undefined8 param_4,char param_5)
 
 {
   longlong *plVar1;
@@ -1646,7 +1800,7 @@ FUN_18017bbb0(longlong *param_1,longlong *param_2,int param_3,undefined8 param_4
   }
   iVar7 = *(int *)(plVar2[0x3e] + 0x50);
   if (iVar7 <= param_3) {
-    FUN_18017c330(plVar2,&local_90,
+    create_random_ambient_bed_event(plVar2,&local_90,
                   (longlong)(param_3 - iVar7) * 0x60 + *(longlong *)(plVar2[0x3e] + 0x30));
     *param_2 = (longlong)local_90;
     local_90 = (undefined ***)0x0;
@@ -1665,7 +1819,7 @@ FUN_18017bbb0(longlong *param_1,longlong *param_2,int param_3,undefined8 param_4
   local_58[0] = (undefined4)local_res8[10];
   local_50 = local_res8;
   (**(code **)(*local_res8 + 0x28))();
-  FUN_18017f080(plVar2 + 6,&local_b0,local_58);
+  hash_table_insert(plVar2 + 6,&local_b0,local_58);
   if (local_50 != (longlong *)0x0) {
     (**(code **)(*local_50 + 0x38))();
   }
@@ -1754,12 +1908,12 @@ LAB_18017bef5:
 
 
 
-/* FUN_18017bf30 @ 0x18017bf30 */
+/* create_positional_event @ 0x18017bf30 */
 
 /* WARNING: Removing unreachable block (ram,0x00018017c0be) */
 
 longlong *
-FUN_18017bf30(longlong *param_1,longlong *param_2,undefined8 param_3,longlong param_4,
+create_positional_event(longlong *param_1,longlong *param_2,undefined8 param_3,longlong param_4,
              longlong param_5,undefined8 param_6,undefined1 param_7,undefined1 param_8)
 
 {
@@ -1812,7 +1966,7 @@ FUN_18017bf30(longlong *param_1,longlong *param_2,undefined8 param_3,longlong pa
     local_78[0] = (undefined4)local_res8[10];
     local_70 = local_res8;
     (**(code **)(*local_res8 + 0x28))();
-    FUN_18017f080(plVar2 + 6,local_58,local_78);
+    hash_table_insert(plVar2 + 6,local_58,local_78);
     if (local_70 != (longlong *)0x0) {
       (**(code **)(*local_70 + 0x38))();
     }
@@ -1844,12 +1998,12 @@ FUN_18017bf30(longlong *param_1,longlong *param_2,undefined8 param_3,longlong pa
 
 
 
-/* FUN_18017c130 @ 0x18017c130 */
+/* create_event_with_soundname @ 0x18017c130 */
 
 /* WARNING: Removing unreachable block (ram,0x00018017c2c6) */
 
 longlong *
-FUN_18017c130(longlong *param_1,longlong *param_2,undefined8 param_3,longlong param_4,
+create_event_with_soundname(longlong *param_1,longlong *param_2,undefined8 param_3,longlong param_4,
              undefined8 param_5,undefined1 param_6,undefined1 param_7)
 
 {
@@ -1903,7 +2057,7 @@ FUN_18017c130(longlong *param_1,longlong *param_2,undefined8 param_3,longlong pa
     local_78[0] = (undefined4)local_res8[10];
     local_70 = local_res8;
     (**(code **)(*local_res8 + 0x28))();
-    FUN_18017f080(param_1 + 6,local_58,local_78);
+    hash_table_insert(param_1 + 6,local_58,local_78);
     if (local_70 != (longlong *)0x0) {
       (**(code **)(*local_70 + 0x38))();
     }
@@ -1935,9 +2089,9 @@ FUN_18017c130(longlong *param_1,longlong *param_2,undefined8 param_3,longlong pa
 
 
 
-/* FUN_18017c330 @ 0x18017c330 */
+/* create_random_ambient_bed_event @ 0x18017c330 */
 
-longlong * FUN_18017c330(undefined8 param_1,longlong *param_2,longlong param_3)
+longlong * create_random_ambient_bed_event(undefined8 param_1,longlong *param_2,longlong param_3)
 
 {
   longlong *plVar1;
@@ -1978,7 +2132,7 @@ LAB_18017c444:
     fVar4 = fVar4 - *(float *)(lVar3 + 0x20);
     if (fVar4 <= fVar5) {
       plVar1 = (longlong *)
-               FUN_18017c130(param_1,&local_res20,
+               create_event_with_soundname(param_1,&local_res20,
                              (&PTR_s_event__mod_mission_ambient_bed_180a6f0e0)
                              [*(char *)(param_3 + 0x59)],lVar3,0,*(undefined1 *)(param_3 + 0x58),0);
       lVar3 = *plVar1;
@@ -2000,9 +2154,9 @@ LAB_18017c444:
 
 
 
-/* FUN_18017c500 @ 0x18017c500 */
+/* release_event_handle_by_id @ 0x18017c500 */
 
-void FUN_18017c500(undefined8 param_1,int param_2)
+void release_event_handle_by_id(undefined8 param_1,int param_2)
 
 {
   longlong lVar1;
@@ -2063,7 +2217,7 @@ LAB_18017c64c:
     pcVar7 = local_58;
   }
   local_50 = iVar9;
-  FUN_180067700(DAT_180d91db0,0,0x1000000000000,3,pcVar7);
+  log_message_masked(DAT_180d91db0,0,0x1000000000000,3,pcVar7);
   local_60 = rglVarString::vftable;
   if (local_58 != (char *)0x0) {
     FUN_18074b280();
@@ -2072,7 +2226,7 @@ LAB_18017c64c:
   local_48 = local_48 & 0xffffffff00000000;
   local_60 = rglString_base::vftable;
 LAB_18017c6b1:
-  cVar2 = FUN_18017cab0(lVar1);
+  cVar2 = stop_event_by_id(lVar1);
   if (cVar2 != '\0') {
     iVar9 = _Mtx_lock(lVar1 + 0xd0);
     if (iVar9 != 0) {
@@ -2179,9 +2333,9 @@ void season_get_label(longlong *param_1,int param_2)
 
 
 
-/* FUN_18017c9d0 @ 0x18017c9d0 */
+/* get_event_by_id @ 0x18017c9d0 */
 
-longlong * FUN_18017c9d0(longlong param_1,longlong *param_2,int param_3)
+longlong * get_event_by_id(longlong param_1,longlong *param_2,int param_3)
 
 {
   longlong lVar1;
@@ -2229,9 +2383,9 @@ LAB_18017ca4c:
 
 
 
-/* FUN_18017cab0 @ 0x18017cab0 */
+/* stop_event_by_id @ 0x18017cab0 */
 
-undefined8 FUN_18017cab0(longlong param_1,int param_2)
+undefined8 stop_event_by_id(longlong param_1,int param_2)
 
 {
   longlong lVar1;
@@ -2324,7 +2478,7 @@ LAB_18017cc4c:
       pcVar10 = local_58;
     }
     local_50 = iVar5;
-    FUN_180067700(DAT_180d91db0,0,0x1000000000000,3,pcVar10);
+    log_message_masked(DAT_180d91db0,0,0x1000000000000,3,pcVar10);
     local_60 = rglVarString::vftable;
     if (local_58 != (char *)0x0) {
       FUN_18074b280();
@@ -2345,9 +2499,9 @@ LAB_18017ccf6:
 
 
 
-/* FUN_18017cd20 @ 0x18017cd20 */
+/* scene_events_apply_if_active @ 0x18017cd20 */
 
-void FUN_18017cd20(undefined8 param_1,longlong param_2)
+void scene_events_apply_if_active(undefined8 param_1,longlong param_2)
 
 {
   longlong lVar1;
@@ -2402,9 +2556,9 @@ void FUN_18017cd20(undefined8 param_1,longlong param_2)
 
 
 
-/* FUN_18017ce40 @ 0x18017ce40 */
+/* scene_events_update_parameter @ 0x18017ce40 */
 
-void FUN_18017ce40(undefined8 param_1,longlong param_2)
+void scene_events_update_parameter(undefined8 param_1,longlong param_2)
 
 {
   longlong lVar1;
@@ -2459,9 +2613,9 @@ void FUN_18017ce40(undefined8 param_1,longlong param_2)
 
 
 
-/* FUN_18017cf80 @ 0x18017cf80 */
+/* scene_events_apply_to_all @ 0x18017cf80 */
 
-void FUN_18017cf80(undefined8 param_1,longlong param_2)
+void scene_events_apply_to_all(undefined8 param_1,longlong param_2)
 
 {
   longlong *plVar1;
@@ -2594,9 +2748,9 @@ LAB_18017d0af:
 
 
 
-/* FUN_18017d240 @ 0x18017d240 */
+/* acquire_event_handle @ 0x18017d240 */
 
-longlong * FUN_18017d240(longlong param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
+longlong * acquire_event_handle(longlong param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   longlong *plVar1;
@@ -2619,7 +2773,7 @@ longlong * FUN_18017d240(longlong param_1,longlong *param_2,undefined8 param_3,u
     if (plVar1 != (longlong *)0x0) {
       (**(code **)(*plVar1 + 0x28))(plVar1);
     }
-    FUN_1800c3bf0(param_1 + 0x168,(longlong)iVar2 + -1,param_3,param_4,uVar3,uVar4);
+    vector_resize_pointers(param_1 + 0x168,(longlong)iVar2 + -1,param_3,param_4,uVar3,uVar4);
     *param_2 = (longlong)plVar1;
   }
   iVar2 = _Mtx_unlock(param_1 + 0xd0);
@@ -2632,9 +2786,9 @@ longlong * FUN_18017d240(longlong param_1,longlong *param_2,undefined8 param_3,u
 
 
 
-/* FUN_18017d320 @ 0x18017d320 */
+/* release_event_handle @ 0x18017d320 */
 
-void FUN_18017d320(undefined8 param_1,longlong *param_2)
+void release_event_handle(undefined8 param_1,longlong *param_2)
 
 {
   longlong lVar1;
@@ -2722,9 +2876,9 @@ LAB_18017d4c9:
 
 
 
-/* FUN_18017d500 @ 0x18017d500 */
+/* add_sound_asset_entry @ 0x18017d500 */
 
-void FUN_18017d500(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
+void add_sound_asset_entry(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
 
 {
   longlong lVar1;
@@ -2747,7 +2901,7 @@ void FUN_18017d500(longlong param_1,longlong param_2,undefined8 param_3,undefine
   local_2c = *(undefined4 *)(param_2 + 0x20);
   local_28 = 1;
   lVar1 = (longlong)*(int *)(param_1 + 0xc0) * 0x30 + param_1;
-  FUN_180061bb0(lVar1,&local_50,param_3,param_4,uVar2);
+  varstring_move_assign(lVar1,&local_50,param_3,param_4,uVar2);
   *(undefined4 *)(lVar1 + 0x20) = local_30;
   *(undefined4 *)(lVar1 + 0x24) = local_2c;
   *(undefined1 *)(lVar1 + 0x28) = local_28;
@@ -2888,12 +3042,12 @@ void project_load_asset_files(void)
         local_3260 = local_3250;
         local_3258 = &local_250;
         local_250 = &LAB_18005e2c0;
-        local_248 = FUN_18005e2e0;
+        local_248 = pool_allocator_free;
         local_3320 = 0;
         uStack_3318 = 0;
         local_3310 = 0;
         local_3308 = 10;
-        _eh_vector_constructor_iterator_(local_238,0x20,0x10,FUN_18005afa0,FUN_180048600);
+        _eh_vector_constructor_iterator_(local_238,0x20,0x10,container_head_init_10,free_if_nonnull);
         puVar15 = &DAT_180a6d643;
         if (local_3380 != (undefined1 *)0x0) {
           puVar15 = local_3380;
@@ -2922,7 +3076,7 @@ void project_load_asset_files(void)
           puVar8[-2] = (ulonglong)(-(int)puVar8 & 7) + (longlong)puVar8;
           puVar8[-1] = puVar3;
           *puVar3 = &LAB_18005e2c0;
-          puVar8[0x601] = FUN_18005e2e0;
+          puVar8[0x601] = pool_allocator_free;
           uVar22 = (int)uVar28 + 1;
           uVar28 = (ulonglong)uVar22;
           puVar8 = puVar8 + 0x611;
@@ -3080,7 +3234,7 @@ LAB_18017de2b:
           if ((int)(uVar19 >> 0x20) != 0) {
             do {
               local_3350 = uVar20 + (longlong)puVar29;
-              FUN_18005b1a0(local_3350 + 0x60);
+              memory_pool_clear(local_3350 + 0x60);
               uVar20 = (ulonglong)(uint)((int)uVar20 + (int)uVar19);
               uVar28 = uVar28 - 1;
             } while (uVar28 != 0);
@@ -3106,11 +3260,11 @@ LAB_18017de2b:
         if (bVar30) {
           FUN_18074b280(puVar29);
         }
-        _eh_vector_destructor_iterator_(local_238,0x20,0x10,FUN_180048600);
+        _eh_vector_destructor_iterator_(local_238,0x20,0x10,free_if_nonnull);
         if (local_3320 != 0) {
           FUN_18074b280();
         }
-        FUN_18005b1a0(&local_3268);
+        memory_pool_clear(&local_3268);
         local_3388 = rglVarString::vftable;
         if (local_3380 != (undefined1 *)0x0) {
           FUN_18074b280();
@@ -3125,7 +3279,7 @@ LAB_18017de2b:
   }
   while (pppppuVar1 != (undefined8 *****)0x0) {
     local_33c0 = pppppuVar1;
-    FUN_180061c80(&local_33b8,*pppppuVar1);
+    tree_nodes_recursive_free(&local_33b8,*pppppuVar1);
     pppppuVar11 = (undefined8 *****)pppppuVar1[1];
     pppppuVar26 = pppppuVar1 + 4;
     *pppppuVar26 = (undefined8 ****)rglVarString::vftable;
@@ -3230,7 +3384,7 @@ LAB_18017dc47:
   uVar31 = FUN_1807727b0(lVar17,pppppuVar26,&local_33b8,uVar24);
   local_3398 = local_3398 + 1;
 LAB_18017dcf3:
-  FUN_18017ab70(uVar31,lVar27,&local_33e0,local_33f8[0]);
+  sound_register_by_name(uVar31,lVar27,&local_33e0,local_33f8[0]);
 LAB_18017dd0f:
   pcVar25 = "file";
   do {
@@ -3280,7 +3434,7 @@ LAB_18017ddc3:
     *(undefined8 *)(lVar17 + 0x20) = 0;
   }
   puVar29[uVar28 * 0x611 + 8] = 0;
-  FUN_18005b1a0(puVar29 + uVar28 * 0x611 + 0xc);
+  memory_pool_clear(puVar29 + uVar28 * 0x611 + 0xc);
 LAB_18017de11:
   uVar22 = iVar18 + 1;
   uVar19 = (ulonglong)uVar22;
@@ -3387,7 +3541,7 @@ void project_load_asset_files_v2(void)
   lVar21 = *DAT_180d91cf0;
   local_33b8 = (undefined8 *******)local_32e8;
   uVar7 = FUN_180722d50(local_32e8);
-  iVar6 = FUN_1801658a0(lVar21,uVar7);
+  iVar6 = module_map_find_index(lVar21,uVar7);
   local_3388 = 3;
   local_33b0 = &local_33b0;
   local_33a8 = &local_33b0;
@@ -3419,12 +3573,12 @@ void project_load_asset_files_v2(void)
     local_3260 = local_3250;
     local_3258 = &local_250;
     local_250 = &LAB_18005e2c0;
-    local_248 = FUN_18005e2e0;
+    local_248 = pool_allocator_free;
     local_3318 = 0;
     uStack_3310 = 0;
     local_3308 = 0;
     local_3300 = 10;
-    _eh_vector_constructor_iterator_(local_238,0x20,0x10,FUN_18005afa0,FUN_180048600);
+    _eh_vector_constructor_iterator_(local_238,0x20,0x10,container_head_init_10,free_if_nonnull);
     puVar16 = &DAT_180a6d643;
     if (local_3370 != (undefined1 *)0x0) {
       puVar16 = local_3370;
@@ -3434,7 +3588,7 @@ void project_load_asset_files_v2(void)
     puStack_3330 = (undefined8 *)0x0;
     local_3328 = 0;
     local_3320 = 3;
-    pppppppuVar8 = (undefined8 *******)FUN_18017ec80(0x10);
+    pppppppuVar8 = (undefined8 *******)allocate_asset_entry_array(0x10);
     local_3380 = &local_33d8;
     local_33b8 = pppppppuVar8;
     FUN_180722e70(&local_33d8,lVar21);
@@ -3584,7 +3738,7 @@ LAB_18017e483:
           ppuVar23[4] = (undefined *)0x0;
         }
         local_3380[8] = (undefined **)0x0;
-        FUN_18005b1a0(local_3380 + 0xc);
+        memory_pool_clear(local_3380 + 0xc);
         pppppppuVar8 = local_33b8;
 LAB_18017e811:
         local_33e0 = iVar20 + 1;
@@ -3592,7 +3746,7 @@ LAB_18017e811:
         if (iVar6 <= local_33e0) break;
       } while( true );
     }
-    FUN_18017ed70(pppppppuVar8);
+    free_asset_entry_array(pppppppuVar8);
     puVar4 = puStack_3330;
     puVar3 = local_3338;
     for (puVar24 = local_3338; puVar24 != puVar4; puVar24 = puVar24 + 4) {
@@ -3601,11 +3755,11 @@ LAB_18017e811:
     if (puVar3 != (undefined8 *)0x0) {
       FUN_18074b280(puVar3);
     }
-    _eh_vector_destructor_iterator_(local_238,0x20,0x10,FUN_180048600);
+    _eh_vector_destructor_iterator_(local_238,0x20,0x10,free_if_nonnull);
     if (local_3318 != 0) {
       FUN_18074b280();
     }
-    FUN_18005b1a0(&local_3268);
+    memory_pool_clear(&local_3268);
     local_3378 = rglVarString::vftable;
     if (local_3370 != (undefined1 *)0x0) {
       FUN_18074b280();
@@ -3618,7 +3772,7 @@ LAB_18017e811:
   }
   while (pppppppuVar8 != (undefined8 *******)0x0) {
     local_33b8 = pppppppuVar8;
-    FUN_180061c80(&local_33b0,*pppppppuVar8);
+    tree_nodes_recursive_free(&local_33b0,*pppppppuVar8);
     pppppppuVar12 = (undefined8 *******)pppppppuVar8[1];
     pppppppuVar22 = pppppppuVar8 + 4;
     *pppppppuVar22 = (undefined8 ******)rglVarString::vftable;
@@ -3779,7 +3933,7 @@ LAB_18017e6c5:
     *pppppppuVar8 = (undefined8 ******)rglString_base::vftable;
     uVar28 = FUN_18074b280(lVar19);
   }
-  FUN_18017ab70(uVar28,lVar21,&local_33d8,local_33e8[0]);
+  sound_register_by_name(uVar28,lVar21,&local_33d8,local_33e8[0]);
 LAB_18017e70a:
   pcVar25 = "file";
   do {
@@ -3824,9 +3978,9 @@ LAB_18017e785:
 
 
 
-/* FUN_18017e960 @ 0x18017e960 */
+/* feed_decoded_audio_samples @ 0x18017e960 */
 
-void FUN_18017e960(undefined8 param_1,longlong param_2,int param_3,undefined8 param_4,
+void feed_decoded_audio_samples(undefined8 param_1,longlong param_2,int param_3,undefined8 param_4,
                   undefined4 *param_5)
 
 {
@@ -3907,12 +4061,12 @@ LAB_18017ea57:
 
 
 
-/* FUN_18017eb30 @ 0x18017eb30 */
+/* decode_audio_stream_chunk @ 0x18017eb30 */
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_18017eb30(undefined8 param_1,uint param_2,undefined8 param_3,undefined4 param_4,
+void decode_audio_stream_chunk(undefined8 param_1,uint param_2,undefined8 param_3,undefined4 param_4,
                   void *param_5,int *param_6)
 
 {
@@ -3971,10 +4125,10 @@ LAB_18017ebb9:
 
 
 
-/* FUN_18017ec80 @ 0x18017ec80 */
+/* allocate_asset_entry_array @ 0x18017ec80 */
 
 ulonglong *
-FUN_18017ec80(ulonglong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+allocate_asset_entry_array(ulonglong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   ulonglong *puVar1;
@@ -4002,7 +4156,7 @@ FUN_18017ec80(ulonglong param_1,undefined8 param_2,undefined8 param_3,undefined8
       puVar3[-2] = (ulonglong)(-(int)puVar3 & 7) + (longlong)puVar3;
       puVar3[-1] = (ulonglong)puVar1;
       *puVar1 = (ulonglong)&LAB_18005e2c0;
-      puVar3[0x601] = (ulonglong)FUN_18005e2e0;
+      puVar3[0x601] = (ulonglong)pool_allocator_free;
       iVar4 = iVar4 + 1;
       puVar3 = puVar3 + 0x611;
     } while ((ulonglong)(longlong)iVar4 < param_1);
@@ -4013,9 +4167,9 @@ FUN_18017ec80(ulonglong param_1,undefined8 param_2,undefined8 param_3,undefined8
 
 
 
-/* FUN_18017ed70 @ 0x18017ed70 */
+/* free_asset_entry_array @ 0x18017ed70 */
 
-void FUN_18017ed70(longlong param_1)
+void free_asset_entry_array(longlong param_1)
 
 {
   ulonglong uVar1;
@@ -4028,7 +4182,7 @@ void FUN_18017ed70(longlong param_1)
     uVar3 = 0;
     if ((int)(uVar1 >> 0x20) != 0) {
       do {
-        FUN_18005b1a0(uVar3 + param_1 + 0x60);
+        memory_pool_clear(uVar3 + param_1 + 0x60);
         uVar3 = (ulonglong)(uint)((int)uVar3 + (int)uVar1);
         uVar2 = uVar2 - 1;
       } while (uVar2 != 0);
@@ -4041,12 +4195,12 @@ void FUN_18017ed70(longlong param_1)
 
 
 
-/* FUN_18017edf0 @ 0x18017edf0 */
+/* hash_table_destructor @ 0x18017edf0 */
 
-void FUN_18017edf0(longlong param_1)
+void hash_table_destructor(longlong param_1)
 
 {
-  FUN_18017ee20();
+  hash_table_clear();
   if ((1 < *(ulonglong *)(param_1 + 0x10)) && (*(longlong *)(param_1 + 8) != 0)) {
     FUN_18074b280();
     return;
@@ -4057,9 +4211,9 @@ void FUN_18017edf0(longlong param_1)
 
 
 
-/* FUN_18017ee20 @ 0x18017ee20 */
+/* hash_table_clear @ 0x18017ee20 */
 
-void FUN_18017ee20(longlong param_1)
+void hash_table_clear(longlong param_1)
 
 {
   ulonglong uVar1;
@@ -4096,9 +4250,9 @@ void FUN_18017ee20(longlong param_1)
 
 
 
-/* FUN_18017eec0 @ 0x18017eec0 */
+/* hash_table_destructor_no_release @ 0x18017eec0 */
 
-void FUN_18017eec0(longlong param_1)
+void hash_table_destructor_no_release(longlong param_1)
 
 {
   ulonglong uVar1;
@@ -4136,9 +4290,9 @@ void FUN_18017eec0(longlong param_1)
 
 
 
-/* FUN_18017ef60 @ 0x18017ef60 */
+/* var_string_swap @ 0x18017ef60 */
 
-void FUN_18017ef60(longlong *param_1,longlong *param_2)
+void var_string_swap(longlong *param_1,longlong *param_2)
 
 {
   undefined4 uVar1;
@@ -4164,7 +4318,7 @@ void FUN_18017ef60(longlong *param_1,longlong *param_2)
   local_30 = lVar4;
   local_28 = uVar1;
   if (param_1 != param_2) {
-    FUN_18005c720(param_1);
+    var_string_move_assign(param_1);
     lVar5 = *param_1;
     *param_1 = *param_2;
     *param_2 = lVar5;
@@ -4180,7 +4334,7 @@ void FUN_18017ef60(longlong *param_1,longlong *param_2)
   }
   lVar5 = lVar2;
   if (param_2 != &local_40) {
-    FUN_18005c720(param_2);
+    var_string_move_assign(param_2);
     lVar5 = *param_2;
     *param_2 = lVar2;
     lStack_38 = param_2[1];
@@ -4200,9 +4354,9 @@ void FUN_18017ef60(longlong *param_1,longlong *param_2)
 
 
 
-/* FUN_18017f080 @ 0x18017f080 */
+/* hash_table_insert @ 0x18017f080 */
 
-undefined8 * FUN_18017f080(longlong param_1,undefined8 *param_2,int *param_3)
+undefined8 * hash_table_insert(longlong param_1,undefined8 *param_2,int *param_3)
 
 {
   int iVar1;
@@ -4229,7 +4383,7 @@ undefined8 * FUN_18017f080(longlong param_1,undefined8 *param_2,int *param_3)
                     *(undefined4 *)(param_1 + 0x18),1);
       if ((char)local_res8 != '\0') {
         uVar5 = (ulonglong)(longlong)iVar1 % (ulonglong)local_res8._4_4_;
-        FUN_18017f1e0(param_1,local_res8._4_4_);
+        hash_table_rehash(param_1,local_res8._4_4_);
       }
       *(undefined8 *)(piVar4 + 4) = *(undefined8 *)(*(longlong *)(param_1 + 8) + uVar5 * 8);
       *(int **)(*(longlong *)(param_1 + 8) + uVar5 * 8) = piVar4;
@@ -4257,9 +4411,9 @@ undefined8 * FUN_18017f080(longlong param_1,undefined8 *param_2,int *param_3)
 
 
 
-/* FUN_18017f1e0 @ 0x18017f1e0 */
+/* hash_table_rehash @ 0x18017f1e0 */
 
-void FUN_18017f1e0(longlong param_1,ulonglong param_2)
+void hash_table_rehash(longlong param_1,ulonglong param_2)
 
 {
   size_t _Size;
@@ -4301,9 +4455,9 @@ void FUN_18017f1e0(longlong param_1,ulonglong param_2)
 
 
 
-/* FUN_18017f2c0 @ 0x18017f2c0 */
+/* varstring_vector_grow_push @ 0x18017f2c0 */
 
-void FUN_18017f2c0(longlong *param_1,longlong param_2)
+void varstring_vector_grow_push(longlong *param_1,longlong param_2)
 
 {
   undefined8 *puVar1;
@@ -4384,9 +4538,9 @@ LAB_18017f34e:
 
 
 
-/* FUN_18017f4b0 @ 0x18017f4b0 */
+/* rand_xorshift_float @ 0x18017f4b0 */
 
-float FUN_18017f4b0(uint *param_1)
+float rand_xorshift_float(uint *param_1)
 
 {
   uint uVar1;
@@ -4401,9 +4555,9 @@ float FUN_18017f4b0(uint *param_1)
 
 
 
-/* FUN_18017f4e0 @ 0x18017f4e0 */
+/* sound_event_delete_op @ 0x18017f4e0 */
 
-void * FUN_18017f4e0(void *param_1,ulonglong param_2)
+void * sound_event_delete_op(void *param_1,ulonglong param_2)
 
 {
   rglsound_event_delete_log();
@@ -4416,10 +4570,10 @@ void * FUN_18017f4e0(void *param_1,ulonglong param_2)
 
 
 
-/* FUN_18017f520 @ 0x18017f520 */
+/* sound_descriptor_init @ 0x18017f520 */
 
 undefined4 *
-FUN_18017f520(undefined4 *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+sound_descriptor_init(undefined4 *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   longlong *plVar1;
@@ -4443,9 +4597,9 @@ FUN_18017f520(undefined4 *param_1,undefined8 param_2,undefined8 param_3,undefine
 
 
 
-/* FUN_18017f590 @ 0x18017f590 */
+/* sound_event_handle_delete_op @ 0x18017f590 */
 
-void * FUN_18017f590(void *param_1,ulonglong param_2)
+void * sound_event_handle_delete_op(void *param_1,ulonglong param_2)
 
 {
   rglsound_event_delete_log();
@@ -4458,9 +4612,9 @@ void * FUN_18017f590(void *param_1,ulonglong param_2)
 
 
 
-/* FUN_18017f5e0 @ 0x18017f5e0 */
+/* init_float_minmax @ 0x18017f5e0 */
 
-undefined8 * FUN_18017f5e0(undefined8 param_1,undefined8 *param_2)
+undefined8 * init_float_minmax(undefined8 param_1,undefined8 *param_2)
 
 {
   *(undefined4 *)((longlong)param_2 + 0xc) = 0x7f7fffff;
@@ -4472,11 +4626,11 @@ undefined8 * FUN_18017f5e0(undefined8 param_1,undefined8 *param_2)
 
 
 
-/* FUN_18017f600 @ 0x18017f600 */
+/* init_default_struct16 @ 0x18017f600 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined8 * FUN_18017f600(undefined8 param_1,undefined8 *param_2)
+undefined8 * init_default_struct16(undefined8 param_1,undefined8 *param_2)
 
 {
   undefined8 uVar1;
@@ -4490,9 +4644,9 @@ undefined8 * FUN_18017f600(undefined8 param_1,undefined8 *param_2)
 
 
 
-/* FUN_18017f610 @ 0x18017f610 */
+/* invoke_custom_deleter @ 0x18017f610 */
 
-void FUN_18017f610(undefined8 param_1,longlong param_2)
+void invoke_custom_deleter(undefined8 param_1,longlong param_2)
 
 {
   if (*(code **)(param_2 + 0x10) != (code *)0x0) {
@@ -4507,10 +4661,10 @@ void FUN_18017f610(undefined8 param_1,longlong param_2)
 
 
 
-/* FUN_18017f650 @ 0x18017f650 */
+/* init_sound_param_descriptor @ 0x18017f650 */
 
 undefined8 *
-FUN_18017f650(undefined8 *param_1,undefined4 *param_2,longlong param_3,int param_4,
+init_sound_param_descriptor(undefined8 *param_1,undefined4 *param_2,longlong param_3,int param_4,
              undefined1 param_5)
 
 {
@@ -4543,12 +4697,12 @@ FUN_18017f650(undefined8 *param_1,undefined4 *param_2,longlong param_3,int param
 
 
 
-/* FUN_18017f6b0 @ 0x18017f6b0 */
+/* sound_param_registry_init @ 0x18017f6b0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-longlong FUN_18017f6b0(longlong param_1)
+longlong sound_param_registry_init(longlong param_1)
 
 {
   longlong lVar1;
@@ -4631,1060 +4785,1060 @@ longlong FUN_18017f6b0(longlong param_1)
   local_10 = DAT_180cfa388 ^ (ulonglong)auStack_e48;
   local_e10 = param_1;
   local_28 = param_1;
-  FUN_18008b3d0();
+  vector_init_32byte();
   lVar1 = param_1 + 0x20;
   local_38._0_4_ = 3;
   local_28 = lVar1;
   FUN_180183ab0(lVar1,&local_38);
   local_28 = param_1 + 0x50;
   local_38._0_4_ = 3;
-  FUN_180183a50(local_28,&local_38);
+  init_descriptor_defaults(local_28,&local_38);
   local_38._0_4_ = 0;
   local_e28 = 0;
-  FUN_180183b10(lVar1,&local_28,local_e18,&local_38);
+  hashtable_insert_small_node(lVar1,&local_28,local_e18,&local_38);
   *(undefined4 *)(local_28 + 4) = 0x19;
   local_38._0_4_ = 2;
   local_e28 = 2;
-  FUN_180183b10(lVar1,&local_28,local_e18,&local_38);
+  hashtable_insert_small_node(lVar1,&local_28,local_e18,&local_38);
   *(undefined4 *)(local_28 + 4) = 0x2d;
   local_38._0_4_ = 1;
   local_e28 = 1;
-  FUN_180183b10(lVar1,&local_28,local_e18,&local_38);
+  hashtable_insert_small_node(lVar1,&local_28,local_e18,&local_38);
   *(undefined4 *)(local_28 + 4) = 0x2c;
   local_38._0_4_ = 3;
   local_e28 = 3;
-  FUN_180183b10(lVar1,&local_28,local_e18,&local_38);
+  hashtable_insert_small_node(lVar1,&local_28,local_e18,&local_38);
   *(undefined4 *)(local_28 + 4) = 0x14;
   local_38._0_4_ = 4;
   local_e28 = 4;
-  FUN_180183b10(lVar1,&local_28,local_e18,&local_38);
+  hashtable_insert_small_node(lVar1,&local_28,local_e18,&local_38);
   *(undefined4 *)(local_28 + 4) = 0x2f;
   local_38._0_4_ = 5;
   local_e28 = 5;
-  FUN_180183b10(lVar1,&local_28,local_e18,&local_38);
+  hashtable_insert_small_node(lVar1,&local_28,local_e18,&local_38);
   *(undefined4 *)(local_28 + 4) = 0x15;
   local_38._0_4_ = 7;
   local_e28 = 7;
-  FUN_180183b10(lVar1,&local_28,local_e18,&local_38);
+  hashtable_insert_small_node(lVar1,&local_28,local_e18,&local_38);
   *(undefined4 *)(local_28 + 4) = 0x39;
   local_38._0_4_ = 6;
   local_e28 = 6;
-  FUN_180183b10(lVar1,&local_28,local_e18,&local_38);
+  hashtable_insert_small_node(lVar1,&local_28,local_e18,&local_38);
   *(undefined4 *)(local_28 + 4) = 0x2e;
   local_38._0_4_ = 8;
   local_e28 = 8;
-  FUN_180183b10(lVar1,&local_28,local_e18,&local_38);
+  hashtable_insert_small_node(lVar1,&local_28,local_e18,&local_38);
   *(undefined4 *)(local_28 + 4) = 0x13;
   local_38._0_4_ = 9;
   local_e28 = 9;
-  FUN_180183b10(lVar1,&local_28,local_e18,&local_38);
+  hashtable_insert_small_node(lVar1,&local_28,local_e18,&local_38);
   *(undefined4 *)(local_28 + 4) = 0xe0;
   local_38._0_4_ = 10;
   local_e28 = 10;
-  FUN_180183b10(lVar1,&local_28,local_e18,&local_38);
+  hashtable_insert_small_node(lVar1,&local_28,local_e18,&local_38);
   *(undefined4 *)(local_28 + 4) = 0x22;
   local_38._0_4_ = 0xb;
   local_e28 = 0xb;
-  FUN_180183b10(lVar1,&local_28,local_e18,&local_38);
+  hashtable_insert_small_node(lVar1,&local_28,local_e18,&local_38);
   *(undefined4 *)(local_28 + 4) = 0x16;
   local_38._0_4_ = 0xc;
   local_e28 = 0xc;
-  FUN_180183b10(lVar1,&local_28,local_e18,&local_38);
+  hashtable_insert_small_node(lVar1,&local_28,local_e18,&local_38);
   *(undefined4 *)(local_28 + 4) = 0x31;
   local_38._0_4_ = 0xd;
   local_e28 = 0xd;
-  FUN_180183b10(lVar1,&local_28,local_e18,&local_38);
+  hashtable_insert_small_node(lVar1,&local_28,local_e18,&local_38);
   *(undefined4 *)(local_28 + 4) = 0x30;
   local_38._0_4_ = 0xe;
   local_e28 = 0xe;
-  FUN_180183b10(lVar1,&local_28,local_e18,&local_38);
+  hashtable_insert_small_node(lVar1,&local_28,local_e18,&local_38);
   *(undefined4 *)(local_28 + 4) = 0x11;
   local_38._0_4_ = 0xf;
   local_e28 = 0xf;
-  FUN_180183b10(lVar1,&local_28,local_e18,&local_38);
+  hashtable_insert_small_node(lVar1,&local_28,local_e18,&local_38);
   *(undefined4 *)(local_28 + 4) = 0x1e;
   local_38._0_4_ = 0x10;
   local_e28 = 0x10;
-  FUN_180183b10(lVar1,&local_28,local_e18,&local_38);
+  hashtable_insert_small_node(lVar1,&local_28,local_e18,&local_38);
   *(undefined4 *)(local_28 + 4) = 0x1f;
   local_38._0_4_ = 0x11;
   local_e28 = 0x11;
-  FUN_180183b10(lVar1,&local_28,local_e18,&local_38);
+  hashtable_insert_small_node(lVar1,&local_28,local_e18,&local_38);
   *(undefined4 *)(local_28 + 4) = 0x20;
   local_38._0_4_ = 0x12;
   local_e28 = 0x12;
-  FUN_180183b10(lVar1,&local_28,local_e18,&local_38);
+  hashtable_insert_small_node(lVar1,&local_28,local_e18,&local_38);
   *(undefined4 *)(local_28 + 4) = 0x12;
   local_38._0_4_ = 0x13;
   local_e28 = 0x13;
-  FUN_180183b10(lVar1,&local_28,local_e18,&local_38);
+  hashtable_insert_small_node(lVar1,&local_28,local_e18,&local_38);
   *(undefined4 *)(local_28 + 4) = 0x10;
   local_38._0_4_ = 0x14;
   local_e28 = 0x14;
-  FUN_180183b10(lVar1,&local_28,local_e18,&local_38);
+  hashtable_insert_small_node(lVar1,&local_28,local_e18,&local_38);
   *(undefined4 *)(local_28 + 4) = 0x21;
   local_38._0_4_ = 0x15;
   local_e28 = 0x15;
-  FUN_180183b10(lVar1,&local_28,local_e18,&local_38);
+  hashtable_insert_small_node(lVar1,&local_28,local_e18,&local_38);
   *(undefined4 *)(local_28 + 4) = 0x17;
   local_38 = CONCAT44(local_38._4_4_,0x16);
   local_e28 = 0x16;
-  FUN_180183b10(lVar1,&local_28,local_e18,&local_38);
+  hashtable_insert_small_node(lVar1,&local_28,local_e18,&local_38);
   *(undefined4 *)(local_28 + 4) = 0x25;
   local_38 = 0x380000001d;
   uStack_30._0_4_ = 0x11;
   local_28 = 0;
   local_20 = 1;
   local_e28._0_1_ = 1;
-  FUN_18017f650(local_e00,&local_38,&local_28,3);
-  FUN_180183470(param_1,10,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,3);
+  render_state_cache_get_or_insert(param_1,10,local_e00);
   local_38 = 0x380000001d;
   uStack_30._0_4_ = 0x2d;
   local_28 = 0;
   local_20 = 1;
   local_e28._0_1_ = 1;
-  FUN_18017f650(local_e00,&local_38,&local_28,3);
-  FUN_180183470(param_1,0xb,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,3);
+  render_state_cache_get_or_insert(param_1,0xb,local_e00);
   local_38 = 0x32000000e0;
   local_28 = 1;
   local_e28._0_1_ = 1;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x54,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x54,local_e00);
   local_38._0_4_ = 0x38;
   local_38._4_4_ = 0x32;
   uStack_30._0_4_ = 0xe0;
   local_28 = 0;
   local_20 = 1;
   local_e28._0_1_ = 1;
-  FUN_18017f650(local_e00,&local_38,&local_28,3);
-  FUN_180183470(param_1,0x55,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,3);
+  render_state_cache_get_or_insert(param_1,0x55,local_e00);
   local_28 = CONCAT44(local_28._4_4_,0xd2);
   local_38 = CONCAT44(local_38._4_4_,1);
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_28,&local_38,1);
-  FUN_180183470(param_1,0xc,local_e00);
+  init_sound_param_descriptor(local_e00,&local_28,&local_38,1);
+  render_state_cache_get_or_insert(param_1,0xc,local_e00);
   local_38 = 0x2600000025;
   local_28 = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,8,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,8,local_e00);
   local_38 = 0x380000001d;
   uStack_30._0_4_ = 0x24;
   local_28 = 0;
   local_20 = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,3);
-  FUN_180183470(param_1,0x10,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,3);
+  render_state_cache_get_or_insert(param_1,0x10,local_e00);
   local_38 = 0x1e0000001d;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0,local_e00);
   local_38 = 0x2e0000001d;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,3,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,3,local_e00);
   local_38 = 0x1e00000038;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0xd,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0xd,local_e00);
   local_38 = 0x2f0000001d;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0xbe,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0xbe,local_e00);
   local_38 = 0x140000001d;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x11,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x11,local_e00);
   local_38 = 0x180000001d;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x12,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x12,local_e00);
   local_38 = 0x1100000038;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x13,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x13,local_e00);
   local_38 = 0x2600000038;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x14,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x14,local_e00);
   local_38 = 0x1f00000038;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x15,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x15,local_e00);
   local_38 = 0x2f00000038;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x1a,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x1a,local_e00);
   local_38 = 0x2000000038;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x1c,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x1c,local_e00);
   local_38 = 0x2a00000038;
   uStack_30._0_4_ = 0x20;
   local_28 = 0;
   local_20 = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,3);
-  FUN_180183470(param_1,0x1f,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,3);
+  render_state_cache_get_or_insert(param_1,0x1f,local_e00);
   local_38 = 0x2c0000001d;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,2,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,2,local_e00);
   local_38 = 0x150000001d;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,1,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,1,local_e00);
   local_38 = 0x2a0000001d;
   uStack_30._0_4_ = 0x1f;
   local_28 = 0;
   local_20 = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,3);
-  FUN_180183470(param_1,0x16,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,3);
+  render_state_cache_get_or_insert(param_1,0x16,local_e00);
   local_38 = 0xf0000001d;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x23,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x23,local_e00);
   local_38 = 0x30000001d;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x24,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x24,local_e00);
   local_38 = 0x2a0000001d;
   uStack_30._0_4_ = 0x52;
   local_28 = 0;
   local_20 = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,3);
-  FUN_180183470(param_1,0x25,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,3);
+  render_state_cache_get_or_insert(param_1,0x25,local_e00);
   local_38 = 0x1d0000002a;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x26,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x26,local_e00);
   local_38 = 0x570000001d;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0xc5,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0xc5,local_e00);
   local_38 = 0x390000001d;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x30,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x30,local_e00);
   local_38 = 0x2a0000001d;
   uStack_30._0_4_ = 0x39;
   local_28 = 0;
   local_20 = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,3);
-  FUN_180183470(param_1,0x31,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,3);
+  render_state_cache_get_or_insert(param_1,0x31,local_e00);
   local_38 = 0x170000001d;
   local_28 = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x39,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x39,local_e00);
   local_38 = 0x1000000038;
   local_28 = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,4,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,4,local_e00);
   local_38 = 0x380000001d;
   uStack_30 = CONCAT44(uStack_30._4_4_,0x18);
   local_28 = 0;
   local_20 = 1;
   local_e28._0_1_ = 1;
-  FUN_18017f650(local_e00,&local_38,&local_28,3);
-  FUN_180183470(param_1,0x3a,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,3);
+  render_state_cache_get_or_insert(param_1,0x3a,local_e00);
   local_28 = 0x380000001d;
   local_20 = 0x2a;
   local_1c = 0x18;
   local_38 = _DAT_180b27920;
   uStack_30 = _UNK_180b27928;
   local_e28._0_1_ = 1;
-  FUN_18017f650(local_e00,&local_28,&local_38,4);
-  FUN_180183470(param_1,0x3b,local_e00);
+  init_sound_param_descriptor(local_e00,&local_28,&local_38,4);
+  render_state_cache_get_or_insert(param_1,0x3b,local_e00);
   local_38 = 0x380000001d;
   uStack_30._0_4_ = 0x16;
   local_28 = 0;
   local_20 = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,3);
-  FUN_180183470(param_1,0x3c,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,3);
+  render_state_cache_get_or_insert(param_1,0x3c,local_e00);
   local_38 = 0x380000001d;
   uStack_30 = CONCAT44(uStack_30._4_4_,0x19);
   local_28 = 0;
   local_20 = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,3);
-  FUN_180183470(param_1,0x3d,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,3);
+  render_state_cache_get_or_insert(param_1,0x3d,local_e00);
   local_38 = 0x420000001d;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x3e,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x3e,local_e00);
   local_28 = 0x380000001d;
   local_20 = 0x2a;
   local_1c = 0xc9;
   local_38 = _DAT_180b27920;
   uStack_30 = _UNK_180b27928;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_28,&local_38,4);
-  FUN_180183470(param_1,0x3f,local_e00);
+  init_sound_param_descriptor(local_e00,&local_28,&local_38,4);
+  render_state_cache_get_or_insert(param_1,0x3f,local_e00);
   local_28 = 0x380000001d;
   local_20 = 0x2a;
   local_1c = 0xd1;
   local_38 = _DAT_180b27920;
   uStack_30 = _UNK_180b27928;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_28,&local_38,4);
-  FUN_180183470(param_1,0x40,local_e00);
+  init_sound_param_descriptor(local_e00,&local_28,&local_38,4);
+  render_state_cache_get_or_insert(param_1,0x40,local_e00);
   local_38 = 0x380000001d;
   uStack_30._0_4_ = 0xc9;
   local_28 = 0;
   local_20 = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,3);
-  FUN_180183470(param_1,0x41,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,3);
+  render_state_cache_get_or_insert(param_1,0x41,local_e00);
   local_38 = 0x380000001d;
   uStack_30._0_4_ = 0xd1;
   local_28 = 0;
   local_20 = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,3);
-  FUN_180183470(param_1,0x42,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,3);
+  render_state_cache_get_or_insert(param_1,0x42,local_e00);
   local_38 = 0x380000001d;
   uStack_30._0_4_ = 0xcf;
   local_28 = 0;
   local_20 = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,3);
-  FUN_180183470(param_1,0x43,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,3);
+  render_state_cache_get_or_insert(param_1,0x43,local_e00);
   local_38 = 0x380000001d;
   local_28 = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x44,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x44,local_e00);
   local_38 = 0x100000002a;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x45,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x45,local_e00);
   local_38 = 0x300000002a;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x47,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x47,local_e00);
   local_38 = 0x2f0000002a;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x48,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x48,local_e00);
   local_38 = 0x2a00000038;
   uStack_30 = CONCAT44(uStack_30._4_4_,0x1e);
   local_28 = 0;
   local_20 = 2;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,3);
-  FUN_180183470(param_1,0x49,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,3);
+  render_state_cache_get_or_insert(param_1,0x49,local_e00);
   local_28 = 0x2a0000001d;
   local_20 = 0x1e;
   local_1c = 0x10;
   local_38 = _DAT_180b27920;
   uStack_30 = _UNK_180b27928;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_28,&local_38,4);
-  FUN_180183470(param_1,0x4a,local_e00);
+  init_sound_param_descriptor(local_e00,&local_28,&local_38,4);
+  render_state_cache_get_or_insert(param_1,0x4a,local_e00);
   local_38 = 0xf3000000f9;
   local_28 = 0x200000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x4b,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x4b,local_e00);
   local_38 = 0x20000001d;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x19,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x19,local_e00);
   local_38 = 0x1e0000001d;
   uStack_30._0_4_ = 0x10;
   local_28 = 0;
   local_20 = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,3);
-  FUN_180183470(param_1,5,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,3);
+  render_state_cache_get_or_insert(param_1,5,local_e00);
   local_38 = 0xf0000000f9;
   local_28 = 0x200000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,6,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,6,local_e00);
   local_38 = 0x380000001d;
   uStack_30 = CONCAT44(uStack_30._4_4_,0x30);
   local_28 = 0;
   local_20 = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,3);
-  FUN_180183470(param_1,0x4c,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,3);
+  render_state_cache_get_or_insert(param_1,0x4c,local_e00);
   local_38 = 0x430000001d;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x4d,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x4d,local_e00);
   local_38 = 0x4e0000002a;
   local_28 = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x4e,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x4e,local_e00);
   local_38 = 0x4a0000002a;
   local_28 = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x4f,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x4f,local_e00);
   local_38 = 0x210000001d;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x50,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x50,local_e00);
   local_38 = 0x290000001d;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x52,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x52,local_e00);
   local_38 = 0x2900000038;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x51,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x51,local_e00);
   local_38 = 0x300000001d;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x58,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x58,local_e00);
   local_28 = 0x380000001d;
   local_20 = 0x2a;
   local_1c = 0x13;
   local_38 = _DAT_180b27920;
   uStack_30 = _UNK_180b27928;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_28,&local_38,4);
-  FUN_180183470(param_1,9,local_e00);
+  init_sound_param_descriptor(local_e00,&local_28,&local_38,4);
+  render_state_cache_get_or_insert(param_1,9,local_e00);
   local_38 = 0xd0000001d;
   local_28 = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x5f,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x5f,local_e00);
   local_38 = 0x380000001d;
   uStack_30._0_4_ = 0x13;
   local_28 = 0;
   local_20 = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,3);
-  FUN_180183470(param_1,7,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,3);
+  render_state_cache_get_or_insert(param_1,7,local_e00);
   local_38 = 0x3100000038;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x17,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x17,local_e00);
   local_38 = 0x380000001d;
   uStack_30._0_4_ = 0x22;
   local_28 = 0;
   local_20 = 2;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,3);
-  FUN_180183470(param_1,0x53,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,3);
+  render_state_cache_get_or_insert(param_1,0x53,local_e00);
   local_38 = 0xc80000002a;
   local_28 = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x2e,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x2e,local_e00);
   local_38 = 0xd00000002a;
   local_28 = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x2f,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x2f,local_e00);
   local_38 = 0x1f0000002a;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,99,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,99,local_e00);
   local_38 = 0x2c0000002a;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x68,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x68,local_e00);
   local_38 = 0x320000001d;
   local_28 = 0x200000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x27,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x27,local_e00);
   local_38._0_4_ = 0x1d;
   local_38._4_4_ = 0xd2;
   local_28._0_4_ = 0;
   local_28._4_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x61,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x61,local_e00);
   local_38._0_4_ = 0x2c;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x2a,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x2a,local_e00);
   local_38._0_4_ = 0x2d;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x2b,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x2b,local_e00);
   local_38 = CONCAT44(local_38._4_4_,0x2f);
   local_28 = (ulonglong)local_28._4_4_ << 0x20;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x2c,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x2c,local_e00);
   local_38 = 0x4d0000002f;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x2d,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x2d,local_e00);
   local_38 = 0x4f000000d1;
   local_28 = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x28,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x28,local_e00);
   local_38 = 0x50000000d1;
   local_28 = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x29,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x29,local_e00);
   local_38 = 0x5200000031;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x59,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x59,local_e00);
   local_38 = 0x4f00000031;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x5a,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x5a,local_e00);
   local_38 = 0x5000000031;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x5b,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x5b,local_e00);
   local_38 = 0x5100000031;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x5c,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x5c,local_e00);
   local_38 = 0x4b00000031;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x5d,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x5d,local_e00);
   local_38 = 0x4c00000031;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x5e,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x5e,local_e00);
   local_38 = 0x380000001d;
   uStack_30._0_4_ = 0x32;
   local_28 = 0;
   local_20 = 2;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,3);
-  FUN_180183470(param_1,0x60,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,3);
+  render_state_cache_get_or_insert(param_1,0x60,local_e00);
   local_38 = 0xb0000001d;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x66,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x66,local_e00);
   local_38 = 0xa0000001d;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x67,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x67,local_e00);
   local_38 = 0x190000002a;
   local_28 = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x18,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x18,local_e00);
   local_38 = 0x140000002a;
   local_28 = 0x200000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,100,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,100,local_e00);
   local_38 = 0xf1000000f9;
   local_28 = 0x200000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x65,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x65,local_e00);
   local_38 = 0xcb0000001d;
   local_28 = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x140,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x140,local_e00);
   local_38 = 0xcd0000001d;
   local_28 = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x141,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x141,local_e00);
   local_38 = 0xc80000001d;
   local_28 = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0x142,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0x142,local_e00);
   local_38 = 0x2a0000001d;
   uStack_30._0_4_ = 0xcb;
   local_28 = 0;
   local_20 = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,3);
-  FUN_180183470(param_1,0x143,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,3);
+  render_state_cache_get_or_insert(param_1,0x143,local_e00);
   local_38 = 0xe20000001d;
   local_28 = 0x100000000;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,2);
-  FUN_180183470(param_1,0xc2,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,2);
+  render_state_cache_get_or_insert(param_1,0xc2,local_e00);
   local_38 = 0x380000001d;
   uStack_30._0_4_ = 0x41;
   local_28 = 0;
   local_20 = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,3);
-  FUN_180183470(param_1,0x69,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,3);
+  render_state_cache_get_or_insert(param_1,0x69,local_e00);
   local_38 = 0x380000001d;
   uStack_30._0_4_ = 0x42;
   local_28 = 0;
   local_20 = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,3);
-  FUN_180183470(param_1,0x6b,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,3);
+  render_state_cache_get_or_insert(param_1,0x6b,local_e00);
   local_38 = 0x380000001d;
   uStack_30._0_4_ = 0x43;
   local_28 = 0;
   local_20 = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,3);
-  FUN_180183470(param_1,0x6c,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,3);
+  render_state_cache_get_or_insert(param_1,0x6c,local_e00);
   local_38._0_4_ = 0x1d;
   local_38._4_4_ = 0x38;
   uStack_30 = CONCAT44(uStack_30._4_4_,0x44);
   local_28 = 0;
   local_20 = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,3);
-  FUN_180183470(param_1,0x6d,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,3);
+  render_state_cache_get_or_insert(param_1,0x6d,local_e00);
   local_38._0_4_ = 0x52;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x6e,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x6e,local_e00);
   local_38._0_4_ = 0x4f;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x6f,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x6f,local_e00);
   local_38._0_4_ = 0x51;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x70,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x70,local_e00);
   local_38._0_4_ = 0x4c;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x71,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x71,local_e00);
   local_38._0_4_ = 0x47;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x72,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x72,local_e00);
   local_38._0_4_ = 0x49;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x73,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x73,local_e00);
   local_38._0_4_ = 0x52;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x74,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x74,local_e00);
   local_38._0_4_ = 0x4f;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x75,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x75,local_e00);
   local_38._0_4_ = 0x51;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x76,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x76,local_e00);
   local_38._0_4_ = 0x4c;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x77,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x77,local_e00);
   local_38._0_4_ = 0x47;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x78,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x78,local_e00);
   local_38._0_4_ = 0x49;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x79,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x79,local_e00);
   local_38._0_4_ = 0xb;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x7a,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x7a,local_e00);
   local_38._0_4_ = 2;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x7b,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x7b,local_e00);
   local_38._0_4_ = 3;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x7c,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x7c,local_e00);
   local_38._0_4_ = 4;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x7d,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x7d,local_e00);
   local_38._0_4_ = 5;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x7e,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x7e,local_e00);
   local_38._0_4_ = 6;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e00,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x7f,local_e00);
+  init_sound_param_descriptor(local_e00,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x7f,local_e00);
   local_38._0_4_ = 7;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_d58,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x80,local_d58);
+  init_sound_param_descriptor(local_d58,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x80,local_d58);
   local_38._0_4_ = 8;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_d20,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x81,local_d20);
+  init_sound_param_descriptor(local_d20,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x81,local_d20);
   local_38._0_4_ = 9;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_ce8,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x82,local_ce8);
+  init_sound_param_descriptor(local_ce8,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x82,local_ce8);
   local_38._0_4_ = 10;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_cb0,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x83,local_cb0);
+  init_sound_param_descriptor(local_cb0,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x83,local_cb0);
   local_38._0_4_ = 0x3b;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_c78,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x84,local_c78);
+  init_sound_param_descriptor(local_c78,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x84,local_c78);
   local_38._0_4_ = 0x3c;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_c40,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x85,local_c40);
+  init_sound_param_descriptor(local_c40,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x85,local_c40);
   local_38._0_4_ = 0x3d;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_c08,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x86,local_c08);
+  init_sound_param_descriptor(local_c08,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x86,local_c08);
   local_38._0_4_ = 0x3e;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_bd0,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x87,local_bd0);
+  init_sound_param_descriptor(local_bd0,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x87,local_bd0);
   local_38._0_4_ = 0x40;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_b98,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x88,local_b98);
+  init_sound_param_descriptor(local_b98,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x88,local_b98);
   local_38._0_4_ = 0x41;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_b60,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x89,local_b60);
+  init_sound_param_descriptor(local_b60,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x89,local_b60);
   local_38._0_4_ = 0x42;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_b28,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x8a,local_b28);
+  init_sound_param_descriptor(local_b28,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x8a,local_b28);
   local_38._0_4_ = 0x43;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_af0,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x8b,local_af0);
+  init_sound_param_descriptor(local_af0,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x8b,local_af0);
   local_38._0_4_ = 0x44;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_ab8,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x8c,local_ab8);
+  init_sound_param_descriptor(local_ab8,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x8c,local_ab8);
   local_38._0_4_ = 0x57;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_a80,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x8d,local_a80);
+  init_sound_param_descriptor(local_a80,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x8d,local_a80);
   local_38._0_4_ = 0x15;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_a48,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x8e,local_a48);
+  init_sound_param_descriptor(local_a48,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x8e,local_a48);
   local_38._0_4_ = 0x1e;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_a10,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x8f,local_a10);
+  init_sound_param_descriptor(local_a10,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x8f,local_a10);
   local_38._0_4_ = 0x21;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_9d8,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x90,local_9d8);
+  init_sound_param_descriptor(local_9d8,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x90,local_9d8);
   local_38._0_4_ = 0x30;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_9a0,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x91,local_9a0);
+  init_sound_param_descriptor(local_9a0,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x91,local_9a0);
   local_38._0_4_ = 0x31;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_968,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x92,local_968);
+  init_sound_param_descriptor(local_968,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x92,local_968);
   local_38._0_4_ = 0x2e;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_930,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x93,local_930);
+  init_sound_param_descriptor(local_930,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x93,local_930);
   local_38._0_4_ = 0x12;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_8f8,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x94,local_8f8);
+  init_sound_param_descriptor(local_8f8,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x94,local_8f8);
   local_38._0_4_ = 0x24;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_8c0,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x95,local_8c0);
+  init_sound_param_descriptor(local_8c0,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x95,local_8c0);
   local_38._0_4_ = 0x10;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_888,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x96,local_888);
+  init_sound_param_descriptor(local_888,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x96,local_888);
   local_38._0_4_ = 0x23;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_850,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x97,local_850);
+  init_sound_param_descriptor(local_850,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x97,local_850);
   local_38._0_4_ = 0x11;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_818,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x98,local_818);
+  init_sound_param_descriptor(local_818,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x98,local_818);
   local_38._0_4_ = 0x1f;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_7e0,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x99,local_7e0);
+  init_sound_param_descriptor(local_7e0,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x99,local_7e0);
   local_38._0_4_ = 0x16;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_7a8,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x9a,local_7a8);
+  init_sound_param_descriptor(local_7a8,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x9a,local_7a8);
   local_38._0_4_ = 0x13;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_770,&local_38,&local_28,1);
-  FUN_180183470(param_1,199,local_770);
+  init_sound_param_descriptor(local_770,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,199,local_770);
   local_38._0_4_ = 0x13;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_738,&local_38,&local_28,1);
-  FUN_180183470(param_1,0xc6,local_738);
+  init_sound_param_descriptor(local_738,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0xc6,local_738);
   local_38._0_4_ = 0x39;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_700,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x9b,local_700);
+  init_sound_param_descriptor(local_700,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x9b,local_700);
   local_38._0_4_ = 200;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_6c8,&local_38,&local_28,1);
-  FUN_180183470(param_1,0xac,local_6c8);
+  init_sound_param_descriptor(local_6c8,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0xac,local_6c8);
   local_38._0_4_ = 0xcb;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_690,&local_38,&local_28,1);
-  FUN_180183470(param_1,0xad,local_690);
+  init_sound_param_descriptor(local_690,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0xad,local_690);
   local_38._0_4_ = 0xd0;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_658,&local_38,&local_28,1);
-  FUN_180183470(param_1,0xae,local_658);
+  init_sound_param_descriptor(local_658,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0xae,local_658);
   local_38._0_4_ = 0xcd;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_620,&local_38,&local_28,1);
-  FUN_180183470(param_1,0xaf,local_620);
+  init_sound_param_descriptor(local_620,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0xaf,local_620);
   local_38._0_4_ = 0x48;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_5e8,&local_38,&local_28,1);
-  FUN_180183470(param_1,0xb4,local_5e8);
+  init_sound_param_descriptor(local_5e8,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0xb4,local_5e8);
   local_38._0_4_ = 0x50;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_5b0,&local_38,&local_28,1);
-  FUN_180183470(param_1,0xb6,local_5b0);
+  init_sound_param_descriptor(local_5b0,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0xb6,local_5b0);
   local_38._0_4_ = 0x4b;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_578,&local_38,&local_28,1);
-  FUN_180183470(param_1,0xb8,local_578);
+  init_sound_param_descriptor(local_578,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0xb8,local_578);
   local_38._0_4_ = 0x4d;
   local_28._0_4_ = 1;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_540,&local_38,&local_28,1);
-  FUN_180183470(param_1,0xba,local_540);
+  init_sound_param_descriptor(local_540,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0xba,local_540);
   local_38._0_4_ = 200;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_508,&local_38,&local_28,1);
-  FUN_180183470(param_1,0xb1,local_508);
+  init_sound_param_descriptor(local_508,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0xb1,local_508);
   local_38._0_4_ = 0xd0;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_4d0,&local_38,&local_28,1);
-  FUN_180183470(param_1,0xb2,local_4d0);
+  init_sound_param_descriptor(local_4d0,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0xb2,local_4d0);
   local_38._0_4_ = 0xcd;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_498,&local_38,&local_28,1);
-  FUN_180183470(param_1,0xb3,local_498);
+  init_sound_param_descriptor(local_498,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0xb3,local_498);
   local_38._0_4_ = 0xcb;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_460,&local_38,&local_28,1);
-  FUN_180183470(param_1,0xb0,local_460);
+  init_sound_param_descriptor(local_460,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0xb0,local_460);
   local_38._0_4_ = 0x32;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_428,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x9c,local_428);
+  init_sound_param_descriptor(local_428,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x9c,local_428);
   local_38._0_4_ = 0x22;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_3f0,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x9d,local_3f0);
+  init_sound_param_descriptor(local_3f0,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x9d,local_3f0);
   local_38._0_4_ = 0x16;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_3b8,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x9e,local_3b8);
+  init_sound_param_descriptor(local_3b8,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x9e,local_3b8);
   local_38._0_4_ = 0x31;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_380,&local_38,&local_28,1);
-  FUN_180183470(param_1,0x9f,local_380);
+  init_sound_param_descriptor(local_380,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0x9f,local_380);
   local_38._0_4_ = 0x30;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_348,&local_38,&local_28,1);
-  FUN_180183470(param_1,0xa0,local_348);
+  init_sound_param_descriptor(local_348,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0xa0,local_348);
   local_38._0_4_ = 0x14;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_310,&local_38,&local_28,1);
-  FUN_180183470(param_1,0xa1,local_310);
+  init_sound_param_descriptor(local_310,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0xa1,local_310);
   local_38._0_4_ = 0x25;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_2d8,&local_38,&local_28,1);
-  FUN_180183470(param_1,0xa2,local_2d8);
+  init_sound_param_descriptor(local_2d8,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0xa2,local_2d8);
   local_38._0_4_ = 0x15;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_2a0,&local_38,&local_28,1);
-  FUN_180183470(param_1,0xa3,local_2a0);
+  init_sound_param_descriptor(local_2a0,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0xa3,local_2a0);
   local_38._0_4_ = 0x2e;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_268,&local_38,&local_28,1);
-  FUN_180183470(param_1,0xa4,local_268);
+  init_sound_param_descriptor(local_268,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0xa4,local_268);
   local_38._0_4_ = 0x10;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_230,&local_38,&local_28,1);
-  FUN_180183470(param_1,0xa5,local_230);
+  init_sound_param_descriptor(local_230,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0xa5,local_230);
   local_38._0_4_ = 0x12;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_1f8,&local_38,&local_28,1);
-  FUN_180183470(param_1,0xa6,local_1f8);
+  init_sound_param_descriptor(local_1f8,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0xa6,local_1f8);
   local_38._0_4_ = 0x21;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_1c0,&local_38,&local_28,1);
-  FUN_180183470(param_1,0xa7,local_1c0);
+  init_sound_param_descriptor(local_1c0,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0xa7,local_1c0);
   local_38._0_4_ = 0x11;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_188,&local_38,&local_28,1);
-  FUN_180183470(param_1,0xa8,local_188);
+  init_sound_param_descriptor(local_188,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0xa8,local_188);
   local_38._0_4_ = 0x1e;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_150,&local_38,&local_28,1);
-  FUN_180183470(param_1,0xa9,local_150);
+  init_sound_param_descriptor(local_150,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0xa9,local_150);
   local_38._0_4_ = 0x1f;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_118,&local_38,&local_28,1);
-  FUN_180183470(param_1,0xaa,local_118);
+  init_sound_param_descriptor(local_118,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0xaa,local_118);
   local_38._0_4_ = 0x20;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_e0,&local_38,&local_28,1);
-  FUN_180183470(param_1,0xab,local_e0);
+  init_sound_param_descriptor(local_e0,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0xab,local_e0);
   local_38._0_4_ = 0x48;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_a8,&local_38,&local_28,1);
-  FUN_180183470(param_1,0xb5,local_a8);
+  init_sound_param_descriptor(local_a8,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0xb5,local_a8);
   local_38._0_4_ = 0x50;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_70,&local_38,&local_28,1);
-  FUN_180183470(param_1,0xb7,local_70);
+  init_sound_param_descriptor(local_70,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0xb7,local_70);
   local_38._0_4_ = 0x4b;
   local_28._0_4_ = 0;
   local_e28._0_1_ = 0;
-  FUN_18017f650(local_dc8,&local_38,&local_28,1);
-  FUN_180183470(param_1,0xb9,local_dc8);
+  init_sound_param_descriptor(local_dc8,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0xb9,local_dc8);
   local_38 = CONCAT44(local_38._4_4_,0x4d);
   local_28 = (ulonglong)local_28._4_4_ << 0x20;
   local_e28 = (ulonglong)local_e28._1_7_ << 8;
-  FUN_18017f650(local_d90,&local_38,&local_28,1);
-  FUN_180183470(param_1,0xbb,local_d90);
+  init_sound_param_descriptor(local_d90,&local_38,&local_28,1);
+  render_state_cache_get_or_insert(param_1,0xbb,local_d90);
   return param_1;
 }
 

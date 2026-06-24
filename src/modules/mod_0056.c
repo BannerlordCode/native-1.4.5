@@ -75,7 +75,7 @@ void FUN_180533ff0(undefined8 *param_1)
   if (*plVar2 != 0) {
     FUN_18074b280();
   }
-  FUN_18004b720(param_1);
+  concurrent_task_base_finalize(param_1);
   return;
 }
 
@@ -848,8 +848,8 @@ void FUN_180535430(longlong param_1,undefined8 *param_2,undefined8 *param_3,uint
   *(undefined4 *)(lVar2 + 0x34) = uVar3;
   *(undefined4 *)(lVar2 + 0x38) = uVar4;
   *(undefined4 *)(lVar2 + 0x3c) = uVar5;
-  uVar6 = FUN_18009e630(param_2,local_48);
-  FUN_18009e630(uVar6,&local_88,&DAT_180d06380);
+  uVar6 = matrix4_multiply(param_2,local_48);
+  matrix4_multiply(uVar6,&local_88,&DAT_180d06380);
   puVar1 = *(undefined8 **)(param_1 + 0x1e8 + uVar7 * 8);
   *puVar1 = local_88;
   puVar1[1] = uStack_80;
@@ -3539,7 +3539,7 @@ void FUN_1805380a0(longlong param_1,longlong param_2,uint param_3)
   *(longlong *)(param_1 + 0x1b8 + uVar11 * 8) = param_2;
   fVar14 = *(float *)(param_1 + 0x3b0);
   lVar6 = uVar11 * 0x40;
-  puVar4 = (undefined8 *)FUN_18009e630(param_1 + 0x1c8 + lVar6,local_78,param_1 + 0x248 + lVar6);
+  puVar4 = (undefined8 *)matrix4_multiply(param_1 + 0x1c8 + lVar6,local_78,param_1 + 0x248 + lVar6);
   local_c8 = *puVar4;
   uStack_c0 = puVar4[1];
   local_b8 = puVar4[2];
@@ -3548,7 +3548,7 @@ void FUN_1805380a0(longlong param_1,longlong param_2,uint param_3)
   uStack_a0 = puVar4[5];
   local_98 = puVar4[6];
   uStack_90 = puVar4[7];
-  puVar4 = (undefined8 *)FUN_18009e630(&local_c8,local_78,&DAT_180d06400);
+  puVar4 = (undefined8 *)matrix4_multiply(&local_c8,local_78,&DAT_180d06400);
   local_c8 = *puVar4;
   uStack_c0 = puVar4[1];
   local_b8 = puVar4[2];
@@ -3571,7 +3571,7 @@ void FUN_1805380a0(longlong param_1,longlong param_2,uint param_3)
         iVar3 = (int)uVar8;
         lVar9 = *(longlong *)(*(longlong *)(param_1 + 0x60) + uVar8 * 8);
         if (*(char *)(uVar11 + 0xf8 + lVar9) != '\0') {
-          puVar5 = (undefined8 *)FUN_18009e630(lVar9 + 0xc,local_78,&local_c8);
+          puVar5 = (undefined8 *)matrix4_multiply(lVar9 + 0xc,local_78,&local_c8);
           uVar2 = puVar5[1];
           puVar4 = (undefined8 *)(lVar6 + 0x4c + lVar9);
           *puVar4 = *puVar5;
@@ -3612,7 +3612,7 @@ void FUN_1805380a0(longlong param_1,longlong param_2,uint param_3)
       iVar3 = FUN_180738c00(param_2,lVar9 + 0xd8,*(undefined4 *)(lVar9 + 0x110));
       *(bool *)(uVar11 + 0xf8 + lVar9) = iVar3 != 0;
       if (iVar3 != 0) {
-        puVar5 = (undefined8 *)FUN_18009e630(lVar9 + 0xc,local_78,&local_c8);
+        puVar5 = (undefined8 *)matrix4_multiply(lVar9 + 0xc,local_78,&local_c8);
         uVar2 = puVar5[1];
         puVar4 = (undefined8 *)(lVar6 + 0x4c + lVar9);
         *puVar4 = *puVar5;
@@ -8466,7 +8466,7 @@ longlong * FUN_18053eea0(longlong *param_1,undefined8 *param_2)
   local_50 = 0;
   uStack_48 = 0;
   local_58 = 0;
-  FUN_18006e3a0(param_2);
+  basic_string_deallocate(param_2);
   return param_1;
 }
 
@@ -8490,7 +8490,7 @@ undefined8 FUN_18053efc0(undefined8 param_1,longlong param_2)
   do {
     lVar1 = lVar1 + 1;
   } while (*(char *)(param_2 + lVar1) != '\0');
-  FUN_18006e4e0(local_30);
+  basic_string_assign_grow(local_30);
   FUN_18053eea0(param_1,local_30);
   return param_1;
 }
@@ -8679,8 +8679,8 @@ void list_throw_too_long(longlong param_1,undefined8 *param_2,undefined8 *param_
       }
     }
   }
-  FUN_18006e3a0(&local_60);
-  FUN_18006e3a0(param_2);
+  basic_string_deallocate(&local_60);
+  basic_string_deallocate(param_2);
   plVar6 = (longlong *)param_3[1];
   if (plVar6 != (longlong *)0x0) {
     LOCK();
@@ -8736,7 +8736,7 @@ void FUN_18053f480(longlong param_1)
       }
     }
   }
-  FUN_18006e3a0(param_1);
+  basic_string_deallocate(param_1);
   return;
 }
 
@@ -9169,7 +9169,7 @@ json_skip_whitespace(undefined8 *param_1,undefined1 *param_2,ulonglong *param_3,
   local_50 = 0;
   local_c8 = param_2;
   if (&local_98 != param_3) {
-    FUN_18006e3a0(&local_98);
+    basic_string_deallocate(&local_98);
     local_98 = *param_3;
     uStack_90 = param_3[1];
     local_88 = param_3[2];
@@ -9183,11 +9183,11 @@ json_skip_whitespace(undefined8 *param_1,undefined1 *param_2,ulonglong *param_3,
   uStack_a0 = _UNK_180b278a8;
   local_b8 = local_b8 & 0xffffff00;
   if (pbVar13 != pbVar13 + sVar8) {
-    FUN_18006e4e0(&local_b8,pbVar13,(longlong)(pbVar13 + sVar8) - (longlong)pbVar13);
+    basic_string_assign_grow(&local_b8,pbVar13,(longlong)(pbVar13 + sVar8) - (longlong)pbVar13);
   }
   uVar3 = uStack_a0;
   uVar2 = local_a8;
-  FUN_18006e3a0(&local_78);
+  basic_string_deallocate(&local_78);
   uVar5 = uStack_80;
   uVar4 = local_88;
   local_180 = local_98;
@@ -9241,14 +9241,14 @@ json_skip_whitespace(undefined8 *param_1,undefined1 *param_2,ulonglong *param_3,
   local_d8 = local_138;
   local_58 = local_140;
   local_50 = local_138;
-  FUN_18006e3a0(local_160);
-  FUN_18006e3a0(&local_180);
+  basic_string_deallocate(local_160);
+  basic_string_deallocate(&local_180);
   local_188 = 2;
-  FUN_18006e3a0(&local_100);
-  FUN_18006e3a0(&local_120);
+  basic_string_deallocate(&local_100);
+  basic_string_deallocate(&local_120);
   local_188 = 1;
-  FUN_18006e3a0(&local_78);
-  FUN_18006e3a0(&local_98);
+  basic_string_deallocate(&local_78);
+  basic_string_deallocate(&local_98);
   return param_2;
 }
 
@@ -9457,7 +9457,7 @@ undefined1 * json_parse_string(undefined1 *param_1,longlong param_2,undefined8 *
     local_118 = _DAT_180b278a0;
     uStack_110 = _UNK_180b278a8;
     local_128 = 0;
-    FUN_18006e4e0(&local_128,"expected \'\"\'",0xc);
+    basic_string_assign_grow(&local_128,"expected \'\"\'",0xc);
     json_skip_whitespace(param_2,param_1,&local_128,0);
     local_158 = 1;
     if (0xf < uStack_110) {
@@ -9489,7 +9489,7 @@ LAB_18053ff60:
       local_118 = _DAT_180b278a0;
       uStack_110 = _UNK_180b278a8;
       local_128 = 0;
-      FUN_18006e4e0(&local_128,"EOF inside JSON string",0x16);
+      basic_string_assign_grow(&local_128,"EOF inside JSON string",0x16);
       param_1 = local_150;
       json_skip_whitespace(param_2,local_150,&local_128,0);
       local_158 = 1;
@@ -9518,7 +9518,7 @@ LAB_18053ff60:
         local_118 = _DAT_180b278a0;
         uStack_110 = _UNK_180b278a8;
         local_128 = 0;
-        FUN_18006e4e0(&local_128,"EOF inside JSON string",0x16);
+        basic_string_assign_grow(&local_128,"EOF inside JSON string",0x16);
         param_1 = local_150;
         json_skip_whitespace(param_2,local_150,&local_128,0);
         local_158 = 1;
@@ -9539,7 +9539,7 @@ LAB_18053ff60:
       *(char **)(param_2 + 8) = pcVar7 + 2;
       pcVar7 = strchr((char *)&local_68,(int)cVar6);
       if (pcVar7 != (char *)0x0) {
-        FUN_1800a9450(param_3,pcVar7[0x10]);
+        string_push_back_char(param_3,pcVar7[0x10]);
         goto LAB_18053ff60;
       }
       if (cVar6 == 'u') {
@@ -9565,7 +9565,7 @@ LAB_180540045:
               local_98 = _DAT_180b278a0;
               uStack_90 = _UNK_180b278a8;
               local_a8 = 0;
-              FUN_18006e4e0(&local_a8,
+              basic_string_assign_grow(&local_a8,
                             "expected UTF-16 escape sequence for low surrogate codeunit inside JSON string"
                             ,0x4d);
               puVar12 = local_150;
@@ -9590,7 +9590,7 @@ LAB_180540045:
               local_b8 = _DAT_180b278a0;
               uStack_b0 = _UNK_180b278a8;
               local_c8 = 0;
-              FUN_18006e4e0(&local_c8,"invalid UTF-16 codeunit inside JSON string",0x2a);
+              basic_string_assign_grow(&local_c8,"invalid UTF-16 codeunit inside JSON string",0x2a);
               puVar12 = local_150;
               json_skip_whitespace(param_2,local_150,&local_c8,0);
               local_158 = 1;
@@ -9612,7 +9612,7 @@ LAB_180540045:
               local_d8 = _DAT_180b278a0;
               uStack_d0 = _UNK_180b278a8;
               local_e8 = 0;
-              FUN_18006e4e0(&local_e8,
+              basic_string_assign_grow(&local_e8,
                             "invalid codeunit value for UTF-16 low surrogate inside JSON string",
                             0x42);
               puVar12 = local_150;
@@ -9639,7 +9639,7 @@ LAB_180540045:
               local_78 = _DAT_180b278a0;
               uStack_70 = _UNK_180b278a8;
               local_88 = 0;
-              FUN_18006e4e0(&local_88,
+              basic_string_assign_grow(&local_88,
                             "UTF-16 low surrogate without preceding high surrogate inside JSON string"
                             ,0x48);
               puVar12 = local_150;
@@ -9666,7 +9666,7 @@ LAB_180540045:
         local_f8 = _DAT_180b278a0;
         uStack_f0 = _UNK_180b278a8;
         local_108 = 0;
-        FUN_18006e4e0(&local_108,"invalid UTF-16 escape sequence inside JSON string",0x31);
+        basic_string_assign_grow(&local_108,"invalid UTF-16 escape sequence inside JSON string",0x31);
         puVar12 = local_150;
         json_skip_whitespace(param_2,local_150,&local_108,0xffffffffffffffff);
         local_158 = 1;
@@ -9687,7 +9687,7 @@ LAB_180540045:
         local_f8 = _DAT_180b278a0;
         uStack_f0 = _UNK_180b278a8;
         local_108 = 0;
-        FUN_18006e4e0(&local_108,"invalid escape sequence inside JSON string",0x2a);
+        basic_string_assign_grow(&local_108,"invalid escape sequence inside JSON string",0x2a);
         puVar12 = local_150;
         json_skip_whitespace(param_2,local_150,&local_108,0xffffffffffffffff);
         local_158 = 1;
@@ -9737,7 +9737,7 @@ LAB_180540045:
   else {
     uVar11 = 0x7fffffffffffffff;
   }
-  pvVar9 = (void *)FUN_18006e440(uVar11 + 1);
+  pvVar9 = (void *)allocate_aligned_32(uVar11 + 1);
   param_3[2] = _Size + 1;
   param_3[3] = uVar11;
   if (uVar2 < 0x10) {
@@ -9970,7 +9970,7 @@ undefined1 * json_parse_literal(undefined1 *param_1,longlong param_2,undefined8 
   local_38 = _DAT_180b278a0;
   uStack_30 = _UNK_180b278a8;
   local_48 = 0;
-  FUN_18006e4e0(&local_48,"invalid JSON literal",0x14);
+  basic_string_assign_grow(&local_48,"invalid JSON literal",0x14);
   json_skip_whitespace(param_2,param_1,&local_48,0);
   local_78 = 1;
   if (uStack_30 < 0x10) {
@@ -10102,7 +10102,7 @@ undefined1 * json_parse_false(undefined1 *param_1,longlong param_2,undefined8 pa
   local_38 = _DAT_180b278a0;
   uStack_30 = _UNK_180b278a8;
   local_48 = 0;
-  FUN_18006e4e0(&local_48,"invalid JSON literal",0x14);
+  basic_string_assign_grow(&local_48,"invalid JSON literal",0x14);
   json_skip_whitespace(param_2,param_1,&local_48,0);
   local_88 = 1;
   if (uStack_30 < 0x10) {
@@ -10209,7 +10209,7 @@ char * json_parse_array(char *param_1,longlong param_2,undefined8 param_3,int pa
     local_148 = _DAT_180b278a0;
     uStack_140 = _UNK_180b278a8;
     local_158 = 0;
-    FUN_18006e4e0(&local_158,"JSON implementation nesting limit exceeded",0x2a);
+    basic_string_assign_grow(&local_158,"JSON implementation nesting limit exceeded",0x2a);
     json_skip_whitespace(param_2,param_1,&local_158,0);
     local_298 = 1;
     if (0xf < uStack_140) {
@@ -10230,7 +10230,7 @@ char * json_parse_array(char *param_1,longlong param_2,undefined8 param_3,int pa
       local_c8 = _DAT_180b278a0;
       uStack_c0 = _UNK_180b278a8;
       local_d8 = 0;
-      FUN_18006e4e0(&local_d8,"expected \'[\'",0xc);
+      basic_string_assign_grow(&local_d8,"expected \'[\'",0xc);
       json_skip_whitespace(param_2,param_1,&local_d8,0);
       local_298 = 1;
       if (0xf < uStack_c0) {
@@ -10251,7 +10251,7 @@ char * json_parse_array(char *param_1,longlong param_2,undefined8 param_3,int pa
         local_128 = _DAT_180b278a0;
         uStack_120 = _UNK_180b278a8;
         local_138 = 0;
-        FUN_18006e4e0(&local_138,"expected \']\' or JSON value",0x1a);
+        basic_string_assign_grow(&local_138,"expected \']\' or JSON value",0x1a);
         json_skip_whitespace(param_2,param_1,&local_138,0);
         local_298 = 1;
         if (0xf < uStack_120) {
@@ -10347,16 +10347,16 @@ char * json_parse_array(char *param_1,longlong param_2,undefined8 param_3,int pa
             if (pcVar9 != local_1b8) {
               if (local_1b8[0] != '\0') {
                 local_278 = &local_1b0;
-                FUN_18006e3a0(&local_190);
-                FUN_18006e3a0(&local_1b0);
+                basic_string_deallocate(&local_190);
+                basic_string_deallocate(&local_1b0);
               }
               FUN_1805442c0(local_1b8,pcVar9);
             }
             bVar11 = local_1b8[0] != '\0';
             if (local_b8[0] != '\0') {
               local_278 = local_b0;
-              FUN_18006e3a0(local_90);
-              FUN_18006e3a0(local_b0);
+              basic_string_deallocate(local_90);
+              basic_string_deallocate(local_b0);
             }
             plVar1 = plStack_268;
             if (bVar11) {
@@ -10401,8 +10401,8 @@ char * json_parse_array(char *param_1,longlong param_2,undefined8 param_3,int pa
               }
               if (local_1b8[0] != '\0') {
                 local_278 = &local_1b0;
-                FUN_18006e3a0(&local_190);
-                FUN_18006e3a0(&local_1b0);
+                basic_string_deallocate(&local_190);
+                basic_string_deallocate(&local_1b0);
               }
               if (local_290 == (void *)0x0) {
                 return param_1;
@@ -10453,7 +10453,7 @@ char * json_parse_array(char *param_1,longlong param_2,undefined8 param_3,int pa
               local_e8 = _DAT_180b278a0;
               uStack_e0 = _UNK_180b278a8;
               local_f8 = 0;
-              FUN_18006e4e0(&local_f8,"expected \',\' or \']\'",0x13);
+              basic_string_assign_grow(&local_f8,"expected \',\' or \']\'",0x13);
               json_skip_whitespace(param_2,param_1,&local_f8,0);
               local_298 = 1;
               if (0xf < uStack_e0) {
@@ -10491,8 +10491,8 @@ char * json_parse_array(char *param_1,longlong param_2,undefined8 param_3,int pa
               }
               if (local_1b8[0] != '\0') {
                 local_278 = &local_1b0;
-                FUN_18006e3a0(&local_190);
-                FUN_18006e3a0(&local_1b0);
+                basic_string_deallocate(&local_190);
+                basic_string_deallocate(&local_1b0);
               }
               if (local_290 == (void *)0x0) {
                 return param_1;
@@ -10563,8 +10563,8 @@ char * json_parse_array(char *param_1,longlong param_2,undefined8 param_3,int pa
               }
               if (local_1b8[0] != '\0') {
                 local_278 = &local_1b0;
-                FUN_18006e3a0(&local_190);
-                FUN_18006e3a0(&local_1b0);
+                basic_string_deallocate(&local_190);
+                basic_string_deallocate(&local_1b0);
               }
               if (local_290 == (void *)0x0) {
                 return param_1;
@@ -10605,14 +10605,14 @@ char * json_parse_array(char *param_1,longlong param_2,undefined8 param_3,int pa
             }
             if (local_1b8[0] != '\0') {
               local_278 = &local_1b0;
-              FUN_18006e3a0(&local_190);
-              FUN_18006e3a0(&local_1b0);
+              basic_string_deallocate(&local_190);
+              basic_string_deallocate(&local_1b0);
             }
           }
           local_108 = _DAT_180b278a0;
           uStack_100 = _UNK_180b278a8;
           local_118 = 0;
-          FUN_18006e4e0(&local_118,"expected \',\' or \']\'",0x13);
+          basic_string_assign_grow(&local_118,"expected \',\' or \']\'",0x13);
           json_skip_whitespace(param_2,param_1,&local_118,0);
           local_298 = 1;
           if (0xf < uStack_100) {
@@ -10650,8 +10650,8 @@ char * json_parse_array(char *param_1,longlong param_2,undefined8 param_3,int pa
           }
           if (local_1b8[0] != '\0') {
             local_278 = &local_1b0;
-            FUN_18006e3a0(&local_190);
-            FUN_18006e3a0(&local_1b0);
+            basic_string_deallocate(&local_190);
+            basic_string_deallocate(&local_1b0);
           }
           if (local_290 == (void *)0x0) {
             return param_1;
@@ -10780,7 +10780,7 @@ undefined1 * json_parse_object(undefined1 *param_1,longlong param_2,undefined8 p
     local_218 = _DAT_180b278a0;
     uStack_210 = _UNK_180b278a8;
     local_228 = 0;
-    FUN_18006e4e0(&local_228,"JSON implementation nesting limit exceeded",0x2a);
+    basic_string_assign_grow(&local_228,"JSON implementation nesting limit exceeded",0x2a);
     json_skip_whitespace(param_2,param_1,&local_228,0);
     local_468 = 1;
     if (0xf < uStack_210) {
@@ -10801,7 +10801,7 @@ undefined1 * json_parse_object(undefined1 *param_1,longlong param_2,undefined8 p
       local_178 = _DAT_180b278a0;
       uStack_170 = _UNK_180b278a8;
       local_188 = 0;
-      FUN_18006e4e0(&local_188,"expected \'{\'",0xc);
+      basic_string_assign_grow(&local_188,"expected \'{\'",0xc);
       json_skip_whitespace(param_2,param_1,&local_188,0);
       local_468 = 1;
       if (0xf < uStack_170) {
@@ -10837,7 +10837,7 @@ undefined1 * json_parse_object(undefined1 *param_1,longlong param_2,undefined8 p
       if (local_208 == '\0') {
         local_1f8 = _DAT_180b278a0;
         uStack_1f0 = _UNK_180b278a8;
-        FUN_18006e4e0(&local_208,"expected \'}\' or object property name",0x24);
+        basic_string_assign_grow(&local_208,"expected \'}\' or object property name",0x24);
         json_skip_whitespace(param_2,param_1,&local_208,0);
         local_468 = 1;
         if (0xf < uStack_1f0) {
@@ -10929,14 +10929,14 @@ undefined1 * json_parse_object(undefined1 *param_1,longlong param_2,undefined8 p
           cVar5 = *pcVar8;
           if (local_118[0] != '\0') {
             local_460 = (undefined8 ***)local_110;
-            FUN_18006e3a0(local_f0);
-            FUN_18006e3a0(local_110);
+            basic_string_deallocate(local_f0);
+            basic_string_deallocate(local_110);
           }
           if (cVar5 != '\0') {
             local_198 = _DAT_180b278a0;
             uStack_190 = _UNK_180b278a8;
             local_1a8 = 0;
-            FUN_18006e4e0(&local_1a8,"expected \'}\' or object property name",0x24);
+            basic_string_assign_grow(&local_1a8,"expected \'}\' or object property name",0x24);
             json_skip_whitespace(param_2,param_1,&local_1a8,0);
             local_468 = uVar11 | 1;
             if (0xf < uStack_190) {
@@ -10988,8 +10988,8 @@ undefined1 * json_parse_object(undefined1 *param_1,longlong param_2,undefined8 p
             local_2a8 = 0;
             if (local_288[0] != '\0') {
               local_460 = (undefined8 ***)local_280;
-              FUN_18006e3a0(local_260);
-              FUN_18006e3a0(local_280);
+              basic_string_deallocate(local_260);
+              basic_string_deallocate(local_280);
             }
             if (local_440 != (void *)0x0) {
               pvVar10 = local_440;
@@ -11014,7 +11014,7 @@ undefined1 * json_parse_object(undefined1 *param_1,longlong param_2,undefined8 p
             local_1b8 = _DAT_180b278a0;
             uStack_1b0 = _UNK_180b278a8;
             local_1c8 = 0;
-            FUN_18006e4e0(&local_1c8,"expected \':\'",0xc);
+            basic_string_assign_grow(&local_1c8,"expected \':\'",0xc);
             json_skip_whitespace(param_2,param_1,&local_1c8,0);
             local_468 = uVar11 | 1;
             if (0xf < uStack_1b0) {
@@ -11066,8 +11066,8 @@ undefined1 * json_parse_object(undefined1 *param_1,longlong param_2,undefined8 p
             local_2a8 = 0;
             if (local_288[0] != '\0') {
               local_460 = (undefined8 ***)local_280;
-              FUN_18006e3a0(local_260);
-              FUN_18006e3a0(local_280);
+              basic_string_deallocate(local_260);
+              basic_string_deallocate(local_280);
             }
             if (local_440 != (void *)0x0) {
               pvVar10 = local_440;
@@ -11093,16 +11093,16 @@ undefined1 * json_parse_object(undefined1 *param_1,longlong param_2,undefined8 p
           if (pcVar8 != local_288) {
             if (local_288[0] != '\0') {
               local_460 = (undefined8 ***)local_280;
-              FUN_18006e3a0(local_260);
-              FUN_18006e3a0(local_280);
+              basic_string_deallocate(local_260);
+              basic_string_deallocate(local_280);
             }
             FUN_1805442c0(local_288,pcVar8);
           }
           bVar13 = local_288[0] != '\0';
           if (local_b8[0] != '\0') {
             local_460 = (undefined8 ***)local_b0;
-            FUN_18006e3a0(local_90);
-            FUN_18006e3a0(local_b0);
+            basic_string_deallocate(local_90);
+            basic_string_deallocate(local_b0);
           }
           if (bVar13) {
             FUN_1805442c0(param_1,local_288);
@@ -11126,8 +11126,8 @@ undefined1 * json_parse_object(undefined1 *param_1,longlong param_2,undefined8 p
             local_2a8 = 0;
             if (local_288[0] != '\0') {
               local_460 = (undefined8 ***)local_280;
-              FUN_18006e3a0(local_260);
-              FUN_18006e3a0(local_280);
+              basic_string_deallocate(local_260);
+              basic_string_deallocate(local_280);
             }
             FUN_18046a470(local_458);
             return param_1;
@@ -11155,7 +11155,7 @@ undefined1 * json_parse_object(undefined1 *param_1,longlong param_2,undefined8 p
             local_1d8 = _DAT_180b278a0;
             uStack_1d0 = _UNK_180b278a8;
             local_1e8 = 0;
-            FUN_18006e4e0(&local_1e8,"expected \',\' or \'}\'",0x13);
+            basic_string_assign_grow(&local_1e8,"expected \',\' or \'}\'",0x13);
             json_skip_whitespace(param_2,param_1,&local_1e8,0);
             local_468 = uVar11 | 1;
             if (0xf < uStack_1d0) {
@@ -11191,8 +11191,8 @@ undefined1 * json_parse_object(undefined1 *param_1,longlong param_2,undefined8 p
             local_2a8 = 0;
             if (local_288[0] != '\0') {
               local_460 = (undefined8 ***)local_280;
-              FUN_18006e3a0(local_260);
-              FUN_18006e3a0(local_280);
+              basic_string_deallocate(local_260);
+              basic_string_deallocate(local_280);
             }
             FUN_18046a470(local_458);
             return param_1;
@@ -11214,11 +11214,11 @@ undefined1 * json_parse_object(undefined1 *param_1,longlong param_2,undefined8 p
             if (plStack_410 != (longlong *)0x0) {
               FUN_180476380();
             }
-            FUN_18006e3a0(&local_2a8);
+            basic_string_deallocate(&local_2a8);
             if (local_288[0] != '\0') {
               local_460 = (undefined8 ***)local_280;
-              FUN_18006e3a0(local_260);
-              FUN_18006e3a0(local_280);
+              basic_string_deallocate(local_260);
+              basic_string_deallocate(local_280);
             }
             FUN_18046a470(local_458);
             return param_1;
@@ -11229,28 +11229,28 @@ undefined1 * json_parse_object(undefined1 *param_1,longlong param_2,undefined8 p
           if (plStack_410 != (longlong *)0x0) {
             FUN_180476380();
           }
-          uVar14 = FUN_18006e3a0(&local_2a8);
+          uVar14 = basic_string_deallocate(&local_2a8);
           if (local_288[0] != '\0') {
             local_460 = (undefined8 ***)local_280;
-            FUN_18006e3a0(local_260);
-            uVar14 = FUN_18006e3a0(local_280);
+            basic_string_deallocate(local_260);
+            uVar14 = basic_string_deallocate(local_280);
           }
         }
         local_158 = _DAT_180b278a0;
         uStack_150 = _UNK_180b278a8;
         local_168[0] = 0;
-        FUN_18006e4e0(local_168,"expected \',\' or \'}\'",0x13);
+        basic_string_assign_grow(local_168,"expected \',\' or \'}\'",0x13);
         json_skip_whitespace(param_2,param_1,local_168,0);
         local_468 = uVar11 | 1;
-        FUN_18006e3a0(local_168);
+        basic_string_deallocate(local_168);
         if (plStack_410 != (longlong *)0x0) {
           FUN_180476380();
         }
-        FUN_18006e3a0(&local_2a8);
+        basic_string_deallocate(&local_2a8);
         if (local_288[0] != '\0') {
           local_460 = (undefined8 ***)local_280;
-          FUN_18006e3a0(local_260);
-          FUN_18006e3a0(local_280);
+          basic_string_deallocate(local_260);
+          basic_string_deallocate(local_280);
         }
         FUN_18046a470(local_458);
       }
@@ -11367,7 +11367,7 @@ LAB_180542976:
     local_50 = 0;
     local_48 = 0xf;
     local_60 = 0;
-    FUN_18006e4e0(&local_60,"invalid JSON numeric literal",0x1c);
+    basic_string_assign_grow(&local_60,"invalid JSON numeric literal",0x1c);
     json_skip_whitespace(param_2,param_1,&local_60,0);
     local_e8 = 1;
     if (0xf < local_48) {
@@ -11386,7 +11386,7 @@ LAB_180542976:
     local_70 = 0;
     local_68 = 0xf;
     local_80 = 0;
-    FUN_18006e4e0(&local_80,"number too large for JSON implementation",0x28);
+    basic_string_assign_grow(&local_80,"number too large for JSON implementation",0x28);
     json_skip_whitespace(param_2,param_1,&local_80,0);
     local_e8 = 1;
     if (0xf < local_68) {
@@ -11542,7 +11542,7 @@ undefined8 json_parse_value(undefined8 param_1,longlong param_2,undefined8 param
     local_408 = _DAT_180b278a0;
     uStack_400 = _UNK_180b278a8;
     local_418 = 0;
-    FUN_18006e4e0(&local_418,"expected JSON value",0x13);
+    basic_string_assign_grow(&local_418,"expected JSON value",0x13);
     json_skip_whitespace(param_2,param_1,&local_418,0);
     local_448 = 1;
     if (0xf < uStack_400) {
@@ -11805,61 +11805,61 @@ undefined8 json_parse_value(undefined8 param_1,longlong param_2,undefined8 param
     if ((uVar4 >> 10 != 0) && (uVar5 = uVar4 & 0xfffffbff | 1, local_3f8[0] != '\0')) {
       local_440 = &local_3f0;
       local_448 = uVar5;
-      FUN_18006e3a0(&local_3d0);
-      FUN_18006e3a0(&local_3f0);
+      basic_string_deallocate(&local_3d0);
+      basic_string_deallocate(&local_3f0);
     }
     if (((uVar5 >> 9 & 1) != 0) && (uVar5 = uVar5 & 0xfffffdff, local_398[0] != '\0')) {
       local_440 = &local_390;
       local_448 = uVar5;
-      FUN_18006e3a0(&local_370);
-      FUN_18006e3a0(&local_390);
+      basic_string_deallocate(&local_370);
+      basic_string_deallocate(&local_390);
     }
     if (((uVar5 >> 8 & 1) != 0) && (uVar5 = uVar5 & 0xfffffeff, local_338[0] != '\0')) {
       local_440 = &local_330;
       local_448 = uVar5;
-      FUN_18006e3a0(&local_310);
-      FUN_18006e3a0(&local_330);
+      basic_string_deallocate(&local_310);
+      basic_string_deallocate(&local_330);
     }
     if (((char)uVar5 < '\0') && (uVar5 = uVar5 & 0xffffff7f, local_278[0] != '\0')) {
       local_440 = (undefined8 *)local_270;
       local_448 = uVar5;
-      FUN_18006e3a0(local_250);
-      FUN_18006e3a0(local_270);
+      basic_string_deallocate(local_250);
+      basic_string_deallocate(local_270);
     }
     if (((uVar5 & 0x40) != 0) && (uVar5 = uVar5 & 0xffffffbf, local_2d8[0] != '\0')) {
       local_440 = &local_2d0;
       local_448 = uVar5;
-      FUN_18006e3a0(&local_2b0);
-      FUN_18006e3a0(&local_2d0);
+      basic_string_deallocate(&local_2b0);
+      basic_string_deallocate(&local_2d0);
     }
     if (((uVar5 & 0x20) != 0) && (uVar5 = uVar5 & 0xffffffdf, local_218[0] != '\0')) {
       local_440 = (undefined8 *)local_210;
       local_448 = uVar5;
-      FUN_18006e3a0(local_1f0);
-      FUN_18006e3a0(local_210);
+      basic_string_deallocate(local_1f0);
+      basic_string_deallocate(local_210);
     }
     if (((uVar5 & 0x10) != 0) && (uVar5 = uVar5 & 0xffffffef, local_1b8[0] != '\0')) {
       local_440 = (undefined8 *)local_1b0;
       local_448 = uVar5;
-      FUN_18006e3a0(local_190);
-      FUN_18006e3a0(local_1b0);
+      basic_string_deallocate(local_190);
+      basic_string_deallocate(local_1b0);
     }
     if (((uVar5 & 8) != 0) && (uVar5 = uVar5 & 0xfffffff7, local_158[0] != '\0')) {
       local_440 = (undefined8 *)local_150;
       local_448 = uVar5;
-      FUN_18006e3a0(local_130);
-      FUN_18006e3a0(local_150);
+      basic_string_deallocate(local_130);
+      basic_string_deallocate(local_150);
     }
     if (((uVar5 & 4) != 0) && (uVar5 = uVar5 & 0xfffffffb, local_f8[0] != '\0')) {
       local_440 = (undefined8 *)local_f0;
       local_448 = uVar5;
-      FUN_18006e3a0(local_d0);
-      FUN_18006e3a0(local_f0);
+      basic_string_deallocate(local_d0);
+      basic_string_deallocate(local_f0);
     }
     if (((uVar5 & 2) != 0) && (local_448 = uVar5 & 0xfffffffd, local_98[0] != '\0')) {
       local_440 = (undefined8 *)local_90;
-      FUN_18006e3a0(local_70);
-      FUN_18006e3a0(local_90);
+      basic_string_deallocate(local_70);
+      basic_string_deallocate(local_90);
     }
   }
   return param_1;
@@ -11944,7 +11944,7 @@ char * json_expect_eof(char *param_1,char *param_2,undefined8 param_3)
       uVar4 = 0xc;
       local_158 = _DAT_180b278a0;
       uStack_150 = _UNK_180b278a8;
-      FUN_18006e4e0(&local_168,"expected EOF",0xc);
+      basic_string_assign_grow(&local_168,"expected EOF",0xc);
       local_1a8 = 4;
       uVar3 = json_skip_whitespace(&local_198,local_e8,&local_168,0);
     }
@@ -11955,8 +11955,8 @@ char * json_expect_eof(char *param_1,char *param_2,undefined8 param_3)
     if (((uVar4 & 8) != 0) &&
        (uVar5 = uVar4 & 0xfffffff7 | 1, local_1a8 = uVar5, local_e8[0] != '\0')) {
       local_1a0 = local_e0;
-      FUN_18006e3a0(local_c0);
-      FUN_18006e3a0(local_e0);
+      basic_string_deallocate(local_c0);
+      basic_string_deallocate(local_e0);
     }
     if ((uVar5 & 4) != 0) {
       uVar5 = uVar5 & 0xfffffffb;
@@ -11978,14 +11978,14 @@ char * json_expect_eof(char *param_1,char *param_2,undefined8 param_3)
     }
     if (((uVar5 & 2) != 0) && (local_1a8 = uVar5 & 0xfffffffd, local_88 != '\0')) {
       local_1a0 = local_80;
-      FUN_18006e3a0(local_60);
-      FUN_18006e3a0(local_80);
+      basic_string_deallocate(local_60);
+      basic_string_deallocate(local_80);
     }
     if (local_148[0] == '\0') {
       return param_1;
     }
     local_1a0 = &local_140;
-    FUN_18006e3a0(&local_120);
+    basic_string_deallocate(&local_120);
   }
   else {
     *param_1 = local_148[0];
@@ -12010,9 +12010,9 @@ char * json_expect_eof(char *param_1,char *param_2,undefined8 param_3)
       return param_1;
     }
     local_1a0 = &local_140;
-    FUN_18006e3a0(&local_120);
+    basic_string_deallocate(&local_120);
   }
-  FUN_18006e3a0(&local_140);
+  basic_string_deallocate(&local_140);
   return param_1;
 }
 
@@ -12042,7 +12042,7 @@ void json_hex_digit_lookup(basic_ostream<char,std::char_traits<char>_> *param_1,
   local_28 = DAT_180b123d8;
   local_24 = DAT_180b123dc;
   local_22 = DAT_180b123de;
-  FUN_1800ab280(param_1,0x22);
+  ostream_put_char(param_1,0x22);
   pbVar4 = param_2;
   if (0xf < *(ulonglong *)(param_2 + 0x18)) {
     pbVar4 = *(byte **)param_2;
@@ -12086,10 +12086,10 @@ void json_hex_digit_lookup(basic_ostream<char,std::char_traits<char>_> *param_1,
         puVar5 = (undefined4 *)&DAT_180b12468;
       }
     }
-    FUN_1800ab590(param_1,puVar5);
+    ostream_put_cstr(param_1,puVar5);
     pbVar4 = pbVar6 + 1;
   }
-  FUN_1800ab280(param_1,0x22);
+  ostream_put_char(param_1,0x22);
   return;
 }
 
@@ -12136,7 +12136,7 @@ void json_match_keywords(basic_ostream<char,std::char_traits<char>_> *param_1,lo
     if (((plVar7 != (longlong *)0x0) &&
         (plVar7 = (longlong *)(**(code **)(*plVar7 + 8))(plVar7,&DAT_180e57c5c),
         plVar7 != (longlong *)0x0)) && (plVar7 != &DAT_180e58cd0)) {
-      FUN_1800ab280(param_1,0x5b);
+      ostream_put_char(param_1,0x5b);
       lVar14 = plVar7[1] - *plVar7 >> 4;
       if (lVar14 != 0) {
         do {
@@ -12169,31 +12169,31 @@ void json_match_keywords(basic_ostream<char,std::char_traits<char>_> *param_1,lo
             }
           }
           if (lVar13 != lVar14 + -1) {
-            FUN_1800ab280(param_1,0x2c);
+            ostream_put_char(param_1,0x2c);
           }
           lVar13 = lVar13 + 1;
         } while (lVar13 != lVar14);
       }
-      FUN_1800ab280(param_1,0x5d);
+      ostream_put_char(param_1,0x5d);
       return;
     }
     plVar7 = (longlong *)*param_2;
     if (((plVar7 != (longlong *)0x0) &&
         (puVar10 = (undefined *)(**(code **)(*plVar7 + 8))(plVar7,&DAT_180e57c58),
         puVar10 != (undefined *)0x0)) && (puVar10 != &DAT_180e58c90)) {
-      FUN_1800ab280(param_1,0x7b);
+      ostream_put_char(param_1,0x7b);
       lVar14 = *(longlong *)(puVar10 + 0x10);
       puVar11 = *(undefined8 **)(puVar10 + 8);
       for (puVar8 = (undefined8 *)*puVar11; puVar8 != puVar11; puVar8 = (undefined8 *)*puVar8) {
         json_hex_digit_lookup(param_1,puVar8 + 2);
-        FUN_1800ab280(param_1,0x3a);
+        ostream_put_char(param_1,0x3a);
         json_match_keywords(param_1,puVar8 + 6);
         lVar13 = lVar13 + 1;
         if (lVar13 != lVar14) {
-          FUN_1800ab280(param_1,0x2c);
+          ostream_put_char(param_1,0x2c);
         }
       }
-      FUN_1800ab280(param_1,0x7d);
+      ostream_put_char(param_1,0x7d);
       return;
     }
     param_2 = (longlong *)*param_2;
@@ -12211,7 +12211,7 @@ void json_match_keywords(basic_ostream<char,std::char_traits<char>_> *param_1,lo
       pcVar12 = "true";
     }
   }
-  FUN_1800ab590(param_1,pcVar12);
+  ostream_put_cstr(param_1,pcVar12);
   return;
 }
 
@@ -12322,7 +12322,7 @@ undefined1 * FUN_180543b30(longlong param_1,undefined1 *param_2)
     lVar1 = **(longlong **)(param_1 + 0x20);
     lVar3 = (**(int **)(param_1 + 0x58) - lVar1) + uVar4;
   }
-  FUN_18006e4e0(param_2,lVar1,lVar3,uVar4,2);
+  basic_string_assign_grow(param_2,lVar1,lVar3,uVar4,2);
   return param_2;
 }
 
@@ -12592,7 +12592,7 @@ int FUN_180543fc0(basic_streambuf<char,std::char_traits<char>_> *param_1,int par
       lVar7 = 0x7fffffff;
       if (0x7ffffffe < _Size) goto LAB_180544147;
     }
-    pvVar6 = (void *)FUN_18006e440(lVar7);
+    pvVar6 = (void *)allocate_aligned_32(lVar7);
     memcpy(pvVar6,_Src,_Size);
     lVar1 = _Size + (longlong)pvVar6;
     *(longlong *)(param_1 + 0x68) = lVar1 + 1;
@@ -12983,7 +12983,7 @@ undefined8 * FUN_180544630(longlong *param_1,longlong param_2,undefined8 *param_
   if (0xfffffffffffffff < uVar3) {
     lVar8 = -1;
   }
-  puVar4 = (undefined8 *)FUN_18006e440(lVar8);
+  puVar4 = (undefined8 *)allocate_aligned_32(lVar8);
   puVar7 = (undefined8 *)((param_2 - lVar6 & 0xfffffffffffffff0U) + (longlong)puVar4);
   *puVar7 = 0;
   puVar7[1] = 0;
@@ -13452,7 +13452,7 @@ undefined8 * FUN_180544d00(undefined8 *param_1,ulonglong param_2)
 undefined8 * FUN_180544d60(undefined8 *param_1,ulonglong param_2)
 
 {
-  FUN_18006e3a0(param_1 + 1);
+  basic_string_deallocate(param_1 + 1);
   *param_1 = dbsapi::json::value::box::vftable;
   if ((param_2 & 1) != 0) {
     free(param_1);
@@ -13540,7 +13540,7 @@ FUN_180544e90(undefined8 *param_1,ulonglong param_2,undefined8 param_3,size_t pa
      (uVar1 = (uVar3 >> 1) + uVar3, uVar5 = uVar4, uVar4 < uVar1)) {
     uVar5 = uVar1;
   }
-  _Dst = (void *)FUN_18006e440(uVar5 + 1);
+  _Dst = (void *)allocate_aligned_32(uVar5 + 1);
   param_1[3] = uVar5;
   param_1[2] = lVar2 + param_2;
   pvVar6 = (void *)((longlong)_Dst + param_4);
@@ -13637,7 +13637,7 @@ undefined8 * FUN_180545010(longlong param_1,undefined8 *param_2)
     do {
       lVar8 = lVar8 + 1;
     } while (*(char *)(lVar5 + lVar8) != '\0');
-    FUN_18006e4e0(local_60);
+    basic_string_assign_grow(local_60);
     puVar3 = local_60;
     uVar6 = 2;
   }
@@ -14293,7 +14293,7 @@ undefined1 * http_report_response_error(undefined1 *param_1,undefined8 param_2,u
   if (pcVar7 != local_40e0) {
     if (local_40e0[0] != '\0') {
       local_4118 = &local_40d8;
-      FUN_18006e3a0(&local_40d0);
+      basic_string_deallocate(&local_40d0);
     }
     local_40e0[0] = *pcVar7;
     if (local_40e0[0] != '\0') {
@@ -14325,7 +14325,7 @@ undefined1 * http_report_response_error(undefined1 *param_1,undefined8 param_2,u
   cVar5 = local_40e0[0];
   if ((char)local_4090[0] != '\0') {
     local_4118 = (undefined8 *****)&local_4088;
-    FUN_18006e3a0(&uStack_4080);
+    basic_string_deallocate(&uStack_4080);
   }
   if (cVar5 == '\0') {
     local_40f0 = 0;
@@ -14339,7 +14339,7 @@ undefined1 * http_report_response_error(undefined1 *param_1,undefined8 param_2,u
       if (pcVar7 != local_40e0) {
         if (local_40e0[0] != '\0') {
           local_4120 = &local_40d8;
-          FUN_18006e3a0(&local_40d0);
+          basic_string_deallocate(&local_40d0);
         }
         local_40e0[0] = *pcVar7;
         if (local_40e0[0] != '\0') {
@@ -14371,7 +14371,7 @@ undefined1 * http_report_response_error(undefined1 *param_1,undefined8 param_2,u
       bVar16 = local_40e0[0] != '\0';
       if ((char)local_4090[0] != '\0') {
         local_4120 = &local_4088;
-        FUN_18006e3a0(&uStack_4080);
+        basic_string_deallocate(&uStack_4080);
       }
       if (bVar16) {
         local_4120 = (undefined8 ***)&local_40b0;
@@ -14407,7 +14407,7 @@ undefined1 * http_report_response_error(undefined1 *param_1,undefined8 param_2,u
         local_40a0 = 0;
         uStack_4098 = 0xf;
         local_40b0 = 0;
-        FUN_18006e4e0(&local_40b0,"remote host closed connection",0x1d);
+        basic_string_assign_grow(&local_40b0,"remote host closed connection",0x1d);
         FUN_180547310(param_1,&local_40b0);
         local_4128 = 1;
         if (0xf < local_40e8) {
@@ -14448,7 +14448,7 @@ undefined1 * http_report_response_error(undefined1 *param_1,undefined8 param_2,u
         puVar10 = puVar11;
       }
       local_4138 = (undefined8 *****)&DAT_00000004;
-      lVar9 = FUN_18006e2c0(puVar10,local_40f0);
+      lVar9 = string_find_substring(puVar10,local_40f0);
     } while (lVar9 == -1);
     uVar15 = lVar9 + 4;
     puVar10 = &local_4100;
@@ -14465,7 +14465,7 @@ undefined1 * http_report_response_error(undefined1 *param_1,undefined8 param_2,u
       local_40a0 = 0;
       uStack_4098 = 0xf;
       local_40b0 = 0;
-      FUN_18006e4e0(&local_40b0,"status code not found in HTTP response",0x26);
+      basic_string_assign_grow(&local_40b0,"status code not found in HTTP response",0x26);
       FUN_180547310(param_1,&local_40b0);
       local_4128 = 1;
       if (0xf < local_40e8) {
@@ -14502,7 +14502,7 @@ undefined1 * http_report_response_error(undefined1 *param_1,undefined8 param_2,u
         local_40a0 = 0;
         uStack_4098 = 0xf;
         local_40b0 = 0;
-        FUN_18006e4e0(&local_40b0,"no Content-Length header in HTTP response",0x29);
+        basic_string_assign_grow(&local_40b0,"no Content-Length header in HTTP response",0x29);
         FUN_180547310(param_1,&local_40b0);
         local_4128 = 1;
         if (0xf < local_40e8) {
@@ -14529,7 +14529,7 @@ undefined1 * http_report_response_error(undefined1 *param_1,undefined8 param_2,u
         local_40a0 = 0;
         uStack_4098 = 0xf;
         local_40b0 = 0;
-        FUN_18006e4e0(&local_40b0,
+        basic_string_assign_grow(&local_40b0,
                       "received too much data from HTTP server for reported Content-Length",0x43);
         FUN_180547310(param_1,&local_40b0);
         local_4128 = 1;
@@ -14560,7 +14560,7 @@ undefined1 * http_report_response_error(undefined1 *param_1,undefined8 param_2,u
           if (pcVar7 != local_40e0) {
             if (local_40e0[0] != '\0') {
               local_4120 = &local_40d8;
-              FUN_18006e3a0(&local_40d0);
+              basic_string_deallocate(&local_40d0);
             }
             local_40e0[0] = *pcVar7;
             if (local_40e0[0] != '\0') {
@@ -14592,7 +14592,7 @@ undefined1 * http_report_response_error(undefined1 *param_1,undefined8 param_2,u
           bVar16 = local_40e0[0] != '\0';
           if ((char)local_4090[0] != '\0') {
             local_4120 = &local_4088;
-            FUN_18006e3a0(&uStack_4080);
+            basic_string_deallocate(&uStack_4080);
           }
           if (bVar16) {
             local_4120 = (undefined8 ***)&local_40b0;
@@ -14652,14 +14652,14 @@ undefined1 * http_report_response_error(undefined1 *param_1,undefined8 param_2,u
         if (0xf < local_40e8) {
           puVar11 = (undefined1 *)CONCAT71(uStack_40ff,local_4100);
         }
-        FUN_18006e4e0(&local_40b0,puVar11 + uVar15,lVar9);
+        basic_string_assign_grow(&local_40b0,puVar11 + uVar15,lVar9);
         local_4128 = 0x80;
         local_4090[0] = iVar6;
         FUN_1801af570(&local_4088,&local_40b0);
         *param_4 = local_4090[0];
         ppppuVar1 = (undefined8 ****)(param_4 + 2);
         if (ppppuVar1 != &local_4088) {
-          FUN_18006e3a0(ppppuVar1);
+          basic_string_deallocate(ppppuVar1);
           *ppppuVar1 = (undefined8 ***)CONCAT71(local_4088._1_7_,local_4088._0_1_);
           *(undefined8 *)(param_4 + 4) = uStack_4080;
           *(undefined8 *)(param_4 + 6) = local_4078;
@@ -14668,7 +14668,7 @@ undefined1 * http_report_response_error(undefined1 *param_1,undefined8 param_2,u
           uStack_4070 = _UNK_180b278a8;
           local_4088._0_1_ = 0;
         }
-        FUN_18006e3a0(&local_4088);
+        basic_string_deallocate(&local_4088);
         local_4128 = 0;
         if (0xf < uStack_4098) {
           pvVar3 = (void *)CONCAT71(uStack_40af,local_40b0);
@@ -14722,7 +14722,7 @@ undefined1 * http_report_response_error(undefined1 *param_1,undefined8 param_2,u
     local_4118 = &local_40d8;
   }
 LAB_1805465db:
-  FUN_18006e3a0(&local_40d0);
+  basic_string_deallocate(&local_40d0);
   return param_1;
 }
 
@@ -14804,14 +14804,14 @@ char * http_build_request(char *param_1,longlong *param_2,undefined8 param_3,und
   iVar14 = 1;
   local_280 = param_1;
   FUN_180543bf0(&local_278);
-  uVar6 = FUN_1800ab590(&local_278,param_3);
-  uVar6 = FUN_1800ab280(uVar6,0x20);
+  uVar6 = ostream_put_cstr(&local_278,param_3);
+  uVar6 = ostream_put_char(uVar6,0x20);
   puVar9 = param_4 + 2;
   if (0xf < (ulonglong)param_4[3]) {
     param_4 = (undefined8 *)*param_4;
   }
   uVar6 = FUN_180475610(uVar6,param_4,*puVar9);
-  uVar6 = FUN_1800ab590(uVar6," HTTP/1.1\r\nHost: ");
+  uVar6 = ostream_put_cstr(uVar6," HTTP/1.1\r\nHost: ");
   uVar7 = FUN_18054eb90(&local_138,*(undefined2 *)(*param_2 + 0x20));
   uVar8 = FUN_18054f6c0(&local_118,*param_2);
   puVar9 = (undefined8 *)FUN_18054f740(&local_f8,uVar8,uVar7);
@@ -14847,10 +14847,10 @@ char * http_build_request(char *param_1,longlong *param_2,undefined8 param_3,und
     puVar9 = (undefined8 *)*puVar9;
   }
   uVar6 = FUN_180475610(uVar6,puVar9,*puVar1);
-  this = (basic_ostream<char,std::char_traits<char>_> *)FUN_1800ab590(uVar6,"\r\nContent-Length: ");
+  this = (basic_ostream<char,std::char_traits<char>_> *)ostream_put_cstr(uVar6,"\r\nContent-Length: ");
   pbVar10 = std::basic_ostream<char,std::char_traits<char>_>::operator<<
                       (this,*(__uint64 *)(param_5 + 0x10));
-  FUN_1800ab590(pbVar10,&DAT_180b127c0);
+  ostream_put_cstr(pbVar10,&DAT_180b127c0);
   local_298 = 0;
   if (0xf < uStack_e0) {
     pvVar3 = (void *)CONCAT71(uStack_f7,local_f8);
@@ -14884,7 +14884,7 @@ char * http_build_request(char *param_1,longlong *param_2,undefined8 param_3,und
     local_298 = 1;
     if (pcVar11 != local_188) {
       if (local_188[0] != '\0') {
-        FUN_18006e3a0(&local_180);
+        basic_string_deallocate(&local_180);
       }
       local_188[0] = *pcVar11;
       if (local_188[0] != '\0') {
@@ -14922,7 +14922,7 @@ char * http_build_request(char *param_1,longlong *param_2,undefined8 param_3,und
     }
     local_298 = 0;
     if (local_80[0] != '\0') {
-      FUN_18006e3a0(local_78);
+      basic_string_deallocate(local_78);
     }
     if (!bVar4) break;
     lVar12 = _Xtime_get_ticks();
@@ -14940,12 +14940,12 @@ char * http_build_request(char *param_1,longlong *param_2,undefined8 param_3,und
       local_298 = 2;
       if (local_d8[0] != '\0') {
         local_290 = (basic_ios<char,std::char_traits<char>_> *)local_d0;
-        FUN_18006e3a0(local_c8);
+        basic_string_deallocate(local_c8);
       }
       if (local_188[0] != '\0') {
-        FUN_18006e3a0(&local_180);
+        basic_string_deallocate(&local_180);
       }
-      FUN_18006e3a0(local_a0);
+      basic_string_deallocate(local_a0);
       if (0xf < uStack_148) {
         pvVar3 = (void *)CONCAT71(uStack_15f,local_160);
         pvVar13 = pvVar3;
@@ -14986,9 +14986,9 @@ LAB_180546bf8:
   }
   local_298 = 2;
   if (local_188[0] != '\0') {
-    FUN_18006e3a0(&local_180);
+    basic_string_deallocate(&local_180);
   }
-  FUN_18006e3a0(local_a0);
+  basic_string_deallocate(local_a0);
   if (0xf < uStack_148) {
     pvVar3 = (void *)CONCAT71(uStack_15f,local_160);
     pvVar13 = pvVar3;
@@ -15262,7 +15262,7 @@ FUN_180547070(longlong *param_1,undefined1 *param_2,undefined8 param_3,undefined
   *(undefined8 *)(param_2 + 0x18) = 0xf;
   *param_2 = 0;
   if (local_18 != lStack_10) {
-    FUN_18006e4e0(param_2,local_18,lStack_10 - local_18,param_4,0,0xfffffffffffffffe);
+    basic_string_assign_grow(param_2,local_18,lStack_10 - local_18,param_4,0,0xfffffffffffffffe);
   }
   return param_2;
 }
@@ -15393,7 +15393,7 @@ char * FUN_180547290(char *param_1,char *param_2)
   undefined8 uVar2;
   
   if (*param_1 != '\0') {
-    FUN_18006e3a0(param_1 + 0x10);
+    basic_string_deallocate(param_1 + 0x10);
   }
   cVar1 = *param_2;
   *param_1 = cVar1;
@@ -15502,9 +15502,9 @@ undefined1 * FUN_180547310(undefined1 *param_1,ulonglong *param_2)
   uStack_48 = uVar2;
   local_20 = param_1;
   local_18 = param_2;
-  FUN_18006e3a0(&local_50);
+  basic_string_deallocate(&local_50);
   local_58 = 1;
-  FUN_18006e3a0(param_2);
+  basic_string_deallocate(param_2);
   return param_1;
 }
 
@@ -15601,7 +15601,7 @@ undefined8 * FUN_1805474c0(undefined8 *param_1,ulonglong param_2,char param_3)
        (uVar1 = (uVar2 >> 1) + uVar2, uVar5 = uVar4, uVar4 < uVar1)) {
       uVar5 = uVar1;
     }
-    _Dst = (void *)FUN_18006e440(uVar5 + 1);
+    _Dst = (void *)allocate_aligned_32(uVar5 + 1);
     param_1[2] = _Size + param_2;
     param_1[3] = uVar5;
     pvVar6 = (void *)((longlong)_Dst + _Size);
@@ -16155,7 +16155,7 @@ undefined8 FUN_180547f30(longlong *param_1,ulonglong param_2)
                     /* WARNING: Subroutine does not return */
       stl_vector_throw_too_long();
     }
-    lVar1 = FUN_18006e440(param_2 * 4);
+    lVar1 = allocate_aligned_32(param_2 * 4);
     *param_1 = lVar1;
     param_1[1] = lVar1;
     lVar1 = lVar1 + param_2 * 4;
@@ -16793,7 +16793,7 @@ void FUN_180548aa0(longlong *param_1,ulonglong param_2,undefined8 param_3)
   if (0xfffffffffffffff < uVar6) {
     lVar3 = -1;
   }
-  pvVar1 = (void *)FUN_18006e440(lVar3);
+  pvVar1 = (void *)allocate_aligned_32(lVar3);
   puVar4 = (undefined8 *)(uVar7 * 0x10 + (longlong)pvVar1);
   for (lVar3 = param_2 - uVar7; lVar3 != 0; lVar3 = lVar3 + -1) {
     *puVar4 = 0;
@@ -17914,7 +17914,7 @@ void FUN_18054a1a0(longlong *param_1,ulonglong param_2)
     if (0xfffffffffffffff < uVar9) {
       lVar6 = -1;
     }
-    puVar3 = (undefined8 *)FUN_18006e440(lVar6);
+    puVar3 = (undefined8 *)allocate_aligned_32(lVar6);
     puVar8 = puVar3 + uVar10 * 2;
     for (lVar6 = param_2 - uVar10; lVar6 != 0; lVar6 = lVar6 + -1) {
       *puVar8 = 0;
@@ -18015,7 +18015,7 @@ void FUN_18054a350(longlong *param_1,ulonglong param_2)
     if (0xaaaaaaaaaaaaaaa < uVar10) {
       lVar6 = -1;
     }
-    puVar4 = (undefined8 *)FUN_18006e440(lVar6);
+    puVar4 = (undefined8 *)allocate_aligned_32(lVar6);
     puVar7 = puVar4 + uVar11 * 3;
     for (lVar6 = param_2 - uVar11; lVar6 != 0; lVar6 = lVar6 + -1) {
       *puVar7 = 0;
@@ -18101,7 +18101,7 @@ void FUN_18054a590(longlong *param_1,ulonglong param_2,longlong param_3)
       lVar2 = -1;
     }
     local_res10 = uVar5;
-    _Dst = (void *)FUN_18006e440(lVar2);
+    _Dst = (void *)allocate_aligned_32(lVar2);
     puVar3 = (undefined4 *)((longlong)_Dst + uVar4 * 4);
     puVar1 = *(undefined4 **)(param_3 + 8);
     for (lVar2 = param_2 - uVar4; lVar2 != 0; lVar2 = lVar2 + -1) {
@@ -18965,7 +18965,7 @@ undefined8 FUN_18054b730(longlong *param_1,ulonglong param_2)
                     /* WARNING: Subroutine does not return */
       stl_vector_throw_too_long();
     }
-    lVar1 = FUN_18006e440(param_2 * 0x10);
+    lVar1 = allocate_aligned_32(param_2 * 0x10);
     *param_1 = lVar1;
     param_1[1] = lVar1;
     lVar1 = lVar1 + param_2 * 0x10;

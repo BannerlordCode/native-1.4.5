@@ -5,6 +5,24 @@ Auto-split from `TaleWorlds.Native.dll` (Ghidra 12.1.2 decompilation).
 - Modules: 168 (grouped by address proximity; approximates original translation units)
 - Original monolith: `TaleWorlds.Native.c` / `TaleWorlds.Native.h`
 
+## Source authority and provenance
+
+This repository holds two layers of the same decompilation:
+
+- **Frozen archival artifacts (read-only provenance):** the root-level
+  `TaleWorlds.Native.c` (~61 MB) and `TaleWorlds.Native.h` (~2 MB) are the
+  original Ghidra output preserved verbatim. They must **not** be edited. They
+  exist only as the provenance baseline against which the beautified tree can be
+  audited. Any rename applied during the beautification campaign is also
+  reflected in the root files by the scripted pass, but they remain frozen
+  archival copies — the editable surface is below.
+
+- **Authoritative editable code surface:** `src/modules/*.c` (168 modules) and
+  `src/TaleWorlds.Native.h` are the live, editable source tree. All manual
+  beautification work happens here. Naming governance for this surface is
+  defined in [`NAMING_GUIDE.md`](NAMING_GUIDE.md), and quality is enforced by
+  the validator suite under `tools/validators/`.
+
 ## Module index
 
 | Module | Address range | Functions |
@@ -197,7 +215,14 @@ Naming conventions inferred from the referenced strings/callees:
 - `asset_*` / `load_*` — asset loading & directory helpers
 - `engine_*` / `config_*` / `log_*` / `sky_*` / `sun_*` / `fog_*` / `postfx_*` — engine, config, sky/render settings
 
-The remaining `FUN_<hex>` names (~16,400 functions) carry no string references, so any name would be pure fabrication; they are left as-is for honest reverse-engineering provenance.
+The remaining `FUN_<hex>` names (~16,400 functions that carry no string
+references) are the target of the **manual beautification campaign** now in
+progress. Every remaining `FUN_<hex>` function will be given a structured
+descriptive name following [`NAMING_GUIDE.md`](NAMING_GUIDE.md), plus a
+`// Function:` / `// Purpose:` / `// Description:` comment block. The validator
+suite under `tools/validators/` is the primary quality gate (there is no build
+system in this repo); run `node tools/validators/report_remaining_batches.js`
+for the current per-module count of remaining `FUN_<hex>` definitions.
 
 ## Tooling
 

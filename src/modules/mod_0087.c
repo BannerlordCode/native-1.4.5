@@ -1,10 +1,28 @@
+/*
+ * Module: mod_0087
+ * Purpose: SIMD-accelerated image/video processing primitives and the PhysX
+ *          Visual Debugger (PVD) runtime. The first half implements block
+ *          distortion metrics (sum-of-squared-differences), rate-distortion
+ *          cost helpers for motion estimation, and a VP8/VP9-style boolean
+ *          decoder/frame parser (referencing "bool decoder", "frame sync
+ *          code", "MFQE framebuffer", "partition"). The second half
+ *          implements the PhysX PVD connection, profile-zone/memory/render
+ *          event streams, and metadata provider registration.
+ *
+ * Context: Part of TaleWorlds.Native.dll reverse-engineered via Ghidra 12.1.2.
+ *          SIMD intrinsics appear as CONCAT/pmaddwd byte shuffles on XMM
+ *          registers. PhysX paths reference the PhysX 4.1 PVD sources.
+ */
 /* Module 87: address range 0x180793ca0 .. 0x1807a92d0 */
 /* 250 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
 #include "../TaleWorlds.Native.h"
 
+// Computes sum-of-squared-differences and sum-of-differences for two 16x16
+// byte blocks (16 iterations of 16-byte rows) using SSE pmaddwd, writing the
+// 32-bit squared-accumulators to *param_5 and 16-bit diff-accumulators to *param_6.
 /* FUN_180793ca0 @ 0x180793ca0 */
 
-void FUN_180793ca0(undefined1 (*param_1) [16],int param_2,undefined1 (*param_3) [16],int param_4,
+void ssd_16x16_block_accumulate(undefined1 (*param_1) [16],int param_2,undefined1 (*param_3) [16],int param_4,
                   int *param_5,int *param_6)
 
 {
@@ -279,9 +297,13 @@ void FUN_180793ca0(undefined1 (*param_1) [16],int param_2,undefined1 (*param_3) 
 
 
 
+// Computes sum-of-squared-differences and sum-of-differences for two small
+// blocks (4 iterations over 8-byte rows, processing three reference pointers)
+// using SSE pmaddwd, writing 32-bit squared-accumulators to *param_5 and
+// 16-bit diff-accumulators to *param_6.
 /* FUN_180793d80 @ 0x180793d80 */
 
-void FUN_180793d80(ulonglong *param_1,int param_2,ulonglong *param_3,int param_4,int *param_5,
+void ssd_block_accumulate_4row(ulonglong *param_1,int param_2,ulonglong *param_3,int param_4,int *param_5,
                   int *param_6)
 
 {
@@ -579,23 +601,26 @@ void FUN_180793d80(ulonglong *param_1,int param_2,ulonglong *param_3,int param_4
 
 
 
+// Trivial wrapper that invokes ssd_block_accumulate_4row and returns an
+// in_stack result word (artefact of Ghidra's parameter_180880e10 recovery).
 /* FUN_180793e70 @ 0x180793e70 */
 
-undefined4 FUN_180793e70(void)
+undefined4 ssd_block_accumulate_4row_wrapper(void)
 
 {
   undefined4 *in_stack_00000028;
   
-  FUN_180793ca0();
+  ssd_16x16_block_accumulate();
   return *in_stack_00000028;
 }
 
 
 
 
+// RD cost for a 16x16 block via intra/SATD path: returns SSD - SATD^2/256.
 /* FUN_180793ea0 @ 0x180793ea0 */
 
-int FUN_180793ea0(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+int rd_cost_16x16_intra_sse2(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                  undefined8 param_5,int param_6,int *param_7,undefined8 param_8)
 
 {
@@ -610,9 +635,10 @@ int FUN_180793ea0(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 
 
 
+// RD cost for a 16x16 block via the alternate (bi-pred) SATD path.
 /* FUN_180793f20 @ 0x180793f20 */
 
-int FUN_180793f20(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+int rd_cost_16x16_bipred_mmx(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                  undefined8 param_5,int param_6,int *param_7,undefined8 param_8)
 
 {
@@ -627,9 +653,10 @@ int FUN_180793f20(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 
 
 
+// RD cost for a 16x32 block via intra/SATD path (longlong result).
 /* FUN_180793fa0 @ 0x180793fa0 */
 
-longlong FUN_180793fa0(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+longlong rd_cost_16x32_intra_sse2(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                       undefined8 param_5,uint param_6,uint *param_7,undefined8 param_8)
 
 {
@@ -644,9 +671,10 @@ longlong FUN_180793fa0(undefined8 param_1,int param_2,undefined8 param_3,undefin
 
 
 
+// RD cost for a 16x32 block via the alternate (bi-pred) SATD path (longlong).
 /* FUN_180794020 @ 0x180794020 */
 
-longlong FUN_180794020(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+longlong rd_cost_16x32_bipred_mmx(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                       undefined8 param_5,uint param_6,uint *param_7,undefined8 param_8)
 
 {
@@ -661,9 +689,10 @@ longlong FUN_180794020(undefined8 param_1,int param_2,undefined8 param_3,undefin
 
 
 
+// RD cost for a 16x8 block via intra/SATD path.
 /* FUN_1807940a0 @ 0x1807940a0 */
 
-int FUN_1807940a0(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+int rd_cost_16x8_intra_sse2(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                  undefined8 param_5,int param_6,int *param_7,undefined8 param_8)
 
 {
@@ -678,9 +707,10 @@ int FUN_1807940a0(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 
 
 
+// RD cost for a 16x8 block via the alternate (bi-pred) SATD path.
 /* FUN_180794120 @ 0x180794120 */
 
-int FUN_180794120(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+int rd_cost_16x8_bipred_mmx(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                  undefined8 param_5,int param_6,int *param_7,undefined8 param_8)
 
 {
@@ -695,9 +725,10 @@ int FUN_180794120(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 
 
 
+// RD cost for a 32x16 block (two 16-wide halves summed) via intra/SATD path.
 /* FUN_1807941a0 @ 0x1807941a0 */
 
-longlong FUN_1807941a0(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
+longlong rd_cost_32x16_intra_sse2(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
                       longlong param_5,int param_6,uint *param_7,longlong param_8)
 
 {
@@ -721,9 +752,10 @@ longlong FUN_1807941a0(longlong param_1,int param_2,ulonglong param_3,ulonglong 
 
 
 
+// RD cost for a 32x16 block (two 16-wide halves summed) via bi-pred SATD path.
 /* FUN_1807942c0 @ 0x1807942c0 */
 
-longlong FUN_1807942c0(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
+longlong rd_cost_32x16_bipred_mmx(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
                       longlong param_5,int param_6,uint *param_7,longlong param_8)
 
 {
@@ -747,9 +779,10 @@ longlong FUN_1807942c0(longlong param_1,int param_2,ulonglong param_3,ulonglong 
 
 
 
+// RD cost for a 32x32 block (two 16-wide halves summed) via intra/SATD path.
 /* FUN_1807943e0 @ 0x1807943e0 */
 
-longlong FUN_1807943e0(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
+longlong rd_cost_32x32_intra_sse2(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
                       longlong param_5,int param_6,uint *param_7,longlong param_8)
 
 {
@@ -773,9 +806,10 @@ longlong FUN_1807943e0(longlong param_1,int param_2,ulonglong param_3,ulonglong 
 
 
 
+// RD cost for a 32x32 block (two 16-wide halves summed) via bi-pred SATD path.
 /* FUN_180794500 @ 0x180794500 */
 
-longlong FUN_180794500(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
+longlong rd_cost_32x32_bipred_mmx(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
                       longlong param_5,int param_6,uint *param_7,longlong param_8)
 
 {
@@ -799,9 +833,10 @@ longlong FUN_180794500(longlong param_1,int param_2,ulonglong param_3,ulonglong 
 
 
 
+// RD cost for a 32x64 block (two 16-wide halves summed) via intra/SATD path.
 /* FUN_180794620 @ 0x180794620 */
 
-longlong FUN_180794620(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
+longlong rd_cost_32x64_intra_sse2(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
                       longlong param_5,int param_6,uint *param_7,longlong param_8)
 
 {
@@ -825,9 +860,10 @@ longlong FUN_180794620(longlong param_1,int param_2,ulonglong param_3,ulonglong 
 
 
 
+// RD cost for a 32x64 block (two 16-wide halves summed) via bi-pred SATD path.
 /* FUN_180794740 @ 0x180794740 */
 
-longlong FUN_180794740(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
+longlong rd_cost_32x64_bipred_mmx(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
                       longlong param_5,int param_6,uint *param_7,longlong param_8)
 
 {
@@ -851,9 +887,10 @@ longlong FUN_180794740(longlong param_1,int param_2,ulonglong param_3,ulonglong 
 
 
 
+// RD cost for a 4x4 block via intra/SATD path (area 16, shift 4).
 /* FUN_180794860 @ 0x180794860 */
 
-int FUN_180794860(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+int rd_cost_4x4_intra_sse2(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                  undefined8 param_5,int param_6,int *param_7,undefined8 param_8)
 
 {
@@ -868,15 +905,16 @@ int FUN_180794860(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 
 
 
+// RD cost for a 4x4 block via bi-pred SATD path (area 16, shift 4).
 /* FUN_1807948e0 @ 0x1807948e0 */
 
-int FUN_1807948e0(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+int rd_cost_4x4_bipred_mmx(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                  undefined8 param_5,int param_6,int *param_7,undefined8 param_8)
 
 {
   int iVar1;
   
-  iVar1 = FUN_180026a20(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,param_8,
+  iVar1 = bipred_ssd_mmx(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,param_8,
                         4,4,&param_6,0,0);
   *param_7 = param_6;
   return param_6 - ((uint)(iVar1 * iVar1) >> 4);
@@ -885,9 +923,10 @@ int FUN_1807948e0(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 
 
 
+// RD cost for a 4x8 block via intra/SATD path (area 32, shift 5).
 /* FUN_180794960 @ 0x180794960 */
 
-int FUN_180794960(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+int rd_cost_4x8_intra_sse2(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                  undefined8 param_5,int param_6,int *param_7,undefined8 param_8)
 
 {
@@ -902,15 +941,16 @@ int FUN_180794960(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 
 
 
+// RD cost for a 4x8 block via bi-pred SATD path (area 32, shift 5).
 /* FUN_1807949e0 @ 0x1807949e0 */
 
-int FUN_1807949e0(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+int rd_cost_4x8_bipred_mmx(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                  undefined8 param_5,int param_6,int *param_7,undefined8 param_8)
 
 {
   int iVar1;
   
-  iVar1 = FUN_180026a20(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,param_8,
+  iVar1 = bipred_ssd_mmx(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,param_8,
                         4,8,&param_6,0,0);
   *param_7 = param_6;
   return param_6 - ((uint)(iVar1 * iVar1) >> 5);
@@ -919,9 +959,10 @@ int FUN_1807949e0(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 
 
 
+// RD cost for a 64x32 block (four 16-wide quarters summed) via intra/SATD path.
 /* FUN_180794a60 @ 0x180794a60 */
 
-longlong FUN_180794a60(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
+longlong rd_cost_64x32_intra_sse2(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
                       longlong param_5,int param_6,uint *param_7,longlong param_8)
 
 {
@@ -954,9 +995,10 @@ longlong FUN_180794a60(longlong param_1,int param_2,ulonglong param_3,ulonglong 
 
 
 
+// RD cost for a 64x32 block (four 16-wide quarters summed) via bi-pred SATD path.
 /* FUN_180794c40 @ 0x180794c40 */
 
-longlong FUN_180794c40(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
+longlong rd_cost_64x32_bipred_mmx(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
                       longlong param_5,int param_6,uint *param_7,longlong param_8)
 
 {
@@ -989,9 +1031,10 @@ longlong FUN_180794c40(longlong param_1,int param_2,ulonglong param_3,ulonglong 
 
 
 
+// RD cost for a 64x64 block (four 16-wide quarters summed) via intra/SATD path.
 /* FUN_180794e20 @ 0x180794e20 */
 
-longlong FUN_180794e20(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
+longlong rd_cost_64x64_intra_sse2(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
                       longlong param_5,int param_6,uint *param_7,longlong param_8)
 
 {
@@ -1024,9 +1067,10 @@ longlong FUN_180794e20(longlong param_1,int param_2,ulonglong param_3,ulonglong 
 
 
 
+// RD cost for a 64x64 block (four 16-wide quarters summed) via bi-pred SATD path.
 /* FUN_180795000 @ 0x180795000 */
 
-longlong FUN_180795000(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
+longlong rd_cost_64x64_bipred_mmx(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
                       longlong param_5,int param_6,uint *param_7,longlong param_8)
 
 {
@@ -1059,9 +1103,10 @@ longlong FUN_180795000(longlong param_1,int param_2,ulonglong param_3,ulonglong 
 
 
 
+// RD cost for an 8x16 block via intra/SATD path (area 128, shift 7).
 /* FUN_1807951e0 @ 0x1807951e0 */
 
-int FUN_1807951e0(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+int rd_cost_8x16_intra_sse2(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                  undefined8 param_5,int param_6,int *param_7,undefined8 param_8)
 
 {
@@ -1076,15 +1121,16 @@ int FUN_1807951e0(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 
 
 
+// RD cost for an 8x16 block via bi-pred SATD path (area 128, shift 7).
 /* FUN_180795260 @ 0x180795260 */
 
-int FUN_180795260(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+int rd_cost_8x16_bipred_mmx(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                  undefined8 param_5,int param_6,int *param_7,undefined8 param_8)
 
 {
   int iVar1;
   
-  iVar1 = FUN_1800270c0(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,param_8,
+  iVar1 = bipred_ssd_sse2(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,param_8,
                         8,0x10,&param_6,0,0);
   *param_7 = param_6;
   return param_6 - ((uint)(iVar1 * iVar1) >> 7);
@@ -1093,9 +1139,10 @@ int FUN_180795260(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 
 
 
+// RD cost for an 8x4 block via intra/SATD path (area 32, shift 5).
 /* FUN_1807952e0 @ 0x1807952e0 */
 
-int FUN_1807952e0(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+int rd_cost_8x4_intra_sse2(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                  undefined8 param_5,int param_6,int *param_7,undefined8 param_8)
 
 {
@@ -1110,15 +1157,16 @@ int FUN_1807952e0(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 
 
 
+// RD cost for an 8x4 block via bi-pred SATD path (area 32, shift 5).
 /* FUN_180795360 @ 0x180795360 */
 
-int FUN_180795360(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+int rd_cost_8x4_bipred_mmx(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                  undefined8 param_5,int param_6,int *param_7,undefined8 param_8)
 
 {
   int iVar1;
   
-  iVar1 = FUN_1800270c0(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,param_8,
+  iVar1 = bipred_ssd_sse2(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,param_8,
                         8,4,&param_6,0,0);
   *param_7 = param_6;
   return param_6 - ((uint)(iVar1 * iVar1) >> 5);
@@ -1127,9 +1175,10 @@ int FUN_180795360(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 
 
 
+// RD cost for an 8x8 block via intra/SATD path (area 64, shift 6).
 /* FUN_1807953e0 @ 0x1807953e0 */
 
-int FUN_1807953e0(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+int rd_cost_8x8_intra_sse2(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                  undefined8 param_5,int param_6,int *param_7,undefined8 param_8)
 
 {
@@ -1144,15 +1193,16 @@ int FUN_1807953e0(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 
 
 
+// RD cost for an 8x8 block via bi-pred SATD path (area 64, shift 6).
 /* FUN_180795460 @ 0x180795460 */
 
-int FUN_180795460(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+int rd_cost_8x8_bipred_mmx(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                  undefined8 param_5,int param_6,int *param_7,undefined8 param_8)
 
 {
   int iVar1;
   
-  iVar1 = FUN_1800270c0(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,param_8,
+  iVar1 = bipred_ssd_sse2(param_1,(longlong)param_2,param_3,param_4,param_5,(longlong)param_6,param_8,
                         8,8,&param_6,0,0);
   *param_7 = param_6;
   return param_6 - ((uint)(iVar1 * iVar1) >> 6);
@@ -1161,9 +1211,10 @@ int FUN_180795460(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 
 
 
+// RD cost for a 16-wide subpel block via intra SATD path (area 256, shift 8).
 /* FUN_1807954e0 @ 0x1807954e0 */
 
-int FUN_1807954e0(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+int rd_cost_subpel16x_intra_sse2(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                  undefined8 param_5,int param_6,int *param_7)
 
 {
@@ -1178,9 +1229,10 @@ int FUN_1807954e0(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 
 
 
+// RD cost for a 16-wide subpel block via bi-pred SATD path (area 256, shift 8).
 /* FUN_180795550 @ 0x180795550 */
 
-int FUN_180795550(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+int rd_cost_subpel16x_bipred_mmx(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                  undefined8 param_5,int param_6,int *param_7)
 
 {
@@ -1195,9 +1247,10 @@ int FUN_180795550(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 
 
 
+// RD cost for a 32-wide subpel block via intra SATD path (area 512, shift 9).
 /* FUN_1807955c0 @ 0x1807955c0 */
 
-longlong FUN_1807955c0(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+longlong rd_cost_subpel32x_intra_sse2(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                       undefined8 param_5,uint param_6,uint *param_7)
 
 {
@@ -1212,9 +1265,10 @@ longlong FUN_1807955c0(undefined8 param_1,int param_2,undefined8 param_3,undefin
 
 
 
+// RD cost for a 32-wide subpel block via bi-pred SATD path (area 512, shift 9).
 /* FUN_180795630 @ 0x180795630 */
 
-longlong FUN_180795630(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+longlong rd_cost_subpel32x_bipred_mmx(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                       undefined8 param_5,uint param_6,uint *param_7)
 
 {
@@ -1229,9 +1283,10 @@ longlong FUN_180795630(undefined8 param_1,int param_2,undefined8 param_3,undefin
 
 
 
+// RD cost for an 8-wide subpel block via intra SATD path (area 128, shift 7).
 /* FUN_1807956a0 @ 0x1807956a0 */
 
-int FUN_1807956a0(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+int rd_cost_subpel8x_intra_sse2(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                  undefined8 param_5,int param_6,int *param_7)
 
 {
@@ -1246,9 +1301,10 @@ int FUN_1807956a0(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 
 
 
+// RD cost for an 8-wide subpel block via bi-pred SATD path (area 128, shift 7).
 /* FUN_180795710 @ 0x180795710 */
 
-int FUN_180795710(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+int rd_cost_subpel8x_bipred_mmx(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                  undefined8 param_5,int param_6,int *param_7)
 
 {
@@ -1263,9 +1319,10 @@ int FUN_180795710(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 
 
 
+// RD cost for a 16x32 subpel block (two 16-wide halves) via intra SATD path.
 /* FUN_180795780 @ 0x180795780 */
 
-longlong FUN_180795780(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
+longlong rd_cost_subpel16x32_intra_sse2(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
                       longlong param_5,int param_6,uint *param_7)
 
 {
@@ -1286,9 +1343,10 @@ longlong FUN_180795780(longlong param_1,int param_2,ulonglong param_3,ulonglong 
 
 
 
+// RD cost for a 16x32 subpel block (two 16-wide halves) via bi-pred SATD path.
 /* FUN_180795870 @ 0x180795870 */
 
-longlong FUN_180795870(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
+longlong rd_cost_subpel16x32_bipred_mmx(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
                       longlong param_5,int param_6,uint *param_7)
 
 {
@@ -1309,9 +1367,10 @@ longlong FUN_180795870(longlong param_1,int param_2,ulonglong param_3,ulonglong 
 
 
 
+// RD cost for a 32x32 subpel block (two 16-wide halves) via intra SATD path.
 /* FUN_180795960 @ 0x180795960 */
 
-longlong FUN_180795960(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
+longlong rd_cost_subpel32x32_intra_sse2(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
                       longlong param_5,int param_6,uint *param_7)
 
 {
@@ -1332,9 +1391,10 @@ longlong FUN_180795960(longlong param_1,int param_2,ulonglong param_3,ulonglong 
 
 
 
+// RD cost for a 32x32 subpel block (two 16-wide halves) via bi-pred SATD path.
 /* FUN_180795a50 @ 0x180795a50 */
 
-longlong FUN_180795a50(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
+longlong rd_cost_subpel32x32_bipred_mmx(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
                       longlong param_5,int param_6,uint *param_7)
 
 {
@@ -1355,9 +1415,10 @@ longlong FUN_180795a50(longlong param_1,int param_2,ulonglong param_3,ulonglong 
 
 
 
+// RD cost for a 64x32 subpel block (two 16-wide halves) via intra SATD path.
 /* FUN_180795b40 @ 0x180795b40 */
 
-longlong FUN_180795b40(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
+longlong rd_cost_subpel64x32_intra_sse2(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
                       longlong param_5,int param_6,uint *param_7)
 
 {
@@ -1378,9 +1439,10 @@ longlong FUN_180795b40(longlong param_1,int param_2,ulonglong param_3,ulonglong 
 
 
 
+// RD cost for a 64x32 subpel block (two 16-wide halves) via bi-pred SATD path.
 /* FUN_180795c30 @ 0x180795c30 */
 
-longlong FUN_180795c30(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
+longlong rd_cost_subpel64x32_bipred_mmx(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
                       longlong param_5,int param_6,uint *param_7)
 
 {
@@ -1401,9 +1463,10 @@ longlong FUN_180795c30(longlong param_1,int param_2,ulonglong param_3,ulonglong 
 
 
 
+// RD cost for a 4-wide RGBA subpel block via intra path (area 16, shift 4).
 /* FUN_180795d20 @ 0x180795d20 */
 
-int FUN_180795d20(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+int rd_cost_subpel4x_rgba_intra_sse2(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                  undefined8 param_5,int param_6,int *param_7)
 
 {
@@ -1418,9 +1481,10 @@ int FUN_180795d20(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 
 
 
+// RD cost for a 4-wide RGBA subpel block via bi-pred path (area 16, shift 4).
 /* FUN_180795d90 @ 0x180795d90 */
 
-int FUN_180795d90(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+int rd_cost_subpel4x_rgba_bipred_mmx(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                  undefined8 param_5,int param_6,int *param_7)
 
 {
@@ -1435,9 +1499,10 @@ int FUN_180795d90(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 
 
 
+// RD cost for an 8-wide RGBA subpel block via intra path (area 32, shift 5).
 /* FUN_180795e00 @ 0x180795e00 */
 
-int FUN_180795e00(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+int rd_cost_subpel8x_rgba_intra_sse2(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                  undefined8 param_5,int param_6,int *param_7)
 
 {
@@ -1452,9 +1517,10 @@ int FUN_180795e00(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 
 
 
+// RD cost for an 8-wide RGBA subpel block via bi-pred path (area 32, shift 5).
 /* FUN_180795e70 @ 0x180795e70 */
 
-int FUN_180795e70(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+int rd_cost_subpel8x_rgba_bipred_mmx(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                  undefined8 param_5,int param_6,int *param_7)
 
 {
@@ -1469,9 +1535,10 @@ int FUN_180795e70(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 
 
 
+// RD cost for a 64x32 subpel block (four 16-wide quarters) via intra SATD path.
 /* FUN_180795ee0 @ 0x180795ee0 */
 
-longlong FUN_180795ee0(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
+longlong rd_cost_subpel64x32_quad_intra_sse2(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
                       longlong param_5,int param_6,uint *param_7)
 
 {
@@ -1502,9 +1569,10 @@ longlong FUN_180795ee0(longlong param_1,int param_2,ulonglong param_3,ulonglong 
 
 
 
+// RD cost for a 64x32 subpel block (four 16-wide quarters) via bi-pred SATD path.
 /* FUN_180796070 @ 0x180796070 */
 
-longlong FUN_180796070(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
+longlong rd_cost_subpel64x32_quad_bipred_mmx(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
                       longlong param_5,int param_6,uint *param_7)
 
 {
@@ -1535,9 +1603,10 @@ longlong FUN_180796070(longlong param_1,int param_2,ulonglong param_3,ulonglong 
 
 
 
+// RD cost for a 64x64 subpel block (four 16-wide quarters) via intra SATD path.
 /* FUN_180796200 @ 0x180796200 */
 
-longlong FUN_180796200(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
+longlong rd_cost_subpel64x64_quad_intra_sse2(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
                       longlong param_5,int param_6,uint *param_7)
 
 {
@@ -1568,9 +1637,10 @@ longlong FUN_180796200(longlong param_1,int param_2,ulonglong param_3,ulonglong 
 
 
 
+// RD cost for a 64x64 subpel block (four 16-wide quarters) via bi-pred SATD path.
 /* FUN_180796390 @ 0x180796390 */
 
-longlong FUN_180796390(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
+longlong rd_cost_subpel64x64_quad_bipred_mmx(longlong param_1,int param_2,ulonglong param_3,ulonglong param_4,
                       longlong param_5,int param_6,uint *param_7)
 
 {
@@ -1601,9 +1671,10 @@ longlong FUN_180796390(longlong param_1,int param_2,ulonglong param_3,ulonglong 
 
 
 
+// RD cost for a 16-wide RGBA subpel block via intra path (area 128, shift 7).
 /* FUN_180796520 @ 0x180796520 */
 
-int FUN_180796520(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+int rd_cost_subpel16x_rgba_intra_sse2(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                  undefined8 param_5,int param_6,int *param_7)
 
 {
@@ -1618,9 +1689,10 @@ int FUN_180796520(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 
 
 
+// RD cost for a 16-wide RGBA subpel block via bi-pred path (area 128, shift 7).
 /* FUN_180796590 @ 0x180796590 */
 
-int FUN_180796590(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+int rd_cost_subpel16x_rgba_bipred_mmx(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                  undefined8 param_5,int param_6,int *param_7)
 
 {
@@ -1635,9 +1707,10 @@ int FUN_180796590(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 
 
 
+// RD cost for a 4-wide RGBA16 subpel block via intra path (area 32, shift 5).
 /* FUN_180796600 @ 0x180796600 */
 
-int FUN_180796600(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+int rd_cost_subpel4x_rgba16_intra_sse2(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                  undefined8 param_5,int param_6,int *param_7)
 
 {
@@ -1652,9 +1725,10 @@ int FUN_180796600(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 
 
 
+// RD cost for a 4-wide RGBA16 subpel block via bi-pred path (area 32, shift 5).
 /* FUN_180796670 @ 0x180796670 */
 
-int FUN_180796670(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+int rd_cost_subpel4x_rgba16_bipred_mmx(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                  undefined8 param_5,int param_6,int *param_7)
 
 {
@@ -1669,9 +1743,10 @@ int FUN_180796670(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 
 
 
+// RD cost for an 8-wide RGBA16 subpel block via intra path (area 64, shift 6).
 /* FUN_1807966e0 @ 0x1807966e0 */
 
-int FUN_1807966e0(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+int rd_cost_subpel8x_rgba16_intra_sse2(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                  undefined8 param_5,int param_6,int *param_7)
 
 {
@@ -1686,9 +1761,10 @@ int FUN_1807966e0(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 
 
 
+// RD cost for an 8-wide RGBA16 subpel block via bi-pred path (area 64, shift 6).
 /* FUN_180796750 @ 0x180796750 */
 
-int FUN_180796750(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
+int rd_cost_subpel8x_rgba16_bipred_mmx(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4,
                  undefined8 param_5,int param_6,int *param_7)
 
 {
@@ -1703,24 +1779,28 @@ int FUN_180796750(undefined8 param_1,int param_2,undefined8 param_3,undefined8 p
 
 
 
+// Trivial wrapper computing an RD cost via ssd_16x16_block_accumulate.
 /* FUN_1807967c0 @ 0x1807967c0 */
 
-int FUN_1807967c0(void)
+int rd_cost_16x16_block_wrapper(void)
 
 {
   int *in_stack_00000028;
   undefined4 local_18;
   
-  FUN_180793ca0();
+  ssd_16x16_block_accumulate();
   return *in_stack_00000028 - ((uint)(local_18 * local_18) >> 8);
 }
 
 
 
 
+// Motion-estimation variance cost: accumulates SSD and SATD for a 2x16-row
+// block (two 16-iteration rows) and returns SSD - SATD^2/512, writing the
+// running SSD sum into *param_5.
 /* FUN_180796800 @ 0x180796800 */
 
-ulonglong FUN_180796800(undefined1 (*param_1) [16],int param_2,longlong param_3,int param_4,
+ulonglong me_var_cost_2x16_block(undefined1 (*param_1) [16],int param_2,longlong param_3,int param_4,
                        uint *param_5)
 
 {
@@ -2011,9 +2091,12 @@ ulonglong FUN_180796800(undefined1 (*param_1) [16],int param_2,longlong param_3,
 
 
 
+// Motion-estimation variance cost: accumulates SSD and SATD over a larger
+// multi-row block (three nested loops, /1024 normalization), writing the
+// running SSD sum into *param_5.
 /* FUN_180796950 @ 0x180796950 */
 
-ulonglong FUN_180796950(longlong param_1,int param_2,longlong param_3,int param_4,uint *param_5)
+ulonglong me_var_cost_multirow_block(longlong param_1,int param_2,longlong param_3,int param_4,uint *param_5)
 
 {
   uint uVar1;
@@ -2316,9 +2399,11 @@ ulonglong FUN_180796950(longlong param_1,int param_2,longlong param_3,int param_
 
 
 
+// Motion-estimation variance cost for a 4-wide block (int-ptr rows): accumulates
+// SSD and SATD and returns SSD - SATD^2/16, writing the running SSD sum into *param_5.
 /* FUN_180796b10 @ 0x180796b10 */
 
-int FUN_180796b10(undefined4 *param_1,int param_2,undefined4 *param_3,int param_4,int *param_5)
+int me_var_cost_4wide_block(undefined4 *param_1,int param_2,undefined4 *param_3,int param_4,int *param_5)
 
 {
   undefined4 uVar1;
@@ -2525,9 +2610,11 @@ int FUN_180796b10(undefined4 *param_1,int param_2,undefined4 *param_3,int param_
 
 
 
+// Motion-estimation variance cost: accumulates SSD and SATD over a multi-row
+// block (nested loops, /2048 normalization), writing the running SSD sum into *param_5.
 /* FUN_180796bf0 @ 0x180796bf0 */
 
-ulonglong FUN_180796bf0(longlong param_1,int param_2,longlong param_3,int param_4,uint *param_5)
+ulonglong me_var_cost_multirow_block_2048(longlong param_1,int param_2,longlong param_3,int param_4,uint *param_5)
 
 {
   uint uVar1;
@@ -2830,9 +2917,11 @@ ulonglong FUN_180796bf0(longlong param_1,int param_2,longlong param_3,int param_
 
 
 
+// Motion-estimation variance cost: accumulates SSD and SATD over a large
+// multi-row block (nested loops, /4096 normalization), writing the running SSD sum into *param_5.
 /* FUN_180796db0 @ 0x180796db0 */
 
-ulonglong FUN_180796db0(longlong param_1,int param_2,longlong param_3,int param_4,uint *param_5)
+ulonglong me_var_cost_multirow_block_4096(longlong param_1,int param_2,longlong param_3,int param_4,uint *param_5)
 
 {
   uint uVar1;
@@ -3135,24 +3224,28 @@ ulonglong FUN_180796db0(longlong param_1,int param_2,longlong param_3,int param_
 
 
 
+// Wrapper computing an RD cost via ssd_block_accumulate_4row (/64 normalization).
 /* FUN_180796f70 @ 0x180796f70 */
 
-int FUN_180796f70(void)
+int rd_cost_4row_wrapper(void)
 
 {
   int *in_stack_00000028;
   undefined4 local_18;
   
-  FUN_180793d80();
+  ssd_block_accumulate_4row();
   return *in_stack_00000028 - ((uint)(local_18 * local_18) >> 6);
 }
 
 
 
 
+// AVX2 SSD/SAD accumulation for two 16-byte-wide blocks (8 iterations of
+// 16-byte rows): unpacks bytes to words, subtracts, and accumulates SATD
+// (words) and SSD (dwords) via vpmaddwd, writing SATD to *param_5 and SSD to *param_6.
 /* FUN_180796fb0 @ 0x180796fb0 */
 
-void FUN_180796fb0(undefined1 (*param_1) [16],int param_2,undefined1 (*param_3) [16],int param_4,
+void ssd_sad_accumulate_avx2_16w(undefined1 (*param_1) [16],int param_2,undefined1 (*param_3) [16],int param_4,
                   undefined4 *param_5,undefined4 *param_6)
 
 {
@@ -3225,9 +3318,12 @@ void FUN_180796fb0(undefined1 (*param_1) [16],int param_2,undefined1 (*param_3) 
 
 
 
+// AVX2 SSD/SAD accumulation for two 32-byte-wide blocks (16 iterations of
+// 32-byte rows): unpacks, subtracts, and accumulates SATD and SSD via vpmaddwd,
+// writing SATD to *param_5 and SSD to *param_6.
 /* FUN_1807970f0 @ 0x1807970f0 */
 
-void FUN_1807970f0(undefined1 (*param_1) [32],int param_2,undefined1 (*param_3) [32],int param_4,
+void ssd_sad_accumulate_avx2_32w(undefined1 (*param_1) [32],int param_2,undefined1 (*param_3) [32],int param_4,
                   int *param_5,int *param_6)
 
 {
@@ -3283,11 +3379,16 @@ void FUN_1807970f0(undefined1 (*param_1) [32],int param_2,undefined1 (*param_3) 
 
 
 
+// AVX2 subpel bi-prediction SSD/SAD for 32-byte-wide blocks: averages two
+// predicted references (with optional qpel/hpel interpolation via
+// vpmaddubsw filter taps), computes per-row SATD/SSD via vpmaddwd, and
+// returns the total SSD across all rows. param_3/param_4 select the
+// horizontal/vertical subpel offset (0, 8, or filter-tap index).
 /* FUN_1807971f0 @ 0x1807971f0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int FUN_1807971f0(undefined1 (*param_1) [32],int param_2,int param_3,int param_4,
+int subpel_bipred_ssd_avx2_32w(undefined1 (*param_1) [32],int param_2,int param_3,int param_4,
                  undefined1 (*param_5) [32],int param_6,undefined1 (*param_7) [32],int param_8,
                  uint param_9,int *param_10)
 
@@ -3662,11 +3763,14 @@ int FUN_1807971f0(undefined1 (*param_1) [32],int param_2,int param_3,int param_4
 
 
 
+// AVX2 subpel single-reference SSD for 32-byte-wide blocks: interpolates the
+// reference with qpel/hpel filter taps (vpmaddubsw) per param_3/param_4,
+// computes per-row SSD via vpmaddwd, and returns the total SSD.
 /* FUN_180797a70 @ 0x180797a70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int FUN_180797a70(undefined1 (*param_1) [32],int param_2,int param_3,int param_4,
+int subpel_ssd_avx2_32w(undefined1 (*param_1) [32],int param_2,int param_3,int param_4,
                  undefined1 (*param_5) [32],int param_6,uint param_7,int *param_8)
 
 {
@@ -4012,11 +4116,14 @@ int FUN_180797a70(undefined1 (*param_1) [32],int param_2,int param_3,int param_4
 
 
 
+// Pixel reconstruction with clamping: reads 16-byte input blocks, performs
+// SIMD arithmetic (additions, shifts, byte unpacking), clamps each sample to
+// [0,255], and writes packed bytes to the output buffer (stride param_3*7).
 /* FUN_1807981b0 @ 0x1807981b0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1807981b0(undefined1 (*param_1) [16],ulonglong *param_2,int param_3)
+void reconstruct_clamp_pixels_16w(undefined1 (*param_1) [16],ulonglong *param_2,int param_3)
 
 {
   ulonglong uVar1;
@@ -5165,11 +5272,15 @@ void FUN_1807981b0(undefined1 (*param_1) [16],ulonglong *param_2,int param_3)
 
 
 
+// Pixel reconstruction with clamping (variant 2): reads 16-byte input blocks,
+// performs a different SIMD arithmetic path than reconstruct_clamp_pixels_16w,
+// clamps each sample to [0,255], and writes packed bytes to the output buffer
+// (stride param_3*7).
 /* FUN_1807987a0 @ 0x1807987a0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1807987a0(undefined1 (*param_1) [16],ulonglong *param_2,int param_3)
+void reconstruct_clamp_pixels_16w_v2(undefined1 (*param_1) [16],ulonglong *param_2,int param_3)
 
 {
   ulonglong uVar1;
@@ -16559,7 +16670,7 @@ void FUN_18079f4f0(undefined4 *param_1,int param_2)
   iVar1 = (iVar1 + -0x32) * 10;
   iVar1 = ((int)((iVar1 >> 0x1f & 7U) + iVar1) >> 3) + 0x32;
   iVar1 = iVar1 * iVar1;
-  FUN_180028ade(*(undefined8 *)(param_1 + 0xe),param_1[4],param_1[1],*param_1,
+  local_variance_noise_reduce_h(*(undefined8 *)(param_1 + 0xe),param_1[4],param_1[1],*param_1,
                 iVar1 / 3 + (iVar1 >> 0x1f) +
                 (int)(((longlong)iVar1 / 3 + ((longlong)iVar1 >> 0x3f) & 0xffffffffU) >> 0x1f));
   if (param_2 < 0x14) {
@@ -16568,7 +16679,7 @@ void FUN_18079f4f0(undefined4 *param_1,int param_2)
   iVar1 = (param_2 + -0x32) * 10;
   iVar1 = ((int)((iVar1 >> 0x1f & 7U) + iVar1) >> 3) + 0x32;
   iVar1 = iVar1 * iVar1;
-  FUN_180028893(*(undefined8 *)(param_1 + 0xe),param_1[4],param_1[1],*param_1,
+  local_variance_noise_reduce(*(undefined8 *)(param_1 + 0xe),param_1[4],param_1[1],*param_1,
                 iVar1 / 3 + (iVar1 >> 0x1f) +
                 (int)(((longlong)iVar1 / 3 + ((longlong)iVar1 >> 0x3f) & 0xffffffffU) >> 0x1f));
   return;
@@ -16633,15 +16744,15 @@ void FUN_18079f5a0(longlong param_1,undefined4 *param_2,longlong param_3,int par
           } while (iVar6 < *(int *)(param_1 + 3000));
         }
         lVar3 = lVar3 + 0x4c;
-        FUN_1800285b0((longlong)(param_2[4] * local_res20 * 0x10) + *(longlong *)(param_2 + 0xe),
+        deblock_smooth_filter((longlong)(param_2[4] * local_res20 * 0x10) + *(longlong *)(param_2 + 0xe),
                       (longlong)(*(int *)(param_3 + 0x10) * local_res20 * 0x10) +
                       *(longlong *)(param_3 + 0x38),param_2[4],*(int *)(param_3 + 0x10),*param_2,
                       pvVar1,0x10);
-        FUN_1800285b0((longlong)(param_2[9] * local_res20 * 8) + *(longlong *)(param_2 + 0x10),
+        deblock_smooth_filter((longlong)(param_2[9] * local_res20 * 8) + *(longlong *)(param_2 + 0x10),
                       (longlong)(*(int *)(param_3 + 0x24) * local_res20 * 8) +
                       *(longlong *)(param_3 + 0x40),param_2[9],*(int *)(param_3 + 0x24),param_2[5],
                       pbVar5,8);
-        FUN_1800285b0((longlong)(param_2[9] * local_res20 * 8) + *(longlong *)(param_2 + 0x12),
+        deblock_smooth_filter((longlong)(param_2[9] * local_res20 * 8) + *(longlong *)(param_2 + 0x12),
                       (longlong)(*(int *)(param_3 + 0x24) * local_res20 * 8) +
                       *(longlong *)(param_3 + 0x48),param_2[9],*(int *)(param_3 + 0x24),param_2[5],
                       pbVar5,8);
@@ -16772,7 +16883,7 @@ undefined8 vp8_mfqe_alloc_framebuffer(longlong param_1,undefined8 *param_2,uint 
       if ((*(int *)(param_1 + 0x2230) != iVar4) || (*(uint *)(param_1 + 0x2234) != uVar3)) {
         FUN_18079f2c0((int *)(param_1 + 0x2230),0x3f - iVar4,uVar3);
       }
-      FUN_180028cc5(*(undefined8 *)(param_1 + 0xaa8),param_1 + 0x2238,param_1 + 0x2e40,
+      film_grain_noise_add(*(undefined8 *)(param_1 + 0xaa8),param_1 + 0x2238,param_1 + 0x2e40,
                     param_1 + 0x2e50,param_1 + 0x2e60,*(undefined4 *)(param_1 + 0xa70),
                     *(undefined4 *)(param_1 + 0xa74),*(undefined4 *)(param_1 + 0xa80));
     }
@@ -19116,34 +19227,34 @@ void FUN_1807a3100(longlong param_1,undefined8 param_2,longlong param_3,longlong
 {
   if (*param_6 != 0) {
     if ((*param_6 & 0xfefe) == 0) {
-      FUN_180029620();
+      color_matrix_transform_block();
     }
     else {
-      FUN_1800296e1();
+      idct_add_block();
     }
   }
   if (param_6[1] != 0) {
     if ((param_6[1] & 0xfefe) == 0) {
-      FUN_180029620(param_1 + 0x40,param_2,param_3 + param_5 * 4,param_5);
+      color_matrix_transform_block(param_1 + 0x40,param_2,param_3 + param_5 * 4,param_5);
     }
     else {
-      FUN_1800296e1();
+      idct_add_block();
     }
   }
   if (param_6[2] != 0) {
     if ((param_6[2] & 0xfefe) == 0) {
-      FUN_180029620(param_1 + 0x80,param_2,param_4,param_5);
+      color_matrix_transform_block(param_1 + 0x80,param_2,param_4,param_5);
     }
     else {
-      FUN_1800296e1();
+      idct_add_block();
     }
   }
   if (param_6[3] != 0) {
     if ((param_6[3] & 0xfefe) == 0) {
-      FUN_180029620(param_1 + 0xc0,param_2,param_4 + param_5 * 4,param_5);
+      color_matrix_transform_block(param_1 + 0xc0,param_2,param_4 + param_5 * 4,param_5);
     }
     else {
-      FUN_1800296e1();
+      idct_add_block();
     }
   }
   return;
@@ -19163,18 +19274,18 @@ void FUN_1807a3210(longlong param_1,undefined8 param_2,longlong param_3,int para
   do {
     if (*param_5 != 0) {
       if ((*param_5 & 0xfefe) == 0) {
-        FUN_180029620(param_1,param_2,param_3,param_4);
+        color_matrix_transform_block(param_1,param_2,param_3,param_4);
       }
       else {
-        FUN_1800296e1();
+        idct_add_block();
       }
     }
     if (param_5[1] != 0) {
       if ((param_5[1] & 0xfefe) == 0) {
-        FUN_180029620(param_1 + 0x40,param_2,param_3 + 8,param_4);
+        color_matrix_transform_block(param_1 + 0x40,param_2,param_3 + 8,param_4);
       }
       else {
-        FUN_1800296e1();
+        idct_add_block();
       }
     }
     param_1 = param_1 + 0x80;
@@ -19206,7 +19317,7 @@ void FUN_1807a32f0(undefined8 param_1,longlong param_2,longlong param_3,undefine
                   int param_5,longlong param_6)
 
 {
-  FUN_18002acc0(param_1,param_4,*(undefined8 *)(param_6 + 8),*(undefined8 *)(param_6 + 0x10),
+  deblock_edge_filter(param_1,param_4,*(undefined8 *)(param_6 + 8),*(undefined8 *)(param_6 + 0x10),
                 *(undefined8 *)(param_6 + 0x18),2);
   if (param_2 != 0) {
     deblock_filter_8(param_5 * 4 + param_2,param_5,*(undefined8 *)(param_6 + 8),
@@ -20252,12 +20363,12 @@ void FUN_1807a49d0(int param_1,int param_2,int param_3,undefined8 param_4,void *
             ((byte)(param_2 - param_3 >> 5) & 0x1f);
     if (iVar4 != 0) {
       if (param_1 == 0x10) {
-        FUN_18002c0d0();
-        FUN_18002c199(param_5,param_8,param_10,param_13,iVar4);
-        FUN_18002c199(param_6,param_8,param_11,param_13,iVar4);
+        resample_scanline_16();
+        resample_scanline_8(param_5,param_8,param_10,param_13,iVar4);
+        resample_scanline_8(param_6,param_8,param_11,param_13,iVar4);
       }
       else {
-        FUN_18002c199(local_res20,param_7,param_9,param_12,CONCAT44(uVar12,iVar4));
+        resample_scanline_8(local_res20,param_7,param_9,param_12,CONCAT44(uVar12,iVar4));
         FUN_1807a5010(param_5,param_8,param_10,param_13,iVar4);
         FUN_1807a5010(param_6,param_8,param_11,param_13,iVar4);
       }
