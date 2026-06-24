@@ -1,7 +1,21 @@
-/* Module 12: address range 0x1800dbf50 .. 0x1800dd1b0 */
-/* 3 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
+/*
+ * Module: mod_0012
+ * Purpose: Post-processing mesh dispatch, screenshot path construction, and
+ *          postfx debug-flag configuration.
+ *
+ * Context: Part of TaleWorlds.Native.dll reverse-engineered via Ghidra 12.1.2.
+ *          Small utility module tying the render queue to final-frame
+ *          post-processing controls.
+ *
+ * Notes: Relies on scene and GPU device globals; meant to be called from the
+ *        render thread after the main postfx pass.
+ */
+
 #include "../TaleWorlds.Native.h"
 
+// Function: render_process_meshes_after_postfx
+// Purpose: Render helper: render process meshes after postfx.
+// Description: Performs the `render_process_meshes_after_postfx` operation. Decompiled signature: `void render_process_meshes_after_postfx(undefined8 param_1,longlong param_2,longlong *param_3)`.
 /* render_process_meshes_after_postfx @ 0x1800dbf50 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -189,6 +203,9 @@ void render_process_meshes_after_postfx(undefined8 param_1,longlong param_2,long
 
 
 
+// Function: screenshot_build_path
+// Purpose: Build screenshot path.
+// Description: Performs the `screenshot_build_path` operation. Decompiled signature: `void screenshot_build_path(longlong param_1,longlong param_2)`.
 /* screenshot_build_path @ 0x1800dc470 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -796,6 +813,9 @@ LAB_1800dd133:
 
 
 
+// Function: postfx_set_debug_flags
+// Purpose: Set or update postfx debug flags.
+// Description: Performs the `postfx_set_debug_flags` operation. Decompiled signature: `void postfx_set_debug_flags(longlong param_1,undefined1 *param_2,byte param_3,char param_4,longlong *param_5)`.
 /* postfx_set_debug_flags @ 0x1800dd1b0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -2681,6 +2701,5 @@ LAB_1800dfb6b:
   }
   return;
 }
-
 
 

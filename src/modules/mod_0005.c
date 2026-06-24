@@ -11,6 +11,9 @@
  */
 #include "../TaleWorlds.Native.h"
 
+// Function: collect_module_names
+// Purpose: Collect module names.
+// Description: Performs the `collect_module_names` operation. Decompiled signature: `undefined8 collect_module_names(undefined8 param_1,undefined8 param_2)`.
 /* collect_module_names @ 0x180054da0 */
 
 undefined8 collect_module_names(undefined8 param_1,undefined8 param_2)
@@ -237,6 +240,9 @@ LAB_18005519e:
 
 
 
+// Function: compute_dynamic_resolution_scale
+// Purpose: Compute dynamic resolution scale.
+// Description: Performs the `compute_dynamic_resolution_scale` operation. Decompiled signature: `void compute_dynamic_resolution_scale(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* compute_dynamic_resolution_scale @ 0x1800552f0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -426,6 +432,9 @@ LAB_180055795:
 
 
 
+// Function: engine_interface_update_frame
+// Purpose: Update engine interface frame.
+// Description: Performs the `engine_interface_update_frame` operation. Decompiled signature: `void engine_interface_update_frame(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined1 param_4)`.
 /* engine_interface_update_frame @ 0x1800558a0 */
 
 void engine_interface_update_frame(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined1 param_4)
@@ -560,6 +569,9 @@ void engine_interface_update_frame(longlong *param_1,undefined8 param_2,undefine
 
 
 
+// Function: sail_fold_morph_data_load
+// Purpose: Load sail fold morph data.
+// Description: Performs the `sail_fold_morph_data_load` operation. Decompiled signature: `uint * sail_fold_morph_data_load(undefined8 param_1,longlong param_2)`.
 /* sail_fold_morph_data_load @ 0x180055bb0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -967,6 +979,9 @@ LAB_180056381:
 
 
 
+// Function: build_string_with_separators
+// Purpose: Build string with separators.
+// Description: Performs the `build_string_with_separators` operation. Decompiled signature: `void build_string_with_separators(undefined8 param_1,longlong param_2)`.
 /* build_string_with_separators @ 0x1800563f0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -1037,6 +1052,9 @@ void build_string_with_separators(undefined8 param_1,longlong param_2)
 
 
 
+// Function: native_managed_interface_init
+// Purpose: Initialize native managed interface.
+// Description: Performs the `native_managed_interface_init` operation. Decompiled signature: `longlong native_managed_interface_init(undefined8 param_1,longlong param_2,longlong param_3)`.
 /* native_managed_interface_init @ 0x1800565c0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -1722,6 +1740,9 @@ LAB_180057053:
 
 
 
+// Function: is_module_native_check
+// Purpose: Predicate that checks whether module native check.
+// Description: Performs the `is_module_native_check` operation. Decompiled signature: `undefined8`.
 /* is_module_native_check @ 0x180057310 */
 
 undefined8
@@ -1868,6 +1889,9 @@ LAB_18005742f:
 
 
 
+// Function: scene_load_from_map_string
+// Purpose: Load scene from map string.
+// Description: Performs the `scene_load_from_map_string` operation. Decompiled signature: `void scene_load_from_map_string(longlong *param_1,longlong param_2)`.
 /* scene_load_from_map_string @ 0x180057580 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -2375,6 +2399,9 @@ LAB_180057e62:
 
 
 
+// Function: multiplayer_map_list_load
+// Purpose: Load multiplayer map list.
+// Description: Performs the `multiplayer_map_list_load` operation. Decompiled signature: `void multiplayer_map_list_load(void)`.
 /* multiplayer_map_list_load @ 0x180057fd0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -2928,6 +2955,9 @@ LAB_1800589f3:
 
 
 
+// Function: engine_set_resize_event
+// Purpose: Set or update engine resize event.
+// Description: Performs the `engine_set_resize_event` operation. Decompiled signature: `void engine_set_resize_event(undefined8 param_1,undefined4 param_2,undefined4 param_3,undefined8 param_4, undefined1 param_5)`.
 /* engine_set_resize_event @ 0x180058b20 */
 
 void engine_set_resize_event(undefined8 param_1,undefined4 param_2,undefined4 param_3,undefined8 param_4,
@@ -2951,6 +2981,9 @@ void engine_set_resize_event(undefined8 param_1,undefined4 param_2,undefined4 pa
 
 
 
+// Function: guid_to_string
+// Purpose: Implements `guid_to_string` as named in the decompiled source.
+// Description: Performs the `guid_to_string` operation. Decompiled signature: `void guid_to_string(void)`.
 /* guid_to_string @ 0x180058b70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -3365,6 +3398,9 @@ void guid_to_string(void)
 
 
 
+// Function: vector_destruct_0x48_thunk
+// Purpose: Implements `vector_destruct_0x48_thunk` as named in the decompiled source.
+// Description: Performs the `vector_destruct_0x48_thunk` operation. Decompiled signature: `void vector_destruct_0x48_thunk(void)`.
 /* vector_destruct_0x48_thunk @ 0x180059930 */
 
 void vector_destruct_0x48_thunk(void)
@@ -3377,6 +3413,9 @@ void vector_destruct_0x48_thunk(void)
 
 
 
+// Function: container_destruct_thunk_c850
+// Purpose: Implements `container_destruct_thunk_c850` as named in the decompiled source.
+// Description: Performs the `container_destruct_thunk_c850` operation. Decompiled signature: `void container_destruct_thunk_c850(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* container_destruct_thunk_c850 @ 0x180059950 */
 
 void container_destruct_thunk_c850(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -3389,6 +3428,9 @@ void container_destruct_thunk_c850(longlong param_1,undefined8 param_2,undefined
 
 
 
+// Function: hashmap_clear_release_thunk
+// Purpose: Clear/reset hashmap release thunk.
+// Description: Performs the `hashmap_clear_release_thunk` operation. Decompiled signature: `void hashmap_clear_release_thunk(void)`.
 /* hashmap_clear_release_thunk @ 0x180059980 */
 
 void hashmap_clear_release_thunk(void)
@@ -3401,6 +3443,9 @@ void hashmap_clear_release_thunk(void)
 
 
 
+// Function: rgl_var_string_pair_init
+// Purpose: Initialize rgl var string pair.
+// Description: Performs the `rgl_var_string_pair_init` operation. Decompiled signature: `longlong rgl_var_string_pair_init(longlong param_1)`.
 /* rgl_var_string_pair_init @ 0x1800599a0 */
 
 longlong rgl_var_string_pair_init(longlong param_1)
@@ -3419,6 +3464,9 @@ longlong rgl_var_string_pair_init(longlong param_1)
 
 
 
+// Function: rgl_var_string_pair_destroy
+// Purpose: Destroy rgl var string pair.
+// Description: Performs the `rgl_var_string_pair_destroy` operation. Decompiled signature: `void rgl_var_string_pair_destroy(longlong param_1)`.
 /* rgl_var_string_pair_destroy @ 0x1800599f0 */
 
 void rgl_var_string_pair_destroy(longlong param_1)
@@ -3437,6 +3485,9 @@ void rgl_var_string_pair_destroy(longlong param_1)
 
 
 
+// Function: container_destruct_thunk_c850_b
+// Purpose: Implements `container_destruct_thunk_c850_b` as named in the decompiled source.
+// Description: Performs the `container_destruct_thunk_c850_b` operation. Decompiled signature: `void container_destruct_thunk_c850_b(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* container_destruct_thunk_c850_b @ 0x180059a40 */
 
 void container_destruct_thunk_c850_b(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -3449,6 +3500,9 @@ void container_destruct_thunk_c850_b(longlong param_1,undefined8 param_2,undefin
 
 
 
+// Function: hashmap_clear_release_thunk_b
+// Purpose: Clear/reset hashmap release thunk b.
+// Description: Performs the `hashmap_clear_release_thunk_b` operation. Decompiled signature: `void hashmap_clear_release_thunk_b(void)`.
 /* hashmap_clear_release_thunk_b @ 0x180059a70 */
 
 void hashmap_clear_release_thunk_b(void)
@@ -3461,6 +3515,9 @@ void hashmap_clear_release_thunk_b(void)
 
 
 
+// Function: render_debug_options_init
+// Purpose: Initialize render debug options.
+// Description: Performs the `render_debug_options_init` operation. Decompiled signature: `void render_debug_options_init(void)`.
 /* render_debug_options_init @ 0x180059a90 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -3779,6 +3836,9 @@ void render_debug_options_init(void)
 
 
 
+// Function: engine_force_terminate
+// Purpose: Implements `engine_force_terminate` as named in the decompiled source.
+// Description: Performs the `engine_force_terminate` operation. Decompiled signature: `void engine_force_terminate(undefined8 param_1,UINT param_2)`.
 /* engine_force_terminate @ 0x18005a240 */
 
 void engine_force_terminate(undefined8 param_1,UINT param_2)
@@ -3801,6 +3861,9 @@ void engine_force_terminate(undefined8 param_1,UINT param_2)
 
 
 
+// Function: lights_info_display
+// Purpose: Implements `lights_info_display` as named in the decompiled source.
+// Description: Performs the `lights_info_display` operation. Decompiled signature: `void lights_info_display(void)`.
 /* lights_info_display @ 0x18005a290 */
 
 void lights_info_display(void)
@@ -3857,6 +3920,9 @@ void lights_info_display(void)
 
 
 
+// Function: scene_tree_merge_duplicates
+// Purpose: Implements `scene_tree_merge_duplicates` as named in the decompiled source.
+// Description: Performs the `scene_tree_merge_duplicates` operation. Decompiled signature: `void scene_tree_merge_duplicates(longlong param_1)`.
 /* scene_tree_merge_duplicates @ 0x18005a440 */
 
 void scene_tree_merge_duplicates(longlong param_1)
@@ -4008,6 +4074,9 @@ LAB_18005a518:
 
 
 
+// Function: scene_tree_destroy_recursive
+// Purpose: Destroy scene tree recursive.
+// Description: Performs the `scene_tree_destroy_recursive` operation. Decompiled signature: `void scene_tree_destroy_recursive(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* scene_tree_destroy_recursive @ 0x18005a700 */
 
 void scene_tree_destroy_recursive(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -4091,6 +4160,9 @@ void scene_tree_destroy_recursive(longlong param_1,undefined8 param_2,undefined8
 
 
 
+// Function: scalar_deleting_destructor
+// Purpose: Destroy and deallocate a `scalar` instance.
+// Description: Performs the `scalar_deleting_destructor` operation. Decompiled signature: `void * scalar_deleting_destructor(void *param_1,ulonglong param_2)`.
 /* scalar_deleting_destructor @ 0x18005a8e0 */
 
 void * scalar_deleting_destructor(void *param_1,ulonglong param_2)
@@ -4106,6 +4178,9 @@ void * scalar_deleting_destructor(void *param_1,ulonglong param_2)
 
 
 
+// Function: rgl_engine_interface_source_line
+// Purpose: Implements `rgl_engine_interface_source_line` as named in the decompiled source.
+// Description: Performs the `rgl_engine_interface_source_line` operation. Decompiled signature: `void rgl_engine_interface_source_line(longlong param_1)`.
 /* rgl_engine_interface_source_line @ 0x18005a930 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -4271,6 +4346,9 @@ void rgl_engine_interface_source_line(longlong param_1)
 
 
 
+// Function: engine_interface_end_frame
+// Purpose: Implements `engine_interface_end_frame` as named in the decompiled source.
+// Description: Performs the `engine_interface_end_frame` operation. Decompiled signature: `void engine_interface_end_frame(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* engine_interface_end_frame @ 0x18005ac60 */
 
 void engine_interface_end_frame(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -4318,6 +4396,9 @@ void engine_interface_end_frame(undefined8 param_1,undefined8 param_2,undefined8
 
 
 
+// Function: resource_create_by_name
+// Purpose: Create resource by name.
+// Description: Performs the `resource_create_by_name` operation. Decompiled signature: `undefined8 resource_create_by_name(undefined8 param_1,undefined8 *param_2,undefined4 param_3)`.
 /* resource_create_by_name @ 0x18005ad90 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -4392,6 +4473,9 @@ undefined8 resource_create_by_name(undefined8 param_1,undefined8 *param_2,undefi
 
 
 
+// Function: intrusive_list_head_init_3
+// Purpose: Initialize intrusive list head 3.
+// Description: Performs the `intrusive_list_head_init_3` operation. Decompiled signature: `undefined8 * intrusive_list_head_init_3(undefined8 *param_1)`.
 /* intrusive_list_head_init_3 @ 0x18005af20 */
 
 undefined8 * intrusive_list_head_init_3(undefined8 *param_1)
@@ -4407,6 +4491,9 @@ undefined8 * intrusive_list_head_init_3(undefined8 *param_1)
 
 
 
+// Function: intrusive_list_head_init_3_b
+// Purpose: Initialize intrusive list head 3 b.
+// Description: Performs the `intrusive_list_head_init_3_b` operation. Decompiled signature: `undefined8 * intrusive_list_head_init_3_b(undefined8 *param_1)`.
 /* intrusive_list_head_init_3_b @ 0x18005af50 */
 
 undefined8 * intrusive_list_head_init_3_b(undefined8 *param_1)
@@ -4422,6 +4509,9 @@ undefined8 * intrusive_list_head_init_3_b(undefined8 *param_1)
 
 
 
+// Function: memory_pool_clear_thunk
+// Purpose: Clear/reset memory pool thunk.
+// Description: Performs the `memory_pool_clear_thunk` operation. Decompiled signature: `void memory_pool_clear_thunk(void)`.
 /* memory_pool_clear_thunk @ 0x18005af80 */
 
 void memory_pool_clear_thunk(void)
@@ -4434,6 +4524,9 @@ void memory_pool_clear_thunk(void)
 
 
 
+// Function: container_head_init_10
+// Purpose: Initialize container head 10.
+// Description: Performs the `container_head_init_10` operation. Decompiled signature: `undefined8 * container_head_init_10(undefined8 *param_1)`.
 /* container_head_init_10 @ 0x18005afa0 */
 
 undefined8 * container_head_init_10(undefined8 *param_1)
@@ -4449,6 +4542,9 @@ undefined8 * container_head_init_10(undefined8 *param_1)
 
 
 
+// Function: memory_pool_init
+// Purpose: Initialize memory pool.
+// Description: Performs the `memory_pool_init` operation. Decompiled signature: `undefined8 * memory_pool_init(undefined8 *param_1)`.
 /* memory_pool_init @ 0x18005afd0 */
 
 undefined8 * memory_pool_init(undefined8 *param_1)
@@ -4476,6 +4572,9 @@ undefined8 * memory_pool_init(undefined8 *param_1)
 
 
 
+// Function: smart_ptr_swap_release
+// Purpose: Release smart ptr swap.
+// Description: Performs the `smart_ptr_swap_release` operation. Decompiled signature: `longlong * smart_ptr_swap_release(longlong *param_1,longlong *param_2)`.
 /* smart_ptr_swap_release @ 0x18005b050 */
 
 longlong * smart_ptr_swap_release(longlong *param_1,longlong *param_2)
@@ -4497,6 +4596,9 @@ longlong * smart_ptr_swap_release(longlong *param_1,longlong *param_2)
 
 
 
+// Function: smart_ptr_assign_addref
+// Purpose: Implements `smart_ptr_assign_addref` as named in the decompiled source.
+// Description: Performs the `smart_ptr_assign_addref` operation. Decompiled signature: `longlong * smart_ptr_assign_addref(longlong *param_1,longlong *param_2)`.
 /* smart_ptr_assign_addref @ 0x18005b0a0 */
 
 longlong * smart_ptr_assign_addref(longlong *param_1,longlong *param_2)
@@ -4518,6 +4620,9 @@ longlong * smart_ptr_assign_addref(longlong *param_1,longlong *param_2)
 
 
 
+// Function: fixed_size_string_set_error
+// Purpose: Set or update fixed size string error.
+// Description: Performs the `fixed_size_string_set_error` operation. Decompiled signature: `void fixed_size_string_set_error(longlong param_1,longlong param_2)`.
 /* fixed_size_string_set_error @ 0x18005b100 */
 
 void fixed_size_string_set_error(longlong param_1,longlong param_2)
@@ -4555,6 +4660,9 @@ void fixed_size_string_set_error(longlong param_1,longlong param_2)
 
 
 
+// Function: memory_pool_clear
+// Purpose: Clear/reset memory pool.
+// Description: Performs the `memory_pool_clear` operation. Decompiled signature: `void memory_pool_clear(longlong *param_1)`.
 /* memory_pool_clear @ 0x18005b1a0 */
 
 void memory_pool_clear(longlong *param_1)
@@ -4586,6 +4694,9 @@ void memory_pool_clear(longlong *param_1)
 
 
 
+// Function: rgl_const_string16_init
+// Purpose: Initialize rgl const string16.
+// Description: Performs the `rgl_const_string16_init` operation. Decompiled signature: `undefined8 * rgl_const_string16_init(undefined8 *param_1,char *param_2)`.
 /* rgl_const_string16_init @ 0x18005b240 */
 
 undefined8 * rgl_const_string16_init(undefined8 *param_1,char *param_2)
@@ -4614,6 +4725,9 @@ undefined8 * rgl_const_string16_init(undefined8 *param_1,char *param_2)
 
 
 
+// Function: vector_destruct_elements_0x20
+// Purpose: Implements `vector_destruct_elements_0x20` as named in the decompiled source.
+// Description: Performs the `vector_destruct_elements_0x20` operation. Decompiled signature: `void vector_destruct_elements_0x20(longlong *param_1)`.
 /* vector_destruct_elements_0x20 @ 0x18005b2c0 */
 
 void vector_destruct_elements_0x20(longlong *param_1)
@@ -4639,6 +4753,9 @@ void vector_destruct_elements_0x20(longlong *param_1)
 
 
 
+// Function: vector_destruct_args_0x58
+// Purpose: Implements `vector_destruct_args_0x58` as named in the decompiled source.
+// Description: Performs the `vector_destruct_args_0x58` operation. Decompiled signature: `void vector_destruct_args_0x58(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* vector_destruct_args_0x58 @ 0x18005b320 */
 
 void vector_destruct_args_0x58(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -4662,6 +4779,9 @@ void vector_destruct_args_0x58(longlong *param_1,undefined8 param_2,undefined8 p
 
 
 
+// Function: vector_push_uint
+// Purpose: Push vector uint.
+// Description: Performs the `vector_push_uint` operation. Decompiled signature: `void vector_push_uint(longlong *param_1,undefined4 *param_2)`.
 /* vector_push_uint @ 0x18005b390 */
 
 void vector_push_uint(longlong *param_1,undefined4 *param_2)
@@ -4714,6 +4834,9 @@ LAB_18005b41e:
 
 
 
+// Function: vector_reserve_16byte
+// Purpose: Implements `vector_reserve_16byte` as named in the decompiled source.
+// Description: Performs the `vector_reserve_16byte` operation. Decompiled signature: `void vector_reserve_16byte(longlong *param_1,ulonglong param_2)`.
 /* vector_reserve_16byte @ 0x18005b480 */
 
 void vector_reserve_16byte(longlong *param_1,ulonglong param_2)
@@ -4753,6 +4876,9 @@ void vector_reserve_16byte(longlong *param_1,ulonglong param_2)
 
 
 
+// Function: vector_push_16byte
+// Purpose: Push vector 16byte.
+// Description: Performs the `vector_push_16byte` operation. Decompiled signature: `void vector_push_16byte(longlong *param_1,undefined8 *param_2)`.
 /* vector_push_16byte @ 0x18005b530 */
 
 void vector_push_16byte(longlong *param_1,undefined8 *param_2)
@@ -4818,6 +4944,9 @@ LAB_18005b5bb:
 
 
 
+// Function: shared_ptr_release
+// Purpose: Release shared ptr.
+// Description: Performs the `shared_ptr_release` operation. Decompiled signature: `void shared_ptr_release(longlong param_1)`.
 /* shared_ptr_release @ 0x18005b620 */
 
 void shared_ptr_release(longlong param_1)
@@ -4834,6 +4963,9 @@ void shared_ptr_release(longlong param_1)
 
 
 
+// Function: linked_list_clear
+// Purpose: Clear/reset linked list.
+// Description: Performs the `linked_list_clear` operation. Decompiled signature: `void linked_list_clear(longlong param_1)`.
 /* linked_list_clear @ 0x18005b650 */
 
 void linked_list_clear(longlong param_1)
@@ -4860,6 +4992,9 @@ void linked_list_clear(longlong param_1)
 
 
 
+// Function: vector_resize_zero_8byte
+// Purpose: Implements `vector_resize_zero_8byte` as named in the decompiled source.
+// Description: Performs the `vector_resize_zero_8byte` operation. Decompiled signature: `void vector_resize_zero_8byte(longlong *param_1,ulonglong param_2)`.
 /* vector_resize_zero_8byte @ 0x18005b6c0 */
 
 void vector_resize_zero_8byte(longlong *param_1,ulonglong param_2)
@@ -4924,6 +5059,9 @@ void vector_resize_zero_8byte(longlong *param_1,ulonglong param_2)
 
 
 
+// Function: container_destruct_thunk_c850_c
+// Purpose: Implements `container_destruct_thunk_c850_c` as named in the decompiled source.
+// Description: Performs the `container_destruct_thunk_c850_c` operation. Decompiled signature: `void container_destruct_thunk_c850_c(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* container_destruct_thunk_c850_c @ 0x18005b810 */
 
 void container_destruct_thunk_c850_c(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -4936,6 +5074,9 @@ void container_destruct_thunk_c850_c(longlong param_1,undefined8 param_2,undefin
 
 
 
+// Function: vector_destruct_0x48
+// Purpose: Implements `vector_destruct_0x48` as named in the decompiled source.
+// Description: Performs the `vector_destruct_0x48` operation. Decompiled signature: `void vector_destruct_0x48(longlong *param_1)`.
 /* vector_destruct_0x48 @ 0x18005b830 */
 
 void vector_destruct_0x48(longlong *param_1)
@@ -4957,6 +5098,9 @@ void vector_destruct_0x48(longlong *param_1)
 
 
 
+// Function: container_destruct_thunk_c8f0
+// Purpose: Implements `container_destruct_thunk_c8f0` as named in the decompiled source.
+// Description: Performs the `container_destruct_thunk_c8f0` operation. Decompiled signature: `void container_destruct_thunk_c8f0(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* container_destruct_thunk_c8f0 @ 0x18005b890 */
 
 void container_destruct_thunk_c8f0(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -4969,6 +5113,9 @@ void container_destruct_thunk_c8f0(longlong param_1,undefined8 param_2,undefined
 
 
 
+// Function: container_destruct_thunk_c9b0
+// Purpose: Implements `container_destruct_thunk_c9b0` as named in the decompiled source.
+// Description: Performs the `container_destruct_thunk_c9b0` operation. Decompiled signature: `void container_destruct_thunk_c9b0(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* container_destruct_thunk_c9b0 @ 0x18005b8b0 */
 
 void container_destruct_thunk_c9b0(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -4981,6 +5128,9 @@ void container_destruct_thunk_c9b0(longlong param_1,undefined8 param_2,undefined
 
 
 
+// Function: hashmap_clear_plain
+// Purpose: Clear/reset hashmap plain.
+// Description: Performs the `hashmap_clear_plain` operation. Decompiled signature: `void hashmap_clear_plain(longlong param_1)`.
 /* hashmap_clear_plain @ 0x18005b8d0 */
 
 void hashmap_clear_plain(longlong param_1)
@@ -5021,6 +5171,9 @@ void hashmap_clear_plain(longlong param_1)
 
 
 
+// Function: container_destruct_thunk_ca60
+// Purpose: Implements `container_destruct_thunk_ca60` as named in the decompiled source.
+// Description: Performs the `container_destruct_thunk_ca60` operation. Decompiled signature: `void container_destruct_thunk_ca60(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* container_destruct_thunk_ca60 @ 0x18005b970 */
 
 void container_destruct_thunk_ca60(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -5033,6 +5186,9 @@ void container_destruct_thunk_ca60(longlong param_1,undefined8 param_2,undefined
 
 
 
+// Function: vector_destruct_0x358
+// Purpose: Implements `vector_destruct_0x358` as named in the decompiled source.
+// Description: Performs the `vector_destruct_0x358` operation. Decompiled signature: `void vector_destruct_0x358(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* vector_destruct_0x358 @ 0x18005b990 */
 
 void vector_destruct_0x358(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -5056,6 +5212,9 @@ void vector_destruct_0x358(longlong *param_1,undefined8 param_2,undefined8 param
 
 
 
+// Function: hashmap_clear_release
+// Purpose: Clear/reset hashmap release.
+// Description: Performs the `hashmap_clear_release` operation. Decompiled signature: `void hashmap_clear_release(longlong param_1)`.
 /* hashmap_clear_release @ 0x18005ba00 */
 
 void hashmap_clear_release(longlong param_1)
@@ -5098,6 +5257,9 @@ void hashmap_clear_release(longlong param_1)
 
 
 
+// Function: vector_destruct_0x18
+// Purpose: Implements `vector_destruct_0x18` as named in the decompiled source.
+// Description: Performs the `vector_destruct_0x18` operation. Decompiled signature: `void vector_destruct_0x18(longlong *param_1)`.
 /* vector_destruct_0x18 @ 0x18005bab0 */
 
 void vector_destruct_0x18(longlong *param_1)
@@ -5119,6 +5281,9 @@ void vector_destruct_0x18(longlong *param_1)
 
 
 
+// Function: hashmap_clear_simple
+// Purpose: Clear/reset hashmap simple.
+// Description: Performs the `hashmap_clear_simple` operation. Decompiled signature: `void hashmap_clear_simple(longlong param_1)`.
 /* hashmap_clear_simple @ 0x18005bb10 */
 
 void hashmap_clear_simple(longlong param_1)
@@ -5159,6 +5324,9 @@ void hashmap_clear_simple(longlong param_1)
 
 
 
+// Function: vector_release_pointers
+// Purpose: Release vector pointers.
+// Description: Performs the `vector_release_pointers` operation. Decompiled signature: `void vector_release_pointers(longlong *param_1)`.
 /* vector_release_pointers @ 0x18005bbb0 */
 
 void vector_release_pointers(longlong *param_1)
@@ -5182,6 +5350,9 @@ void vector_release_pointers(longlong *param_1)
 
 
 
+// Function: engine_globals_destroy
+// Purpose: Destroy engine globals.
+// Description: Performs the `engine_globals_destroy` operation. Decompiled signature: `void engine_globals_destroy(void)`.
 /* engine_globals_destroy @ 0x18005bc20 */
 
 void engine_globals_destroy(void)
@@ -5219,6 +5390,9 @@ void engine_globals_destroy(void)
 
 
 
+// Function: string_split_by_delimiters
+// Purpose: Implements `string_split_by_delimiters` as named in the decompiled source.
+// Description: Performs the `string_split_by_delimiters` operation. Decompiled signature: `void string_split_by_delimiters(longlong param_1,longlong param_2,char *param_3,undefined8 param_4)`.
 /* string_split_by_delimiters @ 0x18005bd00 */
 
 void string_split_by_delimiters(longlong param_1,longlong param_2,char *param_3,undefined8 param_4)
@@ -5291,6 +5465,9 @@ void string_split_by_delimiters(longlong param_1,longlong param_2,char *param_3,
 
 
 
+// Function: hashmap_find_or_insert_1801136f0
+// Purpose: Find/locate hashmap or insert 1801136f0.
+// Description: Performs the `hashmap_find_or_insert_1801136f0` operation. Decompiled signature: `longlong * hashmap_find_or_insert_1801136f0(longlong param_1,longlong *param_2,undefined8 param_3)`.
 /* hashmap_find_or_insert_1801136f0 @ 0x18005be80 */
 
 longlong * hashmap_find_or_insert_1801136f0(longlong param_1,longlong *param_2,undefined8 param_3)
@@ -5349,6 +5526,9 @@ LAB_18005bf45:
 
 
 
+// Function: resource_buffers_non_pooled_log
+// Purpose: Implements `resource_buffers_non_pooled_log` as named in the decompiled source.
+// Description: Performs the `resource_buffers_non_pooled_log` operation. Decompiled signature: `longlong * resource_buffers_non_pooled_log(undefined8 param_1,longlong *param_2,int param_3)`.
 /* resource_buffers_non_pooled_log @ 0x18005bf70 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -5393,6 +5573,9 @@ longlong * resource_buffers_non_pooled_log(undefined8 param_1,longlong *param_2,
 
 
 
+// Function: string_pair_deleting_destructor
+// Purpose: Destroy and deallocate a `string_pair` instance.
+// Description: Performs the `string_pair_deleting_destructor` operation. Decompiled signature: `void string_pair_deleting_destructor(undefined8 *param_1)`.
 /* string_pair_deleting_destructor @ 0x18005c0a0 */
 
 void string_pair_deleting_destructor(undefined8 *param_1)
@@ -5424,6 +5607,9 @@ void string_pair_deleting_destructor(undefined8 *param_1)
 
 
 
+// Function: app_window_winapi_destructor
+// Purpose: Destroy/release a `app_window_winapi` instance.
+// Description: Performs the `app_window_winapi_destructor` operation. Decompiled signature: `undefined8 * app_window_winapi_destructor(undefined8 *param_1,uint param_2,undefined8 param_3,undefined8 param_4)`.
 /* app_window_winapi_destructor @ 0x18005c160 */
 
 undefined8 * app_window_winapi_destructor(undefined8 *param_1,uint param_2,undefined8 param_3,undefined8 param_4)
@@ -5449,6 +5635,9 @@ undefined8 * app_window_winapi_destructor(undefined8 *param_1,uint param_2,undef
 
 
 
+// Function: engine_interface_destructor
+// Purpose: Destroy/release a `engine_interface` instance.
+// Description: Performs the `engine_interface_destructor` operation. Decompiled signature: `void engine_interface_destructor(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* engine_interface_destructor @ 0x18005c220 */
 
 void engine_interface_destructor(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -5484,6 +5673,9 @@ void engine_interface_destructor(longlong param_1,undefined8 param_2,undefined8 
 
 
 
+// Function: scene_node_destructor
+// Purpose: Destroy/release a `scene_node` instance.
+// Description: Performs the `scene_node_destructor` operation. Decompiled signature: `void scene_node_destructor(longlong param_1)`.
 /* scene_node_destructor @ 0x18005c360 */
 
 void scene_node_destructor(longlong param_1)
@@ -5560,6 +5752,9 @@ void scene_node_destructor(longlong param_1)
 
 
 
+// Function: container_destruct_thunk_cd50
+// Purpose: Implements `container_destruct_thunk_cd50` as named in the decompiled source.
+// Description: Performs the `container_destruct_thunk_cd50` operation. Decompiled signature: `void container_destruct_thunk_cd50(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* container_destruct_thunk_cd50 @ 0x18005c520 */
 
 void container_destruct_thunk_cd50(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -5572,6 +5767,9 @@ void container_destruct_thunk_cd50(longlong param_1,undefined8 param_2,undefined
 
 
 
+// Function: linked_list_clear_thunk
+// Purpose: Clear/reset linked list thunk.
+// Description: Performs the `linked_list_clear_thunk` operation. Decompiled signature: `void linked_list_clear_thunk(void)`.
 /* linked_list_clear_thunk @ 0x18005c550 */
 
 void linked_list_clear_thunk(void)
@@ -5584,6 +5782,9 @@ void linked_list_clear_thunk(void)
 
 
 
+// Function: container_destruct_thunk_cd50_b
+// Purpose: Implements `container_destruct_thunk_cd50_b` as named in the decompiled source.
+// Description: Performs the `container_destruct_thunk_cd50_b` operation. Decompiled signature: `void container_destruct_thunk_cd50_b(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* container_destruct_thunk_cd50_b @ 0x18005c570 */
 
 void container_destruct_thunk_cd50_b(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -5596,6 +5797,9 @@ void container_destruct_thunk_cd50_b(longlong param_1,undefined8 param_2,undefin
 
 
 
+// Function: linked_list_clear_thunk_b
+// Purpose: Clear/reset linked list thunk b.
+// Description: Performs the `linked_list_clear_thunk_b` operation. Decompiled signature: `void linked_list_clear_thunk_b(void)`.
 /* linked_list_clear_thunk_b @ 0x18005c5a0 */
 
 void linked_list_clear_thunk_b(void)
@@ -5608,6 +5812,9 @@ void linked_list_clear_thunk_b(void)
 
 
 
+// Function: container_destruct_thunk_cd50_c
+// Purpose: Implements `container_destruct_thunk_cd50_c` as named in the decompiled source.
+// Description: Performs the `container_destruct_thunk_cd50_c` operation. Decompiled signature: `void container_destruct_thunk_cd50_c(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* container_destruct_thunk_cd50_c @ 0x18005c5c0 */
 
 void container_destruct_thunk_cd50_c(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -5620,6 +5827,9 @@ void container_destruct_thunk_cd50_c(longlong param_1,undefined8 param_2,undefin
 
 
 
+// Function: linked_list_clear_callback
+// Purpose: Clear/reset linked list callback.
+// Description: Performs the `linked_list_clear_callback` operation. Decompiled signature: `void linked_list_clear_callback(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* linked_list_clear_callback @ 0x18005c5e0 */
 
 void linked_list_clear_callback(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -5644,6 +5854,9 @@ void linked_list_clear_callback(longlong param_1,undefined8 param_2,undefined8 p
 
 
 
+// Function: tree_map_find_by_string
+// Purpose: Find/locate tree map by string.
+// Description: Performs the `tree_map_find_by_string` operation. Decompiled signature: `undefined8 * tree_map_find_by_string(undefined8 *param_1,undefined8 *param_2,longlong param_3)`.
 /* tree_map_find_by_string @ 0x18005c640 */
 
 undefined8 * tree_map_find_by_string(undefined8 *param_1,undefined8 *param_2,longlong param_3)
@@ -5723,6 +5936,9 @@ LAB_18005c6f8:
 
 
 
+// Function: var_string_move_assign
+// Purpose: Implements `var_string_move_assign` as named in the decompiled source.
+// Description: Performs the `var_string_move_assign` operation. Decompiled signature: `void var_string_move_assign(longlong *param_1)`.
 /* var_string_move_assign @ 0x18005c720 */
 
 void var_string_move_assign(longlong *param_1)
@@ -5758,6 +5974,9 @@ void var_string_move_assign(longlong *param_1)
 
 
 
+// Function: hashtable_clear
+// Purpose: Clear/reset hashtable.
+// Description: Performs the `hashtable_clear` operation. Decompiled signature: `void hashtable_clear(longlong param_1)`.
 /* hashtable_clear @ 0x18005c7d0 */
 
 void hashtable_clear(longlong param_1)
@@ -5794,6 +6013,9 @@ void hashtable_clear(longlong param_1)
 
 
 
+// Function: string_base_list_destroy
+// Purpose: Destroy string base list.
+// Description: Performs the `string_base_list_destroy` operation. Decompiled signature: `void string_base_list_destroy(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)`.
 /* string_base_list_destroy @ 0x18005c850 */
 
 void string_base_list_destroy(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
@@ -5821,6 +6043,9 @@ void string_base_list_destroy(undefined8 param_1,undefined8 *param_2,undefined8 
 
 
 
+// Function: var_string_list_destroy
+// Purpose: Destroy var string list.
+// Description: Performs the `var_string_list_destroy` operation. Decompiled signature: `void var_string_list_destroy(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)`.
 /* var_string_list_destroy @ 0x18005c8f0 */
 
 void var_string_list_destroy(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
@@ -5852,6 +6077,9 @@ void var_string_list_destroy(undefined8 param_1,undefined8 *param_2,undefined8 p
 
 
 
+// Function: var_string_list_destroy_b
+// Purpose: Destroy var string list b.
+// Description: Performs the `var_string_list_destroy_b` operation. Decompiled signature: `void var_string_list_destroy_b(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)`.
 /* var_string_list_destroy_b @ 0x18005c9b0 */
 
 void var_string_list_destroy_b(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
@@ -5882,6 +6110,9 @@ void var_string_list_destroy_b(undefined8 param_1,undefined8 *param_2,undefined8
 
 
 
+// Function: var_string_list_destroy_c
+// Purpose: Destroy var string list c.
+// Description: Performs the `var_string_list_destroy_c` operation. Decompiled signature: `void var_string_list_destroy_c(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)`.
 /* var_string_list_destroy_c @ 0x18005ca60 */
 
 void var_string_list_destroy_c(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
@@ -5915,6 +6146,9 @@ void var_string_list_destroy_c(undefined8 param_1,undefined8 *param_2,undefined8
 
 
 
+// Function: var_string_vector_push_back
+// Purpose: Push var string vector back.
+// Description: Performs the `var_string_vector_push_back` operation. Decompiled signature: `void var_string_vector_push_back(longlong *param_1,longlong param_2)`.
 /* var_string_vector_push_back @ 0x18005cb20 */
 
 void var_string_vector_push_back(longlong *param_1,longlong param_2)
@@ -6011,6 +6245,9 @@ LAB_18005cbaa:
 
 
 
+// Function: call_held_object_release
+// Purpose: Release call held object.
+// Description: Performs the `call_held_object_release` operation. Decompiled signature: `void call_held_object_release(longlong param_1)`.
 /* call_held_object_release @ 0x18005cd20 */
 
 void call_held_object_release(longlong param_1)
@@ -6025,6 +6262,9 @@ void call_held_object_release(longlong param_1)
 
 
 
+// Function: var_string_list_destroy_d
+// Purpose: Destroy var string list d.
+// Description: Performs the `var_string_list_destroy_d` operation. Decompiled signature: `void var_string_list_destroy_d(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)`.
 /* var_string_list_destroy_d @ 0x18005cd50 */
 
 void var_string_list_destroy_d(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
@@ -6058,6 +6298,9 @@ void var_string_list_destroy_d(undefined8 param_1,undefined8 *param_2,undefined8
 
 
 
+// Function: tree_destroy_recursive
+// Purpose: Destroy tree recursive.
+// Description: Performs the `tree_destroy_recursive` operation. Decompiled signature: `void tree_destroy_recursive(undefined8 param_1,undefined8 *param_2)`.
 /* tree_destroy_recursive @ 0x18005ce10 */
 
 void tree_destroy_recursive(undefined8 param_1,undefined8 *param_2)
@@ -6078,6 +6321,9 @@ void tree_destroy_recursive(undefined8 param_1,undefined8 *param_2)
 
 
 
+// Function: var_string_holder_destroy
+// Purpose: Destroy var string holder.
+// Description: Performs the `var_string_holder_destroy` operation. Decompiled signature: `void var_string_holder_destroy(undefined8 param_1,longlong param_2)`.
 /* var_string_holder_destroy @ 0x18005ce70 */
 
 void var_string_holder_destroy(undefined8 param_1,longlong param_2)
@@ -6102,6 +6348,9 @@ void var_string_holder_destroy(undefined8 param_1,longlong param_2)
 
 
 
+// Function: float_block_pool_alloc
+// Purpose: Allocate float block pool.
+// Description: Performs the `float_block_pool_alloc` operation. Decompiled signature: `longlong * float_block_pool_alloc(longlong param_1,longlong *param_2)`.
 /* float_block_pool_alloc @ 0x18005cf00 */
 
 longlong * float_block_pool_alloc(longlong param_1,longlong *param_2)
@@ -6161,6 +6410,9 @@ longlong * float_block_pool_alloc(longlong param_1,longlong *param_2)
 
 
 
+// Function: vector_insert_pointers
+// Purpose: Insert vector pointers.
+// Description: Performs the `vector_insert_pointers` operation. Decompiled signature: `void vector_insert_pointers(longlong *param_1,void *param_2,void *param_3,void *param_4)`.
 /* vector_insert_pointers @ 0x18005d080 */
 
 void vector_insert_pointers(longlong *param_1,void *param_2,void *param_3,void *param_4)
@@ -6251,6 +6503,9 @@ void vector_insert_pointers(longlong *param_1,void *param_2,void *param_3,void *
 
 
 
+// Function: string_vector_and_holder_destroy
+// Purpose: Destroy string vector and holder.
+// Description: Performs the `string_vector_and_holder_destroy` operation. Decompiled signature: `void string_vector_and_holder_destroy(longlong param_1)`.
 /* string_vector_and_holder_destroy @ 0x18005d280 */
 
 void string_vector_and_holder_destroy(longlong param_1)
@@ -6270,6 +6525,9 @@ void string_vector_and_holder_destroy(longlong param_1)
 
 
 
+// Function: string_member_release
+// Purpose: Release string member.
+// Description: Performs the `string_member_release` operation. Decompiled signature: `void string_member_release(undefined8 *param_1)`.
 /* string_member_release @ 0x18005d2e0 */
 
 void string_member_release(undefined8 *param_1)
@@ -6285,6 +6543,9 @@ void string_member_release(undefined8 *param_1)
 
 
 
+// Function: var_string_field_destroy
+// Purpose: Destroy var string field.
+// Description: Performs the `var_string_field_destroy` operation. Decompiled signature: `void var_string_field_destroy(undefined8 *param_1)`.
 /* var_string_field_destroy @ 0x18005d320 */
 
 void var_string_field_destroy(undefined8 *param_1)
@@ -6304,6 +6565,9 @@ void var_string_field_destroy(undefined8 *param_1)
 
 
 
+// Function: var_string_field_destroy_b
+// Purpose: Destroy var string field b.
+// Description: Performs the `var_string_field_destroy_b` operation. Decompiled signature: `void var_string_field_destroy_b(undefined8 *param_1)`.
 /* var_string_field_destroy_b @ 0x18005d380 */
 
 void var_string_field_destroy_b(undefined8 *param_1)
@@ -6325,6 +6589,9 @@ void var_string_field_destroy_b(undefined8 *param_1)
 
 
 
+// Function: vector_destroy_call
+// Purpose: Destroy vector call.
+// Description: Performs the `vector_destroy_call` operation. Decompiled signature: `void vector_destroy_call(void)`.
 /* vector_destroy_call @ 0x18005d3f0 */
 
 void vector_destroy_call(void)
@@ -6337,6 +6604,9 @@ void vector_destroy_call(void)
 
 
 
+// Function: string_registry_destroy
+// Purpose: Destroy string registry.
+// Description: Performs the `string_registry_destroy` operation. Decompiled signature: `void string_registry_destroy(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* string_registry_destroy @ 0x18005d410 */
 
 void string_registry_destroy(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -6358,6 +6628,9 @@ void string_registry_destroy(longlong param_1,undefined8 param_2,undefined8 para
 
 
 
+// Function: string_list_destroy_call
+// Purpose: Destroy string list call.
+// Description: Performs the `string_list_destroy_call` operation. Decompiled signature: `void string_list_destroy_call(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* string_list_destroy_call @ 0x18005d4c0 */
 
 void string_list_destroy_call(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -6370,6 +6643,9 @@ void string_list_destroy_call(longlong param_1,undefined8 param_2,undefined8 par
 
 
 
+// Function: string_list_destroy_call_b
+// Purpose: Destroy string list call b.
+// Description: Performs the `string_list_destroy_call_b` operation. Decompiled signature: `void string_list_destroy_call_b(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* string_list_destroy_call_b @ 0x18005d4f0 */
 
 void string_list_destroy_call_b(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -6382,6 +6658,9 @@ void string_list_destroy_call_b(longlong param_1,undefined8 param_2,undefined8 p
 
 
 
+// Function: invoke_first_virtual
+// Purpose: Invoke first virtual.
+// Description: Performs the `invoke_first_virtual` operation. Decompiled signature: `void invoke_first_virtual(undefined8 param_1,undefined8 *param_2)`.
 /* invoke_first_virtual @ 0x18005d560 */
 
 void invoke_first_virtual(undefined8 param_1,undefined8 *param_2)
@@ -6394,6 +6673,9 @@ void invoke_first_virtual(undefined8 param_1,undefined8 *param_2)
 
 
 
+// Function: granite_terrain_init
+// Purpose: Initialize granite terrain.
+// Description: Performs the `granite_terrain_init` operation. Decompiled signature: `void granite_terrain_init(longlong *param_1)`.
 /* granite_terrain_init @ 0x18005d660 */
 
 void granite_terrain_init(longlong *param_1)
@@ -6417,6 +6699,9 @@ void granite_terrain_init(longlong *param_1)
 
 
 
+// Function: string_map_find_node
+// Purpose: Find/locate string map node.
+// Description: Performs the `string_map_find_node` operation. Decompiled signature: `undefined8 * string_map_find_node(undefined8 *param_1,undefined1 *param_2,longlong param_3)`.
 /* string_map_find_node @ 0x18005d720 */
 
 undefined8 * string_map_find_node(undefined8 *param_1,undefined1 *param_2,longlong param_3)
@@ -6490,6 +6775,9 @@ LAB_18005d816:
 
 
 
+// Function: string_struct_vector_destroy
+// Purpose: Destroy string struct vector.
+// Description: Performs the `string_struct_vector_destroy` operation. Decompiled signature: `void string_struct_vector_destroy(longlong *param_1)`.
 /* string_struct_vector_destroy @ 0x18005d830 */
 
 void string_struct_vector_destroy(longlong *param_1)
@@ -6511,6 +6799,9 @@ void string_struct_vector_destroy(longlong *param_1)
 
 
 
+// Function: string_list_destroy_call_c
+// Purpose: Destroy string list call c.
+// Description: Performs the `string_list_destroy_call_c` operation. Decompiled signature: `void string_list_destroy_call_c(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* string_list_destroy_call_c @ 0x18005d8a0 */
 
 void string_list_destroy_call_c(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -6523,6 +6814,9 @@ void string_list_destroy_call_c(longlong param_1,undefined8 param_2,undefined8 p
 
 
 
+// Function: copy_int_elements
+// Purpose: Copy int elements.
+// Description: Performs the `copy_int_elements` operation. Decompiled signature: `void * copy_int_elements(void *param_1,void *param_2,void *param_3)`.
 /* copy_int_elements @ 0x18005d8c0 */
 
 void * copy_int_elements(void *param_1,void *param_2,void *param_3)
@@ -6538,6 +6832,9 @@ void * copy_int_elements(void *param_1,void *param_2,void *param_3)
 
 
 
+// Function: var_string_field_destroy_c
+// Purpose: Destroy var string field c.
+// Description: Performs the `var_string_field_destroy_c` operation. Decompiled signature: `void var_string_field_destroy_c(undefined8 *param_1)`.
 /* var_string_field_destroy_c @ 0x18005d8f0 */
 
 void var_string_field_destroy_c(undefined8 *param_1)
@@ -6559,6 +6856,9 @@ void var_string_field_destroy_c(undefined8 *param_1)
 
 
 
+// Function: var_string_list_destroy_e
+// Purpose: Destroy var string list e.
+// Description: Performs the `var_string_list_destroy_e` operation. Decompiled signature: `void var_string_list_destroy_e(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)`.
 /* var_string_list_destroy_e @ 0x18005d960 */
 
 void var_string_list_destroy_e(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
@@ -6590,6 +6890,9 @@ void var_string_list_destroy_e(undefined8 param_1,undefined8 *param_2,undefined8
 
 
 
+// Function: hashtable_rehash
+// Purpose: Implements `hashtable_rehash` as named in the decompiled source.
+// Description: Performs the `hashtable_rehash` operation. Decompiled signature: `void hashtable_rehash(longlong param_1,ulonglong param_2)`.
 /* hashtable_rehash @ 0x18005da20 */
 
 void hashtable_rehash(longlong param_1,ulonglong param_2)
@@ -6634,6 +6937,9 @@ void hashtable_rehash(longlong param_1,ulonglong param_2)
 
 
 
+// Function: string_struct_destroy
+// Purpose: Destroy string struct.
+// Description: Performs the `string_struct_destroy` operation. Decompiled signature: `void string_struct_destroy(undefined8 *param_1)`.
 /* string_struct_destroy @ 0x18005db20 */
 
 void string_struct_destroy(undefined8 *param_1)
@@ -6669,6 +6975,9 @@ void string_struct_destroy(undefined8 *param_1)
 
 
 
+// Function: var_string_field_destroy_d
+// Purpose: Destroy var string field d.
+// Description: Performs the `var_string_field_destroy_d` operation. Decompiled signature: `void var_string_field_destroy_d(undefined8 *param_1)`.
 /* var_string_field_destroy_d @ 0x18005dc30 */
 
 void var_string_field_destroy_d(undefined8 *param_1)
@@ -6688,6 +6997,9 @@ void var_string_field_destroy_d(undefined8 *param_1)
 
 
 
+// Function: vector_destroy_call_b
+// Purpose: Destroy vector call b.
+// Description: Performs the `vector_destroy_call_b` operation. Decompiled signature: `void vector_destroy_call_b(void)`.
 /* vector_destroy_call_b @ 0x18005dc90 */
 
 void vector_destroy_call_b(void)
@@ -6700,6 +7012,9 @@ void vector_destroy_call_b(void)
 
 
 
+// Function: string_struct_vector_destroy_b
+// Purpose: Destroy string struct vector b.
+// Description: Performs the `string_struct_vector_destroy_b` operation. Decompiled signature: `void string_struct_vector_destroy_b(longlong *param_1)`.
 /* string_struct_vector_destroy_b @ 0x18005dcb0 */
 
 void string_struct_vector_destroy_b(longlong *param_1)
@@ -6721,6 +7036,9 @@ void string_struct_vector_destroy_b(longlong *param_1)
 
 
 
+// Function: var_string_pair_destroy
+// Purpose: Destroy var string pair.
+// Description: Performs the `var_string_pair_destroy` operation. Decompiled signature: `void var_string_pair_destroy(undefined8 *param_1)`.
 /* var_string_pair_destroy @ 0x18005dd10 */
 
 void var_string_pair_destroy(undefined8 *param_1)
@@ -6746,6 +7064,9 @@ void var_string_pair_destroy(undefined8 *param_1)
 
 
 
+// Function: float_block_destructor
+// Purpose: Destroy/release a `float_block` instance.
+// Description: Performs the `float_block_destructor` operation. Decompiled signature: `undefined8 * float_block_destructor(undefined8 *param_1,ulonglong param_2)`.
 /* float_block_destructor @ 0x18005dda0 */
 
 undefined8 * float_block_destructor(undefined8 *param_1,ulonglong param_2)
@@ -6763,6 +7084,9 @@ undefined8 * float_block_destructor(undefined8 *param_1,ulonglong param_2)
 
 
 
+// Function: refcounted_object_init
+// Purpose: Initialize refcounted object.
+// Description: Performs the `refcounted_object_init` operation. Decompiled signature: `void refcounted_object_init(undefined8 *param_1)`.
 /* refcounted_object_init @ 0x18005ddf0 */
 
 void refcounted_object_init(undefined8 *param_1)
@@ -6776,6 +7100,9 @@ void refcounted_object_init(undefined8 *param_1)
 
 
 
+// Function: refcounted_object_destructor
+// Purpose: Destroy/release a `refcounted_object` instance.
+// Description: Performs the `refcounted_object_destructor` operation. Decompiled signature: `undefined8 * refcounted_object_destructor(undefined8 *param_1,ulonglong param_2)`.
 /* refcounted_object_destructor @ 0x18005de20 */
 
 undefined8 * refcounted_object_destructor(undefined8 *param_1,ulonglong param_2)
@@ -6792,6 +7119,9 @@ undefined8 * refcounted_object_destructor(undefined8 *param_1,ulonglong param_2)
 
 
 
+// Function: free_list_destroy
+// Purpose: Destroy free list.
+// Description: Performs the `free_list_destroy` operation. Decompiled signature: `void free_list_destroy(longlong param_1)`.
 /* free_list_destroy @ 0x18005de70 */
 
 void free_list_destroy(longlong param_1)
@@ -6811,6 +7141,9 @@ void free_list_destroy(longlong param_1)
 
 
 
+// Function: var_string_move_range
+// Purpose: Implements `var_string_move_range` as named in the decompiled source.
+// Description: Performs the `var_string_move_range` operation. Decompiled signature: `undefined8 * var_string_move_range(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3)`.
 /* var_string_move_range @ 0x18005dec0 */
 
 undefined8 * var_string_move_range(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3)
@@ -6849,6 +7182,9 @@ undefined8 * var_string_move_range(undefined8 *param_1,undefined8 *param_2,undef
 
 
 
+// Function: var_string_vector_push_back_b
+// Purpose: Push var string vector back b.
+// Description: Performs the `var_string_vector_push_back_b` operation. Decompiled signature: `void var_string_vector_push_back_b(longlong *param_1,undefined8 param_2)`.
 /* var_string_vector_push_back_b @ 0x18005df60 */
 
 void var_string_vector_push_back_b(longlong *param_1,undefined8 param_2)
@@ -6901,6 +7237,9 @@ LAB_18005dfc5:
 
 
 
+// Function: rgl_string_base_destructor
+// Purpose: Destroy/release a `rgl_string_base` instance.
+// Description: Performs the `rgl_string_base_destructor` operation. Decompiled signature: `undefined8 * rgl_string_base_destructor(undefined8 *param_1,ulonglong param_2)`.
 /* rgl_string_base_destructor @ 0x18005e040 */
 
 undefined8 * rgl_string_base_destructor(undefined8 *param_1,ulonglong param_2)
@@ -6916,6 +7255,9 @@ undefined8 * rgl_string_base_destructor(undefined8 *param_1,ulonglong param_2)
 
 
 
+// Function: fixed_size_string_set_error_2
+// Purpose: Set or update fixed size string error 2.
+// Description: Performs the `fixed_size_string_set_error_2` operation. Decompiled signature: `void fixed_size_string_set_error_2(longlong param_1,char *param_2)`.
 /* fixed_size_string_set_error_2 @ 0x18005e080 */
 
 void fixed_size_string_set_error_2(longlong param_1,char *param_2)
@@ -6948,6 +7290,9 @@ void fixed_size_string_set_error_2(longlong param_1,char *param_2)
 
 
 
+// Function: fixed_string_set_buffer
+// Purpose: Set or update fixed string buffer.
+// Description: Performs the `fixed_string_set_buffer` operation. Decompiled signature: `void fixed_string_set_buffer(longlong param_1,void *param_2,int param_3)`.
 /* fixed_string_set_buffer @ 0x18005e100 */
 
 void fixed_string_set_buffer(longlong param_1,void *param_2,int param_3)
@@ -6967,6 +7312,9 @@ void fixed_string_set_buffer(longlong param_1,void *param_2,int param_3)
 
 
 
+// Function: fixed_string_replace
+// Purpose: Implements `fixed_string_replace` as named in the decompiled source.
+// Description: Performs the `fixed_string_replace` operation. Decompiled signature: `bool fixed_string_replace(longlong param_1,char *param_2,void *param_3)`.
 /* fixed_string_replace @ 0x18005e160 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -7028,6 +7376,9 @@ bool fixed_string_replace(longlong param_1,char *param_2,void *param_3)
 
 
 
+// Function: pool_allocator_free
+// Purpose: Free pool allocator.
+// Description: Performs the `pool_allocator_free` operation. Decompiled signature: `void pool_allocator_free(undefined8 *param_1)`.
 /* pool_allocator_free @ 0x18005e2e0 */
 
 void pool_allocator_free(undefined8 *param_1)
@@ -7065,6 +7416,9 @@ void pool_allocator_free(undefined8 *param_1)
 
 
 
+// Function: init_pointer_field
+// Purpose: Initialize pointer field.
+// Description: Performs the `init_pointer_field` operation. Decompiled signature: `longlong init_pointer_field(longlong param_1)`.
 /* init_pointer_field @ 0x18005e2f0 */
 
 longlong init_pointer_field(longlong param_1)
@@ -7077,6 +7431,9 @@ longlong init_pointer_field(longlong param_1)
 
 
 
+// Function: atomic_state_set
+// Purpose: Set or update atomic state.
+// Description: Performs the `atomic_state_set` operation. Decompiled signature: `uint atomic_state_set(uint *param_1,int param_2)`.
 /* atomic_state_set @ 0x18005e300 */
 
 uint atomic_state_set(uint *param_1,int param_2)
@@ -7107,6 +7464,9 @@ uint atomic_state_set(uint *param_1,int param_2)
 
 
 
+// Function: anim_manager_buffer_alloc
+// Purpose: Allocate anim manager buffer.
+// Description: Performs the `anim_manager_buffer_alloc` operation. Decompiled signature: `void anim_manager_buffer_alloc(void)`.
 /* anim_manager_buffer_alloc @ 0x18005e330 */
 
 void anim_manager_buffer_alloc(void)
@@ -7229,6 +7589,9 @@ void anim_manager_buffer_alloc(void)
 
 
 
+// Function: anim_memory_manager_destroy
+// Purpose: Destroy anim memory manager.
+// Description: Performs the `anim_memory_manager_destroy` operation. Decompiled signature: `void anim_memory_manager_destroy(longlong *param_1)`.
 /* anim_memory_manager_destroy @ 0x18005e650 */
 
 void anim_memory_manager_destroy(longlong *param_1)
@@ -7280,6 +7643,9 @@ void anim_memory_manager_destroy(longlong *param_1)
 
 
 
+// Function: anim_memory_manager_finalize
+// Purpose: Implements `anim_memory_manager_finalize` as named in the decompiled source.
+// Description: Performs the `anim_memory_manager_finalize` operation. Decompiled signature: `void anim_memory_manager_finalize(undefined8 param_1)`.
 /* anim_memory_manager_finalize @ 0x18005e730 */
 
 void anim_memory_manager_finalize(undefined8 param_1)
@@ -7294,6 +7660,9 @@ void anim_memory_manager_finalize(undefined8 param_1)
 
 
 
+// Function: free_member_buffer
+// Purpose: Free member buffer.
+// Description: Performs the `free_member_buffer` operation. Decompiled signature: `void free_member_buffer(longlong param_1)`.
 /* free_member_buffer @ 0x18005e780 */
 
 void free_member_buffer(longlong param_1)
@@ -7309,6 +7678,9 @@ void free_member_buffer(longlong param_1)
 
 
 
+// Function: hashtable_clear_b
+// Purpose: Clear/reset hashtable b.
+// Description: Performs the `hashtable_clear_b` operation. Decompiled signature: `void hashtable_clear_b(longlong param_1)`.
 /* hashtable_clear_b @ 0x18005e7c0 */
 
 void hashtable_clear_b(longlong param_1)
@@ -7348,6 +7720,9 @@ void hashtable_clear_b(longlong param_1)
 
 
 
+// Function: hashtable_destroy
+// Purpose: Destroy hashtable.
+// Description: Performs the `hashtable_destroy` operation. Decompiled signature: `void hashtable_destroy(longlong param_1)`.
 /* hashtable_destroy @ 0x18005e870 */
 
 void hashtable_destroy(longlong param_1)
@@ -7364,6 +7739,9 @@ void hashtable_destroy(longlong param_1)
 
 
 
+// Function: hashtable_destroy_b
+// Purpose: Destroy hashtable b.
+// Description: Performs the `hashtable_destroy_b` operation. Decompiled signature: `void hashtable_destroy_b(longlong param_1)`.
 /* hashtable_destroy_b @ 0x18005e8a0 */
 
 void hashtable_destroy_b(longlong param_1)
@@ -7380,6 +7758,9 @@ void hashtable_destroy_b(longlong param_1)
 
 
 
+// Function: hashtable_destroy_c
+// Purpose: Destroy hashtable c.
+// Description: Performs the `hashtable_destroy_c` operation. Decompiled signature: `void hashtable_destroy_c(longlong param_1)`.
 /* hashtable_destroy_c @ 0x18005e8e0 */
 
 void hashtable_destroy_c(longlong param_1)
@@ -7396,6 +7777,9 @@ void hashtable_destroy_c(longlong param_1)
 
 
 
+// Function: memory_block_deleting_destructor
+// Purpose: Destroy and deallocate a `memory_block` instance.
+// Description: Performs the `memory_block_deleting_destructor` operation. Decompiled signature: `void * memory_block_deleting_destructor(void *param_1,ulonglong param_2)`.
 /* memory_block_deleting_destructor @ 0x18005e920 */
 
 void * memory_block_deleting_destructor(void *param_1,ulonglong param_2)
@@ -7411,6 +7795,9 @@ void * memory_block_deleting_destructor(void *param_1,ulonglong param_2)
 
 
 
+// Function: anim_memory_manager_constructor
+// Purpose: Construct/initialize a new `anim_memory_manager` instance.
+// Description: Performs the `anim_memory_manager_constructor` operation. Decompiled signature: `undefined8 * anim_memory_manager_constructor(undefined8 *param_1)`.
 /* anim_memory_manager_constructor @ 0x18005e970 */
 
 undefined8 * anim_memory_manager_constructor(undefined8 *param_1)
@@ -7500,6 +7887,9 @@ undefined8 * anim_memory_manager_constructor(undefined8 *param_1)
 
 
 
+// Function: editor_config_destructor
+// Purpose: Destroy/release a `editor_config` instance.
+// Description: Performs the `editor_config_destructor` operation. Decompiled signature: `undefined8 * editor_config_destructor(undefined8 *param_1,ulonglong param_2)`.
 /* editor_config_destructor @ 0x18005eb80 */
 
 undefined8 * editor_config_destructor(undefined8 *param_1,ulonglong param_2)
@@ -7527,6 +7917,9 @@ undefined8 * editor_config_destructor(undefined8 *param_1,ulonglong param_2)
 
 
 
+// Function: editor_config_constructor
+// Purpose: Construct/initialize a new `editor_config` instance.
+// Description: Performs the `editor_config_constructor` operation. Decompiled signature: `undefined8 *`.
 /* editor_config_constructor @ 0x18005ec60 */
 
 undefined8 *
@@ -7729,6 +8122,9 @@ editor_config_constructor(undefined8 *param_1,undefined8 param_2,undefined8 para
 
 
 
+// Function: dev_config_deleting_destructor
+// Purpose: Destroy and deallocate a `dev_config` instance.
+// Description: Performs the `dev_config_deleting_destructor` operation. Decompiled signature: `void * dev_config_deleting_destructor(void *param_1,ulonglong param_2)`.
 /* dev_config_deleting_destructor @ 0x18005f120 */
 
 void * dev_config_deleting_destructor(void *param_1,ulonglong param_2)
@@ -7744,6 +8140,9 @@ void * dev_config_deleting_destructor(void *param_1,ulonglong param_2)
 
 
 
+// Function: dev_config_destructor
+// Purpose: Destroy/release a `dev_config` instance.
+// Description: Performs the `dev_config_destructor` operation. Decompiled signature: `void dev_config_destructor(undefined8 *param_1)`.
 /* dev_config_destructor @ 0x18005f160 */
 
 void dev_config_destructor(undefined8 *param_1)
@@ -7778,6 +8177,9 @@ void dev_config_destructor(undefined8 *param_1)
 
 
 
+// Function: config_field_invoke_deleter
+// Purpose: Invoke config field deleter.
+// Description: Performs the `config_field_invoke_deleter` operation. Decompiled signature: `void config_field_invoke_deleter(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* config_field_invoke_deleter @ 0x18005f2a0 */
 
 void config_field_invoke_deleter(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -7792,6 +8194,9 @@ void config_field_invoke_deleter(longlong param_1,undefined8 param_2,undefined8 
 
 
 
+// Function: config_field_invoke_deleter_b
+// Purpose: Invoke config field deleter b.
+// Description: Performs the `config_field_invoke_deleter_b` operation. Decompiled signature: `void config_field_invoke_deleter_b(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* config_field_invoke_deleter_b @ 0x18005f2d0 */
 
 void config_field_invoke_deleter_b(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -7806,6 +8211,9 @@ void config_field_invoke_deleter_b(longlong param_1,undefined8 param_2,undefined
 
 
 
+// Function: config_field_destroy
+// Purpose: Destroy config field.
+// Description: Performs the `config_field_destroy` operation. Decompiled signature: `void config_field_destroy(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* config_field_destroy @ 0x18005f300 */
 
 void config_field_destroy(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -7834,6 +8242,9 @@ void config_field_destroy(longlong param_1,undefined8 param_2,undefined8 param_3
 
 
 
+// Function: dev_config_constructor
+// Purpose: Construct/initialize a new `dev_config` instance.
+// Description: Performs the `dev_config_constructor` operation. Decompiled signature: `undefined8 *`.
 /* dev_config_constructor @ 0x18005f3b0 */
 
 undefined8 *
@@ -8215,6 +8626,9 @@ dev_config_constructor(undefined8 *param_1,undefined8 param_2,undefined8 param_3
 
 
 
+// Function: user_config_deleting_destructor
+// Purpose: Destroy and deallocate a `user_config` instance.
+// Description: Performs the `user_config_deleting_destructor` operation. Decompiled signature: `void * user_config_deleting_destructor(void *param_1,ulonglong param_2)`.
 /* user_config_deleting_destructor @ 0x18005fc70 */
 
 void * user_config_deleting_destructor(void *param_1,ulonglong param_2)
@@ -8230,6 +8644,9 @@ void * user_config_deleting_destructor(void *param_1,ulonglong param_2)
 
 
 
+// Function: user_config_destructor
+// Purpose: Destroy/release a `user_config` instance.
+// Description: Performs the `user_config_destructor` operation. Decompiled signature: `void user_config_destructor(undefined8 *param_1)`.
 /* user_config_destructor @ 0x18005fcb0 */
 
 void user_config_destructor(undefined8 *param_1)
@@ -8274,6 +8691,9 @@ void user_config_destructor(undefined8 *param_1)
 
 
 
+// Function: config_field_init
+// Purpose: Initialize config field.
+// Description: Performs the `config_field_init` operation. Decompiled signature: `longlong config_field_init(longlong param_1)`.
 /* config_field_init @ 0x18005fe80 */
 
 longlong config_field_init(longlong param_1)
@@ -8301,6 +8721,9 @@ longlong config_field_init(longlong param_1)
 
 
 
+// Function: config_field_destructor
+// Purpose: Destroy/release a `config_field` instance.
+// Description: Performs the `config_field_destructor` operation. Decompiled signature: `void config_field_destructor(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* config_field_destructor @ 0x18005ff10 */
 
 void config_field_destructor(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -8329,6 +8752,9 @@ void config_field_destructor(longlong param_1,undefined8 param_2,undefined8 para
 
 
 
+// Function: varstring_array6_ctor
+// Purpose: Construct/initialize a new `varstring_array6` instance.
+// Description: Performs the `varstring_array6_ctor` operation. Decompiled signature: `undefined8 * varstring_array6_ctor(undefined8 *param_1)`.
 /* varstring_array6_ctor @ 0x18005ffc0 */
 
 undefined8 * varstring_array6_ctor(undefined8 *param_1)
@@ -8377,6 +8803,9 @@ undefined8 * varstring_array6_ctor(undefined8 *param_1)
 
 
 
+// Function: varstring_array6_dtor
+// Purpose: Destroy/release a `varstring_array6` instance.
+// Description: Performs the `varstring_array6_dtor` operation. Decompiled signature: `void varstring_array6_dtor(undefined8 *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* varstring_array6_dtor @ 0x1800600b0 */
 
 void varstring_array6_dtor(undefined8 *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -8426,6 +8855,9 @@ void varstring_array6_dtor(undefined8 *param_1,undefined8 param_2,undefined8 par
 
 
 
+// Function: rgl_user_config_ctor
+// Purpose: Construct/initialize a new `rgl_user_config` instance.
+// Description: Performs the `rgl_user_config_ctor` operation. Decompiled signature: `undefined8 *`.
 /* rgl_user_config_ctor @ 0x1800601d0 */
 
 undefined8 *
@@ -8653,6 +9085,9 @@ rgl_user_config_ctor(undefined8 *param_1,undefined8 param_2,undefined8 param_3,u
 
 
 
+// Function: array_slot_init_0x24
+// Purpose: Initialize array slot 0x24.
+// Description: Performs the `array_slot_init_0x24` operation. Decompiled signature: `undefined8 * array_slot_init_0x24(undefined8 *param_1)`.
 /* array_slot_init_0x24 @ 0x1800607b0 */
 
 undefined8 * array_slot_init_0x24(undefined8 *param_1)
@@ -8668,6 +9103,9 @@ undefined8 * array_slot_init_0x24(undefined8 *param_1)
 
 
 
+// Function: array_0x400_blocks_ctor
+// Purpose: Construct/initialize a new `array_0x400_blocks` instance.
+// Description: Performs the `array_0x400_blocks_ctor` operation. Decompiled signature: `void * array_0x400_blocks_ctor(void *param_1)`.
 /* array_0x400_blocks_ctor @ 0x1800607e0 */
 
 void * array_0x400_blocks_ctor(void *param_1)
@@ -8711,6 +9149,9 @@ void * array_0x400_blocks_ctor(void *param_1)
 
 
 
+// Function: varstring_copy_from_config
+// Purpose: Copy data for `varstring_copy_from_config`.
+// Description: Performs the `varstring_copy_from_config` operation. Decompiled signature: `undefined8`.
 /* varstring_copy_from_config @ 0x180060910 */
 
 undefined8
@@ -8724,6 +9165,9 @@ varstring_copy_from_config(undefined8 param_1,undefined8 param_2,undefined8 para
 
 
 
+// Function: triple16_copy_ctor
+// Purpose: Construct/initialize a new `triple16_copy` instance.
+// Description: Performs the `triple16_copy_ctor` operation. Decompiled signature: `undefined8 *`.
 /* triple16_copy_ctor @ 0x180060960 */
 
 undefined8 *
@@ -8747,6 +9191,9 @@ triple16_copy_ctor(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3,u
 
 
 
+// Function: get_field_0xa8
+// Purpose: Retrieve field 0xa8.
+// Description: Performs the `get_field_0xa8` operation. Decompiled signature: `undefined8 get_field_0xa8(longlong param_1)`.
 /* get_field_0xa8 @ 0x180060980 */
 
 undefined8 get_field_0xa8(longlong param_1)
@@ -8758,6 +9205,9 @@ undefined8 get_field_0xa8(longlong param_1)
 
 
 
+// Function: rgl_concurrent_unwaitable_task_dtor
+// Purpose: Destroy/release a `rgl_concurrent_unwaitable_task` instance.
+// Description: Performs the `rgl_concurrent_unwaitable_task_dtor` operation. Decompiled signature: `undefined8 * rgl_concurrent_unwaitable_task_dtor(undefined8 *param_1,uint param_2,undefined8 param_3,undefined8 param_4)`.
 /* rgl_concurrent_unwaitable_task_dtor @ 0x180060990 */
 
 undefined8 * rgl_concurrent_unwaitable_task_dtor(undefined8 *param_1,uint param_2,undefined8 param_3,undefined8 param_4)
@@ -8778,6 +9228,9 @@ undefined8 * rgl_concurrent_unwaitable_task_dtor(undefined8 *param_1,uint param_
 
 
 
+// Function: task_dispatch_virtual
+// Purpose: Dispatch task virtual.
+// Description: Performs the `task_dispatch_virtual` operation. Decompiled signature: `void task_dispatch_virtual(longlong param_1)`.
 /* task_dispatch_virtual @ 0x180060a10 */
 
 void task_dispatch_virtual(longlong param_1)
@@ -8792,6 +9245,9 @@ void task_dispatch_virtual(longlong param_1)
 
 
 
+// Function: rgl_render_thread_simple_task_ctor
+// Purpose: Construct/initialize a new `rgl_render_thread_simple_task` instance.
+// Description: Performs the `rgl_render_thread_simple_task_ctor` operation. Decompiled signature: `undefined8 *`.
 /* rgl_render_thread_simple_task_ctor @ 0x180060a20 */
 
 undefined8 *
@@ -8835,6 +9291,9 @@ rgl_render_thread_simple_task_ctor(undefined8 *param_1,undefined8 *param_2,undef
 
 
 
+// Function: varstring_field_dtor
+// Purpose: Destroy/release a `varstring_field` instance.
+// Description: Performs the `varstring_field_dtor` operation. Decompiled signature: `void varstring_field_dtor(longlong param_1)`.
 /* varstring_field_dtor @ 0x180060b10 */
 
 void varstring_field_dtor(longlong param_1)
@@ -8853,6 +9312,9 @@ void varstring_field_dtor(longlong param_1)
 
 
 
+// Function: varstring_array_clear
+// Purpose: Clear/reset varstring array.
+// Description: Performs the `varstring_array_clear` operation. Decompiled signature: `void varstring_array_clear(longlong *param_1)`.
 /* varstring_array_clear @ 0x180060b60 */
 
 void varstring_array_clear(longlong *param_1)
@@ -8885,6 +9347,9 @@ void varstring_array_clear(longlong *param_1)
 
 
 
+// Function: config_apply_pending_values
+// Purpose: Implements `config_apply_pending_values` as named in the decompiled source.
+// Description: Performs the `config_apply_pending_values` operation. Decompiled signature: `void config_apply_pending_values(longlong param_1)`.
 /* config_apply_pending_values @ 0x180060c10 */
 
 void config_apply_pending_values(longlong param_1)
@@ -8904,6 +9369,9 @@ void config_apply_pending_values(longlong param_1)
 
 
 
+// Function: task_object_dtor
+// Purpose: Destroy/release a `task_object` instance.
+// Description: Performs the `task_object_dtor` operation. Decompiled signature: `void * task_object_dtor(void *param_1,uint param_2,undefined8 param_3,undefined8 param_4)`.
 /* task_object_dtor @ 0x180060c80 */
 
 void * task_object_dtor(void *param_1,uint param_2,undefined8 param_3,undefined8 param_4)
@@ -8922,6 +9390,9 @@ void * task_object_dtor(void *param_1,uint param_2,undefined8 param_3,undefined8
 
 
 
+// Function: task_execute_and_release
+// Purpose: Release task execute and.
+// Description: Performs the `task_execute_and_release` operation. Decompiled signature: `void task_execute_and_release(longlong param_1)`.
 /* task_execute_and_release @ 0x180060cf0 */
 
 void task_execute_and_release(longlong param_1)
@@ -8935,6 +9406,9 @@ void task_execute_and_release(longlong param_1)
 
 
 
+// Function: rgl_render_thread_block_task_ctor
+// Purpose: Construct/initialize a new `rgl_render_thread_block_task` instance.
+// Description: Performs the `rgl_render_thread_block_task_ctor` operation. Decompiled signature: `undefined8 *`.
 /* rgl_render_thread_block_task_ctor @ 0x180060d20 */
 
 undefined8 *
@@ -8972,6 +9446,9 @@ rgl_render_thread_block_task_ctor(undefined8 *param_1,undefined8 *param_2,undefi
 
 
 
+// Function: render_thread_run_blocking
+// Purpose: Render helper: render thread run blocking.
+// Description: Performs the `render_thread_run_blocking` operation. Decompiled signature: `void render_thread_run_blocking(longlong *param_1)`.
 /* render_thread_run_blocking @ 0x180060de0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -9062,6 +9539,9 @@ void render_thread_run_blocking(longlong *param_1)
 
 
 
+// Function: random_seed_generate
+// Purpose: Generate random seed.
+// Description: Performs the `random_seed_generate` operation. Decompiled signature: `void random_seed_generate(uint *param_1)`.
 /* random_seed_generate @ 0x180060fc0 */
 
 void random_seed_generate(uint *param_1)
@@ -9088,6 +9568,9 @@ void random_seed_generate(uint *param_1)
 
 
 
+// Function: option_set_invalid_value_default
+// Purpose: Set or update option invalid value default.
+// Description: Performs the `option_set_invalid_value_default` operation. Decompiled signature: `undefined8 option_set_invalid_value_default(longlong param_1,undefined8 param_2)`.
 /* option_set_invalid_value_default @ 0x180061030 */
 
 undefined8 option_set_invalid_value_default(longlong param_1,undefined8 param_2)
@@ -9118,6 +9601,9 @@ undefined8 option_set_invalid_value_default(longlong param_1,undefined8 param_2)
 
 
 
+// Function: int_keyed_map_insert_node
+// Purpose: Insert int keyed map node.
+// Description: Performs the `int_keyed_map_insert_node` operation. Decompiled signature: `longlong *`.
 /* int_keyed_map_insert_node @ 0x1800610c0 */
 
 longlong *
@@ -9150,6 +9636,9 @@ int_keyed_map_insert_node(longlong param_1,longlong *param_2,longlong param_3,un
 
 
 
+// Function: int_keyed_map_lower_bound_insert
+// Purpose: Insert int keyed map lower bound.
+// Description: Performs the `int_keyed_map_lower_bound_insert` operation. Decompiled signature: `undefined8 *`.
 /* int_keyed_map_lower_bound_insert @ 0x1800611a0 */
 
 undefined8 *
@@ -9235,6 +9724,9 @@ LAB_180061316:
 
 
 
+// Function: int_keyed_map_emplace
+// Purpose: Implements `int_keyed_map_emplace` as named in the decompiled source.
+// Description: Performs the `int_keyed_map_emplace` operation. Decompiled signature: `undefined8 * int_keyed_map_emplace(undefined8 *param_1,undefined8 *param_2,int *param_3)`.
 /* int_keyed_map_emplace @ 0x180061340 */
 
 undefined8 * int_keyed_map_emplace(undefined8 *param_1,undefined8 *param_2,int *param_3)
@@ -9298,6 +9790,9 @@ LAB_180061409:
 
 
 
+// Function: option_set_invalid_value_default_2
+// Purpose: Set or update option invalid value default 2.
+// Description: Performs the `option_set_invalid_value_default_2` operation. Decompiled signature: `void option_set_invalid_value_default_2(longlong param_1,undefined4 param_2)`.
 /* option_set_invalid_value_default_2 @ 0x180061430 */
 
 void option_set_invalid_value_default_2(longlong param_1,undefined4 param_2)
@@ -9328,6 +9823,9 @@ void option_set_invalid_value_default_2(longlong param_1,undefined4 param_2)
 
 
 
+// Function: varstring_pair_move_ctor
+// Purpose: Construct/initialize a new `varstring_pair_move` instance.
+// Description: Performs the `varstring_pair_move_ctor` operation. Decompiled signature: `undefined8 * varstring_pair_move_ctor(undefined8 *param_1,longlong param_2)`.
 /* varstring_pair_move_ctor @ 0x1800614b0 */
 
 undefined8 * varstring_pair_move_ctor(undefined8 *param_1,longlong param_2)
@@ -9367,6 +9865,9 @@ undefined8 * varstring_pair_move_ctor(undefined8 *param_1,longlong param_2)
 
 
 
+// Function: varstring_pair_dtor
+// Purpose: Destroy/release a `varstring_pair` instance.
+// Description: Performs the `varstring_pair_dtor` operation. Decompiled signature: `longlong varstring_pair_dtor(longlong param_1)`.
 /* varstring_pair_dtor @ 0x180061570 */
 
 longlong varstring_pair_dtor(longlong param_1)
@@ -9392,6 +9893,9 @@ longlong varstring_pair_dtor(longlong param_1)
 
 
 
+// Function: config_string_set
+// Purpose: Set or update config string.
+// Description: Performs the `config_string_set` operation. Decompiled signature: `void config_string_set(undefined ***param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* config_string_set @ 0x180061610 */
 
 void config_string_set(undefined ***param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -9479,6 +9983,9 @@ LAB_180061738:
 
 
 
+// Function: rgl_concurrent_task_with_string_dtor
+// Purpose: Destroy/release a `rgl_concurrent_task_with_string` instance.
+// Description: Performs the `rgl_concurrent_task_with_string_dtor` operation. Decompiled signature: `undefined8 * rgl_concurrent_task_with_string_dtor(undefined8 *param_1,ulonglong param_2)`.
 /* rgl_concurrent_task_with_string_dtor @ 0x1800617c0 */
 
 undefined8 * rgl_concurrent_task_with_string_dtor(undefined8 *param_1,ulonglong param_2)
@@ -9497,6 +10004,9 @@ undefined8 * rgl_concurrent_task_with_string_dtor(undefined8 *param_1,ulonglong 
 
 
 
+// Function: render_thread_dispatch_message
+// Purpose: Dispatch render thread message.
+// Description: Performs the `render_thread_dispatch_message` operation. Decompiled signature: `void render_thread_dispatch_message(longlong param_1)`.
 /* render_thread_dispatch_message @ 0x180061830 */
 
 void render_thread_dispatch_message(longlong param_1)
@@ -9509,6 +10019,9 @@ void render_thread_dispatch_message(longlong param_1)
 
 
 
+// Function: rgl_render_thread_task_ctor
+// Purpose: Construct/initialize a new `rgl_render_thread_task` instance.
+// Description: Performs the `rgl_render_thread_task_ctor` operation. Decompiled signature: `undefined8 * rgl_render_thread_task_ctor(undefined8 *param_1,undefined8 *param_2)`.
 /* rgl_render_thread_task_ctor @ 0x180061840 */
 
 undefined8 * rgl_render_thread_task_ctor(undefined8 *param_1,undefined8 *param_2)
@@ -9584,6 +10097,9 @@ undefined8 * rgl_render_thread_task_ctor(undefined8 *param_1,undefined8 *param_2
 
 
 
+// Function: thread_safe_get_counter
+// Purpose: Retrieve thread safe counter.
+// Description: Performs the `thread_safe_get_counter` operation. Decompiled signature: `undefined4 thread_safe_get_counter(longlong param_1)`.
 /* thread_safe_get_counter @ 0x180061970 */
 
 undefined4 thread_safe_get_counter(longlong param_1)
@@ -9607,6 +10123,9 @@ undefined4 thread_safe_get_counter(longlong param_1)
 
 
 
+// Function: sum_thread_pool_counters
+// Purpose: Thread-pool helper: sum thread pool counters.
+// Description: Performs the `sum_thread_pool_counters` operation. Decompiled signature: `int sum_thread_pool_counters(void)`.
 /* sum_thread_pool_counters @ 0x1800619e0 */
 
 int sum_thread_pool_counters(void)
@@ -9656,6 +10175,9 @@ int sum_thread_pool_counters(void)
 
 
 
+// Function: format_byte_size
+// Purpose: Format byte size.
+// Description: Performs the `format_byte_size` operation. Decompiled signature: `void format_byte_size(ulonglong param_1,undefined8 param_2)`.
 /* format_byte_size @ 0x180061b00 */
 
 void format_byte_size(ulonglong param_1,undefined8 param_2)
@@ -9696,6 +10218,9 @@ void format_byte_size(ulonglong param_1,undefined8 param_2)
 
 
 
+// Function: varstring_move_assign
+// Purpose: Implements `varstring_move_assign` as named in the decompiled source.
+// Description: Performs the `varstring_move_assign` operation. Decompiled signature: `longlong varstring_move_assign(longlong param_1,longlong param_2)`.
 /* varstring_move_assign @ 0x180061bb0 */
 
 longlong varstring_move_assign(longlong param_1,longlong param_2)
@@ -9720,6 +10245,9 @@ longlong varstring_move_assign(longlong param_1,longlong param_2)
 
 
 
+// Function: varstring_node_free
+// Purpose: Free varstring node.
+// Description: Performs the `varstring_node_free` operation. Decompiled signature: `void varstring_node_free(undefined8 param_1,longlong param_2)`.
 /* varstring_node_free @ 0x180061c10 */
 
 void varstring_node_free(undefined8 param_1,longlong param_2)
@@ -9741,6 +10269,9 @@ void varstring_node_free(undefined8 param_1,longlong param_2)
 
 
 
+// Function: tree_nodes_recursive_free
+// Purpose: Free tree nodes recursive.
+// Description: Performs the `tree_nodes_recursive_free` operation. Decompiled signature: `void tree_nodes_recursive_free(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)`.
 /* tree_nodes_recursive_free @ 0x180061c80 */
 
 void tree_nodes_recursive_free(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
@@ -9771,6 +10302,9 @@ void tree_nodes_recursive_free(undefined8 param_1,undefined8 *param_2,undefined8
 
 
 
+// Function: tree_delete_wrapper
+// Purpose: Implements `tree_delete_wrapper` as named in the decompiled source.
+// Description: Performs the `tree_delete_wrapper` operation. Decompiled signature: `void tree_delete_wrapper(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* tree_delete_wrapper @ 0x180061d30 */
 
 void tree_delete_wrapper(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -9783,6 +10317,9 @@ void tree_delete_wrapper(longlong param_1,undefined8 param_2,undefined8 param_3,
 
 
 
+// Function: tree_delete_wrapper_2
+// Purpose: Implements `tree_delete_wrapper_2` as named in the decompiled source.
+// Description: Performs the `tree_delete_wrapper_2` operation. Decompiled signature: `void tree_delete_wrapper_2(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* tree_delete_wrapper_2 @ 0x180061d50 */
 
 void tree_delete_wrapper_2(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -9795,6 +10332,9 @@ void tree_delete_wrapper_2(longlong param_1,undefined8 param_2,undefined8 param_
 
 
 
+// Function: tree_delete_wrapper_3
+// Purpose: Implements `tree_delete_wrapper_3` as named in the decompiled source.
+// Description: Performs the `tree_delete_wrapper_3` operation. Decompiled signature: `void tree_delete_wrapper_3(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* tree_delete_wrapper_3 @ 0x180061d80 */
 
 void tree_delete_wrapper_3(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -9807,6 +10347,9 @@ void tree_delete_wrapper_3(longlong param_1,undefined8 param_2,undefined8 param_
 
 
 
+// Function: stdout_vfprintf
+// Purpose: Implements `stdout_vfprintf` as named in the decompiled source.
+// Description: Performs the `stdout_vfprintf` operation. Decompiled signature: `void stdout_vfprintf(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* stdout_vfprintf @ 0x180061db0 */
 
 void stdout_vfprintf(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -9830,6 +10373,9 @@ void stdout_vfprintf(undefined8 param_1,undefined8 param_2,undefined8 param_3,un
 
 
 
+// Function: array_copy_ctor_0x20
+// Purpose: Copy array ctor 0x20.
+// Description: Performs the `array_copy_ctor_0x20` operation. Decompiled signature: `longlong * array_copy_ctor_0x20(longlong *param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)`.
 /* array_copy_ctor_0x20 @ 0x180061e10 */
 
 longlong * array_copy_ctor_0x20(longlong *param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
@@ -9865,6 +10411,9 @@ longlong * array_copy_ctor_0x20(longlong *param_1,longlong *param_2,undefined8 p
 
 
 
+// Function: pointer_init_null
+// Purpose: Initialize pointer null.
+// Description: Performs the `pointer_init_null` operation. Decompiled signature: `undefined8 * pointer_init_null(undefined8 *param_1)`.
 /* pointer_init_null @ 0x180061ed0 */
 
 undefined8 * pointer_init_null(undefined8 *param_1)
@@ -9877,6 +10426,9 @@ undefined8 * pointer_init_null(undefined8 *param_1)
 
 
 
+// Function: get_ptr_offset_0xc
+// Purpose: Retrieve ptr offset 0xc.
+// Description: Performs the `get_ptr_offset_0xc` operation. Decompiled signature: `longlong get_ptr_offset_0xc(longlong param_1)`.
 /* get_ptr_offset_0xc @ 0x180061ee0 */
 
 longlong get_ptr_offset_0xc(longlong param_1)
@@ -9888,6 +10440,9 @@ longlong get_ptr_offset_0xc(longlong param_1)
 
 
 
+// Function: string_linked_list_find
+// Purpose: Find/locate string linked list.
+// Description: Performs the `string_linked_list_find` operation. Decompiled signature: `undefined8 * string_linked_list_find(longlong param_1,char *param_2)`.
 /* string_linked_list_find @ 0x180061ef0 */
 
 undefined8 * string_linked_list_find(longlong param_1,char *param_2)
@@ -9942,6 +10497,9 @@ undefined8 * string_linked_list_find(longlong param_1,char *param_2)
 
 
 
+// Function: string_linked_list_find_len
+// Purpose: Find/locate string linked list len.
+// Description: Performs the `string_linked_list_find_len` operation. Decompiled signature: `undefined8 * string_linked_list_find_len(longlong param_1,char *param_2,longlong param_3)`.
 /* string_linked_list_find_len @ 0x180061fa0 */
 
 undefined8 * string_linked_list_find_len(longlong param_1,char *param_2,longlong param_3)
@@ -9998,6 +10556,9 @@ undefined8 * string_linked_list_find_len(longlong param_1,char *param_2,longlong
 
 
 
+// Function: array_delete_all_thunk
+// Purpose: Implements `array_delete_all_thunk` as named in the decompiled source.
+// Description: Performs the `array_delete_all_thunk` operation. Decompiled signature: `void array_delete_all_thunk(void)`.
 /* array_delete_all_thunk @ 0x180062050 */
 
 void array_delete_all_thunk(void)
@@ -10010,6 +10571,9 @@ void array_delete_all_thunk(void)
 
 
 
+// Function: array_delete_all_and_free
+// Purpose: Free array delete all and.
+// Description: Performs the `array_delete_all_and_free` operation. Decompiled signature: `void array_delete_all_and_free(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* array_delete_all_and_free @ 0x180062070 */
 
 void array_delete_all_and_free(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -10033,6 +10597,9 @@ void array_delete_all_and_free(longlong *param_1,undefined8 param_2,undefined8 p
 
 
 
+// Function: rgl_delete_later_tick_task_dtor
+// Purpose: Destroy/release a `rgl_delete_later_tick_task` instance.
+// Description: Performs the `rgl_delete_later_tick_task_dtor` operation. Decompiled signature: `undefined8 * rgl_delete_later_tick_task_dtor(undefined8 *param_1,ulonglong param_2)`.
 /* rgl_delete_later_tick_task_dtor @ 0x1800620e0 */
 
 undefined8 * rgl_delete_later_tick_task_dtor(undefined8 *param_1,ulonglong param_2)
@@ -10049,6 +10616,9 @@ undefined8 * rgl_delete_later_tick_task_dtor(undefined8 *param_1,ulonglong param
 
 
 
+// Function: delete_later_tick_process
+// Purpose: Implements `delete_later_tick_process` as named in the decompiled source.
+// Description: Performs the `delete_later_tick_process` operation. Decompiled signature: `void delete_later_tick_process(void)`.
 /* delete_later_tick_process @ 0x180062130 */
 
 void delete_later_tick_process(void)
@@ -10128,6 +10698,9 @@ void delete_later_tick_process(void)
 
 
 
+// Function: thread_pool_ctor
+// Purpose: Construct/initialize a new `thread_pool` instance.
+// Description: Performs the `thread_pool_ctor` operation. Decompiled signature: `undefined1 * thread_pool_ctor(undefined1 *param_1)`.
 /* thread_pool_ctor @ 0x180062140 */
 
 undefined1 * thread_pool_ctor(undefined1 *param_1)
@@ -10171,6 +10744,9 @@ undefined1 * thread_pool_ctor(undefined1 *param_1)
 
 
 
+// Function: close_handle_field
+// Purpose: Implements `close_handle_field` as named in the decompiled source.
+// Description: Performs the `close_handle_field` operation. Decompiled signature: `void close_handle_field(undefined8 *param_1)`.
 /* close_handle_field @ 0x180062290 */
 
 void close_handle_field(undefined8 *param_1)
@@ -10183,6 +10759,9 @@ void close_handle_field(undefined8 *param_1)
 
 
 
+// Function: thread_pool_dtor
+// Purpose: Destroy/release a `thread_pool` instance.
+// Description: Performs the `thread_pool_dtor` operation. Decompiled signature: `void thread_pool_dtor(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* thread_pool_dtor @ 0x1800622c0 */
 
 void thread_pool_dtor(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -10358,6 +10937,9 @@ void thread_pool_dtor(longlong param_1,undefined8 param_2,undefined8 param_3,und
 
 
 
+// Function: thread_pool_suspend_all
+// Purpose: Thread-pool helper: thread pool suspend all.
+// Description: Performs the `thread_pool_suspend_all` operation. Decompiled signature: `void thread_pool_suspend_all(longlong param_1)`.
 /* thread_pool_suspend_all @ 0x1800626f0 */
 
 void thread_pool_suspend_all(longlong param_1)
@@ -10386,6 +10968,9 @@ void thread_pool_suspend_all(longlong param_1)
 
 
 
+// Function: thread_pool_resume_all
+// Purpose: Thread-pool helper: thread pool resume all.
+// Description: Performs the `thread_pool_resume_all` operation. Decompiled signature: `void thread_pool_resume_all(longlong param_1)`.
 /* thread_pool_resume_all @ 0x180062770 */
 
 void thread_pool_resume_all(longlong param_1)
@@ -10414,6 +10999,9 @@ void thread_pool_resume_all(longlong param_1)
 
 
 
+// Function: register_thread_names
+// Purpose: Register thread names.
+// Description: Performs the `register_thread_names` operation. Decompiled signature: `void register_thread_names(void)`.
 /* register_thread_names @ 0x1800627f0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -10635,6 +11223,9 @@ void register_thread_names(void)
 
 
 
+// Function: thread_pool_submit_task
+// Purpose: Submit thread pool task.
+// Description: Performs the `thread_pool_submit_task` operation. Decompiled signature: `void thread_pool_submit_task(longlong param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)`.
 /* thread_pool_submit_task @ 0x180062df0 */
 
 void thread_pool_submit_task(longlong param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
@@ -10676,6 +11267,9 @@ void thread_pool_submit_task(longlong param_1,longlong *param_2,undefined8 param
 
 
 
+// Function: thread_pool_submit_bg_task
+// Purpose: Submit thread pool bg task.
+// Description: Performs the `thread_pool_submit_bg_task` operation. Decompiled signature: `void thread_pool_submit_bg_task(longlong param_1,longlong *param_2)`.
 /* thread_pool_submit_bg_task @ 0x180062ec0 */
 
 void thread_pool_submit_bg_task(longlong param_1,longlong *param_2)
@@ -10701,6 +11295,9 @@ void thread_pool_submit_bg_task(longlong param_1,longlong *param_2)
 
 
 
+// Function: thread_pool_submit_batch
+// Purpose: Submit thread pool batch.
+// Description: Performs the `thread_pool_submit_batch` operation. Decompiled signature: `void thread_pool_submit_batch(longlong param_1,undefined8 param_2,LONG param_3)`.
 /* thread_pool_submit_batch @ 0x180062f50 */
 
 void thread_pool_submit_batch(longlong param_1,undefined8 param_2,LONG param_3)
@@ -10736,6 +11333,9 @@ void thread_pool_submit_batch(longlong param_1,undefined8 param_2,LONG param_3)
 
 
 
+// Function: dispatch_main_queue_task
+// Purpose: Dispatch main queue task.
+// Description: Performs the `dispatch_main_queue_task` operation. Decompiled signature: `void dispatch_main_queue_task(longlong param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)`.
 /* dispatch_main_queue_task @ 0x180063000 */
 
 void dispatch_main_queue_task(longlong param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
@@ -10767,6 +11367,9 @@ void dispatch_main_queue_task(longlong param_1,longlong *param_2,undefined8 para
 
 
 
+// Function: dispatch_render_queue_task
+// Purpose: Dispatch render queue task.
+// Description: Performs the `dispatch_render_queue_task` operation. Decompiled signature: `void dispatch_render_queue_task(longlong param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)`.
 /* dispatch_render_queue_task @ 0x180063070 */
 
 void dispatch_render_queue_task(longlong param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
@@ -10798,6 +11401,9 @@ void dispatch_render_queue_task(longlong param_1,longlong *param_2,undefined8 pa
 
 
 
+// Function: dispatch_worker_queue_task
+// Purpose: Dispatch worker queue task.
+// Description: Performs the `dispatch_worker_queue_task` operation. Decompiled signature: `void dispatch_worker_queue_task(longlong param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)`.
 /* dispatch_worker_queue_task @ 0x1800630e0 */
 
 void dispatch_worker_queue_task(longlong param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
@@ -10829,6 +11435,9 @@ void dispatch_worker_queue_task(longlong param_1,longlong *param_2,undefined8 pa
 
 
 
+// Function: thread_pool_submit_persistent_task
+// Purpose: Submit thread pool persistent task.
+// Description: Performs the `thread_pool_submit_persistent_task` operation. Decompiled signature: `void thread_pool_submit_persistent_task(longlong param_1,longlong *param_2)`.
 /* thread_pool_submit_persistent_task @ 0x180063150 */
 
 void thread_pool_submit_persistent_task(longlong param_1,longlong *param_2)
@@ -10854,6 +11463,9 @@ void thread_pool_submit_persistent_task(longlong param_1,longlong *param_2)
 
 
 
+// Function: rgl_persistent_bg_thread_create
+// Purpose: Create rgl persistent bg thread.
+// Description: Performs the `rgl_persistent_bg_thread_create` operation. Decompiled signature: `undefined8 * rgl_persistent_bg_thread_create(longlong param_1,undefined8 param_2)`.
 /* rgl_persistent_bg_thread_create @ 0x1800631e0 */
 
 undefined8 * rgl_persistent_bg_thread_create(longlong param_1,undefined8 param_2)
@@ -10875,6 +11487,9 @@ undefined8 * rgl_persistent_bg_thread_create(longlong param_1,undefined8 param_2
 
 
 
+// Function: thread_pool_unregister_thread
+// Purpose: Unregister thread pool thread.
+// Description: Performs the `thread_pool_unregister_thread` operation. Decompiled signature: `void thread_pool_unregister_thread(longlong param_1,longlong *param_2)`.
 /* thread_pool_unregister_thread @ 0x180063280 */
 
 void thread_pool_unregister_thread(longlong param_1,longlong *param_2)
@@ -10927,6 +11542,9 @@ void thread_pool_unregister_thread(longlong param_1,longlong *param_2)
 
 
 
+// Function: thread_exit_cleanup
+// Purpose: Thread-pool helper: thread exit cleanup.
+// Description: Performs the `thread_exit_cleanup` operation. Decompiled signature: `void thread_exit_cleanup(longlong param_1)`.
 /* thread_exit_cleanup @ 0x180063360 */
 
 void thread_exit_cleanup(longlong param_1)
@@ -10954,6 +11572,9 @@ void thread_exit_cleanup(longlong param_1)
 
 
 
+// Function: worker_thread_run_loop_1800654c0
+// Purpose: Thread-pool helper: worker thread run loop 1800654c0.
+// Description: Performs the `worker_thread_run_loop_1800654c0` operation. Decompiled signature: `void worker_thread_run_loop_1800654c0(undefined8 param_1,longlong *param_2,undefined1 param_3,undefined8 param_4)`.
 /* worker_thread_run_loop_1800654c0 @ 0x1800633d0 */
 
 void worker_thread_run_loop_1800654c0(undefined8 param_1,longlong *param_2,undefined1 param_3,undefined8 param_4)
@@ -10995,6 +11616,9 @@ void worker_thread_run_loop_1800654c0(undefined8 param_1,longlong *param_2,undef
 
 
 
+// Function: thread_wait_helping_queue
+// Purpose: Thread-pool helper: thread wait helping queue.
+// Description: Performs the `thread_wait_helping_queue` operation. Decompiled signature: `void thread_wait_helping_queue(undefined8 param_1,longlong *param_2,char param_3)`.
 /* thread_wait_helping_queue @ 0x1800634a0 */
 
 void thread_wait_helping_queue(undefined8 param_1,longlong *param_2,char param_3)
@@ -11056,6 +11680,9 @@ void thread_wait_helping_queue(undefined8 param_1,longlong *param_2,char param_3
 
 
 
+// Function: find_current_thread_context
+// Purpose: Find/locate current thread context.
+// Description: Performs the `find_current_thread_context` operation. Decompiled signature: `longlong find_current_thread_context(longlong param_1)`.
 /* find_current_thread_context @ 0x1800635c0 */
 
 longlong find_current_thread_context(longlong param_1)
@@ -11107,6 +11734,9 @@ longlong find_current_thread_context(longlong param_1)
 
 
 
+// Function: thread_mark_ready_timestamp
+// Purpose: Thread-pool helper: thread mark ready timestamp.
+// Description: Performs the `thread_mark_ready_timestamp` operation. Decompiled signature: `void thread_mark_ready_timestamp(longlong param_1,undefined4 param_2)`.
 /* thread_mark_ready_timestamp @ 0x1800636c0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -11137,6 +11767,9 @@ void thread_mark_ready_timestamp(longlong param_1,undefined4 param_2)
 
 
 
+// Function: task_queue_ctor
+// Purpose: Construct/initialize a new `task_queue` instance.
+// Description: Performs the `task_queue_ctor` operation. Decompiled signature: `undefined8 * task_queue_ctor(undefined8 *param_1)`.
 /* task_queue_ctor @ 0x180063730 */
 
 undefined8 * task_queue_ctor(undefined8 *param_1)
@@ -11217,6 +11850,9 @@ undefined8 * task_queue_ctor(undefined8 *param_1)
 
 
 
+// Function: vector_push_back
+// Purpose: Push vector back.
+// Description: Performs the `vector_push_back` operation. Decompiled signature: `void vector_push_back(longlong *param_1,undefined8 *param_2)`.
 /* vector_push_back @ 0x180063870 */
 
 void vector_push_back(longlong *param_1,undefined8 *param_2)
@@ -11269,6 +11905,9 @@ LAB_180063900:
 
 
 
+// Function: get_or_create_implicit_producer
+// Purpose: Retrieve or create implicit producer.
+// Description: Performs the `get_or_create_implicit_producer` operation. Decompiled signature: `longlong get_or_create_implicit_producer(longlong param_1)`.
 /* get_or_create_implicit_producer @ 0x180063960 */
 
 longlong get_or_create_implicit_producer(longlong param_1)
@@ -11409,6 +12048,9 @@ longlong get_or_create_implicit_producer(longlong param_1)
 
 
 
+// Function: producer_acquire
+// Purpose: Acquire producer.
+// Description: Performs the `producer_acquire` operation. Decompiled signature: `undefined8 * producer_acquire(longlong *param_1,char param_2,undefined1 *param_3)`.
 /* producer_acquire @ 0x180063c10 */
 
 undefined8 * producer_acquire(longlong *param_1,char param_2,undefined1 *param_3)
@@ -11544,6 +12186,9 @@ undefined8 * producer_acquire(longlong *param_1,char param_2,undefined1 *param_3
 
 
 
+// Function: producer_enqueue
+// Purpose: Enqueue producer.
+// Description: Performs the `producer_enqueue` operation. Decompiled signature: `undefined8 producer_enqueue(longlong param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)`.
 /* producer_enqueue @ 0x180063e20 */
 
 undefined8 producer_enqueue(longlong param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
@@ -11630,6 +12275,9 @@ LAB_180063ec6:
 
 
 
+// Function: explicit_producer_enqueue
+// Purpose: Enqueue explicit producer.
+// Description: Performs the `explicit_producer_enqueue` operation. Decompiled signature: `undefined8 explicit_producer_enqueue(longlong param_1,longlong *param_2)`.
 /* explicit_producer_enqueue @ 0x180064000 */
 
 undefined8 explicit_producer_enqueue(longlong param_1,longlong *param_2)
@@ -11681,6 +12329,9 @@ LAB_1800640ea:
 
 
 
+// Function: producer_tail_rollback
+// Purpose: Implements `producer_tail_rollback` as named in the decompiled source.
+// Description: Performs the `producer_tail_rollback` operation. Decompiled signature: `void producer_tail_rollback(longlong param_1)`.
 /* producer_tail_rollback @ 0x180064100 */
 
 void producer_tail_rollback(longlong param_1)
@@ -11696,6 +12347,9 @@ void producer_tail_rollback(longlong param_1)
 
 
 
+// Function: producer_grow_block_index
+// Purpose: Implements `producer_grow_block_index` as named in the decompiled source.
+// Description: Performs the `producer_grow_block_index` operation. Decompiled signature: `undefined8 producer_grow_block_index(longlong param_1,longlong param_2)`.
 /* producer_grow_block_index @ 0x180064120 */
 
 undefined8 producer_grow_block_index(longlong param_1,longlong param_2)
@@ -11749,6 +12403,9 @@ undefined8 producer_grow_block_index(longlong param_1,longlong param_2)
 
 
 
+// Function: producer_grow_block_order
+// Purpose: Implements `producer_grow_block_order` as named in the decompiled source.
+// Description: Performs the `producer_grow_block_order` operation. Decompiled signature: `undefined8 producer_grow_block_order(longlong param_1)`.
 /* producer_grow_block_order @ 0x180064210 */
 
 undefined8 producer_grow_block_order(longlong param_1)
@@ -11820,6 +12477,9 @@ undefined8 producer_grow_block_order(longlong param_1)
 
 
 
+// Function: producer_enqueue_bulk
+// Purpose: Enqueue producer bulk.
+// Description: Performs the `producer_enqueue_bulk` operation. Decompiled signature: `ulonglong producer_enqueue_bulk(longlong param_1,longlong *param_2,longlong param_3)`.
 /* producer_enqueue_bulk @ 0x180064350 */
 
 ulonglong producer_enqueue_bulk(longlong param_1,longlong *param_2,longlong param_3)
@@ -12118,6 +12778,9 @@ LAB_18006470b:
 
 
 
+// Function: explicit_producer_enqueue_bulk
+// Purpose: Enqueue explicit producer bulk.
+// Description: Performs the `explicit_producer_enqueue_bulk` operation. Decompiled signature: `ulonglong explicit_producer_enqueue_bulk(longlong param_1,longlong *param_2,longlong param_3)`.
 /* explicit_producer_enqueue_bulk @ 0x180064910 */
 
 ulonglong explicit_producer_enqueue_bulk(longlong param_1,longlong *param_2,longlong param_3)
@@ -12323,6 +12986,9 @@ joined_r0x000180064bad:
 
 
 
+// Function: block_pool_acquire
+// Purpose: Acquire block pool.
+// Description: Performs the `block_pool_acquire` operation. Decompiled signature: `longlong block_pool_acquire(longlong param_1)`.
 /* block_pool_acquire @ 0x180064d30 */
 
 longlong block_pool_acquire(longlong param_1)
@@ -12429,6 +13095,9 @@ LAB_180064de7:
 
 
 
+// Function: explicit_producer_acquire_tail
+// Purpose: Acquire explicit producer tail.
+// Description: Performs the `explicit_producer_acquire_tail` operation. Decompiled signature: `ulonglong explicit_producer_acquire_tail(longlong param_1,longlong *param_2,undefined8 param_3)`.
 /* explicit_producer_acquire_tail @ 0x180064e60 */
 
 ulonglong explicit_producer_acquire_tail(longlong param_1,longlong *param_2,undefined8 param_3)
@@ -12470,6 +13139,9 @@ ulonglong explicit_producer_acquire_tail(longlong param_1,longlong *param_2,unde
 
 
 
+// Function: block_pool_release_chain
+// Purpose: Release block pool chain.
+// Description: Performs the `block_pool_release_chain` operation. Decompiled signature: `void block_pool_release_chain(longlong param_1,longlong param_2)`.
 /* block_pool_release_chain @ 0x180064f30 */
 
 void block_pool_release_chain(longlong param_1,longlong param_2)
@@ -12521,6 +13193,9 @@ void block_pool_release_chain(longlong param_1,longlong param_2)
 
 
 
+// Function: explicit_producer_delete_dtor
+// Purpose: Destroy and deallocate a `explicit_producer` instance.
+// Description: Performs the `explicit_producer_delete_dtor` operation. Decompiled signature: `void * explicit_producer_delete_dtor(void *param_1,ulonglong param_2)`.
 /* explicit_producer_delete_dtor @ 0x180064fa0 */
 
 void * explicit_producer_delete_dtor(void *param_1,ulonglong param_2)
@@ -12536,6 +13211,9 @@ void * explicit_producer_delete_dtor(void *param_1,ulonglong param_2)
 
 
 
+// Function: explicit_producer_destruct
+// Purpose: Implements `explicit_producer_destruct` as named in the decompiled source.
+// Description: Performs the `explicit_producer_destruct` operation. Decompiled signature: `void explicit_producer_destruct(undefined8 *param_1)`.
 /* explicit_producer_destruct @ 0x180064fe0 */
 
 void explicit_producer_destruct(undefined8 *param_1)
@@ -12665,6 +13343,9 @@ code_r0x000180065107:
 
 
 
+// Function: implicit_producer_delete_dtor
+// Purpose: Destroy and deallocate a `implicit_producer` instance.
+// Description: Performs the `implicit_producer_delete_dtor` operation. Decompiled signature: `void * implicit_producer_delete_dtor(void *param_1,ulonglong param_2)`.
 /* implicit_producer_delete_dtor @ 0x1800651c0 */
 
 void * implicit_producer_delete_dtor(void *param_1,ulonglong param_2)
@@ -12680,6 +13361,9 @@ void * implicit_producer_delete_dtor(void *param_1,ulonglong param_2)
 
 
 
+// Function: implicit_producer_destruct
+// Purpose: Implements `implicit_producer_destruct` as named in the decompiled source.
+// Description: Performs the `implicit_producer_destruct` operation. Decompiled signature: `void implicit_producer_destruct(undefined8 *param_1)`.
 /* implicit_producer_destruct @ 0x180065200 */
 
 void implicit_producer_destruct(undefined8 *param_1)
@@ -12796,6 +13480,9 @@ LAB_1800652b1:
 
 
 
+// Function: producer_base_delete_dtor
+// Purpose: Destroy and deallocate a `producer_base` instance.
+// Description: Performs the `producer_base_delete_dtor` operation. Decompiled signature: `undefined8 * producer_base_delete_dtor(undefined8 *param_1,ulonglong param_2)`.
 /* producer_base_delete_dtor @ 0x1800653b0 */
 
 undefined8 * producer_base_delete_dtor(undefined8 *param_1,ulonglong param_2)
@@ -12813,6 +13500,9 @@ undefined8 * producer_base_delete_dtor(undefined8 *param_1,ulonglong param_2)
 
 
 
+// Function: producer_base_destruct
+// Purpose: Implements `producer_base_destruct` as named in the decompiled source.
+// Description: Performs the `producer_base_destruct` operation. Decompiled signature: `void producer_base_destruct(undefined8 *param_1)`.
 /* producer_base_destruct @ 0x1800653e0 */
 
 void producer_base_destruct(undefined8 *param_1)
@@ -12827,6 +13517,9 @@ void producer_base_destruct(undefined8 *param_1)
 
 
 
+// Function: worker_thread_scalar_destruct
+// Purpose: Thread-pool helper: worker thread scalar destruct.
+// Description: Performs the `worker_thread_scalar_destruct` operation. Decompiled signature: `void worker_thread_scalar_destruct(void)`.
 /* worker_thread_scalar_destruct @ 0x1800653f0 */
 
 void worker_thread_scalar_destruct(void)
@@ -12839,6 +13532,9 @@ void worker_thread_scalar_destruct(void)
 
 
 
+// Function: worker_thread_deleting_destruct
+// Purpose: Thread-pool helper: worker thread deleting destruct.
+// Description: Performs the `worker_thread_deleting_destruct` operation. Decompiled signature: `void * worker_thread_deleting_destruct(void *param_1,ulonglong param_2)`.
 /* worker_thread_deleting_destruct @ 0x180065410 */
 
 void * worker_thread_deleting_destruct(void *param_1,ulonglong param_2)
@@ -12854,6 +13550,9 @@ void * worker_thread_deleting_destruct(void *param_1,ulonglong param_2)
 
 
 
+// Function: vsnprintf_format_buffer
+// Purpose: Format vsnprintf buffer.
+// Description: Performs the `vsnprintf_format_buffer` operation. Decompiled signature: `int vsnprintf_format_buffer(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* vsnprintf_format_buffer @ 0x180065460 */
 
 int vsnprintf_format_buffer(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -12877,6 +13576,9 @@ int vsnprintf_format_buffer(undefined8 param_1,undefined8 param_2,undefined8 par
 
 
 
+// Function: worker_thread_run_loop_1800654c0
+// Purpose: Thread-pool helper: worker thread run loop 1800654c0.
+// Description: Performs the `worker_thread_run_loop_1800654c0` operation. Decompiled signature: `void worker_thread_run_loop_1800654c0(longlong *param_1)`.
 /* worker_thread_run_loop_1800654c0 @ 0x1800654c0 */
 
 void worker_thread_run_loop_1800654c0(longlong *param_1)
@@ -12925,6 +13627,9 @@ LAB_1800655ac:
 
 
 
+// Function: worker_pop_and_execute
+// Purpose: Pop worker and execute.
+// Description: Performs the `worker_pop_and_execute` operation. Decompiled signature: `undefined8 worker_pop_and_execute(longlong param_1,char param_2)`.
 /* worker_pop_and_execute @ 0x1800655d0 */
 
 undefined8 worker_pop_and_execute(longlong param_1,char param_2)
@@ -13004,6 +13709,9 @@ LAB_180065773:
 
 
 
+// Function: worker_wait_dequeue_task
+// Purpose: Dequeue worker wait task.
+// Description: Performs the `worker_wait_dequeue_task` operation. Decompiled signature: `bool worker_wait_dequeue_task(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* worker_wait_dequeue_task @ 0x1800657a0 */
 
 bool worker_wait_dequeue_task(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -13032,6 +13740,9 @@ bool worker_wait_dequeue_task(longlong param_1,undefined8 param_2,undefined8 par
 
 
 
+// Function: consumer_token_advance
+// Purpose: Implements `consumer_token_advance` as named in the decompiled source.
+// Description: Performs the `consumer_token_advance` operation. Decompiled signature: `ulonglong consumer_token_advance(longlong *param_1,uint *param_2)`.
 /* consumer_token_advance @ 0x180065830 */
 
 ulonglong consumer_token_advance(longlong *param_1,uint *param_2)
@@ -13128,6 +13839,9 @@ ulonglong consumer_token_advance(longlong *param_1,uint *param_2)
 
 
 
+// Function: release_slot_element
+// Purpose: Release slot element.
+// Description: Performs the `release_slot_element` operation. Decompiled signature: `longlong * release_slot_element(longlong *param_1)`.
 /* release_slot_element @ 0x180065960 */
 
 longlong * release_slot_element(longlong *param_1)
@@ -13152,6 +13866,9 @@ longlong * release_slot_element(longlong *param_1)
  *   param_2 -> value to store into *param_1
  * Returns: void
  */
+// Function: block_pool_set_pointer
+// Purpose: Set or update block pool pointer.
+// Description: Performs the `block_pool_set_pointer` operation. Decompiled signature: `void block_pool_set_pointer(undefined8 *param_1,undefined8 param_2)`.
 /* block_pool_set_pointer @ 0x180065990 */
 
 void block_pool_set_pointer(undefined8 *param_1,undefined8 param_2)
@@ -13164,6 +13881,9 @@ void block_pool_set_pointer(undefined8 *param_1,undefined8 param_2)
 
 
 
+// Function: block_pool_release
+// Purpose: Release block pool.
+// Description: Performs the `block_pool_release` operation. Decompiled signature: `void block_pool_release(longlong param_1,longlong param_2)`.
 /* block_pool_release @ 0x1800659a0 */
 
 void block_pool_release(longlong param_1,longlong param_2)
@@ -13210,6 +13930,9 @@ void block_pool_release(longlong param_1,longlong param_2)
 
 
 
+// Function: dequeue_from_producer
+// Purpose: Dequeue from producer.
+// Description: Performs the `dequeue_from_producer` operation. Decompiled signature: `undefined8 dequeue_from_producer(longlong param_1,undefined8 param_2)`.
 /* dequeue_from_producer @ 0x1800659f0 */
 
 undefined8 dequeue_from_producer(longlong param_1,undefined8 param_2)
@@ -13308,6 +14031,9 @@ undefined8 dequeue_from_producer(longlong param_1,undefined8 param_2)
 
 
 
+// Function: consumer_dequeue_dispatch
+// Purpose: Dequeue consumer dispatch.
+// Description: Performs the `consumer_dequeue_dispatch` operation. Decompiled signature: `undefined8 consumer_dequeue_dispatch(undefined8 *param_1,longlong param_2,undefined8 param_3)`.
 /* consumer_dequeue_dispatch @ 0x180065bd0 */
 
 undefined8 consumer_dequeue_dispatch(undefined8 *param_1,longlong param_2,undefined8 param_3)
@@ -13378,6 +14104,9 @@ undefined8 consumer_dequeue_dispatch(undefined8 *param_1,longlong param_2,undefi
 
 
 
+// Function: worker_try_dequeue_task
+// Purpose: Dequeue worker try task.
+// Description: Performs the `worker_try_dequeue_task` operation. Decompiled signature: `bool worker_try_dequeue_task(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)`.
 /* worker_try_dequeue_task @ 0x180065ce0 */
 
 bool worker_try_dequeue_task(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -13404,6 +14133,9 @@ bool worker_try_dequeue_task(longlong param_1,undefined8 param_2,undefined8 para
 
 
 
+// Function: task_ring_push_back
+// Purpose: Push task ring back.
+// Description: Performs the `task_ring_push_back` operation. Decompiled signature: `void task_ring_push_back(longlong *param_1,longlong *param_2)`.
 /* task_ring_push_back @ 0x180065d50 */
 
 void task_ring_push_back(longlong *param_1,longlong *param_2)
@@ -13494,6 +14226,9 @@ void task_ring_push_back(longlong *param_1,longlong *param_2)
 
 
 
+// Function: worker_submit_task
+// Purpose: Submit worker task.
+// Description: Performs the `worker_submit_task` operation. Decompiled signature: `void worker_submit_task(longlong param_1,longlong *param_2)`.
 /* worker_submit_task @ 0x180065f30 */
 
 void worker_submit_task(longlong param_1,longlong *param_2)
@@ -13533,6 +14268,9 @@ void worker_submit_task(longlong param_1,longlong *param_2)
 
 
 
+// Function: handle_close
+// Purpose: Implements `handle_close` as named in the decompiled source.
+// Description: Performs the `handle_close` operation. Decompiled signature: `void handle_close(undefined8 *param_1)`.
 /* handle_close @ 0x180066020 */
 
 void handle_close(undefined8 *param_1)
@@ -13545,6 +14283,9 @@ void handle_close(undefined8 *param_1)
 
 
 
+// Function: output_text_stream_destruct
+// Purpose: Implements `output_text_stream_destruct` as named in the decompiled source.
+// Description: Performs the `output_text_stream_destruct` operation. Decompiled signature: `void output_text_stream_destruct(undefined8 *param_1)`.
 /* output_text_stream_destruct @ 0x180066040 */
 
 void output_text_stream_destruct(undefined8 *param_1)
@@ -13562,6 +14303,9 @@ void output_text_stream_destruct(undefined8 *param_1)
 
 
 
+// Function: output_text_stream_delete
+// Purpose: Implements `output_text_stream_delete` as named in the decompiled source.
+// Description: Performs the `output_text_stream_delete` operation. Decompiled signature: `undefined8 * output_text_stream_delete(undefined8 *param_1,ulonglong param_2)`.
 /* output_text_stream_delete @ 0x180066090 */
 
 undefined8 * output_text_stream_delete(undefined8 *param_1,ulonglong param_2)
@@ -13582,6 +14326,9 @@ undefined8 * output_text_stream_delete(undefined8 *param_1,ulonglong param_2)
 
 
 
+// Function: log_dispatch_to_streams
+// Purpose: Dispatch log to streams.
+// Description: Performs the `log_dispatch_to_streams` operation. Decompiled signature: `void log_dispatch_to_streams(undefined8 param_1,char *param_2,undefined8 param_3,undefined8 param_4)`.
 /* log_dispatch_to_streams @ 0x180066110 */
 
 void log_dispatch_to_streams(undefined8 param_1,char *param_2,undefined8 param_3,undefined8 param_4)
@@ -13719,6 +14466,9 @@ LAB_18006622e:
 
 
 
+// Function: is_file_newer
+// Purpose: Predicate that checks whether file newer.
+// Description: Performs the `is_file_newer` operation. Decompiled signature: `undefined8 is_file_newer(undefined8 param_1,undefined8 param_2)`.
 /* is_file_newer @ 0x1800663b0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -13800,6 +14550,5 @@ undefined8 is_file_newer(undefined8 param_1,undefined8 param_2)
   }
   return 0;
 }
-
 
 

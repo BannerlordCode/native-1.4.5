@@ -1,7 +1,22 @@
-/* Module 11: address range 0x1800cfc20 .. 0x1800d9880 */
-/* 27 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
+/*
+ * Module: mod_0011
+ * Purpose: Flora XML serialization, meta-mesh resource loading, GPU mesh buffer
+ *          accounting, and render-pass setup helpers for shadows, lighting,
+ *          and tiled lighting buffers.
+ *
+ * Context: Part of TaleWorlds.Native.dll reverse-engineered via Ghidra 12.1.2.
+ *          Bridges vegetation/flora persistence with the low-level rendering
+ *          subsystem.
+ *
+ * Notes: Heavy interaction with D3D11 immediate/unordered-access buffers
+ *        via gpu_device_* helpers and per-frame constant buffer updates.
+ */
+
 #include "../TaleWorlds.Native.h"
 
+// Function: flora_save_kinds_xml
+// Purpose: Save/persist flora kinds xml.
+// Description: Performs the `flora_save_kinds_xml` operation. Decompiled signature: `void flora_save_kinds_xml(void)`.
 /* flora_save_kinds_xml @ 0x1800cfc20 */
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
@@ -530,6 +545,9 @@ LAB_1800d0459:
 
 
 
+// Function: flora_find_kind_warn
+// Purpose: Find/locate flora kind warn.
+// Description: Performs the `flora_find_kind_warn` operation. Decompiled signature: `int flora_find_kind_warn(undefined8 param_1,longlong param_2)`.
 /* flora_find_kind_warn @ 0x1800d0530 */
 
 int flora_find_kind_warn(undefined8 param_1,longlong param_2)
@@ -595,6 +613,9 @@ LAB_1800d05d3:
 
 
 
+// Function: basic_fstream_constructor
+// Purpose: Construct/initialize a new `basic_fstream` instance.
+// Description: Performs the `basic_fstream_constructor` operation. Decompiled signature: `basic_iostream<char,std::char_traits<char>_> *`.
 /* basic_fstream_constructor @ 0x1800d0630 */
 
 basic_iostream<char,std::char_traits<char>_> *
@@ -618,6 +639,9 @@ basic_fstream_constructor(basic_iostream<char,std::char_traits<char>_> *param_1)
 
 
 
+// Function: basic_fstream_scalar_destructor
+// Purpose: Destroy/release a `basic_fstream_scalar` instance.
+// Description: Performs the `basic_fstream_scalar_destructor` operation. Decompiled signature: `void * basic_fstream_scalar_destructor(longlong param_1,ulonglong param_2)`.
 /* basic_fstream_scalar_destructor @ 0x1800d06d0 */
 
 void * basic_fstream_scalar_destructor(longlong param_1,ulonglong param_2)
@@ -636,6 +660,9 @@ void * basic_fstream_scalar_destructor(longlong param_1,ulonglong param_2)
 
 
 
+// Function: basic_filebuf_open
+// Purpose: Implements `basic_filebuf_open` as named in the decompiled source.
+// Description: Performs the `basic_filebuf_open` operation. Decompiled signature: `basic_streambuf<char,std::char_traits<char>_> *`.
 /* basic_filebuf_open @ 0x1800d0710 */
 
 basic_streambuf<char,std::char_traits<char>_> *
@@ -678,6 +705,9 @@ basic_filebuf_open(basic_streambuf<char,std::char_traits<char>_> *param_1,char *
 
 
 
+// Function: basic_fstream_vector_deleting_destructor
+// Purpose: Destroy and deallocate a `basic_fstream_vector` instance.
+// Description: Performs the `basic_fstream_vector_deleting_destructor` operation. Decompiled signature: `void basic_fstream_vector_deleting_destructor(longlong param_1)`.
 /* basic_fstream_vector_deleting_destructor @ 0x1800d07e4 */
 
 void basic_fstream_vector_deleting_destructor(longlong param_1)
@@ -690,6 +720,9 @@ void basic_fstream_vector_deleting_destructor(longlong param_1)
 
 
 
+// Function: load_meta_mesh_resource
+// Purpose: Load meta mesh resource.
+// Description: Performs the `load_meta_mesh_resource` operation. Decompiled signature: `undefined8 *`.
 /* load_meta_mesh_resource @ 0x1800d07f0 */
 
 undefined8 *
@@ -711,6 +744,9 @@ load_meta_mesh_resource(undefined8 param_1,undefined8 *param_2,undefined8 param_
 
 
 
+// Function: zero_init_small_struct
+// Purpose: Initialize zero small struct.
+// Description: Performs the `zero_init_small_struct` operation. Decompiled signature: `void zero_init_small_struct(undefined1 *param_1)`.
 /* zero_init_small_struct @ 0x1800d0850 */
 
 void zero_init_small_struct(undefined1 *param_1)
@@ -728,6 +764,9 @@ void zero_init_small_struct(undefined1 *param_1)
 
 
 
+// Function: gpu_device_count_mesh_buffer_bytes
+// Purpose: Count gpu device mesh buffer bytes.
+// Description: Performs the `gpu_device_count_mesh_buffer_bytes` operation. Decompiled signature: `longlong gpu_device_count_mesh_buffer_bytes(longlong param_1)`.
 /* gpu_device_count_mesh_buffer_bytes @ 0x1800d0870 */
 
 longlong gpu_device_count_mesh_buffer_bytes(longlong param_1)
@@ -971,6 +1010,9 @@ longlong gpu_device_count_mesh_buffer_bytes(longlong param_1)
 
 
 
+// Function: gpu_device_count_mesh_buffer_bytes_fast
+// Purpose: Count gpu device mesh buffer bytes fast.
+// Description: Performs the `gpu_device_count_mesh_buffer_bytes_fast` operation. Decompiled signature: `longlong gpu_device_count_mesh_buffer_bytes_fast(longlong param_1)`.
 /* gpu_device_count_mesh_buffer_bytes_fast @ 0x1800d0cb0 */
 
 longlong gpu_device_count_mesh_buffer_bytes_fast(longlong param_1)
@@ -1108,6 +1150,9 @@ longlong gpu_device_count_mesh_buffer_bytes_fast(longlong param_1)
 
 
 
+// Function: gpu_device_free_unused_mesh_buffers
+// Purpose: Free gpu device unused mesh buffers.
+// Description: Performs the `gpu_device_free_unused_mesh_buffers` operation. Decompiled signature: `ulonglong gpu_device_free_unused_mesh_buffers(longlong param_1)`.
 /* gpu_device_free_unused_mesh_buffers @ 0x1800d0f30 */
 
 ulonglong gpu_device_free_unused_mesh_buffers(longlong param_1)
@@ -1325,6 +1370,9 @@ ulonglong gpu_device_free_unused_mesh_buffers(longlong param_1)
 
 
 
+// Function: gpu_device_lock_mesh_gpu_buffers
+// Purpose: Lock gpu device mesh gpu buffers.
+// Description: Performs the `gpu_device_lock_mesh_gpu_buffers` operation. Decompiled signature: `void gpu_device_lock_mesh_gpu_buffers(longlong param_1)`.
 /* gpu_device_lock_mesh_gpu_buffers @ 0x1800d1430 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -1779,6 +1827,9 @@ void gpu_device_lock_mesh_gpu_buffers(longlong param_1)
 
 
 
+// Function: render_static_mesh_motion_vectors
+// Purpose: Render helper: render static mesh motion vectors.
+// Description: Performs the `render_static_mesh_motion_vectors` operation. Decompiled signature: `void render_static_mesh_motion_vectors(undefined8 param_1,longlong param_2)`.
 /* render_static_mesh_motion_vectors @ 0x1800d2150 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -2007,6 +2058,9 @@ void render_static_mesh_motion_vectors(undefined8 param_1,longlong param_2)
 
 
 
+// Function: render_process_render_contexts
+// Purpose: Render helper: render process render contexts.
+// Description: Performs the `render_process_render_contexts` operation. Decompiled signature: `undefined8 render_process_render_contexts(undefined8 param_1,undefined8 param_2)`.
 /* render_process_render_contexts @ 0x1800d2750 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -2551,6 +2605,9 @@ LAB_1800d2e9e:
 
 
 
+// Function: render_setup_shadow_cascade_matrices
+// Purpose: Render helper: render setup shadow cascade matrices.
+// Description: Performs the `render_setup_shadow_cascade_matrices` operation. Decompiled signature: `void render_setup_shadow_cascade_matrices(undefined8 param_1,longlong param_2)`.
 /* render_setup_shadow_cascade_matrices @ 0x1800d3760 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -2664,6 +2721,9 @@ void render_setup_shadow_cascade_matrices(undefined8 param_1,longlong param_2)
 
 
 
+// Function: render_setup_spot_shadow_matrix
+// Purpose: Render helper: render setup spot shadow matrix.
+// Description: Performs the `render_setup_spot_shadow_matrix` operation. Decompiled signature: `void render_setup_spot_shadow_matrix(undefined8 param_1,longlong param_2)`.
 /* render_setup_spot_shadow_matrix @ 0x1800d39c0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -2746,6 +2806,9 @@ void render_setup_spot_shadow_matrix(undefined8 param_1,longlong param_2)
 
 
 
+// Function: render_set_environment_lighting_constants
+// Purpose: Set or update render environment lighting constants.
+// Description: Performs the `render_set_environment_lighting_constants` operation. Decompiled signature: `void render_set_environment_lighting_constants(undefined8 param_1,longlong param_2)`.
 /* render_set_environment_lighting_constants @ 0x1800d3b60 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -2889,6 +2952,9 @@ void render_set_environment_lighting_constants(undefined8 param_1,longlong param
 
 
 
+// Function: render_update_per_frame_constants
+// Purpose: Update render per frame constants.
+// Description: Performs the `render_update_per_frame_constants` operation. Decompiled signature: `void render_update_per_frame_constants(longlong param_1,longlong param_2)`.
 /* render_update_per_frame_constants @ 0x1800d4060 */
 
 void render_update_per_frame_constants(longlong param_1,longlong param_2)
@@ -3230,6 +3296,9 @@ void render_update_per_frame_constants(longlong param_1,longlong param_2)
 
 
 
+// Function: render_set_flat_n_flag
+// Purpose: Set or update render flat n flag.
+// Description: Performs the `render_set_flat_n_flag` operation. Decompiled signature: `void render_set_flat_n_flag(undefined8 param_1,longlong param_2)`.
 /* render_set_flat_n_flag @ 0x1800d48a0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -3877,6 +3946,9 @@ LAB_1800d5085:
 
 
 
+// Function: render_alloc_tiled_lighting_buffers
+// Purpose: Allocate render tiled lighting buffers.
+// Description: Performs the `render_alloc_tiled_lighting_buffers` operation. Decompiled signature: `void render_alloc_tiled_lighting_buffers(undefined8 param_1,longlong param_2)`.
 /* render_alloc_tiled_lighting_buffers @ 0x1800d5db0 */
 
 void render_alloc_tiled_lighting_buffers(undefined8 param_1,longlong param_2)
@@ -4106,6 +4178,9 @@ LAB_1800d6303:
 
 
 
+// Function: gpu_device_lock_particle_uavs
+// Purpose: Lock gpu device particle uavs.
+// Description: Performs the `gpu_device_lock_particle_uavs` operation. Decompiled signature: `void gpu_device_lock_particle_uavs(longlong param_1,longlong param_2)`.
 /* gpu_device_lock_particle_uavs @ 0x1800d63f0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -5077,6 +5152,9 @@ LAB_1800d7b61:
 
 
 
+// Function: render_bind_decal_envmap_tile_uavs
+// Purpose: Render helper: render bind decal envmap tile uavs.
+// Description: Performs the `render_bind_decal_envmap_tile_uavs` operation. Decompiled signature: `void render_bind_decal_envmap_tile_uavs(undefined8 param_1,longlong param_2)`.
 /* render_bind_decal_envmap_tile_uavs @ 0x1800d7e30 */
 
 void render_bind_decal_envmap_tile_uavs(undefined8 param_1,longlong param_2)
@@ -5154,6 +5232,9 @@ void render_bind_decal_envmap_tile_uavs(undefined8 param_1,longlong param_2)
 /* WARNING: Removing unreachable block (ram,0x0001800d911c) */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
+// Function: render_set_cloud_shadows_flag
+// Purpose: Set or update render cloud shadows flag.
+// Description: Performs the `render_set_cloud_shadows_flag` operation. Decompiled signature: `void render_set_cloud_shadows_flag(longlong param_1,longlong param_2)`.
 void render_set_cloud_shadows_flag(longlong param_1,longlong param_2)
 
 {
@@ -5772,6 +5853,9 @@ LAB_1800d91a8:
 
 
 
+// Function: render_bind_light_face_buffers
+// Purpose: Render helper: render bind light face buffers.
+// Description: Performs the `render_bind_light_face_buffers` operation. Decompiled signature: `void render_bind_light_face_buffers(undefined8 param_1,longlong param_2,byte param_3)`.
 /* render_bind_light_face_buffers @ 0x1800d9280 */
 
 void render_bind_light_face_buffers(undefined8 param_1,longlong param_2,byte param_3)
@@ -5825,6 +5909,9 @@ void render_bind_light_face_buffers(undefined8 param_1,longlong param_2,byte par
 
 
 
+// Function: render_landscape_pass
+// Purpose: Render helper: render landscape pass.
+// Description: Performs the `render_landscape_pass` operation. Decompiled signature: `void render_landscape_pass(undefined8 param_1,longlong param_2,undefined8 param_3,undefined8 param_4)`.
 /* render_landscape_pass @ 0x1800d9420 */
 
 void render_landscape_pass(undefined8 param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
@@ -5850,6 +5937,9 @@ void render_landscape_pass(undefined8 param_1,longlong param_2,undefined8 param_
 
 
 
+// Function: render_set_render_context_states
+// Purpose: Set or update render render context states.
+// Description: Performs the `render_set_render_context_states` operation. Decompiled signature: `void render_set_render_context_states(undefined8 param_1,longlong param_2,ulonglong param_3,undefined8 param_4)`.
 /* render_set_render_context_states @ 0x1800d94c0 */
 
 void render_set_render_context_states(undefined8 param_1,longlong param_2,ulonglong param_3,undefined8 param_4)
@@ -6016,6 +6106,9 @@ void render_set_render_context_states(undefined8 param_1,longlong param_2,ulongl
 
 
 
+// Function: render_execute_render_passes
+// Purpose: Render helper: render execute render passes.
+// Description: Performs the `render_execute_render_passes` operation. Decompiled signature: `void render_execute_render_passes(longlong param_1,longlong param_2)`.
 /* render_execute_render_passes @ 0x1800d9880 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -7011,6 +7104,3 @@ LAB_1800da227:
   }
   return;
 }
-
-
-

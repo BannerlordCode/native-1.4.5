@@ -1,7 +1,22 @@
-/* Module 9: address range 0x1800ae920 .. 0x1800b2010 */
-/* 15 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
+/*
+ * Module: mod_0009
+ * Purpose: DirectX GPU texture helpers — create render/depth/data textures,
+ *          copy texture descriptors, load shader sources, and manage D3D device
+ *          context and image conversion utilities.
+ *
+ * Context: Part of TaleWorlds.Native.dll reverse-engineered via Ghidra 12.1.2.
+ *          Contains low-level D3D11 render-target creation and shader
+ *          compilation setup used by the RGL rendering pipeline.
+ *
+ * Notes: Functions operate on raw GPU device pointers and COM-style objects;
+ *        many release internal resources through the dispatch device thread.
+ */
+
 #include "../TaleWorlds.Native.h"
 
+// Function: gpu_device_create_render_texture
+// Purpose: Create gpu device render texture.
+// Description: Performs the `gpu_device_create_render_texture` operation. Decompiled signature: `void gpu_device_create_render_texture(undefined ***param_1,uint *param_2,longlong param_3)`.
 /* gpu_device_create_render_texture @ 0x1800ae920 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -444,6 +459,9 @@ LAB_1800aec55:
 
 
 
+// Function: gpu_device_create_depth_texture
+// Purpose: Create gpu device depth texture.
+// Description: Performs the `gpu_device_create_depth_texture` operation. Decompiled signature: `void gpu_device_create_depth_texture(longlong param_1,undefined4 *param_2,longlong param_3)`.
 /* gpu_device_create_depth_texture @ 0x1800af1b0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -699,6 +717,9 @@ LAB_1800af340:
 
 
 
+// Function: gpu_device_create_data_texture
+// Purpose: Create gpu device data texture.
+// Description: Performs the `gpu_device_create_data_texture` operation. Decompiled signature: `ulonglong gpu_device_create_data_texture(longlong param_1,int *param_2,longlong param_3)`.
 /* gpu_device_create_data_texture @ 0x1800af670 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -1152,6 +1173,9 @@ ulonglong gpu_device_create_data_texture(longlong param_1,int *param_2,longlong 
 
 
 
+// Function: texture_desc_copy
+// Purpose: Copy texture desc.
+// Description: Performs the `texture_desc_copy` operation. Decompiled signature: `undefined4 * texture_desc_copy(undefined4 *param_1,undefined4 *param_2)`.
 /* texture_desc_copy @ 0x1800afee0 */
 
 undefined4 * texture_desc_copy(undefined4 *param_1,undefined4 *param_2)
@@ -1190,6 +1214,9 @@ undefined4 * texture_desc_copy(undefined4 *param_1,undefined4 *param_2)
 
 
 
+// Function: gpu_device_create_texture_from_image
+// Purpose: Create gpu device texture from image.
+// Description: Performs the `gpu_device_create_texture_from_image` operation. Decompiled signature: `ulonglong gpu_device_create_texture_from_image(longlong param_1,void **param_2,int param_3,int param_4,longlong param_5)`.
 /* gpu_device_create_texture_from_image @ 0x1800affa0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -1699,6 +1726,9 @@ LAB_1800b086e:
 
 
 
+// Function: gpu_device_get_immediate_context
+// Purpose: Retrieve gpu device immediate context.
+// Description: Performs the `gpu_device_get_immediate_context` operation. Decompiled signature: `void gpu_device_get_immediate_context(longlong param_1,undefined8 *param_2)`.
 /* gpu_device_get_immediate_context @ 0x1800b08d0 */
 
 void gpu_device_get_immediate_context(longlong param_1,undefined8 *param_2)
@@ -1717,6 +1747,9 @@ void gpu_device_get_immediate_context(longlong param_1,undefined8 *param_2)
 
 
 
+// Function: com_release
+// Purpose: Release com.
+// Description: Performs the `com_release` operation. Decompiled signature: `void com_release(undefined8 param_1,longlong *param_2)`.
 /* com_release @ 0x1800b0910 */
 
 void com_release(undefined8 param_1,longlong *param_2)
@@ -1732,6 +1765,9 @@ void com_release(undefined8 param_1,longlong *param_2)
 
 
 
+// Function: gpu_device_get_image_from_texture
+// Purpose: Retrieve gpu device image from texture.
+// Description: Performs the `gpu_device_get_image_from_texture` operation. Decompiled signature: `undefined8 gpu_device_get_image_from_texture(longlong param_1,longlong param_2,longlong *param_3)`.
 /* gpu_device_get_image_from_texture @ 0x1800b0940 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -1917,6 +1953,9 @@ undefined8 gpu_device_get_image_from_texture(longlong param_1,longlong param_2,l
 
 
 
+// Function: texture_read_desc_from_resource
+// Purpose: Texture helper: texture read desc from resource.
+// Description: Performs the `texture_read_desc_from_resource` operation. Decompiled signature: `void texture_read_desc_from_resource(undefined8 param_1,longlong param_2)`.
 /* texture_read_desc_from_resource @ 0x1800b0ca0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -1958,6 +1997,9 @@ void texture_read_desc_from_resource(undefined8 param_1,longlong param_2)
 
 
 
+// Function: dispatch_release_to_device_thread
+// Purpose: Release dispatch to device thread.
+// Description: Performs the `dispatch_release_to_device_thread` operation. Decompiled signature: `void dispatch_release_to_device_thread(undefined8 param_1,undefined8 param_2)`.
 /* dispatch_release_to_device_thread @ 0x1800b0d50 */
 
 void dispatch_release_to_device_thread(undefined8 param_1,undefined8 param_2)
@@ -1981,6 +2023,9 @@ void dispatch_release_to_device_thread(undefined8 param_1,undefined8 param_2)
 
 
 
+// Function: shader_load_source_file
+// Purpose: Load shader source file.
+// Description: Performs the `shader_load_source_file` operation. Decompiled signature: `void * shader_load_source_file(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4, undefined8 *param_5,undefined4 *param_6)`.
 /* shader_load_source_file @ 0x1800b0da0 */
 
 void * shader_load_source_file(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
@@ -2056,6 +2101,9 @@ void * shader_load_source_file(undefined8 param_1,undefined8 param_2,undefined8 
 
 
 
+// Function: free_shader_source_buffer
+// Purpose: Free shader source buffer.
+// Description: Performs the `free_shader_source_buffer` operation. Decompiled signature: `undefined8 free_shader_source_buffer(undefined8 param_1,longlong param_2)`.
 /* free_shader_source_buffer @ 0x1800b0f70 */
 
 undefined8 free_shader_source_buffer(undefined8 param_1,longlong param_2)
@@ -2083,6 +2131,9 @@ undefined8 free_shader_source_buffer(undefined8 param_1,longlong param_2)
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 undefined1 *
+// Function: shader_get_profile_name
+// Purpose: Retrieve shader profile name.
+// Description: Performs the `shader_get_profile_name` operation. Decompiled signature: `undefined1 *`.
 shader_get_profile_name(undefined4 param_1,longlong param_2,undefined8 param_3,undefined1 param_4,
              undefined8 param_5,undefined8 param_6,uint *param_7,undefined8 param_8,int param_9,
              longlong param_10,undefined8 param_11)
@@ -2729,6 +2780,9 @@ LAB_1800b1f6b:
 
 
 
+// Function: shader_macros_cleanup
+// Purpose: Shader helper: shader macros cleanup.
+// Description: Performs the `shader_macros_cleanup` operation. Decompiled signature: `void shader_macros_cleanup(void)`.
 /* shader_macros_cleanup @ 0x1800b1ff0 */
 
 void shader_macros_cleanup(void)
@@ -2741,6 +2795,9 @@ void shader_macros_cleanup(void)
 
 
 
+// Function: shader_compile_platform
+// Purpose: Shader helper: shader compile platform.
+// Description: Performs the `shader_compile_platform` operation. Decompiled signature: `void * shader_compile_platform(longlong param_1,longlong param_2,void *param_3,undefined1 param_4, undefined4 param_5,undefined8 param_6,int *param_7,undefined8 param_8, undefined4 param_9,undefined8 param_10,longlong param_11)`.
 /* shader_compile_platform @ 0x1800b2010 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -4583,6 +4640,3 @@ LAB_1800b4916:
   clear_shader_macro_vector(&local_810);
   return pvVar12;
 }
-
-
-
