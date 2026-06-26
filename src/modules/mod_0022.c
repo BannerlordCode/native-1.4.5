@@ -733,7 +733,7 @@ FUN_180189ee0(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefine
         if (lVar4 == 0) break;
       }
     }
-    FUN_180243630(*(undefined8 *)(*(longlong *)(DAT_180d8dce8 + 8) + 8));
+    concurrent_task_base_init_180243630(*(undefined8 *)(*(longlong *)(DAT_180d8dce8 + 8) + 8));
     lVar4 = DAT_180d91cf8 + 0x20;
     iVar2 = _Mtx_lock(lVar4);
     if (iVar2 != 0) {
@@ -746,7 +746,7 @@ FUN_180189ee0(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefine
     if (DAT_180d91dc8 != 0) {
       task_scheduler_drain_all_and_wait();
     }
-    FUN_180243630(*(undefined8 *)(*(longlong *)(DAT_180d8dce8 + 8) + 8));
+    concurrent_task_base_init_180243630(*(undefined8 *)(*(longlong *)(DAT_180d8dce8 + 8) + 8));
     lVar4 = DAT_180d91cf8 + 0x20;
     iVar2 = _Mtx_lock(lVar4);
     if (iVar2 != 0) {
@@ -1538,7 +1538,7 @@ FUN_18018af20(undefined8 param_1,undefined8 *param_2,undefined8 param_3,longlong
     local_80 = (char (*) [8])0x0;
     local_70 = local_70 & 0xffffffff00000000;
     local_88 = rglString_base::vftable;
-    FUN_180241140(uVar3,*param_4,*param_4 + 0x20,&local_48);
+    find_module_index_by_name(uVar3,*param_4,*param_4 + 0x20,&local_48);
     puVar2 = puStack_40;
     for (puVar7 = local_48; puVar7 != puVar2; puVar7 = puVar7 + 4) {
       (**(code **)*puVar7)(puVar7,0);
@@ -6787,7 +6787,7 @@ FUN_180192a20(undefined8 *param_1,undefined8 param_2,undefined8 param_3,undefine
     iVar4 = 0;
     if (*(longlong *)(lVar3 + 0x30) - *(longlong *)(lVar3 + 0x28) >> 3 != 0) {
       do {
-        FUN_18023fbe0(lVar2,*(undefined4 *)(lVar3 + 0x20),iVar4,param_4,uVar5,uVar6);
+        parse_prefab_version(lVar2,*(undefined4 *)(lVar3 + 0x20),iVar4,param_4,uVar5,uVar6);
         iVar4 = iVar4 + 1;
       } while ((ulonglong)(longlong)iVar4 <
                (ulonglong)(*(longlong *)(lVar3 + 0x30) - *(longlong *)(lVar3 + 0x28) >> 3));
@@ -8425,14 +8425,14 @@ void engine_message_pump(longlong param_1,undefined8 *param_2)
   local_68 = plVar5;
   strcpy_s(local_30,0x10,"Message Pump");
   local_78 = lVar1;
-  FUN_180242580(plVar5,&local_48,3,lVar2);
+  acquire_producer(plVar5,&local_48,3,lVar2);
   *plVar5 = (longlong)rglPersistent_background_thread::vftable;
   *plVar5 = (longlong)rglMessage_pump_thread::vftable;
   *(undefined1 *)(plVar5 + 0x41) = 0;
   *(longlong **)(param_1 + 0x140) = plVar5;
   local_48 = rglString_base::vftable;
   *(longlong *)(*(longlong *)(param_1 + 0x140) + 0x210) = param_1;
-  FUN_180242c50(*(undefined8 *)(param_1 + 0x140));
+  concurrent_task_set_state_180242c50(*(undefined8 *)(param_1 + 0x140));
   local_68 = *(longlong **)(param_1 + 0x140);
   vector_push_back(DAT_180d8dce8 + 0x68,&local_68);
   plVar5 = (longlong *)crash_write_dump(DAT_180d9d9a8,0xd0,8,3);
@@ -8448,7 +8448,7 @@ void engine_message_pump(longlong param_1,undefined8 *param_2)
   local_68 = plVar5;
   (**(code **)(*plVar5 + 0x28))(plVar5);
   (*pcVar4)(puVar3,&local_68);
-  FUN_180243630(*(undefined8 *)(param_1 + 0x140));
+  concurrent_task_base_init_180243630(*(undefined8 *)(param_1 + 0x140));
   *(undefined1 *)(DAT_180d91d58 + 0x2028) = 1;
   (**(code **)(*plVar5 + 0x38))(plVar5);
   return;
@@ -8545,7 +8545,7 @@ undefined8 post_window_command(longlong param_1,longlong param_2)
   local_res8 = plVar3;
   (**(code **)(*plVar3 + 0x28))(plVar3);
   (*pcVar2)(puVar1,&local_res8);
-  FUN_180243630(*(undefined8 *)(param_1 + 0x140));
+  concurrent_task_base_init_180243630(*(undefined8 *)(param_1 + 0x140));
   (**(code **)(*plVar3 + 0x38))(plVar3);
   return 1;
 }
@@ -8590,7 +8590,7 @@ undefined8 get_window_title(longlong param_1,undefined8 param_2)
   local_res8[0] = plVar3;
   (**(code **)(*plVar3 + 0x28))(plVar3);
   (*pcVar2)(puVar1,local_res8);
-  FUN_180243630(*(undefined8 *)(param_1 + 0x140));
+  concurrent_task_base_init_180243630(*(undefined8 *)(param_1 + 0x140));
   FUN_180722f70(param_2,param_1 + 0x148);
   (**(code **)(*plVar3 + 0x38))(plVar3);
   return 1;
@@ -8633,7 +8633,7 @@ void show_window(longlong param_1)
   local_res8 = plVar3;
   (**(code **)(*plVar3 + 0x28))(plVar3);
   (*pcVar2)(puVar1,&local_res8);
-  FUN_180243630(*(undefined8 *)(param_1 + 0x140));
+  concurrent_task_base_init_180243630(*(undefined8 *)(param_1 + 0x140));
   (**(code **)(*plVar3 + 0x38))(plVar3);
   return;
 }
@@ -8675,7 +8675,7 @@ void hide_window(longlong param_1)
   local_res8 = plVar3;
   (**(code **)(*plVar3 + 0x28))(plVar3);
   (*pcVar2)(puVar1,&local_res8);
-  FUN_180243630(*(undefined8 *)(param_1 + 0x140));
+  concurrent_task_base_init_180243630(*(undefined8 *)(param_1 + 0x140));
   (**(code **)(*plVar3 + 0x38))(plVar3);
   return;
 }
@@ -8717,7 +8717,7 @@ void focus_window_180195c20(longlong param_1)
   local_res8 = plVar3;
   (**(code **)(*plVar3 + 0x28))(plVar3);
   (*pcVar2)(puVar1,&local_res8);
-  FUN_180243630(*(undefined8 *)(param_1 + 0x140));
+  concurrent_task_base_init_180243630(*(undefined8 *)(param_1 + 0x140));
   (**(code **)(*plVar3 + 0x38))(plVar3);
   return;
 }
@@ -8924,7 +8924,7 @@ void set_window_position(longlong param_1,undefined4 param_2,undefined4 *param_3
   local_res8 = plVar6;
   (**(code **)(*plVar6 + 0x28))(plVar6);
   (*pcVar2)(puVar1,&local_res8);
-  FUN_180243630(*(undefined8 *)(param_1 + 0x140));
+  concurrent_task_base_init_180243630(*(undefined8 *)(param_1 + 0x140));
   (**(code **)(*plVar6 + 0x38))(plVar6);
   return;
 }
@@ -9231,7 +9231,7 @@ void load_cursor_from_file(longlong param_1,undefined4 param_2,longlong param_3)
   local_res8 = plVar3;
   (**(code **)(*plVar3 + 0x28))(plVar3);
   (*pcVar2)(puVar1,&local_res8);
-  FUN_180243630(*(undefined8 *)(param_1 + 0x140));
+  concurrent_task_base_init_180243630(*(undefined8 *)(param_1 + 0x140));
   (**(code **)(*plVar3 + 0x38))(plVar3);
   return;
 }
@@ -9271,7 +9271,7 @@ void change_window_mode(longlong param_1,undefined4 param_2,undefined4 param_3,u
   local_res8 = plVar3;
   (**(code **)(*plVar3 + 0x28))(plVar3);
   (*pcVar2)(puVar1,&local_res8);
-  FUN_180243630(*(undefined8 *)(param_1 + 0x140));
+  concurrent_task_base_init_180243630(*(undefined8 *)(param_1 + 0x140));
   (**(code **)(*plVar3 + 0x38))(plVar3);
   return;
 }
@@ -10765,7 +10765,7 @@ LAB_180198b6e:
 void * FUN_180198b90(void *param_1,ulonglong param_2)
 
 {
-  FUN_180242b60();
+  terminate_180242b60();
   if ((param_2 & 1) != 0) {
     free(param_1);
   }

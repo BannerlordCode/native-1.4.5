@@ -1,7 +1,22 @@
-/* Module 31: address range 0x1802610d0 .. 0x1802813e0 */
-/* 250 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
+﻿/*
+ * Module: mod_0031
+ * Purpose: Runtime RGL material, mesh, texture, skeleton, shader, AABB-tree,
+ *          and tableau/tableau-view subsystems of TaleWorlds.Native.dll.
+ *
+ * Context: Auto-split module covering addresses 0x1802610d0 through
+ *          0x1802813e0. It contains rgl class constructors/destructors,
+ *          asset loaders, GPU helpers, quaternion/vec3 shims, and PhysX
+ *          AABB-tree routines.
+ *
+ * Notes: Many functions are Ghidra-injected MSVC runtime thunks or
+ *        TypeDescriptor lambda bridges; these receive address-suffixed or
+ *        rtti_lambda names when semantics cannot be inferred.
+ */
 #include "../TaleWorlds.Native.h"
 
+// Function: render_texture_format_to_dxgi
+// Purpose: render texture format to dxgi.
+// Description: Already named function present in this module.
 /* render_texture_format_to_dxgi @ 0x1802610d0 */
 
 int render_texture_format_to_dxgi(longlong param_1)
@@ -373,9 +388,12 @@ int render_texture_format_to_dxgi(longlong param_1)
 
 
 
-/* FUN_180261cb0 @ 0x180261cb0 */
+// Function: texture_format_to_dxgi_byte_count
+// Purpose: switch over the same DXGI values the companion `render_texture_format_to_dxgi` returns; the case bodies return the byte size.
+// Description: switch over the same DXGI values the companion `render_texture_format_to_dxgi` returns; the case bodies return the byte size.
+/* texture_format_to_dxgi_byte_count @ 0x180261cb0 */
 
-undefined8 FUN_180261cb0(undefined4 param_1)
+undefined8 texture_format_to_dxgi_byte_count(undefined4 param_1)
 
 {
   switch(param_1) {
@@ -443,9 +461,12 @@ undefined8 FUN_180261cb0(undefined4 param_1)
 
 
 
-/* FUN_180261d70 @ 0x180261d70 */
+// Function: texture_format_to_engine_byte_size
+// Purpose: switch returning engine-side byte size (`8`/`0x34`/`0x21`/鈥? for a subset of formats.
+// Description: switch returning engine-side byte size (`8`/`0x34`/`0x21`/鈥? for a subset of formats.
+/* texture_format_to_engine_byte_size @ 0x180261d70 */
 
-undefined8 FUN_180261d70(undefined4 param_1)
+undefined8 texture_format_to_engine_byte_size(undefined4 param_1)
 
 {
   switch(param_1) {
@@ -479,12 +500,15 @@ undefined8 FUN_180261d70(undefined4 param_1)
 
 
 
-/* FUN_180261e00 @ 0x180261e00 */
+// Function: rgl_texture_save_image_with_name
+// Purpose: builds rglConstString, calls `texture_pool_remove_by_name` and `resource_compiler_save_image`.
+// Description: builds rglConstString, calls `texture_pool_remove_by_name` and `resource_compiler_save_image`.
+/* rgl_texture_save_image_with_name @ 0x180261e00 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
 undefined1
-FUN_180261e00(undefined8 param_1,undefined8 param_2,undefined4 param_3,undefined8 param_4)
+rgl_texture_save_image_with_name(undefined8 param_1,undefined8 param_2,undefined4 param_3,undefined8 param_4)
 
 {
   longlong *plVar1;
@@ -552,9 +576,12 @@ FUN_180261e00(undefined8 param_1,undefined8 param_2,undefined4 param_3,undefined
 
 
 
-/* FUN_180261f40 @ 0x180261f40 */
+// Function: shader_macro_vector_grow
+// Purpose: loops over `rglConstString<64>` and `rglVarString` slots, then `shader_macro_destructor` over the old range, all on a 0x78-stride array.
+// Description: loops over `rglConstString<64>` and `rglVarString` slots, then `shader_macro_destructor` over the old range, all on a 0x78-stride array.
+/* shader_macro_vector_grow @ 0x180261f40 */
 
-void FUN_180261f40(longlong *param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
+void shader_macro_vector_grow(longlong *param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
 
 {
   char *pcVar1;
@@ -645,6 +672,9 @@ LAB_180261fdd:
 
 
 
+// Function: com_error_to_string
+// Purpose: com error to string.
+// Description: Already named function present in this module.
 /* com_error_to_string @ 0x180262160 */
 
 longlong com_error_to_string(longlong param_1)
@@ -706,9 +736,12 @@ longlong com_error_to_string(longlong param_1)
 
 
 
-/* FUN_180262280 @ 0x180262280 */
+// Function: com_error_dtor
+// Purpose: destroys `_com_error::vftable` instance, releases the `IErrorInfo` and the local `HLOCAL` message.
+// Description: destroys `_com_error::vftable` instance, releases the `IErrorInfo` and the local `HLOCAL` message.
+/* com_error_dtor @ 0x180262280 */
 
-void FUN_180262280(undefined8 *param_1)
+void com_error_dtor(undefined8 *param_1)
 
 {
   *param_1 = _com_error::vftable;
@@ -724,9 +757,12 @@ void FUN_180262280(undefined8 *param_1)
 
 
 
-/* FUN_1802622d0 @ 0x1802622d0 */
+// Function: com_error_delete
+// Purpose: same as above plus `free` when the delete-flag is set.
+// Description: same as above plus `free` when the delete-flag is set.
+/* com_error_delete @ 0x1802622d0 */
 
-undefined8 * FUN_1802622d0(undefined8 *param_1,ulonglong param_2)
+undefined8 * com_error_delete(undefined8 *param_1,ulonglong param_2)
 
 {
   *param_1 = _com_error::vftable;
@@ -745,9 +781,12 @@ undefined8 * FUN_1802622d0(undefined8 *param_1,ulonglong param_2)
 
 
 
-/* FUN_180262340 @ 0x180262340 */
+// Function: bone_joint_init
+// Purpose: writes `(index=鈭?, state=0)` into a 0xc-stride bone entry.
+// Description: writes `(index=鈭?, state=0)` into a 0xc-stride bone entry.
+/* bone_joint_init @ 0x180262340 */
 
-longlong FUN_180262340(longlong param_1)
+longlong bone_joint_init(longlong param_1)
 
 {
   *(undefined4 *)(param_1 + 4) = 0xffffffff;
@@ -758,9 +797,12 @@ longlong FUN_180262340(longlong param_1)
 
 
 
-/* FUN_180262350 @ 0x180262350 */
+// Function: bone_joints_init
+// Purpose: calls `bone_joint_init` 16 times then bulk-initialises the parent/sibling arrays to `鈭?` and the per-link type to `0xe`.
+// Description: calls `bone_joint_init` 16 times then bulk-initialises the parent/sibling arrays to `鈭?` and the per-link type to `0xe`.
+/* bone_joints_init @ 0x180262350 */
 
-undefined8 * FUN_180262350(undefined8 *param_1)
+undefined8 * bone_joints_init(undefined8 *param_1)
 
 {
   longlong lVar1;
@@ -769,7 +811,7 @@ undefined8 * FUN_180262350(undefined8 *param_1)
   puVar2 = param_1 + 0x17;
   lVar1 = 0x10;
   do {
-    FUN_180262340(puVar2);
+    bone_joint_init(puVar2);
     puVar2 = (undefined8 *)((longlong)puVar2 + 0xc);
     lVar1 = lVar1 + -1;
   } while (lVar1 != 0);
@@ -818,12 +860,15 @@ undefined8 * FUN_180262350(undefined8 *param_1)
 
 
 
-/* FUN_1802624f0 @ 0x1802624f0 */
+// Function: com_string_to_rglvarstring
+// Purpose: checks HRESULT, on success calls `wcstombs` then `FUN_180722b50` to fill an `rglVarString` from the multibyte result.
+// Description: checks HRESULT, on success calls `wcstombs` then `FUN_180722b50` to fill an `rglVarString` from the multibyte result.
+/* com_string_to_rglvarstring @ 0x1802624f0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined8 * FUN_1802624f0(undefined8 param_1,undefined8 *param_2)
+undefined8 * com_string_to_rglvarstring(undefined8 param_1,undefined8 *param_2)
 
 {
   uint uVar1;
@@ -892,9 +937,12 @@ undefined8 * FUN_1802624f0(undefined8 param_1,undefined8 *param_2)
 
 
 
-/* FUN_180262670 @ 0x180262670 */
+// Function: refcounted_release_array
+// Purpose: calls `FUN_180735910` to release the vtable, then `__RTCastToVoid` + virtual `delete` on each entry, then zeroes the head.
+// Description: calls `FUN_180735910` to release the vtable, then `__RTCastToVoid` + virtual `delete` on each entry, then zeroes the head.
+/* refcounted_release_array @ 0x180262670 */
 
-void FUN_180262670(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void refcounted_release_array(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 *puVar1;
@@ -918,11 +966,14 @@ void FUN_180262670(longlong *param_1,undefined8 param_2,undefined8 param_3,undef
 
 
 
-/* FUN_1802626f0 @ 0x1802626f0 */
+// Function: guid_to_rglconststring128
+// Purpose: allocates a `rglConstString<128>`, calls `guid_to_string_braced`, then `strcpy_s` into the inline buffer.
+// Description: allocates a `rglConstString<128>`, calls `guid_to_string_braced`, then `strcpy_s` into the inline buffer.
+/* guid_to_rglconststring128 @ 0x1802626f0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-longlong FUN_1802626f0(longlong *param_1)
+longlong guid_to_rglconststring128(longlong *param_1)
 
 {
   longlong lVar1;
@@ -963,9 +1014,12 @@ longlong FUN_1802626f0(longlong *param_1)
 
 
 
-/* FUN_1802627e0 @ 0x1802627e0 */
+// Function: rgl_conststring128_set_with_lock
+// Purpose: rclogonststring insert guarded by a global critical section at `DAT_180d9da00 + 0x6c0/0x6c8`.
+// Description: rclogonststring insert guarded by a global critical section at `DAT_180d9da00 + 0x6c0/0x6c8`.
+/* rgl_conststring128_set_with_lock @ 0x1802627e0 */
 
-void FUN_1802627e0(longlong *param_1,longlong param_2)
+void rgl_conststring128_set_with_lock(longlong *param_1,longlong param_2)
 
 {
   longlong lVar1;
@@ -1054,9 +1108,12 @@ void FUN_1802627e0(longlong *param_1,longlong param_2)
 
 
 
-/* FUN_180262970 @ 0x180262970 */
+// Function: rglAsset_metadata_dtor
+// Purpose: sets `rglAsset_metadata::vftable` and `free` on delete-flag set.
+// Description: sets `rglAsset_metadata::vftable` and `free` on delete-flag set.
+/* rglAsset_metadata_dtor @ 0x180262970 */
 
-undefined8 * FUN_180262970(undefined8 *param_1,ulonglong param_2)
+undefined8 * rglAsset_metadata_dtor(undefined8 *param_1,ulonglong param_2)
 
 {
   *param_1 = rglAsset_metadata::vftable;
@@ -1069,9 +1126,12 @@ undefined8 * FUN_180262970(undefined8 *param_1,ulonglong param_2)
 
 
 
-/* FUN_1802629b0 @ 0x1802629b0 */
+// Function: mesh_section_write_data
+// Purpose: walks the `DAT_180d02110` enum table and writes the matching tag into a serialised mesh-material section, then 8 uints and per-tag floats.
+// Description: walks the `DAT_180d02110` enum table and writes the matching tag into a serialised mesh-material section, then 8 uints and per-tag floats.
+/* mesh_section_write_data @ 0x1802629b0 */
 
-void FUN_1802629b0(char *param_1,longlong *param_2)
+void mesh_section_write_data(char *param_1,longlong *param_2)
 
 {
   char cVar1;
@@ -1114,12 +1174,12 @@ void FUN_1802629b0(char *param_1,longlong *param_2)
     uVar5 = *(undefined4 *)(param_1 + 0x34);
   }
   else if (cVar1 == '\x01') {
-    FUN_180265b90();
-    FUN_180265b90();
-    FUN_180265b90();
-    FUN_180265b90();
-    FUN_180265b90();
-    FUN_180265b90();
+    material_look_table_write_subtag();
+    material_look_table_write_subtag();
+    material_look_table_write_subtag();
+    material_look_table_write_subtag();
+    material_look_table_write_subtag();
+    material_look_table_write_subtag();
     puVar4 = (undefined4 *)param_2[1];
     uVar5 = *(undefined4 *)(param_1 + 0x34);
     if ((ulonglong)((*param_2 - (longlong)puVar4) + param_2[2]) < 5) {
@@ -1205,11 +1265,14 @@ void FUN_1802629b0(char *param_1,longlong *param_2)
 
 
 
-/* FUN_180262d30 @ 0x180262d30 */
+// Function: mesh_section_parse_header
+// Purpose: reads the tag id, looks it up in `DAT_180d02110`, then decodes 8 uints plus the per-tag float payload into the destination struct.
+// Description: reads the tag id, looks it up in `DAT_180d02110`, then decodes 8 uints plus the per-tag float payload into the destination struct.
+/* mesh_section_parse_header @ 0x180262d30 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-char * FUN_180262d30(char *param_1,longlong param_2)
+char * mesh_section_parse_header(char *param_1,longlong param_2)
 
 {
   byte *pbVar1;
@@ -1324,12 +1387,12 @@ LAB_180262e54:
         *(undefined4 *)(param_1 + 0x34) = **(undefined4 **)(param_2 + 8);
       }
       else if (cVar2 == '\x01') {
-        FUN_180265a40();
-        FUN_180265a40();
-        FUN_180265a40();
-        FUN_180265a40();
-        FUN_180265a40();
-        FUN_180265a40();
+        material_look_table_read_subtag();
+        material_look_table_read_subtag();
+        material_look_table_read_subtag();
+        material_look_table_read_subtag();
+        material_look_table_read_subtag();
+        material_look_table_read_subtag();
         *(undefined4 *)(param_1 + 0x34) = **(undefined4 **)(param_2 + 8);
         *(longlong *)(param_2 + 8) = *(longlong *)(param_2 + 8) + 4;
         *(undefined4 *)(param_1 + 0x3c) = **(undefined4 **)(param_2 + 8);
@@ -1363,9 +1426,12 @@ LAB_180262e54:
 
 
 
-/* FUN_180263050 @ 0x180263050 */
+// Function: mesh_section_write_vertex_data
+// Purpose: writes the (0, vertex_pos.byte, 16 bytes of UV) prefix through `rgl_buffer_allocate` resizes.
+// Description: writes the (0, vertex_pos.byte, 16 bytes of UV) prefix through `rgl_buffer_allocate` resizes.
+/* mesh_section_write_vertex_data @ 0x180263050 */
 
-void FUN_180263050(longlong param_1,longlong *param_2)
+void mesh_section_write_vertex_data(longlong param_1,longlong *param_2)
 
 {
   undefined1 uVar1;
@@ -1404,9 +1470,12 @@ void FUN_180263050(longlong param_1,longlong *param_2)
 
 
 
-/* FUN_180263120 @ 0x180263120 */
+// Function: mesh_section_read_vertex_data
+// Purpose: mirrors the writer: reads the same prefix from a serialised buffer.
+// Description: mirrors the writer: reads the same prefix from a serialised buffer.
+/* mesh_section_read_vertex_data @ 0x180263120 */
 
-void FUN_180263120(longlong param_1,longlong param_2)
+void mesh_section_read_vertex_data(longlong param_1,longlong param_2)
 
 {
   undefined8 uVar1;
@@ -1424,9 +1493,12 @@ void FUN_180263120(longlong param_1,longlong param_2)
 
 
 
-/* FUN_180263150 @ 0x180263150 */
+// Function: rglAsset_metadata_skeleton_ctor
+// Purpose: `crash_write_dump`-then-init, sets `rglAsset_metadata_skeleton::vftable`, copies guid from optional src.
+// Description: `crash_write_dump`-then-init, sets `rglAsset_metadata_skeleton::vftable`, copies guid from optional src.
+/* rglAsset_metadata_skeleton_ctor @ 0x180263150 */
 
-undefined8 * FUN_180263150(undefined8 param_1,longlong param_2)
+undefined8 * rglAsset_metadata_skeleton_ctor(undefined8 param_1,longlong param_2)
 
 {
   undefined8 uVar1;
@@ -1451,12 +1523,15 @@ undefined8 * FUN_180263150(undefined8 param_1,longlong param_2)
 
 
 
-/* FUN_1802631d0 @ 0x1802631d0 */
+// Function: skeleton_lookup_bone_by_index
+// Purpose: calls `skeleton_find_bone_index` then runs the standard `material_look_table_destruct_0x60`/`rgl_string_pair_destruct_0x150`/`material_look_table_destruct_0xe0` destruct trio on the local RGL st...
+// Description: calls `skeleton_find_bone_index` then runs the standard `material_look_table_destruct_0x60`/`rgl_string_pair_destruct_0x150`/`material_look_table_destruct_0xe0` destruct trio on the local RGL strings.
+/* skeleton_lookup_bone_by_index @ 0x1802631d0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1802631d0(longlong param_1)
+void skeleton_lookup_bone_by_index(longlong param_1)
 
 {
   undefined1 auStack_1b8 [32];
@@ -1531,7 +1606,7 @@ void FUN_1802631d0(longlong param_1)
     uStack_84 = DAT_180a6f210._4_4_;
     uStack_80 = (undefined4)DAT_180a6f218;
     uStack_7c = DAT_180a6f218._4_4_;
-    local_170 = FUN_180266870;
+    local_170 = rtti_lambda_skeleton_bone_f7459434;
     local_168 = &LAB_180266860;
     local_180[0] = &local_158;
     local_198 = local_180;
@@ -1540,7 +1615,7 @@ void FUN_1802631d0(longlong param_1)
     if (local_170 != (code *)0x0) {
       (*local_170)(local_180,0,0);
     }
-    local_170 = FUN_180266820;
+    local_170 = rtti_lambda_skeleton_bone_7a80bff3;
     local_168 = &LAB_180266810;
     local_180[0] = (undefined ***)local_108;
     local_198 = local_180;
@@ -1551,12 +1626,12 @@ void FUN_1802631d0(longlong param_1)
     }
     skeleton_find_bone_index(*(undefined8 *)(param_1 + 0xb0),&local_158,local_108);
     local_188 = (undefined ***)&local_58;
-    FUN_180265cb0(&local_58);
+    material_look_table_destruct_0x60(&local_58);
     local_188 = (undefined ***)&local_78;
-    FUN_180265e20(&local_78);
+    rgl_string_pair_destruct_0x150(&local_78);
     local_e0 = rglString_base::vftable;
     local_188 = (undefined ***)&local_138;
-    FUN_180265d10(&local_138);
+    material_look_table_destruct_0xe0(&local_138);
     local_188 = &local_158;
     local_158 = rglVarString::vftable;
     if (local_150 != 0) {
@@ -1569,12 +1644,15 @@ void FUN_1802631d0(longlong param_1)
 
 
 
-/* FUN_180263490 @ 0x180263490 */
+// Function: rgl_string_dtor_with_capacity
+// Purpose: `material_look_table_destruct_0xe0` then sets `rglVarString` vtable and frees the heap storage.
+// Description: `material_look_table_destruct_0xe0` then sets `rglVarString` vtable and frees the heap storage.
+/* rgl_string_dtor_with_capacity @ 0x180263490 */
 
-void FUN_180263490(undefined8 *param_1)
+void rgl_string_dtor_with_capacity(undefined8 *param_1)
 
 {
-  FUN_180265d10();
+  material_look_table_destruct_0xe0();
   *param_1 = rglVarString::vftable;
   if (param_1[1] != 0) {
     FUN_18074b280();
@@ -1588,13 +1666,16 @@ void FUN_180263490(undefined8 *param_1)
 
 
 
-/* FUN_1802634f0 @ 0x1802634f0 */
+// Function: skeleton_bone_init
+// Purpose: destruct trio ending in `rglString_base::vftable` write 鈥?the bone-struct ctor tail.
+// Description: destruct trio ending in `rglString_base::vftable` write 鈥?the bone-struct ctor tail.
+/* skeleton_bone_init @ 0x1802634f0 */
 
-void FUN_1802634f0(longlong param_1)
+void skeleton_bone_init(longlong param_1)
 
 {
-  FUN_180265cb0();
-  FUN_180265e20();
+  material_look_table_destruct_0x60();
+  rgl_string_pair_destruct_0x150();
   *(undefined ***)(param_1 + 0x28) = rglString_base::vftable;
   return;
 }
@@ -1602,45 +1683,57 @@ void FUN_1802634f0(longlong param_1)
 
 
 
-/* FUN_180263550 @ 0x180263550 */
+// Function: skeleton_bone_clear_d10
+// Purpose: thunk that calls only `material_look_table_destruct_0xe0`; name tracks the 0xd10 offset it manages.
+// Description: thunk that calls only `material_look_table_destruct_0xe0`; name tracks the 0xd10 offset it manages.
+/* skeleton_bone_clear_d10 @ 0x180263550 */
 
-void FUN_180263550(void)
+void skeleton_bone_clear_d10(void)
 
 {
-  FUN_180265d10();
+  material_look_table_destruct_0xe0();
   return;
 }
 
 
 
 
-/* FUN_180263570 @ 0x180263570 */
+// Function: skeleton_bone_clear_e20
+// Purpose: thunk that calls only `rgl_string_pair_destruct_0x150`; 0xe20 offset.
+// Description: thunk that calls only `rgl_string_pair_destruct_0x150`; 0xe20 offset.
+/* skeleton_bone_clear_e20 @ 0x180263570 */
 
-void FUN_180263570(void)
+void skeleton_bone_clear_e20(void)
 
 {
-  FUN_180265e20();
+  rgl_string_pair_destruct_0x150();
   return;
 }
 
 
 
 
-/* FUN_180263590 @ 0x180263590 */
+// Function: skeleton_bone_clear_cb0
+// Purpose: thunk that calls only `material_look_table_destruct_0x60`; 0xcb0 offset.
+// Description: thunk that calls only `material_look_table_destruct_0x60`; 0xcb0 offset.
+/* skeleton_bone_clear_cb0 @ 0x180263590 */
 
-void FUN_180263590(void)
+void skeleton_bone_clear_cb0(void)
 
 {
-  FUN_180265cb0();
+  material_look_table_destruct_0x60();
   return;
 }
 
 
 
 
-/* FUN_1802635b0 @ 0x1802635b0 */
+// Function: skeleton_bind_to_scene
+// Purpose: lazy-allocates a `rglAsset_metadata_skeleton`, calls `FUN_18048dd30` to fetch a vtable, then stores it in `param_1->0xb0` and registers w...
+// Description: lazy-allocates a `rglAsset_metadata_skeleton`, calls `FUN_18048dd30` to fetch a vtable, then stores it in `param_1->0xb0` and registers with `FUN_1802f1180`.
+/* skeleton_bind_to_scene @ 0x1802635b0 */
 
-void FUN_1802635b0(longlong param_1)
+void skeleton_bind_to_scene(longlong param_1)
 
 {
   longlong *plVar1;
@@ -1681,6 +1774,9 @@ void FUN_1802635b0(longlong param_1)
 
 
 
+// Function: skeleton_find_bone_index
+// Purpose: skeleton find bone index.
+// Description: Already named function present in this module.
 /* skeleton_find_bone_index @ 0x1802636b0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -2128,7 +2224,7 @@ LAB_180264009:
     } while ((int)uVar36 < (int)local_160);
   }
   if ((undefined8 *)(param_1 + 0x158) != (undefined8 *)(param_3 + 0x2c)) {
-    FUN_180266680((undefined8 *)(param_1 + 0x158),*(undefined8 *)(param_3 + 0x2c),
+    material_look_table_resize_0x60((undefined8 *)(param_1 + 0x158),*(undefined8 *)(param_3 + 0x2c),
                   *(undefined8 *)(param_3 + 0x2e));
   }
   uVar35 = uVar34;
@@ -2209,9 +2305,12 @@ LAB_180264009:
 
 
 
-/* FUN_180264510 @ 0x180264510 */
+// Function: bone_anim_data_init
+// Purpose: calls `bone_anim_data_set`, `bone_anim_data_extend`, then `material_look_table_destruct_0xe0`.
+// Description: calls `bone_anim_data_set`, `bone_anim_data_extend`, then `material_look_table_destruct_0xe0`.
+/* bone_anim_data_init @ 0x180264510 */
 
-void FUN_180264510(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void bone_anim_data_init(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined **local_48;
@@ -2231,9 +2330,9 @@ void FUN_180264510(undefined8 param_1,undefined8 param_2,undefined8 param_3,unde
   uStack_20 = 0;
   local_18 = 0;
   local_10 = 3;
-  FUN_1802647c0(&local_48,param_1,param_3,param_4,0xfffffffffffffffe,&local_28);
-  FUN_1802645f0(&local_48,param_3);
-  FUN_180265d10(&local_28);
+  bone_anim_data_set(&local_48,param_1,param_3,param_4,0xfffffffffffffffe,&local_28);
+  bone_anim_data_extend(&local_48,param_3);
+  material_look_table_destruct_0xe0(&local_28);
   local_48 = rglVarString::vftable;
   if (local_40 != 0) {
     FUN_18074b280();
@@ -2244,9 +2343,12 @@ void FUN_180264510(undefined8 param_1,undefined8 param_2,undefined8 param_3,unde
 
 
 
-/* FUN_1802645f0 @ 0x1802645f0 */
+// Function: bone_anim_data_extend
+// Purpose: calls `FUN_180735fa0`/`FUN_1807360b0` and grows the storage via `rgl_buffer_allocate`.
+// Description: calls `FUN_180735fa0`/`FUN_1807360b0` and grows the storage via `rgl_buffer_allocate`.
+/* bone_anim_data_extend @ 0x1802645f0 */
 
-void FUN_1802645f0(longlong param_1,longlong *param_2)
+void bone_anim_data_extend(longlong param_1,longlong *param_2)
 
 {
   undefined4 uVar1;
@@ -2307,9 +2409,12 @@ void FUN_1802645f0(longlong param_1,longlong *param_2)
 
 
 
-/* FUN_1802647c0 @ 0x1802647c0 */
+// Function: bone_anim_data_set
+// Purpose: `material_look_table_extend_0x78` with the size argument.
+// Description: `material_look_table_extend_0x78` with the size argument.
+/* bone_anim_data_set @ 0x1802647c0 */
 
-void FUN_1802647c0(longlong *param_1,longlong param_2)
+void bone_anim_data_set(longlong *param_1,longlong param_2)
 
 {
   uint uVar1;
@@ -2330,7 +2435,7 @@ void FUN_1802647c0(longlong *param_1,longlong param_2)
   }
   lVar4 = (longlong)(int)*puVar6;
   *(uint **)(param_2 + 8) = puVar6 + 1;
-  FUN_180265d80(param_1 + 4,lVar4);
+  material_look_table_extend_0x78(param_1 + 4,lVar4);
   if (0 < lVar4) {
     puVar6 = *(uint **)(param_2 + 8);
     lVar7 = 0;
@@ -2377,12 +2482,15 @@ void FUN_1802647c0(longlong *param_1,longlong param_2)
 
 
 
-/* FUN_180264950 @ 0x180264950 */
+// Function: bone_anim_data_construct_3arg
+// Purpose: three-arg ctor that calls the 2-arg ctor plus the 0x50-byte inner.
+// Description: three-arg ctor that calls the 2-arg ctor plus the 0x50-byte inner.
+/* bone_anim_data_construct_3arg @ 0x180264950 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180264950(undefined8 param_1,undefined4 param_2,undefined8 param_3)
+void bone_anim_data_construct_3arg(undefined8 param_1,undefined4 param_2,undefined8 param_3)
 
 {
   undefined1 auStack_118 [32];
@@ -2437,21 +2545,24 @@ void FUN_180264950(undefined8 param_1,undefined4 param_2,undefined8 param_3)
   uStack_64 = DAT_180a6f210._4_4_;
   uStack_60 = (undefined4)DAT_180a6f218;
   uStack_5c = DAT_180a6f218._4_4_;
-  FUN_180265050(&local_e8,param_1,param_2);
-  FUN_180264aa0(&local_e8,param_3);
+  bone_anim_data_copy_construct(&local_e8,param_1,param_2);
+  bone_anim_data_construct_2arg(&local_e8,param_3);
   local_f8 = &local_38;
-  FUN_180265cb0(&local_38);
+  material_look_table_destruct_0x60(&local_38);
   local_f8 = &local_58;
-  FUN_180265e20(&local_58);
+  rgl_string_pair_destruct_0x150(&local_58);
   return;
 }
 
 
 
 
-/* FUN_180264aa0 @ 0x180264aa0 */
+// Function: bone_anim_data_construct_2arg
+// Purpose: two-arg ctor that re-uses `mesh_section_write_data` (mesh_section_write_data) 鈥?the bone data uses the same serialised shape.
+// Description: two-arg ctor that re-uses `mesh_section_write_data` (mesh_section_write_data) 鈥?the bone data uses the same serialised shape.
+/* bone_anim_data_construct_2arg @ 0x180264aa0 */
 
-void FUN_180264aa0(undefined4 *param_1,longlong *param_2)
+void bone_anim_data_construct_2arg(undefined4 *param_1,longlong *param_2)
 
 {
   undefined4 uVar1;
@@ -2650,7 +2761,7 @@ void FUN_180264aa0(undefined4 *param_1,longlong *param_2)
   if (0 < iVar10) {
     uVar11 = uVar11 & 0xffffffff;
     do {
-      FUN_1802629b0(*(longlong *)(param_1 + 0x2c) + uVar14,param_2);
+      mesh_section_write_data(*(longlong *)(param_1 + 0x2c) + uVar14,param_2);
       uVar14 = uVar14 + 0x60;
       uVar11 = uVar11 - 1;
     } while (uVar11 != 0);
@@ -2661,11 +2772,14 @@ void FUN_180264aa0(undefined4 *param_1,longlong *param_2)
 
 
 
-/* FUN_180265050 @ 0x180265050 */
+// Function: bone_anim_data_copy_construct
+// Purpose: grows the dst, then `FUN_180490a20` over each 0x60 slot, then `FUN_180490b20` to destruct the old dst.
+// Description: grows the dst, then `FUN_180490a20` over each 0x60 slot, then `FUN_180490b20` to destruct the old dst.
+/* bone_anim_data_copy_construct @ 0x180265050 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_180265050(undefined4 *param_1,longlong param_2,uint param_3)
+void bone_anim_data_copy_construct(undefined4 *param_1,longlong param_2,uint param_3)
 
 {
   undefined8 *puVar1;
@@ -2796,7 +2910,7 @@ LAB_1802651ae:
   lVar13 = (longlong)*piVar9;
   *(longlong *)(param_2 + 8) = lVar7 + 0x14;
   plVar3 = (longlong *)(param_1 + 0x24);
-  FUN_180265ea0(plVar3,lVar13);
+  material_look_table_extend_0x78_with_count(plVar3,lVar13);
   puVar11 = *(uint **)(param_2 + 8);
   if (0 < lVar13) {
     lVar7 = 0;
@@ -2940,7 +3054,7 @@ LAB_180265373:
   if (0 < (int)uVar4) {
     local_4f8 = (ulonglong)uVar4;
     do {
-      FUN_180262d30(&local_4c8,param_2);
+      mesh_section_parse_header(&local_4c8,param_2);
       puVar17 = *(undefined8 **)(param_1 + 0x2e);
       if (puVar17 < *(undefined8 **)(param_1 + 0x30)) {
         *(undefined8 **)(param_1 + 0x2e) = puVar17 + 0xc;
@@ -3087,9 +3201,12 @@ LAB_18026583a:
 
 
 
-/* FUN_180265950 @ 0x180265950 */
+// Function: material_look_table_init
+// Purpose: initialises the `rglConstString<128>` name and `rglConstString<64>` group, then sets defaults (0xbf800000, `0xff`, etc).
+// Description: initialises the `rglConstString<128>` name and `rglConstString<64>` group, then sets defaults (0xbf800000, `0xff`, etc).
+/* material_look_table_init @ 0x180265950 */
 
-undefined1 * FUN_180265950(undefined1 *param_1)
+undefined1 * material_look_table_init(undefined1 *param_1)
 
 {
   *(undefined ***)(param_1 + 8) = rglString_base::vftable;
@@ -3125,11 +3242,14 @@ undefined1 * FUN_180265950(undefined1 *param_1)
 
 
 
-/* FUN_180265a40 @ 0x180265a40 */
+// Function: material_look_table_read_subtag
+// Purpose: reads a subtag id and writes it back via `*param_3 = (char)(...)`; iterates `PTR_DAT_180d02150`.
+// Description: reads a subtag id and writes it back via `*param_3 = (char)(...)`; iterates `PTR_DAT_180d02150`.
+/* material_look_table_read_subtag @ 0x180265a40 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_180265a40(undefined8 param_1,longlong param_2,undefined1 *param_3)
+void material_look_table_read_subtag(undefined8 param_1,longlong param_2,undefined1 *param_3)
 
 {
   uint *puVar1;
@@ -3197,9 +3317,12 @@ LAB_180265b3e:
 
 
 
-/* FUN_180265b90 @ 0x180265b90 */
+// Function: material_look_table_write_subtag
+// Purpose: inverse of the above 鈥?writes the 4-byte length and the matched string.
+// Description: inverse of the above 鈥?writes the 4-byte length and the matched string.
+/* material_look_table_write_subtag @ 0x180265b90 */
 
-void FUN_180265b90(undefined8 param_1,char param_2,longlong *param_3)
+void material_look_table_write_subtag(undefined8 param_1,char param_2,longlong *param_3)
 
 {
   undefined *_Src;
@@ -3261,9 +3384,12 @@ LAB_180265c91:
 
 
 
-/* FUN_180265cb0 @ 0x180265cb0 */
+// Function: material_look_table_destruct_0x60
+// Purpose: loops the 0x60-stride array, calls `FUN_180490b20` per element, then frees the storage.
+// Description: loops the 0x60-stride array, calls `FUN_180490b20` per element, then frees the storage.
+/* material_look_table_destruct_0x60 @ 0x180265cb0 */
 
-void FUN_180265cb0(longlong *param_1)
+void material_look_table_destruct_0x60(longlong *param_1)
 
 {
   longlong lVar1;
@@ -3282,9 +3408,12 @@ void FUN_180265cb0(longlong *param_1)
 
 
 
-/* FUN_180265d10 @ 0x180265d10 */
+// Function: material_look_table_destruct_0xe0
+// Purpose: loops the 0xe0-stride array, sets `rglString_base::vftable`, then frees storage.
+// Description: loops the 0xe0-stride array, sets `rglString_base::vftable`, then frees storage.
+/* material_look_table_destruct_0xe0 @ 0x180265d10 */
 
-void FUN_180265d10(longlong *param_1)
+void material_look_table_destruct_0xe0(longlong *param_1)
 
 {
   longlong lVar1;
@@ -3304,9 +3433,12 @@ void FUN_180265d10(longlong *param_1)
 
 
 
-/* FUN_180265d80 @ 0x180265d80 */
+// Function: material_look_table_extend_0x78
+// Purpose: growth helper for the 0x78-stride array.
+// Description: growth helper for the 0x78-stride array.
+/* material_look_table_extend_0x78 @ 0x180265d80 */
 
-void FUN_180265d80(longlong *param_1,ulonglong param_2)
+void material_look_table_extend_0x78(longlong *param_1,ulonglong param_2)
 
 {
   longlong lVar1;
@@ -3329,16 +3461,19 @@ void FUN_180265d80(longlong *param_1,ulonglong param_2)
     param_1[1] = param_2 * 0xe0 + lVar4;
     return;
   }
-  FUN_180265f50(param_1,param_2 - uVar2);
+  material_look_table_extend_0x78_inplace(param_1,param_2 - uVar2);
   return;
 }
 
 
 
 
-/* FUN_180265e20 @ 0x180265e20 */
+// Function: rgl_string_pair_destruct_0x150
+// Purpose: same shape as the 0xd10 variant, sized 0x150.
+// Description: same shape as the 0xd10 variant, sized 0x150.
+/* rgl_string_pair_destruct_0x150 @ 0x180265e20 */
 
-void FUN_180265e20(longlong *param_1)
+void rgl_string_pair_destruct_0x150(longlong *param_1)
 
 {
   longlong lVar1;
@@ -3359,9 +3494,12 @@ void FUN_180265e20(longlong *param_1)
 
 
 
-/* FUN_180265ea0 @ 0x180265ea0 */
+// Function: material_look_table_extend_0x78_with_count
+// Purpose: same plus a caller-supplied `count` argument.
+// Description: same plus a caller-supplied `count` argument.
+/* material_look_table_extend_0x78_with_count @ 0x180265ea0 */
 
-void FUN_180265ea0(longlong *param_1,ulonglong param_2)
+void material_look_table_extend_0x78_with_count(longlong *param_1,ulonglong param_2)
 
 {
   longlong lVar1;
@@ -3386,18 +3524,21 @@ void FUN_180265ea0(longlong *param_1,ulonglong param_2)
     param_1[1] = param_2 * 0x150 + lVar4;
     return;
   }
-  FUN_1802662f0(param_1,param_2 - uVar3);
+  material_look_table_extend_0x150(param_1,param_2 - uVar3);
   return;
 }
 
 
 
 
-/* FUN_180265f50 @ 0x180265f50 */
+// Function: material_look_table_extend_0x78_inplace
+// Purpose: the in-place branch (no allocation) of the above.
+// Description: the in-place branch (no allocation) of the above.
+/* material_look_table_extend_0x78_inplace @ 0x180265f50 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180265f50(longlong *param_1,ulonglong param_2)
+void material_look_table_extend_0x78_inplace(longlong *param_1,ulonglong param_2)
 
 {
   char *pcVar1;
@@ -3568,9 +3709,12 @@ void FUN_180265f50(longlong *param_1,ulonglong param_2)
 
 
 
-/* FUN_1802662f0 @ 0x1802662f0 */
+// Function: material_look_table_extend_0x150
+// Purpose: growth helper for the 0x150-stride array; mirrors `material_look_table_extend_0x78`.
+// Description: growth helper for the 0x150-stride array; mirrors `material_look_table_extend_0x78`.
+/* material_look_table_extend_0x150 @ 0x1802662f0 */
 
-void FUN_1802662f0(longlong *param_1,ulonglong param_2)
+void material_look_table_extend_0x150(longlong *param_1,ulonglong param_2)
 
 {
   undefined8 *puVar1;
@@ -3681,7 +3825,7 @@ void FUN_1802662f0(longlong *param_1,ulonglong param_2)
       } while (lVar10 != lVar13);
     }
     for (; uVar15 != 0; uVar15 = uVar15 - 1) {
-      FUN_180265950(puVar11);
+      material_look_table_init(puVar11);
       puVar11 = puVar11 + 0x150;
     }
     lVar13 = param_1[1];
@@ -3705,7 +3849,7 @@ void FUN_1802662f0(longlong *param_1,ulonglong param_2)
     uVar16 = param_2;
     if (param_2 != 0) {
       do {
-        FUN_180265950(lVar13);
+        material_look_table_init(lVar13);
         lVar13 = lVar13 + 0x150;
         uVar16 = uVar16 - 1;
       } while (uVar16 != 0);
@@ -3719,9 +3863,12 @@ void FUN_1802662f0(longlong *param_1,ulonglong param_2)
 
 
 
-/* FUN_180266680 @ 0x180266680 */
+// Function: material_look_table_resize_0x60
+// Purpose: resizes a `rgl_vector_0x60` between two pointers; uses `FUN_180490a20` / `FUN_180490b20`.
+// Description: resizes a `rgl_vector_0x60` between two pointers; uses `FUN_180490a20` / `FUN_180490b20`.
+/* material_look_table_resize_0x60 @ 0x180266680 */
 
-void FUN_180266680(longlong *param_1,longlong param_2,longlong param_3)
+void material_look_table_resize_0x60(longlong *param_1,longlong param_2,longlong param_3)
 
 {
   ulonglong uVar1;
@@ -3767,12 +3914,12 @@ void FUN_180266680(longlong *param_1,longlong param_2,longlong param_3)
     uVar1 = (param_1[1] - *param_1) / 0x60;
     if (uVar1 < uVar5) {
       lVar2 = uVar1 * 0x60 + param_2;
-      FUN_180266900(param_2,lVar2);
-      lVar2 = FUN_1802668b0(lVar2,param_3,param_1[1]);
+      rgl_vector_0x60_copy_range_unaligned(param_2,lVar2);
+      lVar2 = rgl_vector_0x60_copy_range(lVar2,param_3,param_1[1]);
       param_1[1] = lVar2;
     }
     else {
-      lVar3 = FUN_180266900(param_2,param_3);
+      lVar3 = rgl_vector_0x60_copy_range_unaligned(param_2,param_3);
       lVar2 = param_1[1];
       for (lVar4 = lVar3; lVar4 != lVar2; lVar4 = lVar4 + 0x60) {
         FUN_180490b20(lVar4);
@@ -3786,9 +3933,12 @@ void FUN_180266680(longlong *param_1,longlong param_2,longlong param_3)
 
 
 
-/* FUN_180266820 @ 0x180266820 */
+// Function: rtti_lambda_skeleton_bone_7a80bff3
+// Purpose: TypeDescriptor lambda bridge 鈥?`RTTI_Type_Descriptor` accessor for one of the skeleton-bone lambdas.
+// Description: TypeDescriptor lambda bridge 鈥?`RTTI_Type_Descriptor` accessor for one of the skeleton-bone lambdas.
+/* rtti_lambda_skeleton_bone_7a80bff3 @ 0x180266820 */
 
-TypeDescriptor * FUN_180266820(TypeDescriptor *param_1,undefined8 *param_2,int param_3)
+TypeDescriptor * rtti_lambda_skeleton_bone_7a80bff3(TypeDescriptor *param_1,undefined8 *param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -3806,9 +3956,12 @@ TypeDescriptor * FUN_180266820(TypeDescriptor *param_1,undefined8 *param_2,int p
 
 
 
-/* FUN_180266870 @ 0x180266870 */
+// Function: rtti_lambda_skeleton_bone_f7459434
+// Purpose: second skeleton-bone lambda bridge.
+// Description: second skeleton-bone lambda bridge.
+/* rtti_lambda_skeleton_bone_f7459434 @ 0x180266870 */
 
-TypeDescriptor * FUN_180266870(TypeDescriptor *param_1,undefined8 *param_2,int param_3)
+TypeDescriptor * rtti_lambda_skeleton_bone_f7459434(TypeDescriptor *param_1,undefined8 *param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -3826,9 +3979,12 @@ TypeDescriptor * FUN_180266870(TypeDescriptor *param_1,undefined8 *param_2,int p
 
 
 
-/* FUN_1802668b0 @ 0x1802668b0 */
+// Function: rgl_vector_0x60_copy_range
+// Purpose: calls `FUN_180490a20` in a loop over the 0x60-stride range.
+// Description: calls `FUN_180490a20` in a loop over the 0x60-stride range.
+/* rgl_vector_0x60_copy_range @ 0x1802668b0 */
 
-longlong FUN_1802668b0(longlong param_1,longlong param_2,longlong param_3)
+longlong rgl_vector_0x60_copy_range(longlong param_1,longlong param_2,longlong param_3)
 
 {
   for (; param_1 != param_2; param_1 = param_1 + 0x60) {
@@ -3841,9 +3997,12 @@ longlong FUN_1802668b0(longlong param_1,longlong param_2,longlong param_3)
 
 
 
-/* FUN_180266900 @ 0x180266900 */
+// Function: rgl_vector_0x60_copy_range_unaligned
+// Purpose: same but with non-aligned source range.
+// Description: same but with non-aligned source range.
+/* rgl_vector_0x60_copy_range_unaligned @ 0x180266900 */
 
-undefined8 * FUN_180266900(longlong param_1,longlong param_2,undefined8 *param_3)
+undefined8 * rgl_vector_0x60_copy_range_unaligned(longlong param_1,longlong param_2,undefined8 *param_3)
 
 {
   undefined8 *puVar1;
@@ -3946,9 +4105,12 @@ undefined8 * FUN_180266900(longlong param_1,longlong param_2,undefined8 *param_3
 
 
 
-/* FUN_180266a90 @ 0x180266a90 */
+// Function: rgl_vector_0x150_assign
+// Purpose: string-vectors `FUN_180722f70` followed by a plain qword copy.
+// Description: string-vectors `FUN_180722f70` followed by a plain qword copy.
+/* rgl_vector_0x150_assign @ 0x180266a90 */
 
-undefined8 * FUN_180266a90(undefined8 *param_1,undefined8 *param_2)
+undefined8 * rgl_vector_0x150_assign(undefined8 *param_1,undefined8 *param_2)
 
 {
   longlong lVar1;
@@ -3985,9 +4147,12 @@ undefined8 * FUN_180266a90(undefined8 *param_1,undefined8 *param_2)
 
 
 
-/* FUN_180266b30 @ 0x180266b30 */
+// Function: vec3_close_enough
+// Purpose: returns 1 if the three components are all within `DAT_180b26924`.
+// Description: returns 1 if the three components are all within `DAT_180b26924`.
+/* vec3_close_enough @ 0x180266b30 */
 
-undefined1 FUN_180266b30(float *param_1,float *param_2)
+undefined1 vec3_close_enough(float *param_1,float *param_2)
 
 {
   if ((((float)((uint)(*param_1 - *param_2) & DAT_180b28950) < DAT_180b26924) &&
@@ -4001,9 +4166,12 @@ undefined1 FUN_180266b30(float *param_1,float *param_2)
 
 
 
-/* FUN_180266b80 @ 0x180266b80 */
+// Function: rglResource_dtor_with_freed_flag
+// Purpose: sets `rglResource::vftable` then `rglReference_counted_object::vftable` and `free`s on delete-flag.
+// Description: sets `rglResource::vftable` then `rglReference_counted_object::vftable` and `free`s on delete-flag.
+/* rglResource_dtor_with_freed_flag @ 0x180266b80 */
 
-undefined8 * FUN_180266b80(undefined8 *param_1,ulonglong param_2)
+undefined8 * rglResource_dtor_with_freed_flag(undefined8 *param_1,ulonglong param_2)
 
 {
   *param_1 = rglResource::vftable;
@@ -4019,9 +4187,12 @@ undefined8 * FUN_180266b80(undefined8 *param_1,ulonglong param_2)
 
 
 
-/* FUN_180266bf0 @ 0x180266bf0 */
+// Function: rglMaterial_vftable_count_method
+// Purpose: returns 6; part of the `rglMaterial` vtable (count of fields/methods).
+// Description: returns 6; part of the `rglMaterial` vtable (count of fields/methods).
+/* rglMaterial_vftable_count_method @ 0x180266bf0 */
 
-undefined8 FUN_180266bf0(void)
+undefined8 rglMaterial_vftable_count_method(void)
 
 {
   return 6;
@@ -4030,11 +4201,14 @@ undefined8 FUN_180266bf0(void)
 
 
 
-/* FUN_180266c00 @ 0x180266c00 */
+// Function: skeleton_bone_compute_world_transform
+// Purpose: walks the 0x1b0-stride animation slots, applies the local matrix to produce a world-space transform per bone.
+// Description: walks the 0x1b0-stride animation slots, applies the local matrix to produce a world-space transform per bone.
+/* skeleton_bone_compute_world_transform @ 0x180266c00 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-longlong FUN_180266c00(longlong param_1,char param_2,longlong param_3)
+longlong skeleton_bone_compute_world_transform(longlong param_1,char param_2,longlong param_3)
 
 {
   undefined8 *puVar1;
@@ -4164,12 +4338,15 @@ longlong FUN_180266c00(longlong param_1,char param_2,longlong param_3)
 
 
 
-/* FUN_180266fd0 @ 0x180266fd0 */
+// Function: skeleton_bone_apply_pose_to_bone
+// Purpose: SIMD path that blends a pose into a bone; uses the `_DAT_180b28XXX` and `_DAT_180b284XX` tables.
+// Description: SIMD path that blends a pose into a bone; uses the `_DAT_180b28XXX` and `_DAT_180b284XX` tables.
+/* skeleton_bone_apply_pose_to_bone @ 0x180266fd0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-float * FUN_180266fd0(longlong param_1,float *param_2,char param_3,longlong param_4)
+float * skeleton_bone_apply_pose_to_bone(longlong param_1,float *param_2,char param_3,longlong param_4)
 
 {
   longlong lVar1;
@@ -4394,11 +4571,14 @@ float * FUN_180266fd0(longlong param_1,float *param_2,char param_3,longlong para
 
 
 
-/* FUN_1802673c0 @ 0x1802673c0 */
+// Function: skeleton_bone_apply_pose_to_bone_alt
+// Purpose: alternate SIMD path with a different blend curve.
+// Description: alternate SIMD path with a different blend curve.
+/* skeleton_bone_apply_pose_to_bone_alt @ 0x1802673c0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-float * FUN_1802673c0(longlong param_1,float *param_2,int param_3,longlong param_4)
+float * skeleton_bone_apply_pose_to_bone_alt(longlong param_1,float *param_2,int param_3,longlong param_4)
 
 {
   float *pfVar1;
@@ -4514,11 +4694,14 @@ float * FUN_1802673c0(longlong param_1,float *param_2,int param_3,longlong param
 
 
 
-/* FUN_1802675b0 @ 0x1802675b0 */
+// Function: skeleton_bone_set_local_and_global
+// Purpose: sets local & global fields, sets the dirty bit, writes to slot via `skeleton_bone_compute_world_transform`.
+// Description: sets local & global fields, sets the dirty bit, writes to slot via `skeleton_bone_compute_world_transform`.
+/* skeleton_bone_set_local_and_global @ 0x1802675b0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1802675b0(undefined8 *param_1,char param_2,float *param_3,longlong param_4)
+void skeleton_bone_set_local_and_global(undefined8 *param_1,char param_2,float *param_3,longlong param_4)
 
 {
   float fVar1;
@@ -4553,7 +4736,7 @@ void FUN_1802675b0(undefined8 *param_1,char param_2,float *param_3,longlong para
     param_1[0x100] = param_1[0x100] & 0xfffffffffffffffe;
   }
   else {
-    pfVar10 = (float *)FUN_180266c00(param_1,*(undefined1 *)(lVar11 + 0xf0),param_4);
+    pfVar10 = (float *)skeleton_bone_compute_world_transform(param_1,*(undefined1 *)(lVar11 + 0xf0),param_4);
     fVar1 = *param_3;
     fVar2 = param_3[1];
     fVar3 = param_3[2];
@@ -4585,9 +4768,12 @@ void FUN_1802675b0(undefined8 *param_1,char param_2,float *param_3,longlong para
 
 
 
-/* FUN_1802676c0 @ 0x1802676c0 */
+// Function: skeleton_bone_apply_pose_blend
+// Purpose: walks the 0x1b0 stride and sets the local pos from the matching animation slot.
+// Description: walks the 0x1b0 stride and sets the local pos from the matching animation slot.
+/* skeleton_bone_apply_pose_blend @ 0x1802676c0 */
 
-void FUN_1802676c0(longlong param_1,longlong param_2)
+void skeleton_bone_apply_pose_blend(longlong param_1,longlong param_2)
 
 {
   undefined8 *puVar1;
@@ -4619,11 +4805,14 @@ void FUN_1802676c0(longlong param_1,longlong param_2)
 
 
 
-/* FUN_180267730 @ 0x180267730 */
+// Function: quat_mul_v1
+// Purpose: quaternion multiplication with the v1 coefficients (`_DAT_180b28430` family).
+// Description: quaternion multiplication with the v1 coefficients (`_DAT_180b28430` family).
+/* quat_mul_v1 @ 0x180267730 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-float * FUN_180267730(float *param_1,float *param_2,float *param_3)
+float * quat_mul_v1(float *param_1,float *param_2,float *param_3)
 
 {
   float fVar1;
@@ -4666,11 +4855,14 @@ float * FUN_180267730(float *param_1,float *param_2,float *param_3)
 
 
 
-/* FUN_1802677a0 @ 0x1802677a0 */
+// Function: quat_mul_v2
+// Purpose: second quaternion-mul variant with the `_DAT_180b28a30` coefficients.
+// Description: second quaternion-mul variant with the `_DAT_180b28a30` coefficients.
+/* quat_mul_v2 @ 0x1802677a0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-float * FUN_1802677a0(float *param_1,float *param_2,float *param_3)
+float * quat_mul_v2(float *param_1,float *param_2,float *param_3)
 
 {
   float fVar1;
@@ -4713,9 +4905,12 @@ float * FUN_1802677a0(float *param_1,float *param_2,float *param_3)
 
 
 
-/* FUN_180267810 @ 0x180267810 */
+// Function: rglMaterial_field_offset
+// Purpose: returns the value of `DAT_180da09fc` (the vftable offset of `rglMaterial`).
+// Description: returns the value of `DAT_180da09fc` (the vftable offset of `rglMaterial`).
+/* rglMaterial_field_offset @ 0x180267810 */
 
-undefined4 FUN_180267810(void)
+undefined4 rglMaterial_field_offset(void)
 
 {
   return DAT_180da09fc;
@@ -4724,9 +4919,12 @@ undefined4 FUN_180267810(void)
 
 
 
-/* FUN_180267820 @ 0x180267820 */
+// Function: rglMaterial_name_getter
+// Purpose: sets the inline string to `"rglMaterial"` and the hash to `0xb`.
+// Description: sets the inline string to `"rglMaterial"` and the hash to `0xb`.
+/* rglMaterial_name_getter @ 0x180267820 */
 
-undefined8 * FUN_180267820(undefined8 param_1,undefined8 *param_2)
+undefined8 * rglMaterial_name_getter(undefined8 param_1,undefined8 *param_2)
 
 {
   *param_2 = rglString_base::vftable;
@@ -4743,9 +4941,12 @@ undefined8 * FUN_180267820(undefined8 param_1,undefined8 *param_2)
 
 
 
-/* FUN_1802678a0 @ 0x1802678a0 */
+// Function: rglMaterial_ctor
+// Purpose: initialises vtables, constructors the inline arrays, and zeros the locks/strings.
+// Description: initialises vtables, constructors the inline arrays, and zeros the locks/strings.
+/* rglMaterial_ctor @ 0x1802678a0 */
 
-undefined8 * FUN_1802678a0(undefined8 *param_1)
+undefined8 * rglMaterial_ctor(undefined8 *param_1)
 
 {
   longlong *plVar1;
@@ -4820,19 +5021,22 @@ undefined8 * FUN_1802678a0(undefined8 *param_1)
   } while (lVar5 != 0);
   *(undefined1 *)(param_1 + 0x7c) = 0;
   FUN_180492800(param_1 + 0x7c);
-  FUN_180268110(param_1);
+  rglMaterial_dtor(param_1);
   return param_1;
 }
 
 
 
 
-/* FUN_180267b30 @ 0x180267b30 */
+// Function: rglMaterial_scalar_deleting_dtor
+// Purpose: Scalar deleting destructor for rglMaterial: calls the base destructor and frees the object when the delete flag is set.
+// Description: Scalar deleting destructor for rglMaterial: calls the base destructor and frees the object when the delete flag is set.
+/* rglMaterial_scalar_deleting_dtor @ 0x180267b30 */
 
-void * FUN_180267b30(void *param_1,ulonglong param_2)
+void * rglMaterial_scalar_deleting_dtor(void *param_1,ulonglong param_2)
 
 {
-  FUN_180267bf0();
+  rglMaterial_destruct();
   if ((param_2 & 1) != 0) {
     free(param_1);
   }
@@ -4842,9 +5046,12 @@ void * FUN_180267b30(void *param_1,ulonglong param_2)
 
 
 
-/* FUN_180267b70 @ 0x180267b70 */
+// Function: rglMaterial_destruct_string_array_18
+// Purpose: Vector destructor for the two rglString entries at rglMaterial offset 0x18.
+// Description: Vector destructor for the two rglString entries at rglMaterial offset 0x18.
+/* rglMaterial_destruct_string_array_18 @ 0x180267b70 */
 
-void FUN_180267b70(longlong param_1)
+void rglMaterial_destruct_string_array_18(longlong param_1)
 
 {
   _eh_vector_destructor_iterator_((void *)(param_1 + 0x18),0x38,2,rgl_string_base_dtor);
@@ -4854,9 +5061,12 @@ void FUN_180267b70(longlong param_1)
 
 
 
-/* FUN_180267bb0 @ 0x180267bb0 */
+// Function: rglMaterial_destruct_ref_array_8
+// Purpose: Vector destructor for the 0x10 refcounted pointer entries at rglMaterial offset 0x8.
+// Description: Vector destructor for the 0x10 refcounted pointer entries at rglMaterial offset 0x8.
+/* rglMaterial_destruct_ref_array_8 @ 0x180267bb0 */
 
-void FUN_180267bb0(longlong param_1)
+void rglMaterial_destruct_ref_array_8(longlong param_1)
 
 {
   _eh_vector_destructor_iterator_((void *)(param_1 + 8),8,0x10,refcounted_release);
@@ -4866,9 +5076,12 @@ void FUN_180267bb0(longlong param_1)
 
 
 
-/* FUN_180267bf0 @ 0x180267bf0 */
+// Function: rglMaterial_destruct
+// Purpose: Primary rglMaterial destructor: resets vtables, releases dependent resources, string arrays, and the mutex.
+// Description: Primary rglMaterial destructor: resets vtables, releases dependent resources, string arrays, and the mutex.
+/* rglMaterial_destruct @ 0x180267bf0 */
 
-void FUN_180267bf0(undefined8 *param_1)
+void rglMaterial_destruct(undefined8 *param_1)
 
 {
   longlong *plVar1;
@@ -4914,9 +5127,12 @@ void FUN_180267bf0(undefined8 *param_1)
 
 
 
-/* FUN_180267d90 @ 0x180267d90 */
+// Function: rglMaterial_get_dependent_texture
+// Purpose: Returns the dependent texture pointer stored at rglMaterial offset 0x3d0 indexed by param_2.
+// Description: Returns the dependent texture pointer stored at rglMaterial offset 0x3d0 indexed by param_2.
+/* rglMaterial_get_dependent_texture @ 0x180267d90 */
 
-undefined * FUN_180267d90(longlong param_1,int param_2)
+undefined * rglMaterial_get_dependent_texture(longlong param_1,int param_2)
 
 {
   longlong lVar1;
@@ -4933,6 +5149,9 @@ undefined * FUN_180267d90(longlong param_1,int param_2)
 
 
 
+// Function: render_create_mipmap_streaming_texture
+// Purpose: render create mipmap streaming texture.
+// Description: Already named function present in this module.
 /* render_create_mipmap_streaming_texture @ 0x180267de0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -5015,7 +5234,7 @@ LAB_180267f50:
         }
         if (puVar5 == puVar7) {
           uVar3 = crash_write_dump(DAT_180d9d9a8,0x3c0,0x10,3);
-          plVar4 = (longlong *)FUN_180277160(uVar3,0);
+          plVar4 = (longlong *)rglTexture_ctor(uVar3,0);
           if (plVar4 != (longlong *)0x0) {
             local_90 = plVar4;
             (**(code **)(*plVar4 + 0x28))(plVar4);
@@ -5039,7 +5258,7 @@ LAB_180267f50:
           }
           uVar10 = local_9c;
           local_9c = local_9c | 1;
-          FUN_18026b2b0(lVar1 + 0x1f8,local_58);
+          rgl_string_map_emplace(lVar1 + 0x1f8,local_58);
           local_9c = uVar10 & 0xfffffffe;
           plVar4 = local_38;
         }
@@ -5083,11 +5302,14 @@ LAB_180267f50:
 
 
 
-/* FUN_180268110 @ 0x180268110 */
+// Function: rglMaterial_dtor
+// Purpose: calls `rglMaterial_clear_shader_list` to release the shader list, then sets `rglString` defaults.
+// Description: calls `rglMaterial_clear_shader_list` to release the shader list, then sets `rglString` defaults.
+/* rglMaterial_dtor @ 0x180268110 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180268110(longlong param_1)
+void rglMaterial_dtor(longlong param_1)
 
 {
   longlong *plVar1;
@@ -5127,7 +5349,7 @@ void FUN_180268110(longlong param_1)
   *(undefined8 *)(param_1 + 0x3c0) = 0;
   *(undefined1 *)(param_1 + 0x1e1) = 0;
   *(undefined8 *)(param_1 + 0x140) = 0;
-  FUN_18026b0e0(param_1 + 0x370);
+  rglMaterial_clear_shader_list(param_1 + 0x370);
   *(undefined4 *)(param_1 + 0x264) = 0x3f800000;
   *(undefined4 *)(param_1 + 0x268) = 0x3f266666;
   *(undefined4 *)(param_1 + 0x26c) = 0x3f800000;
@@ -5160,9 +5382,12 @@ void FUN_180268110(longlong param_1)
 
 
 
-/* FUN_1802682e0 @ 0x1802682e0 */
+// Function: skeleton_validate_callback
+// Purpose: zero-body thunk; used as a callback pointer for the `FUN_180492be0` foreach call in `mesh_foreach_invalid_position_callback`.
+// Description: zero-body thunk; used as a callback pointer for the `FUN_180492be0` foreach call in `mesh_foreach_invalid_position_callback`.
+/* skeleton_validate_callback @ 0x1802682e0 */
 
-undefined8 FUN_1802682e0(void)
+undefined8 skeleton_validate_callback(void)
 
 {
   return 3;
@@ -5171,6 +5396,9 @@ undefined8 FUN_1802682e0(void)
 
 
 
+// Function: material_load_shader
+// Purpose: material load shader.
+// Description: Already named function present in this module.
 /* material_load_shader @ 0x1802682f0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -5295,7 +5523,7 @@ LAB_18026877f:
       }
       local_290 = plVar13;
       local_258 = plVar13;
-      FUN_18026b0e0(plVar11);
+      rglMaterial_clear_shader_list(plVar11);
       lVar5 = (longlong)plVar13 - (longlong)plVar12 >> 0x3f;
       lVar21 = ((longlong)plVar13 - (longlong)plVar12) / 0x58 + lVar5;
       iVar27 = 0;
@@ -5303,7 +5531,7 @@ LAB_18026877f:
         uVar29 = 0;
         plVar12 = plVar12 + 2;
         do {
-          plVar13 = (longlong *)FUN_18027da10(local_288);
+          plVar13 = (longlong *)rglShader_lookup_dependents(local_288);
           iVar26 = 0;
           lVar28 = *plVar13;
           lVar20 = (plVar13[1] - lVar28) / 6 + (plVar13[1] - lVar28 >> 0x3f);
@@ -5499,9 +5727,12 @@ LAB_1802687e0:
 
 
 
-/* FUN_180268af0 @ 0x180268af0 */
+// Function: rglMaterial_copy_ctor
+// Purpose: full copy: `rglMaterial_release_shader` (shader list release) + `rglMaterial_strdup` (string dup) for every rglString field.
+// Description: full copy: `rglMaterial_release_shader` (shader list release) + `rglMaterial_strdup` (string dup) for every rglString field.
+/* rglMaterial_copy_ctor @ 0x180268af0 */
 
-void FUN_180268af0(longlong param_1,longlong param_2)
+void rglMaterial_copy_ctor(longlong param_1,longlong param_2)
 
 {
   longlong *plVar1;
@@ -5580,7 +5811,7 @@ void FUN_180268af0(longlong param_1,longlong param_2)
     lVar8 = lVar8 + -1;
   } while (lVar8 != 0);
   *(undefined8 *)(param_1 + 0x140) = *(undefined8 *)(param_2 + 0x140);
-  FUN_18026a1f0(param_1);
+  rglMaterial_release_shader(param_1);
   *(undefined2 *)(param_1 + 0x3c9) = 0xffff;
   *(undefined8 *)(param_1 + 0x398) = *(undefined8 *)(param_2 + 0x398);
   *(undefined8 *)(param_1 + 0x3b0) = *(undefined8 *)(param_2 + 0x3b0);
@@ -5588,7 +5819,7 @@ void FUN_180268af0(longlong param_1,longlong param_2)
   *(undefined8 *)(param_1 + 0x3c0) = *(undefined8 *)(param_2 + 0x3c0);
   *(undefined8 *)(param_1 + 0x3a0) = *(undefined8 *)(param_2 + 0x3a0);
   *(undefined8 *)(param_1 + 0x3a8) = *(undefined8 *)(param_2 + 0x3a8);
-  FUN_180268e30(param_1 + 0x148,param_2 + 0x148);
+  rglMaterial_strdup(param_1 + 0x148,param_2 + 0x148);
   *(undefined1 *)(param_1 + 0x3e0) = *(undefined1 *)(param_2 + 0x3e0);
   plVar7 = (longlong *)(param_1 + 1000);
   do {
@@ -5607,7 +5838,7 @@ void FUN_180268af0(longlong param_1,longlong param_2)
   *(undefined1 *)(param_1 + 0x468) = *(undefined1 *)(param_2 + 0x468);
   *(undefined8 *)(param_1 + 0x3d0) = *(undefined8 *)(param_2 + 0x3d0);
   *(undefined8 *)(param_1 + 0x3d8) = *(undefined8 *)(param_2 + 0x3d8);
-  FUN_180268e30(param_1 + 0x148,param_2 + 0x148);
+  rglMaterial_strdup(param_1 + 0x148,param_2 + 0x148);
   material_setup_shader(param_1);
   return;
 }
@@ -5615,9 +5846,12 @@ void FUN_180268af0(longlong param_1,longlong param_2)
 
 
 
-/* FUN_180268e30 @ 0x180268e30 */
+// Function: rglMaterial_strdup
+// Purpose: sets `rglVarString` and `FUN_180722b50` to dup an `rglVarString`.
+// Description: sets `rglVarString` and `FUN_180722b50` to dup an `rglVarString`.
+/* rglMaterial_strdup @ 0x180268e30 */
 
-undefined8 * FUN_180268e30(undefined8 *param_1,undefined8 *param_2)
+undefined8 * rglMaterial_strdup(undefined8 *param_1,undefined8 *param_2)
 
 {
   char *pcVar1;
@@ -5650,6 +5884,9 @@ undefined8 * FUN_180268e30(undefined8 *param_1,undefined8 *param_2)
 
 
 
+// Function: material_copy
+// Purpose: material copy.
+// Description: Already named function present in this module.
 /* material_copy @ 0x180268ee0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -5675,7 +5912,7 @@ longlong * material_copy(longlong param_1,longlong *param_2)
   local_e8 = 0;
   local_d8 = param_2;
   uVar1 = crash_write_dump(DAT_180d9d9a8,0x470,0x10,0x15);
-  plVar2 = (longlong *)FUN_1802678a0(uVar1);
+  plVar2 = (longlong *)rglMaterial_ctor(uVar1);
   *param_2 = (longlong)plVar2;
   if (plVar2 != (longlong *)0x0) {
     (**(code **)(*plVar2 + 0x28))(plVar2);
@@ -5710,16 +5947,19 @@ longlong * material_copy(longlong param_1,longlong *param_2)
     pcVar3 = local_c0;
   }
   (**(code **)(*(longlong *)(*param_2 + 0x10) + 0x10))((longlong *)(*param_2 + 0x10),pcVar3);
-  FUN_180268af0(*param_2,param_1);
+  rglMaterial_copy_ctor(*param_2,param_1);
   return param_2;
 }
 
 
 
 
-/* FUN_180269080 @ 0x180269080 */
+// Function: rglMaterial_load_shader
+// Purpose: 4-arg variant of the deferred-load path.
+// Description: 4-arg variant of the deferred-load path.
+/* rglMaterial_load_shader @ 0x180269080 */
 
-void FUN_180269080(longlong param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
+void rglMaterial_load_shader(longlong param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   code *pcVar1;
@@ -5739,9 +5979,12 @@ void FUN_180269080(longlong param_1,undefined8 *param_2,undefined8 param_3,undef
 
 
 
-/* FUN_1802690f0 @ 0x1802690f0 */
+// Function: rglMaterial_load_textures
+// Purpose: 3-arg variant; calls `material_load_shader` to kick off the shader and then iterates the texture slot list.
+// Description: 3-arg variant; calls `material_load_shader` to kick off the shader and then iterates the texture slot list.
+/* rglMaterial_load_textures @ 0x1802690f0 */
 
-void FUN_1802690f0(longlong param_1,int param_2,longlong *param_3)
+void rglMaterial_load_textures(longlong param_1,int param_2,longlong *param_3)
 
 {
   longlong lVar1;
@@ -5763,9 +6006,12 @@ void FUN_1802690f0(longlong param_1,int param_2,longlong *param_3)
 
 
 
-/* FUN_180269160 @ 0x180269160 */
+// Function: rglMaterial_find_in_pool
+// Purpose: long linear scan over the material pool; returns the first non-null match.
+// Description: long linear scan over the material pool; returns the first non-null match.
+/* rglMaterial_find_in_pool @ 0x180269160 */
 
-longlong FUN_180269160(longlong param_1)
+longlong rglMaterial_find_in_pool(longlong param_1)
 
 {
   uint *puVar1;
@@ -5808,6 +6054,9 @@ longlong FUN_180269160(longlong param_1)
 
 
 
+// Function: material_setup_shader
+// Purpose: material setup shader.
+// Description: Already named function present in this module.
 /* material_setup_shader @ 0x180269200 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -5945,7 +6194,7 @@ LAB_180269419:
   if (bVar3) {
     if (*(longlong *)(param_1 + 0xa8) != 0) {
       *(undefined1 *)(param_1 + 0x158) = 1;
-      FUN_18026acd0(&local_68,param_1);
+      rglMaterial_compute_dependency_hash(&local_68,param_1);
       if (*(undefined ***)(param_1 + 0x148) != local_68) {
         *(undefined2 *)(param_1 + 0x158) = 0;
       }
@@ -5958,7 +6207,7 @@ LAB_180269419:
       strcpy_s((char *)local_50,0x20,"use_virtual_texturing");
       uVar14 = shader_parse_flag(*(undefined8 *)(param_1 + 0x1e8),&local_68,1);
       *(ulonglong *)(param_1 + 0x140) = *(ulonglong *)(param_1 + 0x140) & ~uVar14;
-      FUN_18026a1f0(param_1);
+      rglMaterial_release_shader(param_1);
     }
     else {
       if (*(longlong *)(param_1 + 0xb8) != 0) {
@@ -5980,7 +6229,7 @@ LAB_180269419:
       strcpy_s((char *)local_50,0x20,"use_virtual_texturing");
       uVar14 = shader_parse_flag(*(undefined8 *)(param_1 + 0x1e8),&local_68,1);
       *(ulonglong *)(param_1 + 0x140) = *(ulonglong *)(param_1 + 0x140) | uVar14;
-      FUN_18026a1f0(param_1);
+      rglMaterial_release_shader(param_1);
       *(undefined2 *)(param_1 + 0x3c9) = 0xffff;
       local_68 = rglString_base::vftable;
       *(undefined4 *)(param_1 + 0x1d8) = 1;
@@ -6003,7 +6252,7 @@ LAB_180269419:
       *(longlong *)(param_1 + 0x1d0) = lVar12;
       if (*(longlong *)(param_1 + 0xa8) != 0) {
         *(undefined1 *)(param_1 + 0x159) = 1;
-        FUN_18026acd0(&local_68,param_1);
+        rglMaterial_compute_dependency_hash(&local_68,param_1);
         if (*(ulonglong **)(param_1 + 0x150) != local_60) {
           *(undefined1 *)(param_1 + 0x159) = 0;
         }
@@ -6027,9 +6276,12 @@ LAB_180269419:
 
 
 
-/* FUN_180269740 @ 0x180269740 */
+// Function: rglMaterial_compare_texture_format
+// Purpose: ulonglong-based comparator that returns 0/1.
+// Description: ulonglong-based comparator that returns 0/1.
+/* rglMaterial_compare_texture_format @ 0x180269740 */
 
-ulonglong FUN_180269740(longlong param_1,int param_2)
+ulonglong rglMaterial_compare_texture_format(longlong param_1,int param_2)
 
 {
   int iVar1;
@@ -6050,9 +6302,12 @@ ulonglong FUN_180269740(longlong param_1,int param_2)
 
 
 
-/* FUN_180269780 @ 0x180269780 */
+// Function: rglMaterial_compare_internal_id
+// Purpose: char-returning variant of the above.
+// Description: char-returning variant of the above.
+/* rglMaterial_compare_internal_id @ 0x180269780 */
 
-undefined1 FUN_180269780(longlong param_1)
+undefined1 rglMaterial_compare_internal_id(longlong param_1)
 
 {
   uint uVar1;
@@ -6084,9 +6339,12 @@ undefined1 FUN_180269780(longlong param_1)
 
 
 
-/* FUN_1802697e0 @ 0x1802697e0 */
+// Function: rglMaterial_compare_bool
+// Purpose: bool-returning variant.
+// Description: bool-returning variant.
+/* rglMaterial_compare_bool @ 0x1802697e0 */
 
-bool FUN_1802697e0(longlong param_1)
+bool rglMaterial_compare_bool(longlong param_1)
 
 {
   char cVar1;
@@ -6100,7 +6358,7 @@ bool FUN_1802697e0(longlong param_1)
   cVar1 = *(char *)(param_1 + 0x3ca);
   if (cVar1 == -1) {
     lVar3 = param_1;
-    cVar1 = FUN_180269160();
+    cVar1 = rglMaterial_find_in_pool();
     if ((((((cVar1 == '\0') ||
            (lVar3 = *(longlong *)(lVar3 + 0x1e8), 1 < *(int *)(lVar3 + 0x1c4) - 1U)) ||
           ((*(uint *)(lVar3 + 0x1588) & 0x10000) != 0)) ||
@@ -6112,7 +6370,7 @@ LAB_1802698cf:
     }
     else {
       cVar1 = '\x01';
-      plVar2 = (longlong *)FUN_18027da10();
+      plVar2 = (longlong *)rglShader_lookup_dependents();
       uVar7 = 0;
       lVar4 = plVar2[1] - *plVar2;
       lVar3 = lVar4 >> 0x3f;
@@ -6136,9 +6394,12 @@ LAB_1802698cf:
 
 
 
-/* FUN_1802698f0 @ 0x1802698f0 */
+// Function: rglMaterial_validation_status
+// Purpose: uint-returning: chains `rglMaterial_compare_texture_format`/`rglMaterial_find_in_pool`/`rglMaterial_compare_bool` to decide whether the material is loadable.
+// Description: uint-returning: chains `rglMaterial_compare_texture_format`/`rglMaterial_find_in_pool`/`rglMaterial_compare_bool` to decide whether the material is loadable.
+/* rglMaterial_validation_status @ 0x1802698f0 */
 
-uint FUN_1802698f0(longlong param_1,longlong *param_2)
+uint rglMaterial_validation_status(longlong param_1,longlong *param_2)
 
 {
   char cVar1;
@@ -6175,9 +6436,9 @@ uint FUN_1802698f0(longlong param_1,longlong *param_2)
     do {
       lVar5 = *plVar2;
       if (((lVar5 != 0) &&
-          (((cVar1 = FUN_180269740(param_1,0), cVar1 == '\0' || ((uVar3 & 0xfffffff9) != 0)) ||
+          (((cVar1 = rglMaterial_compare_texture_format(param_1,0), cVar1 == '\0' || ((uVar3 & 0xfffffff9) != 0)) ||
            (uVar3 == 6)))) &&
-         ((((cVar1 = FUN_180269740(param_1,1), cVar1 == '\0' || ((uVar3 - 1 & 0xfffffffd) != 0)) &&
+         ((((cVar1 = rglMaterial_compare_texture_format(param_1,1), cVar1 == '\0' || ((uVar3 - 1 & 0xfffffffd) != 0)) &&
            (*(int *)(lVar5 + 0x388) != 2)) &&
           ((*(int *)(*plVar2 + 0x388) != 3 && (*(longlong *)(*plVar2 + 0xa8) != 0)))))) {
         uVar4 = uVar4 + 1;
@@ -6189,7 +6450,7 @@ uint FUN_1802698f0(longlong param_1,longlong *param_2)
           local_48 = 0;
           local_40 = (code *)0x0;
           local_38 = _guard_check_icall;
-          FUN_180279290(*plVar2,0,*(undefined4 *)((longlong)param_2 + 0x14),&local_50);
+          rglTexture_load_or_queue(*plVar2,0,*(undefined4 *)((longlong)param_2 + 0x14),&local_50);
           if (local_40 != (code *)0x0) {
             (*local_40)(&local_50,0,0);
           }
@@ -6217,6 +6478,9 @@ uint FUN_1802698f0(longlong param_1,longlong *param_2)
 
 
 
+// Function: material_set_self_illumination
+// Purpose: material set self illumination.
+// Description: Already named function present in this module.
 /* material_set_self_illumination @ 0x180269b40 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -6248,6 +6512,9 @@ void material_set_self_illumination(longlong param_1)
 
 
 
+// Function: material_validate_texture_slot
+// Purpose: material validate texture slot.
+// Description: Already named function present in this module.
 /* material_validate_texture_slot @ 0x180269bf0 */
 
 void material_validate_texture_slot(longlong param_1,longlong param_2,undefined8 param_3)
@@ -6287,7 +6554,7 @@ void material_validate_texture_slot(longlong param_1,longlong param_2,undefined8
 LAB_180269c5d:
       if (iVar5 == 0) {
         if (-1 < (int)uVar12) {
-          FUN_1802690f0(param_1,uVar12,param_3);
+          rglMaterial_load_textures(param_1,uVar12,param_3);
           return;
         }
         goto LAB_180269c6f;
@@ -6322,6 +6589,9 @@ LAB_180269c6f:
 
 
 
+// Function: material_parse_shader_flags
+// Purpose: material parse shader flags.
+// Description: Already named function present in this module.
 /* material_parse_shader_flags @ 0x180269ce0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -6488,9 +6758,12 @@ void material_parse_shader_flags(longlong param_1)
 
 
 
-/* FUN_18026a1f0 @ 0x18026a1f0 */
+// Function: rglMaterial_release_shader
+// Purpose: calls `rglMaterial_clear_shader_list` on the shader list then `rglShader_lookup_dependents` on the parent meta pointer.
+// Description: calls `rglMaterial_clear_shader_list` on the shader list then `rglShader_lookup_dependents` on the parent meta pointer.
+/* rglMaterial_release_shader @ 0x18026a1f0 */
 
-longlong FUN_18026a1f0(longlong param_1)
+longlong rglMaterial_release_shader(longlong param_1)
 
 {
   ulonglong *puVar1;
@@ -6512,8 +6785,8 @@ longlong FUN_18026a1f0(longlong param_1)
   
   uVar15 = 0xfffffffffffffffe;
   puVar1 = (ulonglong *)(param_1 + 0x370);
-  FUN_18026b0e0(puVar1);
-  plVar4 = (longlong *)FUN_18027da10(*(undefined8 *)(param_1 + 0x1e8));
+  rglMaterial_clear_shader_list(puVar1);
+  plVar4 = (longlong *)rglShader_lookup_dependents(*(undefined8 *)(param_1 + 0x1e8));
   uVar10 = 0;
   lVar14 = *plVar4;
   lVar7 = plVar4[1] - lVar14;
@@ -6597,6 +6870,9 @@ LAB_18026a2f9:
 
 
 
+// Function: material_load_textures
+// Purpose: material load textures.
+// Description: Already named function present in this module.
 /* material_load_textures @ 0x18026a470 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -6710,7 +6986,7 @@ void material_load_textures(longlong param_1,undefined8 param_2,longlong param_3
         local_e8 = 0;
         local_e0 = (code *)0x0;
         local_d8 = _guard_check_icall;
-        FUN_180279290(*(undefined8 *)(lVar4 + 0x98),0,*(undefined4 *)(lVar4 + 0x470),&local_f0);
+        rglTexture_load_or_queue(*(undefined8 *)(lVar4 + 0x98),0,*(undefined4 *)(lVar4 + 0x470),&local_f0);
         if (local_e0 != (code *)0x0) {
           (*local_e0)(&local_f0,0,0);
         }
@@ -6752,7 +7028,7 @@ void material_load_textures(longlong param_1,undefined8 param_2,longlong param_3
     local_f8 = (longlong *)((longlong)local_f8 + -1);
   } while (local_f8 != (longlong *)0x0);
   if ((undefined8 *)(param_1 + 0x370) != (undefined8 *)(param_3 + 0x138)) {
-    FUN_18026b140((undefined8 *)(param_1 + 0x370),*(undefined8 *)(param_3 + 0x138),
+    rglMaterial_assign_shader_list((undefined8 *)(param_1 + 0x370),*(undefined8 *)(param_3 + 0x138),
                   *(undefined8 *)(param_3 + 0x140));
   }
   *(undefined4 *)(param_1 + 0x138) = *(undefined4 *)(param_3 + 0x18);
@@ -6856,6 +7132,9 @@ LAB_18026a957:
 
 
 
+// Function: material_get_shader_name
+// Purpose: material get shader name.
+// Description: Already named function present in this module.
 /* material_get_shader_name @ 0x18026aa60 */
 
 ulonglong material_get_shader_name(longlong param_1)
@@ -7000,9 +7279,12 @@ ulonglong material_get_shader_name(longlong param_1)
 
 
 
-/* FUN_18026acd0 @ 0x18026acd0 */
+// Function: rglMaterial_compute_dependency_hash
+// Purpose: FNV-1a-style hash over the GUIDs of the parent meta-objects.
+// Description: FNV-1a-style hash over the GUIDs of the parent meta-objects.
+/* rglMaterial_compute_dependency_hash @ 0x18026acd0 */
 
-void FUN_18026acd0(ulonglong *param_1,longlong param_2)
+void rglMaterial_compute_dependency_hash(ulonglong *param_1,longlong param_2)
 
 {
   ulonglong uVar1;
@@ -7071,9 +7353,12 @@ void FUN_18026acd0(ulonglong *param_1,longlong param_2)
 
 
 
-/* FUN_18026b0e0 @ 0x18026b0e0 */
+// Function: rglMaterial_clear_shader_list
+// Purpose: walks the list and calls the vtable destructor on each, then sets size to base.
+// Description: walks the list and calls the vtable destructor on each, then sets size to base.
+/* rglMaterial_clear_shader_list @ 0x18026b0e0 */
 
-void FUN_18026b0e0(longlong *param_1)
+void rglMaterial_clear_shader_list(longlong *param_1)
 
 {
   undefined8 *puVar1;
@@ -7096,9 +7381,12 @@ void FUN_18026b0e0(longlong *param_1)
 
 
 
-/* FUN_18026b140 @ 0x18026b140 */
+// Function: rglMaterial_assign_shader_list
+// Purpose: vector-assign with the 0x58-stride `rgl_conststring64_uninit_range`/`rgl_conststring64_init_range` helpers.
+// Description: vector-assign with the 0x58-stride `rgl_conststring64_uninit_range`/`rgl_conststring64_init_range` helpers.
+/* rglMaterial_assign_shader_list @ 0x18026b140 */
 
-void FUN_18026b140(longlong *param_1,longlong param_2,longlong param_3)
+void rglMaterial_assign_shader_list(longlong *param_1,longlong param_2,longlong param_3)
 
 {
   undefined8 *puVar1;
@@ -7116,7 +7404,7 @@ void FUN_18026b140(longlong *param_1,longlong param_2,longlong param_3)
     else {
       lVar4 = crash_write_memory_dump_core(DAT_180d9d9a8,uVar3 * 0x58,(char)param_1[3]);
     }
-    FUN_18026b4b0(param_2,param_3,lVar4);
+    rgl_conststring64_init_range(param_2,param_3,lVar4);
     puVar1 = (undefined8 *)param_1[1];
     puVar6 = (undefined8 *)*param_1;
     if (puVar6 != puVar1) {
@@ -7138,12 +7426,12 @@ void FUN_18026b140(longlong *param_1,longlong param_2,longlong param_3)
     uVar2 = (param_1[1] - *param_1) / 0x58;
     if (uVar2 < uVar3) {
       lVar4 = uVar2 * 0x58 + param_2;
-      FUN_18026b400(param_2,lVar4);
-      lVar4 = FUN_18026b4b0(lVar4,param_3,param_1[1]);
+      rgl_conststring64_uninit_range(param_2,lVar4);
+      lVar4 = rgl_conststring64_init_range(lVar4,param_3,param_1[1]);
       param_1[1] = lVar4;
     }
     else {
-      puVar5 = (undefined8 *)FUN_18026b400(param_2,param_3);
+      puVar5 = (undefined8 *)rgl_conststring64_uninit_range(param_2,param_3);
       puVar1 = (undefined8 *)param_1[1];
       for (puVar6 = puVar5; puVar6 != puVar1; puVar6 = puVar6 + 0xb) {
         (**(code **)*puVar6)(puVar6,0);
@@ -7157,10 +7445,13 @@ void FUN_18026b140(longlong *param_1,longlong param_2,longlong param_3)
 
 
 
-/* FUN_18026b2b0 @ 0x18026b2b0 */
+// Function: rgl_string_map_emplace
+// Purpose: emplaces a key in the 0x38-stride rgl map (`memcmp`-based).
+// Description: emplaces a key in the 0x38-stride rgl map (`memcmp`-based).
+/* rgl_string_map_emplace @ 0x18026b2b0 */
 
 longlong *
-FUN_18026b2b0(undefined8 *param_1,longlong *param_2,undefined8 param_3,undefined8 *param_4)
+rgl_string_map_emplace(undefined8 *param_1,longlong *param_2,undefined8 param_3,undefined8 *param_4)
 
 {
   undefined8 *_Buf1;
@@ -7222,9 +7513,12 @@ LAB_18026b37d:
 
 
 
-/* FUN_18026b400 @ 0x18026b400 */
+// Function: rgl_conststring64_uninit_range
+// Purpose: uninit range of 0x58-stride `rglConstString<64>` entries.
+// Description: uninit range of 0x58-stride `rglConstString<64>` entries.
+/* rgl_conststring64_uninit_range @ 0x18026b400 */
 
-longlong FUN_18026b400(longlong param_1,longlong param_2,longlong param_3)
+longlong rgl_conststring64_uninit_range(longlong param_1,longlong param_2,longlong param_3)
 
 {
   longlong *plVar1;
@@ -7254,9 +7548,12 @@ longlong FUN_18026b400(longlong param_1,longlong param_2,longlong param_3)
 
 
 
-/* FUN_18026b4b0 @ 0x18026b4b0 */
+// Function: rgl_conststring64_init_range
+// Purpose: init range of the same.
+// Description: init range of the same.
+/* rgl_conststring64_init_range @ 0x18026b4b0 */
 
-undefined8 * FUN_18026b4b0(longlong param_1,longlong param_2,undefined8 *param_3)
+undefined8 * rgl_conststring64_init_range(longlong param_1,longlong param_2,undefined8 *param_3)
 
 {
   char *pcVar1;
@@ -7288,6 +7585,9 @@ undefined8 * FUN_18026b4b0(longlong param_1,longlong param_2,undefined8 *param_3
 
 
 
+// Function: material_set_virtual_texturing
+// Purpose: material set virtual texturing.
+// Description: Already named function present in this module.
 /* material_set_virtual_texturing @ 0x18026b580 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -7366,7 +7666,7 @@ LAB_18026b678:
     strcpy_s((char *)local_50,0x20,"use_virtual_texturing");
     uVar9 = shader_parse_flag(*(undefined8 *)(param_1 + 0x1e8),&local_68,1);
     *(ulonglong *)(param_1 + 0x140) = *(ulonglong *)(param_1 + 0x140) & ~uVar9;
-    FUN_18026a1f0(param_1);
+    rglMaterial_release_shader(param_1);
   }
   return;
 }
@@ -7374,9 +7674,12 @@ LAB_18026b678:
 
 
 
-/* FUN_18026b740 @ 0x18026b740 */
+// Function: rglMaterial_section_iter
+// Purpose: `longlong*`-returning helper that walks the rglString material list.
+// Description: `longlong*`-returning helper that walks the rglString material list.
+/* rglMaterial_section_iter @ 0x18026b740 */
 
-longlong * FUN_18026b740(undefined8 *param_1,ulonglong param_2)
+longlong * rglMaterial_section_iter(undefined8 *param_1,ulonglong param_2)
 
 {
   longlong *plVar1;
@@ -7410,9 +7713,12 @@ longlong * FUN_18026b740(undefined8 *param_1,ulonglong param_2)
 
 
 
-/* FUN_18026b7e0 @ 0x18026b7e0 */
+// Function: mesh_recompute_bounds
+// Purpose: calls `mesh_wait_static_edit_operation` then `mesh_compute_bounds` (already-named), then `mesh_end_static_edit_operation`.
+// Description: calls `mesh_wait_static_edit_operation` then `mesh_compute_bounds` (already-named), then `mesh_end_static_edit_operation`.
+/* mesh_recompute_bounds @ 0x18026b7e0 */
 
-void FUN_18026b7e0(longlong *param_1,longlong *param_2,undefined4 param_3)
+void mesh_recompute_bounds(longlong *param_1,longlong *param_2,undefined4 param_3)
 
 {
   longlong *plVar1;
@@ -7446,9 +7752,12 @@ void FUN_18026b7e0(longlong *param_1,longlong *param_2,undefined4 param_3)
 
 
 
-/* FUN_18026b890 @ 0x18026b890 */
+// Function: mesh_finalize_static_edit_operation
+// Purpose: Coordinates the end of a static edit: conditionally recomputes bounds, calls mesh_end_static_edit_operation, and clears pending edits bef...
+// Description: Coordinates the end of a static edit: conditionally recomputes bounds, calls mesh_end_static_edit_operation, and clears pending edits before releasing the GPU mirror.
+/* mesh_finalize_static_edit_operation @ 0x18026b890 */
 
-void FUN_18026b890(undefined8 *param_1)
+void mesh_finalize_static_edit_operation(undefined8 *param_1)
 
 {
   longlong *plVar1;
@@ -7479,13 +7788,16 @@ void FUN_18026b890(undefined8 *param_1)
 
 
 
-/* FUN_18026b910 @ 0x18026b910 */
+// Function: mesh_end_static_edit_operation_thunk
+// Purpose: thin wrapper around `mesh_end_static_edit_operation` with no args.
+// Description: thin wrapper around `mesh_end_static_edit_operation` with no args.
+/* mesh_end_static_edit_operation_thunk @ 0x18026b910 */
 
-void FUN_18026b910(longlong *param_1)
+void mesh_end_static_edit_operation_thunk(longlong *param_1)
 
 {
   if (*param_1 != 0) {
-    FUN_18026b890();
+    mesh_finalize_static_edit_operation();
   }
   mesh_end_static_edit_operation(param_1 + 2);
   if ((longlong *)param_1[5] != (longlong *)0x0) {
@@ -7503,11 +7815,14 @@ void FUN_18026b910(longlong *param_1)
 
 
 
-/* FUN_18026b990 @ 0x18026b990 */
+// Function: mesh_recompute_normals_for_face
+// Purpose: updates a face normal in place; only used by `mesh_compute_tangents`.
+// Description: updates a face normal in place; only used by `mesh_compute_tangents`.
+/* mesh_recompute_normals_for_face @ 0x18026b990 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18026b990(undefined8 param_1,longlong param_2)
+void mesh_recompute_normals_for_face(undefined8 param_1,longlong param_2)
 
 {
   float fVar1;
@@ -7571,7 +7886,7 @@ void FUN_18026b990(undefined8 param_1,longlong param_2)
       *(undefined4 *)(param_2 + 0x20) = 0x7f7fffff;
     }
   }
-  FUN_180277060(pfVar3,fVar5,cVar4,fVar8,fVar11,fVar14);
+  vec3_length_or_default(pfVar3,fVar5,cVar4,fVar8,fVar11,fVar14);
   fVar5 = *(float *)(param_2 + 0x38);
   fVar12 = fVar5 * pfVar3[2] - *(float *)(param_2 + 0x3c) * pfVar3[1];
   fVar11 = *(float *)(param_2 + 0x34) * pfVar3[1] - *pfVar3 * fVar5;
@@ -7599,7 +7914,7 @@ void FUN_18026b990(undefined8 param_1,longlong param_2)
       pfVar3[2] = fVar12 - fVar10;
       pfVar3[3] = 3.4028235e+38;
     }
-    FUN_180277060();
+    vec3_length_or_default();
     fVar5 = *pfVar3;
     fVar10 = pfVar3[1];
     fVar12 = pfVar3[2];
@@ -7625,11 +7940,14 @@ void FUN_18026b990(undefined8 param_1,longlong param_2)
 
 
 
-/* FUN_18026beb0 @ 0x18026beb0 */
+// Function: mesh_compute_tangents
+// Purpose: recomputes face tangents across the mesh, normalising per the `_DAT_180b28a30` style constants.
+// Description: recomputes face tangents across the mesh, normalising per the `_DAT_180b28a30` style constants.
+/* mesh_compute_tangents @ 0x18026beb0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18026beb0(longlong *param_1,longlong *param_2,int param_3,int param_4,float param_5)
+void mesh_compute_tangents(longlong *param_1,longlong *param_2,int param_3,int param_4,float param_5)
 
 {
   undefined8 *puVar1;
@@ -7676,7 +7994,7 @@ void FUN_18026beb0(longlong *param_1,longlong *param_2,int param_3,int param_4,f
   local_78 = 0xfffffffffffffffe;
   local_res18[0] = param_3;
   local_res20[0] = param_4;
-  FUN_180270d30();
+  mesh_vertex_post_process_pass();
   fVar11 = DAT_180b26e1c;
   uVar8 = *(uint *)(param_1[1] + 0x10);
   uVar9 = *(uint *)(param_1[1] + 0x60);
@@ -7734,7 +8052,7 @@ void FUN_18026beb0(longlong *param_1,longlong *param_2,int param_3,int param_4,f
             *(float *)(lVar10 + 0x34 + lVar14) = fVar6 * fVar18;
             *(float *)(lVar10 + 0x38 + lVar14) = fVar5 * fVar18;
             *(float *)(lVar10 + 0x3c + lVar14) = fVar17 * fVar18;
-            FUN_18026b990(lVar10,lVar14 + *(longlong *)(param_1[1] + 0x68));
+            mesh_recompute_normals_for_face(lVar10,lVar14 + *(longlong *)(param_1[1] + 0x68));
             uVar16 = uVar16 + 1;
           } while (uVar16 < uVar9);
         }
@@ -7777,7 +8095,7 @@ void FUN_18026beb0(longlong *param_1,longlong *param_2,int param_3,int param_4,f
             *(float *)(lVar10 + 0x34 + lVar12) = fVar17 * fVar5;
             *(float *)(lVar10 + 0x38 + lVar12) = fVar17 * fVar4;
             *(float *)(lVar10 + 0x3c + lVar12) = fVar17 * fVar6;
-            FUN_18026b990(lVar10,lVar12 + *(longlong *)(param_1[1] + 0x68));
+            mesh_recompute_normals_for_face(lVar10,lVar12 + *(longlong *)(param_1[1] + 0x68));
             uVar16 = uVar16 + 1;
           } while (uVar16 < uVar9);
         }
@@ -7820,7 +8138,7 @@ void FUN_18026beb0(longlong *param_1,longlong *param_2,int param_3,int param_4,f
           *(float *)(lVar10 + 0x34 + lVar12) = fVar17 * fVar5;
           *(float *)(lVar10 + 0x38 + lVar12) = fVar17 * fVar4;
           *(float *)(lVar10 + 0x3c + lVar12) = fVar17 * fVar6;
-          FUN_18026b990(lVar10,lVar12 + *(longlong *)(param_1[1] + 0x68));
+          mesh_recompute_normals_for_face(lVar10,lVar12 + *(longlong *)(param_1[1] + 0x68));
           uVar16 = uVar16 + 1;
         } while (uVar16 < uVar9);
       }
@@ -7832,8 +8150,8 @@ void FUN_18026beb0(longlong *param_1,longlong *param_2,int param_3,int param_4,f
     local_d8 = (code *)local_res20;
     uStack_d0 = &param_5;
     local_c8 = local_res18;
-    local_88 = FUN_180276580;
-    local_80 = FUN_180276470;
+    local_88 = rtti_lambda_physx_406c8303;
+    local_80 = physx_aabb_node_blend_transform;
     local_res8[0] = param_2;
     local_e8 = param_1;
     local_98[0] = (longlong *)crash_write_dump(DAT_180d9d9a8,0x28,8,DAT_180d0090c);
@@ -7851,7 +8169,7 @@ void FUN_18026beb0(longlong *param_1,longlong *param_2,int param_3,int param_4,f
     local_b0 = local_res20;
     uStack_a8 = &param_5;
     local_a0 = local_res18;
-    local_d8 = FUN_180276390;
+    local_d8 = rtti_lambda_physx_67e1ef83;
     uStack_d0 = (undefined4 *)&LAB_180276380;
     local_c0 = param_1;
     local_e8 = (longlong *)
@@ -7872,11 +8190,14 @@ void FUN_18026beb0(longlong *param_1,longlong *param_2,int param_3,int param_4,f
 
 
 
-/* FUN_18026c550 @ 0x18026c550 */
+// Function: mesh_set_normal_sign
+// Purpose: mirrors `mesh_recompute_normals_for_face` but takes a sign override.
+// Description: mirrors `mesh_recompute_normals_for_face` but takes a sign override.
+/* mesh_set_normal_sign @ 0x18026c550 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18026c550(longlong *param_1,int param_2,int param_3)
+void mesh_set_normal_sign(longlong *param_1,int param_2,int param_3)
 
 {
   float *pfVar1;
@@ -7934,7 +8255,7 @@ void FUN_18026c550(longlong *param_1,int param_2,int param_3)
       *(float *)(lVar6 + 0x34 + lVar14) = fVar3 * fVar18;
       *(float *)(lVar6 + 0x38 + lVar14) = fVar2 * fVar18;
       *(float *)(lVar6 + 0x3c + lVar14) = fVar4 * fVar18;
-      FUN_18026b990(*(longlong *)(*param_1 + 8),
+      mesh_recompute_normals_for_face(*(longlong *)(*param_1 + 8),
                     *(longlong *)(*(longlong *)(*param_1 + 8) + 0x68) + lVar13,lVar5,fVar16,fVar15,
                     fVar19);
       lVar13 = lVar13 + 0x5c;
@@ -7949,9 +8270,12 @@ void FUN_18026c550(longlong *param_1,int param_2,int param_3)
 
 
 
-/* FUN_18026c750 @ 0x18026c750 */
+// Function: mesh_vector_clear
+// Purpose: `struct_array_destroy` then `vector_grow_16byte` reset.
+// Description: `struct_array_destroy` then `vector_grow_16byte` reset.
+/* mesh_vector_clear @ 0x18026c750 */
 
-void FUN_18026c750(longlong param_1)
+void mesh_vector_clear(longlong param_1)
 
 {
   longlong lVar1;
@@ -7976,11 +8300,14 @@ void FUN_18026c750(longlong param_1)
 
 
 
-/* FUN_18026c7d0 @ 0x18026c7d0 */
+// Function: mesh_validate_no_pending_edits
+// Purpose: ulonglong-returning: returns `1` when there are no pending edits (uses `mesh_cache_mesh_stats`, `mesh_release_edit_lock`, `find_ancestor_...
+// Description: ulonglong-returning: returns `1` when there are no pending edits (uses `mesh_cache_mesh_stats`, `mesh_release_edit_lock`, `find_ancestor_with_component`).
+/* mesh_validate_no_pending_edits @ 0x18026c7d0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-ulonglong FUN_18026c7d0(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined4 param_4)
+ulonglong mesh_validate_no_pending_edits(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined4 param_4)
 
 {
   int *piVar1;
@@ -8126,6 +8453,9 @@ LAB_18026c9cf:
 
 
 
+// Function: mesh_weld_vertices
+// Purpose: mesh weld vertices.
+// Description: Already named function present in this module.
 /* mesh_weld_vertices @ 0x18026ca80 */
 
 void mesh_weld_vertices(longlong param_1)
@@ -8305,12 +8635,15 @@ void mesh_weld_vertices(longlong param_1)
 
 
 
-/* FUN_18026ceb0 @ 0x18026ceb0 */
+// Function: mesh_face_normalize
+// Purpose: normalises a face's normal and updates the cached data, then 4 quad-tris.
+// Description: normalises a face's normal and updates the cached data, then 4 quad-tris.
+/* mesh_face_normalize @ 0x18026ceb0 */
 
 /* WARNING: Type propagation algorithm not settling */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18026ceb0(undefined8 param_1,float *param_2,float *param_3,undefined8 param_4,
+void mesh_face_normalize(undefined8 param_1,float *param_2,float *param_3,undefined8 param_4,
                   float *param_5)
 
 {
@@ -8334,19 +8667,19 @@ void FUN_18026ceb0(undefined8 param_1,float *param_2,float *param_3,undefined8 p
   local_68 = 0;
   fVar8 = (float)((uint)(param_3[1] - param_2[1]) & DAT_180b28950);
   local_res10[2] = param_4;
-  uVar4 = FUN_1802716a0();
+  uVar4 = mesh_section_add_position();
   local_res10[0] = CONCAT44(local_res10[0]._4_4_,uVar4);
   uStack_54 = 0x7f7fffff;
   if (fVar8 <= fVar1 - fVar2) {
     local_60 = *param_3;
     fStack_5c = param_3[1];
     fStack_58 = param_3[2];
-    uVar4 = FUN_1802716a0(param_1,&local_60);
+    uVar4 = mesh_section_add_position(param_1,&local_60);
     local_60 = *param_3;
     fStack_58 = param_2[2];
     fStack_5c = *param_5 + param_3[1];
     uStack_54 = 0x7f7fffff;
-    uVar5 = FUN_1802716a0(param_1,&local_60);
+    uVar5 = mesh_section_add_position(param_1,&local_60);
     fStack_5c = *param_5 + param_2[1];
     local_60 = *param_2;
   }
@@ -8355,12 +8688,12 @@ void FUN_18026ceb0(undefined8 param_1,float *param_2,float *param_3,undefined8 p
     if (fStack_5c - param_2[1] <= 0.0) {
       local_60 = *param_3;
       fStack_58 = param_2[2];
-      uVar4 = FUN_1802716a0(param_1,&local_60);
+      uVar4 = mesh_section_add_position(param_1,&local_60);
       fStack_58 = param_3[2];
       uStack_54 = 0x7f7fffff;
       local_60 = *param_3 + *param_5;
       fStack_5c = param_3[1];
-      uVar5 = FUN_1802716a0(param_1,&local_60);
+      uVar5 = mesh_section_add_position(param_1,&local_60);
       local_60 = *param_2 + *param_5;
       fStack_58 = param_2[2];
       fStack_5c = param_2[1];
@@ -8369,43 +8702,46 @@ void FUN_18026ceb0(undefined8 param_1,float *param_2,float *param_3,undefined8 p
     local_60 = *param_2 + *param_5;
     fStack_58 = param_2[2];
     fStack_5c = param_2[1];
-    uVar4 = FUN_1802716a0(param_1,&local_60);
+    uVar4 = mesh_section_add_position(param_1,&local_60);
     local_60 = *param_3 + *param_5;
     fStack_58 = param_3[2];
     uStack_54 = 0x7f7fffff;
     fStack_5c = param_3[1];
-    uVar5 = FUN_1802716a0(param_1,&local_60);
+    uVar5 = mesh_section_add_position(param_1,&local_60);
     local_60 = *param_3;
     fStack_5c = param_3[1];
   }
   fStack_58 = param_2[2];
 LAB_18026d09d:
   uStack_54 = 0x7f7fffff;
-  uVar6 = FUN_1802716a0(param_1,&local_60);
+  uVar6 = mesh_section_add_position(param_1,&local_60);
   uVar3 = local_res10[2];
   local_res10[1] = 0;
   local_60 = _DAT_180b28730;
   fStack_5c = (float)_UNK_180b28734;
   fStack_58 = (float)_UNK_180b28738;
   uStack_54 = _UNK_180b2873c;
-  uVar7 = FUN_180271780(param_1,local_res10[0] & 0xffffffff,local_res10 + 1,local_res10[2],&local_60
+  uVar7 = mesh_section_add_face_5arg(param_1,local_res10[0] & 0xffffffff,local_res10 + 1,local_res10[2],&local_60
                        );
   local_res10[0] = 0;
-  uVar4 = FUN_180271780(param_1,uVar4,local_res10,uVar3,&local_60);
+  uVar4 = mesh_section_add_face_5arg(param_1,uVar4,local_res10,uVar3,&local_60);
   local_res10[0] = 0;
-  uVar5 = FUN_180271780(param_1,uVar5,local_res10,uVar3,&local_60);
-  FUN_180271ab0(param_1,uVar7,uVar4,uVar5);
-  uVar4 = FUN_180271780(param_1,uVar6,&local_68,local_res10[2],&local_60);
-  FUN_180271ab0(param_1,uVar7,uVar5,uVar4);
+  uVar5 = mesh_section_add_face_5arg(param_1,uVar5,local_res10,uVar3,&local_60);
+  mesh_section_add_face_3arg(param_1,uVar7,uVar4,uVar5);
+  uVar4 = mesh_section_add_face_5arg(param_1,uVar6,&local_68,local_res10[2],&local_60);
+  mesh_section_add_face_3arg(param_1,uVar7,uVar5,uVar4);
   return;
 }
 
 
 
 
-/* FUN_18026d190 @ 0x18026d190 */
+// Function: mesh_face_normalize_simple
+// Purpose: 2-arg variant (no `param_4` UV).
+// Description: 2-arg variant (no `param_4` UV).
+/* mesh_face_normalize_simple @ 0x18026d190 */
 
-void FUN_18026d190(longlong param_1,float *param_2,float *param_3)
+void mesh_face_normalize_simple(longlong param_1,float *param_2,float *param_3)
 
 {
   undefined8 *puVar1;
@@ -8644,9 +8980,12 @@ void FUN_18026d190(longlong param_1,float *param_2,float *param_3)
 
 
 
-/* FUN_18026d680 @ 0x18026d680 */
+// Function: mesh_face_compute_planar_uvs
+// Purpose: computes planar UVs for a face; uses `mesh_section_add_position`/`mesh_section_add_face_5arg`/`mesh_section_build_quad_5arg`/`mesh_section_build_triangle_7arg`.
+// Description: computes planar UVs for a face; uses `mesh_section_add_position`/`mesh_section_add_face_5arg`/`mesh_section_build_quad_5arg`/`mesh_section_build_triangle_7arg`.
+/* mesh_face_compute_planar_uvs @ 0x18026d680 */
 
-void FUN_18026d680(longlong param_1,float *param_2,float *param_3,float *param_4,int *param_5)
+void mesh_face_compute_planar_uvs(longlong param_1,float *param_2,float *param_3,float *param_4,int *param_5)
 
 {
   longlong lVar1;
@@ -8867,7 +9206,7 @@ void FUN_18026d680(longlong param_1,float *param_2,float *param_3,float *param_4
           local_ec = fVar8 * fVar10;
           local_d8 = fVar13;
           local_d4 = param_2[1];
-          FUN_180271d50(param_1,&local_d8,&local_f0,&local_118,&local_110,&local_res8);
+          mesh_section_build_quad_5arg(param_1,&local_d8,&local_f0,&local_118,&local_110,&local_res8);
           fVar7 = *param_3;
         }
         else {
@@ -8880,7 +9219,7 @@ void FUN_18026d680(longlong param_1,float *param_2,float *param_3,float *param_4
           local_f4 = fVar8 * fVar10;
           local_e8 = fVar13;
           local_e4 = param_2[1];
-          FUN_180271d50(param_1,&local_e8,&local_f8,&local_118,&local_100,&local_res8);
+          mesh_section_build_quad_5arg(param_1,&local_e8,&local_f8,&local_118,&local_100,&local_res8);
           fVar7 = *param_3;
           fVar11 = fVar7;
         }
@@ -8913,7 +9252,7 @@ void FUN_18026d680(longlong param_1,float *param_2,float *param_3,float *param_4
         local_f4 = fVar17;
         local_ec = fVar18;
         local_e8 = local_d8;
-        FUN_180271b90(param_1,&local_110,&local_e8,&local_d8,&local_100,&local_f8,&local_f0,
+        mesh_section_build_triangle_7arg(param_1,&local_110,&local_e8,&local_d8,&local_100,&local_f8,&local_f0,
                       &local_res8);
         fVar12 = *param_4;
         local_100 = fVar14 + fVar15;
@@ -8933,7 +9272,7 @@ void FUN_18026d680(longlong param_1,float *param_2,float *param_3,float *param_4
         fStack_fc = fVar18;
         local_f4 = fVar18;
         local_ec = fVar17;
-        FUN_180271b90(param_1,&local_110,&local_e8,&local_d8,&local_100,&local_f8,&local_f0,
+        mesh_section_build_triangle_7arg(param_1,&local_110,&local_e8,&local_d8,&local_100,&local_f8,&local_f0,
                       &local_res8);
         fVar12 = *param_4;
         local_f8 = fVar14 + fVar15;
@@ -8956,7 +9295,7 @@ void FUN_18026d680(longlong param_1,float *param_2,float *param_3,float *param_4
       local_108 = 0;
       local_104 = 0x7f7fffff;
       fStack_fc = local_f4;
-      FUN_180271b90(param_1,&local_110,&local_e8,&local_d8,&local_100,&local_f8,&local_f0,
+      mesh_section_build_triangle_7arg(param_1,&local_110,&local_e8,&local_d8,&local_100,&local_f8,&local_f0,
                     &local_res8);
     }
     *(undefined1 *)(param_1 + 0x30) = 1;
@@ -8967,9 +9306,12 @@ void FUN_18026d680(longlong param_1,float *param_2,float *param_3,float *param_4
 
 
 
-/* FUN_18026ddb0 @ 0x18026ddb0 */
+// Function: mesh_face_compute_planar_uvs_alt
+// Purpose: alternate planar-UV path.
+// Description: alternate planar-UV path.
+/* mesh_face_compute_planar_uvs_alt @ 0x18026ddb0 */
 
-void FUN_18026ddb0(longlong param_1,float *param_2,float *param_3,float *param_4,int *param_5)
+void mesh_face_compute_planar_uvs_alt(longlong param_1,float *param_2,float *param_3,float *param_4,int *param_5)
 
 {
   longlong lVar1;
@@ -9190,7 +9532,7 @@ void FUN_18026ddb0(longlong param_1,float *param_2,float *param_3,float *param_4
           local_ec = fVar9;
           local_d8 = *param_2;
           local_d4 = fVar13;
-          FUN_180271f60(param_1,&local_d8,&local_f0,&local_118,&local_110,&local_res8);
+          mesh_section_build_quad_6arg(param_1,&local_d8,&local_f0,&local_118,&local_110,&local_res8);
           fVar7 = param_3[1];
         }
         else {
@@ -9203,7 +9545,7 @@ void FUN_18026ddb0(longlong param_1,float *param_2,float *param_3,float *param_4
           local_f8 = fVar8 * fVar12;
           local_e8 = *param_2;
           local_e4 = fVar13;
-          FUN_180271f60(param_1,&local_e8,&local_f8,&local_118,&local_100,&local_res8);
+          mesh_section_build_quad_6arg(param_1,&local_e8,&local_f8,&local_118,&local_100,&local_res8);
           fVar7 = param_3[1];
           fVar11 = fVar7;
         }
@@ -9233,7 +9575,7 @@ void FUN_18026ddb0(longlong param_1,float *param_2,float *param_3,float *param_4
         _local_110 = CONCAT44(local_e4 - fVar13,local_d8);
         fStack_fc = fVar18;
         local_d4 = local_e4;
-        FUN_180271b90(param_1,&local_110,&local_e8,&local_d8,&local_100,&local_f8,&local_f0,
+        mesh_section_build_triangle_7arg(param_1,&local_110,&local_e8,&local_d8,&local_100,&local_f8,&local_f0,
                       &local_res8);
         fVar13 = *param_4;
         fVar12 = *param_2;
@@ -9250,7 +9592,7 @@ void FUN_18026ddb0(longlong param_1,float *param_2,float *param_3,float *param_4
         _local_110 = CONCAT44(local_e4 - fVar13,local_e8);
         fStack_fc = fVar17;
         local_d4 = local_e4;
-        FUN_180271b90(param_1,&local_110,&local_e8,&local_d8,&local_100,&local_f8,&local_f0,
+        mesh_section_build_triangle_7arg(param_1,&local_110,&local_e8,&local_d8,&local_100,&local_f8,&local_f0,
                       &local_res8);
         local_e8 = *param_3;
         fVar13 = *param_4;
@@ -9273,7 +9615,7 @@ void FUN_18026ddb0(longlong param_1,float *param_2,float *param_3,float *param_4
       fStack_fc = fVar18;
       local_f8 = local_100;
       local_f4 = fVar17;
-      FUN_180271b90(param_1,&local_110,&local_e8,&local_d8,&local_100,&local_f8,&local_f0,
+      mesh_section_build_triangle_7arg(param_1,&local_110,&local_e8,&local_d8,&local_100,&local_f8,&local_f0,
                     &local_res8);
     }
     *(undefined1 *)(param_1 + 0x30) = 1;
@@ -9284,9 +9626,12 @@ void FUN_18026ddb0(longlong param_1,float *param_2,float *param_3,float *param_4
 
 
 
-/* FUN_18026e4a0 @ 0x18026e4a0 */
+// Function: mesh_face_compute_planar_uvs_simpler
+// Purpose: 3-arg variant; the same algorithm but skips the `param_5` UV bounds calc.
+// Description: 3-arg variant; the same algorithm but skips the `param_5` UV bounds calc.
+/* mesh_face_compute_planar_uvs_simpler @ 0x18026e4a0 */
 
-void FUN_18026e4a0(longlong param_1,float *param_2,float *param_3,float param_4)
+void mesh_face_compute_planar_uvs_simpler(longlong param_1,float *param_2,float *param_3,float param_4)
 
 {
   undefined8 *puVar1;
@@ -9598,9 +9943,12 @@ void FUN_18026e4a0(longlong param_1,float *param_2,float *param_3,float param_4)
 
 
 
-/* FUN_18026eae0 @ 0x18026eae0 */
+// Function: mesh_face_compute_planar_uvs_v2
+// Purpose: wider (5-arg) variant with 6 UV bounds.
+// Description: wider (5-arg) variant with 6 UV bounds.
+/* mesh_face_compute_planar_uvs_v2 @ 0x18026eae0 */
 
-void FUN_18026eae0(longlong param_1,float *param_2,float *param_3,float *param_4,int *param_5,
+void mesh_face_compute_planar_uvs_v2(longlong param_1,float *param_2,float *param_3,float *param_4,int *param_5,
                   float param_6)
 
 {
@@ -9821,7 +10169,7 @@ void FUN_18026eae0(longlong param_1,float *param_2,float *param_3,float *param_4
           local_ec = fVar10 * fVar13;
           local_d8 = fVar7;
           local_d4 = param_2[1];
-          FUN_180271d50(param_1,&local_d8,&local_f0,&local_118,&local_110,&local_res8);
+          mesh_section_build_quad_5arg(param_1,&local_d8,&local_f0,&local_118,&local_110,&local_res8);
           fVar9 = *param_3;
         }
         else {
@@ -9834,7 +10182,7 @@ void FUN_18026eae0(longlong param_1,float *param_2,float *param_3,float *param_4
           local_f4 = fVar10 * fVar13;
           local_e8 = fVar7;
           local_e4 = param_2[1];
-          FUN_180271d50(param_1,&local_e8,&local_f8,&local_118,&local_100,&local_res8);
+          mesh_section_build_quad_5arg(param_1,&local_e8,&local_f8,&local_118,&local_100,&local_res8);
           fVar12 = *param_3;
           fVar9 = fVar12;
         }
@@ -9867,7 +10215,7 @@ void FUN_18026eae0(longlong param_1,float *param_2,float *param_3,float *param_4
         local_f4 = fVar16;
         local_ec = fVar17;
         local_e8 = local_d8;
-        FUN_180271b90(param_1,&local_110,&local_e8,&local_d8,&local_100,&local_f8,&local_f0,
+        mesh_section_build_triangle_7arg(param_1,&local_110,&local_e8,&local_d8,&local_100,&local_f8,&local_f0,
                       &local_res8);
         fVar9 = *param_4;
         local_100 = fVar14 + fVar8;
@@ -9887,7 +10235,7 @@ void FUN_18026eae0(longlong param_1,float *param_2,float *param_3,float *param_4
         fStack_fc = fVar17;
         local_f4 = fVar17;
         local_ec = fVar16;
-        FUN_180271b90(param_1,&local_110,&local_e8,&local_d8,&local_100,&local_f8,&local_f0,
+        mesh_section_build_triangle_7arg(param_1,&local_110,&local_e8,&local_d8,&local_100,&local_f8,&local_f0,
                       &local_res8);
         fVar9 = *param_4;
         local_f8 = fVar14 + fVar8;
@@ -9910,7 +10258,7 @@ void FUN_18026eae0(longlong param_1,float *param_2,float *param_3,float *param_4
       local_108 = 0;
       local_104 = 0x7f7fffff;
       fStack_fc = local_f4;
-      FUN_180271b90(param_1,&local_110,&local_e8,&local_d8,&local_100,&local_f8,&local_f0,
+      mesh_section_build_triangle_7arg(param_1,&local_110,&local_e8,&local_d8,&local_100,&local_f8,&local_f0,
                     &local_res8);
     }
   }
@@ -9920,9 +10268,12 @@ void FUN_18026eae0(longlong param_1,float *param_2,float *param_3,float *param_4
 
 
 
-/* FUN_18026f210 @ 0x18026f210 */
+// Function: mesh_face_compute_planar_uvs_v3
+// Purpose: widest variant with full `param_6`/`param_7`.
+// Description: widest variant with full `param_6`/`param_7`.
+/* mesh_face_compute_planar_uvs_v3 @ 0x18026f210 */
 
-void FUN_18026f210(longlong param_1,float *param_2,float *param_3,float *param_4,int *param_5,
+void mesh_face_compute_planar_uvs_v3(longlong param_1,float *param_2,float *param_3,float *param_4,int *param_5,
                   float param_6)
 
 {
@@ -10143,7 +10494,7 @@ void FUN_18026f210(longlong param_1,float *param_2,float *param_3,float *param_4
           local_ec = fVar12;
           local_d8 = *param_2;
           local_d4 = fVar9;
-          FUN_180271d50(param_1,&local_d8,&local_f0,&local_118,&local_110,&local_res8);
+          mesh_section_build_quad_5arg(param_1,&local_d8,&local_f0,&local_118,&local_110,&local_res8);
           fVar10 = param_2[1];
         }
         else {
@@ -10156,7 +10507,7 @@ void FUN_18026f210(longlong param_1,float *param_2,float *param_3,float *param_4
           local_f8 = fVar11 * fVar13;
           local_e8 = *param_2;
           local_e4 = fVar10;
-          FUN_180271d50(param_1,&local_e8,&local_f8,&local_118,&local_100,&local_res8);
+          mesh_section_build_quad_5arg(param_1,&local_e8,&local_f8,&local_118,&local_100,&local_res8);
           fVar10 = param_2[1];
           fVar9 = fVar10;
         }
@@ -10186,7 +10537,7 @@ void FUN_18026f210(longlong param_1,float *param_2,float *param_3,float *param_4
         local_e8 = local_d8 + fVar13;
         local_110 = CONCAT44(fVar10 - fVar13,local_d8);
         fStack_fc = fVar17;
-        FUN_180271b90(param_1,&local_110,&local_e8,&local_d8,&local_100,&local_f8,&local_f0,
+        mesh_section_build_triangle_7arg(param_1,&local_110,&local_e8,&local_d8,&local_100,&local_f8,&local_f0,
                       &local_res8);
         fVar13 = *param_4;
         fVar10 = *param_2;
@@ -10201,7 +10552,7 @@ void FUN_18026f210(longlong param_1,float *param_2,float *param_3,float *param_4
         local_d8 = local_e8 - fVar13;
         local_110 = CONCAT44(fVar10 - fVar13,local_e8);
         fStack_fc = fVar16;
-        FUN_180271b90(param_1,&local_110,&local_e8,&local_d8,&local_100,&local_f8,&local_f0,
+        mesh_section_build_triangle_7arg(param_1,&local_110,&local_e8,&local_d8,&local_100,&local_f8,&local_f0,
                       &local_res8);
         local_e8 = *param_3;
         fVar13 = *param_4;
@@ -10224,7 +10575,7 @@ void FUN_18026f210(longlong param_1,float *param_2,float *param_3,float *param_4
       fStack_fc = fVar17;
       local_f8 = local_100;
       local_f4 = fVar16;
-      FUN_180271b90(param_1,&local_110,&local_e8,&local_d8,&local_100,&local_f8,&local_f0,
+      mesh_section_build_triangle_7arg(param_1,&local_110,&local_e8,&local_d8,&local_100,&local_f8,&local_f0,
                     &local_res8);
     }
     *(undefined1 *)(param_1 + 0x30) = 1;
@@ -10236,11 +10587,14 @@ void FUN_18026f210(longlong param_1,float *param_2,float *param_3,float *param_4
 
 
 
-/* FUN_18026f8f0 @ 0x18026f8f0 */
+// Function: mesh_generate_uv_grid
+// Purpose: generates a quad-strip UV grid (`vector_grow_*` + `mesh_section_add_position`/`mesh_section_add_face_5arg`/`mesh_section_add_face_3arg`).
+// Description: generates a quad-strip UV grid (`vector_grow_*` + `mesh_section_add_position`/`mesh_section_add_face_5arg`/`mesh_section_add_face_3arg`).
+/* mesh_generate_uv_grid @ 0x18026f8f0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18026f8f0(longlong param_1,float *param_2,int *param_3,float *param_4,int param_5)
+void mesh_generate_uv_grid(longlong param_1,float *param_2,int *param_3,float *param_4,int param_5)
 
 {
   longlong lVar1;
@@ -10264,9 +10618,9 @@ void FUN_18026f8f0(longlong param_1,float *param_2,int *param_3,float *param_4,i
   undefined8 local_68;
   undefined8 uStack_60;
   
-  FUN_18026c750();
+  mesh_vector_clear();
   iVar5 = (*param_3 + 1) * (param_3[1] + 1);
-  FUN_180270ca0(param_1,iVar5);
+  mesh_vertex_post_process(param_1,iVar5);
   lVar1 = *(longlong *)(param_1 + 8);
   iVar8 = 8;
   if ((*(int *)(lVar1 + 100) < iVar5) && (iVar4 = *(int *)(lVar1 + 100), iVar4 < iVar5)) {
@@ -10313,11 +10667,11 @@ void FUN_18026f8f0(longlong param_1,float *param_2,int *param_3,float *param_4,i
           fVar12 = (float)iVar8 * param_4[1] + param_2[1];
           local_78 = fVar11;
           local_74 = fVar12;
-          uVar3 = FUN_1802716a0(param_1,&local_78);
+          uVar3 = mesh_section_add_position(param_1,&local_78);
           param_5 = 0xffffffff;
           local_res8 = fVar11 / ((float)*param_3 * *param_4);
           local_resc = fVar12 / ((float)param_3[1] * param_4[1]);
-          FUN_180271780(param_1,uVar3,&local_res8,&param_5,&local_68);
+          mesh_section_add_face_5arg(param_1,uVar3,&local_res8,&param_5,&local_68);
           iVar6 = iVar6 + 1;
           iVar4 = *param_3 + 1;
         } while (iVar6 < iVar4);
@@ -10344,7 +10698,7 @@ void FUN_18026f8f0(longlong param_1,float *param_2,int *param_3,float *param_4,i
           if (uVar10 == 0) {
             iVar6 = iVar5;
           }
-          FUN_180271ab0(param_1,iVar4,iVar9,iVar6 * iVar7 + 1 + iVar8);
+          mesh_section_add_face_3arg(param_1,iVar4,iVar9,iVar6 * iVar7 + 1 + iVar8);
           iVar6 = iVar5;
           if (uVar10 == 0) {
             iVar6 = param_5;
@@ -10354,7 +10708,7 @@ void FUN_18026f8f0(longlong param_1,float *param_2,int *param_3,float *param_4,i
             iVar2 = iVar9;
             iVar4 = iVar4 + 1;
           }
-          FUN_180271ab0(param_1,iVar4,iVar2,iVar6 * iVar7 + 1 + iVar8);
+          mesh_section_add_face_3arg(param_1,iVar4,iVar2,iVar6 * iVar7 + 1 + iVar8);
           iVar4 = param_3[1];
           param_5 = iVar5;
         } while (iVar5 < iVar4);
@@ -10371,9 +10725,12 @@ void FUN_18026f8f0(longlong param_1,float *param_2,int *param_3,float *param_4,i
 
 
 
-/* FUN_18026fbe0 @ 0x18026fbe0 */
+// Function: rgl_box3d_compare
+// Purpose: 1-byte box comparator used in `physx_aabb_node_insertion_sort` (insertion sort) 鈥?returns `1` when `a 鈮?b`.
+// Description: 1-byte box comparator used in `physx_aabb_node_insertion_sort` (insertion sort) 鈥?returns `1` when `a 鈮?b`.
+/* rgl_box3d_compare @ 0x18026fbe0 */
 
-ulonglong FUN_18026fbe0(uint *param_1,int *param_2)
+ulonglong rgl_box3d_compare(uint *param_1,int *param_2)
 
 {
   uint uVar1;
@@ -10392,9 +10749,12 @@ ulonglong FUN_18026fbe0(uint *param_1,int *param_2)
 
 
 
-/* FUN_18026fc00 @ 0x18026fc00 */
+// Function: mesh_face_edge_sort_compare
+// Purpose: `FUN_1800f7e50`-based comparator; the full edge-sorter body.
+// Description: `FUN_1800f7e50`-based comparator; the full edge-sorter body.
+/* mesh_face_edge_sort_compare @ 0x18026fc00 */
 
-longlong FUN_18026fc00(longlong param_1,longlong param_2,longlong param_3,float *param_4,
+longlong mesh_face_edge_sort_compare(longlong param_1,longlong param_2,longlong param_3,float *param_4,
                       float param_5)
 
 {
@@ -10658,25 +11018,25 @@ LAB_18026ff10:
     for (lVar13 = lVar25; lVar13 != 0; lVar13 = lVar13 >> 1) {
       iVar17 = iVar17 + 1;
     }
-    FUN_180276660(piVar11,piStack_1e0,(longlong)(iVar17 + -1) * 2);
+    physx_aabb_node_recursive_compare(piVar11,piStack_1e0,(longlong)(iVar17 + -1) * 2);
     if (lVar25 < 0x1d) {
-      FUN_1802762e0(piVar11,piVar22);
+      physx_aabb_node_insertion_sort(piVar11,piVar22);
     }
     else {
       piVar10 = piVar11 + 0x38;
-      FUN_1802762e0(piVar11,piVar10);
+      physx_aabb_node_insertion_sort(piVar11,piVar10);
       if (piVar10 != piVar22) {
         piVar30 = piVar11 + 0x36;
         do {
           local_1c0 = *(undefined8 *)piVar10;
-          cVar8 = FUN_18026fbe0(&local_1c0,piVar30);
+          cVar8 = rgl_box3d_compare(&local_1c0,piVar30);
           piVar21 = piVar10;
           if (cVar8 != '\0') {
             do {
               *(undefined8 *)piVar21 =
                    *(undefined8 *)((longlong)piVar21 + ((longlong)piVar30 - (longlong)piVar10));
               piVar21 = piVar21 + -2;
-              cVar8 = FUN_18026fbe0(&local_1c0,
+              cVar8 = rgl_box3d_compare(&local_1c0,
                                     (longlong)piVar21 + ((longlong)piVar30 - (longlong)piVar10));
             } while (cVar8 != '\0');
           }
@@ -10784,7 +11144,7 @@ LAB_18027021b:
   lVar13 = *(longlong *)(param_3 + 0x210);
   lVar25 = lVar13;
   local_c8 = lVar13;
-  cVar8 = FUN_180276f60(param_4);
+  cVar8 = aabb_intersects_ray(param_4);
   fVar41 = DAT_180b27598;
   if ((((cVar8 == '\0') || (DAT_180b26924 <= (float)((uint)param_4[0xc] & DAT_180b28950))) ||
       (DAT_180b26924 <= (float)((uint)param_4[0xd] & DAT_180b28950))) ||
@@ -11180,9 +11540,12 @@ LAB_180270b0f:
 
 
 
-/* FUN_180270ca0 @ 0x180270ca0 */
+// Function: mesh_vertex_post_process
+// Purpose: `vector_grow_16byte` and a no-op post-pass.
+// Description: `vector_grow_16byte` and a no-op post-pass.
+/* mesh_vertex_post_process @ 0x180270ca0 */
 
-void FUN_180270ca0(longlong param_1,int param_2)
+void mesh_vertex_post_process(longlong param_1,int param_2)
 
 {
   int iVar1;
@@ -11227,9 +11590,12 @@ void FUN_180270ca0(longlong param_1,int param_2)
 
 
 
-/* FUN_180270d30 @ 0x180270d30 */
+// Function: mesh_vertex_post_process_pass
+// Purpose: 1-arg pass; `memcpy` + `vector_grow_16byte`.
+// Description: 1-arg pass; `memcpy` + `vector_grow_16byte`.
+/* mesh_vertex_post_process_pass @ 0x180270d30 */
 
-void FUN_180270d30(longlong param_1)
+void mesh_vertex_post_process_pass(longlong param_1)
 
 {
   int iVar1;
@@ -11253,15 +11619,18 @@ void FUN_180270d30(longlong param_1)
 
 
 
-/* FUN_180270d90 @ 0x180270d90 */
+// Function: mesh_log_invalid_positions
+// Purpose: calls `mesh_foreach_invalid_position_callback`, then `log_message_masked` with the `"%d invalid position(s) found for mesh %s..."` literal.
+// Description: calls `mesh_foreach_invalid_position_callback`, then `log_message_masked` with the `"%d invalid position(s) found for mesh %s..."` literal.
+/* mesh_log_invalid_positions @ 0x180270d90 */
 
-int FUN_180270d90(longlong *param_1)
+int mesh_log_invalid_positions(longlong *param_1)
 
 {
   int iVar1;
   undefined1 *puVar2;
   
-  iVar1 = FUN_180271040(param_1[1]);
+  iVar1 = mesh_foreach_invalid_position_callback(param_1[1]);
   if ((10 < iVar1) ||
      ((int)(*(int *)(param_1[1] + 0x88) + (*(int *)(param_1[1] + 0x88) >> 0x1f & 3U)) >> 2 < iVar1))
   {
@@ -11280,9 +11649,12 @@ int FUN_180270d90(longlong *param_1)
 
 
 
-/* FUN_180270f20 @ 0x180270f20 */
+// Function: mesh_vertex_set_tangent
+// Purpose: writes tangent + recomputed bitangent at the right slot.
+// Description: writes tangent + recomputed bitangent at the right slot.
+/* mesh_vertex_set_tangent @ 0x180270f20 */
 
-void FUN_180270f20(longlong param_1,float *param_2,uint param_3,int param_4,int param_5)
+void mesh_vertex_set_tangent(longlong param_1,float *param_2,uint param_3,int param_4,int param_5)
 
 {
   float fVar1;
@@ -11316,9 +11688,12 @@ void FUN_180270f20(longlong param_1,float *param_2,uint param_3,int param_4,int 
 
 
 
-/* FUN_180271040 @ 0x180271040 */
+// Function: mesh_foreach_invalid_position_callback
+// Purpose: constructs a `FUN_180492be0` callback context and calls into the engine validation iterator; returns 0.
+// Description: constructs a `FUN_180492be0` callback context and calls into the engine validation iterator; returns 0.
+/* mesh_foreach_invalid_position_callback @ 0x180271040 */
 
-undefined8 FUN_180271040(undefined8 param_1)
+undefined8 mesh_foreach_invalid_position_callback(undefined8 param_1)
 
 {
   undefined1 **local_58;
@@ -11333,11 +11708,11 @@ undefined8 FUN_180271040(undefined8 param_1)
   
   local_48 = &LAB_180270e30;
   local_18 = 0;
-  local_40 = FUN_1802682e0;
+  local_40 = skeleton_validate_callback;
   local_38 = &LAB_180270e40;
   local_30 = &LAB_180270e90;
   local_28 = &LAB_180270ed0;
-  local_20 = FUN_180270f20;
+  local_20 = mesh_vertex_set_tangent;
   local_58 = &local_48;
   local_50 = param_1;
   FUN_180492be0(&local_58);
@@ -11347,11 +11722,14 @@ undefined8 FUN_180271040(undefined8 param_1)
 
 
 
-/* FUN_1802710b0 @ 0x1802710b0 */
+// Function: mesh_compute_vertex_normals
+// Purpose: computes per-vertex normals by averaging adjacent face normals; uses `rsqrtss` for the normalisation.
+// Description: computes per-vertex normals by averaging adjacent face normals; uses `rsqrtss` for the normalisation.
+/* mesh_compute_vertex_normals @ 0x1802710b0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1802710b0(longlong param_1,char param_2,undefined8 param_3,undefined8 param_4)
+void mesh_compute_vertex_normals(longlong param_1,char param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined4 *puVar1;
@@ -11630,9 +12008,12 @@ void FUN_1802710b0(longlong param_1,char param_2,undefined8 param_3,undefined8 p
 
 
 
-/* FUN_1802716a0 @ 0x1802716a0 */
+// Function: mesh_section_add_position
+// Purpose: `vector_grow_16byte` + writes a 16-byte position slot.
+// Description: `vector_grow_16byte` + writes a 16-byte position slot.
+/* mesh_section_add_position @ 0x1802716a0 */
 
-int FUN_1802716a0(longlong param_1,undefined8 *param_2)
+int mesh_section_add_position(longlong param_1,undefined8 *param_2)
 
 {
   undefined4 *puVar1;
@@ -11697,11 +12078,14 @@ int FUN_1802716a0(longlong param_1,undefined8 *param_2)
 
 
 
-/* FUN_180271780 @ 0x180271780 */
+// Function: mesh_section_add_face_5arg
+// Purpose: 5-arg face add; same shape as the 4-arg but takes a UV bounds.
+// Description: 5-arg face add; same shape as the 4-arg but takes a UV bounds.
+/* mesh_section_add_face_5arg @ 0x180271780 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-int FUN_180271780(longlong param_1,undefined4 param_2,undefined8 *param_3,undefined4 *param_4,
+int mesh_section_add_face_5arg(longlong param_1,undefined4 param_2,undefined8 *param_3,undefined4 *param_4,
                  undefined8 *param_5)
 
 {
@@ -11788,11 +12172,14 @@ int FUN_180271780(longlong param_1,undefined4 param_2,undefined8 *param_3,undefi
 
 
 
-/* FUN_180271910 @ 0x180271910 */
+// Function: mesh_section_add_face_6arg
+// Purpose: 6-arg face add.
+// Description: 6-arg face add.
+/* mesh_section_add_face_6arg @ 0x180271910 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-int FUN_180271910(longlong param_1,undefined4 param_2,undefined8 *param_3,undefined8 *param_4,
+int mesh_section_add_face_6arg(longlong param_1,undefined4 param_2,undefined8 *param_3,undefined8 *param_4,
                  undefined4 *param_5,undefined8 *param_6)
 
 {
@@ -11880,9 +12267,12 @@ int FUN_180271910(longlong param_1,undefined4 param_2,undefined8 *param_3,undefi
 
 
 
-/* FUN_180271ab0 @ 0x180271ab0 */
+// Function: mesh_section_add_face_3arg
+// Purpose: 3-arg face add; minimal.
+// Description: 3-arg face add; minimal.
+/* mesh_section_add_face_3arg @ 0x180271ab0 */
 
-int FUN_180271ab0(longlong param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+int mesh_section_add_face_3arg(longlong param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   int iVar1;
@@ -11914,11 +12304,14 @@ int FUN_180271ab0(longlong param_1,undefined4 param_2,undefined4 param_3,undefin
 
 
 
-/* FUN_180271b90 @ 0x180271b90 */
+// Function: mesh_section_build_triangle_7arg
+// Purpose: builds a triangle from 3 `mesh_section_add_position`/`mesh_section_add_face_*` calls.
+// Description: builds a triangle from 3 `mesh_section_add_position`/`mesh_section_add_face_*` calls.
+/* mesh_section_build_triangle_7arg @ 0x180271b90 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180271b90(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+void mesh_section_build_triangle_7arg(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
                   undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
@@ -11930,26 +12323,29 @@ void FUN_180271b90(undefined8 param_1,undefined8 param_2,undefined8 param_3,unde
   undefined4 uStack_10;
   undefined4 uStack_c;
   
-  uVar1 = FUN_1802716a0();
-  uVar2 = FUN_1802716a0(param_1,param_3);
-  uVar3 = FUN_1802716a0(param_1,param_4);
+  uVar1 = mesh_section_add_position();
+  uVar2 = mesh_section_add_position(param_1,param_3);
+  uVar3 = mesh_section_add_position(param_1,param_4);
   local_18 = _DAT_180b28730;
   uStack_14 = _UNK_180b28734;
   uStack_10 = _UNK_180b28738;
   uStack_c = _UNK_180b2873c;
-  uVar1 = FUN_180271780(param_1,uVar1,param_5,param_8,&local_18);
-  uVar2 = FUN_180271780(param_1,uVar2,param_6,param_8,&local_18);
-  uVar3 = FUN_180271780(param_1,uVar3,param_7,param_8,&local_18);
-  FUN_180271ab0(param_1,uVar1,uVar2,uVar3);
+  uVar1 = mesh_section_add_face_5arg(param_1,uVar1,param_5,param_8,&local_18);
+  uVar2 = mesh_section_add_face_5arg(param_1,uVar2,param_6,param_8,&local_18);
+  uVar3 = mesh_section_add_face_5arg(param_1,uVar3,param_7,param_8,&local_18);
+  mesh_section_add_face_3arg(param_1,uVar1,uVar2,uVar3);
   return;
 }
 
 
 
 
-/* FUN_180271c70 @ 0x180271c70 */
+// Function: mesh_section_build_triangle_8arg
+// Purpose: 8-arg triangle builder.
+// Description: 8-arg triangle builder.
+/* mesh_section_build_triangle_8arg @ 0x180271c70 */
 
-void FUN_180271c70(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+void mesh_section_build_triangle_8arg(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
                   undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
                   undefined8 param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
                   undefined8 param_13)
@@ -11959,24 +12355,27 @@ void FUN_180271c70(undefined8 param_1,undefined8 param_2,undefined8 param_3,unde
   undefined4 uVar2;
   undefined4 uVar3;
   
-  uVar1 = FUN_1802716a0();
-  uVar2 = FUN_1802716a0(param_1,param_3);
-  uVar3 = FUN_1802716a0(param_1,param_4);
-  uVar1 = FUN_180271780(param_1,uVar1,param_8,param_11,param_5);
-  uVar2 = FUN_180271780(param_1,uVar2,param_9,param_12,param_6);
-  uVar3 = FUN_180271780(param_1,uVar3,param_10,param_13,param_7);
-  FUN_180271ab0(param_1,uVar1,uVar2,uVar3);
+  uVar1 = mesh_section_add_position();
+  uVar2 = mesh_section_add_position(param_1,param_3);
+  uVar3 = mesh_section_add_position(param_1,param_4);
+  uVar1 = mesh_section_add_face_5arg(param_1,uVar1,param_8,param_11,param_5);
+  uVar2 = mesh_section_add_face_5arg(param_1,uVar2,param_9,param_12,param_6);
+  uVar3 = mesh_section_add_face_5arg(param_1,uVar3,param_10,param_13,param_7);
+  mesh_section_add_face_3arg(param_1,uVar1,uVar2,uVar3);
   return;
 }
 
 
 
 
-/* FUN_180271d50 @ 0x180271d50 */
+// Function: mesh_section_build_quad_5arg
+// Purpose: builds a quad from 4 `mesh_section_add_position` calls.
+// Description: builds a quad from 4 `mesh_section_add_position` calls.
+/* mesh_section_build_quad_5arg @ 0x180271d50 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180271d50(undefined8 param_1,float *param_2,float *param_3,float *param_4,
+void mesh_section_build_quad_5arg(undefined8 param_1,float *param_2,float *param_3,float *param_4,
                   undefined8 param_5,undefined8 param_6)
 
 {
@@ -11996,16 +12395,16 @@ void FUN_180271d50(undefined8 param_1,float *param_2,float *param_3,float *param
   local_58 = *(undefined8 *)param_2;
   uStack_50 = CONCAT44(0x7f7fffff,param_2[2]);
   local_res20 = param_4;
-  uVar4 = FUN_1802716a0(param_2[2],&local_58);
+  uVar4 = mesh_section_add_position(param_2[2],&local_58);
   uStack_50 = CONCAT44(0x7f7fffff,param_2[2]);
   local_58 = CONCAT44(param_2[1],*param_2 + *param_3);
-  uVar5 = FUN_1802716a0(param_1,&local_58);
+  uVar5 = mesh_section_add_position(param_1,&local_58);
   uStack_50 = CONCAT44(0x7f7fffff,param_2[2]);
   local_58 = CONCAT44(param_3[1] + param_2[1],*param_2 + *param_3);
-  uVar6 = FUN_1802716a0(param_1,&local_58);
+  uVar6 = mesh_section_add_position(param_1,&local_58);
   uStack_50 = CONCAT44(0x7f7fffff,param_2[2]);
   local_58 = CONCAT44(param_3[1] + param_2[1],*param_2);
-  uVar7 = FUN_1802716a0(param_1,&local_58);
+  uVar7 = mesh_section_add_position(param_1,&local_58);
   uVar3 = param_6;
   pfVar2 = local_res20;
   pfVar1 = (float *)CONCAT44(param_5._4_4_,(float)param_5);
@@ -12013,27 +12412,30 @@ void FUN_180271d50(undefined8 param_1,float *param_2,float *param_3,float *param
   uStack_50 = _UNK_180b28738;
   local_res18 = *local_res20;
   local_res1c = local_res20[1] - pfVar1[1];
-  uVar4 = FUN_180271780(param_1,uVar4,&local_res18,param_6,&local_58);
+  uVar4 = mesh_section_add_face_5arg(param_1,uVar4,&local_res18,param_6,&local_58);
   param_5._0_4_ = *pfVar2 + *pfVar1;
   param_5._4_4_ = pfVar2[1] - pfVar1[1];
-  uVar5 = FUN_180271780(param_1,uVar5,&param_5,uVar3,&local_58);
+  uVar5 = mesh_section_add_face_5arg(param_1,uVar5,&param_5,uVar3,&local_58);
   param_5._0_4_ = *pfVar2 + *pfVar1;
   param_5._4_4_ = pfVar2[1];
-  uVar6 = FUN_180271780(param_1,uVar6,&param_5,uVar3,&local_58);
-  uVar7 = FUN_180271780(param_1,uVar7,local_res20,uVar3,&local_58);
-  FUN_180271ab0(param_1,uVar4,uVar5,uVar6);
-  FUN_180271ab0(param_1,uVar4,uVar6,uVar7);
+  uVar6 = mesh_section_add_face_5arg(param_1,uVar6,&param_5,uVar3,&local_58);
+  uVar7 = mesh_section_add_face_5arg(param_1,uVar7,local_res20,uVar3,&local_58);
+  mesh_section_add_face_3arg(param_1,uVar4,uVar5,uVar6);
+  mesh_section_add_face_3arg(param_1,uVar4,uVar6,uVar7);
   return;
 }
 
 
 
 
-/* FUN_180271f60 @ 0x180271f60 */
+// Function: mesh_section_build_quad_6arg
+// Purpose: 6-arg quad builder.
+// Description: 6-arg quad builder.
+/* mesh_section_build_quad_6arg @ 0x180271f60 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180271f60(undefined8 param_1,float *param_2,float *param_3,float *param_4,
+void mesh_section_build_quad_6arg(undefined8 param_1,float *param_2,float *param_3,float *param_4,
                   undefined8 param_5,undefined8 param_6)
 
 {
@@ -12057,51 +12459,54 @@ void FUN_180271f60(undefined8 param_1,float *param_2,float *param_3,float *param
   fStack_50 = param_2[2];
   uStack_4c = 0x7f7fffff;
   local_res20 = param_4;
-  uVar4 = FUN_1802716a0(fStack_50,&local_58);
+  uVar4 = mesh_section_add_position(fStack_50,&local_58);
   local_58 = *param_2 + *param_3;
   fStack_50 = param_2[2];
   uStack_4c = 0x7f7fffff;
   fStack_54 = param_2[1];
-  uVar5 = FUN_1802716a0(param_1,&local_58);
+  uVar5 = mesh_section_add_position(param_1,&local_58);
   local_58 = *param_2 + *param_3;
   fStack_54 = param_3[1] + param_2[1];
   uStack_4c = 0x7f7fffff;
   fStack_50 = param_2[2];
-  uVar6 = FUN_1802716a0(param_1,&local_58);
+  uVar6 = mesh_section_add_position(param_1,&local_58);
   local_58 = *param_2;
   fStack_54 = param_3[1] + param_2[1];
   fStack_50 = param_2[2];
   uStack_4c = 0x7f7fffff;
-  uVar7 = FUN_1802716a0(param_1,&local_58);
+  uVar7 = mesh_section_add_position(param_1,&local_58);
   uVar3 = param_6;
   local_58 = _DAT_180b28730;
   fStack_54 = (float)_UNK_180b28734;
   fStack_50 = (float)_UNK_180b28738;
   uStack_4c = _UNK_180b2873c;
-  uVar4 = FUN_180271780(param_1,uVar4,param_4,param_6,&local_58);
+  uVar4 = mesh_section_add_face_5arg(param_1,uVar4,param_4,param_6,&local_58);
   pfVar2 = local_res20;
   pfVar1 = (float *)CONCAT44(param_5._4_4_,(float)param_5);
   local_res18 = *local_res20;
   local_res1c = local_res20[1] - pfVar1[1];
-  uVar5 = FUN_180271780(param_1,uVar5,&local_res18,uVar3,&local_58);
+  uVar5 = mesh_section_add_face_5arg(param_1,uVar5,&local_res18,uVar3,&local_58);
   param_5._0_4_ = *pfVar2 + *pfVar1;
   param_5._4_4_ = pfVar2[1] - pfVar1[1];
-  uVar6 = FUN_180271780(param_1,uVar6,&param_5,uVar3,&local_58);
+  uVar6 = mesh_section_add_face_5arg(param_1,uVar6,&param_5,uVar3,&local_58);
   local_res20 = (float *)CONCAT44(local_res20[1],*local_res20 + *pfVar1);
-  uVar7 = FUN_180271780(param_1,uVar7,&local_res20,uVar3,&local_58);
-  FUN_180271ab0(param_1,uVar4,uVar5,uVar6);
-  FUN_180271ab0(param_1,uVar4,uVar6,uVar7);
+  uVar7 = mesh_section_add_face_5arg(param_1,uVar7,&local_res20,uVar3,&local_58);
+  mesh_section_add_face_3arg(param_1,uVar4,uVar5,uVar6);
+  mesh_section_add_face_3arg(param_1,uVar4,uVar6,uVar7);
   return;
 }
 
 
 
 
-/* FUN_180272180 @ 0x180272180 */
+// Function: mesh_section_build_quad_8arg
+// Purpose: 8-arg quad builder with UV bounds.
+// Description: 8-arg quad builder with UV bounds.
+/* mesh_section_build_quad_8arg @ 0x180272180 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180272180(undefined8 param_1,undefined4 *param_2,undefined4 *param_3,undefined4 *param_4,
+void mesh_section_build_quad_8arg(undefined8 param_1,undefined4 *param_2,undefined4 *param_3,undefined4 *param_4,
                   undefined8 param_5,undefined8 param_6)
 
 {
@@ -12118,43 +12523,46 @@ void FUN_180272180(undefined8 param_1,undefined4 *param_2,undefined4 *param_3,un
   undefined4 uStack_3c;
   
   local_res20 = param_4;
-  uVar3 = FUN_1802716a0();
+  uVar3 = mesh_section_add_position();
   local_48 = *param_3;
   uStack_44 = param_2[1];
   uStack_40 = param_2[2];
   uStack_3c = 0x7f7fffff;
-  uVar4 = FUN_1802716a0(param_1,&local_48);
+  uVar4 = mesh_section_add_position(param_1,&local_48);
   local_48 = *param_3;
   uStack_44 = param_3[1];
   uStack_40 = param_2[2];
   uStack_3c = 0x7f7fffff;
-  uVar5 = FUN_1802716a0(param_1,&local_48);
+  uVar5 = mesh_section_add_position(param_1,&local_48);
   local_48 = *param_2;
   uStack_44 = param_3[1];
   uStack_40 = param_2[2];
   uStack_3c = 0x7f7fffff;
-  uVar6 = FUN_1802716a0(param_1,&local_48);
+  uVar6 = mesh_section_add_position(param_1,&local_48);
   uVar2 = param_6;
   local_48 = _DAT_180b28730;
   uStack_44 = _UNK_180b28734;
   uStack_40 = _UNK_180b28738;
   uStack_3c = _UNK_180b2873c;
-  uVar3 = FUN_180271780(param_1,uVar3,param_4,param_6,&local_48);
+  uVar3 = mesh_section_add_face_5arg(param_1,uVar3,param_4,param_6,&local_48);
   puVar1 = (undefined4 *)CONCAT44(param_5._4_4_,(undefined4)param_5);
   param_5._0_4_ = *puVar1;
   param_5._4_4_ = local_res20[1];
-  uVar4 = FUN_180271780(param_1,uVar4,&param_5,uVar2,&local_48);
-  uVar5 = FUN_180271780(param_1,uVar5,puVar1,uVar2,&local_48);
+  uVar4 = mesh_section_add_face_5arg(param_1,uVar4,&param_5,uVar2,&local_48);
+  uVar5 = mesh_section_add_face_5arg(param_1,uVar5,puVar1,uVar2,&local_48);
   local_res20 = (undefined4 *)CONCAT44(puVar1[1],*local_res20);
-  uVar6 = FUN_180271780(param_1,uVar6,&local_res20,uVar2,&local_48);
-  FUN_180271ab0(param_1,uVar3,uVar4,uVar5);
-  FUN_180271ab0(param_1,uVar3,uVar5,uVar6);
+  uVar6 = mesh_section_add_face_5arg(param_1,uVar6,&local_res20,uVar2,&local_48);
+  mesh_section_add_face_3arg(param_1,uVar3,uVar4,uVar5);
+  mesh_section_add_face_3arg(param_1,uVar3,uVar5,uVar6);
   return;
 }
 
 
 
 
+// Function: mesh_merger_check_skinning
+// Purpose: mesh merger check skinning.
+// Description: Already named function present in this module.
 /* mesh_merger_check_skinning @ 0x180272340 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -12349,10 +12757,10 @@ void mesh_merger_check_skinning(longlong *param_1,longlong param_2,float *param_
     local_2d0 = lVar30;
   }
   else {
-    lVar29 = FUN_18026b740(local_1f0,lVar29);
-    lVar30 = FUN_18026b740(*(undefined8 *)(DAT_180d91cf0 + 0x120),lVar30);
+    lVar29 = rglMaterial_section_iter(local_1f0,lVar29);
+    lVar30 = rglMaterial_section_iter(*(undefined8 *)(DAT_180d91cf0 + 0x120),lVar30);
     local_2d0 = lVar30;
-    local_2a0 = FUN_18026b740(*(undefined8 *)(DAT_180d91cf0 + 0x120),lVar28);
+    local_2a0 = rglMaterial_section_iter(*(undefined8 *)(DAT_180d91cf0 + 0x120),lVar28);
   }
   lVar28 = *param_1;
   local_2d8 = *(int *)(param_1[1] + 0x10);
@@ -12475,15 +12883,15 @@ void mesh_merger_check_skinning(longlong *param_1,longlong param_2,float *param_
                              fVar3 * fVar51 + fVar65 * fVar58 + fVar53 * local_31c + fVar49);
         uStack_328 = CONCAT44(uStack_328._4_4_,
                               fVar3 * fVar63 + fVar65 * fVar60 + fVar53 * fVar54 + fVar56);
-        FUN_1802716a0(param_1,&local_330);
+        mesh_section_add_position(param_1,&local_330);
         uVar38 = uVar38 + 1;
       } while (uVar38 < *(uint *)(lVar29 + 0x10));
     }
   }
   else {
-    FUN_180276d70(local_298,param_3);
-    FUN_180276d70(&local_1e8,(float *)(param_2 + 0x120));
-    pdVar31 = (double *)FUN_180276aa0(local_298,local_168,&local_1e8);
+    mat4_inverse_estimate(local_298,param_3);
+    mat4_inverse_estimate(&local_1e8,(float *)(param_2 + 0x120));
+    pdVar31 = (double *)mat4_inverse(local_298,local_168,&local_1e8);
     local_298 = (undefined1  [8])*pdVar31;
     uStack_290 = pdVar31[1];
     local_288 = pdVar31[2];
@@ -12525,7 +12933,7 @@ void mesh_merger_check_skinning(longlong *param_1,longlong param_2,float *param_
         uStack_328 = CONCAT44(uStack_328._4_4_,
                               (float)(dVar8 * dVar11 + dVar57 * local_288 + dVar62 * dVar14 + dVar15
                                      ));
-        FUN_1802716a0(param_1,&local_330);
+        mesh_section_add_position(param_1,&local_330);
         uVar38 = uVar38 + 1;
       } while (uVar38 < *(uint *)(lVar29 + 0x10));
     }
@@ -12961,13 +13369,13 @@ void mesh_merger_check_skinning(longlong *param_1,longlong param_2,float *param_
       lVar30 = *(longlong *)(lVar29 + 0x90);
       lVar28 = (longlong)(int)uVar46;
       if (bVar20) {
-        FUN_180271ab0(param_1,*(int *)(lVar30 + lVar28 * 0xc) + iVar26,
+        mesh_section_add_face_3arg(param_1,*(int *)(lVar30 + lVar28 * 0xc) + iVar26,
                       *(int *)(lVar30 + 4 + lVar28 * 0xc) + iVar26,
                       *(int *)(lVar30 + 8 + lVar28 * 0xc) + iVar26);
         lVar29 = local_2d0;
       }
       if (bVar21) {
-        FUN_180271ab0(param_1,*(int *)(lVar30 + lVar28 * 0xc) + iVar26,
+        mesh_section_add_face_3arg(param_1,*(int *)(lVar30 + lVar28 * 0xc) + iVar26,
                       *(int *)(lVar30 + 8 + lVar28 * 0xc) + iVar26,
                       *(int *)(lVar30 + 4 + lVar28 * 0xc) + iVar26);
         lVar29 = local_2d0;
@@ -13001,9 +13409,12 @@ void mesh_merger_check_skinning(longlong *param_1,longlong param_2,float *param_
 
 
 
-/* FUN_180273950 @ 0x180273950 */
+// Function: mesh_vertex_apply_weighted_morph
+// Purpose: multiplies vertex positions by a per-vertex weight; iterates the `param_1[1]+0x18` table.
+// Description: multiplies vertex positions by a per-vertex weight; iterates the `param_1[1]+0x18` table.
+/* mesh_vertex_apply_weighted_morph @ 0x180273950 */
 
-void FUN_180273950(longlong param_1,float *param_2)
+void mesh_vertex_apply_weighted_morph(longlong param_1,float *param_2)
 
 {
   float fVar1;
@@ -13085,11 +13496,14 @@ void FUN_180273950(longlong param_1,float *param_2)
 
 
 
-/* FUN_180273b20 @ 0x180273b20 */
+// Function: mesh_vertex_apply_xyz_scale
+// Purpose: 3D scale of positions, normals, tangents; also rewinds the face winding when scales are negative.
+// Description: 3D scale of positions, normals, tangents; also rewinds the face winding when scales are negative.
+/* mesh_vertex_apply_xyz_scale @ 0x180273b20 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180273b20(longlong param_1,float *param_2,char param_3,float param_4)
+void mesh_vertex_apply_xyz_scale(longlong param_1,float *param_2,char param_3,float param_4)
 
 {
   undefined4 uVar1;
@@ -13331,9 +13745,12 @@ void FUN_180273b20(longlong param_1,float *param_2,char param_3,float param_4)
 
 
 
-/* FUN_180274340 @ 0x180274340 */
+// Function: unclassified_data_proc_180274340
+// Purpose: unclassified mesh helper (single SIMD body, no obvious signature).
+// Description: unclassified mesh helper (single SIMD body, no obvious signature).
+/* unclassified_data_proc_180274340 @ 0x180274340 */
 
-void FUN_180274340(longlong param_1,float *param_2)
+void unclassified_data_proc_180274340(longlong param_1,float *param_2)
 
 {
   uint uVar1;
@@ -13398,9 +13815,12 @@ void FUN_180274340(longlong param_1,float *param_2)
 
 
 
-/* FUN_1802744c0 @ 0x1802744c0 */
+// Function: unclassified_data_proc_1802744c0
+// Purpose: unclassified mesh helper (SIMD body similar to unclassified_data_proc_180274340).
+// Description: unclassified mesh helper (SIMD body similar to unclassified_data_proc_180274340).
+/* unclassified_data_proc_1802744c0 @ 0x1802744c0 */
 
-void FUN_1802744c0(longlong param_1,float *param_2)
+void unclassified_data_proc_1802744c0(longlong param_1,float *param_2)
 
 {
   float *pfVar1;
@@ -13509,9 +13929,12 @@ void FUN_1802744c0(longlong param_1,float *param_2)
 
 
 
-/* FUN_180274810 @ 0x180274810 */
+// Function: unclassified_data_proc_180274810
+// Purpose: unclassified mesh helper (SIMD body similar to unclassified_data_proc_180274340).
+// Description: unclassified mesh helper (SIMD body similar to unclassified_data_proc_180274340).
+/* unclassified_data_proc_180274810 @ 0x180274810 */
 
-void FUN_180274810(longlong param_1,float *param_2)
+void unclassified_data_proc_180274810(longlong param_1,float *param_2)
 
 {
   float *pfVar1;
@@ -13610,11 +14033,14 @@ void FUN_180274810(longlong param_1,float *param_2)
 
 
 
-/* FUN_180274b60 @ 0x180274b60 */
+// Function: physx_aabb_update
+// Purpose: walks the AABB tree under `DAT_180d91db8 + 0xb0` and updates node bounds; uses `physx_callback_node_destroy_recursive` (already-named) fo...
+// Description: walks the AABB tree under `DAT_180d91db8 + 0xb0` and updates node bounds; uses `physx_callback_node_destroy_recursive` (already-named) for rebalance.
+/* physx_aabb_update @ 0x180274b60 */
 
 /* WARNING: Type propagation algorithm not settling */
 
-void FUN_180274b60(longlong *param_1)
+void physx_aabb_update(longlong *param_1)
 
 {
   undefined8 *puVar1;
@@ -14169,9 +14595,12 @@ LAB_180275455:
 
 
 
-/* FUN_1802757b0 @ 0x1802757b0 */
+// Function: physx_aabb_destroy_recursive
+// Purpose: same pattern as `physx_aabb_update` but iterates and `FUN_18074b280`s every node 鈥?chosen name avoids the existing `physx_callback_node_d...
+// Description: same pattern as `physx_aabb_update` but iterates and `FUN_18074b280`s every node 鈥?chosen name avoids the existing `physx_callback_node_destroy_recursive`.
+/* physx_aabb_destroy_recursive @ 0x1802757b0 */
 
-void FUN_1802757b0(longlong *param_1)
+void physx_aabb_destroy_recursive(longlong *param_1)
 
 {
   longlong lVar1;
@@ -14660,9 +15089,12 @@ LAB_180275fb4:
 
 
 
-/* FUN_1802761f0 @ 0x1802761f0 */
+// Function: physx_aabb_node_insert_by_id
+// Purpose: red-black tree insert keyed by `*param_3` (uint id).
+// Description: red-black tree insert keyed by `*param_3` (uint id).
+/* physx_aabb_node_insert_by_id @ 0x1802761f0 */
 
-undefined8 * FUN_1802761f0(undefined8 *param_1,undefined8 *param_2,uint *param_3)
+undefined8 * physx_aabb_node_insert_by_id(undefined8 *param_1,undefined8 *param_2,uint *param_3)
 
 {
   uint uVar1;
@@ -14723,9 +15155,12 @@ LAB_1802762b9:
 
 
 
-/* FUN_1802762e0 @ 0x1802762e0 */
+// Function: physx_aabb_node_insertion_sort
+// Purpose: insertion-sort using `rgl_box3d_compare` to order the boxes.
+// Description: insertion-sort using `rgl_box3d_compare` to order the boxes.
+/* physx_aabb_node_insertion_sort @ 0x1802762e0 */
 
-void FUN_1802762e0(undefined8 *param_1,undefined8 *param_2)
+void physx_aabb_node_insertion_sort(undefined8 *param_1,undefined8 *param_2)
 
 {
   undefined8 *puVar1;
@@ -14742,7 +15177,7 @@ void FUN_1802762e0(undefined8 *param_1,undefined8 *param_2)
       puVar3 = puVar1;
       while (puVar3 != param_1) {
         puVar3 = puVar3 + -1;
-        cVar2 = FUN_18026fbe0(local_res18,puVar3);
+        cVar2 = rgl_box3d_compare(local_res18,puVar3);
         if (cVar2 == '\0') break;
         *puVar4 = *puVar3;
         puVar4 = puVar4 + -1;
@@ -14756,9 +15191,12 @@ void FUN_1802762e0(undefined8 *param_1,undefined8 *param_2)
 
 
 
-/* FUN_180276390 @ 0x180276390 */
+// Function: rtti_lambda_physx_67e1ef83
+// Purpose: RTTI TypeDescriptor lambda for the physx node destructor.
+// Description: RTTI TypeDescriptor lambda for the physx node destructor.
+/* rtti_lambda_physx_67e1ef83 @ 0x180276390 */
 
-TypeDescriptor * FUN_180276390(longlong *param_1,longlong *param_2,int param_3)
+TypeDescriptor * rtti_lambda_physx_67e1ef83(longlong *param_1,longlong *param_2,int param_3)
 
 {
   undefined8 *puVar1;
@@ -14802,9 +15240,12 @@ TypeDescriptor * FUN_180276390(longlong *param_1,longlong *param_2,int param_3)
 
 
 
-/* FUN_180276470 @ 0x180276470 */
+// Function: physx_aabb_node_blend_transform
+// Purpose: blends two transforms into the AABB-node slot (`_DAT_180b27598`, `_DAT_180b26e1c`).
+// Description: blends two transforms into the AABB-node slot (`_DAT_180b27598`, `_DAT_180b26e1c`).
+/* physx_aabb_node_blend_transform @ 0x180276470 */
 
-void FUN_180276470(int param_1,int param_2,longlong *param_3)
+void physx_aabb_node_blend_transform(int param_1,int param_2,longlong *param_3)
 
 {
   float *pfVar1;
@@ -14852,9 +15293,12 @@ void FUN_180276470(int param_1,int param_2,longlong *param_3)
 
 
 
-/* FUN_180276580 @ 0x180276580 */
+// Function: rtti_lambda_physx_406c8303
+// Purpose: second physx node RTTI lambda.
+// Description: second physx node RTTI lambda.
+/* rtti_lambda_physx_406c8303 @ 0x180276580 */
 
-TypeDescriptor * FUN_180276580(longlong *param_1,longlong *param_2,int param_3)
+TypeDescriptor * rtti_lambda_physx_406c8303(longlong *param_1,longlong *param_2,int param_3)
 
 {
   undefined8 *puVar1;
@@ -14898,9 +15342,12 @@ TypeDescriptor * FUN_180276580(longlong *param_1,longlong *param_2,int param_3)
 
 
 
-/* FUN_180276660 @ 0x180276660 */
+// Function: physx_aabb_node_recursive_compare
+// Purpose: walks the children, calls the comparator and recurses.
+// Description: walks the children, calls the comparator and recurses.
+/* physx_aabb_node_recursive_compare @ 0x180276660 */
 
-void FUN_180276660(undefined8 *param_1,undefined8 *param_2,longlong param_3,undefined8 param_4)
+void physx_aabb_node_recursive_compare(undefined8 *param_1,undefined8 *param_2,longlong param_3,undefined8 param_4)
 
 {
   undefined8 uVar1;
@@ -14919,7 +15366,7 @@ void FUN_180276660(undefined8 *param_1,undefined8 *param_2,longlong param_3,unde
       if (param_3 != 0) {
         return;
       }
-      FUN_1802767f0(param_1,param_2,param_2);
+      physx_aabb_node_collect_unique(param_1,param_2,param_2);
       return;
     }
     puVar7 = param_2 + -1;
@@ -14928,20 +15375,20 @@ void FUN_180276660(undefined8 *param_1,undefined8 *param_2,longlong param_3,unde
       lVar4 = lVar4 + 1;
     }
     puVar5 = param_1 + (lVar4 >> 1);
-    cVar2 = FUN_18026fbe0(param_1,puVar5);
+    cVar2 = rgl_box3d_compare(param_1,puVar5);
     if (cVar2 == '\0') {
-      cVar2 = FUN_18026fbe0(param_1,puVar7);
+      cVar2 = rgl_box3d_compare(param_1,puVar7);
       puVar6 = param_1;
       if (cVar2 == '\0') {
-        cVar2 = FUN_18026fbe0(puVar5,puVar7);
+        cVar2 = rgl_box3d_compare(puVar5,puVar7);
         goto LAB_180276710;
       }
     }
     else {
-      cVar2 = FUN_18026fbe0(puVar5,puVar7);
+      cVar2 = rgl_box3d_compare(puVar5,puVar7);
       puVar6 = puVar5;
       if (cVar2 == '\0') {
-        cVar2 = FUN_18026fbe0(param_1,puVar7);
+        cVar2 = rgl_box3d_compare(param_1,puVar7);
         puVar5 = param_1;
 LAB_180276710:
         puVar6 = puVar5;
@@ -14954,14 +15401,14 @@ LAB_180276710:
     puVar7 = param_2;
     puVar5 = param_1;
     while( true ) {
-      while (cVar2 = FUN_18026fbe0(puVar5,&local_res20), cVar2 != '\0') {
+      while (cVar2 = rgl_box3d_compare(puVar5,&local_res20), cVar2 != '\0') {
         puVar5 = puVar5 + 1;
       }
       puVar7 = puVar7 + -1;
-      cVar2 = FUN_18026fbe0(&local_res20,puVar7);
+      cVar2 = rgl_box3d_compare(&local_res20,puVar7);
       while (cVar2 != '\0') {
         puVar7 = puVar7 + -1;
-        cVar2 = FUN_18026fbe0(&local_res20,puVar7);
+        cVar2 = rgl_box3d_compare(&local_res20,puVar7);
       }
       if (puVar7 <= puVar5) break;
       uVar1 = *puVar5;
@@ -14970,7 +15417,7 @@ LAB_180276710:
       *puVar7 = uVar1;
     }
     param_3 = param_3 + -1;
-    FUN_180276660(puVar5,param_2,param_3,FUN_18026fbe0);
+    physx_aabb_node_recursive_compare(puVar5,param_2,param_3,rgl_box3d_compare);
     uVar3 = (longlong)puVar5 - (longlong)param_1;
     param_2 = puVar5;
   } while( true );
@@ -14979,9 +15426,12 @@ LAB_180276710:
 
 
 
-/* FUN_1802767f0 @ 0x1802767f0 */
+// Function: physx_aabb_node_collect_unique
+// Purpose: collects unique boxes from the tree.
+// Description: collects unique boxes from the tree.
+/* physx_aabb_node_collect_unique @ 0x1802767f0 */
 
-void FUN_1802767f0(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3,undefined8 param_4)
+void physx_aabb_node_collect_unique(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3,undefined8 param_4)
 
 {
   char cVar1;
@@ -15007,7 +15457,7 @@ void FUN_1802767f0(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3,u
       lVar6 = lVar6 + -2;
       lVar4 = lVar2;
       for (lVar5 = lVar6; lVar5 < lVar7; lVar5 = lVar5 * 2 + 2) {
-        cVar1 = FUN_18026fbe0(param_1 + lVar5,param_1 + lVar5 + -1);
+        cVar1 = rgl_box3d_compare(param_1 + lVar5,param_1 + lVar5 + -1);
         if (cVar1 != '\0') {
           lVar5 = lVar5 + -1;
         }
@@ -15020,7 +15470,7 @@ void FUN_1802767f0(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3,u
       }
       while (lVar2 < lVar4) {
         lVar5 = lVar4 + -1 >> 1;
-        cVar1 = FUN_18026fbe0(param_1 + lVar5,&local_res20);
+        cVar1 = rgl_box3d_compare(param_1 + lVar5,&local_res20);
         if (cVar1 == '\0') break;
         param_1[lVar4] = param_1[lVar5];
         lVar4 = lVar5;
@@ -15030,7 +15480,7 @@ void FUN_1802767f0(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3,u
     } while (lVar2 != 0);
   }
   for (; param_2 < param_3; param_2 = param_2 + 1) {
-    cVar1 = FUN_18026fbe0(param_2,param_1);
+    cVar1 = rgl_box3d_compare(param_2,param_1);
     if (cVar1 != '\0') {
       local_res20 = *param_2;
       lVar6 = 0;
@@ -15040,7 +15490,7 @@ void FUN_1802767f0(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3,u
       lVar4 = lVar6;
       if (2 < lVar7) {
         do {
-          cVar1 = FUN_18026fbe0(param_1 + lVar2,param_1 + lVar2 + -1);
+          cVar1 = rgl_box3d_compare(param_1 + lVar2,param_1 + lVar2 + -1);
           lVar6 = lVar2;
           if (cVar1 != '\0') {
             lVar6 = lVar2 + -1;
@@ -15057,7 +15507,7 @@ void FUN_1802767f0(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3,u
       }
       while (0 < lVar6) {
         lVar2 = lVar6 + -1 >> 1;
-        cVar1 = FUN_18026fbe0(param_1 + lVar2,&local_res20);
+        cVar1 = rgl_box3d_compare(param_1 + lVar2,&local_res20);
         if (cVar1 == '\0') break;
         param_1[lVar6] = param_1[lVar2];
         lVar6 = lVar2;
@@ -15077,7 +15527,7 @@ void FUN_1802767f0(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3,u
       lVar4 = lVar6;
       if (2 < lVar7) {
         do {
-          cVar1 = FUN_18026fbe0(param_1 + lVar2,param_1 + lVar2 + -1);
+          cVar1 = rgl_box3d_compare(param_1 + lVar2,param_1 + lVar2 + -1);
           lVar6 = lVar2;
           if (cVar1 != '\0') {
             lVar6 = lVar2 + -1;
@@ -15094,7 +15544,7 @@ void FUN_1802767f0(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3,u
       }
       while (0 < lVar6) {
         lVar7 = lVar6 + -1 >> 1;
-        cVar1 = FUN_18026fbe0(param_1 + lVar7,local_res10);
+        cVar1 = rgl_box3d_compare(param_1 + lVar7,local_res10);
         if (cVar1 == '\0') break;
         param_1[lVar6] = param_1[lVar7];
         lVar6 = lVar7;
@@ -15110,9 +15560,12 @@ void FUN_1802767f0(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3,u
 
 
 
-/* FUN_180276aa0 @ 0x180276aa0 */
+// Function: mat4_inverse
+// Purpose: 4x4 matrix inverse (returns the result by 16-byte SIMD pointer).
+// Description: 4x4 matrix inverse (returns the result by 16-byte SIMD pointer).
+/* mat4_inverse @ 0x180276aa0 */
 
-undefined1 (*) [16] FUN_180276aa0(double *param_1,undefined1 (*param_2) [16],double *param_3)
+undefined1 (*) [16] mat4_inverse(double *param_1,undefined1 (*param_2) [16],double *param_3)
 
 {
   double dVar1;
@@ -15205,9 +15658,12 @@ undefined1 (*) [16] FUN_180276aa0(double *param_1,undefined1 (*param_2) [16],dou
 
 
 
-/* FUN_180276d70 @ 0x180276d70 */
+// Function: mat4_inverse_estimate
+// Purpose: SIMD-only matrix inverse (faster, less accurate).
+// Description: SIMD-only matrix inverse (faster, less accurate).
+/* mat4_inverse_estimate @ 0x180276d70 */
 
-ulonglong FUN_180276d70(ulonglong param_1,ulonglong param_2)
+ulonglong mat4_inverse_estimate(ulonglong param_1,ulonglong param_2)
 
 {
   longlong lVar1;
@@ -15288,9 +15744,12 @@ ulonglong FUN_180276d70(ulonglong param_1,ulonglong param_2)
 
 
 
-/* FUN_180276e90 @ 0x180276e90 */
+// Function: aabb_split_node_inplace
+// Purpose: `qword`-swap based in-place split of an AABB node.
+// Description: `qword`-swap based in-place split of an AABB node.
+/* aabb_split_node_inplace @ 0x180276e90 */
 
-void FUN_180276e90(undefined8 *param_1,undefined8 *param_2)
+void aabb_split_node_inplace(undefined8 *param_1,undefined8 *param_2)
 
 {
   undefined4 uVar1;
@@ -15346,9 +15805,12 @@ void FUN_180276e90(undefined8 *param_1,undefined8 *param_2)
 
 
 
-/* FUN_180276f60 @ 0x180276f60 */
+// Function: aabb_intersects_ray
+// Purpose: ray-AABB intersection; returns 1 if hit.
+// Description: ray-AABB intersection; returns 1 if hit.
+/* aabb_intersects_ray @ 0x180276f60 */
 
-undefined1 FUN_180276f60(float *param_1)
+undefined1 aabb_intersects_ray(float *param_1)
 
 {
   if (((((((float)((uint)(*param_1 - DAT_180b26e1c) & DAT_180b28950) < DAT_180b26924) &&
@@ -15368,14 +15830,17 @@ undefined1 FUN_180276f60(float *param_1)
 
 
 
-/* FUN_180277000 @ 0x180277000 */
+// Function: aabb_intersect_box
+// Purpose: box-AABB intersection test that defers to `aabb_intersects_ray`.
+// Description: box-AABB intersection test that defers to `aabb_intersects_ray`.
+/* aabb_intersect_box @ 0x180277000 */
 
-undefined1 FUN_180277000(longlong param_1)
+undefined1 aabb_intersect_box(longlong param_1)
 
 {
   char cVar1;
   
-  cVar1 = FUN_180276f60();
+  cVar1 = aabb_intersects_ray();
   if (cVar1 != '\0') {
     if ((((float)(*(uint *)(param_1 + 0x30) & DAT_180b28950) < DAT_180b26924) &&
         ((float)(*(uint *)(param_1 + 0x34) & DAT_180b28950) < DAT_180b26924)) &&
@@ -15389,9 +15854,12 @@ undefined1 FUN_180277000(longlong param_1)
 
 
 
-/* FUN_180277060 @ 0x180277060 */
+// Function: vec3_length_or_default
+// Purpose: returns the length of the vector, normalises in place; returns 0 and a default axis if below the `_DAT_180b267b0` threshold.
+// Description: returns the length of the vector, normalises in place; returns 0 and a default axis if below the `_DAT_180b267b0` threshold.
+/* vec3_length_or_default @ 0x180277060 */
 
-float FUN_180277060(float *param_1)
+float vec3_length_or_default(float *param_1)
 
 {
   float fVar1;
@@ -15421,9 +15889,12 @@ float FUN_180277060(float *param_1)
 
 
 
-/* FUN_1802770d0 @ 0x1802770d0 */
+// Function: rglTexture_field_offset
+// Purpose: returns `DAT_180da0a08` 鈥?`rglTexture` vftable offset.
+// Description: returns `DAT_180da0a08` 鈥?`rglTexture` vftable offset.
+/* rglTexture_field_offset @ 0x1802770d0 */
 
-undefined4 FUN_1802770d0(void)
+undefined4 rglTexture_field_offset(void)
 
 {
   return DAT_180da0a08;
@@ -15432,9 +15903,12 @@ undefined4 FUN_1802770d0(void)
 
 
 
-/* FUN_1802770e0 @ 0x1802770e0 */
+// Function: rglTexture_name_getter
+// Purpose: sets the inline string to `"rglTexture"` (hash `10`).
+// Description: sets the inline string to `"rglTexture"` (hash `10`).
+/* rglTexture_name_getter @ 0x1802770e0 */
 
-undefined8 * FUN_1802770e0(undefined8 param_1,undefined8 *param_2)
+undefined8 * rglTexture_name_getter(undefined8 param_1,undefined8 *param_2)
 
 {
   *param_2 = rglString_base::vftable;
@@ -15451,11 +15925,14 @@ undefined8 * FUN_1802770e0(undefined8 param_1,undefined8 *param_2)
 
 
 
-/* FUN_180277160 @ 0x180277160 */
+// Function: rglTexture_ctor
+// Purpose: huge ctor: 0x350+ byte zero-out plus `rglTexture::vftable` write.
+// Description: huge ctor: 0x350+ byte zero-out plus `rglTexture::vftable` write.
+/* rglTexture_ctor @ 0x180277160 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined8 * FUN_180277160(undefined8 *param_1,undefined4 param_2)
+undefined8 * rglTexture_ctor(undefined8 *param_1,undefined4 param_2)
 
 {
   longlong *plVar1;
@@ -15606,7 +16083,7 @@ undefined8 * FUN_180277160(undefined8 *param_1,undefined4 param_2)
   lVar2 = *plVar1;
   uVar3 = (param_1[0x51] - lVar2) / 0x14;
   if (uVar3 < 5) {
-    FUN_18027ab20(plVar1,5 - uVar3,plVar1,lVar2,uVar7);
+    rglTexture_array_extend_0x14(plVar1,5 - uVar3,plVar1,lVar2,uVar7);
   }
   else {
     param_1[0x51] = lVar2 + 100;
@@ -15617,12 +16094,15 @@ undefined8 * FUN_180277160(undefined8 *param_1,undefined4 param_2)
 
 
 
-/* FUN_180277550 @ 0x180277550 */
+// Function: rglTexture_dtor_with_delete
+// Purpose: `rglTexture_dtor` then `free` on delete flag.
+// Description: `rglTexture_dtor` then `free` on delete flag.
+/* rglTexture_dtor_with_delete @ 0x180277550 */
 
-void * FUN_180277550(void *param_1,ulonglong param_2)
+void * rglTexture_dtor_with_delete(void *param_1,ulonglong param_2)
 
 {
-  FUN_180277600();
+  rglTexture_dtor();
   if ((param_2 & 1) != 0) {
     free(param_1);
   }
@@ -15632,9 +16112,12 @@ void * FUN_180277550(void *param_1,ulonglong param_2)
 
 
 
-/* FUN_180277590 @ 0x180277590 */
+// Function: rglTexture_release_dependents
+// Purpose: calls vtable 0x38 of `param_1->0x28` (releases dependent resources).
+// Description: calls vtable 0x38 of `param_1->0x28` (releases dependent resources).
+/* rglTexture_release_dependents @ 0x180277590 */
 
-void FUN_180277590(longlong param_1)
+void rglTexture_release_dependents(longlong param_1)
 
 {
   if (*(longlong **)(param_1 + 0x28) != (longlong *)0x0) {
@@ -15646,9 +16129,12 @@ void FUN_180277590(longlong param_1)
 
 
 
-/* FUN_1802775c0 @ 0x1802775c0 */
+// Function: rglTexture_release_storage
+// Purpose: `FUN_18074b280`s `param_1->0x20` if non-null.
+// Description: `FUN_18074b280`s `param_1->0x20` if non-null.
+/* rglTexture_release_storage @ 0x1802775c0 */
 
-void FUN_1802775c0(longlong param_1)
+void rglTexture_release_storage(longlong param_1)
 
 {
   if (*(longlong *)(param_1 + 0x20) != 0) {
@@ -15661,15 +16147,18 @@ void FUN_1802775c0(longlong param_1)
 
 
 
-/* FUN_180277600 @ 0x180277600 */
+// Function: rglTexture_dtor
+// Purpose: full `rglTexture` destructor: vtable, storage, strings, dependent callbacks.
+// Description: full `rglTexture` destructor: vtable, storage, strings, dependent callbacks.
+/* rglTexture_dtor @ 0x180277600 */
 
-void FUN_180277600(undefined8 *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void rglTexture_dtor(undefined8 *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 *puVar1;
   
   *param_1 = rglTexture::vftable;
-  FUN_180277ed0(param_1,1,param_3,param_4,0xfffffffffffffffe);
+  rglTexture_load_or_construct(param_1,1,param_3,param_4,0xfffffffffffffffe);
   puVar1 = (undefined8 *)param_1[0x70];
   if (puVar1 != (undefined8 *)0x0) {
     puVar1[4] = rglVarString::vftable;
@@ -15723,9 +16212,12 @@ void FUN_180277600(undefined8 *param_1,undefined8 param_2,undefined8 param_3,und
 
 
 
-/* FUN_1802777c0 @ 0x1802777c0 */
+// Function: rglTexture_error_load
+// Purpose: builds an `rglVarString` with the failing texture name and returns the error texture; logs `"Failed to get mipmap streamed native texture...
+// Description: builds an `rglVarString` with the failing texture name and returns the error texture; logs `"Failed to get mipmap streamed native texture..."`.
+/* rglTexture_error_load @ 0x1802777c0 */
 
-longlong FUN_1802777c0(longlong param_1)
+longlong rglTexture_error_load(longlong param_1)
 
 {
   longlong *plVar1;
@@ -15796,7 +16288,7 @@ LAB_1802779bf:
   local_48 = 0;
   local_40 = (code *)0x0;
   local_38 = _guard_check_icall;
-  FUN_180279290(param_1,1,0xffffffff,&local_50,uVar6);
+  rglTexture_load_or_queue(param_1,1,0xffffffff,&local_50,uVar6);
   if (local_40 != (code *)0x0) {
     (*local_40)(&local_50,0,0);
   }
@@ -15806,6 +16298,9 @@ LAB_1802779bf:
 
 
 
+// Function: texture_load_with_fallback
+// Purpose: texture load with fallback.
+// Description: Already named function present in this module.
 /* texture_load_with_fallback @ 0x1802779e0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -15924,8 +16419,8 @@ void texture_load_with_fallback(undefined8 *param_1,undefined8 param_2,undefined
       local_114 = 0;
       local_10c = 0;
       local_188 = &local_a8;
-      local_168 = FUN_18027ba00;
-      local_160 = FUN_18027b910;
+      local_168 = rglShader_name_getter_thunk_2;
+      local_160 = rglImage_copy_inplace_with_buffer;
       uStack_180._0_4_ = SUB84(param_1,0);
       uStack_180._4_4_ = (undefined4)((ulonglong)param_1 >> 0x20);
       uStack_170 = (undefined4)uStack_180;
@@ -16016,6 +16511,9 @@ void texture_load_with_fallback(undefined8 *param_1,undefined8 param_2,undefined
 
 
 
+// Function: texture_load_file
+// Purpose: texture load file.
+// Description: Already named function present in this module.
 /* texture_load_file @ 0x180277d70 */
 
 char texture_load_file(longlong param_1,longlong param_2)
@@ -16056,8 +16554,8 @@ char texture_load_file(longlong param_1,longlong param_2)
     *(undefined4 *)(param_2 + 0x60) = uVar4;
     *(undefined8 *)(param_2 + 100) = *(undefined8 *)(param_1 + 0x334);
     plVar1 = *(longlong **)(*(longlong *)(param_1 + 0xa8) + 0x88);
-    local_20 = FUN_18027b8d0;
-    local_18 = FUN_18027ae80;
+    local_20 = rglShader_name_getter_thunk;
+    local_18 = rglImage_buffered_copy_from_src;
     local_30[0] = &local_res10;
     cVar6 = (**(code **)(*plVar1 + 0x60))
                       (plVar1,&DAT_180ae3488,*(longlong *)(param_1 + 0xa8) + 0xc,0,local_30);
@@ -16083,11 +16581,14 @@ char texture_load_file(longlong param_1,longlong param_2)
 
 
 
-/* FUN_180277ed0 @ 0x180277ed0 */
+// Function: rglTexture_load_or_construct
+// Purpose: the texture-load ctor; looks up the texture pool, validates, calls `FUN_180722d50` to init a metadata struct.
+// Description: the texture-load ctor; looks up the texture pool, validates, calls `FUN_180722d50` to init a metadata struct.
+/* rglTexture_load_or_construct @ 0x180277ed0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_180277ed0(undefined **param_1,char param_2)
+void rglTexture_load_or_construct(undefined **param_1,char param_2)
 
 {
   int iVar1;
@@ -16552,6 +17053,9 @@ LAB_1802788dd:
 
 
 
+// Function: texture_set_tiling
+// Purpose: texture set tiling.
+// Description: Already named function present in this module.
 /* texture_set_tiling @ 0x180278920 */
 
 ulonglong texture_set_tiling(longlong *param_1,undefined8 param_2,undefined8 param_3,uint param_4,
@@ -16631,7 +17135,7 @@ ulonglong texture_set_tiling(longlong *param_1,undefined8 param_2,undefined8 par
     *(undefined1 *)((longlong)param_1 + 0x334) = *(undefined1 *)(lVar1 + 0x37);
     *(undefined1 *)((longlong)param_1 + 0x335) = *(undefined1 *)(lVar1 + 0x36);
     *(undefined2 *)((longlong)param_1 + 0x32c) = *(undefined2 *)(lVar1 + 0x28);
-    uVar6 = FUN_180279290(param_1,0,0xffffffff,param_5);
+    uVar6 = rglTexture_load_or_queue(param_1,0,0xffffffff,param_5);
     return uVar6;
   }
   uVar6 = 0;
@@ -16793,10 +17297,10 @@ ulonglong texture_set_tiling(longlong *param_1,undefined8 param_2,undefined8 par
   }
   if (local_2a8 == 0) {
     pcVar11 = *(code **)(*plVar16 + 0x70);
-    uVar5 = FUN_1802791f0(local_130,&local_288);
-    FUN_18027a8b0(local_180,uVar5);
-    uVar5 = FUN_180279120(local_a0,&local_248);
-    FUN_18027a7e0(local_1a0,uVar5);
+    uVar5 = rglTask_copy_basic(local_130,&local_288);
+    rglTexture_task_ctor_with_30(local_180,uVar5);
+    uVar5 = rglTask_copy_with_callback(local_a0,&local_248);
+    rglTexture_task_ctor_with_60(local_1a0,uVar5);
     (*pcVar11)(plVar16,&DAT_180ae3488,param_1[0x15] + 0xc,&local_2a0,local_1a0,local_180);
     if (local_190 != (code *)0x0) {
       (*local_190)(local_1a0,0,0);
@@ -16808,10 +17312,10 @@ ulonglong texture_set_tiling(longlong *param_1,undefined8 param_2,undefined8 par
   else {
     plVar16 = *(longlong **)(param_1[0x15] + 0x88);
     pcVar11 = *(code **)(*plVar16 + 0x68);
-    uVar5 = FUN_1802791f0(local_160,&local_288);
-    FUN_18027a8b0(local_1c0,uVar5);
-    uVar5 = FUN_180279120(local_100,&local_248);
-    FUN_18027a7e0(local_1e0,uVar5);
+    uVar5 = rglTask_copy_basic(local_160,&local_288);
+    rglTexture_task_ctor_with_30(local_1c0,uVar5);
+    uVar5 = rglTask_copy_with_callback(local_100,&local_248);
+    rglTexture_task_ctor_with_60(local_1e0,uVar5);
     (*pcVar11)(plVar16,local_2a8,&local_2a0,local_1e0,local_1c0);
     if (local_1d0 != (code *)0x0) {
       (*local_1d0)(local_1e0,0,0);
@@ -16834,6 +17338,9 @@ LAB_180278e01:
 
 
 
+// Function: texture_log_tiling
+// Purpose: texture log tiling.
+// Description: Already named function present in this module.
 /* texture_log_tiling @ 0x180278ee0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -16929,9 +17436,12 @@ void texture_log_tiling(longlong *param_1,longlong param_2,undefined8 param_3)
 
 
 
-/* FUN_1802790b0 @ 0x1802790b0 */
+// Function: rglTexture_error_create
+// Purpose: creates a placeholder error texture and registers it via `resource_register_error_texture_property`.
+// Description: creates a placeholder error texture and registers it via `resource_register_error_texture_property`.
+/* rglTexture_error_create @ 0x1802790b0 */
 
-void FUN_1802790b0(undefined8 *param_1)
+void rglTexture_error_create(undefined8 *param_1)
 
 {
   undefined4 uVar1;
@@ -16954,10 +17464,13 @@ void FUN_1802790b0(undefined8 *param_1)
 
 
 
-/* FUN_180279120 @ 0x180279120 */
+// Function: rglTask_copy_with_callback
+// Purpose: `void*` 4-arg copy ctor: copies vtable, fields, and `param_2+2`'s data using `param_2+4` as the callback.
+// Description: `void*` 4-arg copy ctor: copies vtable, fields, and `param_2+2`'s data using `param_2+4` as the callback.
+/* rglTask_copy_with_callback @ 0x180279120 */
 
 undefined8 *
-FUN_180279120(undefined8 *param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
+rglTask_copy_with_callback(undefined8 *param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 uVar1;
@@ -16991,10 +17504,13 @@ FUN_180279120(undefined8 *param_1,undefined8 *param_2,undefined8 param_3,undefin
 
 
 
-/* FUN_1802791f0 @ 0x1802791f0 */
+// Function: rglTask_copy_basic
+// Purpose: 4-arg basic copy ctor for tasks without payloads.
+// Description: 4-arg basic copy ctor for tasks without payloads.
+/* rglTask_copy_basic @ 0x1802791f0 */
 
 undefined8 *
-FUN_1802791f0(undefined8 *param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
+rglTask_copy_basic(undefined8 *param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 uVar1;
@@ -17018,9 +17534,12 @@ FUN_1802791f0(undefined8 *param_1,undefined8 *param_2,undefined8 param_3,undefin
 
 
 
-/* FUN_180279290 @ 0x180279290 */
+// Function: rglTexture_load_or_queue
+// Purpose: big load dispatcher: state-machine across `param_1->0x71` (init/loading/done), enqueues a load task or waits.
+// Description: big load dispatcher: state-machine across `param_1->0x71` (init/loading/done), enqueues a load task or waits.
+/* rglTexture_load_or_queue @ 0x180279290 */
 
-void FUN_180279290(longlong *param_1,char param_2,undefined4 param_3,undefined1 *param_4)
+void rglTexture_load_or_queue(longlong *param_1,char param_2,undefined4 param_3,undefined1 *param_4)
 
 {
   char cVar1;
@@ -17116,12 +17635,12 @@ void FUN_180279290(longlong *param_1,char param_2,undefined4 param_3,undefined1 
         if (((*(byte *)(param_1 + 0x65) & 0x80) == 0) && (param_2 == '\0')) {
           plVar7 = *(longlong **)(param_1[0x15] + 0x88);
           pcVar8 = *(code **)(*plVar7 + 0x70);
-          lVar3 = FUN_180279980(local_a0,&local_1a0);
-          lVar4 = FUN_180279980(local_68,lVar3);
-          local_158 = FUN_18027af70;
+          lVar3 = rglTexture_load_task_ctor(local_a0,&local_1a0);
+          lVar4 = rglTexture_load_task_ctor(local_68,lVar3);
+          local_158 = rtti_lambda_3107f7b2_c;
           local_150 = &LAB_18027af60;
           uVar5 = crash_write_dump(DAT_180d9d9a8,0x38,8,DAT_180d0090c);
-          FUN_180279980(uVar5,lVar4);
+          rglTexture_load_task_ctor(uVar5,lVar4);
           lVar6 = lVar4 + 0x10;
           local_168[0] = uVar5;
           if (*(code **)(lVar4 + 0x20) != (code *)0x0) {
@@ -17130,8 +17649,8 @@ void FUN_180279290(longlong *param_1,char param_2,undefined4 param_3,undefined1 
           if (*(code **)(lVar3 + 0x20) != (code *)0x0) {
             (**(code **)(lVar3 + 0x20))(lVar3 + 0x10,0,0);
           }
-          uVar5 = FUN_1802791f0(local_100,&local_1d0);
-          FUN_18027aa50(local_140,uVar5);
+          uVar5 = rglTask_copy_basic(local_100,&local_1d0);
+          rglTexture_task_ctor_with_callback_30_alt(local_140,uVar5);
           (*pcVar8)(plVar7,&DAT_180ae3488,param_1[0x15] + 0xc,0,local_140,local_168,lVar6);
           if (local_130 != (code *)0x0) {
             (*local_130)(local_140,0,0);
@@ -17143,14 +17662,14 @@ void FUN_180279290(longlong *param_1,char param_2,undefined4 param_3,undefined1 
         else {
           plVar7 = *(longlong **)(param_1[0x15] + 0x88);
           pcVar8 = *(code **)(*plVar7 + 0x60);
-          uVar5 = FUN_1802791f0(local_d0,&local_1d0);
-          FUN_18027aa50(local_120,uVar5);
+          uVar5 = rglTask_copy_basic(local_d0,&local_1d0);
+          rglTexture_task_ctor_with_callback_30_alt(local_120,uVar5);
           cVar1 = (*pcVar8)(plVar7,&DAT_180ae3488,param_1[0x15] + 0xc,0,local_120);
           if (local_110 != (code *)0x0) {
             (*local_110)(local_120,0,0);
           }
           if (cVar1 == '\0') {
-            FUN_1802796a0(&local_1a0);
+            rglTexture_stream_task_run(&local_1a0);
           }
         }
         if (local_180 != (code *)0x0) {
@@ -17177,9 +17696,12 @@ void FUN_180279290(longlong *param_1,char param_2,undefined4 param_3,undefined1 
 
 
 
-/* FUN_1802796a0 @ 0x1802796a0 */
+// Function: rglTexture_stream_task_run
+// Purpose: `dispatch_render_queue_task`-based worker that calls `rgl_render_thread_simple_task_ctor`.
+// Description: `dispatch_render_queue_task`-based worker that calls `rgl_render_thread_simple_task_ctor`.
+/* rglTexture_stream_task_run @ 0x1802796a0 */
 
-void FUN_1802796a0(undefined8 *param_1)
+void rglTexture_stream_task_run(undefined8 *param_1)
 
 {
   longlong lVar1;
@@ -17237,7 +17759,7 @@ void FUN_1802796a0(undefined8 *param_1)
     local_70 = local_a0;
     local_68 = local_98;
     local_60 = local_90;
-    uVar6 = FUN_18027a980(local_58,&local_88);
+    uVar6 = rglTexture_task_ctor_with_callback_30(local_58,&local_88);
     pppplVar7 = (longlong ****)rgl_render_thread_simple_task_ctor(uVar5,uVar6);
     local_res8 = (longlong ***)pppplVar7;
     if (pppplVar7 != (longlong ****)0x0) {
@@ -17250,8 +17772,8 @@ void FUN_1802796a0(undefined8 *param_1)
       uVar5 = crash_write_dump(DAT_180d9d9a8,0x48,8,3);
       local_res8 = (longlong ***)local_58;
       local_res10 = &local_88;
-      uVar6 = FUN_1802791f0(&local_88,&local_b8);
-      uVar6 = FUN_18027a980(local_58,uVar6);
+      uVar6 = rglTask_copy_basic(&local_88,&local_b8);
+      uVar6 = rglTexture_task_ctor_with_callback_30(local_58,uVar6);
       pppplVar7 = (longlong ****)rgl_render_thread_simple_task_ctor(uVar5,uVar6);
       pppplVar2 = pppplVar7;
       pppplVar3 = &local_res8;
@@ -17274,8 +17796,8 @@ void FUN_1802796a0(undefined8 *param_1)
       uVar5 = crash_write_dump(DAT_180d9d9a8,0xe8,8,3);
       local_res8 = (longlong ***)local_58;
       local_res10 = &local_88;
-      uVar6 = FUN_1802791f0(&local_88,&local_b8);
-      uVar6 = FUN_18027a980(local_58,uVar6);
+      uVar6 = rglTask_copy_basic(&local_88,&local_b8);
+      uVar6 = rglTexture_task_ctor_with_callback_30(local_58,uVar6);
       pppplVar7 = (longlong ****)render_thread_simple_task_ctor(uVar5,uVar6);
       pppplVar2 = pppplVar7;
       pppplVar3 = &local_res8;
@@ -17315,10 +17837,13 @@ LAB_18027994e:
 
 
 
-/* FUN_180279980 @ 0x180279980 */
+// Function: rglTexture_load_task_ctor
+// Purpose: ctor for a load task struct; `rglTexture::vftable` and the `rglTask_copy_*` helpers.
+// Description: ctor for a load task struct; `rglTexture::vftable` and the `rglTask_copy_*` helpers.
+/* rglTexture_load_task_ctor @ 0x180279980 */
 
 undefined8 *
-FUN_180279980(undefined8 *param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
+rglTexture_load_task_ctor(undefined8 *param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 uVar1;
@@ -17343,9 +17868,12 @@ FUN_180279980(undefined8 *param_1,undefined8 *param_2,undefined8 param_3,undefin
 
 
 
-/* FUN_180279a20 @ 0x180279a20 */
+// Function: rglTexture_init_for_terrain
+// Purpose: small thunk; sets terrain flags and mipmap data from the source descriptor.
+// Description: small thunk; sets terrain flags and mipmap data from the source descriptor.
+/* rglTexture_init_for_terrain @ 0x180279a20 */
 
-undefined1 FUN_180279a20(longlong param_1,longlong param_2)
+undefined1 rglTexture_init_for_terrain(longlong param_1,longlong param_2)
 
 {
   longlong *plVar1;
@@ -17380,8 +17908,8 @@ undefined1 FUN_180279a20(longlong param_1,longlong param_2)
   *(undefined4 *)(param_2 + 0x60) = uVar4;
   *(undefined8 *)(param_2 + 100) = *(undefined8 *)(param_1 + 0x334);
   plVar1 = *(longlong **)(*(longlong *)(param_1 + 0xa8) + 0x88);
-  local_20 = FUN_18027af20;
-  local_18 = FUN_18027ae80;
+  local_20 = rtti_lambda_3107f7b2_b;
+  local_18 = rglImage_buffered_copy_from_src;
   local_30[0] = local_res10;
   local_res10[0] = param_2;
   uVar6 = (**(code **)(*plVar1 + 0x60))
@@ -17395,9 +17923,12 @@ undefined1 FUN_180279a20(longlong param_1,longlong param_2)
 
 
 
-/* FUN_180279b00 @ 0x180279b00 */
+// Function: rglTexture_init_from_metadata
+// Purpose: initialises a texture from a `FUN_180722f70` source (the data block).
+// Description: initialises a texture from a `FUN_180722f70` source (the data block).
+/* rglTexture_init_from_metadata @ 0x180279b00 */
 
-void FUN_180279b00(longlong param_1)
+void rglTexture_init_from_metadata(longlong param_1)
 
 {
   short sVar1;
@@ -17439,18 +17970,21 @@ void FUN_180279b00(longlong param_1)
     FUN_1807223c0("Texture (%s) has for_terrain flag but it is not suitable to be used within terrain. The texture should be a square texture. \t\t\t\t\t\t\tThe resolution should be any of the (64, 512, 1024, 2048, 4096). The format should be one of the (DX1, DXT5, BC4, BC5). It should be compressed."
                   ,puVar4);
   }
-  FUN_180277ed0(param_1,0);
+  rglTexture_load_or_construct(param_1,0);
   return;
 }
 
 
 
 
-/* FUN_180279c60 @ 0x180279c60 */
+// Function: rglTexture_init_from_image
+// Purpose: image-source-based init: writes `dxgi_to_engine_format` results and the format flag, then writes `rglTexture_init_from_metadata`.
+// Description: image-source-based init: writes `dxgi_to_engine_format` results and the format flag, then writes `rglTexture_init_from_metadata`.
+/* rglTexture_init_from_image @ 0x180279c60 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_180279c60(longlong param_1)
+void rglTexture_init_from_image(longlong param_1)
 
 {
   longlong *plVar1;
@@ -17488,9 +18022,12 @@ void FUN_180279c60(longlong param_1)
 
 
 
-/* FUN_180279d20 @ 0x180279d20 */
+// Function: rglTexture_set_format
+// Purpose: queries the GPU device for the format and writes the result.
+// Description: queries the GPU device for the format and writes the result.
+/* rglTexture_set_format @ 0x180279d20 */
 
-int * FUN_180279d20(longlong *param_1)
+int * rglTexture_set_format(longlong *param_1)
 
 {
   int *piVar1;
@@ -17517,11 +18054,14 @@ int * FUN_180279d20(longlong *param_1)
 
 
 
-/* FUN_180279dd0 @ 0x180279dd0 */
+// Function: rglTexture_query_perf_counter
+// Purpose: reads `QueryPerformanceCounter`; returns the delta from `_DAT_180d9d9d0` scaled by `_DAT_180d9d9e8`.
+// Description: reads `QueryPerformanceCounter`; returns the delta from `_DAT_180d9d9d0` scaled by `_DAT_180d9d9e8`.
+/* rglTexture_query_perf_counter @ 0x180279dd0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-ulonglong FUN_180279dd0(longlong param_1)
+ulonglong rglTexture_query_perf_counter(longlong param_1)
 
 {
   ulonglong uVar1;
@@ -17544,9 +18084,12 @@ ulonglong FUN_180279dd0(longlong param_1)
 
 
 
-/* FUN_180279e40 @ 0x180279e40 */
+// Function: rglTexture_array_load_task_dtor
+// Purpose: destructs an array-load task struct.
+// Description: destructs an array-load task struct.
+/* rglTexture_array_load_task_dtor @ 0x180279e40 */
 
-undefined8 * FUN_180279e40(undefined8 *param_1,ulonglong param_2)
+undefined8 * rglTexture_array_load_task_dtor(undefined8 *param_1,ulonglong param_2)
 
 {
   *param_1 = rglTexture_array_load_task::vftable;
@@ -17566,9 +18109,12 @@ undefined8 * FUN_180279e40(undefined8 *param_1,ulonglong param_2)
 
 
 
-/* FUN_180279ed0 @ 0x180279ed0 */
+// Function: rglTexture_array_load_task_ctor
+// Purpose: ctor for the array-load task: copies the array of texture metas.
+// Description: ctor for the array-load task: copies the array of texture metas.
+/* rglTexture_array_load_task_ctor @ 0x180279ed0 */
 
-undefined4 * FUN_180279ed0(undefined4 *param_1,undefined4 *param_2)
+undefined4 * rglTexture_array_load_task_ctor(undefined4 *param_1,undefined4 *param_2)
 
 {
   longlong *plVar1;
@@ -17694,11 +18240,14 @@ LAB_18027a059:
 
 
 
-/* FUN_18027a090 @ 0x18027a090 */
+// Function: rglTexture_array_load_task_run
+// Purpose: run method of the array-load task; iterates and dispatches each entry.
+// Description: run method of the array-load task; iterates and dispatches each entry.
+/* rglTexture_array_load_task_run @ 0x18027a090 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_18027a090(longlong *param_1)
+void rglTexture_array_load_task_run(longlong *param_1)
 
 {
   undefined8 *puVar1;
@@ -17858,11 +18407,11 @@ void FUN_18027a090(longlong *param_1)
             plVar27 = *(longlong **)
                        (*(longlong *)(*(longlong *)(*plVar18 + 8 + (longlong)puVar31) + 0xa8) + 0x88
                        );
-            local_158 = FUN_18027ace0;
+            local_158 = rtti_lambda_82f3a5c5;
             local_150 = &LAB_180172a60;
             local_168[0] = local_208;
-            local_178 = FUN_18027adc0;
-            local_170 = FUN_18027ad20;
+            local_178 = rtti_lambda_100ca2e0;
+            local_170 = rglImage_buffered_copy;
             uStack_180 = (undefined4)uStack_1e0;
             uStack_17c = uStack_1e0._4_4_;
             local_210 = local_168;
@@ -17891,11 +18440,11 @@ void FUN_18027a090(longlong *param_1)
             plVar27 = *(longlong **)
                        (*(longlong *)(*(longlong *)(*plVar18 + 8 + (longlong)puVar31) + 0xa8) + 0x88
                        );
-            local_198 = FUN_18027ae00;
+            local_198 = rtti_lambda_e61599f7;
             local_190 = &LAB_180172a60;
             local_1a8[0] = local_208;
-            local_1b8 = FUN_18027ae40;
-            local_1b0 = FUN_18027ad20;
+            local_1b8 = rtti_lambda_3107f7b2;
+            local_1b0 = rglImage_buffered_copy;
             uStack_1c0 = (undefined4)uStack_1e0;
             uStack_1bc = uStack_1e0._4_4_;
             local_210 = local_1a8;
@@ -18112,9 +18661,12 @@ LAB_18027a643:
 
 
 
-/* FUN_18027a7e0 @ 0x18027a7e0 */
+// Function: rglTexture_task_ctor_with_60
+// Purpose: 2-arg ctor that creates a 0x60-stride task struct.
+// Description: 2-arg ctor that creates a 0x60-stride task struct.
+/* rglTexture_task_ctor_with_60 @ 0x18027a7e0 */
 
-undefined8 * FUN_18027a7e0(undefined8 *param_1,longlong param_2)
+undefined8 * rglTexture_task_ctor_with_60(undefined8 *param_1,longlong param_2)
 
 {
   longlong lVar1;
@@ -18122,11 +18674,11 @@ undefined8 * FUN_18027a7e0(undefined8 *param_1,longlong param_2)
   undefined1 local_80 [104];
   
   uVar2 = 0xfffffffffffffffe;
-  lVar1 = FUN_180279120(local_80);
-  param_1[2] = FUN_18027b6d0;
+  lVar1 = rglTask_copy_with_callback(local_80);
+  param_1[2] = rtti_lambda_5100b364;
   param_1[3] = &LAB_18027b6c0;
   uVar2 = crash_write_dump(DAT_180d9d9a8,0x60,8,DAT_180d0090c,uVar2);
-  FUN_180279120(uVar2,lVar1);
+  rglTask_copy_with_callback(uVar2,lVar1);
   *param_1 = uVar2;
   if (*(code **)(lVar1 + 0x20) != (code *)0x0) {
     (**(code **)(lVar1 + 0x20))(lVar1 + 0x10,0,0);
@@ -18140,9 +18692,12 @@ undefined8 * FUN_18027a7e0(undefined8 *param_1,longlong param_2)
 
 
 
-/* FUN_18027a8b0 @ 0x18027a8b0 */
+// Function: rglTexture_task_ctor_with_30
+// Purpose: 2-arg ctor that creates a 0x30-stride task struct.
+// Description: 2-arg ctor that creates a 0x30-stride task struct.
+/* rglTexture_task_ctor_with_30 @ 0x18027a8b0 */
 
-undefined8 * FUN_18027a8b0(undefined8 *param_1,longlong param_2)
+undefined8 * rglTexture_task_ctor_with_30(undefined8 *param_1,longlong param_2)
 
 {
   longlong lVar1;
@@ -18150,11 +18705,11 @@ undefined8 * FUN_18027a8b0(undefined8 *param_1,longlong param_2)
   undefined1 local_50 [56];
   
   uVar2 = 0xfffffffffffffffe;
-  lVar1 = FUN_1802791f0(local_50);
-  param_1[2] = FUN_18027b5a0;
+  lVar1 = rglTask_copy_basic(local_50);
+  param_1[2] = rtti_lambda_e8d23e54_b;
   param_1[3] = &LAB_18027b590;
   uVar2 = crash_write_dump(DAT_180d9d9a8,0x30,8,DAT_180d0090c,uVar2);
-  FUN_1802791f0(uVar2,lVar1);
+  rglTask_copy_basic(uVar2,lVar1);
   *param_1 = uVar2;
   if (*(code **)(lVar1 + 0x18) != (code *)0x0) {
     (**(code **)(lVar1 + 0x18))(lVar1 + 8,0,0);
@@ -18168,9 +18723,12 @@ undefined8 * FUN_18027a8b0(undefined8 *param_1,longlong param_2)
 
 
 
-/* FUN_18027a980 @ 0x18027a980 */
+// Function: rglTexture_task_ctor_with_callback_30
+// Purpose: 2-arg ctor for a callback-style 0x30 task.
+// Description: 2-arg ctor for a callback-style 0x30 task.
+/* rglTexture_task_ctor_with_callback_30 @ 0x18027a980 */
 
-undefined8 * FUN_18027a980(undefined8 *param_1,longlong param_2)
+undefined8 * rglTexture_task_ctor_with_callback_30(undefined8 *param_1,longlong param_2)
 
 {
   longlong lVar1;
@@ -18178,11 +18736,11 @@ undefined8 * FUN_18027a980(undefined8 *param_1,longlong param_2)
   undefined1 local_50 [56];
   
   uVar2 = 0xfffffffffffffffe;
-  lVar1 = FUN_1802791f0(local_50);
-  param_1[2] = FUN_18027b470;
-  param_1[3] = FUN_18027b340;
+  lVar1 = rglTask_copy_basic(local_50);
+  param_1[2] = rtti_lambda_0ba990ea;
+  param_1[3] = rglImage_buffered_move_ctor_callback;
   uVar2 = crash_write_dump(DAT_180d9d9a8,0x30,8,DAT_180d0090c,uVar2);
-  FUN_1802791f0(uVar2,lVar1);
+  rglTask_copy_basic(uVar2,lVar1);
   *param_1 = uVar2;
   if (*(code **)(lVar1 + 0x18) != (code *)0x0) {
     (**(code **)(lVar1 + 0x18))(lVar1 + 8,0,0);
@@ -18196,9 +18754,12 @@ undefined8 * FUN_18027a980(undefined8 *param_1,longlong param_2)
 
 
 
-/* FUN_18027aa50 @ 0x18027aa50 */
+// Function: rglTexture_task_ctor_with_callback_30_alt
+// Purpose: alt-callback 0x30 ctor.
+// Description: alt-callback 0x30 ctor.
+/* rglTexture_task_ctor_with_callback_30_alt @ 0x18027aa50 */
 
-undefined8 * FUN_18027aa50(undefined8 *param_1,longlong param_2)
+undefined8 * rglTexture_task_ctor_with_callback_30_alt(undefined8 *param_1,longlong param_2)
 
 {
   longlong lVar1;
@@ -18206,11 +18767,11 @@ undefined8 * FUN_18027aa50(undefined8 *param_1,longlong param_2)
   undefined1 local_50 [56];
   
   uVar2 = 0xfffffffffffffffe;
-  lVar1 = FUN_1802791f0(local_50);
-  param_1[2] = FUN_18027b220;
-  param_1[3] = FUN_18027b090;
+  lVar1 = rglTask_copy_basic(local_50);
+  param_1[2] = rtti_lambda_e8d23e54;
+  param_1[3] = rglImage_buffered_move_ctor_30;
   uVar2 = crash_write_dump(DAT_180d9d9a8,0x30,8,DAT_180d0090c,uVar2);
-  FUN_1802791f0(uVar2,lVar1);
+  rglTask_copy_basic(uVar2,lVar1);
   *param_1 = uVar2;
   if (*(code **)(lVar1 + 0x18) != (code *)0x0) {
     (**(code **)(lVar1 + 0x18))(lVar1 + 8,0,0);
@@ -18224,9 +18785,12 @@ undefined8 * FUN_18027aa50(undefined8 *param_1,longlong param_2)
 
 
 
-/* FUN_18027ab20 @ 0x18027ab20 */
+// Function: rglTexture_array_extend_0x14
+// Purpose: vector-grow helper for the 0x14-stride metadata array.
+// Description: vector-grow helper for the 0x14-stride metadata array.
+/* rglTexture_array_extend_0x14 @ 0x18027ab20 */
 
-void FUN_18027ab20(longlong *param_1,ulonglong param_2)
+void rglTexture_array_extend_0x14(longlong *param_1,ulonglong param_2)
 
 {
   longlong lVar1;
@@ -18297,9 +18861,12 @@ void FUN_18027ab20(longlong *param_1,ulonglong param_2)
 
 
 
-/* FUN_18027ace0 @ 0x18027ace0 */
+// Function: rtti_lambda_82f3a5c5
+// Purpose: TypeDescriptor lambda bridge.
+// Description: TypeDescriptor lambda bridge.
+/* rtti_lambda_82f3a5c5 @ 0x18027ace0 */
 
-TypeDescriptor * FUN_18027ace0(TypeDescriptor *param_1,undefined8 *param_2,int param_3)
+TypeDescriptor * rtti_lambda_82f3a5c5(TypeDescriptor *param_1,undefined8 *param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -18317,9 +18884,12 @@ TypeDescriptor * FUN_18027ace0(TypeDescriptor *param_1,undefined8 *param_2,int p
 
 
 
-/* FUN_18027ad20 @ 0x18027ad20 */
+// Function: rglImage_buffered_copy
+// Purpose: copies `param_2` bytes from `param_1+8` into a fresh allocation; bumps the result array's size atomically.
+// Description: copies `param_2` bytes from `param_1+8` into a fresh allocation; bumps the result array's size atomically.
+/* rglImage_buffered_copy @ 0x18027ad20 */
 
-int FUN_18027ad20(longlong param_1,longlong param_2,undefined8 param_3,undefined8 *param_4)
+int rglImage_buffered_copy(longlong param_1,longlong param_2,undefined8 param_3,undefined8 *param_4)
 
 {
   int iVar1;
@@ -18351,9 +18921,12 @@ int FUN_18027ad20(longlong param_1,longlong param_2,undefined8 param_3,undefined
 
 
 
-/* FUN_18027adc0 @ 0x18027adc0 */
+// Function: rtti_lambda_100ca2e0
+// Purpose: TypeDescriptor lambda bridge.
+// Description: TypeDescriptor lambda bridge.
+/* rtti_lambda_100ca2e0 @ 0x18027adc0 */
 
-TypeDescriptor * FUN_18027adc0(TypeDescriptor *param_1,undefined8 *param_2,int param_3)
+TypeDescriptor * rtti_lambda_100ca2e0(TypeDescriptor *param_1,undefined8 *param_2,int param_3)
 
 {
   void *pvVar1;
@@ -18375,9 +18948,12 @@ TypeDescriptor * FUN_18027adc0(TypeDescriptor *param_1,undefined8 *param_2,int p
 
 
 
-/* FUN_18027ae00 @ 0x18027ae00 */
+// Function: rtti_lambda_e61599f7
+// Purpose: TypeDescriptor lambda bridge.
+// Description: TypeDescriptor lambda bridge.
+/* rtti_lambda_e61599f7 @ 0x18027ae00 */
 
-TypeDescriptor * FUN_18027ae00(TypeDescriptor *param_1,undefined8 *param_2,int param_3)
+TypeDescriptor * rtti_lambda_e61599f7(TypeDescriptor *param_1,undefined8 *param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -18395,9 +18971,12 @@ TypeDescriptor * FUN_18027ae00(TypeDescriptor *param_1,undefined8 *param_2,int p
 
 
 
-/* FUN_18027ae40 @ 0x18027ae40 */
+// Function: rtti_lambda_3107f7b2
+// Purpose: TypeDescriptor lambda bridge.
+// Description: TypeDescriptor lambda bridge.
+/* rtti_lambda_3107f7b2 @ 0x18027ae40 */
 
-TypeDescriptor * FUN_18027ae40(TypeDescriptor *param_1,undefined8 *param_2,int param_3)
+TypeDescriptor * rtti_lambda_3107f7b2(TypeDescriptor *param_1,undefined8 *param_2,int param_3)
 
 {
   void *pvVar1;
@@ -18419,9 +18998,12 @@ TypeDescriptor * FUN_18027ae40(TypeDescriptor *param_1,undefined8 *param_2,int p
 
 
 
-/* FUN_18027ae80 @ 0x18027ae80 */
+// Function: rglImage_buffered_copy_from_src
+// Purpose: `rglImage_buffered_copy`-style copy that pulls source from `param_1+8` (memcpy + atomic).
+// Description: `rglImage_buffered_copy`-style copy that pulls source from `param_1+8` (memcpy + atomic).
+/* rglImage_buffered_copy_from_src @ 0x18027ae80 */
 
-void FUN_18027ae80(longlong param_1,longlong param_2,undefined8 param_3,undefined8 *param_4)
+void rglImage_buffered_copy_from_src(longlong param_1,longlong param_2,undefined8 param_3,undefined8 *param_4)
 
 {
   longlong *plVar1;
@@ -18446,9 +19028,12 @@ void FUN_18027ae80(longlong param_1,longlong param_2,undefined8 param_3,undefine
 
 
 
-/* FUN_18027af20 @ 0x18027af20 */
+// Function: rtti_lambda_3107f7b2_b
+// Purpose: TypeDescriptor lambda bridge (paired with the above).
+// Description: TypeDescriptor lambda bridge (paired with the above).
+/* rtti_lambda_3107f7b2_b @ 0x18027af20 */
 
-TypeDescriptor * FUN_18027af20(TypeDescriptor *param_1,undefined8 *param_2,int param_3)
+TypeDescriptor * rtti_lambda_3107f7b2_b(TypeDescriptor *param_1,undefined8 *param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -18466,9 +19051,12 @@ TypeDescriptor * FUN_18027af20(TypeDescriptor *param_1,undefined8 *param_2,int p
 
 
 
-/* FUN_18027af70 @ 0x18027af70 */
+// Function: rtti_lambda_3107f7b2_c
+// Purpose: TypeDescriptor lambda bridge.
+// Description: TypeDescriptor lambda bridge.
+/* rtti_lambda_3107f7b2_c @ 0x18027af70 */
 
-TypeDescriptor * FUN_18027af70(longlong *param_1,longlong *param_2,int param_3,undefined8 param_4)
+TypeDescriptor * rtti_lambda_3107f7b2_c(longlong *param_1,longlong *param_2,int param_3,undefined8 param_4)
 
 {
   longlong lVar1;
@@ -18491,7 +19079,7 @@ TypeDescriptor * FUN_18027af70(longlong *param_1,longlong *param_2,int param_3,u
   else {
     if (param_3 == 1) {
       lVar1 = crash_write_dump(DAT_180d9d9a8,0x38,8,DAT_180d0090c);
-      FUN_180279980(lVar1,*param_2);
+      rglTexture_load_task_ctor(lVar1,*param_2);
       *param_1 = lVar1;
       return (TypeDescriptor *)0x0;
     }
@@ -18507,11 +19095,14 @@ TypeDescriptor * FUN_18027af70(longlong *param_1,longlong *param_2,int param_3,u
 
 
 
-/* FUN_18027b090 @ 0x18027b090 */
+// Function: rglImage_buffered_move_ctor_30
+// Purpose: 30-byte move ctor for a buffered image.
+// Description: 30-byte move ctor for a buffered image.
+/* rglImage_buffered_move_ctor_30 @ 0x18027b090 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_18027b090(longlong param_1,undefined8 param_2,undefined8 param_3,longlong *param_4)
+void rglImage_buffered_move_ctor_30(longlong param_1,undefined8 param_2,undefined8 param_3,longlong *param_4)
 
 {
   undefined8 uVar1;
@@ -18587,9 +19178,12 @@ void FUN_18027b090(longlong param_1,undefined8 param_2,undefined8 param_3,longlo
 
 
 
-/* FUN_18027b220 @ 0x18027b220 */
+// Function: rtti_lambda_e8d23e54
+// Purpose: TypeDescriptor lambda bridge.
+// Description: TypeDescriptor lambda bridge.
+/* rtti_lambda_e8d23e54 @ 0x18027b220 */
 
-TypeDescriptor * FUN_18027b220(longlong *param_1,longlong *param_2,int param_3,undefined8 param_4)
+TypeDescriptor * rtti_lambda_e8d23e54(longlong *param_1,longlong *param_2,int param_3,undefined8 param_4)
 
 {
   longlong lVar1;
@@ -18612,7 +19206,7 @@ TypeDescriptor * FUN_18027b220(longlong *param_1,longlong *param_2,int param_3,u
   else {
     if (param_3 == 1) {
       lVar1 = crash_write_dump(DAT_180d9d9a8,0x30,8,DAT_180d0090c);
-      FUN_1802791f0(lVar1,*param_2);
+      rglTask_copy_basic(lVar1,*param_2);
       *param_1 = lVar1;
       return (TypeDescriptor *)0x0;
     }
@@ -18628,9 +19222,12 @@ TypeDescriptor * FUN_18027b220(longlong *param_1,longlong *param_2,int param_3,u
 
 
 
-/* FUN_18027b340 @ 0x18027b340 */
+// Function: rglImage_buffered_move_ctor_callback
+// Purpose: 30-byte move ctor with a callback.
+// Description: 30-byte move ctor with a callback.
+/* rglImage_buffered_move_ctor_callback @ 0x18027b340 */
 
-void FUN_18027b340(longlong *param_1)
+void rglImage_buffered_move_ctor_callback(longlong *param_1)
 
 {
   int iVar1;
@@ -18689,9 +19286,12 @@ void FUN_18027b340(longlong *param_1)
 
 
 
-/* FUN_18027b470 @ 0x18027b470 */
+// Function: rtti_lambda_0ba990ea
+// Purpose: TypeDescriptor lambda bridge.
+// Description: TypeDescriptor lambda bridge.
+/* rtti_lambda_0ba990ea @ 0x18027b470 */
 
-TypeDescriptor * FUN_18027b470(longlong *param_1,longlong *param_2,int param_3,undefined8 param_4)
+TypeDescriptor * rtti_lambda_0ba990ea(longlong *param_1,longlong *param_2,int param_3,undefined8 param_4)
 
 {
   longlong lVar1;
@@ -18714,7 +19314,7 @@ TypeDescriptor * FUN_18027b470(longlong *param_1,longlong *param_2,int param_3,u
   else {
     if (param_3 == 1) {
       lVar1 = crash_write_dump(DAT_180d9d9a8,0x30,8,DAT_180d0090c);
-      FUN_1802791f0(lVar1,*param_2);
+      rglTask_copy_basic(lVar1,*param_2);
       *param_1 = lVar1;
       return (TypeDescriptor *)0x0;
     }
@@ -18730,9 +19330,12 @@ TypeDescriptor * FUN_18027b470(longlong *param_1,longlong *param_2,int param_3,u
 
 
 
-/* FUN_18027b5a0 @ 0x18027b5a0 */
+// Function: rtti_lambda_e8d23e54_b
+// Purpose: TypeDescriptor lambda bridge.
+// Description: TypeDescriptor lambda bridge.
+/* rtti_lambda_e8d23e54_b @ 0x18027b5a0 */
 
-TypeDescriptor * FUN_18027b5a0(longlong *param_1,longlong *param_2,int param_3,undefined8 param_4)
+TypeDescriptor * rtti_lambda_e8d23e54_b(longlong *param_1,longlong *param_2,int param_3,undefined8 param_4)
 
 {
   longlong lVar1;
@@ -18755,7 +19358,7 @@ TypeDescriptor * FUN_18027b5a0(longlong *param_1,longlong *param_2,int param_3,u
   else {
     if (param_3 == 1) {
       lVar1 = crash_write_dump(DAT_180d9d9a8,0x30,8,DAT_180d0090c);
-      FUN_1802791f0(lVar1,*param_2);
+      rglTask_copy_basic(lVar1,*param_2);
       *param_1 = lVar1;
       return (TypeDescriptor *)0x0;
     }
@@ -18771,9 +19374,12 @@ TypeDescriptor * FUN_18027b5a0(longlong *param_1,longlong *param_2,int param_3,u
 
 
 
-/* FUN_18027b6d0 @ 0x18027b6d0 */
+// Function: rtti_lambda_5100b364
+// Purpose: TypeDescriptor lambda bridge.
+// Description: TypeDescriptor lambda bridge.
+/* rtti_lambda_5100b364 @ 0x18027b6d0 */
 
-TypeDescriptor * FUN_18027b6d0(longlong *param_1,longlong *param_2,int param_3,undefined8 param_4)
+TypeDescriptor * rtti_lambda_5100b364(longlong *param_1,longlong *param_2,int param_3,undefined8 param_4)
 
 {
   longlong lVar1;
@@ -18796,7 +19402,7 @@ TypeDescriptor * FUN_18027b6d0(longlong *param_1,longlong *param_2,int param_3,u
   else {
     if (param_3 == 1) {
       lVar1 = crash_write_dump(DAT_180d9d9a8,0x60,8,DAT_180d0090c);
-      FUN_180279120(lVar1,*param_2);
+      rglTask_copy_with_callback(lVar1,*param_2);
       *param_1 = lVar1;
       return (TypeDescriptor *)0x0;
     }
@@ -18812,9 +19418,12 @@ TypeDescriptor * FUN_18027b6d0(longlong *param_1,longlong *param_2,int param_3,u
 
 
 
-/* FUN_18027b8d0 @ 0x18027b8d0 */
+// Function: rglShader_name_getter_thunk
+// Purpose: `rglShader` TypeDescriptor lambda bridge.
+// Description: `rglShader` TypeDescriptor lambda bridge.
+/* rglShader_name_getter_thunk @ 0x18027b8d0 */
 
-TypeDescriptor * FUN_18027b8d0(TypeDescriptor *param_1,undefined8 *param_2,int param_3)
+TypeDescriptor * rglShader_name_getter_thunk(TypeDescriptor *param_1,undefined8 *param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -18832,9 +19441,12 @@ TypeDescriptor * FUN_18027b8d0(TypeDescriptor *param_1,undefined8 *param_2,int p
 
 
 
-/* FUN_18027b910 @ 0x18027b910 */
+// Function: rglImage_copy_inplace_with_buffer
+// Purpose: in-place copy of a `rglImage` struct (carries view+sub-resource info).
+// Description: in-place copy of a `rglImage` struct (carries view+sub-resource info).
+/* rglImage_copy_inplace_with_buffer @ 0x18027b910 */
 
-void FUN_18027b910(longlong param_1,longlong param_2,undefined8 param_3,longlong *param_4)
+void rglImage_copy_inplace_with_buffer(longlong param_1,longlong param_2,undefined8 param_3,longlong *param_4)
 
 {
   longlong lVar1;
@@ -18892,9 +19504,12 @@ void FUN_18027b910(longlong param_1,longlong param_2,undefined8 param_3,longlong
 
 
 
-/* FUN_18027ba00 @ 0x18027ba00 */
+// Function: rglShader_name_getter_thunk_2
+// Purpose: `rglShader` TypeDescriptor lambda bridge.
+// Description: `rglShader` TypeDescriptor lambda bridge.
+/* rglShader_name_getter_thunk_2 @ 0x18027ba00 */
 
-TypeDescriptor * FUN_18027ba00(TypeDescriptor *param_1,undefined8 *param_2,int param_3)
+TypeDescriptor * rglShader_name_getter_thunk_2(TypeDescriptor *param_1,undefined8 *param_2,int param_3)
 
 {
   void *pvVar1;
@@ -18916,9 +19531,12 @@ TypeDescriptor * FUN_18027ba00(TypeDescriptor *param_1,undefined8 *param_2,int p
 
 
 
-/* FUN_18027ba40 @ 0x18027ba40 */
+// Function: rglShader_copy_with_strings
+// Purpose: copies the `param_1+0x20` string-vectors and many `rglConstString<64>` fields; called when a shader is duplicated.
+// Description: copies the `param_1+0x20` string-vectors and many `rglConstString<64>` fields; called when a shader is duplicated.
+/* rglShader_copy_with_strings @ 0x18027ba40 */
 
-longlong FUN_18027ba40(longlong param_1,longlong param_2)
+longlong rglShader_copy_with_strings(longlong param_1,longlong param_2)
 
 {
   uint uVar1;
@@ -18936,7 +19554,7 @@ longlong FUN_18027ba40(longlong param_1,longlong param_2)
   
   FUN_180722f70();
   if ((undefined8 *)(param_1 + 0x20) != (undefined8 *)(param_2 + 0x20)) {
-    FUN_18027e9b0((undefined8 *)(param_1 + 0x20),*(undefined8 *)(param_2 + 0x20),
+    rglShader_assign_strings((undefined8 *)(param_1 + 0x20),*(undefined8 *)(param_2 + 0x20),
                   *(undefined8 *)(param_2 + 0x28));
   }
   *(undefined4 *)(param_1 + 0x50) = *(undefined4 *)(param_2 + 0x50);
@@ -18954,7 +19572,7 @@ longlong FUN_18027ba40(longlong param_1,longlong param_2)
   }
   strcpy_s(*(char **)(param_1 + 0xe8),0x80,pcVar5);
   if ((undefined8 *)(param_1 + 0x178) != (undefined8 *)(param_2 + 0x178)) {
-    FUN_18027e9b0((undefined8 *)(param_1 + 0x178),*(undefined8 *)(param_2 + 0x178),
+    rglShader_assign_strings((undefined8 *)(param_1 + 0x178),*(undefined8 *)(param_2 + 0x178),
                   *(undefined8 *)(param_2 + 0x180));
   }
   puVar6 = (undefined4 *)(param_1 + 0x1a8);
@@ -18972,7 +19590,7 @@ longlong FUN_18027ba40(longlong param_1,longlong param_2)
     lVar12 = lVar12 + -1;
   } while (lVar12 != 0);
   if ((undefined8 *)(param_1 + 0x490) != (undefined8 *)(param_2 + 0x490)) {
-    FUN_18027e9b0((undefined8 *)(param_1 + 0x490),*(undefined8 *)(param_2 + 0x490),
+    rglShader_assign_strings((undefined8 *)(param_1 + 0x490),*(undefined8 *)(param_2 + 0x490),
                   *(undefined8 *)(param_2 + 0x498));
   }
   puVar6 = (undefined4 *)(param_1 + 0x4c0);
@@ -19014,7 +19632,7 @@ longlong FUN_18027ba40(longlong param_1,longlong param_2)
   }
   strcpy_s(*(char **)(param_1 + 0x1028),0x80,pcVar5);
   if ((undefined8 *)(param_1 + 0x10b8) != (undefined8 *)(param_2 + 0x10b8)) {
-    FUN_18027e9b0((undefined8 *)(param_1 + 0x10b8),*(undefined8 *)(param_2 + 0x10b8),
+    rglShader_assign_strings((undefined8 *)(param_1 + 0x10b8),*(undefined8 *)(param_2 + 0x10b8),
                   *(undefined8 *)(param_2 + 0x10c0));
   }
   uVar1 = *(uint *)(param_2 + 0x10e8);
@@ -19125,9 +19743,12 @@ LAB_18027be06:
 
 
 
-/* FUN_18027bf80 @ 0x18027bf80 */
+// Function: rglShader_field_offset
+// Purpose: returns `DAT_180da0a0c`.
+// Description: returns `DAT_180da0a0c`.
+/* rglShader_field_offset @ 0x18027bf80 */
 
-undefined4 FUN_18027bf80(void)
+undefined4 rglShader_field_offset(void)
 
 {
   return DAT_180da0a0c;
@@ -19136,9 +19757,12 @@ undefined4 FUN_18027bf80(void)
 
 
 
-/* FUN_18027bf90 @ 0x18027bf90 */
+// Function: rglShader_name_getter
+// Purpose: sets the inline string to `"rglShader"` (hash 9).
+// Description: sets the inline string to `"rglShader"` (hash 9).
+/* rglShader_name_getter @ 0x18027bf90 */
 
-undefined8 * FUN_18027bf90(undefined8 param_1,undefined8 *param_2)
+undefined8 * rglShader_name_getter(undefined8 param_1,undefined8 *param_2)
 
 {
   *param_2 = rglString_base::vftable;
@@ -19155,12 +19779,15 @@ undefined8 * FUN_18027bf90(undefined8 param_1,undefined8 *param_2)
 
 
 
-/* FUN_18027c010 @ 0x18027c010 */
+// Function: rglShader_dtor
+// Purpose: the full `rglShader` destructor: releases shader macros, flag vectors, shader-includes; calls `resource_remove_warn`.
+// Description: the full `rglShader` destructor: releases shader macros, flag vectors, shader-includes; calls `resource_remove_warn`.
+/* rglShader_dtor @ 0x18027c010 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Type propagation algorithm not settling */
 
-void FUN_18027c010(longlong param_1)
+void rglShader_dtor(longlong param_1)
 
 {
   longlong *plVar1;
@@ -19352,7 +19979,7 @@ void FUN_18027c010(longlong param_1)
   }
   (**(code **)(*(longlong *)(param_1 + 0x1620) + 0x10))((longlong *)(param_1 + 0x1620),puVar16);
   if ((undefined8 *)(param_1 + 0x1598) != (undefined8 *)(lVar22 + 0x130)) {
-    FUN_18027eb40((undefined8 *)(param_1 + 0x1598),*(undefined8 *)(lVar22 + 0x130),
+    rglShader_vector_resize_0x60((undefined8 *)(param_1 + 0x1598),*(undefined8 *)(lVar22 + 0x130),
                   *(undefined8 *)(lVar22 + 0x138));
   }
   puVar16 = &DAT_180a6d643;
@@ -19409,7 +20036,7 @@ void FUN_18027c010(longlong param_1)
     lVar21 = lVar21 + -1;
   } while (lVar21 != 0);
   *(undefined4 *)(param_1 + 0x1618) = *(undefined4 *)(lVar22 + 2000);
-  uVar25 = FUN_18027ba40(param_1 + 0xe8,lVar22 + 0x7d8);
+  uVar25 = rglShader_copy_with_strings(param_1 + 0xe8,lVar22 + 0x7d8);
   plVar1 = (longlong *)(param_1 + 0xc0);
   iVar7 = (int)(*(longlong *)(param_1 + 200) - *plVar1 >> 3);
   pplVar17 = (longlong **)0x0;
@@ -19492,7 +20119,7 @@ void FUN_18027c010(longlong param_1)
         if (plVar10 == plVar1) {
 LAB_18027c84e:
           uVar9 = crash_write_dump(DAT_180d9d9a8,0x2220,0x10,0x11);
-          plVar10 = (longlong *)FUN_18027cdc0(uVar9);
+          plVar10 = (longlong *)rglShader_ctor(uVar9);
           if (plVar10 != (longlong *)0x0) {
             local_210 = plVar10;
             (**(code **)(*plVar10 + 0x28))(plVar10);
@@ -19612,7 +20239,7 @@ LAB_18027c83e:
         }
         strcpy_s((char *)plVar10[0x2c5],0x40,pcVar12);
         if (plVar10 + 0x2b3 != (longlong *)(param_1 + 0x1598)) {
-          FUN_18027eb40(plVar10 + 0x2b3,*(longlong *)(param_1 + 0x1598),
+          rglShader_vector_resize_0x60(plVar10 + 0x2b3,*(longlong *)(param_1 + 0x1598),
                         *(undefined8 *)(param_1 + 0x15a0));
         }
         plVar10[0x1c] = param_1;
@@ -19698,9 +20325,12 @@ LAB_18027cc0a:
 
 
 
-/* FUN_18027cdc0 @ 0x18027cdc0 */
+// Function: rglShader_ctor
+// Purpose: `rglShader::vftable` plus the inline-array constructors.
+// Description: `rglShader::vftable` plus the inline-array constructors.
+/* rglShader_ctor @ 0x18027cdc0 */
 
-undefined8 * FUN_18027cdc0(undefined8 *param_1)
+undefined8 * rglShader_ctor(undefined8 *param_1)
 
 {
   longlong *plVar1;
@@ -19728,7 +20358,7 @@ undefined8 * FUN_18027cdc0(undefined8 *param_1)
   param_1[0x19] = 0;
   param_1[0x1a] = 0;
   *(undefined4 *)(param_1 + 0x1b) = 3;
-  FUN_18027f000(param_1 + 0x1d);
+  rglShader_inner_init(param_1 + 0x1d);
   param_1[0x2b3] = 0;
   param_1[0x2b4] = 0;
   param_1[0x2b5] = 0;
@@ -19876,7 +20506,7 @@ undefined8 * FUN_18027cdc0(undefined8 *param_1)
   puVar2 = (undefined8 *)param_1[0x438];
   uVar3 = ((longlong)puVar2 - *plVar1) / 0x58;
   if (uVar3 < 0x10) {
-    FUN_18027e500(plVar1,0x10 - uVar3);
+    rglShader_vector_extend_0x58(plVar1,0x10 - uVar3);
   }
   else {
     for (puVar4 = (undefined8 *)(*plVar1 + 0x580); puVar4 != puVar2; puVar4 = puVar4 + 0xb) {
@@ -19884,9 +20514,9 @@ undefined8 * FUN_18027cdc0(undefined8 *param_1)
     }
     param_1[0x438] = *plVar1 + 0x580;
   }
-  FUN_18027e370(param_1 + 0x43b);
+  rglShader_vector_release_8(param_1 + 0x43b);
   vector_resize_zero(param_1 + 0x43f,0x10);
-  FUN_18027d370(param_1);
+  rglShader_release_dependents(param_1);
   param_1[0x17] = 0;
   *(undefined1 *)((longlong)param_1 + 0x161c) = 0;
   param_1[0x2b8] = 0xffffffffffffffff;
@@ -19907,9 +20537,12 @@ undefined8 * FUN_18027cdc0(undefined8 *param_1)
 
 
 
-/* FUN_18027d370 @ 0x18027d370 */
+// Function: rglShader_release_dependents
+// Purpose: clears the 7 dependent pointers.
+// Description: clears the 7 dependent pointers.
+/* rglShader_release_dependents @ 0x18027d370 */
 
-void FUN_18027d370(longlong param_1)
+void rglShader_release_dependents(longlong param_1)
 
 {
   longlong *plVar1;
@@ -19933,6 +20566,9 @@ void FUN_18027d370(longlong param_1)
 
 
 
+// Function: shader_parse_flag
+// Purpose: shader parse flag.
+// Description: Already named function present in this module.
 /* shader_parse_flag @ 0x18027d3e0 */
 
 longlong shader_parse_flag(longlong param_1,longlong param_2,char param_3)
@@ -20053,9 +20689,12 @@ LAB_18027d4ef:
 
 
 
-/* FUN_18027d620 @ 0x18027d620 */
+// Function: rglShader_set_defines
+// Purpose: sets the `rglShader` defines by hashing the param string.
+// Description: sets the `rglShader` defines by hashing the param string.
+/* rglShader_set_defines @ 0x18027d620 */
 
-undefined8 FUN_18027d620(undefined8 param_1,undefined8 param_2)
+undefined8 rglShader_set_defines(undefined8 param_1,undefined8 param_2)
 
 {
   longlong *plVar1;
@@ -20080,7 +20719,7 @@ undefined8 FUN_18027d620(undefined8 param_1,undefined8 param_2)
   longlong lVar20;
   ulonglong uVar21;
   
-  plVar6 = (longlong *)FUN_18027da10();
+  plVar6 = (longlong *)rglShader_lookup_dependents();
   lVar12 = (plVar6[1] - *plVar6) / 6 + (plVar6[1] - *plVar6 >> 0x3f);
   puVar15 = (undefined8 *)0x0;
   lVar12 = (lVar12 >> 4) - (lVar12 >> 0x3f);
@@ -20116,7 +20755,7 @@ undefined8 FUN_18027d620(undefined8 param_1,undefined8 param_2)
       plVar6 = plVar6 + 0xc;
     } while (plVar1 != plVar4);
   }
-  plVar6 = (longlong *)FUN_18027da10(param_2);
+  plVar6 = (longlong *)rglShader_lookup_dependents(param_2);
   lVar12 = (plVar6[1] - *plVar6) / 6 + (plVar6[1] - *plVar6 >> 0x3f);
   lVar12 = (lVar12 >> 4) - (lVar12 >> 0x3f);
   puVar9 = puVar15;
@@ -20207,9 +20846,12 @@ LAB_18027d962:
 
 
 
-/* FUN_18027da10 @ 0x18027da10 */
+// Function: rglShader_lookup_dependents
+// Purpose: calls `resource_find_shader_warn` and returns the shader reference.
+// Description: calls `resource_find_shader_warn` and returns the shader reference.
+/* rglShader_lookup_dependents @ 0x18027da10 */
 
-longlong FUN_18027da10(longlong param_1)
+longlong rglShader_lookup_dependents(longlong param_1)
 
 {
   longlong lVar1;
@@ -20240,9 +20882,12 @@ longlong FUN_18027da10(longlong param_1)
 
 
 
-/* FUN_18027dae0 @ 0x18027dae0 */
+// Function: rglShader_parse_flags
+// Purpose: parses flag strings via `shader_parse_flag` and stores the mask.
+// Description: parses flag strings via `shader_parse_flag` and stores the mask.
+/* rglShader_parse_flags @ 0x18027dae0 */
 
-void FUN_18027dae0(longlong param_1)
+void rglShader_parse_flags(longlong param_1)
 
 {
   undefined4 uVar1;
@@ -20613,9 +21258,12 @@ void FUN_18027dae0(longlong param_1)
 
 
 
-/* FUN_18027e2d0 @ 0x18027e2d0 */
+// Function: rglShader_get_dependents
+// Purpose: while-loop using `resource_find_shader_warn` to chase the dependent chain.
+// Description: while-loop using `resource_find_shader_warn` to chase the dependent chain.
+/* rglShader_get_dependents @ 0x18027e2d0 */
 
-undefined8 FUN_18027e2d0(longlong param_1)
+undefined8 rglShader_get_dependents(longlong param_1)
 
 {
   longlong *plVar1;
@@ -20644,9 +21292,12 @@ undefined8 FUN_18027e2d0(longlong param_1)
 
 
 
-/* FUN_18027e370 @ 0x18027e370 */
+// Function: rglShader_vector_release_8
+// Purpose: vector helper for the 0x8-stride array.
+// Description: vector helper for the 0x8-stride array.
+/* rglShader_vector_release_8 @ 0x18027e370 */
 
-void FUN_18027e370(longlong *param_1)
+void rglShader_vector_release_8(longlong *param_1)
 
 {
   longlong *plVar1;
@@ -20738,9 +21389,12 @@ void FUN_18027e370(longlong *param_1)
 
 
 
-/* FUN_18027e500 @ 0x18027e500 */
+// Function: rglShader_vector_extend_0x58
+// Purpose: extend helper for the 0x58-stride array.
+// Description: extend helper for the 0x58-stride array.
+/* rglShader_vector_extend_0x58 @ 0x18027e500 */
 
-void FUN_18027e500(longlong *param_1,ulonglong param_2)
+void rglShader_vector_extend_0x58(longlong *param_1,ulonglong param_2)
 
 {
   char *pcVar1;
@@ -20848,9 +21502,12 @@ void FUN_18027e500(longlong *param_1,ulonglong param_2)
 
 
 
-/* FUN_18027e750 @ 0x18027e750 */
+// Function: rglShader_string_resize
+// Purpose: 4-arg `rglShader_assign_strings`-style resize that also `crash_write_dump`s and `strcpy_s`.
+// Description: 4-arg `rglShader_assign_strings`-style resize that also `crash_write_dump`s and `strcpy_s`.
+/* rglShader_string_resize @ 0x18027e750 */
 
-void FUN_18027e750(longlong *param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
+void rglShader_string_resize(longlong *param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
 
 {
   longlong *plVar1;
@@ -20931,9 +21588,12 @@ LAB_18027e7e0:
 
 
 
-/* FUN_18027e940 @ 0x18027e940 */
+// Function: rglShader_clear_internal
+// Purpose: sets `param_1+0x...` to 0; mostly a clear-thunk.
+// Description: sets `param_1+0x...` to 0; mostly a clear-thunk.
+/* rglShader_clear_internal @ 0x18027e940 */
 
-void FUN_18027e940(longlong *param_1)
+void rglShader_clear_internal(longlong *param_1)
 
 {
   undefined8 *puVar1;
@@ -20956,9 +21616,12 @@ void FUN_18027e940(longlong *param_1)
 
 
 
-/* FUN_18027e9b0 @ 0x18027e9b0 */
+// Function: rglShader_assign_strings
+// Purpose: 3-arg assigner that walks the source range, calls `rgl_string_range_uninit`/`rgl_string_range_init`, then destructs the dst.
+// Description: 3-arg assigner that walks the source range, calls `rgl_string_range_uninit`/`rgl_string_range_init`, then destructs the dst.
+/* rglShader_assign_strings @ 0x18027e9b0 */
 
-void FUN_18027e9b0(longlong *param_1,longlong param_2,longlong param_3)
+void rglShader_assign_strings(longlong *param_1,longlong param_2,longlong param_3)
 
 {
   undefined8 *puVar1;
@@ -20977,7 +21640,7 @@ void FUN_18027e9b0(longlong *param_1,longlong param_2,longlong param_3)
     else {
       lVar4 = crash_write_memory_dump_core(DAT_180d9d9a8,uVar6 * 0x98,(char)param_1[3]);
     }
-    FUN_18027ed90(param_2,param_3,lVar4);
+    rgl_string_range_init(param_2,param_3,lVar4);
     puVar1 = (undefined8 *)param_1[1];
     puVar5 = (undefined8 *)*param_1;
     if (puVar5 != puVar1) {
@@ -20999,12 +21662,12 @@ void FUN_18027e9b0(longlong *param_1,longlong param_2,longlong param_3)
     uVar2 = (param_1[1] - *param_1) / 0x98;
     if (uVar2 < uVar6) {
       lVar4 = uVar2 * 0x98 + param_2;
-      FUN_18027ece0(param_2,lVar4);
-      lVar4 = FUN_18027ed90(lVar4,param_3,param_1[1]);
+      rgl_string_range_uninit(param_2,lVar4);
+      lVar4 = rgl_string_range_init(lVar4,param_3,param_1[1]);
       param_1[1] = lVar4;
     }
     else {
-      puVar3 = (undefined8 *)FUN_18027ece0(param_2,param_3);
+      puVar3 = (undefined8 *)rgl_string_range_uninit(param_2,param_3);
       puVar1 = (undefined8 *)param_1[1];
       for (puVar5 = puVar3; puVar5 != puVar1; puVar5 = puVar5 + 0x13) {
         (**(code **)*puVar5)(puVar5,0);
@@ -21018,9 +21681,12 @@ void FUN_18027e9b0(longlong *param_1,longlong param_2,longlong param_3)
 
 
 
-/* FUN_18027eb40 @ 0x18027eb40 */
+// Function: rglShader_vector_resize_0x60
+// Purpose: 3-arg resize that also `rgl_conststring64_range_init`s.
+// Description: 3-arg resize that also `rgl_conststring64_range_init`s.
+/* rglShader_vector_resize_0x60 @ 0x18027eb40 */
 
-void FUN_18027eb40(longlong *param_1,longlong param_2,longlong param_3)
+void rglShader_vector_resize_0x60(longlong *param_1,longlong param_2,longlong param_3)
 
 {
   undefined8 *puVar1;
@@ -21043,7 +21709,7 @@ void FUN_18027eb40(longlong *param_1,longlong param_2,longlong param_3)
     else {
       lVar5 = crash_write_memory_dump_core(DAT_180d9d9a8,uVar6 * 0x60,(char)param_1[3]);
     }
-    FUN_18027ef20(param_2,param_3,lVar5);
+    rgl_conststring64_range_init(param_2,param_3,lVar5);
     puVar1 = (undefined8 *)param_1[1];
     puVar4 = (undefined8 *)*param_1;
     if (puVar4 != puVar1) {
@@ -21065,12 +21731,12 @@ void FUN_18027eb40(longlong *param_1,longlong param_2,longlong param_3)
     uVar2 = (param_1[1] - lVar5) / 0x60;
     if (uVar2 < uVar6) {
       lVar7 = uVar2 * 0x60 + param_2;
-      FUN_18027ee60(param_2,lVar7,lVar5,lVar8,0xfffffffffffffffe);
-      lVar5 = FUN_18027ef20(lVar7,param_3,param_1[1]);
+      rgl_conststring64_range_uninit(param_2,lVar7,lVar5,lVar8,0xfffffffffffffffe);
+      lVar5 = rgl_conststring64_range_init(lVar7,param_3,param_1[1]);
       param_1[1] = lVar5;
     }
     else {
-      puVar3 = (undefined8 *)FUN_18027ee60(param_2,param_3,lVar5,lVar8,0xfffffffffffffffe);
+      puVar3 = (undefined8 *)rgl_conststring64_range_uninit(param_2,param_3,lVar5,lVar8,0xfffffffffffffffe);
       puVar1 = (undefined8 *)param_1[1];
       for (puVar4 = puVar3; puVar4 != puVar1; puVar4 = puVar4 + 0xc) {
         *puVar4 = rglString_base::vftable;
@@ -21084,9 +21750,12 @@ void FUN_18027eb40(longlong *param_1,longlong param_2,longlong param_3)
 
 
 
-/* FUN_18027ece0 @ 0x18027ece0 */
+// Function: rgl_string_range_uninit
+// Purpose: uninit range of 0x98-stride strings.
+// Description: uninit range of 0x98-stride strings.
+/* rgl_string_range_uninit @ 0x18027ece0 */
 
-longlong FUN_18027ece0(longlong param_1,longlong param_2,longlong param_3)
+longlong rgl_string_range_uninit(longlong param_1,longlong param_2,longlong param_3)
 
 {
   longlong lVar1;
@@ -21117,9 +21786,12 @@ longlong FUN_18027ece0(longlong param_1,longlong param_2,longlong param_3)
 
 
 
-/* FUN_18027ed90 @ 0x18027ed90 */
+// Function: rgl_string_range_init
+// Purpose: init range of 0x98-stride strings.
+// Description: init range of 0x98-stride strings.
+/* rgl_string_range_init @ 0x18027ed90 */
 
-undefined8 * FUN_18027ed90(longlong param_1,longlong param_2,undefined8 *param_3)
+undefined8 * rgl_string_range_init(longlong param_1,longlong param_2,undefined8 *param_3)
 
 {
   char *pcVar1;
@@ -21151,9 +21823,12 @@ undefined8 * FUN_18027ed90(longlong param_1,longlong param_2,undefined8 *param_3
 
 
 
-/* FUN_18027ee60 @ 0x18027ee60 */
+// Function: rgl_conststring64_range_uninit
+// Purpose: uninit range of 0x60-stride `rglConstString<64>` entries.
+// Description: uninit range of 0x60-stride `rglConstString<64>` entries.
+/* rgl_conststring64_range_uninit @ 0x18027ee60 */
 
-longlong FUN_18027ee60(longlong param_1,longlong param_2,longlong param_3)
+longlong rgl_conststring64_range_uninit(longlong param_1,longlong param_2,longlong param_3)
 
 {
   longlong lVar1;
@@ -21187,9 +21862,12 @@ longlong FUN_18027ee60(longlong param_1,longlong param_2,longlong param_3)
 
 
 
-/* FUN_18027ef20 @ 0x18027ef20 */
+// Function: rgl_conststring64_range_init
+// Purpose: init range of 0x60-stride `rglConstString<64>` entries.
+// Description: init range of 0x60-stride `rglConstString<64>` entries.
+/* rgl_conststring64_range_init @ 0x18027ef20 */
 
-undefined8 * FUN_18027ef20(longlong *param_1,longlong *param_2,undefined8 *param_3)
+undefined8 * rgl_conststring64_range_init(longlong *param_1,longlong *param_2,undefined8 *param_3)
 
 {
   longlong *plVar1;
@@ -21229,9 +21907,12 @@ undefined8 * FUN_18027ef20(longlong *param_1,longlong *param_2,undefined8 *param
 
 
 
-/* FUN_18027f000 @ 0x18027f000 */
+// Function: rglShader_inner_init
+// Purpose: the inner `rglShader_inner_init`-shaped init that materialises all 30+ inline strings via `_eh_vector_constructor_iterator_`.
+// Description: the inner `rglShader_inner_init`-shaped init that materialises all 30+ inline strings via `_eh_vector_constructor_iterator_`.
+/* rglShader_inner_init @ 0x18027f000 */
 
-longlong * FUN_18027f000(longlong *param_1)
+longlong * rglShader_inner_init(longlong *param_1)
 
 {
   longlong *plVar1;
@@ -21385,12 +22066,15 @@ longlong * FUN_18027f000(longlong *param_1)
 
 
 
-/* FUN_18027f4a0 @ 0x18027f4a0 */
+// Function: rglShader_dtor_with_delete
+// Purpose: `rglShader_dtor_full` then `free` on delete flag.
+// Description: `rglShader_dtor_full` then `free` on delete flag.
+/* rglShader_dtor_with_delete @ 0x18027f4a0 */
 
-void * FUN_18027f4a0(void *param_1,ulonglong param_2)
+void * rglShader_dtor_with_delete(void *param_1,ulonglong param_2)
 
 {
-  FUN_18027f4e0();
+  rglShader_dtor_full();
   if ((param_2 & 1) != 0) {
     free(param_1);
   }
@@ -21400,9 +22084,12 @@ void * FUN_18027f4a0(void *param_1,ulonglong param_2)
 
 
 
-/* FUN_18027f4e0 @ 0x18027f4e0 */
+// Function: rglShader_dtor_full
+// Purpose: the full body of `rglShader` dtor: 20+ vtable resets plus `_eh_vector_destructor_iterator_`.
+// Description: the full body of `rglShader` dtor: 20+ vtable resets plus `_eh_vector_destructor_iterator_`.
+/* rglShader_dtor_full @ 0x18027f4e0 */
 
-void FUN_18027f4e0(undefined8 *param_1)
+void rglShader_dtor_full(undefined8 *param_1)
 
 {
   *param_1 = rglShader::vftable;
@@ -21431,7 +22118,7 @@ void FUN_18027f4e0(undefined8 *param_1)
   param_1[0x2d7] = rglString_base::vftable;
   _eh_vector_destructor_iterator_(param_1 + 0x2d0,8,7,refcounted_release);
   param_1[0x2c4] = rglString_base::vftable;
-  FUN_18027f700();
+  rgl_string_vector_destruct();
   config_state_destruct(param_1 + 0x1d);
   vector_release_pointers();
   *param_1 = rglResource::vftable;
@@ -21444,9 +22131,12 @@ void FUN_18027f4e0(undefined8 *param_1)
 
 
 
-/* FUN_18027f6f0 @ 0x18027f6f0 */
+// Function: rglShader_field_count_method
+// Purpose: returns 2; part of the vtable (count of fields).
+// Description: returns 2; part of the vtable (count of fields).
+/* rglShader_field_count_method @ 0x18027f6f0 */
 
-undefined8 FUN_18027f6f0(void)
+undefined8 rglShader_field_count_method(void)
 
 {
   return 2;
@@ -21455,9 +22145,12 @@ undefined8 FUN_18027f6f0(void)
 
 
 
-/* FUN_18027f700 @ 0x18027f700 */
+// Function: rgl_string_vector_destruct
+// Purpose: walks the 0x60-stride vector, sets vtable, then frees storage.
+// Description: walks the 0x60-stride vector, sets vtable, then frees storage.
+/* rgl_string_vector_destruct @ 0x18027f700 */
 
-void FUN_18027f700(longlong *param_1)
+void rgl_string_vector_destruct(longlong *param_1)
 
 {
   undefined8 *puVar1;
@@ -21477,21 +22170,27 @@ void FUN_18027f700(longlong *param_1)
 
 
 
-/* FUN_18027f760 @ 0x18027f760 */
+// Function: rgl_string_vector_destruct_thunk
+// Purpose: `void`-returning thunk over `rgl_string_vector_destruct`.
+// Description: `void`-returning thunk over `rgl_string_vector_destruct`.
+/* rgl_string_vector_destruct_thunk @ 0x18027f760 */
 
-void FUN_18027f760(void)
+void rgl_string_vector_destruct_thunk(void)
 
 {
-  FUN_18027f700();
+  rgl_string_vector_destruct();
   return;
 }
 
 
 
 
-/* FUN_18027f780 @ 0x18027f780 */
+// Function: rglShader_set_string
+// Purpose: `void`-returning 2-arg setter that writes a single byte.
+// Description: `void`-returning 2-arg setter that writes a single byte.
+/* rglShader_set_string @ 0x18027f780 */
 
-void FUN_18027f780(longlong param_1,undefined1 param_2)
+void rglShader_set_string(longlong param_1,undefined1 param_2)
 
 {
   *(undefined1 *)(param_1 + 0x18) = param_2;
@@ -21501,9 +22200,12 @@ void FUN_18027f780(longlong param_1,undefined1 param_2)
 
 
 
-/* FUN_18027f790 @ 0x18027f790 */
+// Function: rglShader_clear_pointer
+// Purpose: 1-arg `undefined8`-returning clear-thunk.
+// Description: 1-arg `undefined8`-returning clear-thunk.
+/* rglShader_clear_pointer @ 0x18027f790 */
 
-undefined8 FUN_18027f790(longlong param_1)
+undefined8 rglShader_clear_pointer(longlong param_1)
 
 {
   return *(undefined8 *)(param_1 + 0x748);
@@ -21512,9 +22214,12 @@ undefined8 FUN_18027f790(longlong param_1)
 
 
 
-/* FUN_18027f7a0 @ 0x18027f7a0 */
+// Function: rglShader_clear_pointer_alt
+// Purpose: alt 1-arg `undefined8`-returning clear-thunk.
+// Description: alt 1-arg `undefined8`-returning clear-thunk.
+/* rglShader_clear_pointer_alt @ 0x18027f7a0 */
 
-undefined8 FUN_18027f7a0(longlong param_1)
+undefined8 rglShader_clear_pointer_alt(longlong param_1)
 
 {
   return *(undefined8 *)(param_1 + 0x900);
@@ -21523,9 +22228,12 @@ undefined8 FUN_18027f7a0(longlong param_1)
 
 
 
-/* FUN_18027f7b0 @ 0x18027f7b0 */
+// Function: rglShader_dtor_buffer
+// Purpose: 2-arg buffer-only dtor.
+// Description: 2-arg buffer-only dtor.
+/* rglShader_dtor_buffer @ 0x18027f7b0 */
 
-void FUN_18027f7b0(longlong *param_1,longlong param_2)
+void rglShader_dtor_buffer(longlong *param_1,longlong param_2)
 
 {
   param_1[0x120] = param_2;
@@ -21538,9 +22246,12 @@ void FUN_18027f7b0(longlong *param_1,longlong param_2)
 
 
 
-/* FUN_18027f7c0 @ 0x18027f7c0 */
+// Function: rglTableau_view_field_offset
+// Purpose: returns `DAT_180da0a0c`-equivalent for `rglTableau_view`.
+// Description: returns `DAT_180da0a0c`-equivalent for `rglTableau_view`.
+/* rglTableau_view_field_offset @ 0x18027f7c0 */
 
-undefined4 FUN_18027f7c0(void)
+undefined4 rglTableau_view_field_offset(void)
 
 {
   return DAT_180da0a10;
@@ -21549,9 +22260,12 @@ undefined4 FUN_18027f7c0(void)
 
 
 
-/* FUN_18027f7d0 @ 0x18027f7d0 */
+// Function: rglTableau_view_name_getter
+// Purpose: sets inline string to `"rglTableau_view"` (hash 0x12).
+// Description: sets inline string to `"rglTableau_view"` (hash 0x12).
+/* rglTableau_view_name_getter @ 0x18027f7d0 */
 
-undefined8 * FUN_18027f7d0(undefined8 param_1,undefined8 *param_2)
+undefined8 * rglTableau_view_name_getter(undefined8 param_1,undefined8 *param_2)
 
 {
   *param_2 = rglString_base::vftable;
@@ -21568,11 +22282,14 @@ undefined8 * FUN_18027f7d0(undefined8 param_1,undefined8 *param_2)
 
 
 
-/* FUN_18027f850 @ 0x18027f850 */
+// Function: rglTableau_view_load_or_create
+// Purpose: loads or creates a tableau view (calls `texture_load_with_fallback`, `render_create_screen_render_target`, `texture_dxt1_compress`).
+// Description: loads or creates a tableau view (calls `texture_load_with_fallback`, `render_create_screen_render_target`, `texture_dxt1_compress`).
+/* rglTableau_view_load_or_create @ 0x18027f850 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_18027f850(void)
+void rglTableau_view_load_or_create(void)
 
 {
   longlong lVar1;
@@ -21650,14 +22367,14 @@ void FUN_18027f850(void)
     local_5c = 0;
     local_54 = 0;
     local_4c = 0;
-    uVar5 = FUN_1802777c0(local_c0);
+    uVar5 = rglTexture_error_load(local_c0);
     cVar3 = gpu_device_get_image_from_texture(DAT_180d91cf8,uVar5,local_98);
     if (cVar3 != '\0') {
       local_b0 = &local_c8;
       local_c8 = plVar4;
       uVar7 = (**(code **)(*plVar4 + 0x28))(plVar4);
-      FUN_1802806d0(uVar7,&local_c8);
-      FUN_180277ed0(plVar4,0);
+      scene_view_remove_render_target(uVar7,&local_c8);
+      rglTexture_load_or_construct(plVar4,0);
       lVar6 = plVar4[0x3d];
       local_44 = CONCAT44(local_44._4_4_ | *(uint *)(plVar4 + 0x65),(undefined4)local_44);
       local_d8 = plVar4;
@@ -21709,9 +22426,12 @@ void FUN_18027f850(void)
 
 
 
-/* FUN_18027faf0 @ 0x18027faf0 */
+// Function: rglTableau_view_helper_faf0
+// Purpose: small thunk; only 6 bytes of body 鈥?used as a callback/visitor.
+// Description: small thunk; only 6 bytes of body 鈥?used as a callback/visitor.
+/* rglTableau_view_helper_faf0 @ 0x18027faf0 */
 
-undefined8 * FUN_18027faf0(undefined8 *param_1,ulonglong param_2)
+undefined8 * rglTableau_view_helper_faf0(undefined8 *param_1,ulonglong param_2)
 
 {
   *param_1 = rglTableau_view::vftable;
@@ -21725,10 +22445,13 @@ undefined8 * FUN_18027faf0(undefined8 *param_1,ulonglong param_2)
 
 
 
-/* FUN_18027fb40 @ 0x18027fb40 */
+// Function: rglTableau_view_helper_fb40
+// Purpose: `memcpy` thunk.
+// Description: `memcpy` thunk.
+/* rglTableau_view_helper_fb40 @ 0x18027fb40 */
 
 undefined8 *
-FUN_18027fb40(longlong param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
+rglTableau_view_helper_fb40(longlong param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   char *pcVar1;
@@ -21770,9 +22493,12 @@ FUN_18027fb40(longlong param_1,undefined8 *param_2,undefined8 param_3,undefined8
 
 
 
-/* FUN_18027fc20 @ 0x18027fc20 */
+// Function: rglTableau_view_ctor
+// Purpose: full `rglTableau_view` ctor; `rglTableau_view_load_or_create` + `rglTableau_view_load_passes` + `scene_load_default_resources` + `scene_view_init_screenshot_targets` + ...
+// Description: full `rglTableau_view` ctor; `rglTableau_view_load_or_create` + `rglTableau_view_load_passes` + `scene_load_default_resources` + `scene_view_init_screenshot_targets` + `scene_view_clear_all`.
+/* rglTableau_view_ctor @ 0x18027fc20 */
 
-longlong FUN_18027fc20(longlong *param_1,undefined8 param_2)
+longlong rglTableau_view_ctor(longlong *param_1,undefined8 param_2)
 
 {
   char cVar1;
@@ -21801,13 +22527,13 @@ longlong FUN_18027fc20(longlong *param_1,undefined8 param_2)
   local_68 = 0xfffffffffffffffe;
   lVar5 = 0;
   lVar6 = 0;
-  FUN_18027ff50();
+  rglTableau_view_load_passes();
   if ((undefined **)*param_1 != rglTableau_view::vftable) {
     (*(code *)((undefined **)*param_1)[0xd])(param_1);
   }
   if (*(int *)(DAT_180d91d98 + 4) < 1) {
     if ((int)param_1[0x122] == 3) {
-      FUN_180280640(local_60,param_1 + 0x125);
+      scene_view_capture_perf_marker(local_60,param_1 + 0x125);
       local_b8 = 0;
       local_b0 = 0;
       local_ac = 0xffffffff;
@@ -21863,7 +22589,7 @@ longlong FUN_18027fc20(longlong *param_1,undefined8 param_2)
             }
             *(undefined1 **)(lVar5 + 0xe628) = &LAB_1800fdfa0;
             *(code **)(lVar5 + 0xe630) = invoke_indirect;
-            *(code **)(lVar5 + 0xe618) = FUN_18027f850;
+            *(code **)(lVar5 + 0xe618) = rglTableau_view_load_or_create;
           }
           if (*(char *)((longlong)param_1 + 0x909) == '\0') {
             *(int *)(DAT_180d91d98 + 4) = *(int *)(DAT_180d91d98 + 4) + 1;
@@ -21903,12 +22629,15 @@ longlong FUN_18027fc20(longlong *param_1,undefined8 param_2)
 
 
 
-/* FUN_18027ff50 @ 0x18027ff50 */
+// Function: rglTableau_view_load_passes
+// Purpose: big state machine that runs the tableau-view load passes (texture set, pass list, render targets).
+// Description: big state machine that runs the tableau-view load passes (texture set, pass list, render targets).
+/* rglTableau_view_load_passes @ 0x18027ff50 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined8 FUN_18027ff50(longlong *param_1)
+undefined8 rglTableau_view_load_passes(longlong *param_1)
 
 {
   int iVar1;
@@ -22106,16 +22835,16 @@ undefined8 FUN_18027ff50(longlong *param_1)
   if (((int)param_1[0x122] == 0) &&
      ((*(char *)((longlong)param_1 + 0x909) == '\0' ||
       (iVar5 = 0, *(char *)((longlong)param_1 + 0x90a) == '\0')))) {
-    FUN_180280640(local_1f8,(longlong)param_1 + 0x91c);
+    scene_view_capture_perf_marker(local_1f8,(longlong)param_1 + 0x91c);
     lVar11 = DAT_180d95e48;
-    puVar8 = (undefined4 *)FUN_180279d20(plVar12);
+    puVar8 = (undefined4 *)rglTexture_set_format(plVar12);
     (**(code **)(lVar11 + 0x1d8))(*puVar8);
     *(undefined4 *)(param_1 + 0x122) = 1;
     FUN_18021fbe0(local_1f8);
     iVar5 = (int)param_1[0x122];
   }
   if (iVar5 == 1) {
-    FUN_180280640(local_1c0,param_1 + 0x124);
+    scene_view_capture_perf_marker(local_1c0,param_1 + 0x124);
     lVar11 = param_1[0xe9];
     if (lVar11 != 0) {
       *(undefined1 *)(lVar11 + 0x99600) = 0;
@@ -22164,7 +22893,7 @@ LAB_1802802d0:
     iVar5 = (int)param_1[0x122];
   }
   if (iVar5 == 2) {
-    FUN_180280640(local_188,(longlong)param_1 + 0x924);
+    scene_view_capture_perf_marker(local_188,(longlong)param_1 + 0x924);
     if (*(char *)((longlong)param_1 + 0x909) == '\0') {
       if (param_1[0xe9] != 0) {
         local_308 = 0;
@@ -22198,7 +22927,7 @@ LAB_180280474:
   if ((int)param_1[0x122] != 3) {
     return 0;
   }
-  FUN_180280640(local_150,param_1 + 0x125);
+  scene_view_capture_perf_marker(local_150,param_1 + 0x125);
   local_2b8 = 0;
   local_2b0 = 0;
   local_2ac = 0xffffffff;
@@ -22237,9 +22966,12 @@ LAB_18028053c:
 
 
 
-/* FUN_1802805d0 @ 0x1802805d0 */
+// Function: rglTableau_view_pass_state_check
+// Purpose: bool-returning check: ready to start a new pass?
+// Description: bool-returning check: ready to start a new pass?
+/* rglTableau_view_pass_state_check @ 0x1802805d0 */
 
-bool FUN_1802805d0(longlong param_1)
+bool rglTableau_view_pass_state_check(longlong param_1)
 
 {
   if ((((*(int *)(param_1 + 0x910) == 4) && (*(char *)(param_1 + 0x908) != '\0')) &&
@@ -22253,9 +22985,12 @@ bool FUN_1802805d0(longlong param_1)
 
 
 
-/* FUN_180280610 @ 0x180280610 */
+// Function: scene_view_release_or_kill_task
+// Purpose: atomic decrement; if it hits 0 calls `task_scheduler_enqueue_background`.
+// Description: atomic decrement; if it hits 0 calls `task_scheduler_enqueue_background`.
+/* scene_view_release_or_kill_task @ 0x180280610 */
 
-int FUN_180280610(longlong param_1)
+int scene_view_release_or_kill_task(longlong param_1)
 
 {
   int *piVar1;
@@ -22275,11 +23010,14 @@ int FUN_180280610(longlong param_1)
 
 
 
-/* FUN_180280640 @ 0x180280640 */
+// Function: scene_view_capture_perf_marker
+// Purpose: `QueryPerformanceCounter` + delta from `_DAT_180d9d9d0` 脳 `_DAT_180d9d9e8`.
+// Description: `QueryPerformanceCounter` + delta from `_DAT_180d9d9d0` 脳 `_DAT_180d9d9e8`.
+/* scene_view_capture_perf_marker @ 0x180280640 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-LARGE_INTEGER FUN_180280640(LARGE_INTEGER param_1,undefined8 param_2)
+LARGE_INTEGER scene_view_capture_perf_marker(LARGE_INTEGER param_1,undefined8 param_2)
 
 {
   LARGE_INTEGER local_res10 [3];
@@ -22306,9 +23044,12 @@ LARGE_INTEGER FUN_180280640(LARGE_INTEGER param_1,undefined8 param_2)
 
 
 
-/* FUN_1802806d0 @ 0x1802806d0 */
+// Function: scene_view_remove_render_target
+// Purpose: guarded mutex list erase + refcount drop.
+// Description: guarded mutex list erase + refcount drop.
+/* scene_view_remove_render_target @ 0x1802806d0 */
 
-void FUN_1802806d0(undefined8 param_1,longlong *param_2)
+void scene_view_remove_render_target(undefined8 param_1,longlong *param_2)
 
 {
   longlong lVar1;
@@ -22347,9 +23088,12 @@ void FUN_1802806d0(undefined8 param_1,longlong *param_2)
 
 
 
-/* FUN_180280780 @ 0x180280780 */
+// Function: scene_view_set_task
+// Purpose: swaps `param_1[2]` (refcounted) and dispatches vtable 0x78.
+// Description: swaps `param_1[2]` (refcounted) and dispatches vtable 0x78.
+/* scene_view_set_task @ 0x180280780 */
 
-void FUN_180280780(longlong *param_1,longlong *param_2)
+void scene_view_set_task(longlong *param_1,longlong *param_2)
 
 {
   longlong *plVar1;
@@ -22371,11 +23115,14 @@ void FUN_180280780(longlong *param_1,longlong *param_2)
 
 
 
-/* FUN_1802807e0 @ 0x1802807e0 */
+// Function: scene_view_pass_load_dependencies
+// Purpose: the big 0x1802807e0 body: builds the path string, calls `gpu_device_get_image_from_texture`, `texture_get_extensions`, and queues `rglIma...
+// Description: the big 0x1802807e0 body: builds the path string, calls `gpu_device_get_image_from_texture`, `texture_get_extensions`, and queues `rglImage_save_task` via `thread_pool_submit_task`.
+/* scene_view_pass_load_dependencies @ 0x1802807e0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_1802807e0(longlong param_1)
+void scene_view_pass_load_dependencies(longlong param_1)
 
 {
   char *pcVar1;
@@ -22591,8 +23338,8 @@ LAB_180280bc7:
   }
   local_58 = rglString_base::vftable;
   if (*(char *)((longlong)pplVar17 + 0x10a) == '\0') {
-    uVar10 = FUN_1802777c0(local_80);
-    FUN_180261e00(extraout_XMM0_Da,&local_c8,*(undefined4 *)(param_1 + 0xe610),uVar10);
+    uVar10 = rglTexture_error_load(local_80);
+    rgl_texture_save_image_with_name(extraout_XMM0_Da,&local_c8,*(undefined4 *)(param_1 + 0xe610),uVar10);
   }
   else {
     puVar9 = (undefined8 *)crash_write_dump(DAT_180d9d9a8,0x70,8,3);
@@ -22613,7 +23360,7 @@ LAB_180280bc7:
     *(undefined8 *)((longlong)puVar9 + 0x3c) = 0;
     *(undefined8 *)((longlong)puVar9 + 0x44) = 0;
     *(undefined8 *)((longlong)puVar9 + 0x4c) = 0;
-    uVar10 = FUN_1802777c0(local_80);
+    uVar10 = rglTexture_error_load(local_80);
     gpu_device_get_image_from_texture(DAT_180d91cf8,uVar10,puVar9);
     plVar11 = (longlong *)crash_write_dump(DAT_180d9d9a8,0xf8,8,3);
     uVar5 = *(undefined4 *)(param_1 + 0xe610);
@@ -22667,7 +23414,7 @@ LAB_180280bc7:
   if (cVar4 == '\0') {
     FUN_18071fbf0(&local_58);
   }
-  local_78 = (longlong **)FUN_1802777c0(*(undefined8 *)(param_1 + 0xe698));
+  local_78 = (longlong **)rglTexture_error_load(*(undefined8 *)(param_1 + 0xe698));
   uVar15 = local_48;
   pacVar12 = local_50;
   local_a0 = rglVarString::vftable;
@@ -22724,7 +23471,7 @@ LAB_180280f0b:
   *(undefined8 *)(puVar13 + uVar18) = s_final_dds_180af88e0._0_8_;
   *(undefined2 *)(puVar13 + uVar18 + 8) = s_final_dds_180af88e0._8_2_;
   local_90 = iVar16;
-  FUN_180261e00(uVar5,&local_a0,3,local_78);
+  rgl_texture_save_image_with_name(uVar5,&local_a0,3,local_78);
   local_a8 = 0;
   local_a0 = rglVarString::vftable;
   if (local_98 != (undefined1 *)0x0) {
@@ -22733,7 +23480,7 @@ LAB_180280f0b:
   local_98 = (undefined1 *)0x0;
   local_88 = local_88 & 0xffffffff00000000;
   local_a0 = rglString_base::vftable;
-  local_78 = (longlong **)FUN_1802777c0();
+  local_78 = (longlong **)rglTexture_error_load();
   puVar13 = (undefined1 *)0x0;
   local_c8 = rglVarString::vftable;
   local_80 = (longlong *)0x0;
@@ -22787,7 +23534,7 @@ LAB_180281075:
   *(undefined8 *)(puVar13 + uVar18) = s_depth_dds_180af8908._0_8_;
   *(undefined2 *)(puVar13 + uVar18 + 8) = s_depth_dds_180af8908._8_2_;
   local_b8 = iVar16;
-  FUN_180261e00(uVar5,&local_c8,3,local_78);
+  rgl_texture_save_image_with_name(uVar5,&local_c8,3,local_78);
   local_a8 = 0;
   local_c8 = rglVarString::vftable;
   if (local_c0 != (undefined1 *)0x0) {
@@ -22799,7 +23546,7 @@ LAB_180281075:
   if (*(longlong *)
        (*(longlong *)(*(longlong *)(*(longlong *)(param_1 + 0xe9e8) + 0x58) + -8) + 0x428) == 0)
   goto LAB_180281267;
-  local_78 = (longlong **)FUN_1802777c0();
+  local_78 = (longlong **)rglTexture_error_load();
   local_a0 = rglVarString::vftable;
   uVar19 = 0;
   local_88 = 0;
@@ -22856,7 +23603,7 @@ LAB_1802811f8:
   *(undefined2 *)(puVar13 + uVar18 + 8) = s_shadow_dds_180af8918._8_2_;
   puVar13[uVar18 + 10] = s_shadow_dds_180af8918[10];
   local_90 = uVar15 + 10;
-  FUN_180261e00(uVar5,&local_a0,3,local_78);
+  rgl_texture_save_image_with_name(uVar5,&local_a0,3,local_78);
   local_a8 = 0;
   local_a0 = rglVarString::vftable;
   if (local_98 != (undefined1 *)0x0) {
@@ -22876,9 +23623,12 @@ LAB_180281267:
 
 
 
-/* FUN_1802812c0 @ 0x1802812c0 */
+// Function: rglView_base_field_offset
+// Purpose: returns `DAT_180da0a14`.
+// Description: returns `DAT_180da0a14`.
+/* rglView_base_field_offset @ 0x1802812c0 */
 
-undefined4 FUN_1802812c0(void)
+undefined4 rglView_base_field_offset(void)
 
 {
   return DAT_180da0a14;
@@ -22887,9 +23637,12 @@ undefined4 FUN_1802812c0(void)
 
 
 
-/* FUN_1802812d0 @ 0x1802812d0 */
+// Function: rglView_base_name_getter
+// Purpose: sets inline string to `"rglView_base"` (hash `0xc`).
+// Description: sets inline string to `"rglView_base"` (hash `0xc`).
+/* rglView_base_name_getter @ 0x1802812d0 */
 
-undefined8 * FUN_1802812d0(undefined8 param_1,undefined8 *param_2)
+undefined8 * rglView_base_name_getter(undefined8 param_1,undefined8 *param_2)
 
 {
   *param_2 = rglString_base::vftable;
@@ -22906,9 +23659,12 @@ undefined8 * FUN_1802812d0(undefined8 param_1,undefined8 *param_2)
 
 
 
-/* FUN_180281350 @ 0x180281350 */
+// Function: rglView_field_offset
+// Purpose: returns `DAT_180da0a18`.
+// Description: returns `DAT_180da0a18`.
+/* rglView_field_offset @ 0x180281350 */
 
-undefined4 FUN_180281350(void)
+undefined4 rglView_field_offset(void)
 
 {
   return DAT_180da0a18;
@@ -22917,9 +23673,12 @@ undefined4 FUN_180281350(void)
 
 
 
-/* FUN_180281360 @ 0x180281360 */
+// Function: rglView_name_getter
+// Purpose: sets inline string to `"rglView"` (hash 7).
+// Description: sets inline string to `"rglView"` (hash 7).
+/* rglView_name_getter @ 0x180281360 */
 
-undefined8 * FUN_180281360(undefined8 param_1,undefined8 *param_2)
+undefined8 * rglView_name_getter(undefined8 param_1,undefined8 *param_2)
 
 {
   *param_2 = rglString_base::vftable;
@@ -22936,6 +23695,9 @@ undefined8 * FUN_180281360(undefined8 param_1,undefined8 *param_2)
 
 
 
+// Function: rgl_view_output_register
+// Purpose: rgl view output register.
+// Description: Already named function present in this module.
 /* rgl_view_output_register @ 0x1802813e0 */
 
 longlong * rgl_view_output_register(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)

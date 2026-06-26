@@ -25767,11 +25767,11 @@ LAB_18056d8ae:
   local_res8 = (longlong ******)&local_b8;
   if (cVar4 == '\0') {
     uVar9 = FUN_1807231a0(param_3,&local_b8,&DAT_180ae0560);
-    FUN_180248f20(DAT_180d95ee8,uVar9,uVar16);
+    save_prefab_xml(DAT_180d95ee8,uVar9,uVar16);
   }
   else {
     uVar9 = FUN_1807231a0(param_3,&local_b8,&DAT_180ae0560);
-    FUN_1802497c0(DAT_180d95ee8,uVar9,uVar16);
+    load_nested_prefabs_packed_xml(DAT_180d95ee8,uVar9,uVar16);
   }
   local_d8 = rglVarString::vftable;
   if (local_d0 != (undefined1 *)0x0) {

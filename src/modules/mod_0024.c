@@ -10154,7 +10154,7 @@ byte scene_project_water_decals(longlong param_1,float *param_2,float *param_3,i
                   fStack_284 = fVar19;
                   fStack_280 = fVar21;
                   fStack_27c = fStack_2f4;
-                  FUN_18023ea70(plVar3 + 0x61,lVar8 + 0x4410,&local_298);
+                  unclassified_proc_18023ea70(plVar3 + 0x61,lVar8 + 0x4410,&local_298);
                 }
                 lVar8 = *(longlong *)(lVar9 + 0xf0);
                 uVar14 = (int)uVar15 + 1;
@@ -10385,7 +10385,7 @@ byte scene_project_water_decals(longlong param_1,float *param_2,float *param_3,i
             fStack_224 = fVar29;
             fStack_220 = fVar21;
             fStack_21c = fStack_2c4;
-            FUN_18023ea70(lVar11 + 0x1a0,lVar9 + 0x4410,&local_238);
+            unclassified_proc_18023ea70(lVar11 + 0x1a0,lVar9 + 0x4410,&local_238);
             fVar18 = DAT_180b26ad8;
             param_4 = local_498;
           }
@@ -12036,7 +12036,7 @@ void scene_clear_resources(longlong param_1,char param_2,char param_3,undefined8
   *(undefined4 *)(param_1 + 0x2aa8) = 1;
   *(undefined1 *)(param_1 + 0x4389) = 1;
   if (DAT_180d8dce8 != 0) {
-    FUN_180243630(*(undefined8 *)(*(longlong *)(DAT_180d8dce8 + 8) + 8));
+    concurrent_task_base_init_180243630(*(undefined8 *)(*(longlong *)(DAT_180d8dce8 + 8) + 8));
     lVar5 = DAT_180d91cf8 + 0x20;
     iVar3 = _Mtx_lock(lVar5);
     if (iVar3 != 0) {
@@ -27811,7 +27811,7 @@ void scene_create_rain_entity(longlong param_1)
           local_50[0] = (ulonglong)local_50[0]._1_7_ << 8;
           local_58 = 0x18;
           strcpy_s((char *)local_50,0x20,"rain_light_prefab_entity");
-          uVar11 = FUN_180240380(DAT_180d91d60,&local_68);
+          uVar11 = unclassified_proc_180240380(DAT_180d91d60,&local_68);
         }
         else {
           local_68 = rglConstString<32>::vftable;
@@ -27819,7 +27819,7 @@ void scene_create_rain_entity(longlong param_1)
           local_50[0] = (ulonglong)local_50[0]._1_7_ << 8;
           local_58 = 0x12;
           strcpy_s((char *)local_50,0x20,"rain_prefab_entity");
-          uVar11 = FUN_180240380(DAT_180d91d60,&local_68);
+          uVar11 = unclassified_proc_180240380(DAT_180d91d60,&local_68);
         }
         local_b0 = 0;
         local_b8 = 1;
@@ -28194,7 +28194,7 @@ void scene_create_snow_entity(longlong param_1)
     local_58[0] = '\0';
     local_60 = 0x12;
     strcpy_s(local_58,0x20,"snow_prefab_entity");
-    uVar7 = FUN_180240380(DAT_180d91d60,&local_70);
+    uVar7 = unclassified_proc_180240380(DAT_180d91d60,&local_70);
     local_70 = rglString_base::vftable;
     local_b0 = 0;
     local_b8 = 1;

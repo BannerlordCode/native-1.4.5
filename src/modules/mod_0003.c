@@ -1,5 +1,15 @@
-/* Module 3: address range 0x180036880 .. 0x180043590 */
-/* 250 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
+/*
+ * Module: mod_0003
+ * Purpose: Engine type registration table for asset and animation metadata (textures,
+ *          meshes, cloth, physics shapes, particle effects, and animation definitions).
+ *
+ * Context: Address range 0x180036880 .. 0x180043590 from TaleWorlds.Native.dll.
+ *          Auto-split from the original Ghidra decompilation; functions populate a
+ *          singleton engine type map keyed by internal type-name strings.
+ *
+ * Notes: Most functions follow the same map-insertion template and register distinct
+ *        types (or repeated variants for the same type at different vtable slots).
+ */
 #include "../TaleWorlds.Native.h"
 
 /* register_morph_animation_definition_type @ 0x180036880 */
@@ -368,12 +378,11 @@ void register_texture_source_header_type(void)
 
 
 
-/* FUN_180036e80 @ 0x180036e80 */
+/* register_texture_import_settings_type @ 0x180036e80 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180036e80(void)
-
+void register_texture_import_settings_type(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -429,12 +438,11 @@ void FUN_180036e80(void)
 
 
 
-/* FUN_180036f80 @ 0x180036f80 */
+/* register_texture_pixel_data_type @ 0x180036f80 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180036f80(void)
-
+void register_texture_pixel_data_type(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -490,12 +498,11 @@ void FUN_180036f80(void)
 
 
 
-/* FUN_180037080 @ 0x180037080 */
+/* register_source_file_info_type @ 0x180037080 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180037080(void)
-
+void register_source_file_info_type(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -551,12 +558,11 @@ void FUN_180037080(void)
 
 
 
-/* FUN_180037180 @ 0x180037180 */
+/* register_procedural_pixel_data_type @ 0x180037180 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180037180(void)
-
+void register_procedural_pixel_data_type(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -612,12 +618,11 @@ void FUN_180037180(void)
 
 
 
-/* FUN_180037280 @ 0x180037280 */
+/* register_procedural_source_info_type @ 0x180037280 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180037280(void)
-
+void register_procedural_source_info_type(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -673,12 +678,11 @@ void FUN_180037280(void)
 
 
 
-/* FUN_180037380 @ 0x180037380 */
+/* register_lowres_mipchain_type @ 0x180037380 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180037380(void)
-
+void register_lowres_mipchain_type(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -734,12 +738,11 @@ void FUN_180037380(void)
 
 
 
-/* FUN_180037480 @ 0x180037480 */
+/* register_texture_source_header_type_7480 @ 0x180037480 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180037480(void)
-
+void register_texture_source_header_type_7480(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -795,12 +798,11 @@ void FUN_180037480(void)
 
 
 
-/* FUN_180037580 @ 0x180037580 */
+/* register_texture_import_settings_type_7580 @ 0x180037580 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180037580(void)
-
+void register_texture_import_settings_type_7580(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -856,12 +858,11 @@ void FUN_180037580(void)
 
 
 
-/* FUN_180037680 @ 0x180037680 */
+/* register_texture_pixel_data_type_7680 @ 0x180037680 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180037680(void)
-
+void register_texture_pixel_data_type_7680(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -917,12 +918,11 @@ void FUN_180037680(void)
 
 
 
-/* FUN_180037780 @ 0x180037780 */
+/* register_source_file_info_type_7780 @ 0x180037780 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180037780(void)
-
+void register_source_file_info_type_7780(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -978,12 +978,11 @@ void FUN_180037780(void)
 
 
 
-/* FUN_180037880 @ 0x180037880 */
+/* register_procedural_pixel_data_type_7880 @ 0x180037880 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180037880(void)
-
+void register_procedural_pixel_data_type_7880(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -1039,12 +1038,11 @@ void FUN_180037880(void)
 
 
 
-/* FUN_180037980 @ 0x180037980 */
+/* register_procedural_source_info_type_7980 @ 0x180037980 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180037980(void)
-
+void register_procedural_source_info_type_7980(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -1100,12 +1098,11 @@ void FUN_180037980(void)
 
 
 
-/* FUN_180037a80 @ 0x180037a80 */
+/* register_lowres_mipchain_type_7a80 @ 0x180037a80 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180037a80(void)
-
+void register_lowres_mipchain_type_7a80(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -1294,12 +1291,11 @@ void clear_global_state_and_register_atexit(void)
 
 
 
-/* FUN_180037ee0 @ 0x180037ee0 */
+/* register_texture_source_header_type_7ee0 @ 0x180037ee0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180037ee0(void)
-
+void register_texture_source_header_type_7ee0(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -1355,12 +1351,11 @@ void FUN_180037ee0(void)
 
 
 
-/* FUN_180037fe0 @ 0x180037fe0 */
+/* register_texture_import_settings_type_7fe0 @ 0x180037fe0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180037fe0(void)
-
+void register_texture_import_settings_type_7fe0(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -1416,12 +1411,11 @@ void FUN_180037fe0(void)
 
 
 
-/* FUN_1800380e0 @ 0x1800380e0 */
+/* register_texture_pixel_data_type_80e0 @ 0x1800380e0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1800380e0(void)
-
+void register_texture_pixel_data_type_80e0(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -1477,12 +1471,11 @@ void FUN_1800380e0(void)
 
 
 
-/* FUN_1800381e0 @ 0x1800381e0 */
+/* register_source_file_info_type_81e0 @ 0x1800381e0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1800381e0(void)
-
+void register_source_file_info_type_81e0(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -1538,12 +1531,11 @@ void FUN_1800381e0(void)
 
 
 
-/* FUN_1800382e0 @ 0x1800382e0 */
+/* register_procedural_pixel_data_type_82e0 @ 0x1800382e0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1800382e0(void)
-
+void register_procedural_pixel_data_type_82e0(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -1599,12 +1591,11 @@ void FUN_1800382e0(void)
 
 
 
-/* FUN_1800383e0 @ 0x1800383e0 */
+/* register_procedural_source_info_type_83e0 @ 0x1800383e0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1800383e0(void)
-
+void register_procedural_source_info_type_83e0(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -1660,12 +1651,11 @@ void FUN_1800383e0(void)
 
 
 
-/* FUN_1800384e0 @ 0x1800384e0 */
+/* register_lowres_mipchain_type_84e0 @ 0x1800384e0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1800384e0(void)
-
+void register_lowres_mipchain_type_84e0(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -1721,12 +1711,11 @@ void FUN_1800384e0(void)
 
 
 
-/* FUN_1800385e0 @ 0x1800385e0 */
+/* register_vector_field_vector_data_type_85e0 @ 0x1800385e0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1800385e0(void)
-
+void register_vector_field_vector_data_type_85e0(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -2673,12 +2662,11 @@ void rgl_script_component_register(void)
 
 
 
-/* FUN_180039790 @ 0x180039790 */
+/* register_texture_source_header_type_9790 @ 0x180039790 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180039790(void)
-
+void register_texture_source_header_type_9790(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -2734,12 +2722,11 @@ void FUN_180039790(void)
 
 
 
-/* FUN_180039890 @ 0x180039890 */
+/* register_texture_import_settings_type_9890 @ 0x180039890 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180039890(void)
-
+void register_texture_import_settings_type_9890(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -2795,12 +2782,11 @@ void FUN_180039890(void)
 
 
 
-/* FUN_180039990 @ 0x180039990 */
+/* register_texture_pixel_data_type_9990 @ 0x180039990 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180039990(void)
-
+void register_texture_pixel_data_type_9990(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -2856,12 +2842,11 @@ void FUN_180039990(void)
 
 
 
-/* FUN_180039a90 @ 0x180039a90 */
+/* register_source_file_info_type_9a90 @ 0x180039a90 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180039a90(void)
-
+void register_source_file_info_type_9a90(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -2917,12 +2902,11 @@ void FUN_180039a90(void)
 
 
 
-/* FUN_180039b90 @ 0x180039b90 */
+/* register_procedural_pixel_data_type_9b90 @ 0x180039b90 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180039b90(void)
-
+void register_procedural_pixel_data_type_9b90(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -2978,12 +2962,11 @@ void FUN_180039b90(void)
 
 
 
-/* FUN_180039c90 @ 0x180039c90 */
+/* register_procedural_source_info_type_9c90 @ 0x180039c90 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180039c90(void)
-
+void register_procedural_source_info_type_9c90(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -3039,12 +3022,11 @@ void FUN_180039c90(void)
 
 
 
-/* FUN_180039d90 @ 0x180039d90 */
+/* register_lowres_mipchain_type_9d90 @ 0x180039d90 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180039d90(void)
-
+void register_lowres_mipchain_type_9d90(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -3100,12 +3082,11 @@ void FUN_180039d90(void)
 
 
 
-/* FUN_180039e90 @ 0x180039e90 */
+/* register_texture_source_header_type_9e90 @ 0x180039e90 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180039e90(void)
-
+void register_texture_source_header_type_9e90(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -3161,12 +3142,11 @@ void FUN_180039e90(void)
 
 
 
-/* FUN_180039f90 @ 0x180039f90 */
+/* register_texture_import_settings_type_9f90 @ 0x180039f90 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180039f90(void)
-
+void register_texture_import_settings_type_9f90(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -3222,12 +3202,11 @@ void FUN_180039f90(void)
 
 
 
-/* FUN_18003a090 @ 0x18003a090 */
+/* register_texture_pixel_data_type_a090 @ 0x18003a090 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003a090(void)
-
+void register_texture_pixel_data_type_a090(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -3283,12 +3262,11 @@ void FUN_18003a090(void)
 
 
 
-/* FUN_18003a190 @ 0x18003a190 */
+/* register_source_file_info_type_a190 @ 0x18003a190 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003a190(void)
-
+void register_source_file_info_type_a190(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -3344,12 +3322,11 @@ void FUN_18003a190(void)
 
 
 
-/* FUN_18003a290 @ 0x18003a290 */
+/* register_procedural_pixel_data_type_a290 @ 0x18003a290 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003a290(void)
-
+void register_procedural_pixel_data_type_a290(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -3405,12 +3382,11 @@ void FUN_18003a290(void)
 
 
 
-/* FUN_18003a390 @ 0x18003a390 */
+/* register_procedural_source_info_type_a390 @ 0x18003a390 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003a390(void)
-
+void register_procedural_source_info_type_a390(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -3466,12 +3442,11 @@ void FUN_18003a390(void)
 
 
 
-/* FUN_18003a490 @ 0x18003a490 */
+/* register_lowres_mipchain_type_a490 @ 0x18003a490 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003a490(void)
-
+void register_lowres_mipchain_type_a490(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -3527,12 +3502,11 @@ void FUN_18003a490(void)
 
 
 
-/* FUN_18003a590 @ 0x18003a590 */
+/* register_texture_source_header_type_a590 @ 0x18003a590 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003a590(void)
-
+void register_texture_source_header_type_a590(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -3588,12 +3562,11 @@ void FUN_18003a590(void)
 
 
 
-/* FUN_18003a690 @ 0x18003a690 */
+/* register_texture_import_settings_type_a690 @ 0x18003a690 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003a690(void)
-
+void register_texture_import_settings_type_a690(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -3649,12 +3622,11 @@ void FUN_18003a690(void)
 
 
 
-/* FUN_18003a790 @ 0x18003a790 */
+/* register_texture_pixel_data_type_a790 @ 0x18003a790 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003a790(void)
-
+void register_texture_pixel_data_type_a790(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -3710,12 +3682,11 @@ void FUN_18003a790(void)
 
 
 
-/* FUN_18003a890 @ 0x18003a890 */
+/* register_source_file_info_type_a890 @ 0x18003a890 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003a890(void)
-
+void register_source_file_info_type_a890(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -3771,12 +3742,11 @@ void FUN_18003a890(void)
 
 
 
-/* FUN_18003a990 @ 0x18003a990 */
+/* register_procedural_pixel_data_type_a990 @ 0x18003a990 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003a990(void)
-
+void register_procedural_pixel_data_type_a990(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -3832,12 +3802,11 @@ void FUN_18003a990(void)
 
 
 
-/* FUN_18003aa90 @ 0x18003aa90 */
+/* register_procedural_source_info_type_aa90 @ 0x18003aa90 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003aa90(void)
-
+void register_procedural_source_info_type_aa90(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -3893,12 +3862,11 @@ void FUN_18003aa90(void)
 
 
 
-/* FUN_18003ab90 @ 0x18003ab90 */
+/* register_lowres_mipchain_type_ab90 @ 0x18003ab90 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003ab90(void)
-
+void register_lowres_mipchain_type_ab90(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -3954,12 +3922,11 @@ void FUN_18003ab90(void)
 
 
 
-/* FUN_18003aca0 @ 0x18003aca0 */
+/* register_texture_source_header_type_aca0 @ 0x18003aca0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003aca0(void)
-
+void register_texture_source_header_type_aca0(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -4015,12 +3982,11 @@ void FUN_18003aca0(void)
 
 
 
-/* FUN_18003ada0 @ 0x18003ada0 */
+/* register_texture_import_settings_type_ada0 @ 0x18003ada0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003ada0(void)
-
+void register_texture_import_settings_type_ada0(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -4076,12 +4042,11 @@ void FUN_18003ada0(void)
 
 
 
-/* FUN_18003aea0 @ 0x18003aea0 */
+/* register_texture_pixel_data_type_aea0 @ 0x18003aea0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003aea0(void)
-
+void register_texture_pixel_data_type_aea0(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -4137,12 +4102,11 @@ void FUN_18003aea0(void)
 
 
 
-/* FUN_18003afa0 @ 0x18003afa0 */
+/* register_source_file_info_type_afa0 @ 0x18003afa0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003afa0(void)
-
+void register_source_file_info_type_afa0(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -4198,12 +4162,11 @@ void FUN_18003afa0(void)
 
 
 
-/* FUN_18003b0a0 @ 0x18003b0a0 */
+/* register_procedural_pixel_data_type_b0a0 @ 0x18003b0a0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003b0a0(void)
-
+void register_procedural_pixel_data_type_b0a0(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -4259,12 +4222,11 @@ void FUN_18003b0a0(void)
 
 
 
-/* FUN_18003b1a0 @ 0x18003b1a0 */
+/* register_procedural_source_info_type_b1a0 @ 0x18003b1a0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003b1a0(void)
-
+void register_procedural_source_info_type_b1a0(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -4320,12 +4282,11 @@ void FUN_18003b1a0(void)
 
 
 
-/* FUN_18003b2a0 @ 0x18003b2a0 */
+/* register_lowres_mipchain_type_b2a0 @ 0x18003b2a0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003b2a0(void)
-
+void register_lowres_mipchain_type_b2a0(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -5943,12 +5904,11 @@ void register_resource_type_entry(void)
 
 
 
-/* FUN_18003d3e0 @ 0x18003d3e0 */
+/* register_mesh_vertex_stream_type_d3e0 @ 0x18003d3e0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003d3e0(void)
-
+void register_mesh_vertex_stream_type_d3e0(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -6004,12 +5964,11 @@ void FUN_18003d3e0(void)
 
 
 
-/* FUN_18003d4e0 @ 0x18003d4e0 */
+/* register_cloth_cook_type_d4e0 @ 0x18003d4e0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003d4e0(void)
-
+void register_cloth_cook_type_d4e0(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -6065,12 +6024,11 @@ void FUN_18003d4e0(void)
 
 
 
-/* FUN_18003d5e0 @ 0x18003d5e0 */
+/* register_cloth_map_type_d5e0 @ 0x18003d5e0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003d5e0(void)
-
+void register_cloth_map_type_d5e0(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -6126,12 +6084,11 @@ void FUN_18003d5e0(void)
 
 
 
-/* FUN_18003d6e0 @ 0x18003d6e0 */
+/* register_metamesh_editmode_misc_type_d6e0 @ 0x18003d6e0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003d6e0(void)
-
+void register_metamesh_editmode_misc_type_d6e0(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -6187,12 +6144,11 @@ void FUN_18003d6e0(void)
 
 
 
-/* FUN_18003d7e0 @ 0x18003d7e0 */
+/* register_physics_sphere_static_cook_type_d7e0 @ 0x18003d7e0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003d7e0(void)
-
+void register_physics_sphere_static_cook_type_d7e0(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -6248,12 +6204,11 @@ void FUN_18003d7e0(void)
 
 
 
-/* FUN_18003d8e0 @ 0x18003d8e0 */
+/* register_physics_sphere_dynamic_cook_type @ 0x18003d8e0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003d8e0(void)
-
+void register_physics_sphere_dynamic_cook_type(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -6309,12 +6264,11 @@ void FUN_18003d8e0(void)
 
 
 
-/* FUN_18003d9e0 @ 0x18003d9e0 */
+/* register_thumbnail_2_d_type @ 0x18003d9e0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003d9e0(void)
-
+void register_thumbnail_2_d_type(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -6370,12 +6324,11 @@ void FUN_18003d9e0(void)
 
 
 
-/* FUN_18003dae0 @ 0x18003dae0 */
+/* register_animation_definition_type_dae0 @ 0x18003dae0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003dae0(void)
-
+void register_animation_definition_type_dae0(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -6431,12 +6384,11 @@ void FUN_18003dae0(void)
 
 
 
-/* FUN_18003dbe0 @ 0x18003dbe0 */
+/* register_particle_effect_type_dbe0 @ 0x18003dbe0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003dbe0(void)
-
+void register_particle_effect_type_dbe0(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -6536,12 +6488,11 @@ void rgl_light_register(void)
 
 
 
-/* FUN_18003de00 @ 0x18003de00 */
+/* register_texture_source_header_type_de00 @ 0x18003de00 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003de00(void)
-
+void register_texture_source_header_type_de00(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -6597,12 +6548,11 @@ void FUN_18003de00(void)
 
 
 
-/* FUN_18003df00 @ 0x18003df00 */
+/* register_texture_import_settings_type_df00 @ 0x18003df00 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003df00(void)
-
+void register_texture_import_settings_type_df00(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -6658,12 +6608,11 @@ void FUN_18003df00(void)
 
 
 
-/* FUN_18003e000 @ 0x18003e000 */
+/* register_texture_pixel_data_type_e000 @ 0x18003e000 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003e000(void)
-
+void register_texture_pixel_data_type_e000(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -6719,12 +6668,11 @@ void FUN_18003e000(void)
 
 
 
-/* FUN_18003e100 @ 0x18003e100 */
+/* register_source_file_info_type_e100 @ 0x18003e100 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003e100(void)
-
+void register_source_file_info_type_e100(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -6780,12 +6728,11 @@ void FUN_18003e100(void)
 
 
 
-/* FUN_18003e200 @ 0x18003e200 */
+/* register_procedural_pixel_data_type_e200 @ 0x18003e200 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003e200(void)
-
+void register_procedural_pixel_data_type_e200(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -6841,12 +6788,11 @@ void FUN_18003e200(void)
 
 
 
-/* FUN_18003e300 @ 0x18003e300 */
+/* register_procedural_source_info_type_e300 @ 0x18003e300 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003e300(void)
-
+void register_procedural_source_info_type_e300(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -6902,12 +6848,11 @@ void FUN_18003e300(void)
 
 
 
-/* FUN_18003e400 @ 0x18003e400 */
+/* register_lowres_mipchain_type_e400 @ 0x18003e400 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003e400(void)
-
+void register_lowres_mipchain_type_e400(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -7237,12 +7182,11 @@ void rgl_gpu_particle_system_register(void)
 
 
 
-/* FUN_18003ef90 @ 0x18003ef90 */
+/* register_physics_sphere_description_type_ef90 @ 0x18003ef90 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003ef90(void)
-
+void register_physics_sphere_description_type_ef90(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -7298,12 +7242,11 @@ void FUN_18003ef90(void)
 
 
 
-/* FUN_18003f090 @ 0x18003f090 */
+/* register_texture_source_header_type_f090 @ 0x18003f090 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003f090(void)
-
+void register_texture_source_header_type_f090(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -7359,12 +7302,11 @@ void FUN_18003f090(void)
 
 
 
-/* FUN_18003f190 @ 0x18003f190 */
+/* register_texture_import_settings_type_f190 @ 0x18003f190 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003f190(void)
-
+void register_texture_import_settings_type_f190(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -7420,12 +7362,11 @@ void FUN_18003f190(void)
 
 
 
-/* FUN_18003f290 @ 0x18003f290 */
+/* register_texture_pixel_data_type_f290 @ 0x18003f290 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003f290(void)
-
+void register_texture_pixel_data_type_f290(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -7481,12 +7422,11 @@ void FUN_18003f290(void)
 
 
 
-/* FUN_18003f390 @ 0x18003f390 */
+/* register_source_file_info_type_f390 @ 0x18003f390 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003f390(void)
-
+void register_source_file_info_type_f390(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -7542,12 +7482,11 @@ void FUN_18003f390(void)
 
 
 
-/* FUN_18003f490 @ 0x18003f490 */
+/* register_procedural_pixel_data_type_f490 @ 0x18003f490 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003f490(void)
-
+void register_procedural_pixel_data_type_f490(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -7603,12 +7542,11 @@ void FUN_18003f490(void)
 
 
 
-/* FUN_18003f590 @ 0x18003f590 */
+/* register_procedural_source_info_type_f590 @ 0x18003f590 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003f590(void)
-
+void register_procedural_source_info_type_f590(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -7664,12 +7602,11 @@ void FUN_18003f590(void)
 
 
 
-/* FUN_18003f690 @ 0x18003f690 */
+/* register_lowres_mipchain_type_f690 @ 0x18003f690 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003f690(void)
-
+void register_lowres_mipchain_type_f690(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -7725,12 +7662,11 @@ void FUN_18003f690(void)
 
 
 
-/* FUN_18003f790 @ 0x18003f790 */
+/* register_texture_source_header_type_f790 @ 0x18003f790 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003f790(void)
-
+void register_texture_source_header_type_f790(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -7786,12 +7722,11 @@ void FUN_18003f790(void)
 
 
 
-/* FUN_18003f890 @ 0x18003f890 */
+/* register_texture_import_settings_type_f890 @ 0x18003f890 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003f890(void)
-
+void register_texture_import_settings_type_f890(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -7847,12 +7782,11 @@ void FUN_18003f890(void)
 
 
 
-/* FUN_18003f990 @ 0x18003f990 */
+/* register_texture_pixel_data_type_f990 @ 0x18003f990 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003f990(void)
-
+void register_texture_pixel_data_type_f990(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -7908,12 +7842,11 @@ void FUN_18003f990(void)
 
 
 
-/* FUN_18003fa90 @ 0x18003fa90 */
+/* register_source_file_info_type_fa90 @ 0x18003fa90 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003fa90(void)
-
+void register_source_file_info_type_fa90(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -7969,12 +7902,11 @@ void FUN_18003fa90(void)
 
 
 
-/* FUN_18003fb90 @ 0x18003fb90 */
+/* register_procedural_pixel_data_type_fb90 @ 0x18003fb90 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003fb90(void)
-
+void register_procedural_pixel_data_type_fb90(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -8030,12 +7962,11 @@ void FUN_18003fb90(void)
 
 
 
-/* FUN_18003fc90 @ 0x18003fc90 */
+/* register_procedural_source_info_type_fc90 @ 0x18003fc90 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003fc90(void)
-
+void register_procedural_source_info_type_fc90(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -8091,12 +8022,11 @@ void FUN_18003fc90(void)
 
 
 
-/* FUN_18003fd90 @ 0x18003fd90 */
+/* register_lowres_mipchain_type_fd90 @ 0x18003fd90 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003fd90(void)
-
+void register_lowres_mipchain_type_fd90(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -8152,12 +8082,11 @@ void FUN_18003fd90(void)
 
 
 
-/* FUN_18003fe90 @ 0x18003fe90 */
+/* register_texture_source_header_type_fe90 @ 0x18003fe90 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003fe90(void)
-
+void register_texture_source_header_type_fe90(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -8213,12 +8142,11 @@ void FUN_18003fe90(void)
 
 
 
-/* FUN_18003ff90 @ 0x18003ff90 */
+/* register_texture_import_settings_type_ff90 @ 0x18003ff90 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18003ff90(void)
-
+void register_texture_import_settings_type_ff90(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -8274,12 +8202,11 @@ void FUN_18003ff90(void)
 
 
 
-/* FUN_180040090 @ 0x180040090 */
+/* register_texture_pixel_data_type_0090 @ 0x180040090 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180040090(void)
-
+void register_texture_pixel_data_type_0090(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -8335,12 +8262,11 @@ void FUN_180040090(void)
 
 
 
-/* FUN_180040190 @ 0x180040190 */
+/* register_source_file_info_type_0190 @ 0x180040190 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180040190(void)
-
+void register_source_file_info_type_0190(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -8396,12 +8322,11 @@ void FUN_180040190(void)
 
 
 
-/* FUN_180040290 @ 0x180040290 */
+/* register_procedural_pixel_data_type_0290 @ 0x180040290 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180040290(void)
-
+void register_procedural_pixel_data_type_0290(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -8457,12 +8382,11 @@ void FUN_180040290(void)
 
 
 
-/* FUN_180040390 @ 0x180040390 */
+/* register_procedural_source_info_type_0390 @ 0x180040390 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180040390(void)
-
+void register_procedural_source_info_type_0390(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -8518,12 +8442,11 @@ void FUN_180040390(void)
 
 
 
-/* FUN_180040490 @ 0x180040490 */
+/* register_lowres_mipchain_type_0490 @ 0x180040490 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180040490(void)
-
+void register_lowres_mipchain_type_0490(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -8671,12 +8594,11 @@ void init_static_object(void)
 
 
 
-/* FUN_180040710 @ 0x180040710 */
+/* helper_0710 @ 0x180040710 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180040710(void)
-
+void helper_0710(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -8732,12 +8654,11 @@ void FUN_180040710(void)
 
 
 
-/* FUN_180040810 @ 0x180040810 */
+/* register_mesh_vertex_stream_type_0810 @ 0x180040810 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180040810(void)
-
+void register_mesh_vertex_stream_type_0810(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -8793,12 +8714,11 @@ void FUN_180040810(void)
 
 
 
-/* FUN_180040910 @ 0x180040910 */
+/* register_cloth_cook_type_0910 @ 0x180040910 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180040910(void)
-
+void register_cloth_cook_type_0910(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -8854,12 +8774,11 @@ void FUN_180040910(void)
 
 
 
-/* FUN_180040a10 @ 0x180040a10 */
+/* register_cloth_map_type_0a10 @ 0x180040a10 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180040a10(void)
-
+void register_cloth_map_type_0a10(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -8915,12 +8834,11 @@ void FUN_180040a10(void)
 
 
 
-/* FUN_180040b10 @ 0x180040b10 */
+/* register_metamesh_editmode_misc_type_0b10 @ 0x180040b10 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180040b10(void)
-
+void register_metamesh_editmode_misc_type_0b10(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -9098,12 +9016,11 @@ void register_phys_sphere_dynamic_cook_type(void)
 
 
 
-/* FUN_180040e10 @ 0x180040e10 */
+/* register_thumbnail_2_d_type_0e10 @ 0x180040e10 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180040e10(void)
-
+void register_thumbnail_2_d_type_0e10(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -9529,12 +9446,11 @@ void register_optimized_animation_type(void)
 
 
 
-/* FUN_180041630 @ 0x180041630 */
+/* helper_1630 @ 0x180041630 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180041630(void)
-
+void helper_1630(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -9590,12 +9506,11 @@ void FUN_180041630(void)
 
 
 
-/* FUN_180041730 @ 0x180041730 */
+/* register_mesh_vertex_stream_type_1730 @ 0x180041730 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180041730(void)
-
+void register_mesh_vertex_stream_type_1730(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -9651,12 +9566,11 @@ void FUN_180041730(void)
 
 
 
-/* FUN_180041830 @ 0x180041830 */
+/* register_cloth_cook_type_1830 @ 0x180041830 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180041830(void)
-
+void register_cloth_cook_type_1830(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -9712,12 +9626,11 @@ void FUN_180041830(void)
 
 
 
-/* FUN_180041930 @ 0x180041930 */
+/* register_cloth_map_type_1930 @ 0x180041930 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180041930(void)
-
+void register_cloth_map_type_1930(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -9773,12 +9686,11 @@ void FUN_180041930(void)
 
 
 
-/* FUN_180041a30 @ 0x180041a30 */
+/* register_metamesh_editmode_misc_type_1a30 @ 0x180041a30 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180041a30(void)
-
+void register_metamesh_editmode_misc_type_1a30(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -9834,12 +9746,11 @@ void FUN_180041a30(void)
 
 
 
-/* FUN_180041b30 @ 0x180041b30 */
+/* register_physics_sphere_static_cook_type_1b30 @ 0x180041b30 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180041b30(void)
-
+void register_physics_sphere_static_cook_type_1b30(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -9895,12 +9806,11 @@ void FUN_180041b30(void)
 
 
 
-/* FUN_180041c30 @ 0x180041c30 */
+/* register_physics_sphere_dynamic_cook_type_1c30 @ 0x180041c30 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180041c30(void)
-
+void register_physics_sphere_dynamic_cook_type_1c30(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -9956,12 +9866,11 @@ void FUN_180041c30(void)
 
 
 
-/* FUN_180041d30 @ 0x180041d30 */
+/* register_thumbnail_2_d_type_1d30 @ 0x180041d30 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180041d30(void)
-
+void register_thumbnail_2_d_type_1d30(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -10017,12 +9926,11 @@ void FUN_180041d30(void)
 
 
 
-/* FUN_180041e30 @ 0x180041e30 */
+/* register_animation_definition_type_1e30 @ 0x180041e30 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180041e30(void)
-
+void register_animation_definition_type_1e30(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -10078,12 +9986,11 @@ void FUN_180041e30(void)
 
 
 
-/* FUN_180041f30 @ 0x180041f30 */
+/* register_particle_effect_type_1f30 @ 0x180041f30 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180041f30(void)
-
+void register_particle_effect_type_1f30(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -10139,12 +10046,11 @@ void FUN_180041f30(void)
 
 
 
-/* FUN_180042150 @ 0x180042150 */
+/* register_shortened_optimized_animation_type @ 0x180042150 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180042150(void)
-
+void register_shortened_optimized_animation_type(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -10200,12 +10106,11 @@ void FUN_180042150(void)
 
 
 
-/* FUN_180042250 @ 0x180042250 */
+/* register_optimized_animation_type_2250 @ 0x180042250 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180042250(void)
-
+void register_optimized_animation_type_2250(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -10322,12 +10227,11 @@ void register_phys_sphere_desc_type(void)
 
 
 
-/* FUN_180042460 @ 0x180042460 */
+/* register_morph_animation_definition_type_2460 @ 0x180042460 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180042460(void)
-
+void register_morph_animation_definition_type_2460(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -10505,12 +10409,11 @@ void register_user_data_type(void)
 
 
 
-/* FUN_180042760 @ 0x180042760 */
+/* register_texture_source_header_type_2760 @ 0x180042760 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180042760(void)
-
+void register_texture_source_header_type_2760(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -10566,12 +10469,11 @@ void FUN_180042760(void)
 
 
 
-/* FUN_180042860 @ 0x180042860 */
+/* register_texture_import_settings_type_2860 @ 0x180042860 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180042860(void)
-
+void register_texture_import_settings_type_2860(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -10627,12 +10529,11 @@ void FUN_180042860(void)
 
 
 
-/* FUN_180042960 @ 0x180042960 */
+/* register_texture_pixel_data_type_2960 @ 0x180042960 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180042960(void)
-
+void register_texture_pixel_data_type_2960(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -10688,12 +10589,11 @@ void FUN_180042960(void)
 
 
 
-/* FUN_180042a60 @ 0x180042a60 */
+/* register_source_file_info_type_2a60 @ 0x180042a60 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180042a60(void)
-
+void register_source_file_info_type_2a60(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -10749,12 +10649,11 @@ void FUN_180042a60(void)
 
 
 
-/* FUN_180042b60 @ 0x180042b60 */
+/* register_procedural_pixel_data_type_2b60 @ 0x180042b60 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180042b60(void)
-
+void register_procedural_pixel_data_type_2b60(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -10810,12 +10709,11 @@ void FUN_180042b60(void)
 
 
 
-/* FUN_180042c60 @ 0x180042c60 */
+/* register_procedural_source_info_type_2c60 @ 0x180042c60 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180042c60(void)
-
+void register_procedural_source_info_type_2c60(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -10871,12 +10769,11 @@ void FUN_180042c60(void)
 
 
 
-/* FUN_180042d60 @ 0x180042d60 */
+/* register_lowres_mipchain_type_2d60 @ 0x180042d60 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180042d60(void)
-
+void register_lowres_mipchain_type_2d60(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -10932,12 +10829,11 @@ void FUN_180042d60(void)
 
 
 
-/* FUN_180042e60 @ 0x180042e60 */
+/* register_vector_field_vector_data_type_2e60 @ 0x180042e60 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180042e60(void)
-
+void register_vector_field_vector_data_type_2e60(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -10993,12 +10889,11 @@ void FUN_180042e60(void)
 
 
 
-/* FUN_180042f60 @ 0x180042f60 */
+/* register_shortened_optimized_animation_type_2f60 @ 0x180042f60 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180042f60(void)
-
+void register_shortened_optimized_animation_type_2f60(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -11054,12 +10949,11 @@ void FUN_180042f60(void)
 
 
 
-/* FUN_180043060 @ 0x180043060 */
+/* register_optimized_animation_type_3060 @ 0x180043060 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180043060(void)
-
+void register_optimized_animation_type_3060(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -11184,12 +11078,11 @@ void asset_dir_slideshow_4(void)
 
 
 
-/* FUN_180043370 @ 0x180043370 */
+/* register_shortened_optimized_animation_type_3370 @ 0x180043370 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180043370(void)
-
+void register_shortened_optimized_animation_type_3370(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -11245,12 +11138,11 @@ void FUN_180043370(void)
 
 
 
-/* FUN_180043470 @ 0x180043470 */
+/* register_optimized_animation_type_3470 @ 0x180043470 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180043470(void)
-
+void register_optimized_animation_type_3470(void)
 {
   char cVar1;
   undefined8 *puVar2;
@@ -11306,12 +11198,11 @@ void FUN_180043470(void)
 
 
 
-/* FUN_180043590 @ 0x180043590 */
+/* register_shortened_optimized_animation_type_3590 @ 0x180043590 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180043590(void)
-
+void register_shortened_optimized_animation_type_3590(void)
 {
   char cVar1;
   undefined8 *puVar2;

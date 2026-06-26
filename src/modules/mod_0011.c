@@ -2592,7 +2592,7 @@ LAB_1800d2e9e:
       uVar19 = uVar19 - 1;
     } while (uVar19 != 0);
   }
-  FUN_18023aa00(DAT_180d95ed8,0);
+  set_struct_field_90(DAT_180d95ed8,0);
   if (plVar7 != (longlong *)0x0) {
     FUN_18074b280(plVar7);
   }

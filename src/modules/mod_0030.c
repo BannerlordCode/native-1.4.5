@@ -1,16 +1,20 @@
-/* Module 30: address range 0x180252020 .. 0x18025ef80 */
-/* 113 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
+// Module: mod_0030
+// Purpose: FMOD audio setup, asset loaders, LZ4 compression, and D3D11 GPU device helpers
+// Description: Covers FMOD event/VCA wrappers, voice-chat recording, string-hash-table helpers, module asset loaders, LZ4 compression glue, and D3D11 GPU-device construction/teardown.
+
 #include "../TaleWorlds.Native.h"
 
-/* FUN_180252020 @ 0x180252020 */
+// Function: fmod_event_description_is_3d_by_id
+// Purpose: Return whether an FMOD event description is 3D when looked up by ID.
+// Description: Retrieves the event description using the by-id helper and forwards to fmod_event_description_is_3d.
 
-undefined1 FUN_180252020(undefined8 param_1,undefined8 param_2)
+undefined1 fmod_event_description_is_3d_by_id(undefined8 param_1,undefined8 param_2)
 
 {
   longlong lVar1;
   undefined1 local_res18 [16];
   
-  lVar1 = FUN_18024f180(param_1,param_2,0);
+  lVar1 = set_sound_event_callback(param_1,param_2,0);
   if (lVar1 != 0) {
     fmod_event_description_is_3d(lVar1,local_res18);
     return local_res18[0];
@@ -21,15 +25,17 @@ undefined1 FUN_180252020(undefined8 param_1,undefined8 param_2)
 
 
 
-/* FUN_180252050 @ 0x180252050 */
+// Function: fmod_event_description_is_3d_by_name
+// Purpose: Return whether an FMOD event description is 3D when looked up by name.
+// Description: Retrieves the event description using the by-name helper and forwards to fmod_event_description_is_3d.
 
-undefined1 FUN_180252050(undefined8 param_1,undefined8 param_2)
+undefined1 fmod_event_description_is_3d_by_name(undefined8 param_1,undefined8 param_2)
 
 {
   longlong lVar1;
   undefined1 local_res18 [16];
   
-  lVar1 = FUN_18024f4c0(param_1,param_2,0);
+  lVar1 = set_sound_event_callback_18024f4c0(param_1,param_2,0);
   if (lVar1 != 0) {
     fmod_event_description_is_3d(lVar1,local_res18);
     return local_res18[0];
@@ -40,15 +46,17 @@ undefined1 FUN_180252050(undefined8 param_1,undefined8 param_2)
 
 
 
-/* FUN_180252080 @ 0x180252080 */
+// Function: fmod_event_description_is_oneshot_by_id
+// Purpose: Return whether an FMOD event description is a oneshot when looked up by ID.
+// Description: Resolves the event description by ID and returns the oneshot attribute.
 
-undefined1 FUN_180252080(undefined8 param_1,undefined8 param_2)
+undefined1 fmod_event_description_is_oneshot_by_id(undefined8 param_1,undefined8 param_2)
 
 {
   longlong lVar1;
   undefined1 local_res18 [16];
   
-  lVar1 = FUN_18024f180(param_1,param_2,0);
+  lVar1 = set_sound_event_callback(param_1,param_2,0);
   if (lVar1 != 0) {
     fmod_event_description_is_oneshot(lVar1,local_res18);
     return local_res18[0];
@@ -59,15 +67,17 @@ undefined1 FUN_180252080(undefined8 param_1,undefined8 param_2)
 
 
 
-/* FUN_1802520b0 @ 0x1802520b0 */
+// Function: fmod_event_description_is_oneshot_by_name
+// Purpose: Return whether an FMOD event description is a oneshot when looked up by name.
+// Description: Resolves the event description by name and returns the oneshot attribute.
 
-undefined1 FUN_1802520b0(undefined8 param_1,undefined8 param_2)
+undefined1 fmod_event_description_is_oneshot_by_name(undefined8 param_1,undefined8 param_2)
 
 {
   longlong lVar1;
   undefined1 local_res18 [16];
   
-  lVar1 = FUN_18024f4c0(param_1,param_2,0);
+  lVar1 = set_sound_event_callback_18024f4c0(param_1,param_2,0);
   if (lVar1 != 0) {
     fmod_event_description_is_oneshot(lVar1,local_res18);
     return local_res18[0];
@@ -78,11 +88,13 @@ undefined1 FUN_1802520b0(undefined8 param_1,undefined8 param_2)
 
 
 
-/* FUN_1802520e0 @ 0x1802520e0 */
+// Function: fmod_event_description_get_path_by_name
+// Purpose: Retrieve the FMOD event path for a named event description.
+// Description: Looks up the description by name, obtains the path, and copies it into the caller-supplied string.
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-undefined8 * FUN_1802520e0(undefined8 param_1,undefined8 *param_2,undefined4 param_3)
+undefined8 * fmod_event_description_get_path_by_name(undefined8 param_1,undefined8 *param_2,undefined4 param_3)
 
 {
   undefined1 *_Dst;
@@ -102,7 +114,7 @@ undefined8 * FUN_1802520e0(undefined8 param_1,undefined8 *param_2,undefined4 par
   local_28 = DAT_180cfa388 ^ (ulonglong)auStack_268;
   local_248 = 0;
   local_238 = param_2;
-  lVar1 = FUN_18024f4c0(param_1,param_3,0);
+  lVar1 = set_sound_event_callback_18024f4c0(param_1,param_3,0);
   if (lVar1 == 0) {
     uVar2 = FUN_180724280();
     FUN_180722e70(param_2,uVar2);
@@ -140,9 +152,11 @@ undefined8 * FUN_1802520e0(undefined8 param_1,undefined8 *param_2,undefined4 par
 
 
 
-/* FUN_1802521f0 @ 0x1802521f0 */
+// Function: fmod_start_oneshot_event_2d_by_name
+// Purpose: Start a 2D oneshot FMOD event referenced by name.
+// Description: Resolves the event, applies stored parameters, starts playback, and logs on failure.
 
-ulonglong FUN_1802521f0(longlong param_1,longlong param_2)
+ulonglong fmod_start_oneshot_event_2d_by_name(longlong param_1,longlong param_2)
 
 {
   ulonglong in_RAX;
@@ -152,8 +166,8 @@ ulonglong FUN_1802521f0(longlong param_1,longlong param_2)
   
   if ((*(char *)(param_1 + 0x208) == '\0') &&
      (in_RAX = DAT_180d95e50, *(int *)(DAT_180d95e50 + 0xb60) == 1)) {
-    lVar1 = FUN_18024f730();
-    FUN_180252380();
+    lVar1 = get_sound_event_by_index();
+    fmod_event_instance_apply_parameters();
     if (lVar1 != 0) {
       uVar2 = audio_event_start(lVar1);
       return uVar2;
@@ -172,9 +186,11 @@ ulonglong FUN_1802521f0(longlong param_1,longlong param_2)
 
 
 
-/* FUN_1802522c0 @ 0x1802522c0 */
+// Function: fmod_start_oneshot_event_2d_by_index
+// Purpose: Start a 2D oneshot FMOD event referenced by numeric index.
+// Description: Looks up the event by index, applies parameters, starts playback, and logs on failure.
 
-ulonglong FUN_1802522c0(longlong param_1,int param_2)
+ulonglong fmod_start_oneshot_event_2d_by_index(longlong param_1,int param_2)
 
 {
   ulonglong in_RAX;
@@ -183,8 +199,8 @@ ulonglong FUN_1802522c0(longlong param_1,int param_2)
   
   if (((-1 < param_2) && (*(char *)(param_1 + 0x208) == '\0')) &&
      (in_RAX = DAT_180d95e50, *(int *)(DAT_180d95e50 + 0xb60) == 1)) {
-    lVar1 = FUN_18024f9c0();
-    FUN_180252380();
+    lVar1 = get_sound_event_by_system_id();
+    fmod_event_instance_apply_parameters();
     if (lVar1 != 0) {
       uVar2 = audio_event_start(lVar1);
       return uVar2;
@@ -199,9 +215,11 @@ ulonglong FUN_1802522c0(longlong param_1,int param_2)
 
 
 
-/* FUN_180252380 @ 0x180252380 */
+// Function: fmod_event_instance_apply_parameters
+// Purpose: Apply stored parameters to an FMOD event instance.
+// Description: Iterates the parameter list that follows the instance handle and calls the corresponding FMOD setters.
 
-void FUN_180252380(undefined8 param_1,undefined8 param_2,longlong param_3)
+void fmod_event_instance_apply_parameters(undefined8 param_1,undefined8 param_2,longlong param_3)
 
 {
   undefined4 uVar1;
@@ -235,9 +253,11 @@ void FUN_180252380(undefined8 param_1,undefined8 param_2,longlong param_3)
 
 
 
-/* FUN_180252450 @ 0x180252450 */
+// Function: fmod_vca_set_master_volume
+// Purpose: Set the master VCA volume.
+// Description: Fetches the Master VCA and applies a clamped volume, skipping if unchanged.
 
-void FUN_180252450(longlong param_1,float param_2)
+void fmod_vca_set_master_volume(longlong param_1,float param_2)
 
 {
   int iVar1;
@@ -263,9 +283,11 @@ void FUN_180252450(longlong param_1,float param_2)
 
 
 
-/* FUN_1802524e0 @ 0x1802524e0 */
+// Function: fmod_vca_set_sfx_volume
+// Purpose: Set the SFX VCA volume.
+// Description: Fetches the SFX VCA and applies a clamped volume, skipping if unchanged.
 
-void FUN_1802524e0(longlong param_1,float param_2)
+void fmod_vca_set_sfx_volume(longlong param_1,float param_2)
 
 {
   int iVar1;
@@ -291,9 +313,11 @@ void FUN_1802524e0(longlong param_1,float param_2)
 
 
 
-/* FUN_180252570 @ 0x180252570 */
+// Function: fmod_vca_set_music_volume
+// Purpose: Set the Music VCA volume.
+// Description: Fetches the Music VCA and applies a clamped volume, skipping if unchanged.
 
-void FUN_180252570(longlong param_1,float param_2)
+void fmod_vca_set_music_volume(longlong param_1,float param_2)
 
 {
   int iVar1;
@@ -319,9 +343,11 @@ void FUN_180252570(longlong param_1,float param_2)
 
 
 
-/* FUN_180252600 @ 0x180252600 */
+// Function: fmod_vca_get_music_volume
+// Purpose: Get the Music VCA volume.
+// Description: Retrieves the Music VCA and returns its volume as an integer-scaled value.
 
-undefined4 FUN_180252600(longlong param_1)
+undefined4 fmod_vca_get_music_volume(longlong param_1)
 
 {
   undefined4 local_res8 [2];
@@ -335,9 +361,11 @@ undefined4 FUN_180252600(longlong param_1)
 
 
 
-/* FUN_180252640 @ 0x180252640 */
+// Function: fmod_vca_set_voiceover_volume
+// Purpose: Set the Voiceover VCA volume.
+// Description: Fetches the Voiceover VCA and applies a clamped volume, skipping if unchanged.
 
-void FUN_180252640(longlong param_1,float param_2)
+void fmod_vca_set_voiceover_volume(longlong param_1,float param_2)
 
 {
   int iVar1;
@@ -363,12 +391,14 @@ void FUN_180252640(longlong param_1,float param_2)
 
 
 
-/* thunk_FUN_1802526e0 @ 0x1802526d0 */
+// Function: fmod_manager_initialize_thunk
+// Purpose: Forward initialization call to the primary FMOD manager initializer.
+// Description: Thin wrapper identical to fmod_manager_initialize; kept separate because it lives at a distinct address.
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Removing unreachable block (ram,0x0001802528d9) */
 
-void thunk_FUN_1802526e0(longlong *param_1)
+void fmod_manager_initialize_thunk(longlong *param_1)
 
 {
   undefined4 *puVar1;
@@ -419,7 +449,7 @@ void thunk_FUN_1802526e0(longlong *param_1)
       uStack_3c = puVar1[3];
       lStack_b0 = lVar10;
       uVar5 = fmod_system_get_event_by_id_2(param_1[0x6c],&uStack_48,&lStack_c0);
-      FUN_18024dca0(uVar5,&DAT_180a6d643);
+      format_fmod_error_string(uVar5,&DAT_180a6d643);
       if (lStack_c0 != 0) {
         puVar8 = (undefined8 *)crash_write_dump(DAT_180d9d9a8,0x10,8,3);
         *puVar8 = 0;
@@ -479,12 +509,14 @@ LAB_1802528e9:
 
 
 
-/* FUN_1802526e0 @ 0x1802526e0 */
+// Function: fmod_manager_initialize
+// Purpose: Initialize the FMOD sound manager subsystem.
+// Description: Configures event callbacks, bus volumes, controller vibration ports, and per-event user data.
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Removing unreachable block (ram,0x0001802528d9) */
 
-void FUN_1802526e0(longlong *param_1)
+void fmod_manager_initialize(longlong *param_1)
 
 {
   undefined4 *puVar1;
@@ -535,7 +567,7 @@ void FUN_1802526e0(longlong *param_1)
       uStack_3c = puVar1[3];
       local_b0 = lVar10;
       uVar5 = fmod_system_get_event_by_id_2(param_1[0x6c],&local_48,&local_c0);
-      FUN_18024dca0(uVar5,&DAT_180a6d643);
+      format_fmod_error_string(uVar5,&DAT_180a6d643);
       if (local_c0 != 0) {
         puVar8 = (undefined8 *)crash_write_dump(DAT_180d9d9a8,0x10,8,3);
         *puVar8 = 0;
@@ -595,7 +627,9 @@ LAB_1802528e9:
 
 
 
-/* fmod_controller_speaker_vibration_ports @ 0x180252950 */
+// Function: fmod_controller_speaker_vibration_ports
+// Purpose: Mute the controller speaker and vibration buses.
+// Description: Retrieves the port:/Controller Speaker and port:/Vibration buses and sets their volumes to zero.
 
 void fmod_controller_speaker_vibration_ports(longlong param_1)
 
@@ -613,9 +647,11 @@ void fmod_controller_speaker_vibration_ports(longlong param_1)
 
 
 
-/* FUN_1802529b0 @ 0x1802529b0 */
+// Function: fmod_event_table_push_entry
+// Purpose: Append an entry to the FMOD event table.
+// Description: Grows the event table vector if needed and copies the supplied 0x28-byte entry.
 
-void FUN_1802529b0(longlong param_1,longlong param_2)
+void fmod_event_table_push_entry(longlong param_1,longlong param_2)
 
 {
   longlong lVar1;
@@ -636,9 +672,11 @@ void FUN_1802529b0(longlong param_1,longlong param_2)
 
 
 
-/* FUN_180252a20 @ 0x180252a20 */
+// Function: fmod_event_table_reserve_slot
+// Purpose: Reserve the next free event-table slot index.
+// Description: Scans up to nine slots and marks the first unused slot as occupied.
 
-ulonglong FUN_180252a20(longlong param_1)
+ulonglong fmod_event_table_reserve_slot(longlong param_1)
 
 {
   ulonglong uVar1;
@@ -660,9 +698,11 @@ ulonglong FUN_180252a20(longlong param_1)
 
 
 
-/* FUN_180252a60 @ 0x180252a60 */
+// Function: fmod_event_table_set_entry
+// Purpose: Write data into an event-table slot.
+// Description: Calls the slot writer vftable method and sets the occupancy flag for the given index.
 
-void FUN_180252a60(longlong param_1,int param_2,undefined8 param_3)
+void fmod_event_table_set_entry(longlong param_1,int param_2,undefined8 param_3)
 
 {
   longlong *plVar1;
@@ -678,9 +718,11 @@ void FUN_180252a60(longlong param_1,int param_2,undefined8 param_3)
 
 
 
-/* FUN_180252ab0 @ 0x180252ab0 */
+// Function: fmod_event_table_clear_entry
+// Purpose: Clear an event-table slot.
+// Description: Invokes the slot writer with an empty string and resets the occupancy flag.
 
-void FUN_180252ab0(longlong param_1,int param_2)
+void fmod_event_table_clear_entry(longlong param_1,int param_2)
 
 {
   longlong *plVar1;
@@ -696,9 +738,11 @@ void FUN_180252ab0(longlong param_1,int param_2)
 
 
 
-/* FUN_180252b00 @ 0x180252b00 */
+// Function: fmod_event_table_slot_is_active
+// Purpose: Check whether an event-table slot is active.
+// Description: Verifies that the table is enabled and the target slot is populated.
 
-undefined8 FUN_180252b00(longlong param_1,int param_2)
+undefined8 fmod_event_table_slot_is_active(longlong param_1,int param_2)
 
 {
   return CONCAT71((int7)(int3)((uint)param_2 >> 8),
@@ -708,9 +752,11 @@ undefined8 FUN_180252b00(longlong param_1,int param_2)
 
 
 
-/* FUN_180252b20 @ 0x180252b20 */
+// Function: fmod_sound_manager_dispatch_callback
+// Purpose: Dispatch an FMOD callback to the sound-manager vftable.
+// Description: Forwards the callback to the vftable method at offset 0x1c8.
 
-void FUN_180252b20(longlong *param_1,undefined8 param_2)
+void fmod_sound_manager_dispatch_callback(longlong *param_1,undefined8 param_2)
 
 {
                     /* WARNING: Could not recover jumptable at 0x000180252b26. Too many branches */
@@ -722,9 +768,11 @@ void FUN_180252b20(longlong *param_1,undefined8 param_2)
 
 
 
-/* FUN_180252b30 @ 0x180252b30 */
+// Function: fmod_fade_set_end_time
+// Purpose: Schedule the end time for a fade entry.
+// Description: Adds the supplied delay to the current millisecond time and stores it in the fade slot.
 
-void FUN_180252b30(longlong param_1,int param_2,int param_3)
+void fmod_fade_set_end_time(longlong param_1,int param_2,int param_3)
 
 {
   DWORD DVar1;
@@ -737,9 +785,11 @@ void FUN_180252b30(longlong param_1,int param_2,int param_3)
 
 
 
-/* FUN_180252b70 @ 0x180252b70 */
+// Function: fmod_channel_is_playing
+// Purpose: Check whether an FMOD channel is currently playing.
+// Description: Returns the channel state if the table is configured, otherwise returns false.
 
-undefined8 FUN_180252b70(longlong param_1,int param_2)
+undefined8 fmod_channel_is_playing(longlong param_1,int param_2)
 
 {
   char cVar1;
@@ -756,9 +806,11 @@ undefined8 FUN_180252b70(longlong param_1,int param_2)
 
 
 
-/* FUN_180252bb0 @ 0x180252bb0 */
+// Function: fmod_channel_dispatch_stop
+// Purpose: Dispatch a stop command to an FMOD channel.
+// Description: Calls the channel vftable stop method if the table is enabled.
 
-void FUN_180252bb0(longlong param_1,int param_2)
+void fmod_channel_dispatch_stop(longlong param_1,int param_2)
 
 {
   if (*(char *)(param_1 + 0x3d0) != '\0') {
@@ -773,9 +825,11 @@ void FUN_180252bb0(longlong param_1,int param_2)
 
 
 
-/* FUN_180252bd0 @ 0x180252bd0 */
+// Function: fmod_channel_dispatch_mute
+// Purpose: Dispatch a mute command to an FMOD channel.
+// Description: Calls the channel vftable method at offset 0x70 if the table is enabled.
 
-void FUN_180252bd0(longlong param_1,int param_2)
+void fmod_channel_dispatch_mute(longlong param_1,int param_2)
 
 {
   if (*(char *)(param_1 + 0x3d0) != '\0') {
@@ -790,9 +844,11 @@ void FUN_180252bd0(longlong param_1,int param_2)
 
 
 
-/* FUN_180252bf0 @ 0x180252bf0 */
+// Function: fmod_channel_dispatch_set_value
+// Purpose: Dispatch a generic value setter to an FMOD channel.
+// Description: Calls the channel vftable method at offset 0x100 with the supplied value.
 
-void FUN_180252bf0(longlong param_1,int param_2,undefined4 param_3)
+void fmod_channel_dispatch_set_value(longlong param_1,int param_2,undefined4 param_3)
 
 {
   longlong *plVar1;
@@ -810,9 +866,11 @@ void FUN_180252bf0(longlong param_1,int param_2,undefined4 param_3)
 
 
 
-/* FUN_180252c20 @ 0x180252c20 */
+// Function: fmod_channel_array_grow
+// Purpose: Grow the internal channel record array.
+// Description: Finds or inserts the keyed array record and returns a pointer to usable storage.
 
-undefined8 FUN_180252c20(ulonglong param_1,longlong param_2,uint param_3)
+undefined8 fmod_channel_array_grow(ulonglong param_1,longlong param_2,uint param_3)
 
 {
   undefined8 *puVar1;
@@ -897,9 +955,11 @@ LAB_180252cbc:
 
 
 
-/* FUN_180252d80 @ 0x180252d80 */
+// Function: fmod_event_table_reset
+// Purpose: Reset the FMOD event table.
+// Description: Invokes the internal cleanup routine on the event table stored at offset 0x390.
 
-void FUN_180252d80(longlong param_1)
+void fmod_event_table_reset(longlong param_1)
 
 {
   FUN_180488e40(*(undefined8 *)(param_1 + 0x390));
@@ -909,9 +969,11 @@ void FUN_180252d80(longlong param_1)
 
 
 
-/* FUN_180252d90 @ 0x180252d90 */
+// Function: fmod_event_table_insert_string
+// Purpose: Insert a string key into the event table and hash map.
+// Description: Copies the source string into table storage, then inserts or finds it in the backing hash map.
 
-void FUN_180252d90(longlong param_1,int param_2,longlong param_3,undefined8 param_4)
+void fmod_event_table_insert_string(longlong param_1,int param_2,longlong param_3,undefined8 param_4)
 
 {
   longlong *plVar1;
@@ -935,7 +997,7 @@ void FUN_180252d90(longlong param_1,int param_2,longlong param_3,undefined8 para
   thunk_FUN_1809254e0(puVar3,*plVar1 + lVar2,param_3,param_4,0xfffffffffffffffe);
   lVar4 = (longlong)param_2 * 0x98;
   FUN_180722d50(&local_38,plVar1[10] + lVar4);
-  FUN_180254690(plVar1 + 4,local_50,&local_38);
+  string_hash_table_find(plVar1 + 4,local_50,&local_38);
   local_38 = rglVarString::vftable;
   if (local_30 != 0) {
     FUN_18074b280();
@@ -945,7 +1007,7 @@ void FUN_180252d90(longlong param_1,int param_2,longlong param_3,undefined8 para
   local_38 = rglString_base::vftable;
   if (local_50[0] == *(longlong *)(plVar1[5] + plVar1[6] * 8)) {
     FUN_180722d50(&local_38,plVar1[10] + lVar4);
-    plVar1 = (longlong *)FUN_180253d50(plVar1 + 4,local_50);
+    plVar1 = (longlong *)string_hash_table_insert_or_find(plVar1 + 4,local_50);
     *(int *)(*plVar1 + 0x20) = param_2;
     local_38 = rglVarString::vftable;
     if (local_30 != 0) {
@@ -961,16 +1023,18 @@ void FUN_180252d90(longlong param_1,int param_2,longlong param_3,undefined8 para
 
 
 
-/* FUN_180252ee0 @ 0x180252ee0 */
+// Function: fmod_sound_manager_refresh_counts
+// Purpose: Refresh cached sound-manager counts.
+// Description: Updates the count fields by iterating the event vector and applying the standard size formula.
 
-void FUN_180252ee0(longlong *param_1)
+void fmod_sound_manager_refresh_counts(longlong *param_1)
 
 {
   longlong lVar1;
   int iVar2;
   
   FUN_180488ad0(param_1[0x72]);
-  FUN_1802526e0(param_1);
+  fmod_manager_initialize(param_1);
   lVar1 = param_1[0x3e];
   if ((undefined **)*param_1 == rglFMOD_Sound_manager::vftable) {
     iVar2 = (int)((*(longlong *)(param_1[0x72] + 0x58) - *(longlong *)(param_1[0x72] + 0x50)) / 0x98
@@ -980,17 +1044,19 @@ void FUN_180252ee0(longlong *param_1)
     iVar2 = (*(code *)((undefined **)*param_1)[0x20])(param_1);
   }
   *(int *)(lVar1 + 0x50) = iVar2;
-  FUN_18024bf30(lVar1);
-  FUN_18024d940(lVar1);
+  parse_module_sounds_xml(lVar1);
+  set_struct_field_38(lVar1);
   return;
 }
 
 
 
 
-/* FUN_180252f70 @ 0x180252f70 */
+// Function: fmod_recording_channel_remove
+// Purpose: Remove and release a recording channel slot.
+// Description: Releases the channel handle, frees the array element, and compacts the slot list.
 
-void FUN_180252f70(longlong param_1,int param_2)
+void fmod_recording_channel_remove(longlong param_1,int param_2)
 
 {
   ulonglong uVar1;
@@ -1081,9 +1147,11 @@ void FUN_180252f70(longlong param_1,int param_2)
 
 
 
-/* FUN_180253160 @ 0x180253160 */
+// Function: fmod_voice_chat_init_recording
+// Purpose: Initialize voice-chat recording capture.
+// Description: Allocates a capture sound object, sets PCM format, and plays it on the voice channel group.
 
-void FUN_180253160(longlong param_1)
+void fmod_voice_chat_init_recording(longlong param_1)
 
 {
   longlong lVar1;
@@ -1109,7 +1177,7 @@ void FUN_180253160(longlong param_1)
   code *local_e0;
   
   uVar5 = crash_write_dump(DAT_180d9d9a8,0xb8,8,3);
-  plVar6 = (longlong *)FUN_18024dba0(uVar5);
+  plVar6 = (longlong *)init_sound_descriptor(uVar5);
   plVar2 = plVar6 + 0xc;
   *plVar2 = 0;
   plVar6[0xd] = 0;
@@ -1120,7 +1188,7 @@ void FUN_180253160(longlong param_1)
   local_104 = 2;
   local_108 = 12000;
   local_114 = 48000;
-  local_e0 = FUN_180252c20;
+  local_e0 = fmod_channel_array_grow;
   fmod_system_create_sound(*(undefined8 *)(param_1 + 0x368),0,0x482,&local_118,plVar2);
   local_res8 = 0;
   fmod_system_play_sound(*(undefined8 *)(param_1 + 0x368),*plVar2,*(undefined8 *)(param_1 + 0x2f8),0,
@@ -1138,7 +1206,7 @@ void FUN_180253160(longlong param_1)
   iVar4 = (int)uVar9;
   uVar12 = (ulonglong)(iVar4 + 1);
   if (uVar9 < uVar12) {
-    FUN_180254ab0(plVar2,uVar12 - uVar9);
+    com_pointer_vector_grow(plVar2,uVar12 - uVar9);
   }
   else {
     lVar10 = lVar8 + uVar12 * 0x10;
@@ -1168,7 +1236,7 @@ void FUN_180253160(longlong param_1)
   local_res10[2] = 0;
   *(undefined4 *)(local_res10 + 3) = 3;
   *puVar11 = local_res10;
-  piVar7 = (int *)FUN_1802544d0(param_1 + 0x2c8,plVar6 + 0xc);
+  piVar7 = (int *)index_tree_lower_bound(param_1 + 0x2c8,plVar6 + 0xc);
   *piVar7 = iVar4;
   iVar4 = _Mtx_unlock(lVar1);
   if (iVar4 != 0) {
@@ -1180,9 +1248,11 @@ void FUN_180253160(longlong param_1)
 
 
 
-/* FUN_1802533b0 @ 0x1802533b0 */
+// Function: fmod_voice_chat_release_channelgroup
+// Purpose: Release the voice-chat channelgroup and its slots.
+// Description: Iterates the channel array, releases each channel, then releases the channelgroup object.
 
-void FUN_1802533b0(longlong *param_1)
+void fmod_voice_chat_release_channelgroup(longlong *param_1)
 
 {
   int iVar1;
@@ -1201,9 +1271,11 @@ void FUN_1802533b0(longlong *param_1)
 
 
 
-/* FUN_180253420 @ 0x180253420 */
+// Function: fmod_voice_chat_start_recording
+// Purpose: Start capturing microphone input for voice chat.
+// Description: Creates the capture sound, stores it, and calls fmod_system_record_start.
 
-void FUN_180253420(longlong param_1)
+void fmod_voice_chat_start_recording(longlong param_1)
 
 {
   longlong lVar1;
@@ -1220,7 +1292,7 @@ void FUN_180253420(longlong param_1)
   undefined1 local_d0 [200];
   
   uVar2 = crash_write_dump(DAT_180d9d9a8,0xb8,8,3);
-  plVar3 = (longlong *)FUN_18024dba0(uVar2);
+  plVar3 = (longlong *)init_sound_descriptor(uVar2);
   if (plVar3 != (longlong *)0x0) {
     local_res10 = plVar3;
     (**(code **)(*plVar3 + 0x28))(plVar3);
@@ -1257,9 +1329,11 @@ void FUN_180253420(longlong param_1)
 
 
 
-/* FUN_180253570 @ 0x180253570 */
+// Function: fmod_voice_chat_stop_recording
+// Purpose: Stop capturing microphone input for voice chat.
+// Description: Stops the recording device, releases the capture sound, and nulls the recording pointer.
 
-void FUN_180253570(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void fmod_voice_chat_stop_recording(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   longlong lVar1;
@@ -1279,7 +1353,9 @@ void FUN_180253570(longlong param_1,undefined8 param_2,undefined8 param_3,undefi
 
 
 
-/* fmod_sound_manager_set_voice_chat_volume @ 0x1802535e0 */
+// Function: fmod_sound_manager_set_voice_chat_volume
+// Purpose: Apply a common volume to all voice-chat sound groups.
+// Description: Iterates the sound manager's player sound info list and sets each sound group's volume.
 
 void fmod_sound_manager_set_voice_chat_volume(longlong param_1,undefined4 param_2,undefined8 param_3,undefined8 param_4)
 
@@ -1328,9 +1404,11 @@ void fmod_sound_manager_set_voice_chat_volume(longlong param_1,undefined4 param_
 
 
 
-/* FUN_180253700 @ 0x180253700 */
+// Function: fmod_voice_chat_read_samples
+// Purpose: Read recorded microphone samples into a buffer.
+// Description: Locks the capture sound, copies the newly recorded samples, unlocks it, and advances the cursor.
 
-void FUN_180253700(longlong param_1,void *param_2,uint param_3,uint *param_4)
+void fmod_voice_chat_read_samples(longlong param_1,void *param_2,uint param_3,uint *param_4)
 
 {
   int iVar1;
@@ -1370,7 +1448,9 @@ void FUN_180253700(longlong param_1,void *param_2,uint param_3,uint *param_4)
 
 
 
-/* fmod_pause_bus @ 0x1802537f0 */
+// Function: fmod_pause_bus
+// Purpose: Pause a named FMOD bus.
+// Description: Resolves the bus by path and sets its paused state to true, logging on errors.
 
 void fmod_pause_bus(longlong param_1,longlong param_2)
 
@@ -1405,7 +1485,9 @@ void fmod_pause_bus(longlong param_1,longlong param_2)
 
 
 
-/* fmod_unpause_bus @ 0x1802538c0 */
+// Function: fmod_unpause_bus
+// Purpose: Unpause a named FMOD bus.
+// Description: Resolves the bus by path and clears its paused state, logging on errors.
 
 void fmod_unpause_bus(longlong param_1,longlong param_2)
 
@@ -1440,9 +1522,11 @@ void fmod_unpause_bus(longlong param_1,longlong param_2)
 
 
 
-/* FUN_180253990 @ 0x180253990 */
+// Function: fmod_voice_chat_write_samples
+// Purpose: Write raw sample bytes into the voice-chat buffer.
+// Description: Resizes the target vector, copies the supplied bytes, and updates bookkeeping under lock.
 
-void FUN_180253990(longlong param_1,void *param_2,int param_3,int param_4)
+void fmod_voice_chat_write_samples(longlong param_1,void *param_2,int param_3,int param_4)
 
 {
   int iVar1;
@@ -1470,7 +1554,9 @@ void FUN_180253990(longlong param_1,void *param_2,int param_3,int param_4)
 
 
 
-/* fmod_log_playing_sounds @ 0x180253a40 */
+// Function: fmod_log_playing_sounds
+// Purpose: Log the set of currently playing FMOD sounds.
+// Description: Dumps a debug listing of active event instances for diagnostics.
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -1519,7 +1605,7 @@ void fmod_log_playing_sounds(longlong param_1)
       fmod_event_description_get_path(plVar1[0xf],local_138,0x100,local_150);
       if ((undefined **)*plVar1 == rglFMOD_Sound_event::vftable) {
         iVar3 = fmod_event_instance_get_playback_state(plVar1[0x10],&local_160);
-        FUN_18024dca0(iVar3,&DAT_180a6d643);
+        format_fmod_error_string(iVar3,&DAT_180a6d643);
         if ((iVar3 == 0) && ((local_160 == 0 || (local_160 == 3)))) {
           cVar2 = '\x01';
         }
@@ -1592,9 +1678,11 @@ void fmod_log_playing_sounds(longlong param_1)
 
 
 
-/* FUN_180253d50 @ 0x180253d50 */
+// Function: string_hash_table_insert_or_find
+// Purpose: Insert or find a string-keyed node in a hash table.
+// Description: Hashes the key, walks the bucket chain, allocates a new node when needed, and returns the node.
 
-longlong * FUN_180253d50(longlong param_1,longlong *param_2,undefined8 param_3,longlong param_4)
+longlong * string_hash_table_insert_or_find(longlong param_1,longlong *param_2,undefined8 param_3,longlong param_4)
 
 {
   longlong *plVar1;
@@ -1640,7 +1728,7 @@ longlong * FUN_180253d50(longlong param_1,longlong *param_2,undefined8 param_3,l
       *(undefined8 *)(lVar7 + 0x28) = 0;
       if (local_res8[0] != '\0') {
         uVar10 = uVar8 % (ulonglong)local_resc;
-        FUN_180254d90(param_1,local_resc);
+        string_hash_table_rehash(param_1,local_resc);
       }
       *(undefined8 *)(lVar7 + 0x28) = *(undefined8 *)(*(longlong *)(param_1 + 8) + uVar10 * 8);
       *(longlong *)(*(longlong *)(param_1 + 8) + uVar10 * 8) = lVar7;
@@ -1678,9 +1766,11 @@ LAB_180253e1f:
 
 
 
-/* FUN_180253f00 @ 0x180253f00 */
+// Function: pointer_vector_reallocate
+// Purpose: Reallocate a pointer vector to a new capacity.
+// Description: Copies existing pointer elements to new aligned storage and hands the buffer to _Change_array.
 
-void FUN_180253f00(longlong *param_1,ulonglong param_2)
+void pointer_vector_reallocate(longlong *param_1,ulonglong param_2)
 
 {
   longlong lVar1;
@@ -1752,9 +1842,11 @@ void FID_conflict__Change_array
 
 
 
-/* FUN_180254040 @ 0x180254040 */
+// Function: string_hash_table_destroy_entries
+// Purpose: Destroy all string-keyed entries in a hash table.
+// Description: Frees every node chain and resets the bucket array to zero.
 
-void FUN_180254040(longlong param_1)
+void string_hash_table_destroy_entries(longlong param_1)
 
 {
   ulonglong uVar1;
@@ -1773,7 +1865,7 @@ void FUN_180254040(longlong param_1)
       puVar4 = *(undefined8 **)(lVar2 + uVar6 * 8);
       while (puVar4 != (undefined8 *)0x0) {
         puVar3 = (undefined8 *)puVar4[0x10];
-        FUN_18024db40(puVar4 + 4);
+        unclassified_proc_18024db40(puVar4 + 4);
         *puVar4 = rglVarString::vftable;
         if (puVar4[1] != 0) {
           FUN_18074b280();
@@ -1799,10 +1891,12 @@ void FUN_180254040(longlong param_1)
 
 
 
-/* FUN_180254140 @ 0x180254140 */
+// Function: string_hash_table_create_entry
+// Purpose: Create a new hash-table entry with a string key.
+// Description: Allocates node storage, copies the key, and links the node into the proper bucket.
 
 longlong *
-FUN_180254140(longlong param_1,longlong *param_2,undefined8 param_3,undefined8 param_4,
+string_hash_table_create_entry(longlong param_1,longlong *param_2,undefined8 param_3,undefined8 param_4,
              ulonglong param_5)
 
 {
@@ -1822,7 +1916,7 @@ FUN_180254140(longlong param_1,longlong *param_2,undefined8 param_3,undefined8 p
   
   uVar9 = param_5;
   uVar10 = param_5 % (ulonglong)*(uint *)(param_1 + 0x10);
-  lVar2 = FUN_180254a40(param_1,*(undefined8 *)(*(longlong *)(param_1 + 8) + uVar10 * 8),param_4);
+  lVar2 = string_hash_table_key_match(param_1,*(undefined8 *)(*(longlong *)(param_1 + 8) + uVar10 * 8),param_4);
   if (lVar2 == 0) {
     FUN_180772c10(param_1 + 0x20,&param_5,*(undefined4 *)(param_1 + 0x10),
                   *(undefined4 *)(param_1 + 0x18),1);
@@ -1913,9 +2007,11 @@ FUN_180254140(longlong param_1,longlong *param_2,undefined8 param_3,undefined8 p
 
 
 
-/* FUN_180254400 @ 0x180254400 */
+// Function: string_hash_table_value_array_destruct
+// Purpose: Destruct hash-table value objects stored in a contiguous array.
+// Description: Iterates the value array, releases internal strings, and frees the backing allocation.
 
-void FUN_180254400(longlong *param_1)
+void string_hash_table_value_array_destruct(longlong *param_1)
 
 {
   longlong lVar1;
@@ -1923,7 +2019,7 @@ void FUN_180254400(longlong *param_1)
   
   lVar1 = param_1[1];
   for (lVar2 = *param_1; lVar2 != lVar1; lVar2 = lVar2 + 0x60) {
-    FUN_18024db40(lVar2);
+    unclassified_proc_18024db40(lVar2);
   }
   if (*param_1 != 0) {
     FUN_18074b280();
@@ -1934,9 +2030,11 @@ void FUN_180254400(longlong *param_1)
 
 
 
-/* FUN_180254460 @ 0x180254460 */
+// Function: com_pointer_vector_release
+// Purpose: Release COM pointers stored in a vector.
+// Description: Calls Release on each interface pointer in the vector and frees the vector storage.
 
-void FUN_180254460(longlong *param_1)
+void com_pointer_vector_release(longlong *param_1)
 
 {
   longlong lVar1;
@@ -1957,9 +2055,11 @@ void FUN_180254460(longlong *param_1)
 
 
 
-/* FUN_1802544d0 @ 0x1802544d0 */
+// Function: index_tree_lower_bound
+// Purpose: Find the lower-bound node in an unsigned-key tree.
+// Description: Walks the binary search tree and returns the node with the smallest key >= the input.
 
-longlong * FUN_1802544d0(longlong *param_1,ulonglong *param_2)
+longlong * index_tree_lower_bound(longlong *param_1,ulonglong *param_2)
 
 {
   longlong *plVar1;
@@ -2047,12 +2147,14 @@ LAB_1802545d4:
 
 
 
-/* FUN_180254660 @ 0x180254660 */
+// Function: string_hash_table_clear
+// Purpose: Clear a string-keyed hash table.
+// Description: Destroys every entry and resets the bucket count and size fields.
 
-void FUN_180254660(longlong param_1)
+void string_hash_table_clear(longlong param_1)
 
 {
-  FUN_180254cc0();
+  string_hash_table_clear_nodes();
   if ((1 < *(ulonglong *)(param_1 + 0x10)) && (*(longlong *)(param_1 + 8) != 0)) {
     FUN_18074b280();
     return;
@@ -2063,9 +2165,11 @@ void FUN_180254660(longlong param_1)
 
 
 
-/* FUN_180254690 @ 0x180254690 */
+// Function: string_hash_table_find
+// Purpose: Find a string-keyed node in a hash table.
+// Description: Hashes the key, scans the matching bucket chain, and returns the node if the string matches.
 
-longlong * FUN_180254690(longlong param_1,longlong *param_2,longlong param_3)
+longlong * string_hash_table_find(longlong param_1,longlong *param_2,longlong param_3)
 
 {
   byte *pbVar1;
@@ -2127,9 +2231,11 @@ LAB_18025476c:
 
 
 
-/* FUN_1802547a0 @ 0x1802547a0 */
+// Function: pointer_vector_insert_one
+// Purpose: Insert a single pointer into a pointer vector.
+// Description: Reallocates the vector as needed, shifts trailing elements, and stores the new pointer.
 
-longlong FUN_1802547a0(longlong *param_1,undefined8 *param_2,undefined8 *param_3)
+longlong pointer_vector_insert_one(longlong *param_1,undefined8 *param_2,undefined8 *param_3)
 
 {
   ulonglong uVar1;
@@ -2191,9 +2297,11 @@ longlong FUN_1802547a0(longlong *param_1,undefined8 *param_2,undefined8 *param_3
 
 
 
-/* FUN_180254900 @ 0x180254900 */
+// Function: varstring_vector_copy
+// Purpose: Copy a vector of variable-length string records.
+// Description: Allocates storage for the copy and duplicates each 0x28-byte record.
 
-longlong FUN_180254900(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
+longlong varstring_vector_copy(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
 
 {
   longlong lVar1;
@@ -2248,9 +2356,11 @@ longlong FUN_180254900(longlong param_1,longlong param_2,undefined8 param_3,unde
 
 
 
-/* FUN_180254a40 @ 0x180254a40 */
+// Function: string_hash_table_key_match
+// Purpose: Match a string key against hash-table nodes.
+// Description: Walks the linked list for a bucket and returns the first node whose key equals the input.
 
-longlong FUN_180254a40(undefined8 param_1,longlong param_2,longlong param_3)
+longlong string_hash_table_key_match(undefined8 param_1,longlong param_2,longlong param_3)
 
 {
   byte *pbVar1;
@@ -2289,9 +2399,11 @@ LAB_180254a8e:
 
 
 
-/* FUN_180254ab0 @ 0x180254ab0 */
+// Function: com_pointer_vector_grow
+// Purpose: Grow a vector of COM pointers.
+// Description: Reallocates the vector, copies existing records, and add-refs any non-null interface pointers.
 
-void FUN_180254ab0(longlong *param_1,ulonglong param_2,undefined8 param_3,undefined8 param_4)
+void com_pointer_vector_grow(longlong *param_1,ulonglong param_2,undefined8 param_3,undefined8 param_4)
 
 {
   longlong *plVar1;
@@ -2399,9 +2511,11 @@ void FUN_180254ab0(longlong *param_1,ulonglong param_2,undefined8 param_3,undefi
 
 
 
-/* FUN_180254cc0 @ 0x180254cc0 */
+// Function: string_hash_table_clear_nodes
+// Purpose: Destroy only the nodes of a hash table.
+// Description: Frees all node chains and resets the node count to zero without freeing buckets.
 
-void FUN_180254cc0(longlong param_1)
+void string_hash_table_clear_nodes(longlong param_1)
 
 {
   ulonglong uVar1;
@@ -2442,9 +2556,11 @@ void FUN_180254cc0(longlong param_1)
 
 
 
-/* FUN_180254d90 @ 0x180254d90 */
+// Function: string_hash_table_rehash
+// Purpose: Rehash a string-keyed hash table.
+// Description: Allocates a new bucket array, recomputes hashes, and relinks every node into the new buckets.
 
-void FUN_180254d90(longlong param_1,ulonglong param_2)
+void string_hash_table_rehash(longlong param_1,ulonglong param_2)
 
 {
   size_t _Size;
@@ -2503,9 +2619,11 @@ void FUN_180254d90(longlong param_1,ulonglong param_2)
 
 
 
-/* FUN_180254ed0 @ 0x180254ed0 */
+// Function: varstring_vector_grow
+// Purpose: Grow a vector of variable-length string records.
+// Description: Allocates new storage, copies existing string records, and updates the vector pointers.
 
-void FUN_180254ed0(longlong *param_1,longlong param_2)
+void varstring_vector_grow(longlong *param_1,longlong param_2)
 
 {
   undefined8 *puVar1;
@@ -2586,9 +2704,11 @@ LAB_180254f5e:
 
 
 
-/* FUN_1802550b0 @ 0x1802550b0 */
+// Function: hash_table_value_vector_grow
+// Purpose: Grow the value vector backing a hash table.
+// Description: Allocates new storage and copies the existing 0x60-byte value records.
 
-void FUN_1802550b0(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void hash_table_value_vector_grow(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined4 *puVar1;
@@ -2668,12 +2788,12 @@ LAB_180255139:
       puVar5 = puVar5 + 0x18;
     } while (puVar1 != puVar11);
   }
-  FUN_180254900(puVar7,param_2);
+  varstring_vector_copy(puVar7,param_2);
   lVar10 = param_1[1];
   lVar8 = *param_1;
   if (lVar8 != lVar10) {
     do {
-      FUN_18024db40(lVar8);
+      unclassified_proc_18024db40(lVar8);
       lVar8 = lVar8 + 0x60;
     } while (lVar8 != lVar10);
     lVar8 = *param_1;
@@ -2690,9 +2810,11 @@ LAB_180255139:
 
 
 
-/* FUN_1802552f0 @ 0x1802552f0 */
+// Function: string_pointer_sort
+// Purpose: Partition/sort an array of string pointers.
+// Description: Rearranges string pointers using introsort and string-key comparisons.
 
-void FUN_1802552f0(longlong *param_1,longlong *param_2,longlong param_3,undefined1 param_4)
+void string_pointer_sort(longlong *param_1,longlong *param_2,longlong param_3,undefined1 param_4)
 
 {
   byte bVar1;
@@ -2778,7 +2900,7 @@ LAB_1802554ce:
           if (1 < (longlong)uVar6) {
             local_res8 = *param_2;
             *param_2 = *param_1;
-            FUN_180255d50(param_1,0,(longlong)param_2 - (longlong)param_1 >> 3,&local_res8,param_4);
+            string_pointer_heap_sift_down(param_1,0,(longlong)param_2 - (longlong)param_1 >> 3,&local_res8,param_4);
           }
           param_2 = param_2 + -1;
           uVar6 = (8 - (longlong)param_1) + (longlong)param_2 >> 3;
@@ -2787,18 +2909,18 @@ LAB_1802554ce:
       }
       break;
     }
-    FUN_180255850(&local_38,param_1,param_2,param_4);
+    string_pointer_introsort(&local_38,param_1,param_2,param_4);
     plVar7 = local_30;
     plVar8 = local_38;
     param_3 = (param_3 >> 1) + (param_3 >> 2);
     if ((longlong)((longlong)local_38 - (longlong)param_1 & 0xfffffffffffffff8U) <
         (longlong)((longlong)param_2 - (longlong)local_30 & 0xfffffffffffffff8U)) {
-      FUN_1802552f0(param_1,local_38,param_3,param_4);
+      string_pointer_sort(param_1,local_38,param_3,param_4);
       plVar8 = param_2;
       param_1 = plVar7;
     }
     else {
-      FUN_1802552f0(local_30,param_2,param_3,param_4);
+      string_pointer_sort(local_30,param_2,param_3,param_4);
     }
     param_2 = plVar8;
     lVar3 = (longlong)plVar8 - (longlong)param_1;
@@ -2856,9 +2978,11 @@ LAB_1802555d0:
 
 
 
-/* FUN_180255640 @ 0x180255640 */
+// Function: varstring_vector_assign_range
+// Purpose: Assign a range of string records to a vector.
+// Description: Allocates exact capacity, copies the range, and destructs the old contents.
 
-void FUN_180255640(longlong *param_1,longlong param_2,longlong param_3)
+void varstring_vector_assign_range(longlong *param_1,longlong param_2,longlong param_3)
 
 {
   longlong lVar1;
@@ -2878,7 +3002,7 @@ void FUN_180255640(longlong *param_1,longlong param_2,longlong param_3)
     if (uVar4 != 0) {
       lVar5 = crash_write_memory_dump_core(DAT_180d9d9a8,uVar4 * 0x28,(char)param_1[3]);
     }
-    FUN_180255cd0(param_2,param_3,lVar5);
+    varstring_vector_uninitialized_move(param_2,param_3,lVar5);
     puVar2 = (undefined8 *)param_1[1];
     puVar7 = (undefined8 *)*param_1;
     if (puVar7 != puVar2) {
@@ -2906,12 +3030,12 @@ void FUN_180255640(longlong *param_1,longlong param_2,longlong param_3)
     uVar3 = (param_1[1] - lVar5) / 0x28;
     if (uVar3 < uVar4) {
       lVar1 = param_2 + uVar3 * 0x28;
-      FUN_180255c00(param_2,lVar1,lVar5,lVar8,0xfffffffffffffffe);
-      lVar5 = FUN_180255cd0(lVar1,param_3,param_1[1]);
+      varstring_vector_uninitialized_copy(param_2,lVar1,lVar5,lVar8,0xfffffffffffffffe);
+      lVar5 = varstring_vector_uninitialized_move(lVar1,param_3,param_1[1]);
       param_1[1] = lVar5;
     }
     else {
-      puVar6 = (undefined8 *)FUN_180255c00(param_2,param_3,lVar5,lVar8,0xfffffffffffffffe);
+      puVar6 = (undefined8 *)varstring_vector_uninitialized_copy(param_2,param_3,lVar5,lVar8,0xfffffffffffffffe);
       puVar2 = (undefined8 *)param_1[1];
       for (puVar7 = puVar6; puVar7 != puVar2; puVar7 = puVar7 + 5) {
         *puVar7 = rglVarString::vftable;
@@ -2931,9 +3055,11 @@ void FUN_180255640(longlong *param_1,longlong param_2,longlong param_3)
 
 
 
-/* FUN_180255850 @ 0x180255850 */
+// Function: string_pointer_introsort
+// Purpose: Introsort an array of string pointers.
+// Description: Selects pivot strategies, partitions, and recurses until the array is ordered.
 
-void FUN_180255850(ulonglong *param_1,longlong *param_2,longlong *param_3)
+void string_pointer_introsort(ulonglong *param_1,longlong *param_2,longlong *param_3)
 
 {
   byte bVar1;
@@ -2956,13 +3082,13 @@ void FUN_180255850(ulonglong *param_1,longlong *param_2,longlong *param_3)
   }
   else {
     lVar2 = lVar2 + 1 >> 3;
-    FUN_180255ef0(param_2,param_2 + lVar2,param_2 + lVar2 * 2);
-    FUN_180255ef0(plVar11 + -lVar2,plVar11,plVar11 + lVar2);
+    string_pointer_compare_swap(param_2,param_2 + lVar2,param_2 + lVar2 * 2);
+    string_pointer_compare_swap(plVar11 + -lVar2,plVar11,plVar11 + lVar2);
     plVar8 = param_3 + (-1 - lVar2);
-    FUN_180255ef0(param_3 + lVar2 * -2 + -1,plVar8,param_3 + -1);
+    string_pointer_compare_swap(param_3 + lVar2 * -2 + -1,plVar8,param_3 + -1);
     plVar5 = param_2 + lVar2;
   }
-  FUN_180255ef0(plVar5,plVar11,plVar8);
+  string_pointer_compare_swap(plVar5,plVar11,plVar8);
   plVar5 = plVar11 + 1;
   if (param_2 < plVar11) {
     lVar2 = *plVar11;
@@ -3162,9 +3288,11 @@ LAB_180255a77:
 
 
 
-/* FUN_180255c00 @ 0x180255c00 */
+// Function: varstring_vector_uninitialized_copy
+// Purpose: Uninitialized-copy string records to new storage.
+// Description: Duplicates source string records into destination storage, preserving length and capacity.
 
-longlong FUN_180255c00(longlong param_1,longlong param_2,longlong param_3)
+longlong varstring_vector_uninitialized_copy(longlong param_1,longlong param_2,longlong param_3)
 
 {
   uint uVar1;
@@ -3202,9 +3330,11 @@ longlong FUN_180255c00(longlong param_1,longlong param_2,longlong param_3)
 
 
 
-/* FUN_180255cd0 @ 0x180255cd0 */
+// Function: varstring_vector_uninitialized_move
+// Purpose: Uninitialized-move string records to new storage.
+// Description: Copies source string records into destination storage and transfers their payloads.
 
-longlong FUN_180255cd0(longlong param_1,longlong param_2,longlong param_3)
+longlong varstring_vector_uninitialized_move(longlong param_1,longlong param_2,longlong param_3)
 
 {
   longlong lVar1;
@@ -3228,9 +3358,11 @@ longlong FUN_180255cd0(longlong param_1,longlong param_2,longlong param_3)
 
 
 
-/* FUN_180255d50 @ 0x180255d50 */
+// Function: string_pointer_heap_sift_down
+// Purpose: Sift down a heap of string pointers.
+// Description: Restores the heap property by moving the indicated element down the tree.
 
-void FUN_180255d50(longlong param_1,longlong param_2,ulonglong param_3,longlong *param_4)
+void string_pointer_heap_sift_down(longlong param_1,longlong param_2,ulonglong param_3,longlong *param_4)
 
 {
   byte bVar1;
@@ -3304,12 +3436,14 @@ LAB_180255e6f:
 
 
 
-/* FUN_180255e90 @ 0x180255e90 */
+// Function: hash_node_string_destruct
+// Purpose: Destruct a hash node's string payload.
+// Description: Calls the node string destructor and returns the node to the base string vftable.
 
-void FUN_180255e90(undefined8 *param_1)
+void hash_node_string_destruct(undefined8 *param_1)
 
 {
-  FUN_18024db40(param_1 + 4);
+  unclassified_proc_18024db40(param_1 + 4);
   *param_1 = rglVarString::vftable;
   if (param_1[1] != 0) {
     FUN_18074b280();
@@ -3323,9 +3457,11 @@ void FUN_180255e90(undefined8 *param_1)
 
 
 
-/* FUN_180255ef0 @ 0x180255ef0 */
+// Function: string_pointer_compare_swap
+// Purpose: Compare and swap two string pointers.
+// Description: Returns the strings in ascending order by swapping them when the first is greater.
 
-void FUN_180255ef0(longlong *param_1,longlong *param_2,longlong *param_3)
+void string_pointer_compare_swap(longlong *param_1,longlong *param_2,longlong *param_3)
 
 {
   byte bVar1;
@@ -3401,7 +3537,9 @@ void FUN_180255ef0(longlong *param_1,longlong *param_2,longlong *param_3)
 
 
 
-/* fmod_error_string @ 0x180255fe0 */
+// Function: fmod_error_string
+// Purpose: Map an FMOD error code to a human-readable string.
+// Description: Switches on the error code and returns the corresponding FMOD status message.
 
 char * fmod_error_string(undefined4 param_1)
 
@@ -3623,9 +3761,11 @@ char * fmod_error_string(undefined4 param_1)
 
 
 
-/* FUN_1802563e0 @ 0x1802563e0 */
+// Function: fmod_sound_manager_delete
+// Purpose: Delete an FMOD sound manager instance.
+// Description: Invokes the sound manager destructor and frees memory if the delete flag is set.
 
-void * FUN_1802563e0(void *param_1,ulonglong param_2)
+void * fmod_sound_manager_delete(void *param_1,ulonglong param_2)
 
 {
   sound_manager_destructor();
@@ -3638,9 +3778,11 @@ void * FUN_1802563e0(void *param_1,ulonglong param_2)
 
 
 
-/* FUN_180256430 @ 0x180256430 */
+// Function: fmod_sound_manager_constructor
+// Purpose: Construct an FMOD sound manager.
+// Description: Allocates and zeroes the manager, creates the event-index table, and builds the parameter object.
 
-void FUN_180256430(longlong param_1)
+void fmod_sound_manager_constructor(longlong param_1)
 
 {
   void *pvVar1;
@@ -3648,7 +3790,7 @@ void FUN_180256430(longlong param_1)
   
   pvVar1 = (void *)crash_write_dump(DAT_180d9d9a8,0x98,8,3,0xfffffffffffffffe);
   memset(pvVar1,0,0x98);
-  uVar2 = FUN_18024e930(pvVar1);
+  uVar2 = set_struct_field_d(pvVar1);
   *(undefined8 *)(param_1 + 600) = uVar2;
   pvVar1 = (void *)crash_write_dump(DAT_180d9d9a8,0x58,8,3);
   memset(pvVar1,0,0x58);
@@ -3671,9 +3813,11 @@ void FUN_180256430(longlong param_1)
 
 
 
-/* FUN_180256520 @ 0x180256520 */
+// Function: fmod_parameter_table_push_entry
+// Purpose: Append an entry to the FMOD parameter table.
+// Description: Grows the parameter vector if needed and copies the supplied 0x28-byte record.
 
-void FUN_180256520(longlong param_1,longlong param_2)
+void fmod_parameter_table_push_entry(longlong param_1,longlong param_2)
 
 {
   longlong lVar1;
@@ -3694,9 +3838,11 @@ void FUN_180256520(longlong param_1,longlong param_2)
 
 
 
-/* FUN_180256590 @ 0x180256590 */
+// Function: fmod_parameter_table_get_entry
+// Purpose: Get the address of a parameter-table entry.
+// Description: Indexes into the parameter table using a non-trivial stride formula.
 
-longlong FUN_180256590(longlong param_1,int param_2)
+longlong fmod_parameter_table_get_entry(longlong param_1,int param_2)
 
 {
   return *(longlong *)(*(longlong *)(param_1 + 600) + 0x70) + ((longlong)param_2 * 5 + 4) * 8;
@@ -3705,9 +3851,11 @@ longlong FUN_180256590(longlong param_1,int param_2)
 
 
 
-/* FUN_1802565b0 @ 0x1802565b0 */
+// Function: fmod_parameter_table_update
+// Purpose: Update the FMOD parameter table.
+// Description: Calls the helper responsible for maintaining the parameter table at offset 600.
 
-void FUN_1802565b0(longlong param_1)
+void fmod_parameter_table_update(longlong param_1)
 
 {
   FUN_180488a20(*(undefined8 *)(param_1 + 600));
@@ -3717,9 +3865,11 @@ void FUN_1802565b0(longlong param_1)
 
 
 
-/* FUN_1802565c0 @ 0x1802565c0 */
+// Function: fmod_manager_vftable_call_270
+// Purpose: Dispatch a call to the sound-manager vftable method at 0x270.
+// Description: Forwards to the vftable entry without interpreting its purpose.
 
-void FUN_1802565c0(longlong *param_1)
+void fmod_manager_vftable_call_270(longlong *param_1)
 
 {
                     /* WARNING: Could not recover jumptable at 0x0001802565c3. Too many branches */
@@ -3731,9 +3881,11 @@ void FUN_1802565c0(longlong *param_1)
 
 
 
-/* FUN_1802565d0 @ 0x1802565d0 */
+// Function: fmod_manager_get_interface
+// Purpose: Retrieve a reference-counted interface from the sound manager.
+// Description: Copies the stored interface pointer and calls its add-ref method.
 
-longlong * FUN_1802565d0(longlong param_1,longlong *param_2)
+longlong * fmod_manager_get_interface(longlong param_1,longlong *param_2)
 
 {
   longlong *plVar1;
@@ -3749,15 +3901,17 @@ longlong * FUN_1802565d0(longlong param_1,longlong *param_2)
 
 
 
-/* FUN_180256620 @ 0x180256620 */
+// Function: fmod_event_index_resolve
+// Purpose: Resolve an event index from local or global tables.
+// Description: Checks the override table first and otherwise forwards to audio_event_index_find.
 
-ulonglong FUN_180256620(longlong param_1,undefined8 param_2)
+ulonglong fmod_event_index_resolve(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
   ulonglong uVar2;
   
-  lVar1 = FUN_18024be30(*(undefined8 *)(param_1 + 0x1f0));
+  lVar1 = unclassified_proc_18024be30(*(undefined8 *)(param_1 + 0x1f0));
   if (lVar1 != 0) {
     return (ulonglong)*(uint *)(lVar1 + 0x54);
   }
@@ -3768,9 +3922,11 @@ ulonglong FUN_180256620(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_180256670 @ 0x180256670 */
+// Function: fmod_parameter_index_build
+// Purpose: Build the parameter index mapping.
+// Description: Calls audio_parameter_index_find on the parameter table to refresh the lookup map.
 
-void FUN_180256670(longlong param_1)
+void fmod_parameter_index_build(longlong param_1)
 
 {
   audio_parameter_index_find(*(undefined8 *)(param_1 + 600));
@@ -3780,9 +3936,11 @@ void FUN_180256670(longlong param_1)
 
 
 
-/* FUN_180256680 @ 0x180256680 */
+// Function: fmod_event_table_total_count
+// Purpose: Return the total number of registered events.
+// Description: Adds the size of the event vector to the count stored in the event hash table.
 
-int FUN_180256680(longlong param_1)
+int fmod_event_table_total_count(longlong param_1)
 
 {
   return (int)((*(longlong *)(*(longlong *)(param_1 + 600) + 0x58) -
@@ -3793,9 +3951,11 @@ int FUN_180256680(longlong param_1)
 
 
 
-/* FUN_1802566c0 @ 0x1802566c0 */
+// Function: fmod_parameter_table_count
+// Purpose: Return the number of parameter-table entries.
+// Description: Computes the occupied length of the parameter vector in 0x28-byte units.
 
-longlong FUN_1802566c0(longlong param_1)
+longlong fmod_parameter_table_count(longlong param_1)
 
 {
   return (*(longlong *)(*(longlong *)(param_1 + 600) + 0x78) -
@@ -3805,9 +3965,11 @@ longlong FUN_1802566c0(longlong param_1)
 
 
 
-/* FUN_1802566f0 @ 0x1802566f0 */
+// Function: fmod_parameter_table_clear
+// Purpose: Clear the FMOD parameter table.
+// Description: Invokes the internal clear routine on the parameter vector at offset 600.
 
-void FUN_1802566f0(longlong param_1)
+void fmod_parameter_table_clear(longlong param_1)
 
 {
   FUN_180488e40(*(undefined8 *)(param_1 + 600));
@@ -3817,9 +3979,11 @@ void FUN_1802566f0(longlong param_1)
 
 
 
-/* FUN_180256700 @ 0x180256700 */
+// Function: fmod_sound_manager_update_counts_from_vftable
+// Purpose: Update sound-manager counts via the vftable.
+// Description: Chooses between the dedicated-server count formula and the virtual method at offset 0x20.
 
-void FUN_180256700(longlong *param_1)
+void fmod_sound_manager_update_counts_from_vftable(longlong *param_1)
 
 {
   longlong lVar1;
@@ -3835,19 +3999,21 @@ void FUN_180256700(longlong *param_1)
     iVar2 = (*(code *)((undefined **)*param_1)[0x20])(param_1);
   }
   *(int *)(lVar1 + 0x50) = iVar2;
-  FUN_18024bf30(lVar1);
-  FUN_18024d940(lVar1);
+  parse_module_sounds_xml(lVar1);
+  set_struct_field_38(lVar1);
   return;
 }
 
 
 
 
-/* FUN_180256790 @ 0x180256790 */
+// Function: thread_local_sound_data_init
+// Purpose: Initialize thread-local sound data.
+// Description: Uses the MSVC thread-local initialization pattern to create the static storage once per thread.
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined8 * FUN_180256790(void)
+undefined8 * thread_local_sound_data_init(void)
 
 {
   if (*(int *)(*(longlong *)((longlong)ThreadLocalStoragePointer + (ulonglong)_tls_index * 8) + 0x48
@@ -3869,9 +4035,11 @@ undefined8 * FUN_180256790(void)
 
 
 
-/* FUN_180256830 @ 0x180256830 */
+// Function: load_cloth_assets
+// Purpose: Load cloth body and material assets.
+// Description: Calls the cloth material and body loaders during module asset loading.
 
-void FUN_180256830(void)
+void load_cloth_assets(void)
 
 {
   cloth_body_load_materials();
@@ -3882,7 +4050,9 @@ void FUN_180256830(void)
 
 
 
-/* load_postfx_graphs @ 0x180256850 */
+// Function: load_postfx_graphs
+// Purpose: Load post-processing effect graphs for all modules.
+// Description: Reads ModuleData XML per module and populates the postfx graph cache.
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -4104,7 +4274,9 @@ void load_postfx_graphs(void)
 
 
 
-/* load_prefabs @ 0x180256cb0 */
+// Function: load_prefabs
+// Purpose: Load prefab definitions from module data.
+// Description: Parses prefab XML entries and registers them with the scene object system.
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -4360,7 +4532,7 @@ LAB_180257011:
             puVar23 = local_f8;
           }
           local_1b8 = &local_a0;
-          puVar14 = (undefined8 *)FUN_18023ecf0(ppuVar21,puVar23,&local_c0,&local_80);
+          puVar14 = (undefined8 *)load_prefab_entity(ppuVar21,puVar23,&local_c0,&local_80);
           if (local_170 < local_130) {
             ppuStack_138 = local_170 + 1;
             *local_170 = puVar14;
@@ -4440,7 +4612,7 @@ LAB_1802570f9:
     local_118 = 0;
     local_108 = 0;
     local_120 = rglString_base::vftable;
-    FUN_18023eb50();
+    unclassified_proc_18023eb50();
     uVar28 = lStack_78 - (longlong)local_80 >> 3;
     plVar27 = local_80;
     iVar9 = iVar25;
@@ -4472,7 +4644,7 @@ LAB_1802570f9:
         plVar27 = plVar27 + 1;
       } while ((ulonglong)(longlong)iVar25 < uVar28);
     }
-    FUN_180241950();
+    copy_memory_180241950();
     local_1a0 = (undefined **)0x0;
     ppuStack_198 = (undefined **)0x0;
     local_190 = (undefined **)0x0;
@@ -4572,7 +4744,7 @@ LAB_18025743b:
         if ((longlong)(puVar14[6] - puVar14[5]) >> 3 != 0) {
           lVar20 = 0;
           do {
-            FUN_1802415f0(*(undefined8 *)(lVar20 + puVar14[5]));
+            unclassified_proc_1802415f0(*(undefined8 *)(lVar20 + puVar14[5]));
             iVar25 = iVar25 + 1;
             lVar20 = lVar20 + 8;
           } while ((ulonglong)(longlong)iVar25 <
@@ -4618,19 +4790,23 @@ LAB_18025743b:
 
 
 
-/* FUN_180257660 @ 0x180257660 */
+// Function: unload_module_resource_entries
+// Purpose: Release the previous module's resource entry table.
+// Description: Clears the resource-entry vector so the next loader starts with an empty table.
 
-void FUN_180257660(void)
+void unload_module_resource_entries(void)
 
 {
-  FUN_18025b5a0();
+  module_resource_entries_destruct();
   return;
 }
 
 
 
 
-/* load_skinned_decals @ 0x180257680 */
+// Function: load_skinned_decals
+// Purpose: Load skinned decal definitions from module data.
+// Description: Iterates modules and reads decal XML entries for skinned meshes.
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -4806,7 +4982,7 @@ LAB_18025784d:
         }
         iVar5 = load_xml_files_for_project(0x22,"skinned_decal","skinned_decals",&uStack_33b48);
         if (0 < iVar5) {
-          FUN_18023ddc0(extraout_XMM0_Da,auStack_308b8,uStack_33bd8);
+          load_skinned_decal_material(extraout_XMM0_Da,auStack_308b8,uStack_33bd8);
         }
         _eh_vector_destructor_iterator_(auStack_308b8,0x3088,0x10,render_member_dispatch);
         puVar2 = puStack_33b98;
@@ -4848,7 +5024,9 @@ LAB_18025784d:
 
 
 
-/* load_flora_layer_sets @ 0x180257b90 */
+// Function: load_flora_layer_sets
+// Purpose: Load flora layer set definitions from module data.
+// Description: Clears existing layer sets and repopulates them from module XML.
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -4973,7 +5151,9 @@ void load_flora_layer_sets(void)
 
 
 
-/* load_collision_infos @ 0x180257e20 */
+// Function: load_collision_infos
+// Purpose: Load collision info definitions from module data.
+// Description: Reads ModuleData/project.mbproj and collision XML files for each module.
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -5115,11 +5295,13 @@ void load_collision_infos(void)
 
 
 
-/* FUN_1802581c0 @ 0x1802581c0 */
+// Function: load_navmesh_prefabs
+// Purpose: Load navigation-mesh prefabs and related resources.
+// Description: Scans NavMeshPrefabs directories, parses XML descriptors, and loads associated decal textures.
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_1802581c0(void)
+void load_navmesh_prefabs(void)
 
 {
   byte bVar1;
@@ -5708,7 +5890,9 @@ LAB_180258ba2:
 
 
 
-/* load_decal_sets @ 0x180258d50 */
+// Function: load_decal_sets
+// Purpose: Load decal set definitions from module data.
+// Description: Parses decal set XML files across modules and registers them.
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -5918,7 +6102,9 @@ void load_decal_sets(void)
 
 
 
-/* load_decal_textures @ 0x180259180 */
+// Function: load_decal_textures
+// Purpose: Load decal texture assets from module data.
+// Description: Reads decal texture configuration XMLs and prepares texture references.
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -6462,9 +6648,11 @@ LAB_180259c85:
 
 
 
-/* FUN_180259db0 @ 0x180259db0 */
+// Function: scene_initialize_physics_and_indicators
+// Purpose: Initialize scene physics and beta indicators.
+// Description: Sets up physics materials, rebuilds the actor map, and updates every beta-indicator view.
 
-void FUN_180259db0(void)
+void scene_initialize_physics_and_indicators(void)
 
 {
   longlong lVar1;
@@ -6497,7 +6685,9 @@ void FUN_180259db0(void)
 
 
 
-/* load_face_animation_records @ 0x180259e50 */
+// Function: load_face_animation_records
+// Purpose: Load face animation record definitions from module data.
+// Description: Iterates modules and reads face animation XML records.
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -6694,7 +6884,9 @@ void load_face_animation_records(void)
 
 
 
-/* load_prefabs_2 @ 0x18025a2a0 */
+// Function: load_prefabs_2
+// Purpose: Load additional prefab definitions from module data.
+// Description: Variant prefab loader that parses XML entries and registers scene objects.
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -6796,7 +6988,7 @@ void load_prefabs_2(void)
     local_188 = (longlong *)DAT_180d91d60;
     local_e8 = DAT_180d91d60;
   }
-  FUN_180240f70(DAT_180d91d60);
+  vector_release_pointers_180240f70(DAT_180d91d60);
   local_188 = (longlong *)
               (*(longlong *)(*DAT_180d91cf0 + 0x890) - *(longlong *)(*DAT_180d91cf0 + 0x888) >> 5);
   uVar29 = 0;
@@ -7026,7 +7218,7 @@ LAB_18025a7df:
                 pcVar14 = pcVar13;
               }
               local_198 = &local_a0;
-              uVar29 = FUN_18023ecf0(pcVar16,pcVar14,&local_c0,&local_80);
+              uVar29 = load_prefab_entity(pcVar16,pcVar14,&local_c0,&local_80);
               local_178 = rglVarString::vftable;
               if (pcVar13 != (char *)0x0) {
                 uVar29 = FUN_18074b280(pcVar13);
@@ -7081,7 +7273,7 @@ LAB_18025a7df:
     } while (local_17c < (int)local_188);
   }
   iVar18 = 0;
-  FUN_18023eb50(uVar29,&local_c0);
+  unclassified_proc_18023eb50(uVar29,&local_c0);
   plVar7 = local_80;
   uVar26 = lStack_78 - (longlong)local_80 >> 3;
   plVar20 = local_80;
@@ -7117,7 +7309,7 @@ LAB_18025a7df:
       plVar21 = plVar21 + 1;
     } while ((ulonglong)(longlong)iVar18 < uVar26);
   }
-  FUN_180241950();
+  copy_memory_180241950();
   uVar23 = DAT_180d91d60;
   uVar26 = *(ulonglong *)(DAT_180d91d60 + 8);
   while (uVar26 != uVar23) {
@@ -7131,7 +7323,7 @@ LAB_18025a7df:
         if (*(longlong *)(lVar11 + 0x30) - *(longlong *)(lVar11 + 0x28) >> 3 != 0) {
           lVar19 = 0;
           do {
-            FUN_1802415f0(*(undefined8 *)(lVar19 + *(longlong *)(lVar11 + 0x28)));
+            unclassified_proc_1802415f0(*(undefined8 *)(lVar19 + *(longlong *)(lVar11 + 0x28)));
             iVar18 = iVar18 + 1;
             lVar19 = lVar19 + 8;
           } while ((ulonglong)(longlong)iVar18 <
@@ -7176,7 +7368,9 @@ LAB_18025a7df:
 
 
 
-/* load_special_meshes @ 0x18025ab30 */
+// Function: load_special_meshes
+// Purpose: Load special mesh assets from module data.
+// Description: Reads special mesh XML configuration and registers mesh resources.
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -7609,12 +7803,14 @@ LAB_18025b1d6:
 
 
 
-/* FUN_18025b370 @ 0x18025b370 */
+// Function: module_manager_load_project_mbproj
+// Purpose: Load per-module project.mbproj files.
+// Description: Iterates loaded modules, builds the project file path, and parses the XML configuration.
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_18025b370(void)
+void module_manager_load_project_mbproj(void)
 
 {
   char cVar1;
@@ -7718,9 +7914,11 @@ void FUN_18025b370(void)
 
 
 
-/* FUN_18025b5a0 @ 0x18025b5a0 */
+// Function: module_resource_entries_destruct
+// Purpose: Destruct a module resource-entry vector.
+// Description: Releases each stored interface pointer and frees the vector backing allocation.
 
-void FUN_18025b5a0(longlong *param_1)
+void module_resource_entries_destruct(longlong *param_1)
 
 {
   longlong lVar1;
@@ -7741,9 +7939,11 @@ void FUN_18025b5a0(longlong *param_1)
 
 
 
-/* FUN_18025b610 @ 0x18025b610 */
+// Function: lz4hc_level_from_flag
+// Purpose: Map the LZ4HC compression flag to a level value.
+// Description: Converts the stored boolean high-compression flag into the LZ4 compression-level constant.
 
-char FUN_18025b610(longlong param_1)
+char lz4hc_level_from_flag(longlong param_1)
 
 {
   return (*(char *)(param_1 + 8) != '\0') + '\x02';
@@ -7752,9 +7952,11 @@ char FUN_18025b610(longlong param_1)
 
 
 
-/* FUN_18025b620 @ 0x18025b620 */
+// Function: lz4_compress_bound
+// Purpose: Compute the LZ4 maximum compressed size.
+// Description: Implements the LZ4_COMPRESSBOUND formula with a guard for oversized inputs.
 
-int FUN_18025b620(undefined8 param_1,uint param_2)
+int lz4_compress_bound(undefined8 param_1,uint param_2)
 
 {
   if (0x7e000000 < param_2) {
@@ -7766,7 +7968,9 @@ int FUN_18025b620(undefined8 param_1,uint param_2)
 
 
 
-/* lz4_compress @ 0x18025b650 */
+// Function: lz4_compress
+// Purpose: Compress data with LZ4.
+// Description: Wraps the LZ4/LZ4HC compressor, optionally reporting failure in a string.
 
 longlong *
 lz4_compress(longlong *param_1,longlong *param_2,undefined8 param_3,ulonglong param_4,
@@ -7841,10 +8045,12 @@ lz4_compress(longlong *param_1,longlong *param_2,undefined8 param_3,ulonglong pa
 
 
 
-/* FUN_18025b880 @ 0x18025b880 */
+// Function: lz4_compress_to_buffer
+// Purpose: Compress a buffer with LZ4 into a caller-supplied buffer.
+// Description: Determines the compressor type, calls the appropriate LZ4 function, and fills the output buffer.
 
 longlong *
-FUN_18025b880(longlong *param_1,longlong *param_2,undefined8 param_3,ulonglong param_4,
+lz4_compress_to_buffer(longlong *param_1,longlong *param_2,undefined8 param_3,ulonglong param_4,
              undefined8 param_5,undefined4 param_6)
 
 {
@@ -7885,10 +8091,12 @@ FUN_18025b880(longlong *param_1,longlong *param_2,undefined8 param_3,ulonglong p
 
 
 
-/* FUN_18025b960 @ 0x18025b960 */
+// Function: gpu_device_d3d11_constructor
+// Purpose: Construct the D3D11 GPU device.
+// Description: Sets the vftable, initializes the mutex, and zeros the render/interface pointer arrays.
 
 undefined8 *
-FUN_18025b960(undefined8 *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+gpu_device_d3d11_constructor(undefined8 *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   longlong lVar1;
@@ -7931,9 +8139,11 @@ FUN_18025b960(undefined8 *param_1,undefined8 param_2,undefined8 param_3,undefine
 
 
 
-/* FUN_18025ba80 @ 0x18025ba80 */
+// Function: gpu_device_d3d11_destructor
+// Purpose: Delete a D3D11 GPU device instance.
+// Description: Calls the device member destructor and frees memory when the delete flag is set.
 
-void * FUN_18025ba80(void *param_1,ulonglong param_2)
+void * gpu_device_d3d11_destructor(void *param_1,ulonglong param_2)
 
 {
   gpu_device_d3d11_destroy_members();
@@ -7946,7 +8156,9 @@ void * FUN_18025ba80(void *param_1,ulonglong param_2)
 
 
 
-/* render_create_fullscreen_quad_buffer @ 0x18025bac0 */
+// Function: render_create_fullscreen_quad_buffer
+// Purpose: Create the fullscreen quad vertex buffer.
+// Description: Builds a vertex buffer with positions and texture coordinates for fullscreen passes.
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -7987,7 +8199,7 @@ void render_create_fullscreen_quad_buffer(longlong param_1)
   puVar5 = &local_68;
   lVar6 = 3;
   do {
-    FUN_18025bd50(puVar5);
+    render_input_element_init_unused(puVar5);
     puVar5 = puVar5 + 5;
     lVar6 = lVar6 + -1;
   } while (lVar6 != 0);
@@ -8063,9 +8275,11 @@ void render_create_fullscreen_quad_buffer(longlong param_1)
 
 
 
-/* FUN_18025bd50 @ 0x18025bd50 */
+// Function: render_input_element_init_unused
+// Purpose: Mark a vertex input element as unused.
+// Description: Writes 0xffffffff to the slot field to indicate an uninitialized/empty element.
 
-longlong FUN_18025bd50(longlong param_1)
+longlong render_input_element_init_unused(longlong param_1)
 
 {
   *(undefined4 *)(param_1 + 0x10) = 0xffffffff;
@@ -8075,7 +8289,9 @@ longlong FUN_18025bd50(longlong param_1)
 
 
 
-/* render_register_constant_buffers @ 0x18025bd60 */
+// Function: render_register_constant_buffers
+// Purpose: Register per-frame constant buffer slots.
+// Description: Acquires GPU buffers named framef_cb and vt_tileset_cb and binds them to the render context.
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -8439,9 +8655,11 @@ void render_register_constant_buffers(longlong param_1)
 
 
 
-/* FUN_18025c7e0 @ 0x18025c7e0 */
+// Function: gpu_device_d3d11_release_interfaces
+// Purpose: Release D3D11 device-owned COM interfaces.
+// Description: Releases render-target, swap-chain, and adapter interfaces held by the device.
 
-void FUN_18025c7e0(void)
+void gpu_device_d3d11_release_interfaces(void)
 
 {
   longlong *plVar1;
@@ -8517,7 +8735,9 @@ void FUN_18025c7e0(void)
 
 
 
-/* render_handle_device_removed @ 0x18025c9c0 */
+// Function: render_handle_device_removed
+// Purpose: Handle a D3D11 device-removed error.
+// Description: Captures the COM error message, logs it, and frees temporary buffers.
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -8745,7 +8965,9 @@ void render_handle_device_removed(undefined4 param_1,undefined8 param_2,undefine
 
 
 
-/* render_texture_format_name @ 0x18025ce40 */
+// Function: render_texture_format_name
+// Purpose: Return a human-readable name for a texture format enum.
+// Description: Maps internal texture format constants such as B8G8R8A8, DXT5, BC7 to strings.
 
 char * render_texture_format_name(undefined4 param_1)
 
@@ -8872,9 +9094,11 @@ char * render_texture_format_name(undefined4 param_1)
 
 
 
-/* FUN_18025d1b0 @ 0x18025d1b0 */
+// Function: render_build_vertex_layout_elements
+// Purpose: Build the vertex-layout input-element descriptions.
+// Description: Fills per-stream element arrays that describe positions, colors, normals, and shader macros.
 
-void FUN_18025d1b0(longlong param_1)
+void render_build_vertex_layout_elements(longlong param_1)
 
 {
   int iVar1;
@@ -9691,7 +9915,9 @@ void FUN_18025d1b0(longlong param_1)
 
 
 
-/* render_build_shader_macros @ 0x18025ef80 */
+// Function: render_build_shader_macros
+// Purpose: Build the shader macro definition list.
+// Description: Emits standard macros such as USE_DIRECTX11 into a shader string vector.
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 

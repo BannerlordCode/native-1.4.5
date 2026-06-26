@@ -1,5 +1,15 @@
-/* Module 14: address range 0x180108b70 .. 0x180122640 */
-/* 214 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
+/*
+ * Module: mod_0014
+ * Purpose: Rendering resource setup, concurrent queues, lock guards, particle
+ *          GPU initialization, interpolator definitions, and UI helpers.
+ *
+ * Context: Part of TaleWorlds.Native.dll reverse-engineered via Ghidra 12.1.2.
+ *          Covers address range 0x180108b70 .. 0x180122640 (214 functions).
+ *
+ * Notes: Remaining FUN_<hex> definitions have been renamed to descriptive
+ *        snake_case names with address-suffix disambiguation where the base name
+ *        already exists in the global registry.
+ */
 #include "../TaleWorlds.Native.h"
 
 /* compute_resource_flags @ 0x180108b70 */
@@ -39,9 +49,13 @@ void lock_guard_release_exclusive(undefined8 *param_1)
 
 
 
-/* FUN_180108c20 @ 0x180108c20 */
+// Function: lock_guard_release_exclusive_180108c20
+// Purpose: Release an SRW lock if the guard's owned flag is set.
+// Description: Mirror of lock_guard_release_exclusive. Checks the owned flag at
+//   param_1[1] and, if set, calls ReleaseSRWLockExclusive on (PSRWLOCK)*param_1.
+/* lock_guard_release_exclusive_180108c20 @ 0x180108c20 */
 
-void FUN_180108c20(undefined8 *param_1)
+void lock_guard_release_exclusive_180108c20(undefined8 *param_1)
 
 {
   if (*(char *)(param_1 + 1) != '\0') {
@@ -397,9 +411,13 @@ void particle_interpolator_def_destructor(longlong param_1)
 
 
 
-/* FUN_180109290 @ 0x180109290 */
+// Function: interpolator_base_definition_destructor_180109290
+// Purpose: Non-deleting destructor for an interpolator definition object.
+// Description: Installs the rglInterpolator_base_definition vftable at
+//   param_1 + 8, clears the keyframe buffer at offset 0x10, and frees it.
+/* interpolator_base_definition_destructor_180109290 @ 0x180109290 */
 
-void FUN_180109290(longlong param_1)
+void interpolator_base_definition_destructor_180109290(longlong param_1)
 
 {
   *(undefined ***)(param_1 + 8) = rglInterpolator_base_definition::vftable;
@@ -1274,9 +1292,13 @@ LAB_1801097c0:
 
 
 
-/* FUN_18010a8a0 @ 0x18010a8a0 */
+// Function: interpolator_base_definition_destructor_18010a8a0
+// Purpose: Non-deleting destructor for an interpolator definition object.
+// Description: Installs the rglInterpolator_base_definition vftable at
+//   param_1 + 8, clears the keyframe buffer at offset 0x10, and frees it.
+/* interpolator_base_definition_destructor_18010a8a0 @ 0x18010a8a0 */
 
-void FUN_18010a8a0(longlong param_1)
+void interpolator_base_definition_destructor_18010a8a0(longlong param_1)
 
 {
   *(undefined ***)(param_1 + 8) = rglInterpolator_base_definition::vftable;
@@ -1291,9 +1313,13 @@ void FUN_18010a8a0(longlong param_1)
 
 
 
-/* FUN_18010a8f0 @ 0x18010a8f0 */
+// Function: interpolator_base_definition_destructor_18010a8f0
+// Purpose: Non-deleting destructor for an rglInterpolator_base_definition object.
+// Description: Installs the base vftable, clears the keyframe buffer stored at
+//   param_1[1], and frees the underlying allocation.
+/* interpolator_base_definition_destructor_18010a8f0 @ 0x18010a8f0 */
 
-void FUN_18010a8f0(undefined8 *param_1)
+void interpolator_base_definition_destructor_18010a8f0(undefined8 *param_1)
 
 {
   *param_1 = rglInterpolator_base_definition::vftable;
@@ -7467,7 +7493,7 @@ longlong * gpu_particle_create_resource_buffers(undefined8 param_1,longlong *par
   local_78 = 0x1c;
   local_98 = param_2;
   strcpy_s(local_70,0x40,"Resource Buffers(non pooled)");
-  FUN_1802378d0();
+  unclassified_proc_1802378d0();
   local_88 = rglString_base::vftable;
   uVar2 = crash_write_dump(DAT_180d9d9a8,param_3,0x10,3);
   emitter_definition_pool_acquire(uVar1,param_2);
@@ -7511,7 +7537,7 @@ longlong * gpu_particle_create_resource_buffers_2(undefined8 param_1,longlong *p
   local_78 = 0x1c;
   local_98 = param_2;
   strcpy_s(local_70,0x40,"Resource Buffers(non pooled)");
-  FUN_1802378d0();
+  unclassified_proc_1802378d0();
   local_88 = rglString_base::vftable;
   uVar2 = crash_write_dump(DAT_180d9d9a8,param_3,0x10,3);
   memory_block_pool_acquire(uVar1,param_2);
@@ -7768,9 +7794,13 @@ interpolator_base_definition_construct(undefined8 *param_1,longlong param_2,unde
 
 
 
-/* FUN_180114010 @ 0x180114010 */
+// Function: interpolator_base_definition_destructor_180114010
+// Purpose: Scalar deleting destructor for an rglInterpolator_base_definition object.
+// Description: Installs the base vftable, clears the keyframe buffer, frees it,
+//   and, when param_2 & 1 is set, frees the object itself.
+/* interpolator_base_definition_destructor_180114010 @ 0x180114010 */
 
-undefined8 * FUN_180114010(undefined8 *param_1,ulonglong param_2)
+undefined8 * interpolator_base_definition_destructor_180114010(undefined8 *param_1,ulonglong param_2)
 
 {
   *param_1 = rglInterpolator_base_definition::vftable;
@@ -7787,9 +7817,13 @@ undefined8 * FUN_180114010(undefined8 *param_1,ulonglong param_2)
 
 
 
-/* FUN_180114090 @ 0x180114090 */
+// Function: interpolator_base_definition_destructor_180114090
+// Purpose: Scalar/vector deleting destructor for an rglInterpolator_base_definition object.
+// Description: Installs the base vftable, clears the keyframe buffer, frees it,
+//   and, when param_2 & 1 is set, frees the object itself.
+/* interpolator_base_definition_destructor_180114090 @ 0x180114090 */
 
-undefined8 * FUN_180114090(undefined8 *param_1,ulonglong param_2)
+undefined8 * interpolator_base_definition_destructor_180114090(undefined8 *param_1,ulonglong param_2)
 
 {
   *param_1 = rglInterpolator_base_definition::vftable;
@@ -7936,9 +7970,13 @@ undefined4 interpolator_get_interp_mode(longlong param_1)
 
 
 
-/* FUN_180114200 @ 0x180114200 */
+// Function: interpolator_base_definition_destructor_180114200
+// Purpose: Non-deleting destructor for an rglInterpolator_base_definition object.
+// Description: Installs the base vftable, clears the keyframe buffer stored at
+//   param_1[1], and frees the underlying allocation.
+/* interpolator_base_definition_destructor_180114200 @ 0x180114200 */
 
-void FUN_180114200(undefined8 *param_1)
+void interpolator_base_definition_destructor_180114200(undefined8 *param_1)
 
 {
   *param_1 = rglInterpolator_base_definition::vftable;
@@ -8745,9 +8783,13 @@ LAB_180114fe7:
 
 
 
-/* FUN_180115080 @ 0x180115080 */
+// Function: interpolator_base_definition_destructor_180115080
+// Purpose: Scalar deleting destructor for an rglInterpolator_base_definition object.
+// Description: Installs the base vftable, clears the keyframe buffer, frees it,
+//   and, when param_2 & 1 is set, frees the object itself.
+/* interpolator_base_definition_destructor_180115080 @ 0x180115080 */
 
-undefined8 * FUN_180115080(undefined8 *param_1,ulonglong param_2)
+undefined8 * interpolator_base_definition_destructor_180115080(undefined8 *param_1,ulonglong param_2)
 
 {
   *param_1 = rglInterpolator_base_definition::vftable;
@@ -8786,9 +8828,13 @@ void interpolator_buffer_clear(longlong *param_1)
 
 
 
-/* FUN_180115170 @ 0x180115170 */
+// Function: interpolator_base_definition_destructor_180115170
+// Purpose: Non-deleting destructor for an rglInterpolator_base_definition object.
+// Description: Installs the base vftable, clears the keyframe buffer at
+//   param_1[1], and frees the underlying allocation.
+/* interpolator_base_definition_destructor_180115170 @ 0x180115170 */
 
-void FUN_180115170(undefined8 *param_1)
+void interpolator_base_definition_destructor_180115170(undefined8 *param_1)
 
 {
   *param_1 = rglInterpolator_base_definition::vftable;
@@ -8803,9 +8849,13 @@ void FUN_180115170(undefined8 *param_1)
 
 
 
-/* FUN_1801151c0 @ 0x1801151c0 */
+// Function: interpolator_base_definition_destructor_1801151c0
+// Purpose: Non-deleting destructor for an rglInterpolator_base_definition object.
+// Description: Installs the base vftable, clears the keyframe buffer at
+//   param_1[1], and frees the underlying allocation.
+/* interpolator_base_definition_destructor_1801151c0 @ 0x1801151c0 */
 
-void FUN_1801151c0(undefined8 *param_1)
+void interpolator_base_definition_destructor_1801151c0(undefined8 *param_1)
 
 {
   *param_1 = rglInterpolator_base_definition::vftable;
@@ -14371,11 +14421,11 @@ void physx_pvd_connect(undefined8 param_1,undefined8 *param_2)
   local_90[0] = puVar7;
   strcpy_s(local_30,0x10,"Async PhysX");
   local_a8 = (longlong *)(lVar4 + 0x98);
-  FUN_180242580(puVar7,&local_48,5,lVar4 + 0x310);
+  acquire_producer(puVar7,&local_48,5,lVar4 + 0x310);
   *puVar7 = rglPersistent_background_thread::vftable;
   local_48 = rglString_base::vftable;
   local_90[0] = puVar7;
-  FUN_180242c50(puVar7);
+  concurrent_task_set_state_180242c50(puVar7);
   vector_push_back(lVar4 + 0x68,local_90);
   *puVar1 = puVar7;
   return;
@@ -16096,7 +16146,7 @@ video_player_init(longlong param_1,undefined8 param_2,undefined8 param_3,float p
               uVar9 = (ulonglong)uVar8;
               uVar10 = uVar10 + 8;
             } while ((int)uVar8 < 3);
-            FUN_180243630(*(undefined8 *)(*(longlong *)(DAT_180d8dce8 + 8) + 0x10));
+            concurrent_task_base_init_180243630(*(undefined8 *)(*(longlong *)(DAT_180d8dce8 + 8) + 0x10));
             if ((*(longlong **)(param_1 + 0x278) != (longlong *)0x0) &&
                (cVar2 = (**(code **)(**(longlong **)(param_1 + 0x278) + 0xe0))(), cVar2 != '\0')) {
               (**(code **)(**(longlong **)(param_1 + 0x278) + 0x68))();

@@ -3686,7 +3686,7 @@ void FUN_180703d30(void)
         if (lVar3 == 0) break;
       }
     }
-    FUN_180243630(*(undefined8 *)(*(longlong *)(DAT_180d8dce8 + 8) + 8));
+    concurrent_task_base_init_180243630(*(undefined8 *)(*(longlong *)(DAT_180d8dce8 + 8) + 8));
     lVar3 = DAT_180d91cf8 + 0x20;
     iVar1 = _Mtx_lock(lVar3);
     if (iVar1 != 0) {
@@ -3699,7 +3699,7 @@ void FUN_180703d30(void)
     if (DAT_180d91dc8 != 0) {
       task_scheduler_drain_all_and_wait();
     }
-    FUN_180243630(*(undefined8 *)(*(longlong *)(DAT_180d8dce8 + 8) + 8));
+    concurrent_task_base_init_180243630(*(undefined8 *)(*(longlong *)(DAT_180d8dce8 + 8) + 8));
     lVar3 = DAT_180d91cf8 + 0x20;
     iVar1 = _Mtx_lock(lVar3);
     if (iVar1 != 0) {

@@ -3075,7 +3075,7 @@ void Unwind_180a1c1b0(undefined8 param_1,longlong param_2)
 void Unwind_180a1c1c0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18024e9e0(*(longlong *)(param_2 + 0x68) + 0x20);
+  unclassified_proc_18024e9e0(*(longlong *)(param_2 + 0x68) + 0x20);
   return;
 }
 
@@ -3099,7 +3099,7 @@ void Unwind_180a1c1d0(undefined8 param_1,longlong param_2)
 void Unwind_180a1c1e0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18024ea60(*(undefined8 *)(param_2 + 0x70));
+  unclassified_proc_18024ea60(*(undefined8 *)(param_2 + 0x70));
   return;
 }
 

@@ -631,15 +631,15 @@ void unwind_pxdisp_vt_deref38(undefined8 param_1,longlong param_2)
 
 
 
-/* unwind_fun242b60_deref38: call FUN_180242b60 on *(param_2+0x38).
+/* unwind_fun242b60_deref38: call terminate_180242b60 on *(param_2+0x38).
  *
  * Called by: MSVC __CxxFrameHandler via pdata/xdata tables.
- * Calls: FUN_180242b60 */
+ * Calls: terminate_180242b60 */
 
 void unwind_fun242b60_deref38(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180242b60(*(undefined8 *)(param_2 + 0x38));
+  terminate_180242b60(*(undefined8 *)(param_2 + 0x38));
   return;
 }
 

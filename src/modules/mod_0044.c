@@ -8450,8 +8450,8 @@ void FUN_1803c7180(ulonglong param_1,undefined4 param_2)
     (**(code **)(*local_res8 + 0x38))();
   }
   if (bVar3) {
-    FUN_18023c8d0(*(undefined8 *)(param_1 + 0x128),param_2);
-    FUN_18023c9e0(*(undefined8 *)(param_1 + 0x128));
+    set_struct_field_848(*(undefined8 *)(param_1 + 0x128),param_2);
+    register_gpu_morph_mesh(*(undefined8 *)(param_1 + 0x128));
   }
   return;
 }
@@ -8803,7 +8803,7 @@ void animation_component_set_skeleton(longlong param_1,longlong param_2)
           if (bVar12) {
             *(float *)(*(longlong *)(param_1 + 0x128) + 0x848) = (float)*(double *)(param_1 + 0x108)
             ;
-            FUN_18023c9e0(*(undefined8 *)(param_1 + 0x128));
+            register_gpu_morph_mesh(*(undefined8 *)(param_1 + 0x128));
           }
         }
       }
@@ -9060,12 +9060,12 @@ LAB_1803c82b5:
     (**(code **)(*local_res8 + 0x38))();
   }
   if (bVar1) {
-    FUN_18023c770(*(undefined8 *)(param_1 + 0x128));
-    FUN_18023c210(*(undefined8 *)(param_1 + 0x128),uVar8);
-    FUN_18023c650(*(undefined8 *)(param_1 + 0x128),param_1 + 0xb8,1);
+    unclassified_proc_18023c770(*(undefined8 *)(param_1 + 0x128));
+    unclassified_proc_18023c210(*(undefined8 *)(param_1 + 0x128),uVar8);
+    resource_find_morph_animation_warn_18023c650(*(undefined8 *)(param_1 + 0x128),param_1 + 0xb8,1);
     *(float *)(*(longlong *)(param_1 + 0x128) + 0x848) = (float)*(double *)(param_1 + 0x108);
     if (*(char *)(param_1 + 0x118) != '\0') {
-      FUN_18023c8d0(*(undefined8 *)(param_1 + 0x128),DAT_180b268a0);
+      set_struct_field_848(*(undefined8 *)(param_1 + 0x128),DAT_180b268a0);
     }
   }
   return;
@@ -9084,7 +9084,7 @@ void FUN_1803c83a0(longlong *param_1)
   
   lVar1 = param_1[1];
   for (lVar2 = *param_1; lVar2 != lVar1; lVar2 = lVar2 + 0x78) {
-    FUN_18023c160(lVar2);
+    unclassified_proc_18023c160(lVar2);
   }
   if (*param_1 != 0) {
     FUN_18074b280();

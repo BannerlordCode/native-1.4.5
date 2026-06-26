@@ -2302,7 +2302,7 @@ LAB_180317515:
   if (local_3350 != (char *)0x0) {
     pcVar11 = local_3350;
   }
-  FUN_180242290(&local_30d8,pcVar11);
+  expand_base_path(&local_30d8,pcVar11);
   if (local_3320[0] != 0) {
     FUN_18074b280();
   }
@@ -2688,7 +2688,7 @@ void render_dump_resource_buffers(undefined8 *param_1)
     local_80[0] = '\0';
     local_88 = 0x1c;
     strcpy_s(local_80,0x40,"Resource Buffers(non pooled)");
-    FUN_1802378d0(extraout_XMM0_Da,iVar15,&local_98);
+    unclassified_proc_1802378d0(extraout_XMM0_Da,iVar15,&local_98);
     local_98 = rglString_base::vftable;
     lVar9 = crash_write_dump(DAT_180d9d9a8,iVar15,0x10,3);
     FUN_18031cd40(uVar11,&local_1c0);
@@ -10277,9 +10277,9 @@ void landscape_init_vertex_buffer(longlong *param_1)
   local_278 = 0x10000000000;
   _eh_vector_constructor_iterator_(local_208,8,0x10,ptr_holder_init_null,refcounted_release);
   local_2d8 = (longlong *)0x0;
-  FUN_18023b060(*(longlong *)(*param_1 + 0x48),
+  log_gpu_lock_buffer_failure(*(longlong *)(*param_1 + 0x48),
                 *(undefined8 *)(*(longlong *)(*param_1 + 0x48) + 0x18),&local_278,local_208);
-  FUN_18023b570(*(longlong *)(*param_1 + 0x50),
+  handle_gpu_lock_buffer_failure(*(longlong *)(*param_1 + 0x50),
                 *(undefined8 *)(*(longlong *)(*param_1 + 0x50) + 0x18),&local_2d8);
   plVar5 = local_2d8;
   puVar12 = (undefined8 *)local_2d8[2];
@@ -10360,9 +10360,9 @@ void landscape_init_vertex_buffer(longlong *param_1)
     lVar10 = lVar10 + -1;
     puVar12 = puVar12 + 0x10;
   } while (lVar10 != 0);
-  FUN_18023b3d0(*(longlong *)(*param_1 + 0x48),
+  unclassified_proc_18023b3d0(*(longlong *)(*param_1 + 0x48),
                 *(undefined8 *)(*(longlong *)(*param_1 + 0x48) + 0x18),local_208);
-  FUN_18023b6c0(*(longlong *)(*param_1 + 0x50),
+  unclassified_proc_18023b6c0(*(longlong *)(*param_1 + 0x50),
                 *(undefined8 *)(*(longlong *)(*param_1 + 0x50) + 0x18),&local_2d8);
   (**(code **)(*plVar5 + 0x38))(plVar5);
   _eh_vector_destructor_iterator_(local_208,8,0x10,refcounted_release);
@@ -19126,7 +19126,7 @@ longlong * particle_dump_resource_buffers(undefined8 param_1,longlong *param_2,i
   local_78 = 0x1c;
   local_98 = param_2;
   strcpy_s(local_70,0x40,"Resource Buffers(non pooled)");
-  FUN_1802378d0();
+  unclassified_proc_1802378d0();
   local_88 = rglString_base::vftable;
   uVar2 = crash_write_dump(DAT_180d9d9a8,param_3,0x10,3);
   FUN_180332380(uVar1,param_2);
@@ -19170,7 +19170,7 @@ longlong * particle_dump_resource_buffers_2(undefined8 param_1,longlong *param_2
   local_78 = 0x1c;
   local_98 = param_2;
   strcpy_s(local_70,0x40,"Resource Buffers(non pooled)");
-  FUN_1802378d0();
+  unclassified_proc_1802378d0();
   local_88 = rglString_base::vftable;
   uVar2 = crash_write_dump(DAT_180d9d9a8,param_3,0x10,3);
   FUN_180332500(uVar1,param_2);
@@ -21810,8 +21810,8 @@ void trail_renderer_init(undefined8 param_1,longlong *param_2)
     local_2a0 = 0x10000010001;
     _eh_vector_constructor_iterator_(local_228,8,0x10,ptr_holder_init_null,refcounted_release);
     local_3a0 = (longlong *)0x0;
-    FUN_18023b060(local_1a8,*(undefined8 *)(*param_2 + 0x18),&local_2a0);
-    FUN_18023b570(&local_2a0,*(undefined8 *)(param_2[1] + 0x18),&local_3a0);
+    log_gpu_lock_buffer_failure(local_1a8,*(undefined8 *)(*param_2 + 0x18),&local_2a0);
+    handle_gpu_lock_buffer_failure(&local_2a0,*(undefined8 *)(param_2[1] + 0x18),&local_3a0);
     plVar14 = local_3a0;
     fVar13 = DAT_180b27410;
     lVar17 = *(longlong *)(local_228[*(int *)(DAT_180d91cf8 + 0x8c)] + 0x10);
@@ -21889,8 +21889,8 @@ void trail_renderer_init(undefined8 param_1,longlong *param_2)
         uStack_33c = uStack_344;
       } while (lVar16 != 0);
     }
-    uVar27 = FUN_18023b3d0(uVar20,*(undefined8 *)(*param_2 + 0x18),local_228);
-    FUN_18023b6c0(uVar27,*(undefined8 *)(param_2[1] + 0x18),&local_3a0);
+    uVar27 = unclassified_proc_18023b3d0(uVar20,*(undefined8 *)(*param_2 + 0x18),local_228);
+    unclassified_proc_18023b6c0(uVar27,*(undefined8 *)(param_2[1] + 0x18),&local_3a0);
     if (0 < iVar22) {
       local_37e = 0x106;
       local_37a = 0xffff00;
@@ -22030,7 +22030,7 @@ longlong * trail_dump_resource_buffers(undefined8 param_1,longlong *param_2)
   local_68 = 0x1c;
   local_88 = param_2;
   strcpy_s(local_60,0x40,"Resource Buffers(non pooled)");
-  FUN_1802378d0();
+  unclassified_proc_1802378d0();
   local_78 = rglString_base::vftable;
   uVar2 = crash_write_dump(DAT_180d9d9a8,0xa0000,0x10,0x18);
   FUN_180335710(uVar1,param_2);
@@ -22756,7 +22756,7 @@ void debug_renderer_draw(char *param_1,longlong param_2,longlong param_3)
       local_65c = 0;
       local_668 = 0x100000001;
       _eh_vector_constructor_iterator_(local_638,8,0x10,ptr_holder_init_null,refcounted_release);
-      FUN_18023b060(local_4b8,*(undefined8 *)(*(longlong *)(param_1 + 0x68) + 0x18),&local_668,
+      log_gpu_lock_buffer_failure(local_4b8,*(undefined8 *)(*(longlong *)(param_1 + 0x68) + 0x18),&local_668,
                     local_638);
       lVar14 = DAT_180d91cf8;
       lVar9 = (longlong)
@@ -22837,7 +22837,7 @@ void debug_renderer_draw(char *param_1,longlong param_2,longlong param_3)
           uVar19 = uVar19 + 0x28;
         } while (lVar21 != 0);
       }
-      FUN_18023b3d0(uVar11,*(undefined8 *)(*(longlong *)(param_1 + 0x68) + 0x18),local_638);
+      unclassified_proc_18023b3d0(uVar11,*(undefined8 *)(*(longlong *)(param_1 + 0x68) + 0x18),local_638);
       *(undefined1 *)(param_3 + 0x17) = 2;
       FUN_1802df9e0(*(undefined8 *)(DAT_180d91cf8 + 0x1cd8),param_3);
       lVar14 = *(longlong *)(DAT_180d91cf8 + 0x1cd8);
@@ -22864,7 +22864,7 @@ void debug_renderer_draw(char *param_1,longlong param_2,longlong param_3)
       local_64c = 0;
       local_658 = 0x100000001;
       _eh_vector_constructor_iterator_(local_5b8,8,0x10,ptr_holder_init_null,refcounted_release);
-      FUN_18023b060(local_368,*(undefined8 *)(*(longlong *)(param_1 + 0x70) + 0x18),&local_658,
+      log_gpu_lock_buffer_failure(local_368,*(undefined8 *)(*(longlong *)(param_1 + 0x70) + 0x18),&local_658,
                     local_5b8);
       lVar14 = DAT_180d91cf8;
       lVar9 = (longlong)
@@ -22968,7 +22968,7 @@ void debug_renderer_draw(char *param_1,longlong param_2,longlong param_3)
           uVar19 = uVar19 + 0x34;
         } while (lVar21 != 0);
       }
-      FUN_18023b3d0(uVar11,*(undefined8 *)(*(longlong *)(param_1 + 0x70) + 0x18),local_5b8);
+      unclassified_proc_18023b3d0(uVar11,*(undefined8 *)(*(longlong *)(param_1 + 0x70) + 0x18),local_5b8);
       FUN_1802df9e0(*(undefined8 *)(DAT_180d91cf8 + 0x1cd8),param_3);
       lVar14 = *(longlong *)(DAT_180d91cf8 + 0x1cd8);
       lVar9 = *(longlong *)(*(longlong *)(param_1 + 0x70) + 0x18);
@@ -22996,7 +22996,7 @@ void debug_renderer_draw(char *param_1,longlong param_2,longlong param_3)
       local_640 = 0;
       local_63c = 0;
       local_648 = 0x100000001;
-      FUN_18023b060(local_218,*(undefined8 *)(*(longlong *)(param_1 + 0x78) + 0x18),&local_648,
+      log_gpu_lock_buffer_failure(local_218,*(undefined8 *)(*(longlong *)(param_1 + 0x78) + 0x18),&local_648,
                     local_538);
       fVar8 = DAT_180b27338;
       fVar33 = DAT_180b272bc;
@@ -23092,7 +23092,7 @@ void debug_renderer_draw(char *param_1,longlong param_2,longlong param_3)
       lVar14 = DAT_180d91cf8;
       *(undefined1 *)((longlong)local_698 + 0x17) = 4;
       uVar28 = FUN_1802df9e0(*(undefined8 *)(lVar14 + 0x1cd8));
-      FUN_18023b3d0(uVar28,*(undefined8 *)(*(longlong *)(param_1 + 0x78) + 0x18),local_538);
+      unclassified_proc_18023b3d0(uVar28,*(undefined8 *)(*(longlong *)(param_1 + 0x78) + 0x18),local_538);
       lVar14 = *(longlong *)(DAT_180d91cf8 + 0x1cd8);
       lVar9 = *(longlong *)(*(longlong *)(param_1 + 0x78) + 0x18);
       if (*(longlong *)(lVar14 + 0x8260) != lVar9) {

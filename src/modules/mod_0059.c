@@ -542,7 +542,7 @@ undefined8 * FUN_180590830(longlong param_1,undefined8 *param_2,ulonglong *param
                     *(undefined4 *)(param_1 + 0x18),1);
       if (local_res8[0] != '\0') {
         uVar4 = uVar1 % (ulonglong)local_resc;
-        FUN_18023bf50(param_1,local_resc);
+        set_struct_field_10(param_1,local_resc);
       }
       puVar3[1] = *(ulonglong *)(*(longlong *)(param_1 + 8) + uVar4 * 8);
       *(ulonglong **)(*(longlong *)(param_1 + 8) + uVar4 * 8) = puVar3;
@@ -25802,7 +25802,7 @@ void FUN_1805b1790(longlong *param_1,int param_2,int param_3)
           }
         }
         if ((puVar9 == puVar2) || (local_res10[0] < *(int *)(puVar9 + 4))) {
-          puVar9 = (undefined8 *)FUN_180241bc0(puVar2,local_40,puVar2,puVar9,local_res10);
+          puVar9 = (undefined8 *)unclassified_proc_180241bc0(puVar2,local_40,puVar2,puVar9,local_res10);
           puVar9 = (undefined8 *)*puVar9;
         }
         vector_push_16byte(puVar9 + 5,&local_28);

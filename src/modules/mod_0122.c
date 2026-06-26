@@ -1164,24 +1164,24 @@ void unwind_setvtab_str_68(undefined8 param_1,longlong param_2)
 
 
 
-/* Destroy object at frame offset 0x180 via FUN_180242b60 during stack unwinding. */
+/* Destroy object at frame offset 0x180 via terminate_180242b60 during stack unwinding. */
 
 void unwind_dtor_fun5_180(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180242b60(*(undefined8 *)(param_2 + 0x180));
+  terminate_180242b60(*(undefined8 *)(param_2 + 0x180));
   return;
 }
 
 
 
 
-/* Destroy object at frame offset 0x40 via FUN_180242b60 during stack unwinding. */
+/* Destroy object at frame offset 0x40 via terminate_180242b60 during stack unwinding. */
 
 void unwind_dtor_fun5_40(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180242b60(*(undefined8 *)(param_2 + 0x40));
+  terminate_180242b60(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
@@ -1224,12 +1224,12 @@ void unwind_release_rc_60_direct(undefined8 param_1,longlong param_2)
 
 
 
-/* Destroy object at frame offset 0x50 via FUN_180242b60 during stack unwinding. */
+/* Destroy object at frame offset 0x50 via terminate_180242b60 during stack unwinding. */
 
 void unwind_dtor_fun5_50(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180242b60(*(undefined8 *)(param_2 + 0x50));
+  terminate_180242b60(*(undefined8 *)(param_2 + 0x50));
   return;
 }
 
@@ -2861,11 +2861,11 @@ void unwind_free_eng_30_indirect(undefined8 param_1,longlong param_2)
 
 
 
-/* Destroy object at *(frame+0x30) via FUN_180242b60 during stack unwinding. */
+/* Destroy object at *(frame+0x30) via terminate_180242b60 during stack unwinding. */
 void unwind_dtor_fun5_30_indirect(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180242b60(*(undefined8 *)(param_2 + 0x30));
+  terminate_180242b60(*(undefined8 *)(param_2 + 0x30));
   return;
 }
 

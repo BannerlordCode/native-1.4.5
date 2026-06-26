@@ -22507,7 +22507,7 @@ LAB_180489879:
   local_40 = rglString_base::vftable;
 LAB_1804898de:
   iVar7 = FUN_180927220(param_1);
-  FUN_18024dca0(iVar7,"event->start failed!");
+  format_fmod_error_string(iVar7,"event->start failed!");
   return iVar7 == 0;
 }
 
@@ -22549,7 +22549,7 @@ void FUN_180489950(longlong param_1,longlong param_2,undefined4 param_3,undefine
   }
   *(longlong *)(param_1 + 0x88) = param_1;
   uVar1 = fmod_event_instance_set_user_data(uVar2);
-  FUN_18024dca0(uVar1,&DAT_180a6d643);
+  format_fmod_error_string(uVar1,&DAT_180a6d643);
   return;
 }
 
@@ -22713,7 +22713,7 @@ LAB_180489bd6:
   }
   fmod_event_instance_get_paused(*(undefined8 *)(param_1 + 0x80),local_188);
   iVar10 = FUN_180927350(*(undefined8 *)(param_1 + 0x80),local_188[0] != '\0');
-  FUN_18024dca0(iVar10,&DAT_180a6d643);
+  format_fmod_error_string(iVar10,&DAT_180a6d643);
   if (DAT_180d8dce0 != '\0') {
     return;
   }
@@ -22812,7 +22812,7 @@ void FUN_180489f00(longlong param_1)
   undefined4 uVar1;
   
   uVar1 = fmod_event_instance_set_paused_2(*(undefined8 *)(param_1 + 0x80),1);
-  FUN_18024dca0(uVar1,&DAT_180a6d643);
+  format_fmod_error_string(uVar1,&DAT_180a6d643);
   return;
 }
 
@@ -22827,7 +22827,7 @@ void FUN_180489f30(longlong param_1)
   undefined4 uVar1;
   
   uVar1 = fmod_event_instance_set_paused_2(*(undefined8 *)(param_1 + 0x80),0);
-  FUN_18024dca0(uVar1,&DAT_180a6d643);
+  format_fmod_error_string(uVar1,&DAT_180a6d643);
   return;
 }
 
@@ -22844,7 +22844,7 @@ ulonglong FUN_180489f60(longlong param_1)
   uint local_res8 [8];
   
   iVar1 = fmod_event_instance_get_playback_state(*(undefined8 *)(param_1 + 0x80),local_res8);
-  uVar2 = FUN_18024dca0(iVar1,&DAT_180a6d643);
+  uVar2 = format_fmod_error_string(iVar1,&DAT_180a6d643);
   if (iVar1 == 0) {
     uVar2 = (ulonglong)local_res8[0];
     if ((local_res8[0] == 0) || (local_res8[0] == 3)) {
@@ -22868,7 +22868,7 @@ ulonglong FUN_180489fb0(longlong param_1)
   int local_res8 [8];
   
   iVar1 = fmod_event_instance_get_playback_state(*(undefined8 *)(param_1 + 0x80),local_res8);
-  uVar3 = FUN_18024dca0(iVar1,&DAT_180a6d643);
+  uVar3 = format_fmod_error_string(iVar1,&DAT_180a6d643);
   if (iVar1 == 0) {
     uVar2 = local_res8[0] - 2;
     uVar3 = (ulonglong)uVar2;

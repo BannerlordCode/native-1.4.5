@@ -52,7 +52,7 @@ bool FUN_1804c5490(undefined8 param_1,undefined8 param_2,undefined8 param_3,unde
   longlong local_28;
   
   uVar1 = FUN_180722ca0(&local_30,param_1,param_3,param_4,0xfffffffffffffffe);
-  lVar2 = FUN_180240380(DAT_180d91d60,uVar1);
+  lVar2 = unclassified_proc_180240380(DAT_180d91d60,uVar1);
   local_30 = rglVarString::vftable;
   if (local_28 != 0) {
     FUN_18074b280();
@@ -8539,7 +8539,7 @@ void FUN_1804d0020(undefined4 param_1,longlong param_2)
   local_res10 = plVar4;
   (**(code **)(*plVar4 + 0x28))(plVar4);
   (*pcVar3)(puVar2,&local_res10);
-  FUN_180243630(*(undefined8 *)(lVar1 + 0x140));
+  concurrent_task_base_init_180243630(*(undefined8 *)(lVar1 + 0x140));
   (**(code **)(*plVar4 + 0x38))(plVar4);
   return;
 }

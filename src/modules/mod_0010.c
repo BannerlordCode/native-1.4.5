@@ -1,11 +1,24 @@
-/* Module 10: address range 0x1800b4e40 .. 0x1800cf270 */
-/* 250 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
+/*
+ * Module: mod_0010
+ * Purpose: GPU resource management, asset hashtables, tree maps, and SceneGraph
+ *          node lifetime helpers.
+ *
+ * Context: Address range 0x1800b4e40 .. 0x1800cf270 of TaleWorlds.Native.dll,
+ *          split from the original Ghidra decompilation.
+ *
+ * Notes: Two remaining utility routines had to be named by behavior alone:
+ *        a resource hashtable entry-release helper and a recursive tree-map
+ *        node destructor. Both have local call sites throughout this module.
+ */
 #include "../TaleWorlds.Native.h"
 
 /* gpu_device_create_texture_from_images @ 0x1800b4e40 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: gpu_device_create_texture_from_images
+// Purpose: Performs gpu device create texture from images.
+// Description: Implementation of gpu_device_create_texture_from_images; see body for parameter and behavior details.
 ulonglong gpu_device_create_texture_from_images(longlong param_1,ulonglong param_2,int *param_3)
 
 {
@@ -564,6 +577,9 @@ LAB_1800b56b7:
 
 /* gpu_device_get_default_render_target @ 0x1800b58f0 */
 
+// Function: gpu_device_get_default_render_target
+// Purpose: Performs gpu device get default render target.
+// Description: Implementation of gpu_device_get_default_render_target; see body for parameter and behavior details.
 undefined8 gpu_device_get_default_render_target(longlong param_1)
 
 {
@@ -575,6 +591,9 @@ undefined8 gpu_device_get_default_render_target(longlong param_1)
 
 /* gpu_device_init_render_states @ 0x1800b5900 */
 
+// Function: gpu_device_init_render_states
+// Purpose: Performs gpu device init render states.
+// Description: Implementation of gpu_device_init_render_states; see body for parameter and behavior details.
 void gpu_device_init_render_states(undefined8 param_1)
 
 {
@@ -594,6 +613,9 @@ void gpu_device_init_render_states(undefined8 param_1)
 
 /* gpu_device_release_default_render_target @ 0x1800b5960 */
 
+// Function: gpu_device_release_default_render_target
+// Purpose: Performs gpu device release default render target.
+// Description: Implementation of gpu_device_release_default_render_target; see body for parameter and behavior details.
 void gpu_device_release_default_render_target(longlong param_1)
 
 {
@@ -615,6 +637,9 @@ void gpu_device_release_default_render_target(longlong param_1)
 
 /* is_format_supported @ 0x1800b59a0 */
 
+// Function: is_format_supported
+// Purpose: Performs is format supported.
+// Description: Implementation of is_format_supported; see body for parameter and behavior details.
 bool is_format_supported(undefined8 param_1,undefined4 param_2)
 
 {
@@ -629,6 +654,9 @@ bool is_format_supported(undefined8 param_1,undefined4 param_2)
 
 /* dxgi_to_engine_format @ 0x1800b59c0 */
 
+// Function: dxgi_to_engine_format
+// Purpose: Performs dxgi to engine format.
+// Description: Implementation of dxgi_to_engine_format; see body for parameter and behavior details.
 undefined8 dxgi_to_engine_format(undefined4 param_1)
 
 {
@@ -737,6 +765,9 @@ undefined8 dxgi_to_engine_format(undefined4 param_1)
 
 /* engine_format_to_dxgi @ 0x1800b5c40 */
 
+// Function: engine_format_to_dxgi
+// Purpose: Performs engine format to dxgi.
+// Description: Implementation of engine_format_to_dxgi; see body for parameter and behavior details.
 undefined8 engine_format_to_dxgi(undefined4 param_1)
 
 {
@@ -841,6 +872,9 @@ undefined8 engine_format_to_dxgi(undefined4 param_1)
 
 /* map_filter_type_to_d3d @ 0x1800b5e90 */
 
+// Function: map_filter_type_to_d3d
+// Purpose: Performs map filter type to d3d.
+// Description: Implementation of map_filter_type_to_d3d; see body for parameter and behavior details.
 undefined8 map_filter_type_to_d3d(undefined1 param_1)
 
 {
@@ -871,6 +905,9 @@ undefined8 map_filter_type_to_d3d(undefined1 param_1)
 
 /* map_blend_op_to_d3d @ 0x1800b5f10 */
 
+// Function: map_blend_op_to_d3d
+// Purpose: Performs map blend op to d3d.
+// Description: Implementation of map_blend_op_to_d3d; see body for parameter and behavior details.
 undefined8 map_blend_op_to_d3d(undefined1 param_1)
 
 {
@@ -911,6 +948,9 @@ undefined8 map_blend_op_to_d3d(undefined1 param_1)
 
 /* vertex_format_to_dxgi @ 0x1800b5fd0 */
 
+// Function: vertex_format_to_dxgi
+// Purpose: Performs vertex format to dxgi.
+// Description: Implementation of vertex_format_to_dxgi; see body for parameter and behavior details.
 void vertex_format_to_dxgi(int param_1)
 
 {
@@ -931,6 +971,9 @@ void vertex_format_to_dxgi(int param_1)
 /* WARNING: Removing unreachable block (ram,0x0001800b6249) */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
+// Function: gpu_device_create_sampler_state
+// Purpose: Performs gpu device create sampler state.
+// Description: Implementation of gpu_device_create_sampler_state; see body for parameter and behavior details.
 undefined8 gpu_device_create_sampler_state(longlong param_1,undefined1 *param_2)
 
 {
@@ -1080,6 +1123,9 @@ undefined8 gpu_device_create_sampler_state(longlong param_1,undefined1 *param_2)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: gpu_device_create_input_layouts
+// Purpose: Performs gpu device create input layouts.
+// Description: Implementation of gpu_device_create_input_layouts; see body for parameter and behavior details.
 void gpu_device_create_input_layouts(longlong param_1)
 
 {
@@ -1632,6 +1678,9 @@ void gpu_device_create_input_layouts(longlong param_1)
 
 /* gpu_device_create_sampler_states @ 0x1800b70f0 */
 
+// Function: gpu_device_create_sampler_states
+// Purpose: Performs gpu device create sampler states.
+// Description: Implementation of gpu_device_create_sampler_states; see body for parameter and behavior details.
 void gpu_device_create_sampler_states(longlong param_1)
 
 {
@@ -1716,6 +1765,9 @@ LAB_1800b723e:
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: gpu_device_create_depth_stencil_states
+// Purpose: Performs gpu device create depth stencil states.
+// Description: Implementation of gpu_device_create_depth_stencil_states; see body for parameter and behavior details.
 void gpu_device_create_depth_stencil_states(longlong param_1)
 
 {
@@ -1937,6 +1989,9 @@ void gpu_device_create_depth_stencil_states(longlong param_1)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: gpu_device_create_blend_state
+// Purpose: Performs gpu device create blend state.
+// Description: Implementation of gpu_device_create_blend_state; see body for parameter and behavior details.
 void gpu_device_create_blend_state(longlong param_1)
 
 {
@@ -2281,6 +2336,9 @@ void gpu_device_create_blend_state(longlong param_1)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: gpu_device_create_rasterizer_states
+// Purpose: Performs gpu device create rasterizer states.
+// Description: Implementation of gpu_device_create_rasterizer_states; see body for parameter and behavior details.
 void gpu_device_create_rasterizer_states(longlong param_1)
 
 {
@@ -2419,6 +2477,9 @@ void gpu_device_create_rasterizer_states(longlong param_1)
 
 /* get_backbuffer_engine_format @ 0x1800b80c0 */
 
+// Function: get_backbuffer_engine_format
+// Purpose: Performs get backbuffer engine format.
+// Description: Implementation of get_backbuffer_engine_format; see body for parameter and behavior details.
 void get_backbuffer_engine_format(longlong param_1)
 
 {
@@ -2431,6 +2492,9 @@ void get_backbuffer_engine_format(longlong param_1)
 
 /* gpu_device_enumerate_display_modes @ 0x1800b80d0 */
 
+// Function: gpu_device_enumerate_display_modes
+// Purpose: Performs gpu device enumerate display modes.
+// Description: Implementation of gpu_device_enumerate_display_modes; see body for parameter and behavior details.
 void gpu_device_enumerate_display_modes(longlong param_1)
 
 {
@@ -2508,6 +2572,9 @@ LAB_1800b8242:
 
 /* gpu_device_get_removed_reason @ 0x1800b8290 */
 
+// Function: gpu_device_get_removed_reason
+// Purpose: Performs gpu device get removed reason.
+// Description: Implementation of gpu_device_get_removed_reason; see body for parameter and behavior details.
 undefined8 gpu_device_get_removed_reason(longlong param_1)
 
 {
@@ -2527,6 +2594,9 @@ undefined8 gpu_device_get_removed_reason(longlong param_1)
 
 /* clear_adapter_desc_vector @ 0x1800b82b0 */
 
+// Function: clear_adapter_desc_vector
+// Purpose: Performs clear adapter desc vector.
+// Description: Implementation of clear_adapter_desc_vector; see body for parameter and behavior details.
 void clear_adapter_desc_vector(longlong *param_1)
 
 {
@@ -2549,6 +2619,9 @@ void clear_adapter_desc_vector(longlong *param_1)
 
 /* alloc_subresource_layout_array @ 0x1800b8320 */
 
+// Function: alloc_subresource_layout_array
+// Purpose: Performs alloc subresource layout array.
+// Description: Implementation of alloc_subresource_layout_array; see body for parameter and behavior details.
 longlong alloc_subresource_layout_array(ulonglong param_1)
 
 {
@@ -2577,6 +2650,9 @@ longlong alloc_subresource_layout_array(ulonglong param_1)
 
 /* clear_shader_macro_vector @ 0x1800b8380 */
 
+// Function: clear_shader_macro_vector
+// Purpose: Performs clear shader macro vector.
+// Description: Implementation of clear_shader_macro_vector; see body for parameter and behavior details.
 void clear_shader_macro_vector(longlong *param_1)
 
 {
@@ -2598,6 +2674,9 @@ void clear_shader_macro_vector(longlong *param_1)
 
 /* command_list_d3d11_scalar_dtor @ 0x1800b83e0 */
 
+// Function: command_list_d3d11_scalar_dtor
+// Purpose: Performs command list d3d11 scalar dtor.
+// Description: Implementation of command_list_d3d11_scalar_dtor; see body for parameter and behavior details.
 undefined8 * command_list_d3d11_scalar_dtor(undefined8 *param_1,ulonglong param_2)
 
 {
@@ -2622,6 +2701,9 @@ undefined8 * command_list_d3d11_scalar_dtor(undefined8 *param_1,ulonglong param_
 
 /* adapter_desc_vector_push_back @ 0x1800b8480 */
 
+// Function: adapter_desc_vector_push_back
+// Purpose: Performs adapter desc vector push back.
+// Description: Implementation of adapter_desc_vector_push_back; see body for parameter and behavior details.
 void adapter_desc_vector_push_back(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -2711,6 +2793,9 @@ LAB_1800b850c:
 
 /* shader_macro_destructor @ 0x1800b86f0 */
 
+// Function: shader_macro_destructor
+// Purpose: Performs shader macro destructor.
+// Description: Implementation of shader_macro_destructor; see body for parameter and behavior details.
 void shader_macro_destructor(undefined8 *param_1)
 
 {
@@ -2730,6 +2815,9 @@ void shader_macro_destructor(undefined8 *param_1)
 
 /* zero_task_context @ 0x1800b8760 */
 
+// Function: zero_task_context
+// Purpose: Performs zero task context.
+// Description: Implementation of zero_task_context; see body for parameter and behavior details.
 void zero_task_context(undefined8 *param_1)
 
 {
@@ -2753,6 +2841,9 @@ void zero_task_context(undefined8 *param_1)
 
 /* device_thread_release_resources @ 0x1800b8810 */
 
+// Function: device_thread_release_resources
+// Purpose: Performs device thread release resources.
+// Description: Implementation of device_thread_release_resources; see body for parameter and behavior details.
 void device_thread_release_resources(longlong *param_1)
 
 {
@@ -2775,6 +2866,9 @@ void device_thread_release_resources(longlong *param_1)
 
 /* execute_thread_task @ 0x1800b8910 */
 
+// Function: execute_thread_task
+// Purpose: Performs execute thread task.
+// Description: Implementation of execute_thread_task; see body for parameter and behavior details.
 void execute_thread_task(undefined8 param_1,longlong param_2,undefined8 param_3)
 
 {
@@ -2793,6 +2887,9 @@ void execute_thread_task(undefined8 param_1,longlong param_2,undefined8 param_3)
 
 /* gpu_device_notify_setting @ 0x1800b8950 */
 
+// Function: gpu_device_notify_setting
+// Purpose: Performs gpu device notify setting.
+// Description: Implementation of gpu_device_notify_setting; see body for parameter and behavior details.
 void gpu_device_notify_setting(longlong *param_1,int param_2)
 
 {
@@ -2810,6 +2907,9 @@ void gpu_device_notify_setting(longlong *param_1,int param_2)
 
 /* free_optional_ptr @ 0x1800b8980 */
 
+// Function: free_optional_ptr
+// Purpose: Performs free optional ptr.
+// Description: Implementation of free_optional_ptr; see body for parameter and behavior details.
 void free_optional_ptr(longlong param_1)
 
 {
@@ -2825,6 +2925,9 @@ void free_optional_ptr(longlong param_1)
 
 /* shader_target_to_name @ 0x1800b89c0 */
 
+// Function: shader_target_to_name
+// Purpose: Performs shader target to name.
+// Description: Implementation of shader_target_to_name; see body for parameter and behavior details.
 undefined1 * shader_target_to_name(undefined4 param_1)
 
 {
@@ -2860,6 +2963,9 @@ undefined1 * shader_target_to_name(undefined4 param_1)
 
 /* shader_stage_get_name @ 0x1800b8a90 */
 
+// Function: shader_stage_get_name
+// Purpose: Performs shader stage get name.
+// Description: Implementation of shader_stage_get_name; see body for parameter and behavior details.
 char * shader_stage_get_name(undefined4 param_1)
 
 {
@@ -2886,6 +2992,9 @@ char * shader_stage_get_name(undefined4 param_1)
 
 /* half_to_float @ 0x1800b8b00 */
 
+// Function: half_to_float
+// Purpose: Performs half to float.
+// Description: Implementation of half_to_float; see body for parameter and behavior details.
 uint half_to_float(ushort param_1)
 
 {
@@ -2924,6 +3033,9 @@ uint half_to_float(ushort param_1)
 
 /* vector_clear_180160cb0 @ 0x1800b8b80 */
 
+// Function: vector_clear_180160cb0
+// Purpose: Performs vector clear 180160cb0.
+// Description: Implementation of vector_clear_180160cb0; see body for parameter and behavior details.
 undefined8 * vector_clear_180160cb0(undefined8 *param_1)
 
 {
@@ -2938,6 +3050,9 @@ undefined8 * vector_clear_180160cb0(undefined8 *param_1)
 
 /* compute_texture_mip_layout @ 0x1800b8ba0 */
 
+// Function: compute_texture_mip_layout
+// Purpose: Performs compute texture mip layout.
+// Description: Implementation of compute_texture_mip_layout; see body for parameter and behavior details.
 void compute_texture_mip_layout(longlong *param_1,longlong param_2)
 
 {
@@ -3049,6 +3164,9 @@ LAB_1800b8c75:
 
 /* resource_handle_release @ 0x1800b8d70 */
 
+// Function: resource_handle_release
+// Purpose: Performs resource handle release.
+// Description: Implementation of resource_handle_release; see body for parameter and behavior details.
 void resource_handle_release(longlong *param_1)
 
 {
@@ -3068,6 +3186,9 @@ void resource_handle_release(longlong *param_1)
 
 /* gpu_get_buffer_slot_address @ 0x1800b8db0 */
 
+// Function: gpu_get_buffer_slot_address
+// Purpose: Performs gpu get buffer slot address.
+// Description: Implementation of gpu_get_buffer_slot_address; see body for parameter and behavior details.
 longlong gpu_get_buffer_slot_address(longlong param_1,int param_2,int param_3)
 
 {
@@ -3085,6 +3206,9 @@ longlong gpu_get_buffer_slot_address(longlong param_1,int param_2,int param_3)
 
 /* option_set_invalid_value_warn @ 0x1800b8df0 */
 
+// Function: option_set_invalid_value_warn
+// Purpose: Performs option set invalid value warn.
+// Description: Implementation of option_set_invalid_value_warn; see body for parameter and behavior details.
 void option_set_invalid_value_warn(undefined8 param_1,undefined4 param_2)
 
 {
@@ -3117,6 +3241,9 @@ void option_set_invalid_value_warn(undefined8 param_1,undefined4 param_2)
 
 /* string_list_destroy_recursive @ 0x1800b8e80 */
 
+// Function: string_list_destroy_recursive
+// Purpose: Performs string list destroy recursive.
+// Description: Implementation of string_list_destroy_recursive; see body for parameter and behavior details.
 void string_list_destroy_recursive(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -3147,6 +3274,9 @@ void string_list_destroy_recursive(undefined8 param_1,undefined8 *param_2,undefi
 
 /* string_list_member_destructor_1 @ 0x1800b8f30 */
 
+// Function: string_list_member_destructor_1
+// Purpose: Performs string list member destructor 1.
+// Description: Implementation of string_list_member_destructor_1; see body for parameter and behavior details.
 void string_list_member_destructor_1(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -3159,6 +3289,9 @@ void string_list_member_destructor_1(longlong param_1,undefined8 param_2,undefin
 
 /* string_list_member_destructor_2 @ 0x1800b8f50 */
 
+// Function: string_list_member_destructor_2
+// Purpose: Performs string list member destructor 2.
+// Description: Implementation of string_list_member_destructor_2; see body for parameter and behavior details.
 void string_list_member_destructor_2(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -3171,6 +3304,9 @@ void string_list_member_destructor_2(longlong param_1,undefined8 param_2,undefin
 
 /* string_list_member_destructor_3 @ 0x1800b8f80 */
 
+// Function: string_list_member_destructor_3
+// Purpose: Performs string list member destructor 3.
+// Description: Implementation of string_list_member_destructor_3; see body for parameter and behavior details.
 void string_list_member_destructor_3(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -3183,6 +3319,9 @@ void string_list_member_destructor_3(longlong param_1,undefined8 param_2,undefin
 
 /* intrusive_list_init @ 0x1800b8fb0 */
 
+// Function: intrusive_list_init
+// Purpose: Performs intrusive list init.
+// Description: Implementation of intrusive_list_init; see body for parameter and behavior details.
 longlong intrusive_list_init(longlong param_1)
 
 {
@@ -3201,6 +3340,9 @@ longlong intrusive_list_init(longlong param_1)
 
 /* option_manager_init @ 0x1800b8ff0 */
 
+// Function: option_manager_init
+// Purpose: Performs option manager init.
+// Description: Implementation of option_manager_init; see body for parameter and behavior details.
 longlong option_manager_init(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -3248,6 +3390,9 @@ longlong option_manager_init(longlong param_1,undefined8 param_2,undefined8 para
 
 /* option_file_base_init @ 0x1800b90e0 */
 
+// Function: option_file_base_init
+// Purpose: Performs option file base init.
+// Description: Implementation of option_file_base_init; see body for parameter and behavior details.
 undefined8 * option_file_base_init(undefined8 *param_1)
 
 {
@@ -3288,6 +3433,9 @@ undefined8 * option_file_base_init(undefined8 *param_1)
 
 /* option_file_scalar_deleting_dtor @ 0x1800b91c0 */
 
+// Function: option_file_scalar_deleting_dtor
+// Purpose: Performs option file scalar deleting dtor.
+// Description: Implementation of option_file_scalar_deleting_dtor; see body for parameter and behavior details.
 void * option_file_scalar_deleting_dtor(void *param_1,ulonglong param_2)
 
 {
@@ -3303,6 +3451,9 @@ void * option_file_scalar_deleting_dtor(void *param_1,ulonglong param_2)
 
 /* option_file_base_destructor @ 0x1800b9200 */
 
+// Function: option_file_base_destructor
+// Purpose: Performs option file base destructor.
+// Description: Implementation of option_file_base_destructor; see body for parameter and behavior details.
 void option_file_base_destructor(undefined8 *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -3338,6 +3489,9 @@ void option_file_base_destructor(undefined8 *param_1,undefined8 param_2,undefine
 
 /* option_file_set_state_flag @ 0x1800b92e0 */
 
+// Function: option_file_set_state_flag
+// Purpose: Performs option file set state flag.
+// Description: Implementation of option_file_set_state_flag; see body for parameter and behavior details.
 void option_file_set_state_flag(longlong param_1,undefined4 param_2)
 
 {
@@ -3350,6 +3504,9 @@ void option_file_set_state_flag(longlong param_1,undefined4 param_2)
 
 /* debug_print_option_values @ 0x1800b92f0 */
 
+// Function: debug_print_option_values
+// Purpose: Performs debug print option values.
+// Description: Implementation of debug_print_option_values; see body for parameter and behavior details.
 void debug_print_option_values(longlong *param_1,longlong param_2)
 
 {
@@ -3650,6 +3807,9 @@ LAB_1800b9812:
 
 /* debug_print_option_int @ 0x1800b99b0 */
 
+// Function: debug_print_option_int
+// Purpose: Performs debug print option int.
+// Description: Implementation of debug_print_option_int; see body for parameter and behavior details.
 void debug_print_option_int(undefined8 param_1,longlong param_2,undefined8 param_3,undefined4 *param_4)
 
 {
@@ -3679,6 +3839,9 @@ void debug_print_option_int(undefined8 param_1,longlong param_2,undefined8 param
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: option_file_parse_lines
+// Purpose: Performs option file parse lines.
+// Description: Implementation of option_file_parse_lines; see body for parameter and behavior details.
 bool option_file_parse_lines(longlong *param_1,longlong param_2)
 
 {
@@ -3766,6 +3929,9 @@ bool option_file_parse_lines(longlong *param_1,longlong param_2)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: debug_set_filters
+// Purpose: Performs debug set filters.
+// Description: Implementation of debug_set_filters; see body for parameter and behavior details.
 void debug_set_filters(undefined8 param_1,longlong param_2,longlong param_3,longlong *param_4)
 
 {
@@ -3968,6 +4134,9 @@ LAB_1800b9f45:
 
 /* option_parse_string_value @ 0x1800ba0b0 */
 
+// Function: option_parse_string_value
+// Purpose: Performs option parse string value.
+// Description: Implementation of option_parse_string_value; see body for parameter and behavior details.
 undefined1 option_parse_string_value(longlong *param_1,undefined8 param_2,undefined8 param_3)
 
 {
@@ -4444,6 +4613,9 @@ LAB_1800ba8d6:
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: option_get_value_as_string
+// Purpose: Performs option get value as string.
+// Description: Implementation of option_get_value_as_string; see body for parameter and behavior details.
 undefined8 * option_get_value_as_string(longlong param_1,undefined8 *param_2,longlong param_3)
 
 {
@@ -4785,6 +4957,9 @@ LAB_1800baedc:
 
 /* option_file_collect_entries @ 0x1800bb0f0 */
 
+// Function: option_file_collect_entries
+// Purpose: Performs option file collect entries.
+// Description: Implementation of option_file_collect_entries; see body for parameter and behavior details.
 void option_file_collect_entries(longlong param_1,longlong param_2)
 
 {
@@ -4878,6 +5053,9 @@ void option_file_collect_entries(longlong param_1,longlong param_2)
 
 /* option_set_invalid_value_warn_2 @ 0x1800bb2c0 */
 
+// Function: option_set_invalid_value_warn_2
+// Purpose: Performs option set invalid value warn 2.
+// Description: Implementation of option_set_invalid_value_warn_2; see body for parameter and behavior details.
 void option_set_invalid_value_warn_2(longlong param_1)
 
 {
@@ -5137,6 +5315,9 @@ LAB_1800bb512:
 
 /* option_set_invalid_value_warn_3 @ 0x1800bb810 */
 
+// Function: option_set_invalid_value_warn_3
+// Purpose: Performs option set invalid value warn 3.
+// Description: Implementation of option_set_invalid_value_warn_3; see body for parameter and behavior details.
 undefined8 option_set_invalid_value_warn_3(longlong param_1,undefined8 param_2)
 
 {
@@ -5167,6 +5348,9 @@ undefined8 option_set_invalid_value_warn_3(longlong param_1,undefined8 param_2)
 
 /* option_set_invalid_value_warn_4 @ 0x1800bb8a0 */
 
+// Function: option_set_invalid_value_warn_4
+// Purpose: Performs option set invalid value warn 4.
+// Description: Implementation of option_set_invalid_value_warn_4; see body for parameter and behavior details.
 longlong option_set_invalid_value_warn_4(longlong param_1,undefined4 *param_2)
 
 {
@@ -5199,6 +5383,9 @@ longlong option_set_invalid_value_warn_4(longlong param_1,undefined4 *param_2)
 
 /* option_get_global_flag @ 0x1800bb920 */
 
+// Function: option_get_global_flag
+// Purpose: Performs option get global flag.
+// Description: Implementation of option_get_global_flag; see body for parameter and behavior details.
 undefined4 option_get_global_flag(void)
 
 {
@@ -5210,6 +5397,9 @@ undefined4 option_get_global_flag(void)
 
 /* rgl_resource_type_name @ 0x1800bb930 */
 
+// Function: rgl_resource_type_name
+// Purpose: Performs rgl resource type name.
+// Description: Implementation of rgl_resource_type_name; see body for parameter and behavior details.
 undefined8 * rgl_resource_type_name(undefined8 param_1,undefined8 *param_2)
 
 {
@@ -5229,6 +5419,9 @@ undefined8 * rgl_resource_type_name(undefined8 param_1,undefined8 *param_2)
 
 /* rgl_resource_deleting_destructor @ 0x1800bb9b0 */
 
+// Function: rgl_resource_deleting_destructor
+// Purpose: Performs rgl resource deleting destructor.
+// Description: Implementation of rgl_resource_deleting_destructor; see body for parameter and behavior details.
 undefined8 * rgl_resource_deleting_destructor(undefined8 *param_1,ulonglong param_2)
 
 {
@@ -5247,6 +5440,9 @@ undefined8 * rgl_resource_deleting_destructor(undefined8 *param_1,ulonglong para
 
 /* rgl_resource_destructor @ 0x1800bba20 */
 
+// Function: rgl_resource_destructor
+// Purpose: Performs rgl resource destructor.
+// Description: Implementation of rgl_resource_destructor; see body for parameter and behavior details.
 void rgl_resource_destructor(undefined8 *param_1)
 
 {
@@ -5262,6 +5458,9 @@ void rgl_resource_destructor(undefined8 *param_1)
 
 /* resource_find_texture_warn @ 0x1800bba70 */
 
+// Function: resource_find_texture_warn
+// Purpose: Performs resource find texture warn.
+// Description: Implementation of resource_find_texture_warn; see body for parameter and behavior details.
 undefined8 * resource_find_texture_warn(longlong param_1,undefined8 *param_2,longlong param_3,char param_4)
 
 {
@@ -5315,6 +5514,9 @@ undefined8 * resource_find_texture_warn(longlong param_1,undefined8 *param_2,lon
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
 undefined8 *
+// Function: gpu_buffer_pool_acquire
+// Purpose: Performs gpu buffer pool acquire.
+// Description: Implementation of gpu_buffer_pool_acquire; see body for parameter and behavior details.
 gpu_buffer_pool_acquire(undefined8 param_1,undefined8 *param_2,int param_3,longlong param_4,uint param_5,
              int param_6,int param_7,int param_8,int param_9,longlong *param_10,char param_11,
              uint param_12)
@@ -5691,6 +5893,9 @@ LAB_1800bc2a9:
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: render_texture_pool_acquire
+// Purpose: Performs render texture pool acquire.
+// Description: Implementation of render_texture_pool_acquire; see body for parameter and behavior details.
 undefined *** render_texture_pool_acquire(longlong param_1,undefined ****param_2,longlong param_3,int *param_4)
 
 {
@@ -6232,6 +6437,9 @@ LAB_1800bc4e6:
 
 /* free_owned_pointer @ 0x1800bcec0 */
 
+// Function: free_owned_pointer
+// Purpose: Performs free owned pointer.
+// Description: Implementation of free_owned_pointer; see body for parameter and behavior details.
 void free_owned_pointer(longlong *param_1)
 
 {
@@ -6249,6 +6457,9 @@ void free_owned_pointer(longlong *param_1)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: depth_texture_pool_acquire
+// Purpose: Performs depth texture pool acquire.
+// Description: Implementation of depth_texture_pool_acquire; see body for parameter and behavior details.
 longlong * depth_texture_pool_acquire(undefined8 param_1,longlong *param_2,longlong param_3,int *param_4)
 
 {
@@ -6554,6 +6765,9 @@ longlong * depth_texture_pool_acquire(undefined8 param_1,longlong *param_2,longl
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
 longlong *
+// Function: data_texture_pool_acquire
+// Purpose: Performs data texture pool acquire.
+// Description: Implementation of data_texture_pool_acquire; see body for parameter and behavior details.
 data_texture_pool_acquire(undefined8 param_1,longlong *param_2,longlong param_3,int *param_4,char param_5)
 
 {
@@ -6790,6 +7004,9 @@ LAB_1800bdbd6:
 
 /* texture_pool_remove_by_name @ 0x1800bdc30 */
 
+// Function: texture_pool_remove_by_name
+// Purpose: Performs texture pool remove by name.
+// Description: Implementation of texture_pool_remove_by_name; see body for parameter and behavior details.
 ulonglong texture_pool_remove_by_name(undefined8 param_1,longlong param_2)
 
 {
@@ -6884,6 +7101,9 @@ LAB_1800bdcfd:
 
 /* resource_remove_expired_from_vector @ 0x1800bddd0 */
 
+// Function: resource_remove_expired_from_vector
+// Purpose: Performs resource remove expired from vector.
+// Description: Implementation of resource_remove_expired_from_vector; see body for parameter and behavior details.
 int resource_remove_expired_from_vector(undefined8 param_1,longlong *param_2)
 
 {
@@ -6930,6 +7150,9 @@ int resource_remove_expired_from_vector(undefined8 param_1,longlong *param_2)
 
 /* texture_format_unknown_warn @ 0x1800bded0 */
 
+// Function: texture_format_unknown_warn
+// Purpose: Performs texture format unknown warn.
+// Description: Implementation of texture_format_unknown_warn; see body for parameter and behavior details.
 longlong * texture_format_unknown_warn(longlong *param_1,longlong *param_2,longlong param_3,undefined8 param_4)
 
 {
@@ -7130,6 +7353,9 @@ LAB_1800be133:
 /* resource_find_material @ 0x1800be300 */
 
 undefined8 *
+// Function: resource_find_material
+// Purpose: Performs resource find material.
+// Description: Implementation of resource_find_material; see body for parameter and behavior details.
 resource_find_material(undefined8 param_1,undefined8 *param_2,longlong param_3,undefined8 param_4)
 
 {
@@ -7154,6 +7380,9 @@ resource_find_material(undefined8 param_1,undefined8 *param_2,longlong param_3,u
 
 /* resource_find_material_warn @ 0x1800be370 */
 
+// Function: resource_find_material_warn
+// Purpose: Performs resource find material warn.
+// Description: Implementation of resource_find_material_warn; see body for parameter and behavior details.
 longlong * resource_find_material_warn(longlong param_1,longlong *param_2,longlong param_3,char param_4)
 
 {
@@ -7214,6 +7443,9 @@ LAB_1800be44e:
 
 /* resource_find_shader_warn @ 0x1800be490 */
 
+// Function: resource_find_shader_warn
+// Purpose: Performs resource find shader warn.
+// Description: Implementation of resource_find_shader_warn; see body for parameter and behavior details.
 longlong * resource_find_shader_warn(longlong param_1,longlong *param_2,longlong param_3,char param_4)
 
 {
@@ -7257,6 +7489,9 @@ longlong * resource_find_shader_warn(longlong param_1,longlong *param_2,longlong
 /* resource_find_mesh_warn @ 0x1800be560 */
 
 longlong *
+// Function: resource_find_mesh_warn
+// Purpose: Performs resource find mesh warn.
+// Description: Implementation of resource_find_mesh_warn; see body for parameter and behavior details.
 resource_find_mesh_warn(undefined8 param_1,longlong *param_2,longlong param_3,char param_4,undefined8 param_5)
 
 {
@@ -7304,6 +7539,9 @@ resource_find_mesh_warn(undefined8 param_1,longlong *param_2,longlong param_3,ch
 
 /* resource_find_mesh @ 0x1800be670 */
 
+// Function: resource_find_mesh
+// Purpose: Performs resource find mesh.
+// Description: Implementation of resource_find_mesh; see body for parameter and behavior details.
 undefined8 * resource_find_mesh(longlong param_1,undefined8 *param_2,longlong param_3,undefined8 param_4)
 
 {
@@ -7327,6 +7565,9 @@ undefined8 * resource_find_mesh(longlong param_1,undefined8 *param_2,longlong pa
 
 /* resource_get_body_object_warn @ 0x1800be6d0 */
 
+// Function: resource_get_body_object_warn
+// Purpose: Performs resource get body object warn.
+// Description: Implementation of resource_get_body_object_warn; see body for parameter and behavior details.
 longlong * resource_get_body_object_warn(undefined8 param_1,longlong *param_2,longlong param_3,char param_4)
 
 {
@@ -7376,6 +7617,9 @@ longlong * resource_get_body_object_warn(undefined8 param_1,longlong *param_2,lo
 /* resource_find_optional @ 0x1800be7b0 */
 
 undefined8 *
+// Function: resource_find_optional
+// Purpose: Performs resource find optional.
+// Description: Implementation of resource_find_optional; see body for parameter and behavior details.
 resource_find_optional(undefined8 param_1,undefined8 *param_2,longlong param_3,undefined8 param_4)
 
 {
@@ -7408,6 +7652,9 @@ resource_find_optional(undefined8 param_1,undefined8 *param_2,longlong param_3,u
 
 /* resource_find_morph_animation_warn @ 0x1800be830 */
 
+// Function: resource_find_morph_animation_warn
+// Purpose: Performs resource find morph animation warn.
+// Description: Implementation of resource_find_morph_animation_warn; see body for parameter and behavior details.
 longlong * resource_find_morph_animation_warn(undefined8 param_1,longlong *param_2,longlong param_3,char param_4)
 
 {
@@ -7456,6 +7703,9 @@ longlong * resource_find_morph_animation_warn(undefined8 param_1,longlong *param
 
 /* resource_get_indexed_entry @ 0x1800be910 */
 
+// Function: resource_get_indexed_entry
+// Purpose: Performs resource get indexed entry.
+// Description: Implementation of resource_get_indexed_entry; see body for parameter and behavior details.
 longlong * resource_get_indexed_entry(undefined8 param_1,longlong *param_2,int param_3,int param_4)
 
 {
@@ -7582,6 +7832,9 @@ LAB_1800bead2:
 
 /* resource_find_skeleton_model_warn @ 0x1800bec10 */
 
+// Function: resource_find_skeleton_model_warn
+// Purpose: Performs resource find skeleton model warn.
+// Description: Implementation of resource_find_skeleton_model_warn; see body for parameter and behavior details.
 longlong * resource_find_skeleton_model_warn(undefined8 param_1,longlong *param_2,longlong param_3,char param_4)
 
 {
@@ -7626,6 +7879,9 @@ longlong * resource_find_skeleton_model_warn(undefined8 param_1,longlong *param_
 
 /* resource_release_unused @ 0x1800bece0 */
 
+// Function: resource_release_unused
+// Purpose: Performs resource release unused.
+// Description: Implementation of resource_release_unused; see body for parameter and behavior details.
 void resource_release_unused(void)
 
 {
@@ -7652,6 +7908,9 @@ void resource_release_unused(void)
 
 /* resource_manager_clear_caches @ 0x1800bed40 */
 
+// Function: resource_manager_clear_caches
+// Purpose: Performs resource manager clear caches.
+// Description: Implementation of resource_manager_clear_caches; see body for parameter and behavior details.
 void resource_manager_clear_caches(void)
 
 {
@@ -7744,6 +8003,9 @@ void resource_manager_clear_caches(void)
 
 /* shader_resolve_stage_refs @ 0x1800bef60 */
 
+// Function: shader_resolve_stage_refs
+// Purpose: Performs shader resolve stage refs.
+// Description: Implementation of shader_resolve_stage_refs; see body for parameter and behavior details.
 void shader_resolve_stage_refs(longlong param_1)
 
 {
@@ -7895,6 +8157,9 @@ void shader_resolve_stage_refs(longlong param_1)
 
 /* resource_context_reset @ 0x1800bf280 */
 
+// Function: resource_context_reset
+// Purpose: Performs resource context reset.
+// Description: Implementation of resource_context_reset; see body for parameter and behavior details.
 void resource_context_reset(longlong *param_1)
 
 {
@@ -8051,7 +8316,7 @@ void resource_context_reset(longlong *param_1)
   param_1 = param_1 + 0xa1;
   do {
     if (param_1[-7] - param_1[-8] >> 3 != 0) {
-      FUN_180243630(*(undefined8 *)(*(longlong *)(DAT_180d8dce8 + 8) + 8));
+      concurrent_task_base_init_180243630(*(undefined8 *)(*(longlong *)(DAT_180d8dce8 + 8) + 8));
       lVar8 = DAT_180d91cf8 + 0x20;
       iVar4 = _Mtx_lock(lVar8);
       if (iVar4 != 0) {
@@ -8064,7 +8329,7 @@ void resource_context_reset(longlong *param_1)
       if (DAT_180d91dc8 != 0) {
         task_scheduler_drain_all_and_wait();
       }
-      FUN_180243630(*(undefined8 *)(*(longlong *)(DAT_180d8dce8 + 8) + 8));
+      concurrent_task_base_init_180243630(*(undefined8 *)(*(longlong *)(DAT_180d8dce8 + 8) + 8));
       lVar8 = DAT_180d91cf8 + 0x20;
       iVar4 = _Mtx_lock(lVar8);
       if (iVar4 != 0) {
@@ -8113,6 +8378,9 @@ void resource_context_reset(longlong *param_1)
 
 /* resource_context_destructor @ 0x1800bf7f0 */
 
+// Function: resource_context_destructor
+// Purpose: Performs resource context destructor.
+// Description: Implementation of resource_context_destructor; see body for parameter and behavior details.
 void resource_context_destructor(longlong param_1)
 
 {
@@ -8161,6 +8429,9 @@ void resource_context_destructor(longlong param_1)
 
 /* vector_holder_destructor @ 0x1800bfa80 */
 
+// Function: vector_holder_destructor
+// Purpose: Performs vector holder destructor.
+// Description: Implementation of vector_holder_destructor; see body for parameter and behavior details.
 void vector_holder_destructor(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -8173,6 +8444,9 @@ void vector_holder_destructor(longlong param_1,undefined8 param_2,undefined8 par
 
 /* obj_holder_destructor @ 0x1800bfab0 */
 
+// Function: obj_holder_destructor
+// Purpose: Performs obj holder destructor.
+// Description: Implementation of obj_holder_destructor; see body for parameter and behavior details.
 void obj_holder_destructor(void)
 
 {
@@ -8185,6 +8459,9 @@ void obj_holder_destructor(void)
 
 /* list_holder_destructor @ 0x1800bfad0 */
 
+// Function: list_holder_destructor
+// Purpose: Performs list holder destructor.
+// Description: Implementation of list_holder_destructor; see body for parameter and behavior details.
 void list_holder_destructor(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -8197,6 +8474,9 @@ void list_holder_destructor(longlong param_1,undefined8 param_2,undefined8 param
 
 /* refcounted_array10_destructor @ 0x1800bfb00 */
 
+// Function: refcounted_array10_destructor
+// Purpose: Performs refcounted array10 destructor.
+// Description: Implementation of refcounted_array10_destructor; see body for parameter and behavior details.
 void refcounted_array10_destructor(void *param_1)
 
 {
@@ -8209,6 +8489,9 @@ void refcounted_array10_destructor(void *param_1)
 
 /* vector_holder_destructor_2 @ 0x1800bfb30 */
 
+// Function: vector_holder_destructor_2
+// Purpose: Performs vector holder destructor 2.
+// Description: Implementation of vector_holder_destructor_2; see body for parameter and behavior details.
 void vector_holder_destructor_2(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -8221,6 +8504,9 @@ void vector_holder_destructor_2(longlong param_1,undefined8 param_2,undefined8 p
 
 /* obj_holder_destructor_2 @ 0x1800bfb60 */
 
+// Function: obj_holder_destructor_2
+// Purpose: Performs obj holder destructor 2.
+// Description: Implementation of obj_holder_destructor_2; see body for parameter and behavior details.
 void obj_holder_destructor_2(void)
 
 {
@@ -8233,6 +8519,9 @@ void obj_holder_destructor_2(void)
 
 /* list_holder_destructor_2 @ 0x1800bfb80 */
 
+// Function: list_holder_destructor_2
+// Purpose: Performs list holder destructor 2.
+// Description: Implementation of list_holder_destructor_2; see body for parameter and behavior details.
 void list_holder_destructor_2(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -8245,6 +8534,9 @@ void list_holder_destructor_2(longlong param_1,undefined8 param_2,undefined8 par
 
 /* resource_find_shader_warn_2 @ 0x1800bfbb0 */
 
+// Function: resource_find_shader_warn_2
+// Purpose: Performs resource find shader warn 2.
+// Description: Implementation of resource_find_shader_warn_2; see body for parameter and behavior details.
 longlong * resource_find_shader_warn_2(longlong param_1,longlong *param_2,longlong param_3)
 
 {
@@ -8287,6 +8579,9 @@ longlong * resource_find_shader_warn_2(longlong param_1,longlong *param_2,longlo
 
 /* resource_find_material_warn_fwd @ 0x1800bfca0 */
 
+// Function: resource_find_material_warn_fwd
+// Purpose: Performs resource find material warn fwd.
+// Description: Implementation of resource_find_material_warn_fwd; see body for parameter and behavior details.
 undefined8 resource_find_material_warn_fwd(undefined8 param_1,undefined8 param_2)
 
 {
@@ -8299,6 +8594,9 @@ undefined8 resource_find_material_warn_fwd(undefined8 param_1,undefined8 param_2
 
 /* resource_context_constructor @ 0x1800bfce0 */
 
+// Function: resource_context_constructor
+// Purpose: Performs resource context constructor.
+// Description: Implementation of resource_context_constructor; see body for parameter and behavior details.
 undefined8 * resource_context_constructor(undefined8 *param_1)
 
 {
@@ -8403,6 +8701,9 @@ undefined8 * resource_context_constructor(undefined8 *param_1)
 
 /* resource_prepare_for_render @ 0x1800c00a0 */
 
+// Function: resource_prepare_for_render
+// Purpose: Performs resource prepare for render.
+// Description: Implementation of resource_prepare_for_render; see body for parameter and behavior details.
 void resource_prepare_for_render(undefined8 param_1,longlong *param_2,undefined4 param_3)
 
 {
@@ -8445,6 +8746,9 @@ void resource_prepare_for_render(undefined8 param_1,longlong *param_2,undefined4
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: resource_collect_expired
+// Purpose: Performs resource collect expired.
+// Description: Implementation of resource_collect_expired; see body for parameter and behavior details.
 void resource_collect_expired(undefined8 param_1,char param_2,char param_3)
 
 {
@@ -8813,6 +9117,9 @@ LAB_1800c071f:
 
 /* resource_remove_warn @ 0x1800c0850 */
 
+// Function: resource_remove_warn
+// Purpose: Performs resource remove warn.
+// Description: Implementation of resource_remove_warn; see body for parameter and behavior details.
 char resource_remove_warn(undefined8 param_1,longlong *param_2)
 
 {
@@ -8928,6 +9235,9 @@ LAB_1800c097f:
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: shader_collect_names
+// Purpose: Performs shader collect names.
+// Description: Implementation of shader_collect_names; see body for parameter and behavior details.
 void shader_collect_names(undefined8 param_1,ulonglong *param_2)
 
 {
@@ -9070,6 +9380,9 @@ LAB_1800c0ba9:
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: material_collect_names
+// Purpose: Performs material collect names.
+// Description: Implementation of material_collect_names; see body for parameter and behavior details.
 void material_collect_names(undefined8 param_1,ulonglong *param_2)
 
 {
@@ -9212,6 +9525,9 @@ LAB_1800c0ec9:
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: resource_get_waterbump_texture
+// Purpose: Performs resource get waterbump texture.
+// Description: Implementation of resource_get_waterbump_texture; see body for parameter and behavior details.
 longlong * resource_get_waterbump_texture(undefined8 param_1,longlong *param_2,float param_3)
 
 {
@@ -9303,6 +9619,9 @@ longlong * resource_get_waterbump_texture(undefined8 param_1,longlong *param_2,f
 
 /* resource_register_cached @ 0x1800c1280 */
 
+// Function: resource_register_cached
+// Purpose: Performs resource register cached.
+// Description: Implementation of resource_register_cached; see body for parameter and behavior details.
 void resource_register_cached(undefined8 param_1,longlong *param_2)
 
 {
@@ -9321,6 +9640,9 @@ void resource_register_cached(undefined8 param_1,longlong *param_2)
 
 /* skeleton_collect_all @ 0x1800c12d0 */
 
+// Function: skeleton_collect_all
+// Purpose: Performs skeleton collect all.
+// Description: Implementation of skeleton_collect_all; see body for parameter and behavior details.
 void skeleton_collect_all(undefined8 param_1,longlong *param_2)
 
 {
@@ -9402,6 +9724,9 @@ LAB_1800c1365:
 /* resource_get_default_material_fwd @ 0x1800c1440 */
 
 undefined8
+// Function: resource_get_default_material_fwd
+// Purpose: Performs resource get default material fwd.
+// Description: Implementation of resource_get_default_material_fwd; see body for parameter and behavior details.
 resource_get_default_material_fwd(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -9414,6 +9739,9 @@ resource_get_default_material_fwd(undefined8 param_1,undefined8 param_2,undefine
 
 /* resource_get_default_outline_mat_fwd @ 0x1800c1480 */
 
+// Function: resource_get_default_outline_mat_fwd
+// Purpose: Performs resource get default outline mat fwd.
+// Description: Implementation of resource_get_default_outline_mat_fwd; see body for parameter and behavior details.
 undefined8 resource_get_default_outline_mat_fwd(undefined8 param_1,undefined8 param_2)
 
 {
@@ -9428,6 +9756,9 @@ undefined8 resource_get_default_outline_mat_fwd(undefined8 param_1,undefined8 pa
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
+// Function: generated_texture_build_name
+// Purpose: Performs generated texture build name.
+// Description: Implementation of generated_texture_build_name; see body for parameter and behavior details.
 void generated_texture_build_name(longlong param_1)
 
 {
@@ -9760,6 +10091,9 @@ LAB_1800c19ac:
 
 /* task_drain_all_queues @ 0x1800c1be0 */
 
+// Function: task_drain_all_queues
+// Purpose: Performs task drain all queues.
+// Description: Implementation of task_drain_all_queues; see body for parameter and behavior details.
 void task_drain_all_queues(void)
 
 {
@@ -9835,6 +10169,9 @@ void task_drain_all_queues(void)
 
 /* mesh_collect_all @ 0x1800c1d40 */
 
+// Function: mesh_collect_all
+// Purpose: Performs mesh collect all.
+// Description: Implementation of mesh_collect_all; see body for parameter and behavior details.
 void mesh_collect_all(undefined8 param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -9927,6 +10264,9 @@ LAB_1800c1e1e:
 
 /* material_collect_all @ 0x1800c1f00 */
 
+// Function: material_collect_all
+// Purpose: Performs material collect all.
+// Description: Implementation of material_collect_all; see body for parameter and behavior details.
 void material_collect_all(undefined8 param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -10030,6 +10370,9 @@ LAB_1800c1ffc:
 
 /* resource_collect_all_type_a @ 0x1800c20e0 */
 
+// Function: resource_collect_all_type_a
+// Purpose: Performs resource collect all type a.
+// Description: Implementation of resource_collect_all_type_a; see body for parameter and behavior details.
 void resource_collect_all_type_a(undefined8 param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -10157,6 +10500,9 @@ LAB_1800c2259:
 
 /* varstring_ref_destructor @ 0x1800c2340 */
 
+// Function: varstring_ref_destructor
+// Purpose: Performs varstring ref destructor.
+// Description: Implementation of varstring_ref_destructor; see body for parameter and behavior details.
 void varstring_ref_destructor(undefined8 *param_1)
 
 {
@@ -10178,6 +10524,9 @@ void varstring_ref_destructor(undefined8 *param_1)
 
 /* resource_find_meta_mesh_warn @ 0x1800c23a0 */
 
+// Function: resource_find_meta_mesh_warn
+// Purpose: Performs resource find meta mesh warn.
+// Description: Implementation of resource_find_meta_mesh_warn; see body for parameter and behavior details.
 undefined8 resource_find_meta_mesh_warn(longlong param_1,longlong param_2,char param_3)
 
 {
@@ -10290,6 +10639,9 @@ LAB_1800c24aa:
 
 /* resource_notify_material_changed @ 0x1800c2550 */
 
+// Function: resource_notify_material_changed
+// Purpose: Performs resource notify material changed.
+// Description: Implementation of resource_notify_material_changed; see body for parameter and behavior details.
 void resource_notify_material_changed(undefined8 param_1,longlong *param_2,longlong param_3)
 
 {
@@ -10338,6 +10690,9 @@ void resource_notify_material_changed(undefined8 param_1,longlong *param_2,longl
 
 /* gpu_dump_memory_usages @ 0x1800c26a0 */
 
+// Function: gpu_dump_memory_usages
+// Purpose: Performs gpu dump memory usages.
+// Description: Implementation of gpu_dump_memory_usages; see body for parameter and behavior details.
 void gpu_dump_memory_usages(ulonglong param_1,undefined8 param_2)
 
 {
@@ -10579,6 +10934,9 @@ LAB_1800c2824:
 
 /* gpu_dump_memory_usage_entry @ 0x1800c2c70 */
 
+// Function: gpu_dump_memory_usage_entry
+// Purpose: Performs gpu dump memory usage entry.
+// Description: Implementation of gpu_dump_memory_usage_entry; see body for parameter and behavior details.
 void gpu_dump_memory_usage_entry(undefined8 *param_1,longlong *param_2)
 
 {
@@ -10642,6 +11000,9 @@ void gpu_dump_memory_usage_entry(undefined8 *param_1,longlong *param_2)
 
 /* resource_register_meta_mesh_warn @ 0x1800c2e00 */
 
+// Function: resource_register_meta_mesh_warn
+// Purpose: Performs resource register meta mesh warn.
+// Description: Implementation of resource_register_meta_mesh_warn; see body for parameter and behavior details.
 void resource_register_meta_mesh_warn(undefined ***param_1,longlong *param_2)
 
 {
@@ -10766,6 +11127,9 @@ LAB_1800c2ff6:
 
 /* resource_unregister_meta_mesh @ 0x1800c3030 */
 
+// Function: resource_unregister_meta_mesh
+// Purpose: Performs resource unregister meta mesh.
+// Description: Implementation of resource_unregister_meta_mesh; see body for parameter and behavior details.
 void resource_unregister_meta_mesh(longlong param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -10818,6 +11182,9 @@ void resource_unregister_meta_mesh(longlong param_1,longlong *param_2,undefined8
 
 /* resource_pick_random_mesh_by_type @ 0x1800c3110 */
 
+// Function: resource_pick_random_mesh_by_type
+// Purpose: Performs resource pick random mesh by type.
+// Description: Implementation of resource_pick_random_mesh_by_type; see body for parameter and behavior details.
 longlong * resource_pick_random_mesh_by_type(undefined8 param_1,longlong *param_2,undefined1 param_3,undefined8 param_4)
 
 {
@@ -10875,6 +11242,9 @@ longlong * resource_pick_random_mesh_by_type(undefined8 param_1,longlong *param_
 
 /* resource_collect_meshes_by_type @ 0x1800c3260 */
 
+// Function: resource_collect_meshes_by_type
+// Purpose: Performs resource collect meshes by type.
+// Description: Implementation of resource_collect_meshes_by_type; see body for parameter and behavior details.
 longlong resource_collect_meshes_by_type(longlong param_1,byte param_2,longlong *param_3,undefined8 param_4)
 
 {
@@ -10994,6 +11364,9 @@ LAB_1800c3395:
 
 /* resource_collect_all_meta_meshes @ 0x1800c3470 */
 
+// Function: resource_collect_all_meta_meshes
+// Purpose: Performs resource collect all meta meshes.
+// Description: Implementation of resource_collect_all_meta_meshes; see body for parameter and behavior details.
 void resource_collect_all_meta_meshes(undefined8 param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -11101,6 +11474,9 @@ LAB_1800c35a3:
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
+// Function: resource_get_unique_terrain_material
+// Purpose: Performs resource get unique terrain material.
+// Description: Implementation of resource_get_unique_terrain_material; see body for parameter and behavior details.
 void resource_get_unique_terrain_material(longlong *param_1)
 
 {
@@ -11218,6 +11594,9 @@ void resource_get_unique_terrain_material(longlong *param_1)
 
 /* texture_upload_gpu_data_texture @ 0x1800c3870 */
 
+// Function: texture_upload_gpu_data_texture
+// Purpose: Performs texture upload gpu data texture.
+// Description: Implementation of texture_upload_gpu_data_texture; see body for parameter and behavior details.
 void texture_upload_gpu_data_texture(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -11236,6 +11615,9 @@ void texture_upload_gpu_data_texture(longlong param_1,undefined8 param_2,undefin
 
 /* conststring64_construct_from_string @ 0x1800c38c0 */
 
+// Function: conststring64_construct_from_string
+// Purpose: Performs conststring64 construct from string.
+// Description: Implementation of conststring64_construct_from_string; see body for parameter and behavior details.
 undefined8 * conststring64_construct_from_string(undefined8 *param_1,longlong param_2)
 
 {
@@ -11262,6 +11644,9 @@ undefined8 * conststring64_construct_from_string(undefined8 *param_1,longlong pa
 
 /* conststring64_vector_push_back @ 0x1800c3930 */
 
+// Function: conststring64_vector_push_back
+// Purpose: Performs conststring64 vector push back.
+// Description: Implementation of conststring64_vector_push_back; see body for parameter and behavior details.
 void conststring64_vector_push_back(ulonglong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -11342,6 +11727,9 @@ LAB_1800c39d7:
 
 /* vector_clear_pointers @ 0x1800c3ac0 */
 
+// Function: vector_clear_pointers
+// Purpose: Performs vector clear pointers.
+// Description: Implementation of vector_clear_pointers; see body for parameter and behavior details.
 void vector_clear_pointers(longlong *param_1)
 
 {
@@ -11369,6 +11757,9 @@ void vector_clear_pointers(longlong *param_1)
 
 /* vector_resize_0x28_elements @ 0x1800c3b30 */
 
+// Function: vector_resize_0x28_elements
+// Purpose: Performs vector resize 0x28 elements.
+// Description: Implementation of vector_resize_0x28_elements; see body for parameter and behavior details.
 void vector_resize_0x28_elements(longlong *param_1,ulonglong param_2)
 
 {
@@ -11403,6 +11794,9 @@ void vector_resize_0x28_elements(longlong *param_1,ulonglong param_2)
 
 /* vector_resize_pointers @ 0x1800c3bf0 */
 
+// Function: vector_resize_pointers
+// Purpose: Performs vector resize pointers.
+// Description: Implementation of vector_resize_pointers; see body for parameter and behavior details.
 void vector_resize_pointers(longlong *param_1,ulonglong param_2)
 
 {
@@ -11496,6 +11890,9 @@ void vector_resize_pointers(longlong *param_1,ulonglong param_2)
 
 /* vector_push_back_pointer_move @ 0x1800c3d80 */
 
+// Function: vector_push_back_pointer_move
+// Purpose: Performs vector push back pointer move.
+// Description: Implementation of vector_push_back_pointer_move; see body for parameter and behavior details.
 void vector_push_back_pointer_move(longlong *param_1,undefined8 *param_2)
 
 {
@@ -11562,6 +11959,9 @@ joined_r0x0001800c3e10:
 
 /* vector_push_back_pointer_addref @ 0x1800c3e90 */
 
+// Function: vector_push_back_pointer_addref
+// Purpose: Performs vector push back pointer addref.
+// Description: Implementation of vector_push_back_pointer_addref; see body for parameter and behavior details.
 void vector_push_back_pointer_addref(longlong *param_1,longlong *param_2)
 
 {
@@ -11635,6 +12035,9 @@ joined_r0x0001800c3f30:
 
 /* tree_clear_vector_tree @ 0x1800c3fd0 */
 
+// Function: tree_clear_vector_tree
+// Purpose: Performs tree clear vector tree.
+// Description: Implementation of tree_clear_vector_tree; see body for parameter and behavior details.
 void tree_clear_vector_tree(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -11647,6 +12050,9 @@ void tree_clear_vector_tree(longlong param_1,undefined8 param_2,undefined8 param
 
 /* tree_destroy_varstring_tree @ 0x1800c3ff0 */
 
+// Function: tree_destroy_varstring_tree
+// Purpose: Performs tree destroy varstring tree.
+// Description: Implementation of tree_destroy_varstring_tree; see body for parameter and behavior details.
 void tree_destroy_varstring_tree(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -11671,6 +12077,9 @@ void tree_destroy_varstring_tree(longlong param_1,undefined8 param_2,undefined8 
 
 /* tree_clear_varstring_tree @ 0x1800c4050 */
 
+// Function: tree_clear_varstring_tree
+// Purpose: Performs tree clear varstring tree.
+// Description: Implementation of tree_clear_varstring_tree; see body for parameter and behavior details.
 void tree_clear_varstring_tree(longlong param_1)
 
 {
@@ -11698,6 +12107,9 @@ void tree_clear_varstring_tree(longlong param_1)
 
 /* tree_clear_pointer_tree @ 0x1800c40c0 */
 
+// Function: tree_clear_pointer_tree
+// Purpose: Performs tree clear pointer tree.
+// Description: Implementation of tree_clear_pointer_tree; see body for parameter and behavior details.
 void tree_clear_pointer_tree(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -11710,6 +12122,9 @@ void tree_clear_pointer_tree(longlong param_1,undefined8 param_2,undefined8 para
 
 /* vector_resize_pointers_to_25 @ 0x1800c40e0 */
 
+// Function: vector_resize_pointers_to_25
+// Purpose: Performs vector resize pointers to 25.
+// Description: Implementation of vector_resize_pointers_to_25; see body for parameter and behavior details.
 void vector_resize_pointers_to_25(longlong *param_1)
 
 {
@@ -11804,6 +12219,9 @@ void vector_resize_pointers_to_25(longlong *param_1)
 
 /* vector_reserve_pointers @ 0x1800c4270 */
 
+// Function: vector_reserve_pointers
+// Purpose: Performs vector reserve pointers.
+// Description: Implementation of vector_reserve_pointers; see body for parameter and behavior details.
 void vector_reserve_pointers(undefined8 *param_1,ulonglong param_2)
 
 {
@@ -11855,6 +12273,9 @@ void vector_reserve_pointers(undefined8 *param_1,ulonglong param_2)
 
 /* vector_append_0x28_elements @ 0x1800c4360 */
 
+// Function: vector_append_0x28_elements
+// Purpose: Performs vector append 0x28 elements.
+// Description: Implementation of vector_append_0x28_elements; see body for parameter and behavior details.
 void vector_append_0x28_elements(longlong *param_1,ulonglong param_2)
 
 {
@@ -11977,6 +12398,9 @@ void vector_append_0x28_elements(longlong *param_1,ulonglong param_2)
 
 /* tree_destroy_vector_nodes_rec @ 0x1800c45f0 */
 
+// Function: tree_destroy_vector_nodes_rec
+// Purpose: Performs tree destroy vector nodes rec.
+// Description: Implementation of tree_destroy_vector_nodes_rec; see body for parameter and behavior details.
 void tree_destroy_vector_nodes_rec(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -12002,6 +12426,9 @@ void tree_destroy_vector_nodes_rec(undefined8 param_1,undefined8 *param_2,undefi
 /* map_uint_find_or_insert @ 0x1800c4660 */
 
 undefined8 *
+// Function: map_uint_find_or_insert
+// Purpose: Performs map uint find or insert.
+// Description: Implementation of map_uint_find_or_insert; see body for parameter and behavior details.
 map_uint_find_or_insert(longlong *param_1,undefined8 *param_2,undefined8 param_3,longlong *param_4,
              uint *param_5)
 
@@ -12085,6 +12512,9 @@ LAB_1800c47b8:
 
 /* tree_destroy_varstring_nodes_rec @ 0x1800c47d0 */
 
+// Function: tree_destroy_varstring_nodes_rec
+// Purpose: Performs tree destroy varstring nodes rec.
+// Description: Implementation of tree_destroy_varstring_nodes_rec; see body for parameter and behavior details.
 void tree_destroy_varstring_nodes_rec(undefined8 param_1,undefined8 *param_2)
 
 {
@@ -12105,6 +12535,9 @@ void tree_destroy_varstring_nodes_rec(undefined8 param_1,undefined8 *param_2)
 
 /* tree_destroy_pointer_nodes_rec @ 0x1800c4830 */
 
+// Function: tree_destroy_pointer_nodes_rec
+// Purpose: Performs tree destroy pointer nodes rec.
+// Description: Implementation of tree_destroy_pointer_nodes_rec; see body for parameter and behavior details.
 void tree_destroy_pointer_nodes_rec(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -12132,6 +12565,9 @@ void tree_destroy_pointer_nodes_rec(undefined8 param_1,undefined8 *param_2,undef
 /* map_uint_insert_node @ 0x1800c48b0 */
 
 longlong *
+// Function: map_uint_insert_node
+// Purpose: Performs map uint insert node.
+// Description: Implementation of map_uint_insert_node; see body for parameter and behavior details.
 map_uint_insert_node(longlong param_1,longlong *param_2,longlong param_3,undefined8 param_4,uint *param_5)
 
 {
@@ -12163,6 +12599,9 @@ map_uint_insert_node(longlong param_1,longlong *param_2,longlong param_3,undefin
 
 /* insertion_sort_double_pairs @ 0x1800c4980 */
 
+// Function: insertion_sort_double_pairs
+// Purpose: Performs insertion sort double pairs.
+// Description: Implementation of insertion_sort_double_pairs; see body for parameter and behavior details.
 void insertion_sort_double_pairs(undefined8 *param_1,undefined8 *param_2)
 
 {
@@ -12199,6 +12638,9 @@ void insertion_sort_double_pairs(undefined8 *param_1,undefined8 *param_2)
 
 /* insertion_sort_float_pairs @ 0x1800c49f0 */
 
+// Function: insertion_sort_float_pairs
+// Purpose: Performs insertion sort float pairs.
+// Description: Implementation of insertion_sort_float_pairs; see body for parameter and behavior details.
 void insertion_sort_float_pairs(undefined8 *param_1,undefined8 *param_2)
 
 {
@@ -12234,6 +12676,9 @@ void insertion_sort_float_pairs(undefined8 *param_1,undefined8 *param_2)
 
 /* meta_mesh_node_destructor @ 0x1800c4a70 */
 
+// Function: meta_mesh_node_destructor
+// Purpose: Performs meta mesh node destructor.
+// Description: Implementation of meta_mesh_node_destructor; see body for parameter and behavior details.
 longlong meta_mesh_node_destructor(longlong param_1)
 
 {
@@ -12255,6 +12700,9 @@ longlong meta_mesh_node_destructor(longlong param_1)
 
 /* vector_release_pointers_thunk @ 0x1800c4af0 */
 
+// Function: vector_release_pointers_thunk
+// Purpose: Performs vector release pointers thunk.
+// Description: Implementation of vector_release_pointers_thunk; see body for parameter and behavior details.
 void vector_release_pointers_thunk(void)
 
 {
@@ -12267,6 +12715,9 @@ void vector_release_pointers_thunk(void)
 
 /* ref_pointer_destructor @ 0x1800c4b20 */
 
+// Function: ref_pointer_destructor
+// Purpose: Performs ref pointer destructor.
+// Description: Implementation of ref_pointer_destructor; see body for parameter and behavior details.
 void ref_pointer_destructor(longlong param_1)
 
 {
@@ -12281,6 +12732,9 @@ void ref_pointer_destructor(longlong param_1)
 
 /* sort_double_pairs_introsort @ 0x1800c4b50 */
 
+// Function: sort_double_pairs_introsort
+// Purpose: Performs sort double pairs introsort.
+// Description: Implementation of sort_double_pairs_introsort; see body for parameter and behavior details.
 void sort_double_pairs_introsort(undefined4 *param_1,undefined4 *param_2,longlong param_3,undefined1 param_4)
 
 {
@@ -12373,6 +12827,9 @@ void sort_double_pairs_introsort(undefined4 *param_1,undefined4 *param_2,longlon
 
 /* sort_float_pairs_introsort @ 0x1800c4ca0 */
 
+// Function: sort_float_pairs_introsort
+// Purpose: Performs sort float pairs introsort.
+// Description: Implementation of sort_float_pairs_introsort; see body for parameter and behavior details.
 void sort_float_pairs_introsort(undefined8 *param_1,undefined8 *param_2,longlong param_3,undefined1 param_4)
 
 {
@@ -12454,6 +12911,9 @@ void sort_float_pairs_introsort(undefined8 *param_1,undefined8 *param_2,longlong
 
 /* heapsort_double_pairs @ 0x1800c4df0 */
 
+// Function: heapsort_double_pairs
+// Purpose: Performs heapsort double pairs.
+// Description: Implementation of heapsort_double_pairs; see body for parameter and behavior details.
 void heapsort_double_pairs(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3)
 
 {
@@ -12609,6 +13069,9 @@ void heapsort_double_pairs(undefined8 *param_1,undefined8 *param_2,undefined8 *p
 
 /* heapsort_float_pairs @ 0x1800c5100 */
 
+// Function: heapsort_float_pairs
+// Purpose: Performs heapsort float pairs.
+// Description: Implementation of heapsort_float_pairs; see body for parameter and behavior details.
 void heapsort_float_pairs(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3,undefined1 param_4)
 
 {
@@ -12728,6 +13191,9 @@ void heapsort_float_pairs(undefined8 *param_1,undefined8 *param_2,undefined8 *pa
 
 /* heap_adjust_float_pair @ 0x1800c53e0 */
 
+// Function: heap_adjust_float_pair
+// Purpose: Performs heap adjust float pair.
+// Description: Implementation of heap_adjust_float_pair; see body for parameter and behavior details.
 void heap_adjust_float_pair(longlong param_1,longlong param_2,longlong param_3,longlong param_4,
                   undefined8 *param_5)
 
@@ -12773,6 +13239,9 @@ void heap_adjust_float_pair(longlong param_1,longlong param_2,longlong param_3,l
 
 /* aabb_compute_bounding_sphere @ 0x1800c54e0 */
 
+// Function: aabb_compute_bounding_sphere
+// Purpose: Performs aabb compute bounding sphere.
+// Description: Implementation of aabb_compute_bounding_sphere; see body for parameter and behavior details.
 void aabb_compute_bounding_sphere(float *param_1)
 
 {
@@ -12818,6 +13287,9 @@ void aabb_compute_bounding_sphere(float *param_1)
 
 /* xorshift_advance @ 0x1800c55b0 */
 
+// Function: xorshift_advance
+// Purpose: Performs xorshift advance.
+// Description: Implementation of xorshift_advance; see body for parameter and behavior details.
 int xorshift_advance(uint *param_1)
 
 {
@@ -12835,6 +13307,9 @@ int xorshift_advance(uint *param_1)
 
 /* xorshift_random_range @ 0x1800c55d0 */
 
+// Function: xorshift_random_range
+// Purpose: Performs xorshift random range.
+// Description: Implementation of xorshift_random_range; see body for parameter and behavior details.
 ulonglong xorshift_random_range(uint param_1)
 
 {
@@ -12851,6 +13326,9 @@ ulonglong xorshift_random_range(uint param_1)
 
 /* vector_erase_pointer_at @ 0x1800c5610 */
 
+// Function: vector_erase_pointer_at
+// Purpose: Performs vector erase pointer at.
+// Description: Implementation of vector_erase_pointer_at; see body for parameter and behavior details.
 longlong * vector_erase_pointer_at(longlong param_1,longlong *param_2)
 
 {
@@ -12890,6 +13368,9 @@ longlong * vector_erase_pointer_at(longlong param_1,longlong *param_2)
 
 /* construct_default_state @ 0x1800c56c0 */
 
+// Function: construct_default_state
+// Purpose: Performs construct default state.
+// Description: Implementation of construct_default_state; see body for parameter and behavior details.
 longlong construct_default_state(longlong param_1)
 
 {
@@ -12909,6 +13390,9 @@ longlong construct_default_state(longlong param_1)
 
 /* concurrent_pointer_vector_clear @ 0x1800c5720 */
 
+// Function: concurrent_pointer_vector_clear
+// Purpose: Performs concurrent pointer vector clear.
+// Description: Implementation of concurrent_pointer_vector_clear; see body for parameter and behavior details.
 void concurrent_pointer_vector_clear(longlong *param_1)
 
 {
@@ -12946,6 +13430,9 @@ void concurrent_pointer_vector_clear(longlong *param_1)
 
 /* concurrent_task_destructor @ 0x1800c57d0 */
 
+// Function: concurrent_task_destructor
+// Purpose: Performs concurrent task destructor.
+// Description: Implementation of concurrent_task_destructor; see body for parameter and behavior details.
 void * concurrent_task_destructor(void *param_1,ulonglong param_2)
 
 {
@@ -12964,6 +13451,9 @@ void * concurrent_task_destructor(void *param_1,ulonglong param_2)
 
 /* render_state_key_equal @ 0x1800c5840 */
 
+// Function: render_state_key_equal
+// Purpose: Performs render state key equal.
+// Description: Implementation of render_state_key_equal; see body for parameter and behavior details.
 ulonglong render_state_key_equal(uint *param_1,uint *param_2)
 
 {
@@ -13005,6 +13495,9 @@ ulonglong render_state_key_equal(uint *param_1,uint *param_2)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: get_product_name
+// Purpose: Performs get product name.
+// Description: Implementation of get_product_name; see body for parameter and behavior details.
 undefined8 * get_product_name(undefined8 *param_1,longlong param_2)
 
 {
@@ -13097,6 +13590,9 @@ undefined8 * get_product_name(undefined8 *param_1,longlong param_2)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: get_current_module_path
+// Purpose: Performs get current module path.
+// Description: Implementation of get_current_module_path; see body for parameter and behavior details.
 undefined8 * get_current_module_path(undefined8 *param_1)
 
 {
@@ -13189,6 +13685,9 @@ undefined8 * get_current_module_path(undefined8 *param_1)
 /* get_configs_path @ 0x1800c5e00 */
 
 undefined8
+// Function: get_configs_path
+// Purpose: Performs get configs path.
+// Description: Implementation of get_configs_path; see body for parameter and behavior details.
 get_configs_path(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -13202,6 +13701,9 @@ get_configs_path(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefi
 /* get_game_saves_path @ 0x1800c5e40 */
 
 undefined8
+// Function: get_game_saves_path
+// Purpose: Performs get game saves path.
+// Description: Implementation of get_game_saves_path; see body for parameter and behavior details.
 get_game_saves_path(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -13215,6 +13717,9 @@ get_game_saves_path(undefined8 param_1,undefined8 param_2,undefined8 param_3,und
 /* get_editor_files_path @ 0x1800c5e80 */
 
 undefined8
+// Function: get_editor_files_path
+// Purpose: Performs get editor files path.
+// Description: Implementation of get_editor_files_path; see body for parameter and behavior details.
 get_editor_files_path(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -13228,6 +13733,9 @@ get_editor_files_path(undefined8 param_1,undefined8 param_2,undefined8 param_3,u
 /* get_screenshots_path @ 0x1800c5ec0 */
 
 undefined8
+// Function: get_screenshots_path
+// Purpose: Performs get screenshots path.
+// Description: Implementation of get_screenshots_path; see body for parameter and behavior details.
 get_screenshots_path(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -13241,6 +13749,9 @@ get_screenshots_path(undefined8 param_1,undefined8 param_2,undefined8 param_3,un
 /* get_recordings_path @ 0x1800c5f00 */
 
 undefined8
+// Function: get_recordings_path
+// Purpose: Performs get recordings path.
+// Description: Implementation of get_recordings_path; see body for parameter and behavior details.
 get_recordings_path(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -13255,6 +13766,9 @@ get_recordings_path(undefined8 param_1,undefined8 param_2,undefined8 param_3,und
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: get_shaders_path
+// Purpose: Performs get shaders path.
+// Description: Implementation of get_shaders_path; see body for parameter and behavior details.
 undefined8 * get_shaders_path(undefined8 *param_1)
 
 {
@@ -13322,6 +13836,9 @@ undefined8 * get_shaders_path(undefined8 *param_1)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: get_modules_path
+// Purpose: Performs get modules path.
+// Description: Implementation of get_modules_path; see body for parameter and behavior details.
 undefined8 get_modules_path(undefined8 param_1)
 
 {
@@ -13779,6 +14296,9 @@ LAB_1800c6a47:
 
 /* resolve_modules_path @ 0x1800c6af0 */
 
+// Function: resolve_modules_path
+// Purpose: Performs resolve modules path.
+// Description: Implementation of resolve_modules_path; see body for parameter and behavior details.
 longlong resolve_modules_path(longlong param_1,undefined8 param_2)
 
 {
@@ -14031,6 +14551,9 @@ LAB_1800c6f89:
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: get_base_path_by_mode
+// Purpose: Performs get base path by mode.
+// Description: Implementation of get_base_path_by_mode; see body for parameter and behavior details.
 undefined8 * get_base_path_by_mode(undefined8 *param_1,int *param_2)
 
 {
@@ -14186,6 +14709,9 @@ LAB_1800c7438:
 
 /* var_string_build_from_field @ 0x1800c74f0 */
 
+// Function: var_string_build_from_field
+// Purpose: Performs var string build from field.
+// Description: Implementation of var_string_build_from_field; see body for parameter and behavior details.
 undefined8 * var_string_build_from_field(undefined8 *param_1,longlong param_2)
 
 {
@@ -14226,6 +14752,9 @@ undefined8 * var_string_build_from_field(undefined8 *param_1,longlong param_2)
 
 /* smart_ptr_release @ 0x1800c7600 */
 
+// Function: smart_ptr_release
+// Purpose: Performs smart ptr release.
+// Description: Implementation of smart_ptr_release; see body for parameter and behavior details.
 void smart_ptr_release(undefined8 *param_1)
 
 {
@@ -14252,6 +14781,9 @@ void smart_ptr_release(undefined8 *param_1)
 
 /* resource_manager_ctor @ 0x1800c7670 */
 
+// Function: resource_manager_ctor
+// Purpose: Performs resource manager ctor.
+// Description: Implementation of resource_manager_ctor; see body for parameter and behavior details.
 longlong resource_manager_ctor(longlong param_1)
 
 {
@@ -14351,10 +14883,13 @@ longlong resource_manager_ctor(longlong param_1)
 
 /* resource_hashtable_clear @ 0x1800c7950 */
 
+// Function: resource_hashtable_clear
+// Purpose: Performs resource hashtable clear.
+// Description: Implementation of resource_hashtable_clear; see body for parameter and behavior details.
 void resource_hashtable_clear(void)
 
 {
-  FUN_1800cbbf0();
+  resource_hashtable_release_entries();
   return;
 }
 
@@ -14363,10 +14898,13 @@ void resource_hashtable_clear(void)
 
 /* resource_hashtable_clear_2 @ 0x1800c7970 */
 
+// Function: resource_hashtable_clear_2
+// Purpose: Performs resource hashtable clear 2.
+// Description: Implementation of resource_hashtable_clear_2; see body for parameter and behavior details.
 void resource_hashtable_clear_2(void)
 
 {
-  FUN_1800cbbf0();
+  resource_hashtable_release_entries();
   return;
 }
 
@@ -14375,6 +14913,9 @@ void resource_hashtable_clear_2(void)
 
 /* resource_manager_dtor @ 0x1800c7990 */
 
+// Function: resource_manager_dtor
+// Purpose: Performs resource manager dtor.
+// Description: Implementation of resource_manager_dtor; see body for parameter and behavior details.
 void resource_manager_dtor(longlong param_1)
 
 {
@@ -14500,7 +15041,7 @@ void resource_manager_dtor(longlong param_1)
   if (*(longlong **)(param_1 + 0x2d8) != (longlong *)0x0) {
     (**(code **)(**(longlong **)(param_1 + 0x2d8) + 0x38))();
   }
-  FUN_1800cbbf0();
+  resource_hashtable_release_entries();
   if (*(longlong **)(param_1 + 0x2a0) != (longlong *)0x0) {
     (**(code **)(**(longlong **)(param_1 + 0x2a0) + 0x38))();
   }
@@ -14620,6 +15161,9 @@ void resource_manager_dtor(longlong param_1)
 
 /* resource_manager_release_cached @ 0x1800c7fb0 */
 
+// Function: resource_manager_release_cached
+// Purpose: Performs resource manager release cached.
+// Description: Implementation of resource_manager_release_cached; see body for parameter and behavior details.
 void resource_manager_release_cached(undefined8 *param_1)
 
 {
@@ -15014,6 +15558,9 @@ void resource_manager_release_cached(undefined8 *param_1)
 
 /* resource_get_material_error_texture @ 0x1800c8930 */
 
+// Function: resource_get_material_error_texture
+// Purpose: Performs resource get material error texture.
+// Description: Implementation of resource_get_material_error_texture; see body for parameter and behavior details.
 longlong resource_get_material_error_texture(longlong param_1)
 
 {
@@ -15097,6 +15644,9 @@ longlong resource_get_material_error_texture(longlong param_1)
 
 /* resource_get_plain_alpha_texture @ 0x1800c8ae0 */
 
+// Function: resource_get_plain_alpha_texture
+// Purpose: Performs resource get plain alpha texture.
+// Description: Implementation of resource_get_plain_alpha_texture; see body for parameter and behavior details.
 undefined8 resource_get_plain_alpha_texture(undefined8 param_1)
 
 {
@@ -15178,6 +15728,9 @@ undefined8 resource_get_plain_alpha_texture(undefined8 param_1)
 
 /* resource_get_flora_wind_texture @ 0x1800c8cb0 */
 
+// Function: resource_get_flora_wind_texture
+// Purpose: Performs resource get flora wind texture.
+// Description: Implementation of resource_get_flora_wind_texture; see body for parameter and behavior details.
 undefined8 resource_get_flora_wind_texture(longlong param_1)
 
 {
@@ -15225,6 +15778,9 @@ undefined8 resource_get_flora_wind_texture(longlong param_1)
 
 /* resource_get_color_grade_texture @ 0x1800c8db0 */
 
+// Function: resource_get_color_grade_texture
+// Purpose: Performs resource get color grade texture.
+// Description: Implementation of resource_get_color_grade_texture; see body for parameter and behavior details.
 longlong resource_get_color_grade_texture(undefined8 param_1)
 
 {
@@ -15309,6 +15865,9 @@ longlong resource_get_color_grade_texture(undefined8 param_1)
 
 /* resource_get_ui_font @ 0x1800c8f60 */
 
+// Function: resource_get_ui_font
+// Purpose: Performs resource get ui font.
+// Description: Implementation of resource_get_ui_font; see body for parameter and behavior details.
 longlong * resource_get_ui_font(longlong param_1,longlong *param_2)
 
 {
@@ -15343,6 +15902,9 @@ longlong * resource_get_ui_font(longlong param_1,longlong *param_2)
 
 /* resource_get_particle_default_texture @ 0x1800c9010 */
 
+// Function: resource_get_particle_default_texture
+// Purpose: Performs resource get particle default texture.
+// Description: Implementation of resource_get_particle_default_texture; see body for parameter and behavior details.
 longlong * resource_get_particle_default_texture(undefined8 param_1,longlong *param_2)
 
 {
@@ -15380,6 +15942,9 @@ longlong * resource_get_particle_default_texture(undefined8 param_1,longlong *pa
 
 /* resource_get_debug_font @ 0x1800c90d0 */
 
+// Function: resource_get_debug_font
+// Purpose: Performs resource get debug font.
+// Description: Implementation of resource_get_debug_font; see body for parameter and behavior details.
 undefined8 resource_get_debug_font(undefined8 param_1)
 
 {
@@ -15423,6 +15988,9 @@ undefined8 resource_get_debug_font(undefined8 param_1)
 
 /* resource_get_default_albedo_texture @ 0x1800c91a0 */
 
+// Function: resource_get_default_albedo_texture
+// Purpose: Performs resource get default albedo texture.
+// Description: Implementation of resource_get_default_albedo_texture; see body for parameter and behavior details.
 longlong resource_get_default_albedo_texture(undefined8 param_1)
 
 {
@@ -15508,6 +16076,9 @@ longlong resource_get_default_albedo_texture(undefined8 param_1)
 
 /* resource_get_default_normal_texture @ 0x1800c9350 */
 
+// Function: resource_get_default_normal_texture
+// Purpose: Performs resource get default normal texture.
+// Description: Implementation of resource_get_default_normal_texture; see body for parameter and behavior details.
 undefined8 resource_get_default_normal_texture(undefined8 param_1)
 
 {
@@ -15551,6 +16122,9 @@ undefined8 resource_get_default_normal_texture(undefined8 param_1)
 
 /* resource_get_default_cubemap_texture @ 0x1800c9430 */
 
+// Function: resource_get_default_cubemap_texture
+// Purpose: Performs resource get default cubemap texture.
+// Description: Implementation of resource_get_default_cubemap_texture; see body for parameter and behavior details.
 longlong resource_get_default_cubemap_texture(undefined8 param_1)
 
 {
@@ -15639,6 +16213,9 @@ longlong resource_get_default_cubemap_texture(undefined8 param_1)
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
+// Function: resource_get_no_static_shadow_texture
+// Purpose: Performs resource get no static shadow texture.
+// Description: Implementation of resource_get_no_static_shadow_texture; see body for parameter and behavior details.
 longlong resource_get_no_static_shadow_texture(void)
 
 {
@@ -15824,6 +16401,9 @@ longlong resource_get_no_static_shadow_texture(void)
 
 /* resource_get_ggx_brdf_texture @ 0x1800c9a40 */
 
+// Function: resource_get_ggx_brdf_texture
+// Purpose: Performs resource get ggx brdf texture.
+// Description: Implementation of resource_get_ggx_brdf_texture; see body for parameter and behavior details.
 longlong resource_get_ggx_brdf_texture(undefined8 param_1)
 
 {
@@ -15908,6 +16488,9 @@ longlong resource_get_ggx_brdf_texture(undefined8 param_1)
 
 /* resource_get_plain_white_texture @ 0x1800c9c10 */
 
+// Function: resource_get_plain_white_texture
+// Purpose: Performs resource get plain white texture.
+// Description: Implementation of resource_get_plain_white_texture; see body for parameter and behavior details.
 longlong resource_get_plain_white_texture(undefined8 param_1)
 
 {
@@ -15995,6 +16578,9 @@ longlong resource_get_plain_white_texture(undefined8 param_1)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: resource_get_default_terrain_blend_indices
+// Purpose: Performs resource get default terrain blend indices.
+// Description: Implementation of resource_get_default_terrain_blend_indices; see body for parameter and behavior details.
 undefined8 resource_get_default_terrain_blend_indices(void)
 
 {
@@ -16080,6 +16666,9 @@ undefined8 resource_get_default_terrain_blend_indices(void)
 
 /* resource_get_default_material @ 0x1800c9fa0 */
 
+// Function: resource_get_default_material
+// Purpose: Performs resource get default material.
+// Description: Implementation of resource_get_default_material; see body for parameter and behavior details.
 longlong * resource_get_default_material(longlong param_1,longlong *param_2,byte param_3)
 
 {
@@ -16207,6 +16796,9 @@ LAB_1800ca1dc:
 
 /* resource_get_default_outline_material @ 0x1800ca300 */
 
+// Function: resource_get_default_outline_material
+// Purpose: Performs resource get default outline material.
+// Description: Implementation of resource_get_default_outline_material; see body for parameter and behavior details.
 undefined8 * resource_get_default_outline_material(longlong *param_1,undefined8 *param_2,byte param_3)
 
 {
@@ -16305,6 +16897,9 @@ undefined8 * resource_get_default_outline_material(longlong *param_1,undefined8 
 
 /* resource_get_entry_arrow_mesh @ 0x1800ca5a0 */
 
+// Function: resource_get_entry_arrow_mesh
+// Purpose: Performs resource get entry arrow mesh.
+// Description: Implementation of resource_get_entry_arrow_mesh; see body for parameter and behavior details.
 longlong * resource_get_entry_arrow_mesh(longlong param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -16342,6 +16937,9 @@ longlong * resource_get_entry_arrow_mesh(longlong param_1,longlong *param_2,unde
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
+// Function: resource_get_default_ui_mesh
+// Purpose: Performs resource get default ui mesh.
+// Description: Implementation of resource_get_default_ui_mesh; see body for parameter and behavior details.
 longlong * resource_get_default_ui_mesh(longlong *param_1,longlong *param_2)
 
 {
@@ -16456,6 +17054,9 @@ longlong * resource_get_default_ui_mesh(longlong *param_1,longlong *param_2)
 /* resource_get_physics_sphere_detailed @ 0x1800ca8a0 */
 
 undefined8 *
+// Function: resource_get_physics_sphere_detailed
+// Purpose: Performs resource get physics sphere detailed.
+// Description: Implementation of resource_get_physics_sphere_detailed; see body for parameter and behavior details.
 resource_get_physics_sphere_detailed(longlong param_1,undefined8 *param_2,undefined8 param_3,undefined4 param_4)
 
 {
@@ -16516,6 +17117,9 @@ resource_get_physics_sphere_detailed(longlong param_1,undefined8 *param_2,undefi
 
 /* resource_get_decal_mesh @ 0x1800caa70 */
 
+// Function: resource_get_decal_mesh
+// Purpose: Performs resource get decal mesh.
+// Description: Implementation of resource_get_decal_mesh; see body for parameter and behavior details.
 longlong * resource_get_decal_mesh(undefined8 param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -16553,6 +17157,9 @@ longlong * resource_get_decal_mesh(undefined8 param_1,longlong *param_2,undefine
 
 /* resource_get_blob_shadow_mesh @ 0x1800cab30 */
 
+// Function: resource_get_blob_shadow_mesh
+// Purpose: Performs resource get blob shadow mesh.
+// Description: Implementation of resource_get_blob_shadow_mesh; see body for parameter and behavior details.
 longlong resource_get_blob_shadow_mesh(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined1 param_4)
 
 {
@@ -16646,6 +17253,9 @@ longlong resource_get_blob_shadow_mesh(longlong *param_1,undefined8 param_2,unde
 /* WARNING: Type propagation algorithm not settling */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
+// Function: resource_get_unit_xz_mesh
+// Purpose: Performs resource get unit xz mesh.
+// Description: Implementation of resource_get_unit_xz_mesh; see body for parameter and behavior details.
 undefined8 * resource_get_unit_xz_mesh(undefined8 param_1,undefined8 *param_2)
 
 {
@@ -16817,6 +17427,9 @@ undefined8 * resource_get_unit_xz_mesh(undefined8 param_1,undefined8 *param_2)
 /* render_set_pbr_terrain_flag @ 0x1800cb270 */
 
 undefined8
+// Function: render_set_pbr_terrain_flag
+// Purpose: Performs render set pbr terrain flag.
+// Description: Implementation of render_set_pbr_terrain_flag; see body for parameter and behavior details.
 render_set_pbr_terrain_flag(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -16850,6 +17463,9 @@ render_set_pbr_terrain_flag(undefined8 param_1,undefined8 param_2,undefined8 par
 /* render_set_pbr_deferred_flag @ 0x1800cb300 */
 
 undefined8
+// Function: render_set_pbr_deferred_flag
+// Purpose: Performs render set pbr deferred flag.
+// Description: Implementation of render_set_pbr_deferred_flag; see body for parameter and behavior details.
 render_set_pbr_deferred_flag(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -16883,6 +17499,9 @@ render_set_pbr_deferred_flag(undefined8 param_1,undefined8 param_2,undefined8 pa
 /* render_set_gpuskinning_flag @ 0x1800cb390 */
 
 undefined8
+// Function: render_set_gpuskinning_flag
+// Purpose: Performs render set gpuskinning flag.
+// Description: Implementation of render_set_gpuskinning_flag; see body for parameter and behavior details.
 render_set_gpuskinning_flag(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -16916,6 +17535,9 @@ render_set_gpuskinning_flag(undefined8 param_1,undefined8 param_2,undefined8 par
 /* render_set_generate_mipmaps_flag @ 0x1800cb420 */
 
 undefined8
+// Function: render_set_generate_mipmaps_flag
+// Purpose: Performs render set generate mipmaps flag.
+// Description: Implementation of render_set_generate_mipmaps_flag; see body for parameter and behavior details.
 render_set_generate_mipmaps_flag(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -16948,6 +17570,9 @@ render_set_generate_mipmaps_flag(undefined8 param_1,undefined8 param_2,undefined
 
 /* resource_register_error_texture_property @ 0x1800cb4b0 */
 
+// Function: resource_register_error_texture_property
+// Purpose: Performs resource register error texture property.
+// Description: Implementation of resource_register_error_texture_property; see body for parameter and behavior details.
 longlong resource_register_error_texture_property(longlong param_1)
 
 {
@@ -17010,6 +17635,9 @@ longlong resource_register_error_texture_property(longlong param_1)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: resource_get_multi_mat_snow
+// Purpose: Performs resource get multi mat snow.
+// Description: Implementation of resource_get_multi_mat_snow; see body for parameter and behavior details.
 longlong * resource_get_multi_mat_snow(undefined8 param_1,longlong *param_2)
 
 {
@@ -17092,6 +17720,9 @@ longlong * resource_get_multi_mat_snow(undefined8 param_1,longlong *param_2)
 
 /* WARNING: Removing unreachable block (ram,0x0001800cb8e4) */
 
+// Function: resource_cache_find_or_insert
+// Purpose: Performs resource cache find or insert.
+// Description: Implementation of resource_cache_find_or_insert; see body for parameter and behavior details.
 longlong * resource_cache_find_or_insert(longlong *param_1,longlong *param_2,ulonglong param_3,undefined8 param_4)
 
 {
@@ -17163,6 +17794,9 @@ LAB_1800cb7fd:
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: resource_get_terrain_node_material
+// Purpose: Performs resource get terrain node material.
+// Description: Implementation of resource_get_terrain_node_material; see body for parameter and behavior details.
 undefined8 * resource_get_terrain_node_material(longlong param_1,undefined8 *param_2)
 
 {
@@ -17229,6 +17863,9 @@ undefined8 * resource_get_terrain_node_material(longlong param_1,undefined8 *par
 /* render_set_particle_shading_atlas_flag @ 0x1800cbb10 */
 
 undefined8
+// Function: render_set_particle_shading_atlas_flag
+// Purpose: Performs render set particle shading atlas flag.
+// Description: Implementation of render_set_particle_shading_atlas_flag; see body for parameter and behavior details.
 render_set_particle_shading_atlas_flag(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -17262,6 +17899,9 @@ render_set_particle_shading_atlas_flag(undefined8 param_1,undefined8 param_2,und
 
 /* memory_block_dtor @ 0x1800cbba0 */
 
+// Function: memory_block_dtor
+// Purpose: Performs memory block dtor.
+// Description: Implementation of memory_block_dtor; see body for parameter and behavior details.
 undefined8 * memory_block_dtor(undefined8 *param_1,ulonglong param_2)
 
 {
@@ -17277,9 +17917,16 @@ undefined8 * memory_block_dtor(undefined8 *param_1,ulonglong param_2)
 
 
 
-/* FUN_1800cbbf0 @ 0x1800cbbf0 */
+// Function: resource_hashtable_release_entries
+// Purpose: Releases every entry in a resource hashtable and frees bucket storage.
+// Description: Walks the bucket array of the hashtable at param_1. For each
+//              entry it invokes the virtual destructor at vftable offset 0x38
+//              on the stored object pointer (offset 8) and frees the entry
+//              node. Buckets are zeroed and, if there was more than one bucket,
+//              the bucket array itself is freed.
+/* resource_hashtable_release_entries @ 0x1800cbbf0 */
 
-void FUN_1800cbbf0(longlong param_1)
+void resource_hashtable_release_entries(longlong param_1)
 
 {
   ulonglong uVar1;
@@ -17322,6 +17969,9 @@ void FUN_1800cbbf0(longlong param_1)
 /* hashtable_insert @ 0x1800cbca0 */
 
 undefined8 *
+// Function: hashtable_insert
+// Purpose: Performs hashtable insert.
+// Description: Implementation of hashtable_insert; see body for parameter and behavior details.
 hashtable_insert(longlong param_1,undefined8 *param_2,undefined8 param_3,longlong *param_4,
              ulonglong param_5)
 
@@ -17410,6 +18060,9 @@ hashtable_insert(longlong param_1,undefined8 *param_2,undefined8 param_3,longlon
 
 /* render_buffer_create_non_pooled @ 0x1800cbe90 */
 
+// Function: render_buffer_create_non_pooled
+// Purpose: Performs render buffer create non pooled.
+// Description: Implementation of render_buffer_create_non_pooled; see body for parameter and behavior details.
 longlong * render_buffer_create_non_pooled(undefined8 param_1,longlong *param_2,undefined8 param_3,undefined4 param_4)
 
 {
@@ -17447,7 +18100,7 @@ longlong * render_buffer_create_non_pooled(undefined8 param_1,longlong *param_2,
   cVar4 = s_Resource_Buffers_non_pooled__180adfd38[0x1c];
   pcVar7[0x1c] = s_Resource_Buffers_non_pooled__180adfd38[0x1c];
   local_38 = 0x1c;
-  FUN_1802378d0(cVar4,param_4,&local_48);
+  unclassified_proc_1802378d0(cVar4,param_4,&local_48);
   local_48 = rglVarString::vftable;
   if (local_40 != (char *)0x0) {
     FUN_18074b280();
@@ -17468,6 +18121,9 @@ longlong * render_buffer_create_non_pooled(undefined8 param_1,longlong *param_2,
 
 /* memory_block_pool_acquire @ 0x1800cbfe0 */
 
+// Function: memory_block_pool_acquire
+// Purpose: Performs memory block pool acquire.
+// Description: Implementation of memory_block_pool_acquire; see body for parameter and behavior details.
 longlong * memory_block_pool_acquire(longlong param_1,longlong *param_2)
 
 {
@@ -17527,6 +18183,9 @@ longlong * memory_block_pool_acquire(longlong param_1,longlong *param_2)
 
 /* lambda_target_copy @ 0x1800cc160 */
 
+// Function: lambda_target_copy
+// Purpose: Performs lambda target copy.
+// Description: Implementation of lambda_target_copy; see body for parameter and behavior details.
 void lambda_target_copy(longlong param_1,longlong param_2,undefined8 param_3,undefined8 *param_4)
 
 {
@@ -17587,6 +18246,9 @@ void lambda_target_copy(longlong param_1,longlong param_2,undefined8 param_3,und
 
 /* std_function_vtable_query @ 0x1800cc260 */
 
+// Function: std_function_vtable_query
+// Purpose: Performs std function vtable query.
+// Description: Implementation of std_function_vtable_query; see body for parameter and behavior details.
 TypeDescriptor * std_function_vtable_query(TypeDescriptor *param_1,undefined8 *param_2,int param_3)
 
 {
@@ -17611,6 +18273,9 @@ TypeDescriptor * std_function_vtable_query(TypeDescriptor *param_1,undefined8 *p
 
 /* mesh_add_triangle @ 0x1800cc2a0 */
 
+// Function: mesh_add_triangle
+// Purpose: Performs mesh add triangle.
+// Description: Implementation of mesh_add_triangle; see body for parameter and behavior details.
 undefined4 mesh_add_triangle(longlong *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
@@ -17676,6 +18341,9 @@ undefined4 mesh_add_triangle(longlong *param_1,undefined4 param_2,undefined4 par
 /* mesh_add_texcoord @ 0x1800cc3f0 */
 
 undefined4
+// Function: mesh_add_texcoord
+// Purpose: Performs mesh add texcoord.
+// Description: Implementation of mesh_add_texcoord; see body for parameter and behavior details.
 mesh_add_texcoord(longlong *param_1,undefined4 param_2,undefined8 param_3,undefined8 param_4,
              undefined8 param_5)
 
@@ -17739,6 +18407,9 @@ mesh_add_texcoord(longlong *param_1,undefined4 param_2,undefined8 param_3,undefi
 
 /* mesh_add_vertex @ 0x1800cc550 */
 
+// Function: mesh_add_vertex
+// Purpose: Performs mesh add vertex.
+// Description: Implementation of mesh_add_vertex; see body for parameter and behavior details.
 undefined4 mesh_add_vertex(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -17803,6 +18474,9 @@ undefined4 mesh_add_vertex(longlong *param_1,undefined8 param_2,undefined8 param
 
 /* mesh_apply_transform @ 0x1800cc690 */
 
+// Function: mesh_apply_transform
+// Purpose: Performs mesh apply transform.
+// Description: Implementation of mesh_apply_transform; see body for parameter and behavior details.
 void mesh_apply_transform(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -17868,6 +18542,9 @@ void mesh_apply_transform(longlong *param_1,undefined8 param_2,undefined8 param_
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: resource_find_texture
+// Purpose: Performs resource find texture.
+// Description: Implementation of resource_find_texture; see body for parameter and behavior details.
 undefined8 resource_find_texture(undefined8 param_1,undefined8 param_2,char *param_3,undefined1 param_4)
 
 {
@@ -17909,6 +18586,9 @@ undefined8 resource_find_texture(undefined8 param_1,undefined8 param_2,char *par
 
 /* particle_effect_find_by_name @ 0x1800cc8d0 */
 
+// Function: particle_effect_find_by_name
+// Purpose: Performs particle effect find by name.
+// Description: Implementation of particle_effect_find_by_name; see body for parameter and behavior details.
 longlong * particle_effect_find_by_name(longlong param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -18009,6 +18689,9 @@ LAB_1800cc9aa:
 
 /* particle_effect_find_by_guid @ 0x1800cca20 */
 
+// Function: particle_effect_find_by_guid
+// Purpose: Performs particle effect find by guid.
+// Description: Implementation of particle_effect_find_by_guid; see body for parameter and behavior details.
 longlong * particle_effect_find_by_guid(undefined8 param_1,longlong *param_2,void *param_3)
 
 {
@@ -18057,6 +18740,9 @@ LAB_1800ccab3:
 
 /* particle_effect_get_by_index @ 0x1800ccb00 */
 
+// Function: particle_effect_get_by_index
+// Purpose: Performs particle effect get by index.
+// Description: Implementation of particle_effect_get_by_index; see body for parameter and behavior details.
 longlong * particle_effect_get_by_index(undefined8 param_1,longlong *param_2,int param_3)
 
 {
@@ -18084,6 +18770,9 @@ longlong * particle_effect_get_by_index(undefined8 param_1,longlong *param_2,int
 
 /* particle_effect_find_id_by_name @ 0x1800ccb70 */
 
+// Function: particle_effect_find_id_by_name
+// Purpose: Performs particle effect find id by name.
+// Description: Implementation of particle_effect_find_id_by_name; see body for parameter and behavior details.
 undefined4 particle_effect_find_id_by_name(void)
 
 {
@@ -18175,6 +18864,9 @@ LAB_1800ccc4a:
 
 /* tree_map_set_init @ 0x1800ccca0 */
 
+// Function: tree_map_set_init
+// Purpose: Performs tree map set init.
+// Description: Implementation of tree_map_set_init; see body for parameter and behavior details.
 undefined8 * tree_map_set_init(undefined8 *param_1)
 
 {
@@ -18220,6 +18912,9 @@ undefined8 * tree_map_set_init(undefined8 *param_1)
 
 /* tree_map_destroy @ 0x1800ccd70 */
 
+// Function: tree_map_destroy
+// Purpose: Performs tree map destroy.
+// Description: Implementation of tree_map_destroy; see body for parameter and behavior details.
 void tree_map_destroy(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -18232,10 +18927,13 @@ void tree_map_destroy(longlong param_1,undefined8 param_2,undefined8 param_3,und
 
 /* tree_map_clear @ 0x1800ccda0 */
 
+// Function: tree_map_clear
+// Purpose: Performs tree map clear.
+// Description: Implementation of tree_map_clear; see body for parameter and behavior details.
 void tree_map_clear(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-  FUN_1800ce5c0(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
+  tree_map_node_destroy_recursive(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
   return;
 }
 
@@ -18244,6 +18942,9 @@ void tree_map_clear(longlong param_1,undefined8 param_2,undefined8 param_3,undef
 
 /* tree_map_destroy_2 @ 0x1800ccdd0 */
 
+// Function: tree_map_destroy_2
+// Purpose: Performs tree map destroy 2.
+// Description: Implementation of tree_map_destroy_2; see body for parameter and behavior details.
 void tree_map_destroy_2(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -18256,10 +18957,13 @@ void tree_map_destroy_2(longlong param_1,undefined8 param_2,undefined8 param_3,u
 
 /* tree_map_clear_2 @ 0x1800cce00 */
 
+// Function: tree_map_clear_2
+// Purpose: Performs tree map clear 2.
+// Description: Implementation of tree_map_clear_2; see body for parameter and behavior details.
 void tree_map_clear_2(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-  FUN_1800ce5c0(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
+  tree_map_node_destroy_recursive(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
   return;
 }
 
@@ -18270,6 +18974,9 @@ void tree_map_clear_2(longlong param_1,undefined8 param_2,undefined8 param_3,und
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: particle_effect_set_shading_flags
+// Purpose: Performs particle effect set shading flags.
+// Description: Implementation of particle_effect_set_shading_flags; see body for parameter and behavior details.
 void particle_effect_set_shading_flags(void)
 
 {
@@ -18602,6 +19309,9 @@ void particle_effect_set_shading_flags(void)
 
 /* particle_effect_build_name_index @ 0x1800cd7c0 */
 
+// Function: particle_effect_build_name_index
+// Purpose: Performs particle effect build name index.
+// Description: Implementation of particle_effect_build_name_index; see body for parameter and behavior details.
 void particle_effect_build_name_index(void)
 
 {
@@ -18759,6 +19469,9 @@ LAB_1800cda42:
 
 /* particle_effect_resolve_bindings @ 0x1800cda80 */
 
+// Function: particle_effect_resolve_bindings
+// Purpose: Performs particle effect resolve bindings.
+// Description: Implementation of particle_effect_resolve_bindings; see body for parameter and behavior details.
 void particle_effect_resolve_bindings(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -18846,6 +19559,9 @@ void particle_effect_resolve_bindings(undefined8 param_1,undefined8 param_2,unde
 
 /* particle_register_effect_warn @ 0x1800cdca0 */
 
+// Function: particle_register_effect_warn
+// Purpose: Performs particle register effect warn.
+// Description: Implementation of particle_register_effect_warn; see body for parameter and behavior details.
 undefined8 particle_register_effect_warn(longlong *param_1,longlong *param_2)
 
 {
@@ -18948,7 +19664,7 @@ LAB_1800cde05:
   refcounted_ptr_assign(puVar8 + 8,param_2);
   *(undefined4 *)(*param_2 + 0x70) = 1;
   puVar15 = (undefined8 *)(lVar4 + 0x50);
-  FUN_1800ce5c0(puVar15,*(undefined8 *)(lVar4 + 0x60));
+  tree_map_node_destroy_recursive(puVar15,*(undefined8 *)(lVar4 + 0x60));
   *puVar15 = puVar15;
   *(undefined8 **)(lVar4 + 0x58) = puVar15;
   *(undefined8 *)(lVar4 + 0x60) = 0;
@@ -18995,6 +19711,9 @@ LAB_1800cde05:
 
 /* tree_map_find_or_insert_by_name @ 0x1800cdf40 */
 
+// Function: tree_map_find_or_insert_by_name
+// Purpose: Performs tree map find or insert by name.
+// Description: Implementation of tree_map_find_or_insert_by_name; see body for parameter and behavior details.
 undefined8 * tree_map_find_or_insert_by_name(undefined8 *param_1,longlong param_2)
 
 {
@@ -19074,6 +19793,9 @@ LAB_1800ce007:
 
 /* tree_map_destroy_3 @ 0x1800ce040 */
 
+// Function: tree_map_destroy_3
+// Purpose: Performs tree map destroy 3.
+// Description: Implementation of tree_map_destroy_3; see body for parameter and behavior details.
 void tree_map_destroy_3(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -19086,10 +19808,13 @@ void tree_map_destroy_3(longlong param_1,undefined8 param_2,undefined8 param_3,u
 
 /* tree_map_clear_3 @ 0x1800ce060 */
 
+// Function: tree_map_clear_3
+// Purpose: Performs tree map clear 3.
+// Description: Implementation of tree_map_clear_3; see body for parameter and behavior details.
 void tree_map_clear_3(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-  FUN_1800ce5c0(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
+  tree_map_node_destroy_recursive(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
   return;
 }
 
@@ -19099,6 +19824,9 @@ void tree_map_clear_3(longlong param_1,undefined8 param_2,undefined8 param_3,und
 /* tree_map_insert_by_string @ 0x1800ce080 */
 
 undefined8 *
+// Function: tree_map_insert_by_string
+// Purpose: Performs tree map insert by string.
+// Description: Implementation of tree_map_insert_by_string; see body for parameter and behavior details.
 tree_map_insert_by_string(longlong *param_1,undefined8 *param_2,char param_3,longlong *param_4,longlong param_5)
 
 {
@@ -19177,6 +19905,9 @@ LAB_1800ce1a3:
 
 /* tree_map_node_release @ 0x1800ce1f0 */
 
+// Function: tree_map_node_release
+// Purpose: Performs tree map node release.
+// Description: Implementation of tree_map_node_release; see body for parameter and behavior details.
 void tree_map_node_release(undefined8 param_1,longlong param_2)
 
 {
@@ -19201,6 +19932,9 @@ void tree_map_node_release(undefined8 param_1,longlong param_2)
 
 /* tree_map_destroy_recursive @ 0x1800ce270 */
 
+// Function: tree_map_destroy_recursive
+// Purpose: Performs tree map destroy recursive.
+// Description: Implementation of tree_map_destroy_recursive; see body for parameter and behavior details.
 void tree_map_destroy_recursive(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -19235,6 +19969,9 @@ void tree_map_destroy_recursive(undefined8 param_1,undefined8 *param_2,undefined
 /* tree_map_emplace_node @ 0x1800ce330 */
 
 undefined8 *
+// Function: tree_map_emplace_node
+// Purpose: Performs tree map emplace node.
+// Description: Implementation of tree_map_emplace_node; see body for parameter and behavior details.
 tree_map_emplace_node(longlong *param_1,undefined8 *param_2,undefined8 param_3,longlong *param_4,
              longlong param_5)
 
@@ -19394,9 +20131,15 @@ LAB_1800ce59b:
 
 
 
-/* FUN_1800ce5c0 @ 0x1800ce5c0 */
+// Function: tree_map_node_destroy_recursive
+// Purpose: Recursively destroys a tree-map node and its child pointers.
+// Description: Walks the left (param_2[0]) and right (param_2[1]) child
+//              pointers of a tree-map node, recursing on the left child first.
+//              It invokes the virtual destructor at vftable offset 0x38 on the
+//              node's stored object (offset 6) and frees the node itself.
+/* tree_map_node_destroy_recursive @ 0x1800ce5c0 */
 
-void FUN_1800ce5c0(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
+void tree_map_node_destroy_recursive(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 *puVar1;
@@ -19405,7 +20148,7 @@ void FUN_1800ce5c0(undefined8 param_1,undefined8 *param_2,undefined8 param_3,und
   if (param_2 != (undefined8 *)0x0) {
     uVar2 = 0xfffffffffffffffe;
     do {
-      FUN_1800ce5c0(param_1,*param_2,param_3,param_4,uVar2);
+      tree_map_node_destroy_recursive(param_1,*param_2,param_3,param_4,uVar2);
       puVar1 = (undefined8 *)param_2[1];
       if ((longlong *)param_2[6] != (longlong *)0x0) {
         (**(code **)(*(longlong *)param_2[6] + 0x38))();
@@ -19423,6 +20166,9 @@ void FUN_1800ce5c0(undefined8 param_1,undefined8 *param_2,undefined8 param_3,und
 /* guid_map_emplace @ 0x1800ce640 */
 
 undefined8 *
+// Function: guid_map_emplace
+// Purpose: Performs guid map emplace.
+// Description: Implementation of guid_map_emplace; see body for parameter and behavior details.
 guid_map_emplace(longlong *param_1,undefined8 *param_2,undefined8 param_3,longlong *param_4,
              undefined4 *param_5)
 
@@ -19513,6 +20259,9 @@ LAB_1800ce7e6:
 /* string_map_emplace @ 0x1800ce810 */
 
 longlong *
+// Function: string_map_emplace
+// Purpose: Performs string map emplace.
+// Description: Implementation of string_map_emplace; see body for parameter and behavior details.
 string_map_emplace(longlong param_1,longlong *param_2,longlong param_3,undefined8 param_4,
              longlong param_5)
 
@@ -19559,6 +20308,9 @@ LAB_1800ce885:
 /* guid_map_insert_node @ 0x1800ce8f0 */
 
 longlong *
+// Function: guid_map_insert_node
+// Purpose: Performs guid map insert node.
+// Description: Implementation of guid_map_insert_node; see body for parameter and behavior details.
 guid_map_insert_node(longlong param_1,longlong *param_2,longlong param_3,char param_4,undefined4 *param_5)
 
 {
@@ -19602,6 +20354,9 @@ LAB_1800ce949:
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: flora_set_debug_flags
+// Purpose: Performs flora set debug flags.
+// Description: Implementation of flora_set_debug_flags; see body for parameter and behavior details.
 void flora_set_debug_flags(longlong param_1)
 
 {
@@ -19743,6 +20498,9 @@ void flora_set_debug_flags(longlong param_1)
 
 /* flora_clear_kind_pointers @ 0x1800ced30 */
 
+// Function: flora_clear_kind_pointers
+// Purpose: Performs flora clear kind pointers.
+// Description: Implementation of flora_clear_kind_pointers; see body for parameter and behavior details.
 void flora_clear_kind_pointers(void)
 
 {
@@ -19786,6 +20544,9 @@ void flora_clear_kind_pointers(void)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: load_moduledata_string_list
+// Purpose: Performs load moduledata string list.
+// Description: Implementation of load_moduledata_string_list; see body for parameter and behavior details.
 void load_moduledata_string_list(longlong param_1)
 
 {
@@ -19981,6 +20742,9 @@ LAB_1800cf0c7:
 
 /* basic_fstream_destructor @ 0x1800cf1f0 */
 
+// Function: basic_fstream_destructor
+// Purpose: Performs basic fstream destructor.
+// Description: Implementation of basic_fstream_destructor; see body for parameter and behavior details.
 void basic_fstream_destructor(longlong *param_1)
 
 {
@@ -20008,6 +20772,9 @@ void basic_fstream_destructor(longlong *param_1)
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Type propagation algorithm not settling */
 
+// Function: flora_load_kinds_xml
+// Purpose: Performs flora load kinds xml.
+// Description: Implementation of flora_load_kinds_xml; see body for parameter and behavior details.
 void flora_load_kinds_xml(void)
 
 {

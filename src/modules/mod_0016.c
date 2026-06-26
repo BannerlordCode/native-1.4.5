@@ -1,6 +1,22 @@
-/* Module 16: address range 0x180129830 .. 0x180138d70 */
-/* 206 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
+/*
+ * Module: mod_0016
+ * Purpose: Engine options system: editor and debug settings registration,
+ *          validation callbacks, and related C runtime wrappers.
+ *
+ * Context: Part of the TaleWorlds.Native options/config subsystem. Registers
+ *          options such as editor gizmo settings, debug text toggles, and
+ *          asset-packing flags with typed getter/setter/validator callbacks.
+ *
+ * Notes: The bulk of this module is small option callback constructors and
+ *        local validation helpers split by address proximity. Uncertain
+ *        helpers carry their original address suffix for traceability.
+ */
+
 #include "../TaleWorlds.Native.h"
+
+// Function: options_register_editor_settings
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* options_register_editor_settings @ 0x180129830 */
 
@@ -518,6 +534,11 @@ LAB_18012a2f7:
 
 
 
+// Function: thunk_FUN_1800bb2c0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* thunk_FUN_1800bb2c0 @ 0x18012a3a0 */
 
 void thunk_FUN_1800bb2c0(longlong param_1)
@@ -776,6 +797,10 @@ LAB_1800bb512:
 
 
 
+
+// Function: options_register_debug_settings
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* options_register_debug_settings @ 0x18012a3b0 */
 
@@ -1802,6 +1827,10 @@ void options_register_debug_settings(longlong param_1,undefined8 param_2,undefin
 
 
 
+// Function: options_run_visual_test
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* options_run_visual_test @ 0x18012bb90 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -1977,6 +2006,10 @@ LAB_18012be13:
 
 
 
+
+// Function: options_register_editor_state
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* options_register_editor_state @ 0x18012bfa0 */
 
@@ -2781,6 +2814,10 @@ LAB_18012d352:
 
 
 
+// Function: options_load_scene_history
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* options_load_scene_history @ 0x18012d390 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -3171,6 +3208,10 @@ LAB_18012d5ad:
 
 
 
+// Function: options_save_scene_history
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* options_save_scene_history @ 0x18012dc10 */
 
 void options_save_scene_history(longlong param_1,longlong param_2)
@@ -3381,6 +3422,11 @@ void options_save_scene_history(longlong param_1,longlong param_2)
 
 
 
+// Function: FUN_18012e160
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012e160 @ 0x18012e160 */
 
 void FUN_18012e160(longlong param_1)
@@ -3395,6 +3441,11 @@ void FUN_18012e160(longlong param_1)
 
 
 
+// Function: FUN_18012e180
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012e180 @ 0x18012e180 */
 
 void FUN_18012e180(longlong param_1,undefined4 *param_2)
@@ -3406,6 +3457,11 @@ void FUN_18012e180(longlong param_1,undefined4 *param_2)
 
 
 
+
+// Function: FUN_18012e190
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012e190 @ 0x18012e190 */
 
@@ -3420,6 +3476,11 @@ void FUN_18012e190(longlong param_1)
 
 
 
+
+// Function: FUN_18012e1a0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012e1a0 @ 0x18012e1a0 */
 
@@ -3449,6 +3510,11 @@ void FUN_18012e1a0(longlong param_1,undefined4 *param_2,longlong param_3)
 
 
 
+// Function: FUN_18012e210
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012e210 @ 0x18012e210 */
 
 longlong FUN_18012e210(longlong param_1,longlong param_2)
@@ -3474,6 +3540,11 @@ longlong FUN_18012e210(longlong param_1,longlong param_2)
 
 
 
+// Function: FUN_18012e280
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012e280 @ 0x18012e280 */
 
 longlong FUN_18012e280(longlong param_1)
@@ -3486,6 +3557,11 @@ longlong FUN_18012e280(longlong param_1)
 
 
 
+
+// Function: FUN_18012e2b0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012e2b0 @ 0x18012e2b0 */
 
@@ -3500,6 +3576,11 @@ longlong FUN_18012e2b0(longlong param_1)
 
 
 
+// Function: FUN_18012e2e0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012e2e0 @ 0x18012e2e0 */
 
 longlong FUN_18012e2e0(longlong param_1)
@@ -3512,6 +3593,11 @@ longlong FUN_18012e2e0(longlong param_1)
 
 
 
+
+// Function: FUN_18012e310
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012e310 @ 0x18012e310 */
 
@@ -3526,6 +3612,11 @@ longlong FUN_18012e310(longlong param_1)
 
 
 
+// Function: FUN_18012e340
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012e340 @ 0x18012e340 */
 
 longlong FUN_18012e340(longlong param_1)
@@ -3538,6 +3629,11 @@ longlong FUN_18012e340(longlong param_1)
 
 
 
+
+// Function: FUN_18012e370
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012e370 @ 0x18012e370 */
 
@@ -3552,6 +3648,11 @@ longlong FUN_18012e370(longlong param_1)
 
 
 
+// Function: FUN_18012e3a0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012e3a0 @ 0x18012e3a0 */
 
 longlong FUN_18012e3a0(longlong param_1)
@@ -3564,6 +3665,11 @@ longlong FUN_18012e3a0(longlong param_1)
 
 
 
+
+// Function: FUN_18012e3d0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012e3d0 @ 0x18012e3d0 */
 
@@ -3578,6 +3684,11 @@ longlong FUN_18012e3d0(longlong param_1)
 
 
 
+// Function: FUN_18012e400
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012e400 @ 0x18012e400 */
 
 longlong FUN_18012e400(longlong param_1)
@@ -3590,6 +3701,11 @@ longlong FUN_18012e400(longlong param_1)
 
 
 
+
+// Function: FUN_18012e430
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012e430 @ 0x18012e430 */
 
@@ -3604,6 +3720,11 @@ longlong FUN_18012e430(longlong param_1)
 
 
 
+// Function: FUN_18012e460
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012e460 @ 0x18012e460 */
 
 longlong FUN_18012e460(longlong param_1)
@@ -3616,6 +3737,11 @@ longlong FUN_18012e460(longlong param_1)
 
 
 
+
+// Function: FUN_18012e490
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012e490 @ 0x18012e490 */
 
@@ -3630,6 +3756,11 @@ longlong FUN_18012e490(longlong param_1)
 
 
 
+// Function: FUN_18012e4c0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012e4c0 @ 0x18012e4c0 */
 
 longlong FUN_18012e4c0(longlong param_1)
@@ -3642,6 +3773,11 @@ longlong FUN_18012e4c0(longlong param_1)
 
 
 
+
+// Function: FUN_18012e4f0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012e4f0 @ 0x18012e4f0 */
 
@@ -3656,6 +3792,11 @@ longlong FUN_18012e4f0(longlong param_1)
 
 
 
+// Function: FUN_18012e520
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012e520 @ 0x18012e520 */
 
 longlong FUN_18012e520(longlong param_1)
@@ -3668,6 +3809,11 @@ longlong FUN_18012e520(longlong param_1)
 
 
 
+
+// Function: FUN_18012e550
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012e550 @ 0x18012e550 */
 
@@ -3682,6 +3828,11 @@ longlong FUN_18012e550(longlong param_1)
 
 
 
+// Function: FUN_18012e570
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012e570 @ 0x18012e570 */
 
 longlong FUN_18012e570(longlong param_1)
@@ -3694,6 +3845,11 @@ longlong FUN_18012e570(longlong param_1)
 
 
 
+
+// Function: FUN_18012e590
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012e590 @ 0x18012e590 */
 
@@ -3708,6 +3864,11 @@ longlong FUN_18012e590(longlong param_1)
 
 
 
+// Function: FUN_18012e5b0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012e5b0 @ 0x18012e5b0 */
 
 longlong FUN_18012e5b0(longlong param_1)
@@ -3720,6 +3881,11 @@ longlong FUN_18012e5b0(longlong param_1)
 
 
 
+
+// Function: FUN_18012e5d0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012e5d0 @ 0x18012e5d0 */
 
@@ -3734,6 +3900,11 @@ longlong FUN_18012e5d0(longlong param_1)
 
 
 
+// Function: FUN_18012e5f0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012e5f0 @ 0x18012e5f0 */
 
 longlong FUN_18012e5f0(longlong param_1)
@@ -3746,6 +3917,11 @@ longlong FUN_18012e5f0(longlong param_1)
 
 
 
+
+// Function: FUN_18012e610
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012e610 @ 0x18012e610 */
 
@@ -3760,6 +3936,11 @@ longlong FUN_18012e610(longlong param_1)
 
 
 
+// Function: FUN_18012e630
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012e630 @ 0x18012e630 */
 
 longlong FUN_18012e630(longlong param_1)
@@ -3772,6 +3953,11 @@ longlong FUN_18012e630(longlong param_1)
 
 
 
+
+// Function: FUN_18012e650
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012e650 @ 0x18012e650 */
 
@@ -3786,6 +3972,11 @@ longlong FUN_18012e650(longlong param_1)
 
 
 
+// Function: FUN_18012e670
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012e670 @ 0x18012e670 */
 
 longlong FUN_18012e670(longlong param_1)
@@ -3798,6 +3989,11 @@ longlong FUN_18012e670(longlong param_1)
 
 
 
+
+// Function: FUN_18012e690
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012e690 @ 0x18012e690 */
 
@@ -3812,6 +4008,11 @@ longlong FUN_18012e690(longlong param_1)
 
 
 
+// Function: FUN_18012e6b0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012e6b0 @ 0x18012e6b0 */
 
 longlong FUN_18012e6b0(longlong param_1)
@@ -3824,6 +4025,11 @@ longlong FUN_18012e6b0(longlong param_1)
 
 
 
+
+// Function: FUN_18012e6d0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012e6d0 @ 0x18012e6d0 */
 
@@ -3838,6 +4044,11 @@ longlong FUN_18012e6d0(longlong param_1)
 
 
 
+// Function: FUN_18012e6f0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012e6f0 @ 0x18012e6f0 */
 
 longlong FUN_18012e6f0(longlong param_1)
@@ -3850,6 +4061,11 @@ longlong FUN_18012e6f0(longlong param_1)
 
 
 
+
+// Function: FUN_18012e710
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012e710 @ 0x18012e710 */
 
@@ -3864,6 +4080,11 @@ longlong FUN_18012e710(longlong param_1)
 
 
 
+// Function: FUN_18012e730
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012e730 @ 0x18012e730 */
 
 longlong FUN_18012e730(longlong param_1)
@@ -3876,6 +4097,11 @@ longlong FUN_18012e730(longlong param_1)
 
 
 
+
+// Function: FUN_18012e750
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012e750 @ 0x18012e750 */
 
@@ -3890,6 +4116,11 @@ longlong FUN_18012e750(longlong param_1)
 
 
 
+// Function: FUN_18012e770
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012e770 @ 0x18012e770 */
 
 longlong FUN_18012e770(longlong param_1)
@@ -3902,6 +4133,11 @@ longlong FUN_18012e770(longlong param_1)
 
 
 
+
+// Function: FUN_18012e790
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012e790 @ 0x18012e790 */
 
@@ -3916,6 +4152,11 @@ longlong FUN_18012e790(longlong param_1)
 
 
 
+// Function: FUN_18012e7b0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012e7b0 @ 0x18012e7b0 */
 
 longlong FUN_18012e7b0(longlong param_1)
@@ -3928,6 +4169,11 @@ longlong FUN_18012e7b0(longlong param_1)
 
 
 
+
+// Function: FUN_18012e7d0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012e7d0 @ 0x18012e7d0 */
 
@@ -3942,6 +4188,11 @@ longlong FUN_18012e7d0(longlong param_1)
 
 
 
+// Function: FUN_18012e7f0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012e7f0 @ 0x18012e7f0 */
 
 longlong FUN_18012e7f0(longlong param_1)
@@ -3954,6 +4205,11 @@ longlong FUN_18012e7f0(longlong param_1)
 
 
 
+
+// Function: FUN_18012e810
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012e810 @ 0x18012e810 */
 
@@ -3968,6 +4224,11 @@ longlong FUN_18012e810(longlong param_1)
 
 
 
+// Function: FUN_18012e830
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012e830 @ 0x18012e830 */
 
 longlong FUN_18012e830(longlong param_1)
@@ -3980,6 +4241,11 @@ longlong FUN_18012e830(longlong param_1)
 
 
 
+
+// Function: FUN_18012e850
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012e850 @ 0x18012e850 */
 
@@ -3994,6 +4260,11 @@ longlong FUN_18012e850(longlong param_1)
 
 
 
+// Function: FUN_18012e870
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012e870 @ 0x18012e870 */
 
 longlong FUN_18012e870(longlong param_1)
@@ -4007,6 +4278,11 @@ longlong FUN_18012e870(longlong param_1)
 
 
 
+// Function: FUN_18012e890
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012e890 @ 0x18012e890 */
 
 bool FUN_18012e890(uint *param_1)
@@ -4017,6 +4293,11 @@ bool FUN_18012e890(uint *param_1)
 
 
 
+
+// Function: FUN_18012e8a0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012e8a0 @ 0x18012e8a0 */
 
@@ -4035,6 +4316,11 @@ TypeDescriptor * FUN_18012e8a0(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
+// Function: FUN_18012e8c0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012e8c0 @ 0x18012e8c0 */
 
 TypeDescriptor * FUN_18012e8c0(TypeDescriptor *param_1,undefined8 param_2,int param_3)
@@ -4051,6 +4337,11 @@ TypeDescriptor * FUN_18012e8c0(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
+
+// Function: FUN_18012e8e0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012e8e0 @ 0x18012e8e0 */
 
@@ -4069,6 +4360,11 @@ TypeDescriptor * FUN_18012e8e0(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
+// Function: FUN_18012e900
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012e900 @ 0x18012e900 */
 
 TypeDescriptor * FUN_18012e900(TypeDescriptor *param_1,undefined8 param_2,int param_3)
@@ -4085,6 +4381,11 @@ TypeDescriptor * FUN_18012e900(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
+
+// Function: FUN_18012e920
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012e920 @ 0x18012e920 */
 
@@ -4103,6 +4404,11 @@ TypeDescriptor * FUN_18012e920(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
+// Function: FUN_18012e940
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012e940 @ 0x18012e940 */
 
 TypeDescriptor * FUN_18012e940(TypeDescriptor *param_1,undefined8 param_2,int param_3)
@@ -4119,6 +4425,11 @@ TypeDescriptor * FUN_18012e940(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
+
+// Function: FUN_18012e960
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012e960 @ 0x18012e960 */
 
@@ -4137,6 +4448,11 @@ TypeDescriptor * FUN_18012e960(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
+// Function: FUN_18012e980
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012e980 @ 0x18012e980 */
 
 TypeDescriptor * FUN_18012e980(TypeDescriptor *param_1,undefined8 param_2,int param_3)
@@ -4153,6 +4469,11 @@ TypeDescriptor * FUN_18012e980(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
+
+// Function: FUN_18012e9a0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012e9a0 @ 0x18012e9a0 */
 
@@ -4171,6 +4492,11 @@ TypeDescriptor * FUN_18012e9a0(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
+// Function: FUN_18012e9c0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012e9c0 @ 0x18012e9c0 */
 
 TypeDescriptor * FUN_18012e9c0(TypeDescriptor *param_1,undefined8 param_2,int param_3)
@@ -4187,6 +4513,11 @@ TypeDescriptor * FUN_18012e9c0(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
+
+// Function: FUN_18012e9e0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012e9e0 @ 0x18012e9e0 */
 
@@ -4205,6 +4536,11 @@ TypeDescriptor * FUN_18012e9e0(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
+// Function: FUN_18012ea00
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012ea00 @ 0x18012ea00 */
 
 TypeDescriptor * FUN_18012ea00(TypeDescriptor *param_1,undefined8 param_2,int param_3)
@@ -4221,6 +4557,11 @@ TypeDescriptor * FUN_18012ea00(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
+
+// Function: FUN_18012ea20
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012ea20 @ 0x18012ea20 */
 
@@ -4239,6 +4580,11 @@ TypeDescriptor * FUN_18012ea20(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
+// Function: FUN_18012ea40
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012ea40 @ 0x18012ea40 */
 
 TypeDescriptor * FUN_18012ea40(TypeDescriptor *param_1,undefined8 param_2,int param_3)
@@ -4255,6 +4601,11 @@ TypeDescriptor * FUN_18012ea40(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
+
+// Function: FUN_18012ea60
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012ea60 @ 0x18012ea60 */
 
@@ -4273,6 +4624,11 @@ TypeDescriptor * FUN_18012ea60(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
+// Function: FUN_18012ea80
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012ea80 @ 0x18012ea80 */
 
 TypeDescriptor * FUN_18012ea80(TypeDescriptor *param_1,undefined8 param_2,int param_3)
@@ -4289,6 +4645,11 @@ TypeDescriptor * FUN_18012ea80(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
+
+// Function: FUN_18012eaa0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012eaa0 @ 0x18012eaa0 */
 
@@ -4307,6 +4668,11 @@ TypeDescriptor * FUN_18012eaa0(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
+// Function: FUN_18012eac0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012eac0 @ 0x18012eac0 */
 
 TypeDescriptor * FUN_18012eac0(TypeDescriptor *param_1,undefined8 param_2,int param_3)
@@ -4323,6 +4689,11 @@ TypeDescriptor * FUN_18012eac0(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
+
+// Function: FUN_18012eae0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012eae0 @ 0x18012eae0 */
 
@@ -4341,6 +4712,11 @@ TypeDescriptor * FUN_18012eae0(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
+// Function: FUN_18012eb00
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012eb00 @ 0x18012eb00 */
 
 TypeDescriptor * FUN_18012eb00(TypeDescriptor *param_1,undefined8 param_2,int param_3)
@@ -4357,6 +4733,11 @@ TypeDescriptor * FUN_18012eb00(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
+
+// Function: FUN_18012eb20
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012eb20 @ 0x18012eb20 */
 
@@ -4375,6 +4756,11 @@ TypeDescriptor * FUN_18012eb20(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
+// Function: FUN_18012eb40
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012eb40 @ 0x18012eb40 */
 
 TypeDescriptor * FUN_18012eb40(TypeDescriptor *param_1,undefined8 param_2,int param_3)
@@ -4391,6 +4777,11 @@ TypeDescriptor * FUN_18012eb40(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
+
+// Function: FUN_18012eb60
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012eb60 @ 0x18012eb60 */
 
@@ -4409,6 +4800,11 @@ TypeDescriptor * FUN_18012eb60(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
+// Function: FUN_18012eb80
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012eb80 @ 0x18012eb80 */
 
 TypeDescriptor * FUN_18012eb80(TypeDescriptor *param_1,undefined8 param_2,int param_3)
@@ -4426,6 +4822,11 @@ TypeDescriptor * FUN_18012eb80(TypeDescriptor *param_1,undefined8 param_2,int pa
 
 
 
+// Function: FUN_18012f160
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012f160 @ 0x18012f160 */
 
 undefined * FUN_18012f160(void)
@@ -4436,6 +4837,10 @@ undefined * FUN_18012f160(void)
 
 
 
+
+// Function: sscanf
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* sscanf @ 0x18012f170 */
 
@@ -4463,6 +4868,11 @@ int __cdecl sscanf(char *_Src,char *_Format,...)
 
 
 
+
+// Function: FUN_18012f1d0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_18012f1d0 @ 0x18012f1d0 */
 
@@ -4495,6 +4905,10 @@ undefined8 FUN_18012f1d0(longlong param_1)
 
 
 
+// Function: options_value_01
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* options_value_01 @ 0x18012f220 */
 
 void options_value_01(longlong param_1,undefined4 param_2)
@@ -4524,6 +4938,10 @@ void options_value_01(longlong param_1,undefined4 param_2)
 
 
 
+
+// Function: options_value_02
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* options_value_02 @ 0x18012f2a0 */
 
@@ -4555,6 +4973,10 @@ void options_value_02(longlong param_1,undefined4 param_2)
 
 
 
+// Function: options_value_03
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* options_value_03 @ 0x18012f320 */
 
 void options_value_03(longlong param_1,undefined4 param_2)
@@ -4584,6 +5006,10 @@ void options_value_03(longlong param_1,undefined4 param_2)
 
 
 
+
+// Function: options_value_04
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* options_value_04 @ 0x18012f3a0 */
 
@@ -4615,6 +5041,10 @@ void options_value_04(longlong param_1,undefined4 param_2)
 
 
 
+// Function: options_value_05
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* options_value_05 @ 0x18012f420 */
 
 void options_value_05(longlong param_1,undefined4 param_2)
@@ -4644,6 +5074,10 @@ void options_value_05(longlong param_1,undefined4 param_2)
 
 
 
+
+// Function: options_value_06
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* options_value_06 @ 0x18012f4a0 */
 
@@ -4675,6 +5109,10 @@ void options_value_06(longlong param_1,undefined4 param_2)
 
 
 
+// Function: options_value_07
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* options_value_07 @ 0x18012f520 */
 
 void options_value_07(longlong param_1,undefined4 param_2)
@@ -4704,6 +5142,10 @@ void options_value_07(longlong param_1,undefined4 param_2)
 
 
 
+
+// Function: options_value_08
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* options_value_08 @ 0x18012f5a0 */
 
@@ -4735,6 +5177,10 @@ void options_value_08(longlong param_1,undefined4 param_2)
 
 
 
+// Function: options_value_09
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* options_value_09 @ 0x18012f620 */
 
 void options_value_09(longlong param_1,undefined4 param_2)
@@ -4764,6 +5210,10 @@ void options_value_09(longlong param_1,undefined4 param_2)
 
 
 
+
+// Function: options_value_10
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* options_value_10 @ 0x18012f6a0 */
 
@@ -4795,6 +5245,10 @@ void options_value_10(longlong param_1,undefined4 param_2)
 
 
 
+// Function: options_value_11
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* options_value_11 @ 0x18012f720 */
 
 void options_value_11(longlong param_1,undefined4 param_2)
@@ -4824,6 +5278,10 @@ void options_value_11(longlong param_1,undefined4 param_2)
 
 
 
+
+// Function: options_value_12
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* options_value_12 @ 0x18012f7a0 */
 
@@ -4855,6 +5313,10 @@ void options_value_12(longlong param_1,undefined4 param_2)
 
 
 
+// Function: options_value_13
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* options_value_13 @ 0x18012f820 */
 
 void options_value_13(longlong param_1,undefined4 param_2)
@@ -4884,6 +5346,10 @@ void options_value_13(longlong param_1,undefined4 param_2)
 
 
 
+
+// Function: options_value_14
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* options_value_14 @ 0x18012f8a0 */
 
@@ -4915,6 +5381,11 @@ void options_value_14(longlong param_1,undefined4 param_2)
 
 
 
+// Function: FUN_18012f920
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012f920 @ 0x18012f920 */
 
 undefined4 FUN_18012f920(longlong param_1,int param_2)
@@ -4940,6 +5411,10 @@ undefined4 FUN_18012f920(longlong param_1,int param_2)
 
 
 
+
+// Function: options_value_15
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* options_value_15 @ 0x18012f960 */
 
@@ -4971,6 +5446,11 @@ void options_value_15(longlong param_1,undefined4 param_2)
 
 
 
+// Function: FUN_18012f9e0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_18012f9e0 @ 0x18012f9e0 */
 
 undefined4 FUN_18012f9e0(longlong param_1,int param_2)
@@ -4996,6 +5476,10 @@ undefined4 FUN_18012f9e0(longlong param_1,int param_2)
 
 
 
+
+// Function: options_value_16
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* options_value_16 @ 0x18012fa20 */
 
@@ -5027,6 +5511,10 @@ void options_value_16(longlong param_1,undefined4 param_2)
 
 
 
+// Function: options_value_17
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* options_value_17 @ 0x18012faa0 */
 
 void options_value_17(longlong param_1,undefined4 param_2)
@@ -5056,6 +5544,10 @@ void options_value_17(longlong param_1,undefined4 param_2)
 
 
 
+
+// Function: options_value_18
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* options_value_18 @ 0x18012fb20 */
 
@@ -5087,6 +5579,10 @@ void options_value_18(longlong param_1,undefined4 param_2)
 
 
 
+// Function: options_value_19
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* options_value_19 @ 0x18012fba0 */
 
 void options_value_19(longlong param_1,undefined4 param_2)
@@ -5116,6 +5612,10 @@ void options_value_19(longlong param_1,undefined4 param_2)
 
 
 
+
+// Function: options_value_20
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* options_value_20 @ 0x18012fc20 */
 
@@ -5147,6 +5647,10 @@ void options_value_20(longlong param_1,undefined4 param_2)
 
 
 
+// Function: options_value_21
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* options_value_21 @ 0x18012fca0 */
 
 void options_value_21(longlong param_1,undefined4 param_2)
@@ -5176,6 +5680,10 @@ void options_value_21(longlong param_1,undefined4 param_2)
 
 
 
+
+// Function: options_value_22
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* options_value_22 @ 0x18012fd20 */
 
@@ -5207,6 +5715,10 @@ void options_value_22(longlong param_1,undefined4 param_2)
 
 
 
+// Function: options_value_23
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* options_value_23 @ 0x18012fda0 */
 
 void options_value_23(longlong param_1,undefined4 param_2)
@@ -5236,6 +5748,10 @@ void options_value_23(longlong param_1,undefined4 param_2)
 
 
 
+
+// Function: options_value_24
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* options_value_24 @ 0x18012fe20 */
 
@@ -5267,6 +5783,10 @@ void options_value_24(longlong param_1,undefined4 param_2)
 
 
 
+// Function: options_value_25
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* options_value_25 @ 0x18012fea0 */
 
 void options_value_25(longlong param_1,undefined4 param_2)
@@ -5296,6 +5816,10 @@ void options_value_25(longlong param_1,undefined4 param_2)
 
 
 
+
+// Function: options_value_26
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* options_value_26 @ 0x18012ff20 */
 
@@ -5327,6 +5851,10 @@ void options_value_26(longlong param_1,undefined4 param_2)
 
 
 
+// Function: options_value_27
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* options_value_27 @ 0x18012ffa0 */
 
 void options_value_27(longlong param_1,undefined4 param_2)
@@ -5356,6 +5884,10 @@ void options_value_27(longlong param_1,undefined4 param_2)
 
 
 
+
+// Function: options_value_28
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* options_value_28 @ 0x180130020 */
 
@@ -5387,6 +5919,10 @@ void options_value_28(longlong param_1,undefined4 param_2)
 
 
 
+// Function: options_value_29
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* options_value_29 @ 0x1801300a0 */
 
 void options_value_29(longlong param_1,undefined4 param_2)
@@ -5416,6 +5952,10 @@ void options_value_29(longlong param_1,undefined4 param_2)
 
 
 
+
+// Function: options_value_30
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* options_value_30 @ 0x180130120 */
 
@@ -5447,6 +5987,10 @@ void options_value_30(longlong param_1,undefined4 param_2)
 
 
 
+// Function: options_value_31
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* options_value_31 @ 0x1801301a0 */
 
 void options_value_31(longlong param_1,undefined4 param_2)
@@ -5476,6 +6020,10 @@ void options_value_31(longlong param_1,undefined4 param_2)
 
 
 
+
+// Function: options_value_32
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* options_value_32 @ 0x180130220 */
 
@@ -5507,6 +6055,10 @@ void options_value_32(longlong param_1,undefined4 param_2)
 
 
 
+// Function: options_value_33
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* options_value_33 @ 0x1801302a0 */
 
 void options_value_33(longlong param_1,undefined4 param_2)
@@ -5536,6 +6088,10 @@ void options_value_33(longlong param_1,undefined4 param_2)
 
 
 
+
+// Function: options_value_34
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* options_value_34 @ 0x180130320 */
 
@@ -5567,6 +6123,10 @@ void options_value_34(longlong param_1,undefined4 param_2)
 
 
 
+// Function: options_value_35
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* options_value_35 @ 0x1801303a0 */
 
 void options_value_35(longlong param_1,undefined4 param_2)
@@ -5596,6 +6156,10 @@ void options_value_35(longlong param_1,undefined4 param_2)
 
 
 
+
+// Function: options_value_36
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* options_value_36 @ 0x180130420 */
 
@@ -5627,6 +6191,11 @@ void options_value_36(longlong param_1,undefined4 param_2)
 
 
 
+// Function: FUN_1801304a0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1801304a0 @ 0x1801304a0 */
 
 undefined4 FUN_1801304a0(longlong param_1,int param_2)
@@ -5652,6 +6221,10 @@ undefined4 FUN_1801304a0(longlong param_1,int param_2)
 
 
 
+
+// Function: options_value_37
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* options_value_37 @ 0x1801304e0 */
 
@@ -5683,6 +6256,11 @@ void options_value_37(longlong param_1,undefined4 param_2)
 
 
 
+// Function: FUN_180130560
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_180130560 @ 0x180130560 */
 
 undefined4 FUN_180130560(longlong param_1,int param_2)
@@ -5708,6 +6286,10 @@ undefined4 FUN_180130560(longlong param_1,int param_2)
 
 
 
+
+// Function: options_value_38
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* options_value_38 @ 0x1801305a0 */
 
@@ -5739,6 +6321,11 @@ void options_value_38(longlong param_1,undefined4 param_2)
 
 
 
+// Function: FUN_180130620
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_180130620 @ 0x180130620 */
 
 undefined4 FUN_180130620(longlong param_1,int param_2)
@@ -5764,6 +6351,10 @@ undefined4 FUN_180130620(longlong param_1,int param_2)
 
 
 
+
+// Function: options_value_39
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* options_value_39 @ 0x180130660 */
 
@@ -5795,6 +6386,10 @@ void options_value_39(longlong param_1,undefined4 param_2)
 
 
 
+// Function: options_value_40
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* options_value_40 @ 0x1801306e0 */
 
 void options_value_40(longlong param_1,undefined4 param_2)
@@ -5825,6 +6420,11 @@ void options_value_40(longlong param_1,undefined4 param_2)
 
 
 
+// Function: FUN_180130760
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_180130760 @ 0x180130760 */
 
 undefined4 FUN_180130760(longlong param_1,int param_2)
@@ -5850,6 +6450,10 @@ undefined4 FUN_180130760(longlong param_1,int param_2)
 
 
 
+
+// Function: options_value_41
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* options_value_41 @ 0x1801307a0 */
 
@@ -5881,6 +6485,11 @@ void options_value_41(longlong param_1,undefined4 param_2)
 
 
 
+// Function: FUN_180130820
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_180130820 @ 0x180130820 */
 
 undefined4 FUN_180130820(longlong param_1,int param_2)
@@ -5906,6 +6515,10 @@ undefined4 FUN_180130820(longlong param_1,int param_2)
 
 
 
+
+// Function: options_value_42
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* options_value_42 @ 0x180130860 */
 
@@ -5937,6 +6550,10 @@ void options_value_42(longlong param_1,undefined4 param_2)
 
 
 
+// Function: options_value_43
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* options_value_43 @ 0x1801308e0 */
 
 void options_value_43(longlong param_1,undefined4 param_2)
@@ -5966,6 +6583,10 @@ void options_value_43(longlong param_1,undefined4 param_2)
 
 
 
+
+// Function: options_value_44
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* options_value_44 @ 0x180130960 */
 
@@ -5997,6 +6618,10 @@ void options_value_44(longlong param_1,undefined4 param_2)
 
 
 
+// Function: options_value_45
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* options_value_45 @ 0x1801309e0 */
 
 void options_value_45(longlong param_1,undefined4 param_2)
@@ -6026,6 +6651,10 @@ void options_value_45(longlong param_1,undefined4 param_2)
 
 
 
+
+// Function: options_value_46
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* options_value_46 @ 0x180130a60 */
 
@@ -6057,6 +6686,10 @@ void options_value_46(longlong param_1,undefined4 param_2)
 
 
 
+// Function: imgui_window
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* imgui_window @ 0x180130ae0 */
 
 undefined4 imgui_window(longlong param_1)
@@ -6076,6 +6709,11 @@ undefined4 imgui_window(longlong param_1)
 
 
 
+// Function: FUN_180130b10
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_180130b10 @ 0x180130b10 */
 
 void FUN_180130b10(longlong param_1,undefined4 param_2,undefined1 param_3,undefined4 param_4)
@@ -6089,6 +6727,11 @@ void FUN_180130b10(longlong param_1,undefined4 param_2,undefined1 param_3,undefi
 
 
 
+
+// Function: FUN_180130b50
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_180130b50 @ 0x180130b50 */
 
@@ -6104,6 +6747,11 @@ undefined4 * FUN_180130b50(undefined4 *param_1)
 
 
 
+
+// Function: FUN_180130b70
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_180130b70 @ 0x180130b70 */
 
@@ -6124,6 +6772,11 @@ undefined4 * FUN_180130b70(undefined4 *param_1,undefined4 *param_2)
 
 
 
+// Function: FUN_180130ba0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_180130ba0 @ 0x180130ba0 */
 
 float * FUN_180130ba0(float *param_1,float *param_2)
@@ -6142,6 +6795,11 @@ float * FUN_180130ba0(float *param_1,float *param_2)
 
 
 
+// Function: FUN_180130bc0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_180130bc0 @ 0x180130bc0 */
 
 float FUN_180130bc0(float *param_1)
@@ -6153,6 +6811,11 @@ float FUN_180130bc0(float *param_1)
 
 
 
+// Function: FUN_180130bd0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_180130bd0 @ 0x180130bd0 */
 
 float FUN_180130bd0(longlong param_1)
@@ -6163,6 +6826,11 @@ float FUN_180130bd0(longlong param_1)
 
 
 
+
+// Function: FUN_180130be0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_180130be0 @ 0x180130be0 */
 
@@ -6181,6 +6849,11 @@ undefined1 FUN_180130be0(longlong param_1,longlong param_2)
 
 
 
+// Function: FUN_180130c10
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_180130c10 @ 0x180130c10 */
 
 undefined1 FUN_180130c10(float *param_1,float *param_2)
@@ -6195,6 +6868,11 @@ undefined1 FUN_180130c10(float *param_1,float *param_2)
 
 
 
+
+// Function: FUN_180130c40
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_180130c40 @ 0x180130c40 */
 
@@ -6211,6 +6889,11 @@ void FUN_180130c40(float *param_1,float param_2)
 
 
 
+// Function: FUN_180130c80
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_180130c80 @ 0x180130c80 */
 
 void FUN_180130c80(float *param_1,float *param_2)
@@ -6225,6 +6908,11 @@ void FUN_180130c80(float *param_1,float *param_2)
 
 
 
+
+// Function: FUN_180130cc0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_180130cc0 @ 0x180130cc0 */
 
@@ -6259,6 +6947,11 @@ void FUN_180130cc0(float *param_1,float *param_2)
 
 
 
+// Function: FUN_180130d00
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_180130d00 @ 0x180130d00 */
 
 void FUN_180130d00(longlong param_1)
@@ -6288,6 +6981,11 @@ void FUN_180130d00(longlong param_1)
 
 
 
+// Function: FUN_180130d30
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_180130d30 @ 0x180130d30 */
 
 void FUN_180130d30(longlong param_1)
@@ -6302,6 +7000,11 @@ void FUN_180130d30(longlong param_1)
 
 
 
+
+// Function: FUN_180130d50
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_180130d50 @ 0x180130d50 */
 
@@ -6327,6 +7030,11 @@ float * FUN_180130d50(longlong param_1,float *param_2)
 
 
 
+// Function: FUN_180130d90
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_180130d90 @ 0x180130d90 */
 
 float FUN_180130d90(longlong param_1)
@@ -6343,6 +7051,11 @@ float FUN_180130d90(longlong param_1)
 
 
 
+// Function: FUN_180130dd0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_180130dd0 @ 0x180130dd0 */
 
 float FUN_180130dd0(longlong param_1)
@@ -6358,6 +7071,11 @@ float FUN_180130dd0(longlong param_1)
 
 
 
+
+// Function: FUN_180130e20
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_180130e20 @ 0x180130e20 */
 
@@ -6395,6 +7113,11 @@ float * FUN_180130e20(longlong param_1,float *param_2)
 
 
 
+
+// Function: FUN_180130ed0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_180130ed0 @ 0x180130ed0 */
 
@@ -6674,6 +7397,11 @@ LAB_1801313b0:
 
 
 
+// Function: FUN_180131640
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_180131640 @ 0x180131640 */
 
 void FUN_180131640(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -6692,6 +7420,11 @@ void FUN_180131640(undefined8 param_1,undefined8 param_2,undefined8 param_3,unde
 
 
 
+
+// Function: FUN_180131670
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_180131670 @ 0x180131670 */
 
@@ -6720,6 +7453,11 @@ void FUN_180131670(char *param_1,va_list param_2)
 
 
 
+
+// Function: FUN_180131700
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_180131700 @ 0x180131700 */
 
@@ -6776,6 +7514,11 @@ void FUN_180131700(undefined4 *param_1,undefined8 param_2,undefined8 param_3,und
 
 
 
+
+// Function: FUN_1801317a0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_1801317a0 @ 0x1801317a0 */
 
@@ -7008,6 +7751,11 @@ LAB_180131b01:
 
 
 
+// Function: FUN_180131d20
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_180131d20 @ 0x180131d20 */
 
 ulonglong FUN_180131d20(char *param_1,undefined8 *param_2,uint param_3)
@@ -7152,6 +7900,11 @@ ulonglong FUN_180131d20(char *param_1,undefined8 *param_2,uint param_3)
 
 
 
+// Function: FUN_180132100
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_180132100 @ 0x180132100 */
 
 ulonglong FUN_180132100(undefined8 param_1,undefined4 param_2,undefined8 param_3,undefined4 param_4)
@@ -7246,6 +7999,11 @@ ulonglong FUN_180132100(undefined8 param_1,undefined4 param_2,undefined8 param_3
 
 
 
+
+// Function: FUN_180132370
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_180132370 @ 0x180132370 */
 
@@ -7345,6 +8103,11 @@ undefined1 FUN_180132370(undefined4 param_1,float *param_2,float param_3)
 
 
 
+
+// Function: FUN_180132630
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_180132630 @ 0x180132630 */
 
@@ -7540,6 +8303,10 @@ undefined1 FUN_180132630(undefined4 param_1,float *param_2,longlong param_3)
 
 
 
+
+// Function: imgui_scrollbar
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* imgui_scrollbar @ 0x180132b70 */
 
@@ -7849,6 +8616,10 @@ void imgui_scrollbar(int param_1)
 
 
 
+// Function: imgui_image
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* imgui_image @ 0x1801332d0 */
 
 ulonglong imgui_image(longlong param_1,float *param_2,undefined8 param_3,undefined8 param_4,
@@ -7991,6 +8762,11 @@ ulonglong imgui_image(longlong param_1,float *param_2,undefined8 param_3,undefin
 
 
 
+
+// Function: FUN_1801336a0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_1801336a0 @ 0x1801336a0 */
 
@@ -8182,6 +8958,11 @@ ulonglong FUN_1801336a0(char *param_1,char *param_2)
 
 
 
+
+// Function: FUN_180133b90
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_180133b90 @ 0x180133b90 */
 
@@ -8429,6 +9210,10 @@ ulonglong FUN_180133b90(char *param_1,char param_2)
 
 
 
+// Function: imgui_format_percentage
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* imgui_format_percentage @ 0x180134260 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -8586,6 +9371,11 @@ void imgui_format_percentage(float param_1,undefined8 *param_2)
 
 
 
+// Function: FUN_180134710
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_180134710 @ 0x180134710 */
 
 void FUN_180134710(float *param_1)
@@ -8639,6 +9429,11 @@ void FUN_180134710(float *param_1)
 
 
 
+// Function: FUN_180134840
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_180134840 @ 0x180134840 */
 
 void FUN_180134840(void)
@@ -8668,6 +9463,10 @@ void FUN_180134840(void)
 
 
 
+
+// Function: imgui_separator
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* imgui_separator @ 0x1801348b0 */
 
@@ -8824,6 +9623,11 @@ void imgui_separator(void)
 
 
 
+// Function: FUN_180134c60
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_180134c60 @ 0x180134c60 */
 
 ulonglong FUN_180134c60(undefined8 *param_1,ulonglong param_2,int param_3,float *param_4,
@@ -8972,6 +9776,11 @@ ulonglong FUN_180134c60(undefined8 *param_1,ulonglong param_2,int param_3,float 
 
 
 
+// Function: FUN_180134f90
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_180134f90 @ 0x180134f90 */
 
 float FUN_180134f90(int param_1)
@@ -8987,6 +9796,10 @@ float FUN_180134f90(int param_1)
 
 
 
+
+// Function: imgui_combo
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* imgui_combo @ 0x180134fe0 */
 
@@ -9351,6 +10164,10 @@ undefined8 imgui_combo(char *param_1,float *param_2,uint param_3)
 
 
 
+// Function: imgui_render_unknown_item
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* imgui_render_unknown_item @ 0x1801359d0 */
 
 undefined8
@@ -9415,6 +10232,11 @@ imgui_render_unknown_item(undefined8 param_1,int *param_2,code *param_3,undefine
 
 
 
+
+// Function: FUN_180135b00
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_180135b00 @ 0x180135b00 */
 
@@ -9562,6 +10384,11 @@ LAB_180135e4b:
 
 
 
+// Function: FUN_180135e80
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_180135e80 @ 0x180135e80 */
 
 void FUN_180135e80(undefined8 param_1,undefined4 param_2)
@@ -9580,6 +10407,10 @@ void FUN_180135e80(undefined8 param_1,undefined4 param_2)
 
 
 
+
+// Function: imgui_format_text
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* imgui_format_text @ 0x180135f90 */
 
@@ -9857,6 +10688,11 @@ LAB_180136639:
 
 
 
+// Function: FUN_1801366b0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1801366b0 @ 0x1801366b0 */
 
 char * FUN_1801366b0(char *param_1)
@@ -9881,6 +10717,11 @@ char * FUN_1801366b0(char *param_1)
 
 
 
+
+// Function: FUN_180136710
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_180136710 @ 0x180136710 */
 
@@ -9961,6 +10802,11 @@ LAB_180136734:
 
 
 
+
+// Function: FUN_180136820
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_180136820 @ 0x180136820 */
 
@@ -10073,6 +10919,11 @@ ulonglong FUN_180136820(float *param_1,int param_2,undefined8 param_3,undefined8
 
 
 
+
+// Function: FUN_180136aa0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_180136aa0 @ 0x180136aa0 */
 
@@ -10233,6 +11084,11 @@ LAB_180136ba4:
 
 
 
+// Function: FUN_180136ee0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_180136ee0 @ 0x180136ee0 */
 
 ulonglong FUN_180136ee0(char *param_1,undefined8 param_2,longlong param_3,int param_4,
@@ -10306,6 +11162,11 @@ ulonglong FUN_180136ee0(char *param_1,undefined8 param_2,longlong param_3,int pa
 
 
 
+// Function: FUN_180137080
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_180137080 @ 0x180137080 */
 
 int FUN_180137080(char *param_1,undefined8 *param_2)
@@ -10338,6 +11199,11 @@ int FUN_180137080(char *param_1,undefined8 *param_2)
 
 
 
+
+// Function: FUN_1801370c0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_1801370c0 @ 0x1801370c0 */
 
@@ -10404,6 +11270,11 @@ LAB_180137190:
 
 
 
+// Function: FUN_1801371a0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1801371a0 @ 0x1801371a0 */
 
 float FUN_1801371a0(longlong param_1,int param_2,int param_3)
@@ -10426,6 +11297,11 @@ float FUN_1801371a0(longlong param_1,int param_2,int param_3)
 
 
 
+
+// Function: FUN_180137210
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_180137210 @ 0x180137210 */
 
@@ -10491,6 +11367,11 @@ LAB_1801372af:
 
 
 
+// Function: FUN_180137300
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_180137300 @ 0x180137300 */
 
 int FUN_180137300(longlong param_1,int param_2)
@@ -10527,6 +11408,11 @@ int FUN_180137300(longlong param_1,int param_2)
 
 
 
+
+// Function: FUN_1801373c0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_1801373c0 @ 0x1801373c0 */
 
@@ -10568,6 +11454,11 @@ int FUN_1801373c0(longlong param_1,int param_2)
 
 
 
+// Function: FUN_180137480
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_180137480 @ 0x180137480 */
 
 void FUN_180137480(longlong param_1,int param_2,int param_3)
@@ -10600,6 +11491,11 @@ void FUN_180137480(longlong param_1,int param_2,int param_3)
 
 
 
+
+// Function: FUN_180137510
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_180137510 @ 0x180137510 */
 
@@ -10675,6 +11571,11 @@ LAB_180137580:
 
 
 
+// Function: FUN_180137650
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_180137650 @ 0x180137650 */
 
 int FUN_180137650(longlong param_1,float param_2,float param_3)
@@ -10749,6 +11650,11 @@ int FUN_180137650(longlong param_1,float param_2,float param_3)
 
 
 
+// Function: FUN_1801377b0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1801377b0 @ 0x1801377b0 */
 
 void FUN_1801377b0(undefined8 param_1,undefined4 *param_2,undefined4 param_3,undefined4 param_4)
@@ -10772,6 +11678,11 @@ void FUN_1801377b0(undefined8 param_1,undefined4 *param_2,undefined4 param_3,und
 
 
 
+
+// Function: FUN_180137810
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_180137810 @ 0x180137810 */
 
@@ -10797,6 +11708,11 @@ void FUN_180137810(undefined8 param_1,undefined4 *param_2,undefined4 param_3,und
 
 
 
+
+// Function: FUN_180137880
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_180137880 @ 0x180137880 */
 
@@ -10895,6 +11811,11 @@ void FUN_180137880(float *param_1,longlong param_2,float param_3,int param_4)
 
 
 
+// Function: FUN_180137a40
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_180137a40 @ 0x180137a40 */
 
 void FUN_180137a40(longlong param_1,int *param_2)
@@ -10929,6 +11850,11 @@ void FUN_180137a40(longlong param_1,int *param_2)
 
 
 
+// Function: FUN_180137a80
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_180137a80 @ 0x180137a80 */
 
 void FUN_180137a80(longlong param_1,longlong param_2,int param_3,int param_4)
@@ -10957,6 +11883,11 @@ void FUN_180137a80(longlong param_1,longlong param_2,int param_3,int param_4)
 
 
 
+
+// Function: FUN_180137b10
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_180137b10 @ 0x180137b10 */
 
@@ -11005,6 +11936,11 @@ void FUN_180137b10(longlong param_1,int *param_2)
 
 
 
+// Function: FUN_180137bb0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_180137bb0 @ 0x180137bb0 */
 
 void FUN_180137bb0(longlong param_1,int *param_2)
@@ -11046,6 +11982,11 @@ void FUN_180137bb0(longlong param_1,int *param_2)
 
 
 
+
+// Function: FUN_180137c00
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_180137c00 @ 0x180137c00 */
 
@@ -11096,6 +12037,11 @@ undefined8 FUN_180137c00(longlong param_1,int *param_2,undefined8 param_3,int pa
 
 
 
+
+// Function: FUN_180137cc0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_180137cc0 @ 0x180137cc0 */
 
@@ -11694,6 +12640,10 @@ LAB_180138196:
 
 
 
+// Function: textedit_undo_discard
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* textedit_undo_discard @ 0x1801386e0 */
 
 void textedit_undo_discard(void *param_1)
@@ -11734,6 +12684,10 @@ void textedit_undo_discard(void *param_1)
 
 
 
+
+// Function: textedit_undo_create
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* textedit_undo_create @ 0x180138790 */
 
@@ -11779,6 +12733,10 @@ longlong textedit_undo_create(longlong param_1,undefined4 param_2,int param_3,un
 
 
 
+
+// Function: textedit_record_apply
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* textedit_record_apply @ 0x180138880 */
 
@@ -11884,6 +12842,10 @@ void textedit_record_apply(longlong param_1,int *param_2)
 
 
 
+// Function: textedit_redo_create
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* textedit_redo_create @ 0x180138af0 */
 
 void textedit_redo_create(longlong param_1,undefined4 param_2,undefined4 param_3)
@@ -11920,6 +12882,10 @@ void textedit_redo_create(longlong param_1,undefined4 param_2,undefined4 param_3
 
 
 
+// Function: textedit_state_init
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* textedit_state_init @ 0x180138ba0 */
 
 void textedit_state_init(undefined4 *param_1,undefined1 param_2)
@@ -11938,6 +12904,10 @@ void textedit_state_init(undefined4 *param_1,undefined1 param_2)
 
 
 
+
+// Function: input_text_filter_char
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* input_text_filter_char @ 0x180138be0 */
 
@@ -12015,6 +12985,10 @@ LAB_180138d47:
 
 
 
+
+// Function: imgui_scrollbar_y
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* imgui_scrollbar_y @ 0x180138d70 */
 

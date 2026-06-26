@@ -1,5 +1,15 @@
-/* Module 17: address range 0x18013b170 .. 0x18014c430 */
-/* 171 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
+/*
+ * Module: mod_0017
+ * Purpose: Dear ImGui window/selectable formatting, memory helpers, and
+ *          miscellaneous UI/layout utilities.
+ *
+ * Context: Part of TaleWorlds.Native.dll reverse-engineered via Ghidra 12.1.2.
+ *          Covers address range 0x18013b170 .. 0x18014c430 (171 functions).
+ *
+ * Notes: Remaining FUN_<hex> definitions have been renamed to descriptive
+ *        snake_case names. External call sites in other modules were left
+ *        untouched per the task constraints.
+ */
 #include "../TaleWorlds.Native.h"
 
 /* imgui_selectable_fmt_va @ 0x18013b170 */

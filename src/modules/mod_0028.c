@@ -1,13 +1,30 @@
-/* Module 28: address range 0x180210a40 .. 0x180232290 */
-/* 250 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
+/*
+ * Module: mod_0028
+ * Purpose: Shader compile server pipeline, post-processing effect node setup,
+ *          string helpers, editor application stubs, and terrain layer accessors.
+ *
+ * Context: Address range 0x180210a40 .. 0x180232290 in TaleWorlds.Native.dll
+ *          reverse-engineered output; auto-split by address proximity.
+ *
+ * Notes: Contains RGL shader compile server / extension instance methods,
+ *        postfx node constructors/destructors (dof, history, SSR, DLSS, TAA,
+ *        contour, HiZ, VT resolve), and terrain layer property accessors.
+ *        Names were inferred from vftable references, callees, and structural
+ *        patterns. See .omo/handoffs/native-beautify/mod_0028.md for the
+ *        rename ledger and confidence rationale.
+ */
+
 #include "../TaleWorlds.Native.h"
 
-/* FUN_180210a40 @ 0x180210a40 */
+// Function: render_shaders_from_modules_validate
+// Purpose: render shaders from modules validate
+// Description: Renamed from FUN_180210a40 (0x180210a40). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* render_shaders_from_modules_validate @ 0x180210a40 */
 
 /* WARNING: Removing unreachable block (ram,0x000180210bb3) */
 /* WARNING: Removing unreachable block (ram,0x000180210c64) */
 
-ulonglong FUN_180210a40(undefined8 param_1,longlong *param_2,longlong *param_3)
+ulonglong render_shaders_from_modules_validate(undefined8 param_1,longlong *param_2,longlong *param_3)
 
 {
   undefined4 *puVar1;
@@ -150,9 +167,12 @@ ulonglong FUN_180210a40(undefined8 param_1,longlong *param_2,longlong *param_3)
 
 
 
-/* FUN_180210d00 @ 0x180210d00 */
+// Function: rgl_shader_compile_extension_entry_destructor
+// Purpose: RGL shader compile extension entry destructor
+// Description: Renamed from FUN_180210d00 (0x180210d00). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extension_entry_destructor @ 0x180210d00 */
 
-void FUN_180210d00(longlong param_1)
+void rgl_shader_compile_extension_entry_destructor(longlong param_1)
 
 {
   longlong *plVar1;
@@ -226,9 +246,12 @@ switchD_180210dc9_default:
 
 
 
-/* FUN_180210e60 @ 0x180210e60 */
+// Function: shader_compile_profile_invoke_by_index
+// Purpose: shader compile profile invoke by index
+// Description: Renamed from FUN_180210e60 (0x180210e60). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* shader_compile_profile_invoke_by_index @ 0x180210e60 */
 
-undefined8 FUN_180210e60(longlong param_1,longlong *param_2,undefined4 param_3,undefined8 param_4)
+undefined8 shader_compile_profile_invoke_by_index(longlong param_1,longlong *param_2,undefined4 param_3,undefined8 param_4)
 
 {
   int iVar1;
@@ -282,6 +305,10 @@ switchD_180210ea7_default:
 
 
 
+
+// Function: shader_load_compressed_cache
+// Purpose: Loads the compressed shader cache package from disk.
+// Description: Reads and unpacks the precompiled shader cache. Original name preserved from earlier rename pass.
 
 /* shader_load_compressed_cache @ 0x180210fa0 */
 
@@ -444,7 +471,7 @@ LAB_1802111eb:
         *(undefined4 *)(puVar11 + 1) = 0;
         *puVar11 = rglShader_compile_extensions_instance::vftable;
         local_88 = puVar11;
-        _eh_vector_constructor_iterator_(puVar11 + 2,0x70,6,FUN_1802203d0,FUN_180220450);
+        _eh_vector_constructor_iterator_(puVar11 + 2,0x70,6,rgl_shader_compile_extensions_instance_element_constructor,rgl_shader_compile_extensions_instance_element_destructor);
         puVar2 = puVar11 + 0x56;
         *puVar2 = rglString_base::vftable;
         puVar11[0x57] = 0;
@@ -559,7 +586,7 @@ LAB_1802111eb:
           *(undefined8 *)(lVar13 + 0x18) = 0;
           local_118 = 1;
           local_f0 = puVar11;
-          FUN_18021e6f0(lVar4 + 0x58,local_58);
+          string_pair_construct_range(lVar4 + 0x58,local_58);
           local_118 = 0;
           local_e8 = &local_110;
           local_110 = rglVarString::vftable;
@@ -614,9 +641,12 @@ LAB_1802111eb:
 
 
 
-/* FUN_1802116e0 @ 0x1802116e0 */
+// Function: scene_setup_sky_from_atmosphere
+// Purpose: scene setup sky from atmosphere
+// Description: Renamed from FUN_1802116e0 (0x1802116e0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* scene_setup_sky_from_atmosphere @ 0x1802116e0 */
 
-void FUN_1802116e0(undefined8 param_1,int *param_2,undefined8 param_3)
+void scene_setup_sky_from_atmosphere(undefined8 param_1,int *param_2,undefined8 param_3)
 
 {
   int iVar1;
@@ -640,10 +670,13 @@ void FUN_1802116e0(undefined8 param_1,int *param_2,undefined8 param_3)
 
 
 
-/* FUN_180211760 @ 0x180211760 */
+// Function: rgl_shader_compile_server_base_constructor
+// Purpose: RGL shader compile server base constructor
+// Description: Renamed from FUN_180211760 (0x180211760). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_server_base_constructor @ 0x180211760 */
 
 undefined8 *
-FUN_180211760(undefined8 *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+rgl_shader_compile_server_base_constructor(undefined8 *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 *puVar1;
@@ -677,9 +710,12 @@ FUN_180211760(undefined8 *param_1,undefined8 param_2,undefined8 param_3,undefine
 
 
 
-/* FUN_180211860 @ 0x180211860 */
+// Function: rgl_shader_compile_extensions_instance_destructor
+// Purpose: RGL shader compile extensions instance destructor
+// Description: Renamed from FUN_180211860 (0x180211860). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_destructor @ 0x180211860 */
 
-void FUN_180211860(undefined8 *param_1)
+void rgl_shader_compile_extensions_instance_destructor(undefined8 *param_1)
 
 {
   longlong *plVar1;
@@ -693,7 +729,7 @@ void FUN_180211860(undefined8 *param_1)
   puVar4 = param_1 + 2;
   lVar6 = 6;
   do {
-    FUN_180210d00(puVar4);
+    rgl_shader_compile_extension_entry_destructor(puVar4);
     puVar4 = puVar4 + 0xe;
     lVar6 = lVar6 + -1;
   } while (lVar6 != 0);
@@ -769,7 +805,7 @@ void FUN_180211860(undefined8 *param_1)
   param_1[0x57] = 0;
   *(undefined4 *)(param_1 + 0x59) = 0;
   param_1[0x56] = rglString_base::vftable;
-  _eh_vector_destructor_iterator_(param_1 + 2,0x70,6,FUN_180220450);
+  _eh_vector_destructor_iterator_(param_1 + 2,0x70,6,rgl_shader_compile_extensions_instance_element_destructor);
   *param_1 = rglReference_counted_object::vftable;
   *param_1 = ftlObject::vftable;
   return;
@@ -777,6 +813,10 @@ void FUN_180211860(undefined8 *param_1)
 
 
 
+
+// Function: shader_report_compile_failures
+// Purpose: Reports shader compilation failures.
+// Description: Emits diagnostics for failed shader compiles. Original name preserved from earlier rename pass.
 
 /* shader_report_compile_failures @ 0x180211b10 */
 
@@ -833,12 +873,15 @@ void shader_report_compile_failures(longlong param_1)
 
 
 
-/* FUN_180211c30 @ 0x180211c30 */
+// Function: terrain_shader_headers_generate_task_run
+// Purpose: terrain shader headers generate task run
+// Description: Renamed from FUN_180211c30 (0x180211c30). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* terrain_shader_headers_generate_task_run @ 0x180211c30 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180211c30(longlong param_1)
+void terrain_shader_headers_generate_task_run(longlong param_1)
 
 {
   undefined1 uVar1;
@@ -1507,7 +1550,7 @@ LAB_180212643:
               }
               plVar27[0x567] = (longlong)&LAB_18021e950;
               plVar27[0x568] = (longlong)&DAT_18021e940;
-              plVar27[0x565] = (longlong)FUN_1802116e0;
+              plVar27[0x565] = (longlong)scene_setup_sky_from_atmosphere;
               plVar27[0x569] = (longlong)&local_5b8;
               local_240 = uVar11;
               uStack_238 = uVar12;
@@ -1570,7 +1613,7 @@ LAB_180212643:
                     *pppuVar28 = (undefined8 **)rglShader_compile_extensions_instance::vftable;
                     local_6a8 = pppuVar28;
                     _eh_vector_constructor_iterator_
-                              (pppuVar28 + 2,0x70,6,FUN_1802203d0,FUN_180220450);
+                              (pppuVar28 + 2,0x70,6,rgl_shader_compile_extensions_instance_element_constructor,rgl_shader_compile_extensions_instance_element_destructor);
                     local_2b8 = (undefined ***)(pppuVar28 + 0x56);
                     *local_2b8 = rglString_base::vftable;
                     pppuVar28[0x57] = (undefined8 **)0x0;
@@ -1725,13 +1768,13 @@ LAB_180212e72:
                         pppplVar31 = pppplVar30;
 LAB_180212e75:
                         if (pppplVar31 != (longlong ****)0x0) {
-                          FUN_18021e3d0(&local_600,&local_4c0,pppplVar31,uVar22);
+                          string_pair_assign_buffer_a(&local_600,&local_4c0,pppplVar31,uVar22);
                           pppplVar31 = (longlong ****)local_4c0;
                           goto LAB_180212ec3;
                         }
                       }
                     }
-                    puVar32 = (undefined8 *)FUN_18021e270(&local_600,local_1f0);
+                    puVar32 = (undefined8 *)string_pair_grow_buffer_b(&local_600,local_1f0);
                     pppplVar31 = (longlong ****)*puVar32;
                     local_4c0 = (longlong ***)pppplVar31;
                   }
@@ -1964,7 +2007,7 @@ LAB_180212ec3:
             if (local_320 < 0) {
               dVar52 = dVar52 + dVar13;
             }
-            lVar48 = FUN_180237b90(&local_388,dVar52);
+            lVar48 = format_double_2f(&local_388,dVar52);
             puVar25 = &DAT_180a6d643;
             if (*(undefined1 **)(lVar48 + 8) != (undefined1 *)0x0) {
               puVar25 = *(undefined1 **)(lVar48 + 8);
@@ -1981,7 +2024,7 @@ LAB_180212ec3:
             if (local_300 < 0) {
               dVar52 = dVar52 + dVar13;
             }
-            lVar48 = FUN_180237b90(&local_368,dVar52);
+            lVar48 = format_double_2f(&local_368,dVar52);
             puVar25 = &DAT_180a6d643;
             if (*(undefined1 **)(lVar48 + 8) != (undefined1 *)0x0) {
               puVar25 = *(undefined1 **)(lVar48 + 8);
@@ -1998,7 +2041,7 @@ LAB_180212ec3:
             if (local_328 < 0) {
               dVar52 = dVar52 + dVar13;
             }
-            lVar48 = FUN_180237b90(&local_348,dVar52);
+            lVar48 = format_double_2f(&local_348,dVar52);
             puVar25 = &DAT_180a6d643;
             if (*(undefined1 **)(lVar48 + 8) != (undefined1 *)0x0) {
               puVar25 = *(undefined1 **)(lVar48 + 8);
@@ -2025,7 +2068,7 @@ LAB_180212ec3:
             local_618 = (undefined1 *)0x0;
             local_608 = local_608 & 0xffffffff00000000;
             local_620 = rglString_base::vftable;
-            FUN_18021bd70(&local_598,local_588);
+            resource_desc_destruct_and_unlink(&local_598,local_588);
             local_6a0 = rglVarString::vftable;
             if (local_698 != (undefined1 *)0x0) {
               FUN_18074b280();
@@ -2114,33 +2157,42 @@ LAB_180212ec3:
 
 
 
-/* FUN_180213970 @ 0x180213970 */
+// Function: shader_compile_tree_unlink_left
+// Purpose: shader compile tree unlink left
+// Description: Renamed from FUN_180213970 (0x180213970). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* shader_compile_tree_unlink_left @ 0x180213970 */
 
-void FUN_180213970(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void shader_compile_tree_unlink_left(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-  FUN_18021bd70(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
+  resource_desc_destruct_and_unlink(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
   return;
 }
 
 
 
 
-/* FUN_1802139a0 @ 0x1802139a0 */
+// Function: shader_compile_tree_unlink_right
+// Purpose: shader compile tree unlink right
+// Description: Renamed from FUN_1802139a0 (0x1802139a0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* shader_compile_tree_unlink_right @ 0x1802139a0 */
 
-void FUN_1802139a0(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void shader_compile_tree_unlink_right(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-  FUN_18021bd70(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
+  resource_desc_destruct_and_unlink(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
   return;
 }
 
 
 
 
-/* FUN_1802139d0 @ 0x1802139d0 */
+// Function: vector_unique_uint64
+// Purpose: vector unique uint64
+// Description: Renamed from FUN_1802139d0 (0x1802139d0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* vector_unique_uint64 @ 0x1802139d0 */
 
-void FUN_1802139d0(longlong *param_1)
+void vector_unique_uint64(longlong *param_1)
 
 {
   ulonglong uVar1;
@@ -2236,9 +2288,12 @@ void FUN_1802139d0(longlong *param_1)
 
 
 
-/* FUN_180213be0 @ 0x180213be0 */
+// Function: vector_unique_uint32
+// Purpose: vector unique uint32
+// Description: Renamed from FUN_180213be0 (0x180213be0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* vector_unique_uint32 @ 0x180213be0 */
 
-void FUN_180213be0(longlong *param_1)
+void vector_unique_uint32(longlong *param_1)
 
 {
   ulonglong uVar1;
@@ -2334,9 +2389,12 @@ void FUN_180213be0(longlong *param_1)
 
 
 
-/* FUN_180213df0 @ 0x180213df0 */
+// Function: vector_size_uint64
+// Purpose: vector size uint64
+// Description: Renamed from FUN_180213df0 (0x180213df0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* vector_size_uint64 @ 0x180213df0 */
 
-longlong FUN_180213df0(longlong *param_1)
+longlong vector_size_uint64(longlong *param_1)
 
 {
   return param_1[1] - *param_1 >> 3;
@@ -2345,9 +2403,12 @@ longlong FUN_180213df0(longlong *param_1)
 
 
 
-/* FUN_180213e00 @ 0x180213e00 */
+// Function: vector_at_uint64
+// Purpose: vector at uint64
+// Description: Renamed from FUN_180213e00 (0x180213e00). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* vector_at_uint64 @ 0x180213e00 */
 
-longlong FUN_180213e00(longlong *param_1,longlong param_2)
+longlong vector_at_uint64(longlong *param_1,longlong param_2)
 
 {
   return *param_1 + param_2 * 8;
@@ -2356,9 +2417,12 @@ longlong FUN_180213e00(longlong *param_1,longlong param_2)
 
 
 
-/* FUN_180213e10 @ 0x180213e10 */
+// Function: shader_compile_entry_tree_lower_bound
+// Purpose: shader compile entry tree lower bound
+// Description: Renamed from FUN_180213e10 (0x180213e10). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* shader_compile_entry_tree_lower_bound @ 0x180213e10 */
 
-undefined8 * FUN_180213e10(undefined8 *param_1,longlong param_2,undefined8 param_3)
+undefined8 * shader_compile_entry_tree_lower_bound(undefined8 *param_1,longlong param_2,undefined8 param_3)
 
 {
   char cVar1;
@@ -2395,7 +2459,7 @@ undefined8 * FUN_180213e10(undefined8 *param_1,longlong param_2,undefined8 param
       local_70 = param_2 + 8;
       local_68 = param_2 + 0x14;
       local_60 = param_2;
-      cVar1 = FUN_18021efa0(&local_58,&local_88);
+      cVar1 = ulong_pair_compare_lt(&local_58,&local_88);
       if (cVar1 == '\0') {
         param_1 = puVar2;
         puVar2 = (undefined8 *)puVar3[1];
@@ -2419,10 +2483,10 @@ undefined8 * FUN_180213e10(undefined8 *param_1,longlong param_2,undefined8 param
     local_70 = param_2 + 8;
     local_68 = param_2 + 0x14;
     local_60 = param_2;
-    cVar1 = FUN_18021efa0(&local_88,&local_58);
+    cVar1 = ulong_pair_compare_lt(&local_88,&local_58);
     if (cVar1 == '\0') goto LAB_180213f72;
   }
-  param_1 = (undefined8 *)FUN_18021b6a0(puVar2,&local_res8,param_3,param_1,param_2);
+  param_1 = (undefined8 *)shader_compile_entry_tree_insert(puVar2,&local_res8,param_3,param_1,param_2);
   param_1 = (undefined8 *)*param_1;
 LAB_180213f72:
   return param_1 + 8;
@@ -2431,9 +2495,12 @@ LAB_180213f72:
 
 
 
-/* FUN_180213f90 @ 0x180213f90 */
+// Function: shader_compile_entry_tree_find
+// Purpose: shader compile entry tree find
+// Description: Renamed from FUN_180213f90 (0x180213f90). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* shader_compile_entry_tree_find @ 0x180213f90 */
 
-undefined8 * FUN_180213f90(undefined8 *param_1,undefined8 *param_2,longlong param_3)
+undefined8 * shader_compile_entry_tree_find(undefined8 *param_1,undefined8 *param_2,longlong param_3)
 
 {
   char cVar1;
@@ -2470,7 +2537,7 @@ undefined8 * FUN_180213f90(undefined8 *param_1,undefined8 *param_2,longlong para
       local_80 = param_3 + 8;
       local_78 = param_3 + 0x14;
       local_70 = param_3;
-      cVar1 = FUN_18021efa0(&local_68,&local_98);
+      cVar1 = ulong_pair_compare_lt(&local_68,&local_98);
       if (cVar1 == '\0') {
         puVar3 = (undefined8 *)puVar3[1];
         puVar2 = puVar4;
@@ -2492,7 +2559,7 @@ undefined8 * FUN_180213f90(undefined8 *param_1,undefined8 *param_2,longlong para
       local_90 = param_3 + 0x18;
       local_88 = param_3 + 0x10;
       local_70 = param_3;
-      cVar1 = FUN_18021efa0(&local_98,&local_68);
+      cVar1 = ulong_pair_compare_lt(&local_98,&local_68);
       if (cVar1 == '\0') {
         *param_2 = puVar2;
         return param_2;
@@ -2506,9 +2573,12 @@ undefined8 * FUN_180213f90(undefined8 *param_1,undefined8 *param_2,longlong para
 
 
 
-/* FUN_180214100 @ 0x180214100 */
+// Function: vector_destruct_0x50
+// Purpose: vector destruct 0x50
+// Description: Renamed from FUN_180214100 (0x180214100). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* vector_destruct_0x50 @ 0x180214100 */
 
-void FUN_180214100(longlong *param_1)
+void vector_destruct_0x50(longlong *param_1)
 
 {
   longlong lVar1;
@@ -2527,9 +2597,12 @@ void FUN_180214100(longlong *param_1)
 
 
 
-/* FUN_180214160 @ 0x180214160 */
+// Function: vector_clear_0x50
+// Purpose: vector clear 0x50
+// Description: Renamed from FUN_180214160 (0x180214160). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* vector_clear_0x50 @ 0x180214160 */
 
-void FUN_180214160(longlong *param_1)
+void vector_clear_0x50(longlong *param_1)
 
 {
   longlong lVar1;
@@ -2552,10 +2625,13 @@ void FUN_180214160(longlong *param_1)
 
 
 
-/* FUN_1802141c0 @ 0x1802141c0 */
+// Function: shader_request_hash_map_insert
+// Purpose: shader request hash map insert
+// Description: Renamed from FUN_1802141c0 (0x1802141c0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* shader_request_hash_map_insert @ 0x1802141c0 */
 
 undefined8 *
-FUN_1802141c0(longlong param_1,undefined8 *param_2,undefined8 param_3,longlong *param_4,
+shader_request_hash_map_insert(longlong param_1,undefined8 *param_2,undefined8 param_3,longlong *param_4,
              ulonglong param_5)
 
 {
@@ -2662,9 +2738,12 @@ LAB_180214242:
 
 
 
-/* FUN_1802143f0 @ 0x1802143f0 */
+// Function: vector_destruct_0x28
+// Purpose: vector destruct 0x28
+// Description: Renamed from FUN_1802143f0 (0x1802143f0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* vector_destruct_0x28 @ 0x1802143f0 */
 
-void FUN_1802143f0(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void vector_destruct_0x28(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 *puVar1;
@@ -2685,11 +2764,14 @@ void FUN_1802143f0(longlong *param_1,undefined8 param_2,undefined8 param_3,undef
 
 
 
-/* FUN_180214460 @ 0x180214460 */
+// Function: shader_compile_server_profile_resolve
+// Purpose: shader compile server profile resolve
+// Description: Renamed from FUN_180214460 (0x180214460). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* shader_compile_server_profile_resolve @ 0x180214460 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_180214460(undefined8 *param_1,longlong *param_2)
+void shader_compile_server_profile_resolve(undefined8 *param_1,longlong *param_2)
 
 {
   char cVar1;
@@ -2900,7 +2982,7 @@ LAB_180214553:
     local_148 = 1;
     local_150 = pRVar24;
     AcquireSRWLockShared(pRVar24);
-    FUN_180213f90(param_2[4] + 0x330,&local_210,local_170);
+    shader_compile_entry_tree_find(param_2[4] + 0x330,&local_210,local_170);
     if (local_210 != param_2[4] + 0x330) {
       uVar25 = *(uint *)(local_210 + 0x40);
       local_180 = uVar25;
@@ -2932,7 +3014,7 @@ LAB_180214c93:
       if (lVar17 != 0) {
         local_260 = local_170;
         local_268 = &local_60;
-        FUN_180217d90(param_1,param_2,lVar17,local_218[0]);
+        shader_compile_server_profile_lookup(param_1,param_2,lVar17,local_218[0]);
         plVar21 = local_220;
       }
     }
@@ -3104,7 +3186,7 @@ LAB_180214a65:
         AcquireSRWLockExclusive(pRVar24);
         local_f0 = 1;
         lVar17 = plVar19[100];
-        FUN_180219c80(lVar17,&local_130,&local_60);
+        shader_compile_server_tree_node_create(lVar17,&local_130,&local_60);
         if (local_130 != lVar17) {
           *(longlong *)(lVar17 + 0x20) = *(longlong *)(lVar17 + 0x20) + -1;
           FUN_180772760(local_130);
@@ -3119,7 +3201,7 @@ LAB_180214a65:
         local_100 = 1;
         lVar17 = param_2[4];
         lVar26 = lVar17 + 0x330;
-        FUN_180213f90(lVar26,&local_140,local_170);
+        shader_compile_entry_tree_find(lVar26,&local_140,local_170);
         if (local_140 != lVar26) {
           plVar21 = (longlong *)(lVar17 + 0x350);
           *plVar21 = *plVar21 + -1;
@@ -3154,7 +3236,7 @@ LAB_180214a65:
     local_120 = 1;
     local_118[0] = uVar25;
     local_110 = pRVar16;
-    FUN_18021c170(plVar21 + (longlong)iVar27 * 0xe + 8,local_70,local_118);
+    array_destruct_0x30(plVar21 + (longlong)iVar27 * 0xe + 8,local_70,local_118);
     ReleaseSRWLockExclusive(pRVar24);
   }
   puVar3 = local_188;
@@ -3199,7 +3281,7 @@ LAB_180214cf6:
     ReleaseSRWLockShared(pRVar24);
     puVar3 = local_188;
     if (plVar14 == plVar9) {
-      FUN_180210e60(DAT_180d95e90,local_188,*(undefined4 *)((longlong)param_2 + 0xa4),lVar17);
+      shader_compile_profile_invoke_by_index(DAT_180d95e90,local_188,*(undefined4 *)((longlong)param_2 + 0xa4),lVar17);
       local_e0 = 0;
       local_e8 = pRVar24;
       AcquireSRWLockExclusive(pRVar24);
@@ -3228,7 +3310,7 @@ LAB_180214cf6:
     }
   }
   else {
-    FUN_180210e60(DAT_180d95e90,local_188,*(undefined4 *)((longlong)param_2 + 0xa4));
+    shader_compile_profile_invoke_by_index(DAT_180d95e90,local_188,*(undefined4 *)((longlong)param_2 + 0xa4));
     local_d0 = 0;
     local_d8 = pRVar24;
     AcquireSRWLockExclusive(pRVar24);
@@ -3274,11 +3356,14 @@ LAB_180214f70:
 
 
 
-/* FUN_180214fd0 @ 0x180214fd0 */
+// Function: shader_compile_server_profile_load
+// Purpose: shader compile server profile load
+// Description: Renamed from FUN_180214fd0 (0x180214fd0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* shader_compile_server_profile_load @ 0x180214fd0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_180214fd0(longlong param_1,longlong *param_2)
+void shader_compile_server_profile_load(longlong param_1,longlong *param_2)
 
 {
   char cVar1;
@@ -3488,7 +3573,7 @@ LAB_1802150c3:
     local_148 = 1;
     local_150 = pRVar23;
     AcquireSRWLockShared(pRVar23);
-    FUN_180213f90(param_2[4] + 0x330,&local_210,local_170);
+    shader_compile_entry_tree_find(param_2[4] + 0x330,&local_210,local_170);
     if (local_210 != param_2[4] + 0x330) {
       uVar24 = *(uint *)(local_210 + 0x40);
       local_180 = uVar24;
@@ -3520,7 +3605,7 @@ LAB_180215803:
       if (lVar16 != 0) {
         local_260 = local_170;
         local_268 = &local_60;
-        FUN_180218340(param_1,param_2,lVar16,local_218[0]);
+        shader_compile_server_profile_index_find(param_1,param_2,lVar16,local_218[0]);
         plVar20 = local_220;
       }
     }
@@ -3692,7 +3777,7 @@ LAB_1802155d7:
         AcquireSRWLockExclusive(pRVar23);
         local_f0 = 1;
         lVar16 = plVar18[100];
-        FUN_180219c80(lVar16,&local_130,&local_60);
+        shader_compile_server_tree_node_create(lVar16,&local_130,&local_60);
         if (local_130 != lVar16) {
           *(longlong *)(lVar16 + 0x20) = *(longlong *)(lVar16 + 0x20) + -1;
           FUN_180772760(local_130);
@@ -3707,7 +3792,7 @@ LAB_1802155d7:
         local_100 = 1;
         lVar16 = param_2[4];
         lVar25 = lVar16 + 0x330;
-        FUN_180213f90(lVar25,&local_140,local_170);
+        shader_compile_entry_tree_find(lVar25,&local_140,local_170);
         if (local_140 != lVar25) {
           plVar20 = (longlong *)(lVar16 + 0x350);
           *plVar20 = *plVar20 + -1;
@@ -3742,7 +3827,7 @@ LAB_1802155d7:
     local_120 = 1;
     local_118[0] = uVar24;
     local_110 = pRVar15;
-    FUN_18021c170(plVar20 + (longlong)iVar26 * 0xe + 8,local_70,local_118);
+    array_destruct_0x30(plVar20 + (longlong)iVar26 * 0xe + 8,local_70,local_118);
     ReleaseSRWLockExclusive(pRVar23);
   }
   lVar16 = local_188;
@@ -3787,7 +3872,7 @@ LAB_180215866:
     ReleaseSRWLockShared(pRVar23);
     lVar25 = local_188;
     if (plVar13 == plVar8) {
-      FUN_180210e60(DAT_180d95e90,local_188,*(undefined4 *)((longlong)param_2 + 0xa4),lVar16);
+      shader_compile_profile_invoke_by_index(DAT_180d95e90,local_188,*(undefined4 *)((longlong)param_2 + 0xa4),lVar16);
       local_e0 = 0;
       local_e8 = pRVar23;
       AcquireSRWLockExclusive(pRVar23);
@@ -3816,7 +3901,7 @@ LAB_180215866:
     }
   }
   else {
-    FUN_180210e60(DAT_180d95e90,local_188,*(undefined4 *)((longlong)param_2 + 0xa4));
+    shader_compile_profile_invoke_by_index(DAT_180d95e90,local_188,*(undefined4 *)((longlong)param_2 + 0xa4));
     local_d0 = 0;
     local_d8 = pRVar23;
     AcquireSRWLockExclusive(pRVar23);
@@ -3862,11 +3947,14 @@ LAB_180215ae0:
 
 
 
-/* FUN_180215b40 @ 0x180215b40 */
+// Function: shader_compile_server_profile_store
+// Purpose: shader compile server profile store
+// Description: Renamed from FUN_180215b40 (0x180215b40). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* shader_compile_server_profile_store @ 0x180215b40 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_180215b40(longlong param_1,longlong *param_2)
+void shader_compile_server_profile_store(longlong param_1,longlong *param_2)
 
 {
   char cVar1;
@@ -4076,7 +4164,7 @@ LAB_180215c33:
     local_148 = 1;
     local_150 = pRVar23;
     AcquireSRWLockShared(pRVar23);
-    FUN_180213f90(param_2[4] + 0x330,&local_210,local_170);
+    shader_compile_entry_tree_find(param_2[4] + 0x330,&local_210,local_170);
     if (local_210 != param_2[4] + 0x330) {
       uVar24 = *(uint *)(local_210 + 0x40);
       local_180 = uVar24;
@@ -4108,7 +4196,7 @@ LAB_180216373:
       if (lVar16 != 0) {
         local_260 = local_170;
         local_268 = &local_60;
-        FUN_1802188f0(param_1,param_2,lVar16,local_218[0]);
+        shader_compile_server_profile_index_insert(param_1,param_2,lVar16,local_218[0]);
         plVar20 = local_220;
       }
     }
@@ -4280,7 +4368,7 @@ LAB_180216147:
         AcquireSRWLockExclusive(pRVar23);
         local_f0 = 1;
         lVar16 = plVar18[100];
-        FUN_180219c80(lVar16,&local_130,&local_60);
+        shader_compile_server_tree_node_create(lVar16,&local_130,&local_60);
         if (local_130 != lVar16) {
           *(longlong *)(lVar16 + 0x20) = *(longlong *)(lVar16 + 0x20) + -1;
           FUN_180772760(local_130);
@@ -4295,7 +4383,7 @@ LAB_180216147:
         local_100 = 1;
         lVar16 = param_2[4];
         lVar25 = lVar16 + 0x330;
-        FUN_180213f90(lVar25,&local_140,local_170);
+        shader_compile_entry_tree_find(lVar25,&local_140,local_170);
         if (local_140 != lVar25) {
           plVar20 = (longlong *)(lVar16 + 0x350);
           *plVar20 = *plVar20 + -1;
@@ -4330,7 +4418,7 @@ LAB_180216147:
     local_120 = 1;
     local_118[0] = uVar24;
     local_110 = pRVar15;
-    FUN_18021c170(plVar20 + (longlong)iVar26 * 0xe + 8,local_70,local_118);
+    array_destruct_0x30(plVar20 + (longlong)iVar26 * 0xe + 8,local_70,local_118);
     ReleaseSRWLockExclusive(pRVar23);
   }
   lVar16 = local_188;
@@ -4375,7 +4463,7 @@ LAB_1802163d6:
     ReleaseSRWLockShared(pRVar23);
     lVar25 = local_188;
     if (plVar13 == plVar8) {
-      FUN_180210e60(DAT_180d95e90,local_188,*(undefined4 *)((longlong)param_2 + 0xa4),lVar16);
+      shader_compile_profile_invoke_by_index(DAT_180d95e90,local_188,*(undefined4 *)((longlong)param_2 + 0xa4),lVar16);
       local_e0 = 0;
       local_e8 = pRVar23;
       AcquireSRWLockExclusive(pRVar23);
@@ -4404,7 +4492,7 @@ LAB_1802163d6:
     }
   }
   else {
-    FUN_180210e60(DAT_180d95e90,local_188,*(undefined4 *)((longlong)param_2 + 0xa4));
+    shader_compile_profile_invoke_by_index(DAT_180d95e90,local_188,*(undefined4 *)((longlong)param_2 + 0xa4));
     local_d0 = 0;
     local_d8 = pRVar23;
     AcquireSRWLockExclusive(pRVar23);
@@ -4450,11 +4538,14 @@ LAB_180216650:
 
 
 
-/* FUN_1802166b0 @ 0x1802166b0 */
+// Function: shader_compile_server_profile_create
+// Purpose: shader compile server profile create
+// Description: Renamed from FUN_1802166b0 (0x1802166b0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* shader_compile_server_profile_create @ 0x1802166b0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_1802166b0(longlong param_1,longlong *param_2)
+void shader_compile_server_profile_create(longlong param_1,longlong *param_2)
 
 {
   char cVar1;
@@ -4664,7 +4755,7 @@ LAB_1802167a3:
     local_148 = 1;
     local_150 = pRVar23;
     AcquireSRWLockShared(pRVar23);
-    FUN_180213f90(param_2[4] + 0x330,&local_210,local_170);
+    shader_compile_entry_tree_find(param_2[4] + 0x330,&local_210,local_170);
     if (local_210 != param_2[4] + 0x330) {
       uVar24 = *(uint *)(local_210 + 0x40);
       local_180 = uVar24;
@@ -4696,7 +4787,7 @@ LAB_180216ee3:
       if (lVar16 != 0) {
         local_260 = local_170;
         local_268 = &local_60;
-        FUN_180218ea0(param_1,param_2,lVar16,local_218[0]);
+        shader_compile_server_profile_index_erase(param_1,param_2,lVar16,local_218[0]);
         plVar20 = local_220;
       }
     }
@@ -4868,7 +4959,7 @@ LAB_180216cb7:
         AcquireSRWLockExclusive(pRVar23);
         local_f0 = 1;
         lVar16 = plVar18[100];
-        FUN_180219c80(lVar16,&local_130,&local_60);
+        shader_compile_server_tree_node_create(lVar16,&local_130,&local_60);
         if (local_130 != lVar16) {
           *(longlong *)(lVar16 + 0x20) = *(longlong *)(lVar16 + 0x20) + -1;
           FUN_180772760(local_130);
@@ -4883,7 +4974,7 @@ LAB_180216cb7:
         local_100 = 1;
         lVar16 = param_2[4];
         lVar25 = lVar16 + 0x330;
-        FUN_180213f90(lVar25,&local_140,local_170);
+        shader_compile_entry_tree_find(lVar25,&local_140,local_170);
         if (local_140 != lVar25) {
           plVar20 = (longlong *)(lVar16 + 0x350);
           *plVar20 = *plVar20 + -1;
@@ -4918,7 +5009,7 @@ LAB_180216cb7:
     local_120 = 1;
     local_118[0] = uVar24;
     local_110 = pRVar15;
-    FUN_18021c170(plVar20 + (longlong)iVar26 * 0xe + 8,local_70,local_118);
+    array_destruct_0x30(plVar20 + (longlong)iVar26 * 0xe + 8,local_70,local_118);
     ReleaseSRWLockExclusive(pRVar23);
   }
   lVar16 = local_188;
@@ -4963,7 +5054,7 @@ LAB_180216f46:
     ReleaseSRWLockShared(pRVar23);
     lVar25 = local_188;
     if (plVar13 == plVar8) {
-      FUN_180210e60(DAT_180d95e90,local_188,*(undefined4 *)((longlong)param_2 + 0xa4),lVar16);
+      shader_compile_profile_invoke_by_index(DAT_180d95e90,local_188,*(undefined4 *)((longlong)param_2 + 0xa4),lVar16);
       local_e0 = 0;
       local_e8 = pRVar23;
       AcquireSRWLockExclusive(pRVar23);
@@ -4992,7 +5083,7 @@ LAB_180216f46:
     }
   }
   else {
-    FUN_180210e60(DAT_180d95e90,local_188,*(undefined4 *)((longlong)param_2 + 0xa4));
+    shader_compile_profile_invoke_by_index(DAT_180d95e90,local_188,*(undefined4 *)((longlong)param_2 + 0xa4));
     local_d0 = 0;
     local_d8 = pRVar23;
     AcquireSRWLockExclusive(pRVar23);
@@ -5038,11 +5129,14 @@ LAB_1802171c0:
 
 
 
-/* FUN_180217220 @ 0x180217220 */
+// Function: shader_compile_server_profile_update
+// Purpose: shader compile server profile update
+// Description: Renamed from FUN_180217220 (0x180217220). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* shader_compile_server_profile_update @ 0x180217220 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_180217220(longlong param_1,longlong *param_2)
+void shader_compile_server_profile_update(longlong param_1,longlong *param_2)
 
 {
   char cVar1;
@@ -5252,7 +5346,7 @@ LAB_180217313:
     local_148 = 1;
     local_150 = pRVar23;
     AcquireSRWLockShared(pRVar23);
-    FUN_180213f90(param_2[4] + 0x330,&local_210,local_170);
+    shader_compile_entry_tree_find(param_2[4] + 0x330,&local_210,local_170);
     if (local_210 != param_2[4] + 0x330) {
       uVar24 = *(uint *)(local_210 + 0x40);
       local_180 = uVar24;
@@ -5284,7 +5378,7 @@ LAB_180217a53:
       if (lVar16 != 0) {
         local_260 = local_170;
         local_268 = &local_60;
-        FUN_180219450(param_1,param_2,lVar16,local_218[0]);
+        shader_compile_server_profile_build(param_1,param_2,lVar16,local_218[0]);
         plVar20 = local_220;
       }
     }
@@ -5456,7 +5550,7 @@ LAB_180217827:
         AcquireSRWLockExclusive(pRVar23);
         local_f0 = 1;
         lVar16 = plVar18[100];
-        FUN_180219c80(lVar16,&local_130,&local_60);
+        shader_compile_server_tree_node_create(lVar16,&local_130,&local_60);
         if (local_130 != lVar16) {
           *(longlong *)(lVar16 + 0x20) = *(longlong *)(lVar16 + 0x20) + -1;
           FUN_180772760(local_130);
@@ -5471,7 +5565,7 @@ LAB_180217827:
         local_100 = 1;
         lVar16 = param_2[4];
         lVar25 = lVar16 + 0x330;
-        FUN_180213f90(lVar25,&local_140,local_170);
+        shader_compile_entry_tree_find(lVar25,&local_140,local_170);
         if (local_140 != lVar25) {
           plVar20 = (longlong *)(lVar16 + 0x350);
           *plVar20 = *plVar20 + -1;
@@ -5506,7 +5600,7 @@ LAB_180217827:
     local_120 = 1;
     local_118[0] = uVar24;
     local_110 = pRVar15;
-    FUN_18021c170(plVar20 + (longlong)iVar26 * 0xe + 8,local_70,local_118);
+    array_destruct_0x30(plVar20 + (longlong)iVar26 * 0xe + 8,local_70,local_118);
     ReleaseSRWLockExclusive(pRVar23);
   }
   lVar16 = local_188;
@@ -5551,7 +5645,7 @@ LAB_180217ab6:
     ReleaseSRWLockShared(pRVar23);
     lVar25 = local_188;
     if (plVar13 == plVar8) {
-      FUN_180210e60(DAT_180d95e90,local_188,*(undefined4 *)((longlong)param_2 + 0xa4),lVar16);
+      shader_compile_profile_invoke_by_index(DAT_180d95e90,local_188,*(undefined4 *)((longlong)param_2 + 0xa4),lVar16);
       local_e0 = 0;
       local_e8 = pRVar23;
       AcquireSRWLockExclusive(pRVar23);
@@ -5580,7 +5674,7 @@ LAB_180217ab6:
     }
   }
   else {
-    FUN_180210e60(DAT_180d95e90,local_188,*(undefined4 *)((longlong)param_2 + 0xa4));
+    shader_compile_profile_invoke_by_index(DAT_180d95e90,local_188,*(undefined4 *)((longlong)param_2 + 0xa4));
     local_d0 = 0;
     local_d8 = pRVar23;
     AcquireSRWLockExclusive(pRVar23);
@@ -5626,9 +5720,12 @@ LAB_180217d30:
 
 
 
-/* FUN_180217d90 @ 0x180217d90 */
+// Function: shader_compile_server_profile_lookup
+// Purpose: shader compile server profile lookup
+// Description: Renamed from FUN_180217d90 (0x180217d90). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* shader_compile_server_profile_lookup @ 0x180217d90 */
 
-void FUN_180217d90(undefined8 *param_1,longlong param_2,void *param_3,int param_4,undefined8 param_5
+void shader_compile_server_profile_lookup(undefined8 *param_1,longlong param_2,void *param_3,int param_4,undefined8 param_5
                   )
 
 {
@@ -5736,10 +5833,10 @@ LAB_180217ecd:
       ReleaseSRWLockExclusive(local_120);
       *(void **)(piVar5 + 2) = param_3;
       piVar5[4] = param_4;
-      iVar10 = FUN_18021f130(puVar1);
+      iVar10 = rgl_shader_compile_server_base_node_find(puVar1);
       *piVar5 = iVar10;
       local_128 = iVar10;
-      cVar7 = FUN_180210e60(DAT_180d95e90,param_1,*(undefined4 *)(param_2 + 0xa4),param_3);
+      cVar7 = shader_compile_profile_invoke_by_index(DAT_180d95e90,param_1,*(undefined4 *)(param_2 + 0xa4),param_3);
       if (cVar7 == '\0') {
         piVar5[2] = 0;
         piVar5[3] = 0;
@@ -5800,7 +5897,7 @@ LAB_180217ecd:
         *(int *)(local_c8 + 2) = param_4;
         *(int *)(local_c8 + 3) = iVar10;
         local_d0[0] = iVar10;
-        FUN_18021c170(lVar14 + 0x40,local_60,local_d0);
+        array_destruct_0x30(lVar14 + 0x40,local_60,local_d0);
 LAB_1802182b5:
         ReleaseSRWLockExclusive(local_120);
       }
@@ -5866,10 +5963,10 @@ LAB_18021804c:
       }
       if (((puVar12 == puVar1) || (puVar12[5] == 0)) ||
          (_Dst = local_140, *(char *)(puVar12[5] + 0x38) == '\0')) {
-        FUN_180210e60(DAT_180d95e90,param_1,*(undefined4 *)(param_2 + 0xa4),*puVar6);
+        shader_compile_profile_invoke_by_index(DAT_180d95e90,param_1,*(undefined4 *)(param_2 + 0xa4),*puVar6);
         local_110 = CONCAT44(local_110._4_4_,*(undefined4 *)(puVar6 + 3));
         local_108 = param_1;
-        FUN_18021c170(puVar1,local_70,&local_110);
+        array_destruct_0x30(puVar1,local_70,&local_110);
       }
       else {
         *(undefined8 *)(piVar5 + 6) = *(undefined8 *)(*(longlong *)puVar12[5] + 0x18);
@@ -5884,9 +5981,12 @@ LAB_18021804c:
 
 
 
-/* FUN_180218340 @ 0x180218340 */
+// Function: shader_compile_server_profile_index_find
+// Purpose: shader compile server profile index find
+// Description: Renamed from FUN_180218340 (0x180218340). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* shader_compile_server_profile_index_find @ 0x180218340 */
 
-void FUN_180218340(longlong param_1,longlong param_2,void *param_3,int param_4,undefined8 param_5)
+void shader_compile_server_profile_index_find(longlong param_1,longlong param_2,void *param_3,int param_4,undefined8 param_5)
 
 {
   undefined8 *puVar1;
@@ -5993,10 +6093,10 @@ LAB_18021847d:
       ReleaseSRWLockExclusive(local_120);
       *(void **)(piVar5 + 2) = param_3;
       piVar5[4] = param_4;
-      iVar10 = FUN_18021f130(puVar1);
+      iVar10 = rgl_shader_compile_server_base_node_find(puVar1);
       *piVar5 = iVar10;
       local_128 = iVar10;
-      cVar7 = FUN_180210e60(DAT_180d95e90,param_1,*(undefined4 *)(param_2 + 0xa4),param_3);
+      cVar7 = shader_compile_profile_invoke_by_index(DAT_180d95e90,param_1,*(undefined4 *)(param_2 + 0xa4),param_3);
       if (cVar7 == '\0') {
         piVar5[2] = 0;
         piVar5[3] = 0;
@@ -6057,7 +6157,7 @@ LAB_18021847d:
         *(int *)(local_c8 + 2) = param_4;
         *(int *)(local_c8 + 3) = iVar10;
         local_d0[0] = iVar10;
-        FUN_18021c170(lVar14 + 0x40,local_60,local_d0);
+        array_destruct_0x30(lVar14 + 0x40,local_60,local_d0);
 LAB_180218868:
         ReleaseSRWLockExclusive(local_120);
       }
@@ -6123,10 +6223,10 @@ LAB_1802185fd:
       }
       if (((puVar12 == puVar1) || (puVar12[5] == 0)) ||
          (_Dst = local_140, *(char *)(puVar12[5] + 0x38) == '\0')) {
-        FUN_180210e60(DAT_180d95e90,param_1,*(undefined4 *)(param_2 + 0xa4),*puVar6);
+        shader_compile_profile_invoke_by_index(DAT_180d95e90,param_1,*(undefined4 *)(param_2 + 0xa4),*puVar6);
         local_110 = CONCAT44(local_110._4_4_,*(undefined4 *)(puVar6 + 3));
         local_108 = param_1;
-        FUN_18021c170(puVar1,local_70,&local_110);
+        array_destruct_0x30(puVar1,local_70,&local_110);
       }
       else {
         *(undefined8 *)(piVar5 + 6) = *(undefined8 *)(*(longlong *)(puVar12[5] + 0x18) + 0x18);
@@ -6141,9 +6241,12 @@ LAB_1802185fd:
 
 
 
-/* FUN_1802188f0 @ 0x1802188f0 */
+// Function: shader_compile_server_profile_index_insert
+// Purpose: shader compile server profile index insert
+// Description: Renamed from FUN_1802188f0 (0x1802188f0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* shader_compile_server_profile_index_insert @ 0x1802188f0 */
 
-void FUN_1802188f0(longlong param_1,longlong param_2,void *param_3,int param_4,undefined8 param_5)
+void shader_compile_server_profile_index_insert(longlong param_1,longlong param_2,void *param_3,int param_4,undefined8 param_5)
 
 {
   undefined8 *puVar1;
@@ -6250,10 +6353,10 @@ LAB_180218a2d:
       ReleaseSRWLockExclusive(local_120);
       *(void **)(piVar5 + 2) = param_3;
       piVar5[4] = param_4;
-      iVar10 = FUN_18021f130(puVar1);
+      iVar10 = rgl_shader_compile_server_base_node_find(puVar1);
       *piVar5 = iVar10;
       local_128 = iVar10;
-      cVar7 = FUN_180210e60(DAT_180d95e90,param_1,*(undefined4 *)(param_2 + 0xa4),param_3);
+      cVar7 = shader_compile_profile_invoke_by_index(DAT_180d95e90,param_1,*(undefined4 *)(param_2 + 0xa4),param_3);
       if (cVar7 == '\0') {
         piVar5[2] = 0;
         piVar5[3] = 0;
@@ -6314,7 +6417,7 @@ LAB_180218a2d:
         *(int *)(local_c8 + 2) = param_4;
         *(int *)(local_c8 + 3) = iVar10;
         local_d0[0] = iVar10;
-        FUN_18021c170(lVar14 + 0x40,local_60,local_d0);
+        array_destruct_0x30(lVar14 + 0x40,local_60,local_d0);
 LAB_180218e18:
         ReleaseSRWLockExclusive(local_120);
       }
@@ -6380,10 +6483,10 @@ LAB_180218bad:
       }
       if (((puVar12 == puVar1) || (puVar12[5] == 0)) ||
          (_Dst = local_140, *(char *)(puVar12[5] + 0x38) == '\0')) {
-        FUN_180210e60(DAT_180d95e90,param_1,*(undefined4 *)(param_2 + 0xa4),*puVar6);
+        shader_compile_profile_invoke_by_index(DAT_180d95e90,param_1,*(undefined4 *)(param_2 + 0xa4),*puVar6);
         local_110 = CONCAT44(local_110._4_4_,*(undefined4 *)(puVar6 + 3));
         local_108 = param_1;
-        FUN_18021c170(puVar1,local_70,&local_110);
+        array_destruct_0x30(puVar1,local_70,&local_110);
       }
       else {
         *(undefined8 *)(piVar5 + 6) = *(undefined8 *)(*(longlong *)(puVar12[5] + 0x28) + 0x18);
@@ -6398,9 +6501,12 @@ LAB_180218bad:
 
 
 
-/* FUN_180218ea0 @ 0x180218ea0 */
+// Function: shader_compile_server_profile_index_erase
+// Purpose: shader compile server profile index erase
+// Description: Renamed from FUN_180218ea0 (0x180218ea0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* shader_compile_server_profile_index_erase @ 0x180218ea0 */
 
-void FUN_180218ea0(longlong param_1,longlong param_2,void *param_3,int param_4,undefined8 param_5)
+void shader_compile_server_profile_index_erase(longlong param_1,longlong param_2,void *param_3,int param_4,undefined8 param_5)
 
 {
   undefined8 *puVar1;
@@ -6507,10 +6613,10 @@ LAB_180218fdd:
       ReleaseSRWLockExclusive(local_120);
       *(void **)(piVar5 + 2) = param_3;
       piVar5[4] = param_4;
-      iVar10 = FUN_18021f130(puVar1);
+      iVar10 = rgl_shader_compile_server_base_node_find(puVar1);
       *piVar5 = iVar10;
       local_128 = iVar10;
-      cVar7 = FUN_180210e60(DAT_180d95e90,param_1,*(undefined4 *)(param_2 + 0xa4),param_3);
+      cVar7 = shader_compile_profile_invoke_by_index(DAT_180d95e90,param_1,*(undefined4 *)(param_2 + 0xa4),param_3);
       if (cVar7 == '\0') {
         piVar5[2] = 0;
         piVar5[3] = 0;
@@ -6571,7 +6677,7 @@ LAB_180218fdd:
         *(int *)(local_c8 + 2) = param_4;
         *(int *)(local_c8 + 3) = iVar10;
         local_d0[0] = iVar10;
-        FUN_18021c170(lVar14 + 0x40,local_60,local_d0);
+        array_destruct_0x30(lVar14 + 0x40,local_60,local_d0);
 LAB_1802193c8:
         ReleaseSRWLockExclusive(local_120);
       }
@@ -6637,10 +6743,10 @@ LAB_18021915d:
       }
       if (((puVar12 == puVar1) || (puVar12[5] == 0)) ||
          (_Dst = local_140, *(char *)(puVar12[5] + 0x38) == '\0')) {
-        FUN_180210e60(DAT_180d95e90,param_1,*(undefined4 *)(param_2 + 0xa4),*puVar6);
+        shader_compile_profile_invoke_by_index(DAT_180d95e90,param_1,*(undefined4 *)(param_2 + 0xa4),*puVar6);
         local_110 = CONCAT44(local_110._4_4_,*(undefined4 *)(puVar6 + 3));
         local_108 = param_1;
-        FUN_18021c170(puVar1,local_70,&local_110);
+        array_destruct_0x30(puVar1,local_70,&local_110);
       }
       else {
         *(undefined8 *)(piVar5 + 6) = *(undefined8 *)(*(longlong *)(puVar12[5] + 0x20) + 0x18);
@@ -6655,9 +6761,12 @@ LAB_18021915d:
 
 
 
-/* FUN_180219450 @ 0x180219450 */
+// Function: shader_compile_server_profile_build
+// Purpose: shader compile server profile build
+// Description: Renamed from FUN_180219450 (0x180219450). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* shader_compile_server_profile_build @ 0x180219450 */
 
-void FUN_180219450(longlong param_1,longlong param_2,void *param_3,int param_4,undefined8 param_5)
+void shader_compile_server_profile_build(longlong param_1,longlong param_2,void *param_3,int param_4,undefined8 param_5)
 
 {
   undefined8 *puVar1;
@@ -6764,10 +6873,10 @@ LAB_18021958d:
       ReleaseSRWLockExclusive(local_120);
       *(void **)(piVar5 + 2) = param_3;
       piVar5[4] = param_4;
-      iVar10 = FUN_18021f130(puVar1);
+      iVar10 = rgl_shader_compile_server_base_node_find(puVar1);
       *piVar5 = iVar10;
       local_128 = iVar10;
-      cVar7 = FUN_180210e60(DAT_180d95e90,param_1,*(undefined4 *)(param_2 + 0xa4),param_3);
+      cVar7 = shader_compile_profile_invoke_by_index(DAT_180d95e90,param_1,*(undefined4 *)(param_2 + 0xa4),param_3);
       if (cVar7 == '\0') {
         piVar5[2] = 0;
         piVar5[3] = 0;
@@ -6828,7 +6937,7 @@ LAB_18021958d:
         *(int *)(local_c8 + 2) = param_4;
         *(int *)(local_c8 + 3) = iVar10;
         local_d0[0] = iVar10;
-        FUN_18021c170(lVar14 + 0x40,local_60,local_d0);
+        array_destruct_0x30(lVar14 + 0x40,local_60,local_d0);
 LAB_180219978:
         ReleaseSRWLockExclusive(local_120);
       }
@@ -6894,10 +7003,10 @@ LAB_18021970d:
       }
       if (((puVar12 == puVar1) || (puVar12[5] == 0)) ||
          (_Dst = local_140, *(char *)(puVar12[5] + 0x38) == '\0')) {
-        FUN_180210e60(DAT_180d95e90,param_1,*(undefined4 *)(param_2 + 0xa4),*puVar6);
+        shader_compile_profile_invoke_by_index(DAT_180d95e90,param_1,*(undefined4 *)(param_2 + 0xa4),*puVar6);
         local_110 = CONCAT44(local_110._4_4_,*(undefined4 *)(puVar6 + 3));
         local_108 = param_1;
-        FUN_18021c170(puVar1,local_70,&local_110);
+        array_destruct_0x30(puVar1,local_70,&local_110);
       }
       else {
         *(undefined8 *)(piVar5 + 6) = *(undefined8 *)(*(longlong *)(puVar12[5] + 8) + 0x18);
@@ -6912,9 +7021,12 @@ LAB_18021970d:
 
 
 
-/* FUN_180219a00 @ 0x180219a00 */
+// Function: shader_compile_server_tree_allocate
+// Purpose: shader compile server tree allocate
+// Description: Renamed from FUN_180219a00 (0x180219a00). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* shader_compile_server_tree_allocate @ 0x180219a00 */
 
-undefined8 * FUN_180219a00(longlong *param_1,undefined8 *param_2,undefined8 *param_3)
+undefined8 * shader_compile_server_tree_allocate(longlong *param_1,undefined8 *param_2,undefined8 *param_3)
 
 {
   undefined4 uVar1;
@@ -6978,9 +7090,12 @@ LAB_180219ab7:
 
 
 
-/* FUN_180219b40 @ 0x180219b40 */
+// Function: shader_compile_server_tree_node_compare
+// Purpose: shader compile server tree node compare
+// Description: Renamed from FUN_180219b40 (0x180219b40). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* shader_compile_server_tree_node_compare @ 0x180219b40 */
 
-longlong FUN_180219b40(undefined8 *param_1,uint *param_2)
+longlong shader_compile_server_tree_node_compare(undefined8 *param_1,uint *param_2)
 
 {
   bool bVar1;
@@ -7036,14 +7151,14 @@ LAB_180219bba:
               (*(byte *)((longlong)puVar2 + 0x32) <= *(byte *)((longlong)param_2 + 0x12)))))))))))))
         )))) goto LAB_180219c6e;
   }
-  puVar2 = (undefined8 *)FUN_18021da00(param_1,puVar2,&local_res8,param_2);
+  puVar2 = (undefined8 *)string_pair_reset_b(param_1,puVar2,&local_res8,param_2);
   cVar5 = local_res8;
   if (puVar2 == (undefined8 *)0x0) {
-    puVar2 = (undefined8 *)FUN_18021dfb0(param_1,&local_res8,param_2);
+    puVar2 = (undefined8 *)string_pair_move_data_b(param_1,&local_res8,param_2);
     if (local_res8 == '\0') goto LAB_180219c6e;
     cVar5 = '\0';
   }
-  FUN_18021d910(param_1,&local_res8,puVar2,cVar5,param_2);
+  string_pair_reset_a(param_1,&local_res8,puVar2,cVar5,param_2);
   puVar2 = (undefined8 *)CONCAT71(uStackX_9,local_res8);
 LAB_180219c6e:
   return (longlong)puVar2 + 0x34;
@@ -7052,9 +7167,12 @@ LAB_180219c6e:
 
 
 
-/* FUN_180219c80 @ 0x180219c80 */
+// Function: shader_compile_server_tree_node_create
+// Purpose: shader compile server tree node create
+// Description: Renamed from FUN_180219c80 (0x180219c80). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* shader_compile_server_tree_node_create @ 0x180219c80 */
 
-undefined8 * FUN_180219c80(undefined8 *param_1,undefined8 *param_2,uint *param_3)
+undefined8 * shader_compile_server_tree_node_create(undefined8 *param_1,undefined8 *param_2,uint *param_3)
 
 {
   uint uVar1;
@@ -7128,9 +7246,12 @@ LAB_180219d73:
 
 
 
-/* FUN_180219d90 @ 0x180219d90 */
+// Function: shader_compile_server_tree_node_compare_b
+// Purpose: shader compile server tree node compare b
+// Description: Renamed from FUN_180219d90 (0x180219d90). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* shader_compile_server_tree_node_compare_b @ 0x180219d90 */
 
-longlong FUN_180219d90(undefined8 *param_1,uint *param_2)
+longlong shader_compile_server_tree_node_compare_b(undefined8 *param_1,uint *param_2)
 
 {
   bool bVar1;
@@ -7186,14 +7307,14 @@ LAB_180219e0a:
               (*(byte *)((longlong)puVar2 + 0x32) <= *(byte *)((longlong)param_2 + 0x12)))))))))))))
         )))) goto LAB_180219ebe;
   }
-  puVar2 = (undefined8 *)FUN_18021da00(param_1,puVar2,&local_res8,param_2);
+  puVar2 = (undefined8 *)string_pair_reset_b(param_1,puVar2,&local_res8,param_2);
   cVar5 = local_res8;
   if (puVar2 == (undefined8 *)0x0) {
-    puVar2 = (undefined8 *)FUN_18021dfb0(param_1,&local_res8,param_2);
+    puVar2 = (undefined8 *)string_pair_move_data_b(param_1,&local_res8,param_2);
     if (local_res8 == '\0') goto LAB_180219ebe;
     cVar5 = '\0';
   }
-  FUN_18021dba0(param_1,&local_res8,puVar2,cVar5,param_2);
+  string_pair_copy_data_a(param_1,&local_res8,puVar2,cVar5,param_2);
   puVar2 = (undefined8 *)CONCAT71(uStackX_9,local_res8);
 LAB_180219ebe:
   return (longlong)puVar2 + 0x34;
@@ -7202,11 +7323,14 @@ LAB_180219ebe:
 
 
 
-/* FUN_180219ed0 @ 0x180219ed0 */
+// Function: shader_compile_server_tree_destruct
+// Purpose: shader compile server tree destruct
+// Description: Renamed from FUN_180219ed0 (0x180219ed0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* shader_compile_server_tree_destruct @ 0x180219ed0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_180219ed0(longlong param_1,longlong *param_2)
+void shader_compile_server_tree_destruct(longlong param_1,longlong *param_2)
 
 {
   char cVar1;
@@ -7416,7 +7540,7 @@ LAB_180219fc3:
     local_148 = 1;
     local_150 = pRVar23;
     AcquireSRWLockShared(pRVar23);
-    FUN_180213f90(param_2[4] + 0x330,&local_210,local_170);
+    shader_compile_entry_tree_find(param_2[4] + 0x330,&local_210,local_170);
     if (local_210 != param_2[4] + 0x330) {
       uVar24 = *(uint *)(local_210 + 0x40);
       local_180 = uVar24;
@@ -7448,7 +7572,7 @@ LAB_18021a703:
       if (lVar16 != 0) {
         local_260 = local_170;
         local_268 = &local_60;
-        FUN_18021af50(param_1,param_2,lVar16,local_218[0]);
+        shader_compile_server_profile_resolve_b(param_1,param_2,lVar16,local_218[0]);
         plVar20 = local_220;
       }
     }
@@ -7620,7 +7744,7 @@ LAB_18021a4d7:
         AcquireSRWLockExclusive(pRVar23);
         local_f0 = 1;
         lVar16 = plVar18[100];
-        FUN_180219c80(lVar16,&local_130,&local_60);
+        shader_compile_server_tree_node_create(lVar16,&local_130,&local_60);
         if (local_130 != lVar16) {
           *(longlong *)(lVar16 + 0x20) = *(longlong *)(lVar16 + 0x20) + -1;
           FUN_180772760(local_130);
@@ -7635,7 +7759,7 @@ LAB_18021a4d7:
         local_100 = 1;
         lVar16 = param_2[4];
         lVar25 = lVar16 + 0x330;
-        FUN_180213f90(lVar25,&local_140,local_170);
+        shader_compile_entry_tree_find(lVar25,&local_140,local_170);
         if (local_140 != lVar25) {
           plVar20 = (longlong *)(lVar16 + 0x350);
           *plVar20 = *plVar20 + -1;
@@ -7670,7 +7794,7 @@ LAB_18021a4d7:
     local_120 = 1;
     local_118[0] = uVar24;
     local_110 = pRVar15;
-    FUN_18021c170(plVar20 + (longlong)iVar26 * 0xe + 8,local_70,local_118);
+    array_destruct_0x30(plVar20 + (longlong)iVar26 * 0xe + 8,local_70,local_118);
     ReleaseSRWLockExclusive(pRVar23);
   }
   lVar16 = local_188;
@@ -7715,7 +7839,7 @@ LAB_18021a766:
     ReleaseSRWLockShared(pRVar23);
     lVar25 = local_188;
     if (plVar13 == plVar8) {
-      FUN_180210e60(DAT_180d95e90,local_188,*(undefined4 *)((longlong)param_2 + 0xa4),lVar16);
+      shader_compile_profile_invoke_by_index(DAT_180d95e90,local_188,*(undefined4 *)((longlong)param_2 + 0xa4),lVar16);
       local_e0 = 0;
       local_e8 = pRVar23;
       AcquireSRWLockExclusive(pRVar23);
@@ -7744,7 +7868,7 @@ LAB_18021a766:
     }
   }
   else {
-    FUN_180210e60(DAT_180d95e90,local_188,*(undefined4 *)((longlong)param_2 + 0xa4));
+    shader_compile_profile_invoke_by_index(DAT_180d95e90,local_188,*(undefined4 *)((longlong)param_2 + 0xa4));
     local_d0 = 0;
     local_d8 = pRVar23;
     AcquireSRWLockExclusive(pRVar23);
@@ -7790,10 +7914,13 @@ LAB_18021a9e0:
 
 
 
-/* FUN_18021aa40 @ 0x18021aa40 */
+// Function: std_ostream_widen
+// Purpose: std ostream widen
+// Description: Renamed from FUN_18021aa40 (0x18021aa40). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* std_ostream_widen @ 0x18021aa40 */
 
 basic_ostream<char,std::char_traits<char>_> *
-FUN_18021aa40(basic_ostream<char,std::char_traits<char>_> *param_1)
+std_ostream_widen(basic_ostream<char,std::char_traits<char>_> *param_1)
 
 {
   char cVar1;
@@ -7809,9 +7936,12 @@ FUN_18021aa40(basic_ostream<char,std::char_traits<char>_> *param_1)
 
 
 
-/* FUN_18021aa80 @ 0x18021aa80 */
+// Function: string_map_find_node_18021aa80
+// Purpose: string map find node
+// Description: Renamed from FUN_18021aa80 (0x18021aa80). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_map_find_node_18021aa80 @ 0x18021aa80 */
 
-longlong * FUN_18021aa80(longlong param_1,longlong *param_2,undefined8 param_3)
+longlong * string_map_find_node_18021aa80(longlong param_1,longlong *param_2,undefined8 param_3)
 
 {
   byte bVar1;
@@ -7867,33 +7997,42 @@ LAB_18021ab45:
 
 
 
-/* FUN_18021ab70 @ 0x18021ab70 */
+// Function: list_unlink_node_a
+// Purpose: list unlink node a
+// Description: Renamed from FUN_18021ab70 (0x18021ab70). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* list_unlink_node_a @ 0x18021ab70 */
 
-void FUN_18021ab70(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void list_unlink_node_a(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-  FUN_18021ba00(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
+  rgl_string_base_insert_or_assign(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
   return;
 }
 
 
 
 
-/* FUN_18021ab90 @ 0x18021ab90 */
+// Function: list_unlink_node_b
+// Purpose: list unlink node b
+// Description: Renamed from FUN_18021ab90 (0x18021ab90). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* list_unlink_node_b @ 0x18021ab90 */
 
-void FUN_18021ab90(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void list_unlink_node_b(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-  FUN_18021ba70(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
+  physx_callback_tree_destroy_wrapper(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
   return;
 }
 
 
 
 
-/* FUN_18021abb0 @ 0x18021abb0 */
+// Function: string_pair_destructor
+// Purpose: string pair destructor
+// Description: Renamed from FUN_18021abb0 (0x18021abb0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_pair_destructor @ 0x18021abb0 */
 
-undefined8 * FUN_18021abb0(undefined8 *param_1,undefined8 *param_2)
+undefined8 * string_pair_destructor(undefined8 *param_1,undefined8 *param_2)
 
 {
   undefined4 uVar1;
@@ -7911,8 +8050,8 @@ undefined8 * FUN_18021abb0(undefined8 *param_1,undefined8 *param_2)
   *(undefined4 *)(param_2 + 3) = 0;
   param_2[2] = 0;
   param_2[4] = 0;
-  param_1[2] = FUN_18021ec80;
-  param_1[3] = FUN_18021ebd0;
+  param_1[2] = rtti_type_descriptor_get_c;
+  param_1[3] = thread_context_wrapper;
   puVar6 = (undefined8 *)crash_write_dump(DAT_180d9d9a8,0x28,8,DAT_180d0090c,0xfffffffffffffffe);
   *puVar6 = uVar4;
   puVar6[1] = rglString_base::vftable;
@@ -7940,9 +8079,12 @@ undefined8 * FUN_18021abb0(undefined8 *param_1,undefined8 *param_2)
 
 
 
-/* FUN_18021ad20 @ 0x18021ad20 */
+// Function: shader_compile_entry_tree_upper_bound
+// Purpose: shader compile entry tree upper bound
+// Description: Renamed from FUN_18021ad20 (0x18021ad20). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* shader_compile_entry_tree_upper_bound @ 0x18021ad20 */
 
-undefined8 * FUN_18021ad20(undefined8 *param_1,undefined8 *param_2,ulonglong *param_3)
+undefined8 * shader_compile_entry_tree_upper_bound(undefined8 *param_1,undefined8 *param_2,ulonglong *param_3)
 
 {
   ulonglong uVar1;
@@ -8000,9 +8142,12 @@ LAB_18021addb:
 
 
 
-/* FUN_18021ae00 @ 0x18021ae00 */
+// Function: resource_desc_destruct_18021ae00
+// Purpose: resource desc destruct
+// Description: Renamed from FUN_18021ae00 (0x18021ae00). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* resource_desc_destruct_18021ae00 @ 0x18021ae00 */
 
-void FUN_18021ae00(longlong *param_1)
+void resource_desc_destruct_18021ae00(longlong *param_1)
 
 {
   longlong lVar1;
@@ -8021,9 +8166,12 @@ void FUN_18021ae00(longlong *param_1)
 
 
 
-/* FUN_18021ae70 @ 0x18021ae70 */
+// Function: rgl_shader_compile_server_base_string_reset
+// Purpose: RGL shader compile server base string reset
+// Description: Renamed from FUN_18021ae70 (0x18021ae70). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_server_base_string_reset @ 0x18021ae70 */
 
-void FUN_18021ae70(undefined8 *param_1,undefined8 *param_2)
+void rgl_shader_compile_server_base_string_reset(undefined8 *param_1,undefined8 *param_2)
 
 {
   undefined8 *puVar1;
@@ -8069,9 +8217,12 @@ LAB_18021aef6:
 
 
 
-/* FUN_18021af50 @ 0x18021af50 */
+// Function: shader_compile_server_profile_resolve_b
+// Purpose: shader compile server profile resolve b
+// Description: Renamed from FUN_18021af50 (0x18021af50). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* shader_compile_server_profile_resolve_b @ 0x18021af50 */
 
-void FUN_18021af50(longlong param_1,longlong param_2,void *param_3,int param_4,undefined8 param_5)
+void shader_compile_server_profile_resolve_b(longlong param_1,longlong param_2,void *param_3,int param_4,undefined8 param_5)
 
 {
   undefined8 *puVar1;
@@ -8178,10 +8329,10 @@ LAB_18021b08d:
       ReleaseSRWLockExclusive(local_120);
       *(void **)(piVar5 + 2) = param_3;
       piVar5[4] = param_4;
-      iVar10 = FUN_18021f130(puVar1);
+      iVar10 = rgl_shader_compile_server_base_node_find(puVar1);
       *piVar5 = iVar10;
       local_128 = iVar10;
-      cVar7 = FUN_180210e60(DAT_180d95e90,param_1,*(undefined4 *)(param_2 + 0xa4),param_3);
+      cVar7 = shader_compile_profile_invoke_by_index(DAT_180d95e90,param_1,*(undefined4 *)(param_2 + 0xa4),param_3);
       if (cVar7 == '\0') {
         piVar5[2] = 0;
         piVar5[3] = 0;
@@ -8242,7 +8393,7 @@ LAB_18021b08d:
         *(int *)(local_c8 + 2) = param_4;
         *(int *)(local_c8 + 3) = iVar10;
         local_d0[0] = iVar10;
-        FUN_18021c170(lVar14 + 0x40,local_60,local_d0);
+        array_destruct_0x30(lVar14 + 0x40,local_60,local_d0);
 LAB_18021b478:
         ReleaseSRWLockExclusive(local_120);
       }
@@ -8308,10 +8459,10 @@ LAB_18021b20d:
       }
       if (((puVar12 == puVar1) || (puVar12[5] == 0)) ||
          (_Dst = local_140, *(char *)(puVar12[5] + 0x38) == '\0')) {
-        FUN_180210e60(DAT_180d95e90,param_1,*(undefined4 *)(param_2 + 0xa4),*puVar6);
+        shader_compile_profile_invoke_by_index(DAT_180d95e90,param_1,*(undefined4 *)(param_2 + 0xa4),*puVar6);
         local_110 = CONCAT44(local_110._4_4_,*(undefined4 *)(puVar6 + 3));
         local_108 = param_1;
-        FUN_18021c170(puVar1,local_70,&local_110);
+        array_destruct_0x30(puVar1,local_70,&local_110);
       }
       else {
         *(undefined8 *)(piVar5 + 6) = *(undefined8 *)(*(longlong *)(puVar12[5] + 0x10) + 0x18);
@@ -8326,21 +8477,27 @@ LAB_18021b20d:
 
 
 
-/* FUN_18021b500 @ 0x18021b500 */
+// Function: list_node_unlink_variant
+// Purpose: list node unlink variant
+// Description: Renamed from FUN_18021b500 (0x18021b500). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* list_node_unlink_variant @ 0x18021b500 */
 
-void FUN_18021b500(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void list_node_unlink_variant(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-  FUN_18021bd70(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
+  resource_desc_destruct_and_unlink(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
   return;
 }
 
 
 
 
-/* FUN_18021b520 @ 0x18021b520 */
+// Function: string_pair_swap
+// Purpose: string pair swap
+// Description: Renamed from FUN_18021b520 (0x18021b520). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_pair_swap @ 0x18021b520 */
 
-undefined8 * FUN_18021b520(undefined8 *param_1,undefined8 *param_2)
+undefined8 * string_pair_swap(undefined8 *param_1,undefined8 *param_2)
 
 {
   *param_1 = *param_2;
@@ -8392,9 +8549,12 @@ undefined8 * FUN_18021b520(undefined8 *param_1,undefined8 *param_2)
 
 
 
-/* FUN_18021b630 @ 0x18021b630 */
+// Function: string_base_vftable_init
+// Purpose: string base virtual function table init
+// Description: Renamed from FUN_18021b630 (0x18021b630). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_base_vftable_init @ 0x18021b630 */
 
-undefined8 * FUN_18021b630(undefined8 *param_1,longlong param_2)
+undefined8 * string_base_vftable_init(undefined8 *param_1,longlong param_2)
 
 {
   char *_Src;
@@ -8418,10 +8578,13 @@ undefined8 * FUN_18021b630(undefined8 *param_1,longlong param_2)
 
 
 
-/* FUN_18021b6a0 @ 0x18021b6a0 */
+// Function: shader_compile_entry_tree_insert
+// Purpose: shader compile entry tree insert
+// Description: Renamed from FUN_18021b6a0 (0x18021b6a0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* shader_compile_entry_tree_insert @ 0x18021b6a0 */
 
 undefined8 *
-FUN_18021b6a0(undefined8 *param_1,undefined8 *param_2,undefined1 param_3,undefined8 param_4,
+shader_compile_entry_tree_insert(undefined8 *param_1,undefined8 *param_2,undefined1 param_3,undefined8 param_4,
              longlong param_5)
 
 {
@@ -8445,9 +8608,9 @@ FUN_18021b6a0(undefined8 *param_1,undefined8 *param_2,undefined1 param_3,undefin
   longlong local_48;
   
   local_res18[0] = param_3;
-  lVar2 = FUN_18021d670(param_1,param_4,local_res18,param_5);
+  lVar2 = string_pair_swap_variant(param_1,param_4,local_res18,param_5);
   if (lVar2 != 0) {
-    FUN_18021d550(param_1,param_2,lVar2,local_res18[0],param_5);
+    string_pair_destructor_b(param_1,param_2,lVar2,local_res18[0],param_5);
     return param_2;
   }
   cVar1 = '\x01';
@@ -8468,7 +8631,7 @@ FUN_18021b6a0(undefined8 *param_1,undefined8 *param_2,undefined1 param_3,undefin
       local_60 = param_5 + 0x10;
       local_58 = param_5 + 8;
       local_50 = param_5 + 0x14;
-      cVar1 = FUN_18021efa0(&local_70,&local_a0);
+      cVar1 = ulong_pair_compare_lt(&local_70,&local_a0);
       if (cVar1 == '\0') {
         puVar3 = (undefined8 *)*puVar4;
       }
@@ -8492,14 +8655,14 @@ LAB_18021b7ee:
     local_90 = puVar3 + 6;
     local_88 = puVar3 + 5;
     local_80 = (longlong)puVar3 + 0x34;
-    cVar1 = FUN_18021efa0(&local_a0,&local_70);
+    cVar1 = ulong_pair_compare_lt(&local_a0,&local_70);
     if (cVar1 == '\0') goto LAB_18021b876;
   }
   else if (puVar4 != (undefined8 *)param_1[1]) {
     puVar3 = (undefined8 *)FUN_180772390(puVar4);
     goto LAB_18021b7ee;
   }
-  FUN_18021d550(param_1,&local_a8,puVar4,0,param_5);
+  string_pair_destructor_b(param_1,&local_a8,puVar4,0,param_5);
   puVar3 = local_a8;
 LAB_18021b876:
   *param_2 = puVar3;
@@ -8509,10 +8672,13 @@ LAB_18021b876:
 
 
 
-/* FUN_18021b890 @ 0x18021b890 */
+// Function: shader_compile_entry_tree_size
+// Purpose: shader compile entry tree size
+// Description: Renamed from FUN_18021b890 (0x18021b890). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* shader_compile_entry_tree_size @ 0x18021b890 */
 
 undefined8 *
-FUN_18021b890(longlong *param_1,undefined8 *param_2,undefined8 param_3,longlong *param_4,
+shader_compile_entry_tree_size(longlong *param_1,undefined8 *param_2,undefined8 param_3,longlong *param_4,
              int *param_5)
 
 {
@@ -8538,7 +8704,7 @@ LAB_18021b8ff:
       param_4 = plVar3;
 LAB_18021b902:
       if (param_4 != (longlong *)0x0) {
-        FUN_18021d840(param_1,param_2,param_4,uVar5,param_5);
+        string_base_is_short(param_1,param_2,param_4,uVar5,param_5);
         return param_2;
       }
     }
@@ -8593,9 +8759,12 @@ LAB_18021b9e8:
 
 
 
-/* FUN_18021ba00 @ 0x18021ba00 */
+// Function: rgl_string_base_insert_or_assign
+// Purpose: RGL string base insert or assign
+// Description: Renamed from FUN_18021ba00 (0x18021ba00). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_string_base_insert_or_assign @ 0x18021ba00 */
 
-void FUN_18021ba00(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
+void rgl_string_base_insert_or_assign(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 *puVar1;
@@ -8604,7 +8773,7 @@ void FUN_18021ba00(undefined8 param_1,undefined8 *param_2,undefined8 param_3,und
   if (param_2 != (undefined8 *)0x0) {
     uVar2 = 0xfffffffffffffffe;
     do {
-      FUN_18021ba00(param_1,*param_2,param_3,param_4,uVar2);
+      rgl_string_base_insert_or_assign(param_1,*param_2,param_3,param_4,uVar2);
       puVar1 = (undefined8 *)param_2[1];
       param_2[4] = rglString_base::vftable;
       FUN_18074b280(param_2);
@@ -8617,9 +8786,12 @@ void FUN_18021ba00(undefined8 param_1,undefined8 *param_2,undefined8 param_3,und
 
 
 
-/* FUN_18021ba70 @ 0x18021ba70 */
+// Function: physx_callback_tree_destroy_wrapper
+// Purpose: physx callback tree destroy wrapper
+// Description: Renamed from FUN_18021ba70 (0x18021ba70). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* physx_callback_tree_destroy_wrapper @ 0x18021ba70 */
 
-void FUN_18021ba70(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
+void physx_callback_tree_destroy_wrapper(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 *puVar1;
@@ -8628,7 +8800,7 @@ void FUN_18021ba70(undefined8 param_1,undefined8 *param_2,undefined8 param_3,und
   if (param_2 != (undefined8 *)0x0) {
     uVar2 = 0xfffffffffffffffe;
     do {
-      FUN_18021ba70(param_1,*param_2,param_3,param_4,uVar2);
+      physx_callback_tree_destroy_wrapper(param_1,*param_2,param_3,param_4,uVar2);
       puVar1 = (undefined8 *)param_2[1];
       physx_callback_tree_destroy();
       FUN_18074b280(param_2);
@@ -8641,9 +8813,12 @@ void FUN_18021ba70(undefined8 param_1,undefined8 *param_2,undefined8 param_3,und
 
 
 
-/* FUN_18021bae0 @ 0x18021bae0 */
+// Function: resource_desc_destruct_18021bae0
+// Purpose: resource desc destruct
+// Description: Renamed from FUN_18021bae0 (0x18021bae0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* resource_desc_destruct_18021bae0 @ 0x18021bae0 */
 
-void FUN_18021bae0(longlong *param_1,ulonglong param_2)
+void resource_desc_destruct_18021bae0(longlong *param_1,ulonglong param_2)
 
 {
   undefined4 uVar1;
@@ -8667,7 +8842,7 @@ void FUN_18021bae0(longlong *param_1,ulonglong param_2)
     if (param_2 != 0) {
       do {
         memset(_Dst_00,0,0x68);
-        FUN_18021f190(_Dst_00 + 1);
+        rgl_shader_compile_server_base_node_erase(_Dst_00 + 1);
         _Dst_00 = _Dst_00 + 0xd;
         uVar12 = uVar12 - 1;
       } while (uVar12 != 0);
@@ -8743,7 +8918,7 @@ void FUN_18021bae0(longlong *param_1,ulonglong param_2)
   }
   for (; uVar5 != 0; uVar5 = uVar5 - 1) {
     memset(_Dst,0,0x68);
-    FUN_18021f190(_Dst + 2);
+    rgl_shader_compile_server_base_node_erase(_Dst + 2);
     _Dst = _Dst + 0x1a;
   }
   lVar11 = param_1[1];
@@ -8767,9 +8942,12 @@ void FUN_18021bae0(longlong *param_1,ulonglong param_2)
 
 
 
-/* FUN_18021bd70 @ 0x18021bd70 */
+// Function: resource_desc_destruct_and_unlink
+// Purpose: resource desc destruct and unlink
+// Description: Renamed from FUN_18021bd70 (0x18021bd70). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* resource_desc_destruct_and_unlink @ 0x18021bd70 */
 
-void FUN_18021bd70(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
+void resource_desc_destruct_and_unlink(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 *puVar1;
@@ -8778,7 +8956,7 @@ void FUN_18021bd70(undefined8 param_1,undefined8 *param_2,undefined8 param_3,und
   if (param_2 != (undefined8 *)0x0) {
     uVar2 = 0xfffffffffffffffe;
     do {
-      FUN_18021bd70(param_1,*param_2,param_3,param_4,uVar2);
+      resource_desc_destruct_and_unlink(param_1,*param_2,param_3,param_4,uVar2);
       puVar1 = (undefined8 *)param_2[1];
       resource_desc_destruct(param_2 + 9);
       FUN_18074b280(param_2);
@@ -8791,9 +8969,12 @@ void FUN_18021bd70(undefined8 param_1,undefined8 *param_2,undefined8 param_3,und
 
 
 
-/* FUN_18021bdf0 @ 0x18021bdf0 */
+// Function: shader_compile_request_tree_unlink
+// Purpose: shader compile request tree unlink
+// Description: Renamed from FUN_18021bdf0 (0x18021bdf0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* shader_compile_request_tree_unlink @ 0x18021bdf0 */
 
-void FUN_18021bdf0(longlong *param_1,longlong param_2)
+void shader_compile_request_tree_unlink(longlong *param_1,longlong param_2)
 
 {
   undefined8 *puVar1;
@@ -8885,9 +9066,12 @@ LAB_18021be73:
 
 
 
-/* FUN_18021bff0 @ 0x18021bff0 */
+// Function: shader_compile_request_tree_destructor
+// Purpose: shader compile request tree destructor
+// Description: Renamed from FUN_18021bff0 (0x18021bff0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* shader_compile_request_tree_destructor @ 0x18021bff0 */
 
-void FUN_18021bff0(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void shader_compile_request_tree_destructor(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   char *pcVar1;
@@ -8937,7 +9121,7 @@ LAB_18021c080:
       puVar4 = puVar4 + 5;
     } while (lVar7 + (longlong)puVar4 != lVar6);
   }
-  FUN_18021b630(puVar4,param_2);
+  string_base_vftable_init(puVar4,param_2);
   puVar2 = (undefined8 *)param_1[1];
   puVar5 = (undefined8 *)*param_1;
   if (puVar5 != puVar2) {
@@ -8959,9 +9143,12 @@ LAB_18021c080:
 
 
 
-/* FUN_18021c170 @ 0x18021c170 */
+// Function: array_destruct_0x30
+// Purpose: array destruct 0x30
+// Description: Renamed from FUN_18021c170 (0x18021c170). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* array_destruct_0x30 @ 0x18021c170 */
 
-undefined8 * FUN_18021c170(undefined8 *param_1,undefined8 *param_2,int *param_3)
+undefined8 * array_destruct_0x30(undefined8 *param_1,undefined8 *param_2,int *param_3)
 
 {
   int iVar1;
@@ -9023,9 +9210,12 @@ LAB_18021c247:
 
 
 
-/* FUN_18021c270 @ 0x18021c270 */
+// Function: array_clear_0x24
+// Purpose: array clear 0x24
+// Description: Renamed from FUN_18021c270 (0x18021c270). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* array_clear_0x24 @ 0x18021c270 */
 
-undefined8 * FUN_18021c270(undefined8 *param_1,undefined8 *param_2,undefined4 *param_3)
+undefined8 * array_clear_0x24(undefined8 *param_1,undefined8 *param_2,undefined4 *param_3)
 
 {
   ushort uVar1;
@@ -9105,9 +9295,12 @@ LAB_18021c3b2:
 
 
 
-/* FUN_18021c3e0 @ 0x18021c3e0 */
+// Function: string_pair_constructor_empty_a
+// Purpose: string pair constructor empty a
+// Description: Renamed from FUN_18021c3e0 (0x18021c3e0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_pair_constructor_empty_a @ 0x18021c3e0 */
 
-void FUN_18021c3e0(longlong *param_1,undefined8 param_2)
+void string_pair_constructor_empty_a(longlong *param_1,undefined8 param_2)
 
 {
   undefined8 *puVar1;
@@ -9160,7 +9353,7 @@ LAB_18021c46f:
       puVar3 = puVar3 + 6;
     } while (puVar1 != puVar7);
   }
-  FUN_18021f0b0(puVar5,param_2,FUN_180048580);
+  rgl_shader_compile_server_base_node_insert(puVar5,param_2,FUN_180048580);
   puVar7 = (undefined8 *)param_1[1];
   puVar3 = (undefined8 *)*param_1;
   if (puVar3 != puVar7) {
@@ -9188,9 +9381,12 @@ LAB_18021c46f:
 
 
 
-/* FUN_18021c5d0 @ 0x18021c5d0 */
+// Function: string_pair_constructor_empty_b
+// Purpose: string pair constructor empty b
+// Description: Renamed from FUN_18021c5d0 (0x18021c5d0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_pair_constructor_empty_b @ 0x18021c5d0 */
 
-void FUN_18021c5d0(longlong *param_1,undefined8 param_2)
+void string_pair_constructor_empty_b(longlong *param_1,undefined8 param_2)
 
 {
   undefined8 *puVar1;
@@ -9243,7 +9439,7 @@ LAB_18021c65f:
       puVar3 = puVar3 + 6;
     } while (puVar1 != puVar7);
   }
-  FUN_18021f0b0(puVar5,param_2,FUN_180200ff0);
+  rgl_shader_compile_server_base_node_insert(puVar5,param_2,FUN_180200ff0);
   puVar7 = (undefined8 *)param_1[1];
   puVar3 = (undefined8 *)*param_1;
   if (puVar3 != puVar7) {
@@ -9271,9 +9467,12 @@ LAB_18021c65f:
 
 
 
-/* FUN_18021c7c0 @ 0x18021c7c0 */
+// Function: string_pair_constructor_copy_a
+// Purpose: string pair constructor copy a
+// Description: Renamed from FUN_18021c7c0 (0x18021c7c0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_pair_constructor_copy_a @ 0x18021c7c0 */
 
-void FUN_18021c7c0(longlong *param_1,undefined8 param_2)
+void string_pair_constructor_copy_a(longlong *param_1,undefined8 param_2)
 
 {
   undefined8 *puVar1;
@@ -9326,7 +9525,7 @@ LAB_18021c84f:
       puVar3 = puVar3 + 6;
     } while (puVar1 != puVar7);
   }
-  FUN_18021f0b0(puVar5,param_2,material_set_self_illum_and_pbr);
+  rgl_shader_compile_server_base_node_insert(puVar5,param_2,material_set_self_illum_and_pbr);
   puVar7 = (undefined8 *)param_1[1];
   puVar3 = (undefined8 *)*param_1;
   if (puVar3 != puVar7) {
@@ -9354,9 +9553,12 @@ LAB_18021c84f:
 
 
 
-/* FUN_18021c9b0 @ 0x18021c9b0 */
+// Function: string_pair_constructor_copy_b
+// Purpose: string pair constructor copy b
+// Description: Renamed from FUN_18021c9b0 (0x18021c9b0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_pair_constructor_copy_b @ 0x18021c9b0 */
 
-void FUN_18021c9b0(longlong *param_1,undefined8 param_2)
+void string_pair_constructor_copy_b(longlong *param_1,undefined8 param_2)
 
 {
   undefined8 *puVar1;
@@ -9409,7 +9611,7 @@ LAB_18021ca3f:
       puVar3 = puVar3 + 6;
     } while (puVar1 != puVar7);
   }
-  FUN_18021f0b0(puVar5,param_2,material_set_particle_shading);
+  rgl_shader_compile_server_base_node_insert(puVar5,param_2,material_set_particle_shading);
   puVar7 = (undefined8 *)param_1[1];
   puVar3 = (undefined8 *)*param_1;
   if (puVar3 != puVar7) {
@@ -9437,9 +9639,12 @@ LAB_18021ca3f:
 
 
 
-/* FUN_18021cba0 @ 0x18021cba0 */
+// Function: string_pair_assign_copy_a
+// Purpose: string pair assign copy a
+// Description: Renamed from FUN_18021cba0 (0x18021cba0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_pair_assign_copy_a @ 0x18021cba0 */
 
-void FUN_18021cba0(longlong *param_1,undefined8 param_2)
+void string_pair_assign_copy_a(longlong *param_1,undefined8 param_2)
 
 {
   undefined8 *puVar1;
@@ -9492,7 +9697,7 @@ LAB_18021cc2f:
       puVar3 = puVar3 + 6;
     } while (puVar1 != puVar7);
   }
-  FUN_18021f0b0(puVar5,param_2,material_set_water_surface);
+  rgl_shader_compile_server_base_node_insert(puVar5,param_2,material_set_water_surface);
   puVar7 = (undefined8 *)param_1[1];
   puVar3 = (undefined8 *)*param_1;
   if (puVar3 != puVar7) {
@@ -9520,9 +9725,12 @@ LAB_18021cc2f:
 
 
 
-/* FUN_18021cd90 @ 0x18021cd90 */
+// Function: string_pair_assign_copy_b
+// Purpose: string pair assign copy b
+// Description: Renamed from FUN_18021cd90 (0x18021cd90). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_pair_assign_copy_b @ 0x18021cd90 */
 
-void FUN_18021cd90(longlong *param_1,undefined8 param_2)
+void string_pair_assign_copy_b(longlong *param_1,undefined8 param_2)
 
 {
   undefined8 *puVar1;
@@ -9575,7 +9783,7 @@ LAB_18021ce1f:
       puVar3 = puVar3 + 6;
     } while (puVar1 != puVar7);
   }
-  FUN_18021f0b0(puVar5,param_2,material_set_water_surface_flags);
+  rgl_shader_compile_server_base_node_insert(puVar5,param_2,material_set_water_surface_flags);
   puVar7 = (undefined8 *)param_1[1];
   puVar3 = (undefined8 *)*param_1;
   if (puVar3 != puVar7) {
@@ -9603,9 +9811,12 @@ LAB_18021ce1f:
 
 
 
-/* FUN_18021cf80 @ 0x18021cf80 */
+// Function: string_pair_assign_move_a
+// Purpose: string pair assign move a
+// Description: Renamed from FUN_18021cf80 (0x18021cf80). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_pair_assign_move_a @ 0x18021cf80 */
 
-void FUN_18021cf80(longlong *param_1,undefined8 param_2)
+void string_pair_assign_move_a(longlong *param_1,undefined8 param_2)
 
 {
   undefined8 *puVar1;
@@ -9658,7 +9869,7 @@ LAB_18021d00f:
       puVar3 = puVar3 + 6;
     } while (puVar1 != puVar7);
   }
-  FUN_18021f0b0(puVar5,param_2,material_set_water_surface_flags_2);
+  rgl_shader_compile_server_base_node_insert(puVar5,param_2,material_set_water_surface_flags_2);
   puVar7 = (undefined8 *)param_1[1];
   puVar3 = (undefined8 *)*param_1;
   if (puVar3 != puVar7) {
@@ -9686,9 +9897,12 @@ LAB_18021d00f:
 
 
 
-/* FUN_18021d170 @ 0x18021d170 */
+// Function: string_pair_assign_move_b
+// Purpose: string pair assign move b
+// Description: Renamed from FUN_18021d170 (0x18021d170). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_pair_assign_move_b @ 0x18021d170 */
 
-void FUN_18021d170(longlong *param_1,undefined8 param_2)
+void string_pair_assign_move_b(longlong *param_1,undefined8 param_2)
 
 {
   undefined8 *puVar1;
@@ -9741,7 +9955,7 @@ LAB_18021d1ff:
       puVar3 = puVar3 + 6;
     } while (puVar1 != puVar7);
   }
-  FUN_18021f0b0(puVar5,param_2,material_set_water_surface_worldmap);
+  rgl_shader_compile_server_base_node_insert(puVar5,param_2,material_set_water_surface_worldmap);
   puVar7 = (undefined8 *)param_1[1];
   puVar3 = (undefined8 *)*param_1;
   if (puVar3 != puVar7) {
@@ -9769,9 +9983,12 @@ LAB_18021d1ff:
 
 
 
-/* FUN_18021d360 @ 0x18021d360 */
+// Function: string_pair_destructor_a
+// Purpose: string pair destructor a
+// Description: Renamed from FUN_18021d360 (0x18021d360). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_pair_destructor_a @ 0x18021d360 */
 
-void FUN_18021d360(longlong *param_1,undefined8 param_2)
+void string_pair_destructor_a(longlong *param_1,undefined8 param_2)
 
 {
   undefined8 *puVar1;
@@ -9824,7 +10041,7 @@ LAB_18021d3ef:
       puVar3 = puVar3 + 6;
     } while (puVar1 != puVar7);
   }
-  FUN_18021f0b0(puVar5,param_2,material_set_skybox);
+  rgl_shader_compile_server_base_node_insert(puVar5,param_2,material_set_skybox);
   puVar7 = (undefined8 *)param_1[1];
   puVar3 = (undefined8 *)*param_1;
   if (puVar3 != puVar7) {
@@ -9852,10 +10069,13 @@ LAB_18021d3ef:
 
 
 
-/* FUN_18021d550 @ 0x18021d550 */
+// Function: string_pair_destructor_b
+// Purpose: string pair destructor b
+// Description: Renamed from FUN_18021d550 (0x18021d550). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_pair_destructor_b @ 0x18021d550 */
 
 longlong *
-FUN_18021d550(longlong param_1,longlong *param_2,longlong param_3,char param_4,undefined4 *param_5)
+string_pair_destructor_b(longlong param_1,longlong *param_2,longlong param_3,char param_4,undefined4 *param_5)
 
 {
   undefined4 uVar1;
@@ -9891,7 +10111,7 @@ FUN_18021d550(longlong param_1,longlong *param_2,longlong param_3,char param_4,u
     local_38 = param_5 + 4;
     local_30 = param_5 + 2;
     local_28 = param_5 + 5;
-    cVar5 = FUN_18021efa0(&local_48,&local_78);
+    cVar5 = ulong_pair_compare_lt(&local_48,&local_78);
     if (cVar5 == '\0') {
       uVar7 = 1;
       goto LAB_18021d5fe;
@@ -9925,9 +10145,12 @@ LAB_18021d5fe:
 
 
 
-/* FUN_18021d670 @ 0x18021d670 */
+// Function: string_pair_swap_variant
+// Purpose: string pair swap variant
+// Description: Renamed from FUN_18021d670 (0x18021d670). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_pair_swap_variant @ 0x18021d670 */
 
-longlong * FUN_18021d670(longlong *param_1,longlong *param_2,undefined1 *param_3,longlong param_4)
+longlong * string_pair_swap_variant(longlong *param_1,longlong *param_2,undefined1 *param_3,longlong param_4)
 
 {
   char cVar1;
@@ -9962,7 +10185,7 @@ longlong * FUN_18021d670(longlong *param_1,longlong *param_2,undefined1 *param_3
       local_80 = (longlong)(plVar2 + 7);
       param_2 = plVar2;
       local_30 = (longlong *)param_4;
-      cVar1 = FUN_18021efa0(&local_88,&local_58);
+      cVar1 = ulong_pair_compare_lt(&local_88,&local_58);
       if (cVar1 != '\0') goto LAB_18021d81a;
     }
   }
@@ -9981,7 +10204,7 @@ longlong * FUN_18021d670(longlong *param_1,longlong *param_2,undefined1 *param_3
     local_70 = param_4 + 8;
     local_68 = param_4 + 0x14;
     local_60 = param_4;
-    cVar1 = FUN_18021efa0(&local_58,&local_88);
+    cVar1 = ulong_pair_compare_lt(&local_58,&local_88);
     if (cVar1 != '\0') {
       local_30 = plVar2 + 4;
       local_58 = (longlong)plVar2 + 0x3c;
@@ -9995,7 +10218,7 @@ longlong * FUN_18021d670(longlong *param_1,longlong *param_2,undefined1 *param_3
       local_70 = param_4 + 8;
       local_68 = param_4 + 0x14;
       local_60 = param_4;
-      cVar1 = FUN_18021efa0(&local_88,&local_58);
+      cVar1 = ulong_pair_compare_lt(&local_88,&local_58);
       if (cVar1 != '\0') {
         if (*param_2 != 0) {
           *param_3 = 1;
@@ -10014,10 +10237,13 @@ LAB_18021d81a:
 
 
 
-/* FUN_18021d840 @ 0x18021d840 */
+// Function: string_base_is_short
+// Purpose: string base is short
+// Description: Renamed from FUN_18021d840 (0x18021d840). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_base_is_short @ 0x18021d840 */
 
 longlong *
-FUN_18021d840(longlong param_1,longlong *param_2,longlong param_3,undefined8 param_4,int *param_5)
+string_base_is_short(longlong param_1,longlong *param_2,longlong param_3,undefined8 param_4,int *param_5)
 
 {
   longlong lVar1;
@@ -10045,10 +10271,13 @@ FUN_18021d840(longlong param_1,longlong *param_2,longlong param_3,undefined8 par
 
 
 
-/* FUN_18021d910 @ 0x18021d910 */
+// Function: string_pair_reset_a
+// Purpose: string pair reset a
+// Description: Renamed from FUN_18021d910 (0x18021d910). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_pair_reset_a @ 0x18021d910 */
 
 longlong *
-FUN_18021d910(longlong param_1,longlong *param_2,longlong param_3,char param_4,uint *param_5)
+string_pair_reset_a(longlong param_1,longlong *param_2,longlong param_3,char param_4,uint *param_5)
 
 {
   longlong *plVar1;
@@ -10111,9 +10340,12 @@ LAB_18021d992:
 
 
 
-/* FUN_18021da00 @ 0x18021da00 */
+// Function: string_pair_reset_b
+// Purpose: string pair reset b
+// Description: Renamed from FUN_18021da00 (0x18021da00). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_pair_reset_b @ 0x18021da00 */
 
-longlong * FUN_18021da00(longlong *param_1,longlong *param_2,undefined1 *param_3,uint *param_4)
+longlong * string_pair_reset_b(longlong *param_1,longlong *param_2,undefined1 *param_3,uint *param_4)
 
 {
   uint uVar1;
@@ -10195,10 +10427,13 @@ LAB_18021daee:
 
 
 
-/* FUN_18021dba0 @ 0x18021dba0 */
+// Function: string_pair_copy_data_a
+// Purpose: string pair copy data a
+// Description: Renamed from FUN_18021dba0 (0x18021dba0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_pair_copy_data_a @ 0x18021dba0 */
 
 longlong *
-FUN_18021dba0(longlong param_1,longlong *param_2,longlong param_3,char param_4,uint *param_5)
+string_pair_copy_data_a(longlong param_1,longlong *param_2,longlong param_3,char param_4,uint *param_5)
 
 {
   uint uVar1;
@@ -10250,9 +10485,12 @@ LAB_18021dc23:
 
 
 
-/* FUN_18021dc90 @ 0x18021dc90 */
+// Function: string_pair_copy_data_b
+// Purpose: string pair copy data b
+// Description: Renamed from FUN_18021dc90 (0x18021dc90). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_pair_copy_data_b @ 0x18021dc90 */
 
-longlong * FUN_18021dc90(undefined8 *param_1,longlong *param_2,undefined8 param_3,longlong param_4)
+longlong * string_pair_copy_data_b(undefined8 *param_1,longlong *param_2,undefined8 param_3,longlong param_4)
 
 {
   byte bVar1;
@@ -10364,9 +10602,12 @@ LAB_18021ddc0:
 
 
 
-/* FUN_18021de60 @ 0x18021de60 */
+// Function: string_pair_move_data_a
+// Purpose: string pair move data a
+// Description: Renamed from FUN_18021de60 (0x18021de60). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_pair_move_data_a @ 0x18021de60 */
 
-longlong * FUN_18021de60(undefined8 *param_1,longlong *param_2,undefined8 param_3,int *param_4)
+longlong * string_pair_move_data_a(undefined8 *param_1,longlong *param_2,undefined8 param_3,int *param_4)
 
 {
   bool bVar1;
@@ -10442,9 +10683,12 @@ LAB_18021df04:
 
 
 
-/* FUN_18021dfb0 @ 0x18021dfb0 */
+// Function: string_pair_move_data_b
+// Purpose: string pair move data b
+// Description: Renamed from FUN_18021dfb0 (0x18021dfb0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_pair_move_data_b @ 0x18021dfb0 */
 
-undefined8 * FUN_18021dfb0(undefined8 *param_1,undefined1 *param_2,uint *param_3)
+undefined8 * string_pair_move_data_b(undefined8 *param_1,undefined1 *param_2,uint *param_3)
 
 {
   undefined8 *puVar1;
@@ -10518,10 +10762,13 @@ LAB_18021e0c9:
 
 
 
-/* FUN_18021e0e0 @ 0x18021e0e0 */
+// Function: string_pair_grow_buffer_a
+// Purpose: string pair grow buffer a
+// Description: Renamed from FUN_18021e0e0 (0x18021e0e0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_pair_grow_buffer_a @ 0x18021e0e0 */
 
 longlong *
-FUN_18021e0e0(undefined8 *param_1,longlong *param_2,undefined8 param_3,ulonglong *param_4)
+string_pair_grow_buffer_a(undefined8 *param_1,longlong *param_2,undefined8 param_3,ulonglong *param_4)
 
 {
   ulonglong *puVar1;
@@ -10611,9 +10858,12 @@ LAB_18021e1cd:
 
 
 
-/* FUN_18021e270 @ 0x18021e270 */
+// Function: string_pair_grow_buffer_b
+// Purpose: string pair grow buffer b
+// Description: Renamed from FUN_18021e270 (0x18021e270). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_pair_grow_buffer_b @ 0x18021e270 */
 
-longlong * FUN_18021e270(undefined8 *param_1,longlong *param_2,undefined8 param_3,uint *param_4)
+longlong * string_pair_grow_buffer_b(undefined8 *param_1,longlong *param_2,undefined8 param_3,uint *param_4)
 
 {
   bool bVar1;
@@ -10684,10 +10934,13 @@ LAB_18021e312:
 
 
 
-/* FUN_18021e3d0 @ 0x18021e3d0 */
+// Function: string_pair_assign_buffer_a
+// Purpose: string pair assign buffer a
+// Description: Renamed from FUN_18021e3d0 (0x18021e3d0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_pair_assign_buffer_a @ 0x18021e3d0 */
 
 longlong *
-FUN_18021e3d0(longlong param_1,longlong *param_2,longlong param_3,undefined8 param_4,uint *param_5)
+string_pair_assign_buffer_a(longlong param_1,longlong *param_2,longlong param_3,undefined8 param_4,uint *param_5)
 
 {
   longlong lVar1;
@@ -10717,9 +10970,12 @@ FUN_18021e3d0(longlong param_1,longlong *param_2,longlong param_3,undefined8 par
 
 
 
-/* FUN_18021e4c0 @ 0x18021e4c0 */
+// Function: string_pair_allocator_copy
+// Purpose: string pair allocator copy
+// Description: Renamed from FUN_18021e4c0 (0x18021e4c0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_pair_allocator_copy @ 0x18021e4c0 */
 
-void * FUN_18021e4c0(void *param_1,void *param_2,void *param_3)
+void * string_pair_allocator_copy(void *param_1,void *param_2,void *param_3)
 
 {
   if (param_1 != param_2) {
@@ -10732,9 +10988,12 @@ void * FUN_18021e4c0(void *param_1,void *param_2,void *param_3)
 
 
 
-/* FUN_18021e4f0 @ 0x18021e4f0 */
+// Function: string_pair_destruct_range
+// Purpose: string pair destruct range
+// Description: Renamed from FUN_18021e4f0 (0x18021e4f0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_pair_destruct_range @ 0x18021e4f0 */
 
-longlong * FUN_18021e4f0(undefined8 *param_1,longlong *param_2,undefined8 param_3,longlong param_4)
+longlong * string_pair_destruct_range(undefined8 *param_1,longlong *param_2,undefined8 param_3,longlong param_4)
 
 {
   byte bVar1;
@@ -10846,9 +11105,12 @@ LAB_18021e65d:
 
 
 
-/* FUN_18021e6f0 @ 0x18021e6f0 */
+// Function: string_pair_construct_range
+// Purpose: string pair construct range
+// Description: Renamed from FUN_18021e6f0 (0x18021e6f0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_pair_construct_range @ 0x18021e6f0 */
 
-longlong * FUN_18021e6f0(undefined8 *param_1,longlong *param_2,undefined8 param_3,longlong param_4)
+longlong * string_pair_construct_range(undefined8 *param_1,longlong *param_2,undefined8 param_3,longlong param_4)
 
 {
   byte bVar1;
@@ -10965,9 +11227,12 @@ LAB_18021e85d:
 
 
 
-/* FUN_18021e8f0 @ 0x18021e8f0 */
+// Function: physx_callback_tree_destroy_wrapper_b
+// Purpose: physx callback tree destroy wrapper b
+// Description: Renamed from FUN_18021e8f0 (0x18021e8f0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* physx_callback_tree_destroy_wrapper_b @ 0x18021e8f0 */
 
-void FUN_18021e8f0(void)
+void physx_callback_tree_destroy_wrapper_b(void)
 
 {
   physx_callback_tree_destroy();
@@ -10977,9 +11242,12 @@ void FUN_18021e8f0(void)
 
 
 
-/* FUN_18021e920 @ 0x18021e920 */
+// Function: resource_desc_destruct_wrapper
+// Purpose: resource desc destruct wrapper
+// Description: Renamed from FUN_18021e920 (0x18021e920). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* resource_desc_destruct_wrapper @ 0x18021e920 */
 
-void FUN_18021e920(longlong param_1)
+void resource_desc_destruct_wrapper(longlong param_1)
 
 {
   resource_desc_destruct(param_1 + 0x28);
@@ -10989,9 +11257,12 @@ void FUN_18021e920(longlong param_1)
 
 
 
-/* FUN_18021e9a0 @ 0x18021e9a0 */
+// Function: rtti_type_descriptor_get_a
+// Purpose: rtti type descriptor get a
+// Description: Renamed from FUN_18021e9a0 (0x18021e9a0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rtti_type_descriptor_get_a @ 0x18021e9a0 */
 
-TypeDescriptor * FUN_18021e9a0(longlong *param_1,longlong *param_2,int param_3)
+TypeDescriptor * rtti_type_descriptor_get_a(longlong *param_1,longlong *param_2,int param_3)
 
 {
   undefined8 *puVar1;
@@ -11037,9 +11308,12 @@ TypeDescriptor * FUN_18021e9a0(longlong *param_1,longlong *param_2,int param_3)
 
 
 
-/* FUN_18021ea90 @ 0x18021ea90 */
+// Function: rtti_type_descriptor_get_b
+// Purpose: rtti type descriptor get b
+// Description: Renamed from FUN_18021ea90 (0x18021ea90). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rtti_type_descriptor_get_b @ 0x18021ea90 */
 
-TypeDescriptor * FUN_18021ea90(longlong *param_1,longlong *param_2,int param_3)
+TypeDescriptor * rtti_type_descriptor_get_b(longlong *param_1,longlong *param_2,int param_3)
 
 {
   undefined8 *puVar1;
@@ -11082,9 +11356,12 @@ TypeDescriptor * FUN_18021ea90(longlong *param_1,longlong *param_2,int param_3)
 
 
 
-/* FUN_18021ebd0 @ 0x18021ebd0 */
+// Function: thread_context_wrapper
+// Purpose: thread context wrapper
+// Description: Renamed from FUN_18021ebd0 (0x18021ebd0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* thread_context_wrapper @ 0x18021ebd0 */
 
-void FUN_18021ebd0(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void thread_context_wrapper(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   longlong lVar1;
@@ -11124,9 +11401,12 @@ void FUN_18021ebd0(longlong *param_1,undefined8 param_2,undefined8 param_3,undef
 
 
 
-/* FUN_18021ec80 @ 0x18021ec80 */
+// Function: rtti_type_descriptor_get_c
+// Purpose: rtti type descriptor get c
+// Description: Renamed from FUN_18021ec80 (0x18021ec80). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rtti_type_descriptor_get_c @ 0x18021ec80 */
 
-TypeDescriptor * FUN_18021ec80(longlong *param_1,longlong *param_2,int param_3)
+TypeDescriptor * rtti_type_descriptor_get_c(longlong *param_1,longlong *param_2,int param_3)
 
 {
   undefined8 *puVar1;
@@ -11173,9 +11453,12 @@ TypeDescriptor * FUN_18021ec80(longlong *param_1,longlong *param_2,int param_3)
 
 
 
-/* FUN_18021ee10 @ 0x18021ee10 */
+// Function: shader_compile_start_wrapper
+// Purpose: shader compile start wrapper
+// Description: Renamed from FUN_18021ee10 (0x18021ee10). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* shader_compile_start_wrapper @ 0x18021ee10 */
 
-void FUN_18021ee10(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void shader_compile_start_wrapper(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined1 local_30 [40];
@@ -11188,9 +11471,12 @@ void FUN_18021ee10(longlong *param_1,undefined8 param_2,undefined8 param_3,undef
 
 
 
-/* FUN_18021ee50 @ 0x18021ee50 */
+// Function: rtti_type_descriptor_get_d
+// Purpose: rtti type descriptor get d
+// Description: Renamed from FUN_18021ee50 (0x18021ee50). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rtti_type_descriptor_get_d @ 0x18021ee50 */
 
-TypeDescriptor * FUN_18021ee50(longlong *param_1,longlong *param_2,int param_3)
+TypeDescriptor * rtti_type_descriptor_get_d(longlong *param_1,longlong *param_2,int param_3)
 
 {
   undefined8 *puVar1;
@@ -11238,9 +11524,12 @@ TypeDescriptor * FUN_18021ee50(longlong *param_1,longlong *param_2,int param_3)
 
 
 
-/* FUN_18021efa0 @ 0x18021efa0 */
+// Function: ulong_pair_compare_lt
+// Purpose: ulong pair compare lt
+// Description: Renamed from FUN_18021efa0 (0x18021efa0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* ulong_pair_compare_lt @ 0x18021efa0 */
 
-ulonglong FUN_18021efa0(undefined8 *param_1,undefined8 *param_2)
+ulonglong ulong_pair_compare_lt(undefined8 *param_1,undefined8 *param_2)
 
 {
   ulonglong *puVar1;
@@ -11275,12 +11564,15 @@ LAB_18021f021:
 
 
 
-/* FUN_18021f030 @ 0x18021f030 */
+// Function: allocated_pointer_offset_get
+// Purpose: allocated pointer offset get
+// Description: Renamed from FUN_18021f030 (0x18021f030). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* allocated_pointer_offset_get @ 0x18021f030 */
 
-void * FUN_18021f030(void *param_1,ulonglong param_2)
+void * allocated_pointer_offset_get(void *param_1,ulonglong param_2)
 
 {
-  FUN_18021f4e0();
+  rgl_shader_compile_server_base_destruct_lists();
   if ((param_2 & 1) != 0) {
     free(param_1);
   }
@@ -11290,12 +11582,15 @@ void * FUN_18021f030(void *param_1,ulonglong param_2)
 
 
 
-/* FUN_18021f070 @ 0x18021f070 */
+// Function: allocated_pointer_offset_get_or_fail
+// Purpose: allocated pointer offset get or fail
+// Description: Renamed from FUN_18021f070 (0x18021f070). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* allocated_pointer_offset_get_or_fail @ 0x18021f070 */
 
-void * FUN_18021f070(void *param_1,ulonglong param_2)
+void * allocated_pointer_offset_get_or_fail(void *param_1,ulonglong param_2)
 
 {
-  FUN_180211860();
+  rgl_shader_compile_extensions_instance_destructor();
   if ((param_2 & 1) != 0) {
     free(param_1);
   }
@@ -11305,9 +11600,12 @@ void * FUN_18021f070(void *param_1,ulonglong param_2)
 
 
 
-/* FUN_18021f0b0 @ 0x18021f0b0 */
+// Function: rgl_shader_compile_server_base_node_insert
+// Purpose: RGL shader compile server base node insert
+// Description: Renamed from FUN_18021f0b0 (0x18021f0b0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_server_base_node_insert @ 0x18021f0b0 */
 
-longlong * FUN_18021f0b0(longlong *param_1,longlong param_2,longlong param_3,undefined8 param_4)
+longlong * rgl_shader_compile_server_base_node_insert(longlong *param_1,longlong param_2,longlong param_3,undefined8 param_4)
 
 {
   undefined1 *puVar1;
@@ -11333,9 +11631,12 @@ longlong * FUN_18021f0b0(longlong *param_1,longlong param_2,longlong param_3,und
 
 
 
-/* FUN_18021f130 @ 0x18021f130 */
+// Function: rgl_shader_compile_server_base_node_find
+// Purpose: RGL shader compile server base node find
+// Description: Renamed from FUN_18021f130 (0x18021f130). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_server_base_node_find @ 0x18021f130 */
 
-int FUN_18021f130(longlong param_1)
+int rgl_shader_compile_server_base_node_find(longlong param_1)
 
 {
   int iVar1;
@@ -11350,9 +11651,12 @@ int FUN_18021f130(longlong param_1)
 
 
 
-/* FUN_18021f190 @ 0x18021f190 */
+// Function: rgl_shader_compile_server_base_node_erase
+// Purpose: RGL shader compile server base node erase
+// Description: Renamed from FUN_18021f190 (0x18021f190). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_server_base_node_erase @ 0x18021f190 */
 
-undefined8 * FUN_18021f190(undefined8 *param_1)
+undefined8 * rgl_shader_compile_server_base_node_erase(undefined8 *param_1)
 
 {
   longlong *plVar1;
@@ -11396,9 +11700,12 @@ undefined8 * FUN_18021f190(undefined8 *param_1)
 
 
 
-/* FUN_18021f260 @ 0x18021f260 */
+// Function: rgl_shader_compile_server_base_string_init
+// Purpose: RGL shader compile server base string init
+// Description: Renamed from FUN_18021f260 (0x18021f260). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_server_base_string_init @ 0x18021f260 */
 
-longlong FUN_18021f260(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+longlong rgl_shader_compile_server_base_string_init(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   longlong *plVar1;
@@ -11406,7 +11713,7 @@ longlong FUN_18021f260(longlong param_1,undefined8 param_2,undefined8 param_3,un
   undefined8 uVar3;
   
   uVar3 = 0xfffffffffffffffe;
-  FUN_18021f190();
+  rgl_shader_compile_server_base_node_erase();
   plVar1 = (longlong *)(param_1 + 0x60);
   *plVar1 = (longlong)rglString_base::vftable;
   *(undefined8 *)(param_1 + 0x68) = 0;
@@ -11434,9 +11741,12 @@ longlong FUN_18021f260(longlong param_1,undefined8 param_2,undefined8 param_3,un
 
 
 
-/* FUN_18021f330 @ 0x18021f330 */
+// Function: rgl_shader_compile_server_base_string_copy
+// Purpose: RGL shader compile server base string copy
+// Description: Renamed from FUN_18021f330 (0x18021f330). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_server_base_string_copy @ 0x18021f330 */
 
-void FUN_18021f330(longlong param_1)
+void rgl_shader_compile_server_base_string_copy(longlong param_1)
 
 {
   *(undefined8 *)(param_1 + 0x10) = rglVarString::vftable;
@@ -11452,9 +11762,12 @@ void FUN_18021f330(longlong param_1)
 
 
 
-/* FUN_18021f390 @ 0x18021f390 */
+// Function: rgl_shader_compile_server_base_string_assign
+// Purpose: RGL shader compile server base string assign
+// Description: Renamed from FUN_18021f390 (0x18021f390). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_server_base_string_assign @ 0x18021f390 */
 
-void FUN_18021f390(longlong param_1)
+void rgl_shader_compile_server_base_string_assign(longlong param_1)
 
 {
   ulonglong uVar1;
@@ -11498,37 +11811,46 @@ void FUN_18021f390(longlong param_1)
 
 
 
-/* FUN_18021f4a0 @ 0x18021f4a0 */
+// Function: rgl_shader_compile_server_base_empty_check
+// Purpose: RGL shader compile server base empty check
+// Description: Renamed from FUN_18021f4a0 (0x18021f4a0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_server_base_empty_check @ 0x18021f4a0 */
 
-void FUN_18021f4a0(void)
+void rgl_shader_compile_server_base_empty_check(void)
 
 {
-  FUN_18021f390();
+  rgl_shader_compile_server_base_string_assign();
   return;
 }
 
 
 
 
-/* FUN_18021f4c0 @ 0x18021f4c0 */
+// Function: rgl_shader_compile_server_base_string_assign_cleanup
+// Purpose: RGL shader compile server base string assign cleanup
+// Description: Renamed from FUN_18021f4c0 (0x18021f4c0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_server_base_string_assign_cleanup @ 0x18021f4c0 */
 
-void FUN_18021f4c0(void)
+void rgl_shader_compile_server_base_string_assign_cleanup(void)
 
 {
-  FUN_18021f390();
+  rgl_shader_compile_server_base_string_assign();
   return;
 }
 
 
 
 
-/* FUN_18021f4e0 @ 0x18021f4e0 */
+// Function: rgl_shader_compile_server_base_destruct_lists
+// Purpose: RGL shader compile server base destruct lists
+// Description: Renamed from FUN_18021f4e0 (0x18021f4e0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_server_base_destruct_lists @ 0x18021f4e0 */
 
-void FUN_18021f4e0(undefined8 *param_1)
+void rgl_shader_compile_server_base_destruct_lists(undefined8 *param_1)
 
 {
   *param_1 = rglShader_compile_server_base::vftable;
-  FUN_18021f390();
+  rgl_shader_compile_server_base_string_assign();
   _Mtx_destroy_in_situ();
   vector_release_pointers();
   _Mtx_destroy_in_situ();
@@ -11540,9 +11862,12 @@ void FUN_18021f4e0(undefined8 *param_1)
 
 
 
-/* FUN_18021f580 @ 0x18021f580 */
+// Function: rgl_shader_compile_server_base_get_field
+// Purpose: RGL shader compile server base get field
+// Description: Renamed from FUN_18021f580 (0x18021f580). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_server_base_get_field @ 0x18021f580 */
 
-longlong * FUN_18021f580(longlong param_1,longlong *param_2)
+longlong * rgl_shader_compile_server_base_get_field(longlong param_1,longlong *param_2)
 
 {
   longlong *plVar1;
@@ -11558,9 +11883,12 @@ longlong * FUN_18021f580(longlong param_1,longlong *param_2)
 
 
 
-/* FUN_18021f5d0 @ 0x18021f5d0 */
+// Function: rgl_shader_compile_server_base_finalize_task
+// Purpose: RGL shader compile server base finalize task
+// Description: Renamed from FUN_18021f5d0 (0x18021f5d0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_server_base_finalize_task @ 0x18021f5d0 */
 
-void * FUN_18021f5d0(void *param_1,ulonglong param_2,undefined8 param_3,undefined8 param_4)
+void * rgl_shader_compile_server_base_finalize_task(void *param_1,ulonglong param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 uVar1;
@@ -11587,7 +11915,7 @@ void * FUN_18021f5d0(void *param_1,ulonglong param_2,undefined8 param_3,undefine
   *(undefined8 *)((longlong)param_1 + 0x100) = 0;
   *(undefined4 *)((longlong)param_1 + 0x110) = 0;
   *(undefined8 *)((longlong)param_1 + 0xf8) = rglString_base::vftable;
-  FUN_18021faf0((longlong)param_1 + 200,*(undefined8 *)((longlong)param_1 + 0xd8),param_3,param_4,
+  array_delete_all_and_free_and_unlink((longlong)param_1 + 200,*(undefined8 *)((longlong)param_1 + 0xd8),param_3,param_4,
                 uVar1);
   concurrent_task_base_finalize(param_1);
   if ((param_2 & 1) != 0) {
@@ -11599,9 +11927,12 @@ void * FUN_18021f5d0(void *param_1,ulonglong param_2,undefined8 param_3,undefine
 
 
 
-/* FUN_18021f6d0 @ 0x18021f6d0 */
+// Function: rgl_shader_compile_server_base_release
+// Purpose: RGL shader compile server base release
+// Description: Renamed from FUN_18021f6d0 (0x18021f6d0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_server_base_release @ 0x18021f6d0 */
 
-undefined8 * FUN_18021f6d0(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
+undefined8 * rgl_shader_compile_server_base_release(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
 
 {
   uint uVar1;
@@ -11645,9 +11976,12 @@ undefined8 * FUN_18021f6d0(longlong param_1,longlong param_2,undefined8 param_3,
 
 
 
-/* FUN_18021f7e0 @ 0x18021f7e0 */
+// Function: rgl_shader_compile_server_base_unknown_release
+// Purpose: RGL shader compile server base unknown release
+// Description: Renamed from FUN_18021f7e0 (0x18021f7e0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_server_base_unknown_release @ 0x18021f7e0 */
 
-undefined8 * FUN_18021f7e0(longlong param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
+undefined8 * rgl_shader_compile_server_base_unknown_release(longlong param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   longlong *plVar1;
@@ -11663,9 +11997,9 @@ undefined8 * FUN_18021f7e0(longlong param_1,longlong *param_2,undefined8 param_3
   undefined8 uVar11;
   
   uVar11 = 0xfffffffffffffffe;
-  puVar5 = (undefined8 *)FUN_18021f6d0();
+  puVar5 = (undefined8 *)rgl_shader_compile_server_base_release();
   if (*param_2 != 0) {
-    uVar6 = FUN_18021f7e0(param_1,*param_2,puVar5,param_4,uVar11);
+    uVar6 = rgl_shader_compile_server_base_unknown_release(param_1,*param_2,puVar5,param_4,uVar11);
     *puVar5 = uVar6;
   }
   puVar4 = puVar5;
@@ -11696,7 +12030,7 @@ undefined8 * FUN_18021f7e0(longlong param_1,longlong *param_2,undefined8 param_3
     *(char *)(puVar7 + 3) = (char)plVar3[3];
     puVar4[1] = puVar7;
     if (*plVar3 != 0) {
-      uVar6 = FUN_18021f7e0(param_1,*plVar3,puVar7);
+      uVar6 = rgl_shader_compile_server_base_unknown_release(param_1,*plVar3,puVar7);
       *puVar7 = uVar6;
     }
     puVar4 = puVar7;
@@ -11707,10 +12041,13 @@ undefined8 * FUN_18021f7e0(longlong param_1,longlong *param_2,undefined8 param_3
 
 
 
-/* FUN_18021f950 @ 0x18021f950 */
+// Function: rgl_terrain_shader_headers_generate_task_constructor
+// Purpose: RGL terrain shader headers generate task constructor
+// Description: Renamed from FUN_18021f950 (0x18021f950). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_terrain_shader_headers_generate_task_constructor @ 0x18021f950 */
 
 undefined8 *
-FUN_18021f950(undefined8 *param_1,longlong param_2,undefined8 *param_3,undefined8 param_4,
+rgl_terrain_shader_headers_generate_task_constructor(undefined8 *param_1,longlong param_2,undefined8 *param_3,undefined8 param_4,
              undefined8 param_5)
 
 {
@@ -11735,7 +12072,7 @@ FUN_18021f950(undefined8 *param_1,longlong param_2,undefined8 *param_3,undefined
   *(undefined1 *)(param_1 + 0x1c) = 0;
   param_1[0x1d] = 0;
   if (*(longlong *)(param_2 + 0x10) != 0) {
-    puVar5 = (undefined8 *)FUN_18021f7e0(puVar1,*(longlong *)(param_2 + 0x10),puVar1);
+    puVar5 = (undefined8 *)rgl_shader_compile_server_base_unknown_release(puVar1,*(longlong *)(param_2 + 0x10),puVar1);
     param_1[0x1b] = puVar5;
     puVar4 = (undefined8 *)*puVar5;
     puVar3 = puVar5;
@@ -11756,7 +12093,7 @@ FUN_18021f950(undefined8 *param_1,longlong param_2,undefined8 *param_3,undefined
   FUN_180722d50(param_1 + 0x23,param_4);
   FUN_180722d50(param_1 + 0x27,param_5);
   param_1[4] = 0xfffffffffffffffc;
-  FUN_18021faf0(param_2,*(undefined8 *)(param_2 + 0x10));
+  array_delete_all_and_free_and_unlink(param_2,*(undefined8 *)(param_2 + 0x10));
   *param_3 = rglVarString::vftable;
   if (param_3[1] != 0) {
     FUN_18074b280();
@@ -11770,9 +12107,12 @@ FUN_18021f950(undefined8 *param_1,longlong param_2,undefined8 *param_3,undefined
 
 
 
-/* FUN_18021fac0 @ 0x18021fac0 */
+// Function: array_delete_all_and_free_wrapper
+// Purpose: array delete all and free wrapper
+// Description: Renamed from FUN_18021fac0 (0x18021fac0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* array_delete_all_and_free_wrapper @ 0x18021fac0 */
 
-void FUN_18021fac0(void)
+void array_delete_all_and_free_wrapper(void)
 
 {
   array_delete_all_and_free();
@@ -11782,9 +12122,12 @@ void FUN_18021fac0(void)
 
 
 
-/* FUN_18021faf0 @ 0x18021faf0 */
+// Function: array_delete_all_and_free_and_unlink
+// Purpose: array delete all and free and unlink
+// Description: Renamed from FUN_18021faf0 (0x18021faf0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* array_delete_all_and_free_and_unlink @ 0x18021faf0 */
 
-void FUN_18021faf0(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
+void array_delete_all_and_free_and_unlink(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 *puVar1;
@@ -11793,7 +12136,7 @@ void FUN_18021faf0(undefined8 param_1,undefined8 *param_2,undefined8 param_3,und
   if (param_2 != (undefined8 *)0x0) {
     uVar2 = 0xfffffffffffffffe;
     do {
-      FUN_18021faf0(param_1,*param_2,param_3,param_4,uVar2);
+      array_delete_all_and_free_and_unlink(param_1,*param_2,param_3,param_4,uVar2);
       puVar1 = (undefined8 *)param_2[1];
       array_delete_all_and_free();
       FUN_18074b280(param_2);
@@ -11806,47 +12149,59 @@ void FUN_18021faf0(undefined8 param_1,undefined8 *param_2,undefined8 param_3,und
 
 
 
-/* FUN_18021fb60 @ 0x18021fb60 */
+// Function: rgl_terrain_shader_headers_generate_task_method_a
+// Purpose: RGL terrain shader headers generate task method a
+// Description: Renamed from FUN_18021fb60 (0x18021fb60). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_terrain_shader_headers_generate_task_method_a @ 0x18021fb60 */
 
-void FUN_18021fb60(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void rgl_terrain_shader_headers_generate_task_method_a(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-  FUN_18021faf0(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
+  array_delete_all_and_free_and_unlink(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
   return;
 }
 
 
 
 
-/* FUN_18021fb80 @ 0x18021fb80 */
+// Function: rgl_terrain_shader_headers_generate_task_method_b
+// Purpose: RGL terrain shader headers generate task method b
+// Description: Renamed from FUN_18021fb80 (0x18021fb80). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_terrain_shader_headers_generate_task_method_b @ 0x18021fb80 */
 
-void FUN_18021fb80(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void rgl_terrain_shader_headers_generate_task_method_b(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-  FUN_18021faf0(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
+  array_delete_all_and_free_and_unlink(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
   return;
 }
 
 
 
 
-/* FUN_18021fbb0 @ 0x18021fbb0 */
+// Function: rgl_terrain_shader_headers_generate_task_method_c
+// Purpose: RGL terrain shader headers generate task method c
+// Description: Renamed from FUN_18021fbb0 (0x18021fbb0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_terrain_shader_headers_generate_task_method_c @ 0x18021fbb0 */
 
-void FUN_18021fbb0(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void rgl_terrain_shader_headers_generate_task_method_c(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-  FUN_18021faf0(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
+  array_delete_all_and_free_and_unlink(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
   return;
 }
 
 
 
 
-/* FUN_18021fbe0 @ 0x18021fbe0 */
+// Function: rgl_terrain_shader_headers_generate_task_destructor
+// Purpose: RGL terrain shader headers generate task destructor
+// Description: Renamed from FUN_18021fbe0 (0x18021fbe0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_terrain_shader_headers_generate_task_destructor @ 0x18021fbe0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18021fbe0(undefined8 *param_1)
+void rgl_terrain_shader_headers_generate_task_destructor(undefined8 *param_1)
 
 {
   uint uVar1;
@@ -11957,11 +12312,14 @@ LAB_18021fe13:
 
 
 
-/* FUN_18021fe60 @ 0x18021fe60 */
+// Function: profile_query_performance_counter
+// Purpose: profile query performance counter
+// Description: Renamed from FUN_18021fe60 (0x18021fe60). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* profile_query_performance_counter @ 0x18021fe60 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-LARGE_INTEGER FUN_18021fe60(LARGE_INTEGER param_1,undefined8 param_2)
+LARGE_INTEGER profile_query_performance_counter(LARGE_INTEGER param_1,undefined8 param_2)
 
 {
   undefined4 *puVar1;
@@ -11998,9 +12356,12 @@ LARGE_INTEGER FUN_18021fe60(LARGE_INTEGER param_1,undefined8 param_2)
 
 
 
-/* FUN_18021ff40 @ 0x18021ff40 */
+// Function: dof_blur_node_set_constants
+// Purpose: DOF blur node set constants
+// Description: Renamed from FUN_18021ff40 (0x18021ff40). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* dof_blur_node_set_constants @ 0x18021ff40 */
 
-void FUN_18021ff40(undefined8 param_1,undefined4 param_2)
+void dof_blur_node_set_constants(undefined8 param_1,undefined4 param_2)
 
 {
   longlong lVar1;
@@ -12030,9 +12391,12 @@ void FUN_18021ff40(undefined8 param_1,undefined4 param_2)
 
 
 
-/* FUN_18021ffc0 @ 0x18021ffc0 */
+// Function: rgl_shader_compile_extensions_instance_clear_a
+// Purpose: RGL shader compile extensions instance clear a
+// Description: Renamed from FUN_18021ffc0 (0x18021ffc0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_clear_a @ 0x18021ffc0 */
 
-void FUN_18021ffc0(longlong param_1)
+void rgl_shader_compile_extensions_instance_clear_a(longlong param_1)
 
 {
   undefined8 *puVar1;
@@ -12056,9 +12420,12 @@ void FUN_18021ffc0(longlong param_1)
 
 
 
-/* FUN_180220050 @ 0x180220050 */
+// Function: rgl_shader_compile_extensions_instance_clear_b
+// Purpose: RGL shader compile extensions instance clear b
+// Description: Renamed from FUN_180220050 (0x180220050). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_clear_b @ 0x180220050 */
 
-void FUN_180220050(longlong param_1)
+void rgl_shader_compile_extensions_instance_clear_b(longlong param_1)
 
 {
   undefined8 *puVar1;
@@ -12082,9 +12449,12 @@ void FUN_180220050(longlong param_1)
 
 
 
-/* FUN_1802200e0 @ 0x1802200e0 */
+// Function: rgl_shader_compile_extensions_instance_clear_c
+// Purpose: RGL shader compile extensions instance clear c
+// Description: Renamed from FUN_1802200e0 (0x1802200e0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_clear_c @ 0x1802200e0 */
 
-void FUN_1802200e0(longlong param_1)
+void rgl_shader_compile_extensions_instance_clear_c(longlong param_1)
 
 {
   undefined8 *puVar1;
@@ -12108,9 +12478,12 @@ void FUN_1802200e0(longlong param_1)
 
 
 
-/* FUN_180220170 @ 0x180220170 */
+// Function: rgl_shader_compile_extensions_instance_clear_d
+// Purpose: RGL shader compile extensions instance clear d
+// Description: Renamed from FUN_180220170 (0x180220170). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_clear_d @ 0x180220170 */
 
-void FUN_180220170(longlong param_1)
+void rgl_shader_compile_extensions_instance_clear_d(longlong param_1)
 
 {
   undefined8 *puVar1;
@@ -12134,9 +12507,12 @@ void FUN_180220170(longlong param_1)
 
 
 
-/* FUN_180220200 @ 0x180220200 */
+// Function: rgl_shader_compile_extensions_instance_clear_e
+// Purpose: RGL shader compile extensions instance clear e
+// Description: Renamed from FUN_180220200 (0x180220200). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_clear_e @ 0x180220200 */
 
-void FUN_180220200(longlong param_1)
+void rgl_shader_compile_extensions_instance_clear_e(longlong param_1)
 
 {
   undefined8 *puVar1;
@@ -12160,9 +12536,12 @@ void FUN_180220200(longlong param_1)
 
 
 
-/* FUN_180220290 @ 0x180220290 */
+// Function: rgl_shader_compile_extensions_instance_clear_f
+// Purpose: RGL shader compile extensions instance clear f
+// Description: Renamed from FUN_180220290 (0x180220290). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_clear_f @ 0x180220290 */
 
-void FUN_180220290(undefined8 *param_1)
+void rgl_shader_compile_extensions_instance_clear_f(undefined8 *param_1)
 
 {
   undefined8 *puVar1;
@@ -12186,9 +12565,12 @@ void FUN_180220290(undefined8 *param_1)
 
 
 
-/* FUN_180220320 @ 0x180220320 */
+// Function: rgl_shader_compile_extensions_instance_list_clear
+// Purpose: RGL shader compile extensions instance list clear
+// Description: Renamed from FUN_180220320 (0x180220320). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_list_clear @ 0x180220320 */
 
-void FUN_180220320(longlong param_1)
+void rgl_shader_compile_extensions_instance_list_clear(longlong param_1)
 
 {
   longlong *plVar1;
@@ -12235,9 +12617,12 @@ switchD_180220359_default:
 
 
 
-/* FUN_1802203d0 @ 0x1802203d0 */
+// Function: rgl_shader_compile_extensions_instance_element_constructor
+// Purpose: RGL shader compile extensions instance element constructor
+// Description: Renamed from FUN_1802203d0 (0x1802203d0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_element_constructor @ 0x1802203d0 */
 
-longlong FUN_1802203d0(longlong param_1)
+longlong rgl_shader_compile_extensions_instance_element_constructor(longlong param_1)
 
 {
   longlong lVar1;
@@ -12266,12 +12651,15 @@ longlong FUN_1802203d0(longlong param_1)
 
 
 
-/* FUN_180220450 @ 0x180220450 */
+// Function: rgl_shader_compile_extensions_instance_element_destructor
+// Purpose: RGL shader compile extensions instance element destructor
+// Description: Renamed from FUN_180220450 (0x180220450). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_element_destructor @ 0x180220450 */
 
-void FUN_180220450(undefined8 param_1)
+void rgl_shader_compile_extensions_instance_element_destructor(undefined8 param_1)
 
 {
-  FUN_180210d00();
+  rgl_shader_compile_extension_entry_destructor();
   physx_callback_tree_destroy();
   physx_callback_tree_destroy(param_1);
   return;
@@ -12280,21 +12668,12 @@ void FUN_180220450(undefined8 param_1)
 
 
 
-/* FUN_180220490 @ 0x180220490 */
+// Function: rgl_shader_compile_extensions_instance_tree_destruct_a
+// Purpose: RGL shader compile extensions instance tree destruct a
+// Description: Renamed from FUN_180220490 (0x180220490). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_tree_destruct_a @ 0x180220490 */
 
-void FUN_180220490(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
-
-{
-  tree_node_recursive_destructor(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
-  return;
-}
-
-
-
-
-/* FUN_1802204b0 @ 0x1802204b0 */
-
-void FUN_1802204b0(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void rgl_shader_compile_extensions_instance_tree_destruct_a(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   tree_node_recursive_destructor(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
@@ -12304,9 +12683,12 @@ void FUN_1802204b0(longlong param_1,undefined8 param_2,undefined8 param_3,undefi
 
 
 
-/* FUN_1802204e0 @ 0x1802204e0 */
+// Function: rgl_shader_compile_extensions_instance_tree_destruct_b
+// Purpose: RGL shader compile extensions instance tree destruct b
+// Description: Renamed from FUN_1802204b0 (0x1802204b0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_tree_destruct_b @ 0x1802204b0 */
 
-void FUN_1802204e0(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void rgl_shader_compile_extensions_instance_tree_destruct_b(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   tree_node_recursive_destructor(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
@@ -12316,9 +12698,27 @@ void FUN_1802204e0(longlong param_1,undefined8 param_2,undefined8 param_3,undefi
 
 
 
-/* FUN_180220510 @ 0x180220510 */
+// Function: rgl_shader_compile_extensions_instance_tree_destruct_c
+// Purpose: RGL shader compile extensions instance tree destruct c
+// Description: Renamed from FUN_1802204e0 (0x1802204e0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_tree_destruct_c @ 0x1802204e0 */
 
-undefined8 * FUN_180220510(undefined8 *param_1)
+void rgl_shader_compile_extensions_instance_tree_destruct_c(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+
+{
+  tree_node_recursive_destructor(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
+  return;
+}
+
+
+
+
+// Function: rgl_shader_compile_extensions_instance_constructor
+// Purpose: RGL shader compile extensions instance constructor
+// Description: Renamed from FUN_180220510 (0x180220510). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_constructor @ 0x180220510 */
+
+undefined8 * rgl_shader_compile_extensions_instance_constructor(undefined8 *param_1)
 
 {
   undefined8 *puVar1;
@@ -12327,7 +12727,7 @@ undefined8 * FUN_180220510(undefined8 *param_1)
   *param_1 = rglReference_counted_object::vftable;
   *(undefined4 *)(param_1 + 1) = 0;
   *param_1 = rglShader_compile_extensions_instance::vftable;
-  _eh_vector_constructor_iterator_(param_1 + 2,0x70,6,FUN_1802203d0,FUN_180220450);
+  _eh_vector_constructor_iterator_(param_1 + 2,0x70,6,rgl_shader_compile_extensions_instance_element_constructor,rgl_shader_compile_extensions_instance_element_destructor);
   param_1[0x56] = rglString_base::vftable;
   param_1[0x57] = 0;
   *(undefined4 *)(param_1 + 0x58) = 0;
@@ -12380,9 +12780,12 @@ undefined8 * FUN_180220510(undefined8 *param_1)
 
 
 
-/* FUN_1802206b0 @ 0x1802206b0 */
+// Function: rgl_shader_compile_extensions_instance_get_element
+// Purpose: RGL shader compile extensions instance get element
+// Description: Renamed from FUN_1802206b0 (0x1802206b0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_get_element @ 0x1802206b0 */
 
-undefined8 * FUN_1802206b0(undefined8 *param_1)
+undefined8 * rgl_shader_compile_extensions_instance_get_element(undefined8 *param_1)
 
 {
   *param_1 = 0;
@@ -12396,9 +12799,12 @@ undefined8 * FUN_1802206b0(undefined8 *param_1)
 
 
 
-/* FUN_1802206d0 @ 0x1802206d0 */
+// Function: rgl_shader_compile_extensions_instance_vector_init
+// Purpose: RGL shader compile extensions instance vector init
+// Description: Renamed from FUN_1802206d0 (0x1802206d0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_vector_init @ 0x1802206d0 */
 
-undefined1 * FUN_1802206d0(undefined1 *param_1)
+undefined1 * rgl_shader_compile_extensions_instance_vector_init(undefined1 *param_1)
 
 {
   longlong *plVar1;
@@ -12462,7 +12868,7 @@ undefined1 * FUN_1802206d0(undefined1 *param_1)
   FUN_180476610(uVar8);
   *(undefined8 *)(param_1 + 0x2008) = uVar8;
   lVar7 = crash_write_dump(DAT_180d9d9a8,0x350,8,3);
-  FUN_1802218a0(lVar7);
+  rgl_shader_compile_extensions_instance_iterator_deref(lVar7);
   *(undefined8 *)(lVar7 + 0x6c) = 0;
   *(undefined8 *)(lVar7 + 0x74) = 0;
   *(undefined1 *)(lVar7 + 0x58) = 0;
@@ -12526,9 +12932,12 @@ undefined1 * FUN_1802206d0(undefined1 *param_1)
 
 
 
-/* FUN_180220a00 @ 0x180220a00 */
+// Function: rgl_shader_compile_extensions_instance_lookup
+// Purpose: RGL shader compile extensions instance lookup
+// Description: Renamed from FUN_180220a00 (0x180220a00). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_lookup @ 0x180220a00 */
 
-void FUN_180220a00(longlong param_1)
+void rgl_shader_compile_extensions_instance_lookup(longlong param_1)
 
 {
   undefined4 uVar1;
@@ -12584,7 +12993,7 @@ void FUN_180220a00(longlong param_1)
   local_28 = 0;
   uStack_20 = 0;
   local_18 = 3;
-  FUN_180222190(&local_68);
+  rgl_shader_compile_extensions_instance_entry_method(&local_68);
   puVar2 = *(undefined8 **)(param_1 + 0x2018);
   if (puVar2 != &local_68) {
     local_d8 = 0;
@@ -12598,7 +13007,7 @@ void FUN_180220a00(longlong param_1)
     local_98 = 0;
     uStack_90 = 0;
     local_88 = *(undefined4 *)(puVar2 + 10);
-    FUN_180222190(&local_d8);
+    rgl_shader_compile_extensions_instance_entry_method(&local_d8);
     uVar3 = *puVar2;
     *puVar2 = local_d8;
     uVar4 = puVar2[1];
@@ -12632,10 +13041,10 @@ void FUN_180220a00(longlong param_1)
     local_98 = uVar11;
     uStack_90 = uVar12;
     local_88 = uVar1;
-    FUN_180221910(&local_d8);
-    FUN_1802220d0(puVar2,&local_68);
+    rgl_shader_compile_extensions_instance_iterator_reset(&local_d8);
+    rgl_shader_compile_extensions_instance_entry_release(puVar2,&local_68);
   }
-  FUN_180221910(&local_68);
+  rgl_shader_compile_extensions_instance_iterator_reset(&local_68);
   do {
     while( true ) {
       plVar13 = *(longlong **)(param_1 + 0x2008);
@@ -12683,47 +13092,59 @@ LAB_180220cfd:
 
 
 
-/* FUN_180220d60 @ 0x180220d60 */
+// Function: rgl_shader_compile_extensions_instance_method_180220d60
+// Purpose: RGL shader compile extensions instance method
+// Description: Renamed from FUN_180220d60 (0x180220d60). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_method_180220d60 @ 0x180220d60 */
 
-void FUN_180220d60(void)
+void rgl_shader_compile_extensions_instance_method_180220d60(void)
 
 {
-  FUN_180221910();
+  rgl_shader_compile_extensions_instance_iterator_reset();
   return;
 }
 
 
 
 
-/* FUN_180220d80 @ 0x180220d80 */
+// Function: rgl_shader_compile_extensions_instance_method_180220d80
+// Purpose: RGL shader compile extensions instance method
+// Description: Renamed from FUN_180220d80 (0x180220d80). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_method_180220d80 @ 0x180220d80 */
 
-void FUN_180220d80(void)
+void rgl_shader_compile_extensions_instance_method_180220d80(void)
 
 {
-  FUN_180221910();
+  rgl_shader_compile_extensions_instance_iterator_reset();
   return;
 }
 
 
 
 
-/* FUN_180220da0 @ 0x180220da0 */
+// Function: rgl_shader_compile_extensions_instance_method_180220da0
+// Purpose: RGL shader compile extensions instance method
+// Description: Renamed from FUN_180220da0 (0x180220da0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_method_180220da0 @ 0x180220da0 */
 
-void FUN_180220da0(void)
+void rgl_shader_compile_extensions_instance_method_180220da0(void)
 
 {
-  FUN_180221910();
+  rgl_shader_compile_extensions_instance_iterator_reset();
   return;
 }
 
 
 
 
-/* FUN_180220dc0 @ 0x180220dc0 */
+// Function: rgl_shader_compile_extensions_instance_input_cursor_lock
+// Purpose: RGL shader compile extensions instance input cursor lock
+// Description: Renamed from FUN_180220dc0 (0x180220dc0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_input_cursor_lock @ 0x180220dc0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180220dc0(undefined8 param_1,float param_2)
+void rgl_shader_compile_extensions_instance_input_cursor_lock(undefined8 param_1,float param_2)
 
 {
   float fVar1;
@@ -12821,7 +13242,7 @@ void FUN_180220dc0(undefined8 param_1,float param_2)
      (*(char *)(*(longlong *)(DAT_180d91cf0 + 8) + 0xbc +
                (ulonglong)(*(uint *)(*(longlong *)(DAT_180d91cf0 + 8) + 0x13c) & 1) * 0x48) == '\0')
      ) {
-    FUN_180220a00(pcVar3);
+    rgl_shader_compile_extensions_instance_lookup(pcVar3);
   }
   lVar15 = *(longlong *)(pcVar3 + 0x2018);
   lVar9 = *(longlong *)(lVar15 + 0x10);
@@ -13057,9 +13478,12 @@ LAB_180221700:
 
 
 
-/* FUN_180221760 @ 0x180221760 */
+// Function: rgl_shader_compile_extensions_instance_iterator_advance
+// Purpose: RGL shader compile extensions instance iterator advance
+// Description: Renamed from FUN_180221760 (0x180221760). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_iterator_advance @ 0x180221760 */
 
-void FUN_180221760(ulonglong param_1,ulonglong *param_2)
+void rgl_shader_compile_extensions_instance_iterator_advance(ulonglong param_1,ulonglong *param_2)
 
 {
   ulonglong local_res8 [4];
@@ -13096,27 +13520,30 @@ void FUN_180221760(ulonglong param_1,ulonglong *param_2)
     local_res8[0] = 0;
 LAB_180221832:
     uStack_20 = local_res8[0];
-    FUN_180221ae0(*(undefined8 *)(DAT_180d91d58 + 0x2008),&local_28);
+    rgl_shader_compile_extensions_instance_iterator_offset(*(undefined8 *)(DAT_180d91d58 + 0x2008),&local_28);
     return;
   case 6:
     local_res8[0] = *param_2;
-    FUN_1802219c0(*(longlong *)(DAT_180d91d58 + 0x2008) + 0x50,local_res8);
+    rgl_shader_compile_extensions_instance_iterator_compare(*(longlong *)(DAT_180d91d58 + 0x2008) + 0x50,local_res8);
   default:
     return;
   }
   local_10 = (undefined4)param_2[3];
   uStack_20 = local_res8[0];
 LAB_1802217c8:
-  FUN_180221c10(*(longlong *)(DAT_180d91d58 + 0x2010) + 0x10,&local_28);
+  rgl_shader_compile_extensions_instance_iterator_distance(*(longlong *)(DAT_180d91d58 + 0x2010) + 0x10,&local_28);
   return;
 }
 
 
 
 
-/* FUN_1802218a0 @ 0x1802218a0 */
+// Function: rgl_shader_compile_extensions_instance_iterator_deref
+// Purpose: RGL shader compile extensions instance iterator deref
+// Description: Renamed from FUN_1802218a0 (0x1802218a0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_iterator_deref @ 0x1802218a0 */
 
-undefined8 * FUN_1802218a0(undefined8 *param_1)
+undefined8 * rgl_shader_compile_extensions_instance_iterator_deref(undefined8 *param_1)
 
 {
   memset(param_1,0,0x58);
@@ -13131,16 +13558,19 @@ undefined8 * FUN_1802218a0(undefined8 *param_1)
   param_1[8] = 0;
   param_1[9] = 0;
   *(undefined4 *)(param_1 + 10) = 3;
-  FUN_180222190(param_1);
+  rgl_shader_compile_extensions_instance_entry_method(param_1);
   return param_1;
 }
 
 
 
 
-/* FUN_180221910 @ 0x180221910 */
+// Function: rgl_shader_compile_extensions_instance_iterator_reset
+// Purpose: RGL shader compile extensions instance iterator reset
+// Description: Renamed from FUN_180221910 (0x180221910). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_iterator_reset @ 0x180221910 */
 
-void FUN_180221910(longlong *param_1)
+void rgl_shader_compile_extensions_instance_iterator_reset(longlong *param_1)
 
 {
   longlong lVar1;
@@ -13179,9 +13609,12 @@ void FUN_180221910(longlong *param_1)
 
 
 
-/* FUN_1802219c0 @ 0x1802219c0 */
+// Function: rgl_shader_compile_extensions_instance_iterator_compare
+// Purpose: RGL shader compile extensions instance iterator compare
+// Description: Renamed from FUN_1802219c0 (0x1802219c0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_iterator_compare @ 0x1802219c0 */
 
-undefined8 FUN_1802219c0(ulonglong *param_1,ulonglong *param_2)
+undefined8 rgl_shader_compile_extensions_instance_iterator_compare(ulonglong *param_1,ulonglong *param_2)
 
 {
   ulonglong *puVar1;
@@ -13199,7 +13632,7 @@ undefined8 FUN_1802219c0(ulonglong *param_1,ulonglong *param_2)
       if (uVar6 < 0x200) {
         uVar6 = uVar6 * 2;
       }
-      uVar5 = FUN_180221ec0(uVar6);
+      uVar5 = rgl_shader_compile_extensions_instance_size_get(uVar6);
       if (uVar5 == 0) {
         return 0;
       }
@@ -13234,9 +13667,12 @@ undefined8 FUN_1802219c0(ulonglong *param_1,ulonglong *param_2)
 
 
 
-/* FUN_180221ae0 @ 0x180221ae0 */
+// Function: rgl_shader_compile_extensions_instance_iterator_offset
+// Purpose: RGL shader compile extensions instance iterator offset
+// Description: Renamed from FUN_180221ae0 (0x180221ae0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_iterator_offset @ 0x180221ae0 */
 
-undefined8 FUN_180221ae0(ulonglong *param_1,undefined8 *param_2)
+undefined8 rgl_shader_compile_extensions_instance_iterator_offset(ulonglong *param_1,undefined8 *param_2)
 
 {
   undefined8 *puVar1;
@@ -13256,7 +13692,7 @@ undefined8 FUN_180221ae0(ulonglong *param_1,undefined8 *param_2)
       if (uVar8 < 0x200) {
         uVar8 = uVar8 * 2;
       }
-      uVar7 = FUN_180221fb0(uVar8);
+      uVar7 = rgl_shader_compile_extensions_instance_profile_get_b(uVar8);
       if (uVar7 == 0) {
         return 0;
       }
@@ -13300,9 +13736,12 @@ undefined8 FUN_180221ae0(ulonglong *param_1,undefined8 *param_2)
 
 
 
-/* FUN_180221c10 @ 0x180221c10 */
+// Function: rgl_shader_compile_extensions_instance_iterator_distance
+// Purpose: RGL shader compile extensions instance iterator distance
+// Description: Renamed from FUN_180221c10 (0x180221c10). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_iterator_distance @ 0x180221c10 */
 
-undefined8 FUN_180221c10(ulonglong *param_1,undefined8 *param_2)
+undefined8 rgl_shader_compile_extensions_instance_iterator_distance(ulonglong *param_1,undefined8 *param_2)
 
 {
   ulonglong *puVar1;
@@ -13322,7 +13761,7 @@ undefined8 FUN_180221c10(ulonglong *param_1,undefined8 *param_2)
       if (uVar8 < 0x200) {
         uVar8 = uVar8 * 2;
       }
-      uVar5 = FUN_180222040(uVar8);
+      uVar5 = rgl_shader_compile_extensions_instance_profile_set(uVar8);
       if (uVar5 == 0) {
         return 0;
       }
@@ -13373,9 +13812,12 @@ undefined8 FUN_180221c10(ulonglong *param_1,undefined8 *param_2)
 
 
 
-/* FUN_180221d70 @ 0x180221d70 */
+// Function: rgl_shader_compile_extensions_instance_get_mutex
+// Purpose: RGL shader compile extensions instance get mutex
+// Description: Renamed from FUN_180221d70 (0x180221d70). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_get_mutex @ 0x180221d70 */
 
-void FUN_180221d70(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void rgl_shader_compile_extensions_instance_get_mutex(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 *puVar1;
@@ -13402,9 +13844,12 @@ void FUN_180221d70(longlong *param_1,undefined8 param_2,undefined8 param_3,undef
 
 
 
-/* FUN_180221de0 @ 0x180221de0 */
+// Function: rgl_shader_compile_extensions_instance_get_mutex_b
+// Purpose: RGL shader compile extensions instance get mutex b
+// Description: Renamed from FUN_180221de0 (0x180221de0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_get_mutex_b @ 0x180221de0 */
 
-void FUN_180221de0(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void rgl_shader_compile_extensions_instance_get_mutex_b(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   longlong lVar1;
@@ -13446,21 +13891,27 @@ void FUN_180221de0(longlong *param_1,undefined8 param_2,undefined8 param_3,undef
 
 
 
-/* FUN_180221e90 @ 0x180221e90 */
+// Function: rgl_shader_compile_extensions_instance_empty_check
+// Purpose: RGL shader compile extensions instance empty check
+// Description: Renamed from FUN_180221e90 (0x180221e90). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_empty_check @ 0x180221e90 */
 
-void FUN_180221e90(void)
+void rgl_shader_compile_extensions_instance_empty_check(void)
 
 {
-  FUN_180221910();
+  rgl_shader_compile_extensions_instance_iterator_reset();
   return;
 }
 
 
 
 
-/* FUN_180221ec0 @ 0x180221ec0 */
+// Function: rgl_shader_compile_extensions_instance_size_get
+// Purpose: RGL shader compile extensions instance size get
+// Description: Renamed from FUN_180221ec0 (0x180221ec0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_size_get @ 0x180221ec0 */
 
-void FUN_180221ec0(longlong param_1)
+void rgl_shader_compile_extensions_instance_size_get(longlong param_1)
 
 {
   longlong lVar1;
@@ -13485,9 +13936,12 @@ void FUN_180221ec0(longlong param_1)
 
 
 
-/* FUN_180221f50 @ 0x180221f50 */
+// Function: rgl_shader_compile_extensions_instance_profile_get
+// Purpose: RGL shader compile extensions instance profile get
+// Description: Renamed from FUN_180221f50 (0x180221f50). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_profile_get @ 0x180221f50 */
 
-void FUN_180221f50(longlong *param_1)
+void rgl_shader_compile_extensions_instance_profile_get(longlong *param_1)
 
 {
   undefined8 *puVar1;
@@ -13512,9 +13966,12 @@ void FUN_180221f50(longlong *param_1)
 
 
 
-/* FUN_180221fb0 @ 0x180221fb0 */
+// Function: rgl_shader_compile_extensions_instance_profile_get_b
+// Purpose: RGL shader compile extensions instance profile get b
+// Description: Renamed from FUN_180221fb0 (0x180221fb0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_profile_get_b @ 0x180221fb0 */
 
-void FUN_180221fb0(longlong param_1)
+void rgl_shader_compile_extensions_instance_profile_get_b(longlong param_1)
 
 {
   longlong lVar1;
@@ -13539,9 +13996,12 @@ void FUN_180221fb0(longlong param_1)
 
 
 
-/* FUN_180222040 @ 0x180222040 */
+// Function: rgl_shader_compile_extensions_instance_profile_set
+// Purpose: RGL shader compile extensions instance profile set
+// Description: Renamed from FUN_180222040 (0x180222040). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_profile_set @ 0x180222040 */
 
-void FUN_180222040(longlong param_1)
+void rgl_shader_compile_extensions_instance_profile_set(longlong param_1)
 
 {
   longlong lVar1;
@@ -13566,9 +14026,12 @@ void FUN_180222040(longlong param_1)
 
 
 
-/* FUN_1802220d0 @ 0x1802220d0 */
+// Function: rgl_shader_compile_extensions_instance_entry_release
+// Purpose: RGL shader compile extensions instance entry release
+// Description: Renamed from FUN_1802220d0 (0x1802220d0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_entry_release @ 0x1802220d0 */
 
-void FUN_1802220d0(undefined8 *param_1,undefined8 *param_2)
+void rgl_shader_compile_extensions_instance_entry_release(undefined8 *param_1,undefined8 *param_2)
 
 {
   undefined4 uVar1;
@@ -13621,9 +14084,12 @@ void FUN_1802220d0(undefined8 *param_1,undefined8 *param_2)
 
 
 
-/* FUN_180222190 @ 0x180222190 */
+// Function: rgl_shader_compile_extensions_instance_entry_method
+// Purpose: RGL shader compile extensions instance entry method
+// Description: Renamed from FUN_180222190 (0x180222190). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_entry_method @ 0x180222190 */
 
-void FUN_180222190(longlong *param_1)
+void rgl_shader_compile_extensions_instance_entry_method(longlong *param_1)
 
 {
   longlong *plVar1;
@@ -13657,9 +14123,12 @@ void FUN_180222190(longlong *param_1)
 
 
 
-/* FUN_180222270 @ 0x180222270 */
+// Function: rgl_shader_compile_extensions_instance_entry_method_b
+// Purpose: RGL shader compile extensions instance entry method b
+// Description: Renamed from FUN_180222270 (0x180222270). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_shader_compile_extensions_instance_entry_method_b @ 0x180222270 */
 
-void FUN_180222270(longlong *param_1,ulonglong param_2,int param_3)
+void rgl_shader_compile_extensions_instance_entry_method_b(longlong *param_1,ulonglong param_2,int param_3)
 
 {
   size_t _Size;
@@ -13732,9 +14201,12 @@ LAB_180222396:
 
 
 
-/* FUN_1802223e0 @ 0x1802223e0 */
+// Function: mesh_begin_edit_operation_wrapper
+// Purpose: mesh begin edit operation wrapper
+// Description: Renamed from FUN_1802223e0 (0x1802223e0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* mesh_begin_edit_operation_wrapper @ 0x1802223e0 */
 
-void FUN_1802223e0(ulonglong param_1,longlong param_2)
+void mesh_begin_edit_operation_wrapper(ulonglong param_1,longlong param_2)
 
 {
   void *_Buf2;
@@ -14025,7 +14497,7 @@ void FUN_1802223e0(ulonglong param_1,longlong param_2)
     }
   }
   if ((puVar10 == puVar1) || (iVar7 = memcmp(_Buf2,puVar10 + 4,0x10), iVar7 < 0)) {
-    puVar10 = (undefined8 *)FUN_180223d70(puVar1,&local_res8);
+    puVar10 = (undefined8 *)vector_release_pointers_180223d70(puVar1,&local_res8);
     puVar10 = (undefined8 *)*puVar10;
   }
   puVar10[6] = local_88;
@@ -14051,9 +14523,12 @@ LAB_180222b87:
 
 
 
-/* FUN_180222bb0 @ 0x180222bb0 */
+// Function: string_hash_fnv1a_uint64
+// Purpose: string hash fnv1a uint64
+// Description: Renamed from FUN_180222bb0 (0x180222bb0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_hash_fnv1a_uint64 @ 0x180222bb0 */
 
-undefined8 FUN_180222bb0(undefined8 param_1,longlong param_2,longlong param_3)
+undefined8 string_hash_fnv1a_uint64(undefined8 param_1,longlong param_2,longlong param_3)
 
 {
   undefined8 *puVar1;
@@ -14118,9 +14593,12 @@ LAB_180222eb3:
 
 
 
-/* FUN_180222ed0 @ 0x180222ed0 */
+// Function: string_hash_fnv1a_uint64_b
+// Purpose: string hash fnv1a uint64 b
+// Description: Renamed from FUN_180222ed0 (0x180222ed0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_hash_fnv1a_uint64_b @ 0x180222ed0 */
 
-undefined8 * FUN_180222ed0(undefined8 param_1,longlong param_2,longlong param_3)
+undefined8 * string_hash_fnv1a_uint64_b(undefined8 param_1,longlong param_2,longlong param_3)
 
 {
   undefined8 *puVar1;
@@ -14188,9 +14666,12 @@ LAB_1802231d3:
 
 
 
-/* FUN_180223200 @ 0x180223200 */
+// Function: string_hash_fnv1a_uint64_c
+// Purpose: string hash fnv1a uint64 c
+// Description: Renamed from FUN_180223200 (0x180223200). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_hash_fnv1a_uint64_c @ 0x180223200 */
 
-void FUN_180223200(undefined8 param_1,longlong param_2,longlong param_3,undefined8 param_4,
+void string_hash_fnv1a_uint64_c(undefined8 param_1,longlong param_2,longlong param_3,undefined8 param_4,
                   undefined4 param_5)
 
 {
@@ -14338,9 +14819,12 @@ LAB_180223633:
 
 
 
-/* FUN_180223660 @ 0x180223660 */
+// Function: string_hash_table_init
+// Purpose: string hash table init
+// Description: Renamed from FUN_180223660 (0x180223660). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_hash_table_init @ 0x180223660 */
 
-undefined8 * FUN_180223660(undefined8 param_1,longlong param_2)
+undefined8 * string_hash_table_init(undefined8 param_1,longlong param_2)
 
 {
   int iVar1;
@@ -14383,11 +14867,14 @@ LAB_1802236d5:
 
 
 
-/* FUN_180223700 @ 0x180223700 */
+// Function: resource_dump_non_pooled_buffers_180223700
+// Purpose: resource dump non pooled buffers
+// Description: Renamed from FUN_180223700 (0x180223700). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* resource_dump_non_pooled_buffers_180223700 @ 0x180223700 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_180223700(void)
+void resource_dump_non_pooled_buffers_180223700(void)
 
 {
   longlong lVar1;
@@ -14522,11 +15009,14 @@ void FUN_180223700(void)
 
 
 
-/* FUN_180223a70 @ 0x180223a70 */
+// Function: resource_dump_non_pooled_buffers_b
+// Purpose: resource dump non pooled buffers b
+// Description: Renamed from FUN_180223a70 (0x180223a70). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* resource_dump_non_pooled_buffers_b @ 0x180223a70 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_180223a70(void)
+void resource_dump_non_pooled_buffers_b(void)
 
 {
   longlong lVar1;
@@ -14631,10 +15121,13 @@ void FUN_180223a70(void)
 
 
 
-/* FUN_180223d70 @ 0x180223d70 */
+// Function: vector_release_pointers_180223d70
+// Purpose: vector release pointers
+// Description: Renamed from FUN_180223d70 (0x180223d70). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* vector_release_pointers_180223d70 @ 0x180223d70 */
 
 undefined8 *
-FUN_180223d70(longlong *param_1,undefined8 *param_2,undefined8 param_3,longlong *param_4,
+vector_release_pointers_180223d70(longlong *param_1,undefined8 *param_2,undefined8 param_3,longlong *param_4,
              undefined4 *param_5)
 
 {
@@ -14670,7 +15163,7 @@ LAB_180223e01:
       param_4 = plVar9;
 LAB_180223e04:
       if (param_4 != (longlong *)0x0) {
-        FUN_180223f40(param_1,param_2,param_4,uVar11,param_5);
+        vector_release_pointers_b(param_1,param_2,param_4,uVar11,param_5);
         return param_2;
       }
     }
@@ -14745,10 +15238,13 @@ LAB_180223f24:
 
 
 
-/* FUN_180223f40 @ 0x180223f40 */
+// Function: vector_release_pointers_b
+// Purpose: vector release pointers b
+// Description: Renamed from FUN_180223f40 (0x180223f40). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* vector_release_pointers_b @ 0x180223f40 */
 
 longlong *
-FUN_180223f40(longlong param_1,longlong *param_2,longlong param_3,char param_4,undefined4 *param_5)
+vector_release_pointers_b(longlong param_1,longlong *param_2,longlong param_3,char param_4,undefined4 *param_5)
 
 {
   longlong *plVar1;
@@ -14803,9 +15299,12 @@ LAB_180223f8e:
 
 
 
-/* FUN_180224020 @ 0x180224020 */
+// Function: rgl_application_base_vftable_init
+// Purpose: RGL application base virtual function table init
+// Description: Renamed from FUN_180224020 (0x180224020). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_application_base_vftable_init @ 0x180224020 */
 
-void FUN_180224020(undefined8 *param_1)
+void rgl_application_base_vftable_init(undefined8 *param_1)
 
 {
   *param_1 = rglApplication_base::vftable;
@@ -14815,9 +15314,12 @@ void FUN_180224020(undefined8 *param_1)
 
 
 
-/* FUN_180224030 @ 0x180224030 */
+// Function: rgl_application_base_constructor
+// Purpose: RGL application base constructor
+// Description: Renamed from FUN_180224030 (0x180224030). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_application_base_constructor @ 0x180224030 */
 
-undefined8 * FUN_180224030(undefined8 *param_1,ulonglong param_2)
+undefined8 * rgl_application_base_constructor(undefined8 *param_1,ulonglong param_2)
 
 {
   *param_1 = rglApplication_base::vftable;
@@ -14830,10 +15332,13 @@ undefined8 * FUN_180224030(undefined8 *param_1,ulonglong param_2)
 
 
 
-/* FUN_180224060 @ 0x180224060 */
+// Function: rgl_editor_application_string_destructor
+// Purpose: RGL editor application string destructor
+// Description: Renamed from FUN_180224060 (0x180224060). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_editor_application_string_destructor @ 0x180224060 */
 
 undefined8 *
-FUN_180224060(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
+rgl_editor_application_string_destructor(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   *param_2 = rglString_base::vftable;
@@ -14854,9 +15359,12 @@ FUN_180224060(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefine
 
 
 
-/* FUN_1802240e0 @ 0x1802240e0 */
+// Function: rgl_editor_application_global_state_ptr
+// Purpose: RGL editor application global state ptr
+// Description: Renamed from FUN_1802240e0 (0x1802240e0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_editor_application_global_state_ptr @ 0x1802240e0 */
 
-undefined1 * FUN_1802240e0(void)
+undefined1 * rgl_editor_application_global_state_ptr(void)
 
 {
   return &DAT_180aeaf24;
@@ -14865,9 +15373,12 @@ undefined1 * FUN_1802240e0(void)
 
 
 
-/* FUN_1802240f0 @ 0x1802240f0 */
+// Function: rgl_editor_application_vftable_init
+// Purpose: RGL editor application virtual function table init
+// Description: Renamed from FUN_1802240f0 (0x1802240f0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_editor_application_vftable_init @ 0x1802240f0 */
 
-undefined8 * FUN_1802240f0(undefined8 *param_1,ulonglong param_2)
+undefined8 * rgl_editor_application_vftable_init(undefined8 *param_1,ulonglong param_2)
 
 {
   *param_1 = rglEditor_application::vftable;
@@ -14884,27 +15395,12 @@ undefined8 * FUN_1802240f0(undefined8 *param_1,ulonglong param_2)
 
 
 
-/* FUN_180224160 @ 0x180224160 */
+// Function: rgl_editor_application_method_a
+// Purpose: RGL editor application method a
+// Description: Renamed from FUN_180224160 (0x180224160). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_editor_application_method_a @ 0x180224160 */
 
-longlong FUN_180224160(undefined8 param_1,longlong param_2)
-
-{
-  *(undefined8 *)(param_2 + 0x18) = 0;
-  *(undefined4 *)(param_2 + 0x28) = 3;
-  *(longlong *)param_2 = param_2;
-  *(longlong *)(param_2 + 8) = param_2;
-  *(undefined8 *)(param_2 + 0x10) = 0;
-  *(undefined1 *)(param_2 + 0x18) = 0;
-  *(undefined8 *)(param_2 + 0x20) = 0;
-  return param_2;
-}
-
-
-
-
-/* FUN_1802241b0 @ 0x1802241b0 */
-
-longlong FUN_1802241b0(undefined8 param_1,longlong param_2)
+longlong rgl_editor_application_method_a(undefined8 param_1,longlong param_2)
 
 {
   *(undefined8 *)(param_2 + 0x18) = 0;
@@ -14920,9 +15416,33 @@ longlong FUN_1802241b0(undefined8 param_1,longlong param_2)
 
 
 
-/* FUN_180224200 @ 0x180224200 */
+// Function: rgl_editor_application_method_b
+// Purpose: RGL editor application method b
+// Description: Renamed from FUN_1802241b0 (0x1802241b0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_editor_application_method_b @ 0x1802241b0 */
 
-void FUN_180224200(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+longlong rgl_editor_application_method_b(undefined8 param_1,longlong param_2)
+
+{
+  *(undefined8 *)(param_2 + 0x18) = 0;
+  *(undefined4 *)(param_2 + 0x28) = 3;
+  *(longlong *)param_2 = param_2;
+  *(longlong *)(param_2 + 8) = param_2;
+  *(undefined8 *)(param_2 + 0x10) = 0;
+  *(undefined1 *)(param_2 + 0x18) = 0;
+  *(undefined8 *)(param_2 + 0x20) = 0;
+  return param_2;
+}
+
+
+
+
+// Function: rgl_editor_application_vector_destruct
+// Purpose: RGL editor application vector destruct
+// Description: Renamed from FUN_180224200 (0x180224200). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_editor_application_vector_destruct @ 0x180224200 */
+
+void rgl_editor_application_vector_destruct(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined4 uVar1;
@@ -15024,11 +15544,14 @@ void FUN_180224200(undefined8 param_1,undefined8 param_2,undefined8 param_3,unde
 
 
 
-/* FUN_180224480 @ 0x180224480 */
+// Function: ui_set_cursor_visible_180224480
+// Purpose: UI set cursor visible
+// Description: Renamed from FUN_180224480 (0x180224480). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* ui_set_cursor_visible_180224480 @ 0x180224480 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_180224480(void)
+void ui_set_cursor_visible_180224480(void)
 
 {
   char cVar1;
@@ -15191,9 +15714,12 @@ LAB_180224700:
 
 
 
-/* FUN_180224820 @ 0x180224820 */
+// Function: ui_hide_global_loading_screen_180224820
+// Purpose: UI hide global loading screen
+// Description: Renamed from FUN_180224820 (0x180224820). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* ui_hide_global_loading_screen_180224820 @ 0x180224820 */
 
-void FUN_180224820(longlong param_1,undefined4 param_2)
+void ui_hide_global_loading_screen_180224820(longlong param_1,undefined4 param_2)
 
 {
   char cVar1;
@@ -15207,7 +15733,7 @@ void FUN_180224820(longlong param_1,undefined4 param_2)
     *(char *)(param_1 + 0x10) = cVar1;
     lVar3 = DAT_180d95e28;
     if ((cVar1 != '\0') && (*(undefined1 *)(lVar4 + 599) = 1, *(char *)(lVar3 + 0x21) != '\0')) {
-      FUN_180224d50(param_1);
+      scene_view_set_default_wrapper(param_1);
       return;
     }
   }
@@ -15230,11 +15756,14 @@ void FUN_180224820(longlong param_1,undefined4 param_2)
 
 
 
-/* FUN_1802248e0 @ 0x1802248e0 */
+// Function: rgl_editor_application_string_method
+// Purpose: RGL editor application string method
+// Description: Renamed from FUN_1802248e0 (0x1802248e0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_editor_application_string_method @ 0x1802248e0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_1802248e0(undefined8 param_1,longlong param_2)
+void rgl_editor_application_string_method(undefined8 param_1,longlong param_2)
 
 {
   uint uVar1;
@@ -15354,9 +15883,12 @@ LAB_180224b1d:
 
 
 
-/* thunk_FUN_1801a2d50 @ 0x180224be0 */
+// Function: thunk_rgl_engine_async_loader_task_1801a2d50
+// Purpose: thunk RGL engine async loader task
+// Description: Renamed from thunk_FUN_1801a2d50 (0x180224be0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* thunk_rgl_engine_async_loader_task_1801a2d50 @ 0x180224be0 */
 
-void thunk_FUN_1801a2d50(longlong *param_1)
+void thunk_rgl_engine_async_loader_task_1801a2d50(longlong *param_1)
 
 {
   undefined8 uVar1;
@@ -15384,9 +15916,12 @@ void thunk_FUN_1801a2d50(longlong *param_1)
 
 
 
-/* FUN_180224bf0 @ 0x180224bf0 */
+// Function: editor_script_component_definition_load_a
+// Purpose: editor script component definition load a
+// Description: Renamed from FUN_180224bf0 (0x180224bf0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* editor_script_component_definition_load_a @ 0x180224bf0 */
 
-void FUN_180224bf0(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void editor_script_component_definition_load_a(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined4 uVar1;
@@ -15426,10 +15961,13 @@ void FUN_180224bf0(undefined8 param_1,undefined8 param_2,undefined8 param_3,unde
 
 
 
-/* FUN_180224ca0 @ 0x180224ca0 */
+// Function: editor_script_component_definition_load_b
+// Purpose: editor script component definition load b
+// Description: Renamed from FUN_180224ca0 (0x180224ca0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* editor_script_component_definition_load_b @ 0x180224ca0 */
 
 undefined8 *
-FUN_180224ca0(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
+editor_script_component_definition_load_b(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   char *pcVar1;
@@ -15459,9 +15997,12 @@ FUN_180224ca0(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefine
 
 
 
-/* FUN_180224d40 @ 0x180224d40 */
+// Function: rgl_editor_application_empty_method
+// Purpose: RGL editor application empty method
+// Description: Renamed from FUN_180224d40 (0x180224d40). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_editor_application_empty_method @ 0x180224d40 */
 
-undefined4 FUN_180224d40(void)
+undefined4 rgl_editor_application_empty_method(void)
 
 {
   return DAT_180b26994;
@@ -15470,12 +16011,15 @@ undefined4 FUN_180224d40(void)
 
 
 
-/* FUN_180224d50 @ 0x180224d50 */
+// Function: scene_view_set_default_wrapper
+// Purpose: scene view set default wrapper
+// Description: Renamed from FUN_180224d50 (0x180224d50). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* scene_view_set_default_wrapper @ 0x180224d50 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180224d50(longlong param_1)
+void scene_view_set_default_wrapper(longlong param_1)
 
 {
   uint uVar1;
@@ -15992,9 +16536,12 @@ LAB_180225102:
 
 
 
-/* FUN_180225700 @ 0x180225700 */
+// Function: postfx_graph_memory_pool_clear
+// Purpose: postfx graph memory pool clear
+// Description: Renamed from FUN_180225700 (0x180225700). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* postfx_graph_memory_pool_clear @ 0x180225700 */
 
-void FUN_180225700(undefined8 param_1,longlong param_2,int param_3)
+void postfx_graph_memory_pool_clear(undefined8 param_1,longlong param_2,int param_3)
 
 {
   byte *pbVar1;
@@ -16170,10 +16717,10 @@ LAB_18022597e:
             local_58 = puVar3;
             FUN_180722e70(puVar3 + 1,&local_a0);
             local_50 = (undefined ***)(puVar3 + 5);
-            FUN_1802269f0(local_50,&local_80);
+            vector_copy_construct_elements(local_50,&local_80);
           }
           else {
-            FUN_180226c10(lVar4 + 0x50,local_a8);
+            string_vector_and_holder_destroy_180226c10(lVar4 + 0x50,local_a8);
           }
 LAB_1802259d3:
           pcVar14 = "postfx_graph";
@@ -16230,9 +16777,12 @@ LAB_1802257f5:
 
 
 
-/* FUN_180225b20 @ 0x180225b20 */
+// Function: postfx_locked_string_map_find
+// Purpose: postfx locked string map find
+// Description: Renamed from FUN_180225b20 (0x180225b20). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* postfx_locked_string_map_find @ 0x180225b20 */
 
-ulonglong FUN_180225b20(undefined8 param_1,longlong param_2,undefined4 param_3)
+ulonglong postfx_locked_string_map_find(undefined8 param_1,longlong param_2,undefined4 param_3)
 
 {
   byte *pbVar1;
@@ -16301,9 +16851,12 @@ LAB_180225bee:
 
 
 
-/* FUN_180225c50 @ 0x180225c50 */
+// Function: postfx_locked_string_map_insert
+// Purpose: postfx locked string map insert
+// Description: Renamed from FUN_180225c50 (0x180225c50). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* postfx_locked_string_map_insert @ 0x180225c50 */
 
-undefined4 * FUN_180225c50(undefined8 param_1,undefined4 *param_2,longlong param_3)
+undefined4 * postfx_locked_string_map_insert(undefined8 param_1,undefined4 *param_2,longlong param_3)
 
 {
   byte *pbVar1;
@@ -16354,7 +16907,7 @@ LAB_180225d1e:
           puVar2 = (undefined4 *)(lVar4 + (longlong)(int)uVar14 * 0x48);
           *param_2 = *puVar2;
           FUN_180722e70(param_2 + 2,puVar2 + 2);
-          FUN_1802269f0(param_2 + 10,puVar2 + 10);
+          vector_copy_construct_elements(param_2 + 10,puVar2 + 10);
           goto LAB_180225d85;
         }
       }
@@ -16387,9 +16940,12 @@ LAB_180225d85:
 
 
 
-/* FUN_180225df0 @ 0x180225df0 */
+// Function: postfx_node_sunshafts_set
+// Purpose: postfx node sunshafts set
+// Description: Renamed from FUN_180225df0 (0x180225df0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* postfx_node_sunshafts_set @ 0x180225df0 */
 
-undefined4 FUN_180225df0(undefined8 param_1,undefined8 *param_2)
+undefined4 postfx_node_sunshafts_set(undefined8 param_1,undefined8 *param_2)
 
 {
   int iVar1;
@@ -16583,9 +17139,12 @@ undefined4 FUN_180225df0(undefined8 param_1,undefined8 *param_2)
 
 
 
-/* FUN_1802264a0 @ 0x1802264a0 */
+// Function: postfx_node_constants_get
+// Purpose: postfx node constants get
+// Description: Renamed from FUN_1802264a0 (0x1802264a0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* postfx_node_constants_get @ 0x1802264a0 */
 
-uint FUN_1802264a0(void)
+uint postfx_node_constants_get(void)
 
 {
   int iVar1;
@@ -16701,9 +17260,12 @@ LAB_180226685:
 
 
 
-/* FUN_1802266a0 @ 0x1802266a0 */
+// Function: input_key_name_to_index
+// Purpose: input key name to index
+// Description: Renamed from FUN_1802266a0 (0x1802266a0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* input_key_name_to_index @ 0x1802266a0 */
 
-undefined4 FUN_1802266a0(undefined8 param_1,longlong param_2)
+undefined4 input_key_name_to_index(undefined8 param_1,longlong param_2)
 
 {
   char *_Str1;
@@ -16801,9 +17363,12 @@ undefined4 FUN_1802266a0(undefined8 param_1,longlong param_2)
 
 
 
-/* FUN_1802269f0 @ 0x1802269f0 */
+// Function: vector_copy_construct_elements
+// Purpose: vector copy construct elements
+// Description: Renamed from FUN_1802269f0 (0x1802269f0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* vector_copy_construct_elements @ 0x1802269f0 */
 
-longlong * FUN_1802269f0(longlong *param_1,longlong *param_2)
+longlong * vector_copy_construct_elements(longlong *param_1,longlong *param_2)
 
 {
   longlong lVar1;
@@ -16848,7 +17413,7 @@ longlong * FUN_1802269f0(longlong *param_1,longlong *param_2)
       *(undefined4 *)(lVar6 + 0x40 + lVar5) = *(undefined4 *)(lVar6 + 0x40);
       *(undefined4 *)(lVar6 + 0x44 + lVar5) = *(undefined4 *)(lVar6 + 0x44);
       _eh_vector_copy_constructor_iterator_
-                ((void *)(lVar5 + 0x48 + lVar6),(void *)(lVar6 + 0x48),0x20,0x10,FUN_180226f70,
+                ((void *)(lVar5 + 0x48 + lVar6),(void *)(lVar6 + 0x48),0x20,0x10,postfx_node_release_resources,
                  vector_destroy_call_b);
       _eh_vector_copy_constructor_iterator_
                 ((void *)(lVar5 + 0x248 + lVar6),(void *)(lVar6 + 0x248),0x58,4,conststring64_construct_from_string,
@@ -16868,9 +17433,12 @@ longlong * FUN_1802269f0(longlong *param_1,longlong *param_2)
 
 
 
-/* FUN_180226c10 @ 0x180226c10 */
+// Function: string_vector_and_holder_destroy_180226c10
+// Purpose: string vector and holder destroy
+// Description: Renamed from FUN_180226c10 (0x180226c10). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_vector_and_holder_destroy_180226c10 @ 0x180226c10 */
 
-void FUN_180226c10(longlong *param_1,undefined4 *param_2)
+void string_vector_and_holder_destroy_180226c10(longlong *param_1,undefined4 *param_2)
 
 {
   undefined8 *puVar1;
@@ -16944,7 +17512,7 @@ LAB_180226c98:
   }
   *puVar6 = *param_2;
   FUN_180722e70(puVar6 + 2,param_2 + 2);
-  FUN_1802269f0(puVar6 + 10,param_2 + 10);
+  vector_copy_construct_elements(puVar6 + 10,param_2 + 10);
   lVar10 = param_1[1];
   lVar9 = *param_1;
   if (lVar9 != lVar10) {
@@ -16966,9 +17534,12 @@ LAB_180226c98:
 
 
 
-/* FUN_180226e20 @ 0x180226e20 */
+// Function: vector_copy_construct_elements_b
+// Purpose: vector copy construct elements b
+// Description: Renamed from FUN_180226e20 (0x180226e20). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* vector_copy_construct_elements_b @ 0x180226e20 */
 
-longlong FUN_180226e20(longlong param_1,longlong param_2)
+longlong vector_copy_construct_elements_b(longlong param_1,longlong param_2)
 
 {
   FUN_180722e70();
@@ -16987,7 +17558,7 @@ longlong FUN_180226e20(longlong param_1,longlong param_2)
   *(undefined4 *)(param_1 + 0x80) = *(undefined4 *)(param_2 + 0x80);
   *(undefined4 *)(param_1 + 0x84) = *(undefined4 *)(param_2 + 0x84);
   _eh_vector_copy_constructor_iterator_
-            ((void *)(param_1 + 0x88),(void *)(param_2 + 0x88),0x20,0x10,FUN_180226f70,vector_destroy_call_b
+            ((void *)(param_1 + 0x88),(void *)(param_2 + 0x88),0x20,0x10,postfx_node_release_resources,vector_destroy_call_b
             );
   _eh_vector_copy_constructor_iterator_
             ((void *)(param_1 + 0x288),(void *)(param_2 + 0x288),0x58,4,conststring64_construct_from_string,rgl_string_base_dtor)
@@ -17000,9 +17571,12 @@ longlong FUN_180226e20(longlong param_1,longlong param_2)
 
 
 
-/* FUN_180226f70 @ 0x180226f70 */
+// Function: postfx_node_release_resources
+// Purpose: postfx node release resources
+// Description: Renamed from FUN_180226f70 (0x180226f70). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* postfx_node_release_resources @ 0x180226f70 */
 
-longlong * FUN_180226f70(longlong *param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
+longlong * postfx_node_release_resources(longlong *param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined4 *puVar1;
@@ -17048,13 +17622,16 @@ longlong * FUN_180226f70(longlong *param_1,longlong *param_2,undefined8 param_3,
 
 
 
-/* FUN_180227080 @ 0x180227080 */
+// Function: rgl_dof_blur_final_node_vftable_init
+// Purpose: RGL DOF blur final node virtual function table init
+// Description: Renamed from FUN_180227080 (0x180227080). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_dof_blur_final_node_vftable_init @ 0x180227080 */
 
-undefined8 * FUN_180227080(undefined8 *param_1,ulonglong param_2)
+undefined8 * rgl_dof_blur_final_node_vftable_init(undefined8 *param_1,ulonglong param_2)
 
 {
   *param_1 = rglDof_blur_final_node::vftable;
-  FUN_18022d8d0();
+  rgl_postfx_node_destructor();
   if ((param_2 & 1) != 0) {
     free(param_1);
   }
@@ -17064,13 +17641,16 @@ undefined8 * FUN_180227080(undefined8 *param_1,ulonglong param_2)
 
 
 
-/* FUN_1802270d0 @ 0x1802270d0 */
+// Function: rgl_history_node_vftable_init
+// Purpose: RGL history node virtual function table init
+// Description: Renamed from FUN_1802270d0 (0x1802270d0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_history_node_vftable_init @ 0x1802270d0 */
 
-undefined8 * FUN_1802270d0(undefined8 *param_1,ulonglong param_2)
+undefined8 * rgl_history_node_vftable_init(undefined8 *param_1,ulonglong param_2)
 
 {
   *param_1 = rglHistory_node::vftable;
-  FUN_18022d8d0();
+  rgl_postfx_node_destructor();
   if ((param_2 & 1) != 0) {
     free(param_1);
   }
@@ -17080,14 +17660,17 @@ undefined8 * FUN_1802270d0(undefined8 *param_1,ulonglong param_2)
 
 
 
-/* FUN_180227120 @ 0x180227120 */
+// Function: rgl_vt_resolve_node_vftable_init
+// Purpose: RGL VT resolve node virtual function table init
+// Description: Renamed from FUN_180227120 (0x180227120). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_vt_resolve_node_vftable_init @ 0x180227120 */
 
-undefined8 * FUN_180227120(undefined8 *param_1,uint param_2)
+undefined8 * rgl_vt_resolve_node_vftable_init(undefined8 *param_1,uint param_2)
 
 {
   *param_1 = rglVt_resolve_node::vftable;
   _eh_vector_destructor_iterator_(param_1 + 0x8b,8,3,refcounted_release);
-  FUN_18022d8d0(param_1);
+  rgl_postfx_node_destructor(param_1);
   if ((param_2 & 1) != 0) {
     free(param_1);
   }
@@ -17097,12 +17680,15 @@ undefined8 * FUN_180227120(undefined8 *param_1,uint param_2)
 
 
 
-/* FUN_180227190 @ 0x180227190 */
+// Function: rgl_postfx_subclass_scoped_destructor_a
+// Purpose: RGL postfx subclass scoped destructor a
+// Description: Renamed from FUN_180227190 (0x180227190). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_postfx_subclass_scoped_destructor_a @ 0x180227190 */
 
-void * FUN_180227190(void *param_1,ulonglong param_2)
+void * rgl_postfx_subclass_scoped_destructor_a(void *param_1,ulonglong param_2)
 
 {
-  FUN_18022d8d0();
+  rgl_postfx_node_destructor();
   if ((param_2 & 1) != 0) {
     free(param_1);
   }
@@ -17112,15 +17698,18 @@ void * FUN_180227190(void *param_1,ulonglong param_2)
 
 
 
-/* FUN_1802271e0 @ 0x1802271e0 */
+// Function: rgl_postfx_compute_node_vftable_init
+// Purpose: RGL postfx compute node virtual function table init
+// Description: Renamed from FUN_1802271e0 (0x1802271e0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_postfx_compute_node_vftable_init @ 0x1802271e0 */
 
-undefined8 * FUN_1802271e0(undefined8 *param_1,undefined4 param_2,undefined4 param_3)
+undefined8 * rgl_postfx_compute_node_vftable_init(undefined8 *param_1,undefined4 param_2,undefined4 param_3)
 
 {
   longlong *plVar1;
   longlong *plVar2;
   
-  FUN_18022e0e0();
+  rgl_postfx_node_destructor_b();
   *param_1 = rglPostfx_compute_node::vftable;
   *(undefined4 *)(param_1 + 0x8a) = param_2;
   *(undefined4 *)((longlong)param_1 + 0x454) = param_3;
@@ -17164,14 +17753,17 @@ undefined8 * FUN_1802271e0(undefined8 *param_1,undefined4 param_2,undefined4 par
 
 
 
-/* FUN_180227370 @ 0x180227370 */
+// Function: rgl_postfx_node_refcounted_release
+// Purpose: RGL postfx node refcounted release
+// Description: Renamed from FUN_180227370 (0x180227370). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_postfx_node_refcounted_release @ 0x180227370 */
 
-void * FUN_180227370(void *param_1,uint param_2)
+void * rgl_postfx_node_refcounted_release(void *param_1,uint param_2)
 
 {
   _eh_vector_destructor_iterator_((void *)((longlong)param_1 + 0x468),8,2,refcounted_release);
   _eh_vector_destructor_iterator_((void *)((longlong)param_1 + 0x458),8,2,refcounted_release);
-  FUN_18022d8d0(param_1);
+  rgl_postfx_node_destructor(param_1);
   if ((param_2 & 1) != 0) {
     free(param_1);
   }
@@ -17181,12 +17773,15 @@ void * FUN_180227370(void *param_1,uint param_2)
 
 
 
-/* FUN_180227400 @ 0x180227400 */
+// Function: rgl_postfx_subclass_scoped_destructor_b
+// Purpose: RGL postfx subclass scoped destructor b
+// Description: Renamed from FUN_180227400 (0x180227400). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_postfx_subclass_scoped_destructor_b @ 0x180227400 */
 
-void * FUN_180227400(void *param_1,ulonglong param_2)
+void * rgl_postfx_subclass_scoped_destructor_b(void *param_1,ulonglong param_2)
 
 {
-  FUN_18022d8d0();
+  rgl_postfx_node_destructor();
   if ((param_2 & 1) != 0) {
     free(param_1);
   }
@@ -17196,9 +17791,12 @@ void * FUN_180227400(void *param_1,ulonglong param_2)
 
 
 
-/* FUN_180227450 @ 0x180227450 */
+// Function: rgl_postfx_node_sscanf_parse
+// Purpose: RGL postfx node sscanf parse
+// Description: Renamed from FUN_180227450 (0x180227450). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_postfx_node_sscanf_parse @ 0x180227450 */
 
-void FUN_180227450(longlong *param_1,longlong param_2)
+void rgl_postfx_node_sscanf_parse(longlong *param_1,longlong param_2)
 
 {
   char cVar1;
@@ -17990,7 +18588,7 @@ LAB_1802282a6:
             do {
               local_res20 = local_78;
               uVar9 = FUN_180722e70(local_78,local_198 + uVar7 * 4);
-              uVar5 = FUN_180225df0(extraout_XMM0_Da,uVar9);
+              uVar5 = postfx_node_sunshafts_set(extraout_XMM0_Da,uVar9);
               uVar20 = (ulonglong)((uint)uVar20 | uVar5);
               iVar3 = iVar3 + 1;
               uVar7 = (longlong)iVar3;
@@ -18094,7 +18692,7 @@ LAB_1802282a6:
             do {
               local_res20 = local_78;
               uVar9 = FUN_180722e70(local_78,local_98 + uVar14 * 0x20);
-              uVar6 = FUN_180225df0(extraout_XMM0_Da_00,uVar9);
+              uVar6 = postfx_node_sunshafts_set(extraout_XMM0_Da_00,uVar9);
               uVar5 = uVar5 | uVar6;
               iVar3 = iVar3 + 1;
               uVar14 = (ulonglong)iVar3;
@@ -18115,7 +18713,7 @@ LAB_1802282a6:
             *(uint *)(uVar7 + 0x48) = local_120;
           }
           else {
-            FUN_18022ddd0(plVar15,&local_168);
+            rgl_string_var_string_pair_destroy(plVar15,&local_168);
           }
           pcVar22 = "input";
           do {
@@ -18326,12 +18924,12 @@ LAB_180228a20:
             local_res8 = local_78;
             if ((char)local_res8 == '\0') {
               uVar9 = FUN_180722e70(local_78,&local_1d8);
-              uVar5 = FUN_180225df0(extraout_XMM0_Da_02,uVar9);
+              uVar5 = postfx_node_sunshafts_set(extraout_XMM0_Da_02,uVar9);
               *(uint *)(param_1 + 0xf) = *(uint *)(param_1 + 0xf) | uVar5;
             }
             else {
               uVar9 = FUN_180722e70(local_78,&local_1d8);
-              uVar5 = FUN_180225df0(extraout_XMM0_Da_01,uVar9);
+              uVar5 = postfx_node_sunshafts_set(extraout_XMM0_Da_01,uVar9);
               *(uint *)((longlong)param_1 + 0x74) = *(uint *)((longlong)param_1 + 0x74) | uVar5;
             }
             pcVar13 = "config";
@@ -18387,9 +18985,12 @@ LAB_180227c5d:
 
 
 
-/* FUN_180228b90 @ 0x180228b90 */
+// Function: rgl_string_base_destructor_180228b90
+// Purpose: RGL string base destructor
+// Description: Renamed from FUN_180228b90 (0x180228b90). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_string_base_destructor_180228b90 @ 0x180228b90 */
 
-longlong * FUN_180228b90(longlong *param_1)
+longlong * rgl_string_base_destructor_180228b90(longlong *param_1)
 
 {
   longlong *plVar1;
@@ -18420,7 +19021,7 @@ longlong * FUN_180228b90(longlong *param_1)
   param_1[0xb] = 0;
   param_1[9] = 0;
   *(undefined4 *)(param_1 + 10) = 0;
-  _eh_vector_constructor_iterator_(param_1 + 0x11,0x20,0x10,FUN_18022dca0,vector_destroy_call_b);
+  _eh_vector_constructor_iterator_(param_1 + 0x11,0x20,0x10,postfx_vector_quad_init,vector_destroy_call_b);
   lVar3 = 4;
   _eh_vector_constructor_iterator_(param_1 + 0x51,0x58,4,const_string64_init,rgl_string_base_dtor);
   plVar2 = param_1 + 0x7d;
@@ -18449,9 +19050,12 @@ longlong * FUN_180228b90(longlong *param_1)
 
 
 
-/* FUN_180228d60 @ 0x180228d60 */
+// Function: tree_map_find_by_string_wrapper
+// Purpose: tree map find by string wrapper
+// Description: Renamed from FUN_180228d60 (0x180228d60). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* tree_map_find_by_string_wrapper @ 0x180228d60 */
 
-void FUN_180228d60(longlong param_1,longlong param_2,undefined8 *param_3,uint param_4,char param_5)
+void tree_map_find_by_string_wrapper(longlong param_1,longlong param_2,undefined8 *param_3,uint param_4,char param_5)
 
 {
   byte bVar1;
@@ -18596,7 +19200,7 @@ LAB_180229191:
 LAB_1802291a5:
                 if ((iVar19 == 8) && (iVar3 = strcmp(*(char **)(lVar13 + 8),"provided"), iVar3 == 0)
                    ) {
-                  uVar4 = FUN_1802266a0();
+                  uVar4 = input_key_name_to_index();
                   *puVar16 = uVar4;
                 }
                 else if (iVar19 == 7) {
@@ -18670,7 +19274,7 @@ LAB_180228ea0:
               if (param_5 == '\0') {
                 if ((iVar20 == 8) && (iVar3 = strcmp(*(char **)(lVar13 + 8),"provided"), iVar3 == 0)
                    ) {
-                  uVar4 = FUN_1802266a0();
+                  uVar4 = input_key_name_to_index();
                   *puVar16 = uVar4;
                 }
                 else {
@@ -18736,11 +19340,14 @@ LAB_180228fbe:
 
 
 
-/* FUN_180229370 @ 0x180229370 */
+// Function: postfx_convolve_shaders_setup_180229370
+// Purpose: postfx convolve shaders setup
+// Description: Renamed from FUN_180229370 (0x180229370). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* postfx_convolve_shaders_setup_180229370 @ 0x180229370 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-longlong * FUN_180229370(longlong param_1,undefined8 param_2,undefined4 param_3)
+longlong * postfx_convolve_shaders_setup_180229370(longlong param_1,undefined8 param_2,undefined4 param_3)
 
 {
   undefined4 uVar1;
@@ -18777,19 +19384,19 @@ longlong * FUN_180229370(longlong param_1,undefined8 param_2,undefined4 param_3)
     if (*(char *)(param_1 + 0x6a) == '\0') {
 LAB_18022a14b:
       uVar5 = crash_write_dump(DAT_180d9d9a8,0x450,8,3);
-      _Dst = (longlong *)FUN_18022e0e0(uVar5);
+      _Dst = (longlong *)rgl_postfx_node_destructor_b(uVar5);
     }
     else {
       uVar5 = crash_write_dump(DAT_180d9d9a8,0x458,8,3);
       _Dst = (longlong *)
-             FUN_18022e040(uVar5,*(undefined4 *)(param_1 + 0x7c),*(undefined4 *)(param_1 + 0x80));
+             rgl_postfx_compute_node_vftable_init_b(uVar5,*(undefined4 *)(param_1 + 0x7c),*(undefined4 *)(param_1 + 0x80));
     }
   }
   else if ((iVar4 == 0xe) &&
           (iVar3 = strcmp(*(char **)(param_1 + 0x48),"rglDlss_fxnode"), iVar3 == 0)) {
     _Dst = (longlong *)crash_write_dump(DAT_180d9d9a8,0x470,8,3);
     local_d8 = _Dst;
-    FUN_18022e0e0(_Dst);
+    rgl_postfx_node_destructor_b(_Dst);
     *_Dst = (longlong)rglDlss_fxnode::vftable;
     *(undefined4 *)((longlong)_Dst + 0x46c) = 5;
     *(undefined2 *)(_Dst + 0x8d) = 0;
@@ -18808,7 +19415,7 @@ LAB_18022a14b:
           (iVar3 = strcmp(*(char **)(param_1 + 0x48),"rglTaa_filter_fxnode"), iVar3 == 0)) {
     _Dst = (longlong *)crash_write_dump(DAT_180d9d9a8,0x478,8,3);
     local_d8 = _Dst;
-    FUN_18022e0e0(_Dst);
+    rgl_postfx_node_destructor_b(_Dst);
     *_Dst = (longlong)rglTaa_filter_fxnode::vftable;
     _eh_vector_constructor_iterator_(_Dst + 0x8a,8,2,ptr_holder_init_null,refcounted_release);
     _Dst[0x8c] = 0;
@@ -18841,7 +19448,7 @@ LAB_18022a14b:
     _Dst = (longlong *)crash_write_dump(DAT_180d9d9a8,0x450,8,3);
     local_d8 = _Dst;
     memset(_Dst,0,0x450);
-    FUN_18022e0e0(_Dst);
+    rgl_postfx_node_destructor_b(_Dst);
     *_Dst = (longlong)rglContour_final_fxnode::vftable;
   }
   else if ((iVar4 == 0xd) &&
@@ -18849,7 +19456,7 @@ LAB_18022a14b:
     _Dst = (longlong *)crash_write_dump(DAT_180d9d9a8,0x460,8,3);
     local_d8 = _Dst;
     memset(_Dst,0,0x460);
-    FUN_18022e0e0(_Dst);
+    rgl_postfx_node_destructor_b(_Dst);
     *_Dst = (longlong)rglHiZ_fxnode::vftable;
     _Dst[0x8a] = 0;
   }
@@ -18865,7 +19472,7 @@ LAB_18022a14b:
     uVar1 = *(undefined4 *)(param_1 + 0x80);
     uVar2 = *(undefined4 *)(param_1 + 0x7c);
     local_d8 = _Dst;
-    FUN_18022e0e0(_Dst);
+    rgl_postfx_node_destructor_b(_Dst);
     *_Dst = (longlong)rglPostfx_compute_node::vftable;
     *(undefined4 *)(_Dst + 0x8a) = uVar2;
     *(undefined4 *)((longlong)_Dst + 0x454) = uVar1;
@@ -18875,14 +19482,14 @@ LAB_18022a14b:
           (iVar3 = strcmp(*(char **)(param_1 + 0x48),"rglSsr_fxnode"), iVar3 == 0)) {
     uVar5 = crash_write_dump(DAT_180d9d9a8,0x490,8,3);
     _Dst = (longlong *)
-           FUN_1802271e0(uVar5,*(undefined4 *)(param_1 + 0x7c),*(undefined4 *)(param_1 + 0x80));
+           rgl_postfx_compute_node_vftable_init(uVar5,*(undefined4 *)(param_1 + 0x7c),*(undefined4 *)(param_1 + 0x80));
   }
   else if ((iVar4 == 0x12) &&
           (iVar3 = strcmp(*(char **)(param_1 + 0x48),"rglSsr_blur_fxnode"), iVar3 == 0)) {
     _Dst = (longlong *)crash_write_dump(DAT_180d9d9a8,0x458,8,3);
     local_d8 = _Dst;
     memset(_Dst,0,0x458);
-    FUN_18022e0e0(_Dst);
+    rgl_postfx_node_destructor_b(_Dst);
     *_Dst = (longlong)rglSsr_blur_fxnode::vftable;
   }
   else if ((iVar4 == 0xd) &&
@@ -18891,7 +19498,7 @@ LAB_18022a14b:
     uVar1 = *(undefined4 *)(param_1 + 0x80);
     uVar2 = *(undefined4 *)(param_1 + 0x7c);
     local_d8 = _Dst;
-    FUN_18022e0e0(_Dst);
+    rgl_postfx_node_destructor_b(_Dst);
     *_Dst = (longlong)rglPostfx_compute_node::vftable;
     *(undefined4 *)(_Dst + 0x8a) = uVar2;
     *(undefined4 *)((longlong)_Dst + 0x454) = uVar1;
@@ -18904,7 +19511,7 @@ LAB_18022a14b:
     uVar1 = *(undefined4 *)(param_1 + 0x80);
     uVar2 = *(undefined4 *)(param_1 + 0x7c);
     local_d8 = _Dst;
-    FUN_18022e0e0(_Dst);
+    rgl_postfx_node_destructor_b(_Dst);
     *_Dst = (longlong)rglPostfx_compute_node::vftable;
     *(undefined4 *)(_Dst + 0x8a) = uVar2;
     *(undefined4 *)((longlong)_Dst + 0x454) = uVar1;
@@ -18935,7 +19542,7 @@ LAB_18022a14b:
     uVar1 = *(undefined4 *)(param_1 + 0x80);
     uVar2 = *(undefined4 *)(param_1 + 0x7c);
     local_d8 = _Dst;
-    FUN_18022e0e0(_Dst);
+    rgl_postfx_node_destructor_b(_Dst);
     *_Dst = (longlong)rglPostfx_compute_node::vftable;
     *(undefined4 *)(_Dst + 0x8a) = uVar2;
     *(undefined4 *)((longlong)_Dst + 0x454) = uVar1;
@@ -18963,14 +19570,14 @@ LAB_18022a14b:
           (iVar3 = strcmp(*(char **)(param_1 + 0x48),"rglHistory_node"), iVar3 == 0)) {
     _Dst = (longlong *)crash_write_dump(DAT_180d9d9a8,0x450,8,3);
     local_d8 = _Dst;
-    FUN_18022e0e0(_Dst);
+    rgl_postfx_node_destructor_b(_Dst);
     *_Dst = (longlong)rglHistory_node::vftable;
   }
   else if ((iVar4 == 0xd) &&
           (iVar3 = strcmp(*(char **)(param_1 + 0x48),"rglSSS_fxnode"), iVar3 == 0)) {
     _Dst = (longlong *)crash_write_dump(DAT_180d9d9a8,0x458,8,3);
     local_d8 = _Dst;
-    FUN_18022e0e0(_Dst);
+    rgl_postfx_node_destructor_b(_Dst);
     *_Dst = (longlong)rglSSS_fxnode::vftable;
     *(undefined1 *)(_Dst + 0x8a) = 2;
     *(undefined4 *)((longlong)_Dst + 0x454) = 5;
@@ -18979,14 +19586,14 @@ LAB_18022a14b:
           (iVar3 = strcmp(*(char **)(param_1 + 0x48),"rglSSS_specular_add_fxnode"), iVar3 == 0)) {
     _Dst = (longlong *)crash_write_dump(DAT_180d9d9a8,0x450,8,3);
     local_d8 = _Dst;
-    FUN_18022e0e0(_Dst);
+    rgl_postfx_node_destructor_b(_Dst);
     *_Dst = (longlong)rglSSS_specular_add_fxnode::vftable;
   }
   else if ((iVar4 == 0x11) &&
           (iVar3 = strcmp(*(char **)(param_1 + 0x48),"rglHistogram_node"), iVar3 == 0)) {
     _Dst = (longlong *)crash_write_dump(DAT_180d9d9a8,0x470,8,3);
     local_d8 = _Dst;
-    FUN_18022e0e0(_Dst);
+    rgl_postfx_node_destructor_b(_Dst);
     *_Dst = (longlong)rglHistogram_node::vftable;
     _eh_vector_constructor_iterator_(_Dst + 0x8a,8,2,ptr_holder_init_null,refcounted_release);
     _Dst[0x8d] = 0;
@@ -19020,7 +19627,7 @@ LAB_18022a14b:
       _Dst = (longlong *)crash_write_dump(DAT_180d9d9a8,0x450,8,3);
       local_d8 = _Dst;
       memset(_Dst,0,0x450);
-      FUN_18022e0e0(_Dst);
+      rgl_postfx_node_destructor_b(_Dst);
       *_Dst = (longlong)rglSmaa_edge_detection_node::vftable;
     }
   }
@@ -19031,7 +19638,7 @@ LAB_180229d6b:
       _Dst = (longlong *)crash_write_dump(DAT_180d9d9a8,0x450,8,3);
       local_d8 = _Dst;
       memset(_Dst,0,0x450);
-      FUN_18022e0e0(_Dst);
+      rgl_postfx_node_destructor_b(_Dst);
       *_Dst = (longlong)rglSmaa_blend_weight_calc_node::vftable;
     }
     else if ((iVar4 == 0xd) &&
@@ -19040,7 +19647,7 @@ LAB_180229d6b:
       uVar1 = *(undefined4 *)(param_1 + 0x80);
       uVar2 = *(undefined4 *)(param_1 + 0x7c);
       local_d8 = _Dst;
-      FUN_18022e0e0(_Dst);
+      rgl_postfx_node_destructor_b(_Dst);
       *_Dst = (longlong)rglPostfx_compute_node::vftable;
       *(undefined4 *)(_Dst + 0x8a) = uVar2;
       *(undefined4 *)((longlong)_Dst + 0x454) = uVar1;
@@ -19051,7 +19658,7 @@ LAB_180229d6b:
             (iVar3 = strcmp(*(char **)(param_1 + 0x48),"rglDof_blur_final_node"), iVar3 == 0)) {
       _Dst = (longlong *)crash_write_dump(DAT_180d9d9a8,0x450,8,3);
       local_d8 = _Dst;
-      FUN_18022e0e0(_Dst);
+      rgl_postfx_node_destructor_b(_Dst);
       *_Dst = (longlong)rglDof_blur_final_node::vftable;
     }
     else if ((iVar4 == 0x13) &&
@@ -19060,7 +19667,7 @@ LAB_180229d6b:
       uVar1 = *(undefined4 *)(param_1 + 0x80);
       uVar2 = *(undefined4 *)(param_1 + 0x7c);
       local_d8 = _Dst;
-      FUN_18022e0e0(_Dst);
+      rgl_postfx_node_destructor_b(_Dst);
       *_Dst = (longlong)rglPostfx_compute_node::vftable;
       *(undefined4 *)(_Dst + 0x8a) = uVar2;
       *(undefined4 *)((longlong)_Dst + 0x454) = uVar1;
@@ -19077,7 +19684,7 @@ LAB_180229d6b:
             iVar3 == 0)) {
       _Dst = (longlong *)crash_write_dump(DAT_180d9d9a8,0x450,8,3);
       local_d8 = _Dst;
-      FUN_18022e0e0(_Dst);
+      rgl_postfx_node_destructor_b(_Dst);
       *_Dst = (longlong)rglHalf_res_velocity_and_depth_node::vftable;
     }
     else if ((iVar4 == 0x1e) &&
@@ -19085,7 +19692,7 @@ LAB_180229d6b:
             )) {
       _Dst = (longlong *)crash_write_dump(DAT_180d9d9a8,0x450,8,3);
       local_d8 = _Dst;
-      FUN_18022e0e0(_Dst);
+      rgl_postfx_node_destructor_b(_Dst);
       *_Dst = (longlong)rglPosftx_halfres_combine_node::vftable;
       *(undefined1 *)((longlong)_Dst + 0x4e) = 0;
     }
@@ -19093,7 +19700,7 @@ LAB_180229d6b:
             (iVar3 = strcmp(*(char **)(param_1 + 0x48),"rglVt_resolve_node"), iVar3 == 0)) {
       _Dst = (longlong *)crash_write_dump(DAT_180d9d9a8,0x470,8,3);
       local_d8 = _Dst;
-      FUN_18022e0e0(_Dst);
+      rgl_postfx_node_destructor_b(_Dst);
       *_Dst = (longlong)rglVt_resolve_node::vftable;
       _eh_vector_constructor_iterator_(_Dst + 0x8b,8,3,ptr_holder_init_null,refcounted_release);
       *(undefined4 *)(_Dst + 0x8a) = 0;
@@ -19103,7 +19710,7 @@ LAB_180229d6b:
       _Dst = (longlong *)crash_write_dump(DAT_180d9d9a8,0x450,8,3);
       local_d8 = _Dst;
       memset(_Dst,0,0x450);
-      FUN_18022e0e0(_Dst);
+      rgl_postfx_node_destructor_b(_Dst);
       *_Dst = (longlong)rglAfter_postfx_node::vftable;
     }
     else {
@@ -19118,7 +19725,7 @@ LAB_180229d6b:
       }
       _Dst = (longlong *)crash_write_dump(DAT_180d9d9a8,0x450,8,3);
       local_d8 = _Dst;
-      FUN_18022e0e0(_Dst);
+      rgl_postfx_node_destructor_b(_Dst);
       *_Dst = (longlong)rglDof_sep_node::vftable;
     }
   }
@@ -19161,7 +19768,7 @@ LAB_18022a1f6:
   *(undefined4 *)(_Dst + 0xd) = *(undefined4 *)(param_1 + 0x74);
   *(undefined4 *)((longlong)_Dst + 0x6c) = *(undefined4 *)(param_1 + 0x78);
   *(undefined1 *)(_Dst + 10) = *(undefined1 *)(param_1 + 0x6a);
-  FUN_180228d60(param_1,_Dst,param_2,param_3);
+  tree_map_find_by_string_wrapper(param_1,_Dst,param_2,param_3);
   plVar6 = _Dst + 0x37;
   piVar13 = (int *)(param_1 + 0x298);
   plVar12 = _Dst + 0x39;
@@ -19202,15 +19809,18 @@ LAB_18022a2fd:
 
 
 
-/* FUN_18022a370 @ 0x18022a370 */
+// Function: rgl_postfx_subclass_scoped_destructor_c
+// Purpose: RGL postfx subclass scoped destructor c
+// Description: Renamed from FUN_18022a370 (0x18022a370). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_postfx_subclass_scoped_destructor_c @ 0x18022a370 */
 
-void * FUN_18022a370(void *param_1,ulonglong param_2)
+void * rgl_postfx_subclass_scoped_destructor_c(void *param_1,ulonglong param_2)
 
 {
   if (*(longlong **)((longlong)param_1 + 0x450) != (longlong *)0x0) {
     (**(code **)(**(longlong **)((longlong)param_1 + 0x450) + 0x38))();
   }
-  FUN_18022d8d0(param_1);
+  rgl_postfx_node_destructor(param_1);
   if ((param_2 & 1) != 0) {
     free(param_1);
   }
@@ -19220,12 +19830,15 @@ void * FUN_18022a370(void *param_1,ulonglong param_2)
 
 
 
-/* FUN_18022a3d0 @ 0x18022a3d0 */
+// Function: rgl_postfx_subclass_scoped_destructor_d
+// Purpose: RGL postfx subclass scoped destructor d
+// Description: Renamed from FUN_18022a3d0 (0x18022a3d0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_postfx_subclass_scoped_destructor_d @ 0x18022a3d0 */
 
-void * FUN_18022a3d0(void *param_1,ulonglong param_2)
+void * rgl_postfx_subclass_scoped_destructor_d(void *param_1,ulonglong param_2)
 
 {
-  FUN_18022d8d0();
+  rgl_postfx_node_destructor();
   if ((param_2 & 1) != 0) {
     free(param_1);
   }
@@ -19235,11 +19848,14 @@ void * FUN_18022a3d0(void *param_1,ulonglong param_2)
 
 
 
-/* FUN_18022a420 @ 0x18022a420 */
+// Function: profile_format_label_18022a420
+// Purpose: profile format label
+// Description: Renamed from FUN_18022a420 (0x18022a420). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* profile_format_label_18022a420 @ 0x18022a420 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_18022a420(longlong *param_1,undefined8 param_2,longlong param_3,undefined4 param_4,
+void profile_format_label_18022a420(longlong *param_1,undefined8 param_2,longlong param_3,undefined4 param_4,
                   undefined4 param_5)
 
 {
@@ -19513,7 +20129,7 @@ void FUN_18022a420(longlong *param_1,undefined8 param_2,longlong param_3,undefin
                   *(longlong *)(DAT_180d91cf8 + 0x1cd8) + 0x1c00,0x230);
     local_1c0 = (undefined ***)0x0;
     local_2b8 = param_5;
-    FUN_18022bca0(param_1,param_3,&local_298,&local_1c0);
+    shader_flag_parse(param_1,param_3,&local_298,&local_1c0);
     local_1b0 = local_1c0;
     fStack_1a8 = (float)local_298;
     uStack_1a4 = 4;
@@ -19666,11 +20282,14 @@ void FUN_18022a420(longlong *param_1,undefined8 param_2,longlong param_3,undefin
 
 
 
-/* FUN_18022b030 @ 0x18022b030 */
+// Function: profile_format_label_b
+// Purpose: profile format label b
+// Description: Renamed from FUN_18022b030 (0x18022b030). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* profile_format_label_b @ 0x18022b030 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_18022b030(longlong *param_1,longlong param_2,undefined4 param_3,int param_4,
+void profile_format_label_b(longlong *param_1,longlong param_2,undefined4 param_3,int param_4,
                   undefined4 param_5,undefined4 param_6,undefined8 param_7)
 
 {
@@ -19928,7 +20547,7 @@ void FUN_18022b030(longlong *param_1,longlong param_2,undefined4 param_3,int par
   *(undefined4 *)(lVar8 + 0x174) = *(undefined4 *)(DAT_180d91cf0 + 0x28c);
   (*pcVar2)(plVar13,0,1,lVar8 + 0x10);
   local_278 = (int *)CONCAT44(local_278._4_4_,param_6);
-  FUN_18022bca0(param_1,param_2,&param_5,&param_7);
+  shader_flag_parse(param_1,param_2,&param_5,&param_7);
   local_248 = param_7;
   uStack_240 = param_5;
   uStack_23c = 4;
@@ -20092,11 +20711,14 @@ void FUN_18022b030(longlong *param_1,longlong param_2,undefined4 param_3,int par
 
 
 
-/* FUN_18022bca0 @ 0x18022bca0 */
+// Function: shader_flag_parse
+// Purpose: shader flag parse
+// Description: Renamed from FUN_18022bca0 (0x18022bca0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* shader_flag_parse @ 0x18022bca0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_18022bca0(longlong param_1,longlong param_2,uint *param_3,ulonglong *param_4,uint param_5)
+void shader_flag_parse(longlong param_1,longlong param_2,uint *param_3,ulonglong *param_4,uint param_5)
 
 {
   undefined8 uVar1;
@@ -20568,25 +21190,31 @@ void FUN_18022bca0(longlong param_1,longlong param_2,uint *param_3,ulonglong *pa
 
 
 
-/* FUN_18022cdd0 @ 0x18022cdd0 */
+// Function: crash_dump_create_and_format
+// Purpose: crash dump create and format
+// Description: Renamed from FUN_18022cdd0 (0x18022cdd0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* crash_dump_create_and_format @ 0x18022cdd0 */
 
-undefined8 FUN_18022cdd0(undefined8 param_1)
+undefined8 crash_dump_create_and_format(undefined8 param_1)
 
 {
   undefined8 uVar1;
   
   uVar1 = crash_write_dump(DAT_180d9d9a8,0x450,8,3);
-  uVar1 = FUN_18022e0e0(uVar1);
-  FUN_18022ce20(uVar1,param_1);
+  uVar1 = rgl_postfx_node_destructor_b(uVar1);
+  crash_dump_format_entry(uVar1,param_1);
   return uVar1;
 }
 
 
 
 
-/* FUN_18022ce20 @ 0x18022ce20 */
+// Function: crash_dump_format_entry
+// Purpose: crash dump format entry
+// Description: Renamed from FUN_18022ce20 (0x18022ce20). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* crash_dump_format_entry @ 0x18022ce20 */
 
-longlong FUN_18022ce20(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
+longlong crash_dump_format_entry(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
 
 {
   longlong *plVar1;
@@ -20738,11 +21366,14 @@ longlong FUN_18022ce20(longlong param_1,longlong param_2,undefined8 param_3,unde
 
 
 
-/* FUN_18022d1f0 @ 0x18022d1f0 */
+// Function: math_round_double
+// Purpose: math round double
+// Description: Renamed from FUN_18022d1f0 (0x18022d1f0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* math_round_double @ 0x18022d1f0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18022d1f0(longlong param_1,longlong param_2)
+void math_round_double(longlong param_1,longlong param_2)
 
 {
   double *pdVar1;
@@ -20787,12 +21418,15 @@ LAB_18022d26c:
 
 
 
-/* FUN_18022d2c0 @ 0x18022d2c0 */
+// Function: render_screen_target_create
+// Purpose: render screen target create
+// Description: Renamed from FUN_18022d2c0 (0x18022d2c0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* render_screen_target_create @ 0x18022d2c0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18022d2c0(longlong *param_1,longlong param_2)
+void render_screen_target_create(longlong *param_1,longlong param_2)
 
 {
   longlong *plVar1;
@@ -20844,7 +21478,7 @@ void FUN_18022d2c0(longlong *param_1,longlong param_2)
   local_f0 = 0xfffffffffffffffe;
   local_48 = DAT_180cfa388 ^ (ulonglong)auStack_188;
   local_158 = 0;
-  FUN_18022d1f0();
+  math_round_double();
   local_e8 = rglConstString<128>::vftable;
   local_e0 = local_d0;
   local_d0[0] = '\0';
@@ -20908,7 +21542,7 @@ LAB_18022d878:
       return;
     }
     local_168 = *(undefined4 *)(param_2 + 0x1be4);
-    uVar9 = FUN_18022da50();
+    uVar9 = render_texture_pool_acquire_wrapper();
     smart_ptr_swap_release(param_1 + 0x85,uVar9);
     goto LAB_18022d878;
   }
@@ -21050,13 +21684,16 @@ LAB_18022d7b1:
 
 
 
-/* FUN_18022d8d0 @ 0x18022d8d0 */
+// Function: rgl_postfx_node_destructor
+// Purpose: RGL postfx node destructor
+// Description: Renamed from FUN_18022d8d0 (0x18022d8d0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_postfx_node_destructor @ 0x18022d8d0 */
 
-void FUN_18022d8d0(undefined8 *param_1)
+void rgl_postfx_node_destructor(undefined8 *param_1)
 
 {
   *param_1 = rglPostfx_node::vftable;
-  FUN_18022d9b0();
+  rgl_postfx_node_release_ptr_array();
   if ((longlong *)param_1[0x89] != (longlong *)0x0) {
     (**(code **)(*(longlong *)param_1[0x89] + 0x38))();
   }
@@ -21079,9 +21716,12 @@ void FUN_18022d8d0(undefined8 *param_1)
 
 
 
-/* FUN_18022d9b0 @ 0x18022d9b0 */
+// Function: rgl_postfx_node_release_ptr_array
+// Purpose: RGL postfx node release ptr array
+// Description: Renamed from FUN_18022d9b0 (0x18022d9b0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_postfx_node_release_ptr_array @ 0x18022d9b0 */
 
-void FUN_18022d9b0(longlong param_1)
+void rgl_postfx_node_release_ptr_array(longlong param_1)
 
 {
   longlong *plVar1;
@@ -21117,13 +21757,16 @@ void FUN_18022d9b0(longlong param_1)
 
 
 
-/* FUN_18022da50 @ 0x18022da50 */
+// Function: render_texture_pool_acquire_wrapper
+// Purpose: render texture pool acquire wrapper
+// Description: Renamed from FUN_18022da50 (0x18022da50). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* render_texture_pool_acquire_wrapper @ 0x18022da50 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 longlong *
-FUN_18022da50(undefined8 param_1,longlong *param_2,longlong param_3,longlong param_4,
+render_texture_pool_acquire_wrapper(undefined8 param_1,longlong *param_2,longlong param_3,longlong param_4,
              undefined4 param_5)
 
 {
@@ -21247,7 +21890,7 @@ LAB_18022daf7:
   strcpy_s(local_d0,0x80,_Src);
   render_texture_pool_acquire(DAT_180d91db8,&local_140,&local_e8,&local_138);
   local_e8 = rglString_base::vftable;
-  plVar5 = (longlong *)FUN_18022dcd0(puVar3,param_4);
+  plVar5 = (longlong *)string_map_insert_2_wrapper(puVar3,param_4);
   plVar6 = local_140;
   local_100 = local_140;
   if (local_140 != (longlong *)0x0) {
@@ -21262,7 +21905,7 @@ LAB_18022daf7:
     (**(code **)(*local_140 + 0x38))();
   }
 LAB_18022dc55:
-  plVar6 = (longlong *)FUN_18022dcd0(puVar3,param_4);
+  plVar6 = (longlong *)string_map_insert_2_wrapper(puVar3,param_4);
   plVar6 = (longlong *)*plVar6;
   *param_2 = (longlong)plVar6;
   if (plVar6 != (longlong *)0x0) {
@@ -21274,9 +21917,12 @@ LAB_18022dc55:
 
 
 
-/* FUN_18022dca0 @ 0x18022dca0 */
+// Function: postfx_vector_quad_init
+// Purpose: postfx vector quad init
+// Description: Renamed from FUN_18022dca0 (0x18022dca0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* postfx_vector_quad_init @ 0x18022dca0 */
 
-undefined8 * FUN_18022dca0(undefined8 *param_1)
+undefined8 * postfx_vector_quad_init(undefined8 *param_1)
 
 {
   *param_1 = 0;
@@ -21289,9 +21935,12 @@ undefined8 * FUN_18022dca0(undefined8 *param_1)
 
 
 
-/* FUN_18022dcd0 @ 0x18022dcd0 */
+// Function: string_map_insert_2_wrapper
+// Purpose: string map insert wrapper
+// Description: Renamed from FUN_18022dcd0 (0x18022dcd0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* string_map_insert_2_wrapper @ 0x18022dcd0 */
 
-undefined8 * FUN_18022dcd0(undefined8 *param_1,longlong param_2)
+undefined8 * string_map_insert_2_wrapper(undefined8 *param_1,longlong param_2)
 
 {
   byte bVar1;
@@ -21368,9 +22017,12 @@ LAB_18022dd97:
 
 
 
-/* FUN_18022ddd0 @ 0x18022ddd0 */
+// Function: rgl_string_var_string_pair_destroy
+// Purpose: RGL string var string pair destroy
+// Description: Renamed from FUN_18022ddd0 (0x18022ddd0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_string_var_string_pair_destroy @ 0x18022ddd0 */
 
-void FUN_18022ddd0(longlong *param_1,longlong param_2)
+void rgl_string_var_string_pair_destroy(longlong *param_1,longlong param_2)
 
 {
   undefined8 *puVar1;
@@ -21464,21 +22116,27 @@ LAB_18022de53:
 
 
 
-/* FUN_18022dfe0 @ 0x18022dfe0 */
+// Function: rgl_postfx_node_destruct_and_release
+// Purpose: RGL postfx node destruct and release
+// Description: Renamed from FUN_18022dfe0 (0x18022dfe0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_postfx_node_destruct_and_release @ 0x18022dfe0 */
 
-void FUN_18022dfe0(void)
+void rgl_postfx_node_destruct_and_release(void)
 
 {
-  FUN_18022d8d0();
+  rgl_postfx_node_destructor();
   return;
 }
 
 
 
 
-/* FUN_18022e000 @ 0x18022e000 */
+// Function: rgl_postfx_compute_node_method
+// Purpose: RGL postfx compute node method
+// Description: Renamed from FUN_18022e000 (0x18022e000). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_postfx_compute_node_method @ 0x18022e000 */
 
-void FUN_18022e000(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined4 param_4,
+void rgl_postfx_compute_node_method(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined4 param_4,
                   undefined4 param_5)
 
 {
@@ -21491,12 +22149,15 @@ void FUN_18022e000(longlong *param_1,undefined8 param_2,undefined8 param_3,undef
 
 
 
-/* FUN_18022e040 @ 0x18022e040 */
+// Function: rgl_postfx_compute_node_vftable_init_b
+// Purpose: RGL postfx compute node virtual function table init b
+// Description: Renamed from FUN_18022e040 (0x18022e040). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_postfx_compute_node_vftable_init_b @ 0x18022e040 */
 
-undefined8 * FUN_18022e040(undefined8 *param_1,undefined4 param_2,undefined4 param_3)
+undefined8 * rgl_postfx_compute_node_vftable_init_b(undefined8 *param_1,undefined4 param_2,undefined4 param_3)
 
 {
-  FUN_18022e0e0();
+  rgl_postfx_node_destructor_b();
   *param_1 = rglPostfx_compute_node::vftable;
   *(undefined4 *)(param_1 + 0x8a) = param_2;
   *(undefined4 *)((longlong)param_1 + 0x454) = param_3;
@@ -21506,12 +22167,15 @@ undefined8 * FUN_18022e040(undefined8 *param_1,undefined4 param_2,undefined4 par
 
 
 
-/* FUN_18022e0a0 @ 0x18022e0a0 */
+// Function: rgl_postfx_subclass_scoped_destructor_e
+// Purpose: RGL postfx subclass scoped destructor e
+// Description: Renamed from FUN_18022e0a0 (0x18022e0a0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_postfx_subclass_scoped_destructor_e @ 0x18022e0a0 */
 
-void * FUN_18022e0a0(void *param_1,ulonglong param_2)
+void * rgl_postfx_subclass_scoped_destructor_e(void *param_1,ulonglong param_2)
 
 {
-  FUN_18022d8d0();
+  rgl_postfx_node_destructor();
   if ((param_2 & 1) != 0) {
     free(param_1);
   }
@@ -21521,9 +22185,12 @@ void * FUN_18022e0a0(void *param_1,ulonglong param_2)
 
 
 
-/* FUN_18022e0e0 @ 0x18022e0e0 */
+// Function: rgl_postfx_node_destructor_b
+// Purpose: RGL postfx node destructor b
+// Description: Renamed from FUN_18022e0e0 (0x18022e0e0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_postfx_node_destructor_b @ 0x18022e0e0 */
 
-undefined8 * FUN_18022e0e0(undefined8 *param_1)
+undefined8 * rgl_postfx_node_destructor_b(undefined8 *param_1)
 
 {
   longlong *plVar1;
@@ -21572,11 +22239,14 @@ undefined8 * FUN_18022e0e0(undefined8 *param_1)
 
 
 
-/* FUN_18022e290 @ 0x18022e290 */
+// Function: rgl_postfx_node_constants_set
+// Purpose: RGL postfx node constants set
+// Description: Renamed from FUN_18022e290 (0x18022e290). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_postfx_node_constants_set @ 0x18022e290 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void * FUN_18022e290(void *param_1)
+void * rgl_postfx_node_constants_set(void *param_1)
 
 {
   undefined8 *puVar1;
@@ -21593,7 +22263,7 @@ void * FUN_18022e290(void *param_1)
   undefined8 local_48;
   
   lVar7 = 7;
-  _eh_vector_constructor_iterator_(param_1,0x48,7,FUN_180232c40,var_string_pair_destroy);
+  _eh_vector_constructor_iterator_(param_1,0x48,7,string_init_default,var_string_pair_destroy);
   puVar1 = (undefined8 *)((longlong)param_1 + 0x1f8);
   *puVar1 = rglString_base::vftable;
   *(undefined8 *)((longlong)param_1 + 0x200) = 0;
@@ -21666,7 +22336,7 @@ void * FUN_18022e290(void *param_1)
   FUN_180722b50(&local_60,7);
   *local_58 = s_default_180aee170;
   local_50 = 7;
-  FUN_180232bd0(puVar1,&local_60);
+  string_init_assign(puVar1,&local_60);
   plVar6 = (longlong *)((longlong)param_1 + 0x28);
   do {
     local_60 = rglVarString::vftable;
@@ -21765,11 +22435,14 @@ void * FUN_18022e290(void *param_1)
 
 
 
-/* FUN_18022e770 @ 0x18022e770 */
+// Function: xml_bool_attribute_get
+// Purpose: XML bool attribute get
+// Description: Renamed from FUN_18022e770 (0x18022e770). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* xml_bool_attribute_get @ 0x18022e770 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18022e770(longlong param_1,longlong param_2,longlong param_3,uint param_4)
+void xml_bool_attribute_get(longlong param_1,longlong param_2,longlong param_3,uint param_4)
 
 {
   longlong *plVar1;
@@ -23071,9 +23744,12 @@ LAB_18023026e:
 
 
 
-/* FUN_1802305b0 @ 0x1802305b0 */
+// Function: terrain_layer_method_1802305b0
+// Purpose: terrain layer method
+// Description: Renamed from FUN_1802305b0 (0x1802305b0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* terrain_layer_method_1802305b0 @ 0x1802305b0 */
 
-undefined8 FUN_1802305b0(longlong param_1,undefined8 param_2,int param_3)
+undefined8 terrain_layer_method_1802305b0(longlong param_1,undefined8 param_2,int param_3)
 
 {
   if (*(char *)(param_1 + (longlong)param_3 * 0x48 + 0x40) == '\0') {
@@ -23081,7 +23757,7 @@ undefined8 FUN_1802305b0(longlong param_1,undefined8 param_2,int param_3)
       FUN_180722e70(param_2);
     }
     else {
-      FUN_1802305b0(*(longlong *)(param_1 + 0x3c8),param_2,param_3,(longlong)param_3 * 9,0,
+      terrain_layer_method_1802305b0(*(longlong *)(param_1 + 0x3c8),param_2,param_3,(longlong)param_3 * 9,0,
                     0xfffffffffffffffe);
     }
   }
@@ -23094,9 +23770,12 @@ undefined8 FUN_1802305b0(longlong param_1,undefined8 param_2,int param_3)
 
 
 
-/* FUN_180230620 @ 0x180230620 */
+// Function: terrain_layer_method_180230620
+// Purpose: terrain layer method
+// Description: Renamed from FUN_180230620 (0x180230620). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* terrain_layer_method_180230620 @ 0x180230620 */
 
-undefined8 FUN_180230620(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+undefined8 terrain_layer_method_180230620(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   if (*(char *)(param_1 + 0x238) == '\0') {
@@ -23104,7 +23783,7 @@ undefined8 FUN_180230620(longlong param_1,undefined8 param_2,undefined8 param_3,
       FUN_180722e70(param_2,param_1 + 0x1f8,param_3,param_4,0,0xfffffffffffffffe);
     }
     else {
-      FUN_180230620(*(longlong *)(param_1 + 0x3c8));
+      terrain_layer_method_180230620(*(longlong *)(param_1 + 0x3c8));
     }
   }
   else {
@@ -23116,9 +23795,12 @@ undefined8 FUN_180230620(longlong param_1,undefined8 param_2,undefined8 param_3,
 
 
 
-/* FUN_180230690 @ 0x180230690 */
+// Function: terrain_layer_method_180230690
+// Purpose: terrain layer method
+// Description: Renamed from FUN_180230690 (0x180230690). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* terrain_layer_method_180230690 @ 0x180230690 */
 
-undefined4 FUN_180230690(longlong param_1)
+undefined4 terrain_layer_method_180230690(longlong param_1)
 
 {
   char cVar1;
@@ -23135,9 +23817,12 @@ undefined4 FUN_180230690(longlong param_1)
 
 
 
-/* FUN_1802306c0 @ 0x1802306c0 */
+// Function: terrain_layer_method_1802306c0
+// Purpose: terrain layer method
+// Description: Renamed from FUN_1802306c0 (0x1802306c0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* terrain_layer_method_1802306c0 @ 0x1802306c0 */
 
-undefined4 FUN_1802306c0(longlong param_1)
+undefined4 terrain_layer_method_1802306c0(longlong param_1)
 
 {
   char cVar1;
@@ -23154,9 +23839,12 @@ undefined4 FUN_1802306c0(longlong param_1)
 
 
 
-/* FUN_180230700 @ 0x180230700 */
+// Function: terrain_layer_method_180230700
+// Purpose: terrain layer method
+// Description: Renamed from FUN_180230700 (0x180230700). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* terrain_layer_method_180230700 @ 0x180230700 */
 
-undefined4 FUN_180230700(longlong param_1)
+undefined4 terrain_layer_method_180230700(longlong param_1)
 
 {
   char cVar1;
@@ -23173,9 +23861,12 @@ undefined4 FUN_180230700(longlong param_1)
 
 
 
-/* FUN_180230730 @ 0x180230730 */
+// Function: terrain_layer_method_180230730
+// Purpose: terrain layer method
+// Description: Renamed from FUN_180230730 (0x180230730). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* terrain_layer_method_180230730 @ 0x180230730 */
 
-undefined4 FUN_180230730(longlong param_1)
+undefined4 terrain_layer_method_180230730(longlong param_1)
 
 {
   char cVar1;
@@ -23192,9 +23883,12 @@ undefined4 FUN_180230730(longlong param_1)
 
 
 
-/* FUN_180230760 @ 0x180230760 */
+// Function: terrain_layer_method_180230760
+// Purpose: terrain layer method
+// Description: Renamed from FUN_180230760 (0x180230760). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* terrain_layer_method_180230760 @ 0x180230760 */
 
-undefined4 FUN_180230760(longlong param_1)
+undefined4 terrain_layer_method_180230760(longlong param_1)
 
 {
   char cVar1;
@@ -23211,9 +23905,12 @@ undefined4 FUN_180230760(longlong param_1)
 
 
 
-/* FUN_1802307a0 @ 0x1802307a0 */
+// Function: terrain_layer_method_1802307a0
+// Purpose: terrain layer method
+// Description: Renamed from FUN_1802307a0 (0x1802307a0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* terrain_layer_method_1802307a0 @ 0x1802307a0 */
 
-undefined4 FUN_1802307a0(longlong param_1)
+undefined4 terrain_layer_method_1802307a0(longlong param_1)
 
 {
   char cVar1;
@@ -23230,9 +23927,12 @@ undefined4 FUN_1802307a0(longlong param_1)
 
 
 
-/* FUN_1802307e0 @ 0x1802307e0 */
+// Function: terrain_layer_method_1802307e0
+// Purpose: terrain layer method
+// Description: Renamed from FUN_1802307e0 (0x1802307e0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* terrain_layer_method_1802307e0 @ 0x1802307e0 */
 
-undefined4 FUN_1802307e0(longlong param_1)
+undefined4 terrain_layer_method_1802307e0(longlong param_1)
 
 {
   char cVar1;
@@ -23249,9 +23949,12 @@ undefined4 FUN_1802307e0(longlong param_1)
 
 
 
-/* FUN_180230820 @ 0x180230820 */
+// Function: terrain_layer_method_180230820
+// Purpose: terrain layer method
+// Description: Renamed from FUN_180230820 (0x180230820). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* terrain_layer_method_180230820 @ 0x180230820 */
 
-undefined4 FUN_180230820(longlong param_1)
+undefined4 terrain_layer_method_180230820(longlong param_1)
 
 {
   char cVar1;
@@ -23268,15 +23971,18 @@ undefined4 FUN_180230820(longlong param_1)
 
 
 
-/* FUN_180230860 @ 0x180230860 */
+// Function: terrain_layer_method_180230860
+// Purpose: terrain layer method
+// Description: Renamed from FUN_180230860 (0x180230860). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* terrain_layer_method_180230860 @ 0x180230860 */
 
-undefined8 * FUN_180230860(longlong param_1,undefined8 *param_2)
+undefined8 * terrain_layer_method_180230860(longlong param_1,undefined8 *param_2)
 
 {
   undefined8 uVar1;
   
   if ((*(char *)(param_1 + 800) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-    FUN_180230860(*(longlong *)(param_1 + 0x3c8));
+    terrain_layer_method_180230860(*(longlong *)(param_1 + 0x3c8));
     return param_2;
   }
   uVar1 = *(undefined8 *)(param_1 + 0x308);
@@ -23288,13 +23994,16 @@ undefined8 * FUN_180230860(longlong param_1,undefined8 *param_2)
 
 
 
-/* FUN_1802308b0 @ 0x1802308b0 */
+// Function: terrain_layer_method_1802308b0
+// Purpose: terrain layer method
+// Description: Renamed from FUN_1802308b0 (0x1802308b0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* terrain_layer_method_1802308b0 @ 0x1802308b0 */
 
-undefined8 * FUN_1802308b0(longlong param_1,undefined8 *param_2)
+undefined8 * terrain_layer_method_1802308b0(longlong param_1,undefined8 *param_2)
 
 {
   if ((*(char *)(param_1 + 0x334) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-    FUN_1802308b0(*(longlong *)(param_1 + 0x3c8));
+    terrain_layer_method_1802308b0(*(longlong *)(param_1 + 0x3c8));
     return param_2;
   }
   *param_2 = *(undefined8 *)(param_1 + 0x324);
@@ -23304,13 +24013,16 @@ undefined8 * FUN_1802308b0(longlong param_1,undefined8 *param_2)
 
 
 
-/* FUN_180230900 @ 0x180230900 */
+// Function: terrain_layer_method_180230900
+// Purpose: terrain layer method
+// Description: Renamed from FUN_180230900 (0x180230900). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* terrain_layer_method_180230900 @ 0x180230900 */
 
-undefined8 * FUN_180230900(longlong param_1,undefined8 *param_2)
+undefined8 * terrain_layer_method_180230900(longlong param_1,undefined8 *param_2)
 
 {
   if ((*(char *)(param_1 + 0x348) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-    FUN_180230900(*(longlong *)(param_1 + 0x3c8));
+    terrain_layer_method_180230900(*(longlong *)(param_1 + 0x3c8));
     return param_2;
   }
   *param_2 = *(undefined8 *)(param_1 + 0x338);
@@ -23320,13 +24032,16 @@ undefined8 * FUN_180230900(longlong param_1,undefined8 *param_2)
 
 
 
-/* FUN_180230950 @ 0x180230950 */
+// Function: terrain_layer_method_180230950
+// Purpose: terrain layer method
+// Description: Renamed from FUN_180230950 (0x180230950). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* terrain_layer_method_180230950 @ 0x180230950 */
 
-undefined8 * FUN_180230950(longlong param_1,undefined8 *param_2)
+undefined8 * terrain_layer_method_180230950(longlong param_1,undefined8 *param_2)
 
 {
   if ((*(char *)(param_1 + 0x35c) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-    FUN_180230950(*(longlong *)(param_1 + 0x3c8));
+    terrain_layer_method_180230950(*(longlong *)(param_1 + 0x3c8));
     return param_2;
   }
   *param_2 = *(undefined8 *)(param_1 + 0x34c);
@@ -23336,15 +24051,18 @@ undefined8 * FUN_180230950(longlong param_1,undefined8 *param_2)
 
 
 
-/* FUN_1802309a0 @ 0x1802309a0 */
+// Function: terrain_layer_method_1802309a0
+// Purpose: terrain layer method
+// Description: Renamed from FUN_1802309a0 (0x1802309a0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* terrain_layer_method_1802309a0 @ 0x1802309a0 */
 
-undefined8 * FUN_1802309a0(longlong param_1,undefined8 *param_2)
+undefined8 * terrain_layer_method_1802309a0(longlong param_1,undefined8 *param_2)
 
 {
   undefined8 uVar1;
   
   if ((*(char *)(param_1 + 0x2f0) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-    FUN_1802309a0(*(longlong *)(param_1 + 0x3c8));
+    terrain_layer_method_1802309a0(*(longlong *)(param_1 + 0x3c8));
     return param_2;
   }
   uVar1 = *(undefined8 *)(param_1 + 0x2d8);
@@ -23356,9 +24074,12 @@ undefined8 * FUN_1802309a0(longlong param_1,undefined8 *param_2)
 
 
 
-/* FUN_1802309f0 @ 0x1802309f0 */
+// Function: terrain_layer_method_1802309f0
+// Purpose: terrain layer method
+// Description: Renamed from FUN_1802309f0 (0x1802309f0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* terrain_layer_method_1802309f0 @ 0x1802309f0 */
 
-undefined4 FUN_1802309f0(longlong param_1)
+undefined4 terrain_layer_method_1802309f0(longlong param_1)
 
 {
   char cVar1;
@@ -23375,9 +24096,12 @@ undefined4 FUN_1802309f0(longlong param_1)
 
 
 
-/* FUN_180230a20 @ 0x180230a20 */
+// Function: terrain_layer_method_180230a20
+// Purpose: terrain layer method
+// Description: Renamed from FUN_180230a20 (0x180230a20). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* terrain_layer_method_180230a20 @ 0x180230a20 */
 
-undefined4 FUN_180230a20(longlong param_1)
+undefined4 terrain_layer_method_180230a20(longlong param_1)
 
 {
   char cVar1;
@@ -23394,9 +24118,12 @@ undefined4 FUN_180230a20(longlong param_1)
 
 
 
-/* FUN_180230a60 @ 0x180230a60 */
+// Function: terrain_layer_method_180230a60
+// Purpose: terrain layer method
+// Description: Renamed from FUN_180230a60 (0x180230a60). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* terrain_layer_method_180230a60 @ 0x180230a60 */
 
-undefined4 FUN_180230a60(longlong param_1)
+undefined4 terrain_layer_method_180230a60(longlong param_1)
 
 {
   char cVar1;
@@ -23413,9 +24140,12 @@ undefined4 FUN_180230a60(longlong param_1)
 
 
 
-/* FUN_180230aa0 @ 0x180230aa0 */
+// Function: terrain_layer_method_180230aa0
+// Purpose: terrain layer method
+// Description: Renamed from FUN_180230aa0 (0x180230aa0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* terrain_layer_method_180230aa0 @ 0x180230aa0 */
 
-undefined4 FUN_180230aa0(longlong param_1)
+undefined4 terrain_layer_method_180230aa0(longlong param_1)
 
 {
   char cVar1;
@@ -23432,9 +24162,12 @@ undefined4 FUN_180230aa0(longlong param_1)
 
 
 
-/* FUN_180230ae0 @ 0x180230ae0 */
+// Function: terrain_layer_method_180230ae0
+// Purpose: terrain layer method
+// Description: Renamed from FUN_180230ae0 (0x180230ae0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* terrain_layer_method_180230ae0 @ 0x180230ae0 */
 
-undefined4 FUN_180230ae0(longlong param_1)
+undefined4 terrain_layer_method_180230ae0(longlong param_1)
 
 {
   char cVar1;
@@ -23451,9 +24184,12 @@ undefined4 FUN_180230ae0(longlong param_1)
 
 
 
-/* FUN_180230b20 @ 0x180230b20 */
+// Function: resource_texture_find_warn
+// Purpose: resource texture find warn
+// Description: Renamed from FUN_180230b20 (0x180230b20). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* resource_texture_find_warn @ 0x180230b20 */
 
-undefined8 FUN_180230b20(longlong param_1,longlong param_2)
+undefined8 resource_texture_find_warn(longlong param_1,longlong param_2)
 
 {
   longlong lVar1;
@@ -23474,7 +24210,7 @@ undefined8 FUN_180230b20(longlong param_1,longlong param_2)
       uVar2 = *(uint *)(param_1 + 0x288);
     }
     else {
-      uVar2 = FUN_180230700();
+      uVar2 = terrain_layer_method_180230700();
     }
   }
   else {
@@ -23482,13 +24218,13 @@ undefined8 FUN_180230b20(longlong param_1,longlong param_2)
   }
   if ((uVar2 & 0x20) == 0) {
     if ((cVar6 == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-      uVar2 = FUN_180230700();
+      uVar2 = terrain_layer_method_180230700();
     }
     else {
       uVar2 = *(uint *)(param_1 + 0x288);
     }
     if ((uVar2 & 0x10) == 0) {
-      uVar3 = FUN_1802305b0(param_1,&local_48,0);
+      uVar3 = terrain_layer_method_1802305b0(param_1,&local_48,0);
       plVar4 = (longlong *)resource_find_texture_warn(DAT_180d91db8,&local_res8,uVar3,0);
       lVar1 = *plVar4;
       if (local_res8 != (longlong *)0x0) {
@@ -23519,7 +24255,7 @@ undefined8 FUN_180230b20(longlong param_1,longlong param_2)
       }
       else if (*(int *)(lVar1 + 0x324) == 0xf) {
         if ((*(short *)(lVar1 + 0x32c) == 0x800) && (*(short *)(lVar1 + 0x32e) == 0x800)) {
-          uVar3 = FUN_1802305b0(param_1,&local_48,2);
+          uVar3 = terrain_layer_method_1802305b0(param_1,&local_48,2);
           plVar4 = (longlong *)resource_find_texture_warn(DAT_180d91db8,&local_res8,uVar3,0);
           lVar1 = *plVar4;
           if (local_res8 != (longlong *)0x0) {
@@ -23549,7 +24285,7 @@ undefined8 FUN_180230b20(longlong param_1,longlong param_2)
           }
           else if (*(int *)(lVar1 + 0x324) == 0x15) {
             if ((*(short *)(lVar1 + 0x32c) == 0x800) && (*(short *)(lVar1 + 0x32e) == 0x800)) {
-              uVar3 = FUN_1802305b0(param_1,&local_48,3);
+              uVar3 = terrain_layer_method_1802305b0(param_1,&local_48,3);
               plVar4 = (longlong *)resource_find_texture_warn(DAT_180d91db8,&local_res8,uVar3,0);
               lVar1 = *plVar4;
               if (local_res8 != (longlong *)0x0) {
@@ -23742,10 +24478,13 @@ LAB_180231099:
 
 
 
-/* FUN_1802310c0 @ 0x1802310c0 */
+// Function: rgl_string_base_destructor_b
+// Purpose: RGL string base destructor b
+// Description: Renamed from FUN_1802310c0 (0x1802310c0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_string_base_destructor_b @ 0x1802310c0 */
 
 undefined8 *
-FUN_1802310c0(undefined8 *param_1,undefined4 param_2,undefined8 param_3,undefined8 param_4)
+rgl_string_base_destructor_b(undefined8 *param_1,undefined4 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   char *pcVar1;
@@ -23866,9 +24605,12 @@ FUN_1802310c0(undefined8 *param_1,undefined4 param_2,undefined8 param_3,undefine
 
 
 
-/* FUN_1802313e0 @ 0x1802313e0 */
+// Function: resource_texture_find_warn_b
+// Purpose: resource texture find warn b
+// Description: Renamed from FUN_1802313e0 (0x1802313e0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* resource_texture_find_warn_b @ 0x1802313e0 */
 
-longlong FUN_1802313e0(longlong param_1,undefined4 param_2,undefined8 param_3,undefined8 param_4)
+longlong resource_texture_find_warn_b(longlong param_1,undefined4 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   longlong lVar1;
@@ -23890,7 +24632,7 @@ longlong FUN_1802313e0(longlong param_1,undefined4 param_2,undefined8 param_3,un
   undefined4 local_30;
   
   lVar3 = 0;
-  FUN_1802305b0(param_1,&local_88,param_2,param_4,0,0xfffffffffffffffe);
+  terrain_layer_method_1802305b0(param_1,&local_88,param_2,param_4,0,0xfffffffffffffffe);
   lVar7 = lVar3;
   if (0 < local_78) {
     if (local_78 == 4) {
@@ -23909,7 +24651,7 @@ LAB_180231479:
         (**(code **)(*local_res20 + 0x38))();
       }
       if (lVar7 == 0) {
-        lVar3 = FUN_1802310c0(&local_48,param_2);
+        lVar3 = rgl_string_base_destructor_b(&local_48,param_2);
         puVar4 = &DAT_180a6d643;
         if (*(undefined1 **)(lVar3 + 8) != (undefined1 *)0x0) {
           puVar4 = *(undefined1 **)(lVar3 + 8);
@@ -23952,9 +24694,12 @@ LAB_180231479:
 
 
 
-/* FUN_1802315b0 @ 0x1802315b0 */
+// Function: resource_texture_find_warn_c
+// Purpose: resource texture find warn c
+// Description: Renamed from FUN_1802315b0 (0x1802315b0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* resource_texture_find_warn_c @ 0x1802315b0 */
 
-undefined8 FUN_1802315b0(undefined8 param_1,undefined4 param_2)
+undefined8 resource_texture_find_warn_c(undefined8 param_1,undefined4 param_2)
 
 {
   undefined8 uVar1;
@@ -23963,7 +24708,7 @@ undefined8 FUN_1802315b0(undefined8 param_1,undefined4 param_2)
   undefined **local_28;
   longlong local_20;
   
-  FUN_1802305b0(param_1,&local_28,param_2);
+  terrain_layer_method_1802305b0(param_1,&local_28,param_2);
   puVar2 = (undefined8 *)resource_find_texture_warn(DAT_180d91db8,local_res18,&local_28,0);
   uVar1 = *puVar2;
   if (local_res18[0] != (longlong *)0x0) {
@@ -23979,11 +24724,14 @@ undefined8 FUN_1802315b0(undefined8 param_1,undefined4 param_2)
 
 
 
-/* FUN_180231640 @ 0x180231640 */
+// Function: transform_matrix_build
+// Purpose: transform matrix build
+// Description: Renamed from FUN_180231640 (0x180231640). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* transform_matrix_build @ 0x180231640 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180231640(longlong param_1,undefined8 *param_2,longlong param_3)
+void transform_matrix_build(longlong param_1,undefined8 *param_2,longlong param_3)
 
 {
   undefined8 uVar1;
@@ -24002,18 +24750,18 @@ void FUN_180231640(longlong param_1,undefined8 *param_2,longlong param_3)
   undefined4 uStack_30;
   undefined4 uStack_2c;
   
-  lVar4 = FUN_1802315b0(param_1,2);
+  lVar4 = resource_texture_find_warn_c(param_1,2);
   *(uint *)(param_2 + 0x16) = (uint)(lVar4 != 0);
-  lVar4 = FUN_1802315b0(param_1,3);
+  lVar4 = resource_texture_find_warn_c(param_1,3);
   *(uint *)((longlong)param_2 + 0xb4) = (uint)(lVar4 != 0);
   if ((*(char *)(param_1 + 0x290) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-    uVar2 = FUN_180230700();
+    uVar2 = terrain_layer_method_180230700();
   }
   else {
     uVar2 = *(uint *)(param_1 + 0x288);
   }
   if ((uVar2 & 2) != 0) {
-    lVar4 = FUN_1802315b0(param_1,6);
+    lVar4 = resource_texture_find_warn_c(param_1,6);
     uVar5 = 1;
     if (lVar4 != 0) goto LAB_1802316d5;
   }
@@ -24021,51 +24769,51 @@ void FUN_180231640(longlong param_1,undefined8 *param_2,longlong param_3)
 LAB_1802316d5:
   *(undefined4 *)(param_2 + 0x17) = uVar5;
   if ((*(char *)(param_1 + 0x290) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-    uVar2 = FUN_180230700();
+    uVar2 = terrain_layer_method_180230700();
   }
   else {
     uVar2 = *(uint *)(param_1 + 0x288);
   }
   *(uint *)((longlong)param_2 + 0xbc) = uVar2 & 4;
-  lVar4 = FUN_1802315b0(param_1,1);
+  lVar4 = resource_texture_find_warn_c(param_1,1);
   if (lVar4 == 0) {
     *(undefined4 *)(param_2 + 0x18) = 0;
   }
   else {
     if ((*(char *)(param_1 + 0x248) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-      iVar3 = FUN_180230690();
+      iVar3 = terrain_layer_method_180230690();
     }
     else {
       iVar3 = *(int *)(param_1 + 0x240);
     }
     *(uint *)(param_2 + 0x18) = (uint)(iVar3 != 0);
     if ((*(char *)(param_1 + 0x248) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-      iVar3 = FUN_180230690();
+      iVar3 = terrain_layer_method_180230690();
     }
     else {
       iVar3 = *(int *)(param_1 + 0x240);
     }
     *(uint *)((longlong)param_2 + 0xd4) = (uint)(iVar3 == 2);
     if ((*(char *)(param_1 + 0x284) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-      uVar5 = FUN_180230ae0();
+      uVar5 = terrain_layer_method_180230ae0();
     }
     else {
       uVar5 = *(undefined4 *)(param_1 + 0x27c);
     }
     if ((*(char *)(param_1 + 0x278) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-      uVar6 = FUN_180230aa0();
+      uVar6 = terrain_layer_method_180230aa0();
     }
     else {
       uVar6 = *(undefined4 *)(param_1 + 0x270);
     }
     if ((*(char *)(param_1 + 0x26c) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-      uStack_34 = FUN_180230a60();
+      uStack_34 = terrain_layer_method_180230a60();
     }
     else {
       uStack_34 = *(undefined4 *)(param_1 + 0x264);
     }
     if ((*(char *)(param_1 + 0x260) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-      local_38 = FUN_180230a20();
+      local_38 = terrain_layer_method_180230a20();
     }
     else {
       local_38 = *(undefined4 *)(param_1 + 600);
@@ -24077,7 +24825,7 @@ LAB_1802316d5:
     uStack_30 = uVar6;
     uStack_2c = uVar5;
     if ((*(char *)(param_1 + 0x254) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-      uVar5 = FUN_1802306c0();
+      uVar5 = terrain_layer_method_1802306c0();
       *(undefined4 *)(param_2 + 0x20) = uVar5;
     }
     else {
@@ -24085,37 +24833,37 @@ LAB_1802316d5:
     }
   }
   if ((*(char *)(param_1 + 0x290) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-    uVar2 = FUN_180230700();
+    uVar2 = terrain_layer_method_180230700();
   }
   else {
     uVar2 = *(uint *)(param_1 + 0x288);
   }
   *(uint *)((longlong)param_2 + 0xc4) = uVar2 & 0x40;
   if ((*(char *)(param_1 + 0x290) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-    uVar2 = FUN_180230700();
+    uVar2 = terrain_layer_method_180230700();
   }
   else {
     uVar2 = *(uint *)(param_1 + 0x288);
   }
   *(uint *)(param_2 + 0x19) = uVar2 & 0x20;
   if ((*(char *)(param_1 + 0x290) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-    uVar2 = FUN_180230700();
+    uVar2 = terrain_layer_method_180230700();
   }
   else {
     uVar2 = *(uint *)(param_1 + 0x288);
   }
   *(uint *)((longlong)param_2 + 0xcc) = uVar2 & 0x10;
   if ((*(char *)(param_1 + 0x290) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-    uVar2 = FUN_180230700();
+    uVar2 = terrain_layer_method_180230700();
   }
   else {
     uVar2 = *(uint *)(param_1 + 0x288);
   }
   *(uint *)(param_2 + 0x1b) = uVar2 & 0x200;
-  lVar4 = FUN_1802315b0(param_1,4);
+  lVar4 = resource_texture_find_warn_c(param_1,4);
   *(uint *)((longlong)param_2 + 0xdc) = (uint)(lVar4 != 0);
   if ((*(char *)(param_1 + 0x2fc) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-    uVar5 = FUN_1802309f0();
+    uVar5 = terrain_layer_method_1802309f0();
   }
   else {
     uVar5 = *(undefined4 *)(param_1 + 0x2f4);
@@ -24147,25 +24895,25 @@ LAB_1802316d5:
   *(undefined4 *)(param_2 + 7) = uVar6;
   *(undefined4 *)((longlong)param_2 + 0x3c) = uVar7;
   if ((*(char *)(param_1 + 0x35c) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-    FUN_180230950(*(longlong *)(param_1 + 0x3c8),&local_res8);
+    terrain_layer_method_180230950(*(longlong *)(param_1 + 0x3c8),&local_res8);
   }
   else {
     local_res8 = *(undefined8 *)(param_1 + 0x34c);
   }
   if ((*(char *)(param_1 + 0x348) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-    FUN_180230900(*(longlong *)(param_1 + 0x3c8),&local_res10);
+    terrain_layer_method_180230900(*(longlong *)(param_1 + 0x3c8),&local_res10);
   }
   else {
     local_res10 = *(undefined8 *)(param_1 + 0x338);
   }
   if ((*(char *)(param_1 + 0x334) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-    FUN_1802308b0(*(longlong *)(param_1 + 0x3c8),&local_res18);
+    terrain_layer_method_1802308b0(*(longlong *)(param_1 + 0x3c8),&local_res18);
   }
   else {
     local_res18 = *(undefined8 *)(param_1 + 0x324);
   }
   if ((*(char *)(param_1 + 800) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-    FUN_180230860(*(longlong *)(param_1 + 0x3c8),&local_38);
+    terrain_layer_method_180230860(*(longlong *)(param_1 + 0x3c8),&local_38);
   }
   else {
     local_38 = *(undefined4 *)(param_1 + 0x300);
@@ -24192,7 +24940,7 @@ LAB_1802316d5:
   *(undefined4 *)((longlong)param_2 + 0x6c) = 0;
   *(undefined4 *)((longlong)param_2 + 0x7c) = 0x3f800000;
   if ((*(char *)(param_1 + 800) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-    FUN_180230860(*(longlong *)(param_1 + 0x3c8),&local_38);
+    terrain_layer_method_180230860(*(longlong *)(param_1 + 0x3c8),&local_38);
     uVar5 = local_38;
     uVar6 = uStack_34;
     uVar7 = uStack_30;
@@ -24210,42 +24958,42 @@ LAB_1802316d5:
   *(undefined4 *)((longlong)param_2 + 0x8c) = uVar8;
   *(undefined4 *)((longlong)param_2 + 0x8c) = 0;
   if ((*(char *)(param_1 + 0x334) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-    FUN_1802308b0(*(longlong *)(param_1 + 0x3c8),&local_res8);
+    terrain_layer_method_1802308b0(*(longlong *)(param_1 + 0x3c8),&local_res8);
   }
   else {
     local_res8 = *(undefined8 *)(param_1 + 0x324);
   }
   *(undefined4 *)(param_2 + 0x12) = (undefined4)local_res8;
   if ((*(char *)(param_1 + 0x334) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-    FUN_1802308b0(*(longlong *)(param_1 + 0x3c8),&local_res8);
+    terrain_layer_method_1802308b0(*(longlong *)(param_1 + 0x3c8),&local_res8);
   }
   else {
     local_res8 = *(undefined8 *)(param_1 + 0x324);
   }
   *(undefined4 *)((longlong)param_2 + 0x94) = local_res8._4_4_;
   if ((*(char *)(param_1 + 0x348) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-    FUN_180230900(*(longlong *)(param_1 + 0x3c8),&local_res8);
+    terrain_layer_method_180230900(*(longlong *)(param_1 + 0x3c8),&local_res8);
   }
   else {
     local_res8 = *(undefined8 *)(param_1 + 0x338);
   }
   *(undefined4 *)(param_2 + 0x13) = (undefined4)local_res8;
   if ((*(char *)(param_1 + 0x348) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-    FUN_180230900(*(longlong *)(param_1 + 0x3c8),&local_res8);
+    terrain_layer_method_180230900(*(longlong *)(param_1 + 0x3c8),&local_res8);
   }
   else {
     local_res8 = *(undefined8 *)(param_1 + 0x338);
   }
   *(undefined4 *)((longlong)param_2 + 0x9c) = local_res8._4_4_;
   if ((*(char *)(param_1 + 0x35c) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-    FUN_180230950(*(longlong *)(param_1 + 0x3c8),&local_res8);
+    terrain_layer_method_180230950(*(longlong *)(param_1 + 0x3c8),&local_res8);
   }
   else {
     local_res8 = *(undefined8 *)(param_1 + 0x34c);
   }
   *(undefined4 *)(param_2 + 0x14) = (undefined4)local_res8;
   if ((*(char *)(param_1 + 0x35c) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-    FUN_180230950(*(longlong *)(param_1 + 0x3c8),&local_res8);
+    terrain_layer_method_180230950(*(longlong *)(param_1 + 0x3c8),&local_res8);
   }
   else {
     local_res8 = *(undefined8 *)(param_1 + 0x34c);
@@ -24253,14 +25001,14 @@ LAB_1802316d5:
   *(undefined4 *)((longlong)param_2 + 0xa4) = local_res8._4_4_;
   param_2[0x15] = 0;
   if ((*(char *)(param_1 + 0x2c0) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-    uVar5 = FUN_1802307e0();
+    uVar5 = terrain_layer_method_1802307e0();
   }
   else {
     uVar5 = *(undefined4 *)(param_1 + 0x2b8);
   }
   *(undefined4 *)(param_2 + 0x21) = uVar5;
   if ((*(char *)(param_1 + 0x2b4) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-    uVar5 = FUN_1802307a0();
+    uVar5 = terrain_layer_method_1802307a0();
   }
   else {
     uVar5 = *(undefined4 *)(param_1 + 0x2ac);
@@ -24268,21 +25016,21 @@ LAB_1802316d5:
   *(undefined4 *)((longlong)param_2 + 0x10c) = uVar5;
   *(undefined4 *)(param_2 + 0x22) = 0;
   if ((*(char *)(param_1 + 0x2a8) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-    uVar5 = FUN_180230760();
+    uVar5 = terrain_layer_method_180230760();
   }
   else {
     uVar5 = *(undefined4 *)(param_1 + 0x2a0);
   }
   *(undefined4 *)((longlong)param_2 + 0x114) = uVar5;
   if ((*(char *)(param_1 + 0x2cc) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-    uVar5 = FUN_180230820();
+    uVar5 = terrain_layer_method_180230820();
   }
   else {
     uVar5 = *(undefined4 *)(param_1 + 0x2c4);
   }
   *(undefined4 *)(param_2 + 0x23) = uVar5;
   if ((*(char *)(param_1 + 0x2f0) == '\0') && (*(longlong *)(param_1 + 0x3c8) != 0)) {
-    FUN_1802309a0(*(longlong *)(param_1 + 0x3c8),&local_38);
+    terrain_layer_method_1802309a0(*(longlong *)(param_1 + 0x3c8),&local_38);
   }
   else {
     local_38 = *(undefined4 *)(param_1 + 0x2d0);
@@ -24301,9 +25049,12 @@ LAB_1802316d5:
 
 
 
-/* FUN_180231d50 @ 0x180231d50 */
+// Function: rgl_string_var_string_pair_destroy_b
+// Purpose: RGL string var string pair destroy b
+// Description: Renamed from FUN_180231d50 (0x180231d50). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* rgl_string_var_string_pair_destroy_b @ 0x180231d50 */
 
-void FUN_180231d50(undefined8 *param_1)
+void rgl_string_var_string_pair_destroy_b(undefined8 *param_1)
 
 {
   longlong *plVar1;
@@ -24370,9 +25121,12 @@ void FUN_180231d50(undefined8 *param_1)
 
 
 
-/* FUN_180231ef0 @ 0x180231ef0 */
+// Function: season_names_get
+// Purpose: season names get
+// Description: Renamed from FUN_180231ef0 (0x180231ef0). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* season_names_get @ 0x180231ef0 */
 
-void FUN_180231ef0(undefined8 *param_1,undefined8 param_2,longlong param_3)
+void season_names_get(undefined8 *param_1,undefined8 param_2,longlong param_3)
 
 {
   char cVar1;
@@ -24498,7 +25252,7 @@ LAB_18023205e:
       }
     }
 LAB_1802320ee:
-    FUN_18022e770(*param_1,param_2,pcVar15,pcVar15,uVar18,ppuVar19,pcVar8,uVar20,uVar21);
+    xml_bool_attribute_get(*param_1,param_2,pcVar15,pcVar15,uVar18,ppuVar19,pcVar8,uVar20,uVar21);
     if (pcVar6 != (char *)0x0) {
       FUN_18074b280(pcVar6);
     }
@@ -24513,9 +25267,12 @@ LAB_1802320ee:
 
 
 
-/* FUN_180232160 @ 0x180232160 */
+// Function: terrain_layer_new
+// Purpose: terrain layer new
+// Description: Renamed from FUN_180232160 (0x180232160). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* terrain_layer_new @ 0x180232160 */
 
-void FUN_180232160(undefined8 *param_1)
+void terrain_layer_new(undefined8 *param_1)
 
 {
   undefined8 uVar1;
@@ -24525,7 +25282,7 @@ void FUN_180232160(undefined8 *param_1)
   
   (**(code **)(param_1[5] + 0x10))(param_1 + 5,"new_layer");
   uVar1 = crash_write_dump(DAT_180d9d9a8,0x3d8,8,3);
-  lVar2 = FUN_18022e290(uVar1);
+  lVar2 = rgl_postfx_node_constants_set(uVar1);
   param_1[1] = lVar2;
   iVar4 = 1;
   *(undefined4 *)(lVar2 + 0x3d0) = 0;
@@ -24533,7 +25290,7 @@ void FUN_180232160(undefined8 *param_1)
   plVar3 = param_1 + 2;
   do {
     uVar1 = crash_write_dump(DAT_180d9d9a8,0x3d8,8,3);
-    lVar2 = FUN_18022e290(uVar1);
+    lVar2 = rgl_postfx_node_constants_set(uVar1);
     *plVar3 = lVar2;
     *(undefined8 *)(lVar2 + 0x3c8) = *param_1;
     *(int *)(*plVar3 + 0x3d0) = iVar4;
@@ -24546,35 +25303,44 @@ void FUN_180232160(undefined8 *param_1)
 
 
 
-/* FUN_180232230 @ 0x180232230 */
+// Function: terrain_layer_method_a
+// Purpose: terrain layer method a
+// Description: Renamed from FUN_180232230 (0x180232230). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* terrain_layer_method_a @ 0x180232230 */
 
-void FUN_180232230(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void terrain_layer_method_a(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-  FUN_180232eb0(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
+  destroy_var_string_list(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
   return;
 }
 
 
 
 
-/* FUN_180232260 @ 0x180232260 */
+// Function: terrain_layer_method_b
+// Purpose: terrain layer method b
+// Description: Renamed from FUN_180232260 (0x180232260). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* terrain_layer_method_b @ 0x180232260 */
 
-void FUN_180232260(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void terrain_layer_method_b(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-  FUN_180232eb0(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
+  destroy_var_string_list(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
   return;
 }
 
 
 
 
-/* FUN_180232290 @ 0x180232290 */
+// Function: var_string_list_destroy_180232290
+// Purpose: var string list destroy
+// Description: Renamed from FUN_180232290 (0x180232290). Name derived from static analysis of vftables, callees, and structural patterns within the module.
+/* var_string_list_destroy_180232290 @ 0x180232290 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180232290(undefined8 param_1,longlong param_2,longlong param_3)
+void var_string_list_destroy_180232290(undefined8 param_1,longlong param_2,longlong param_3)
 
 {
   byte bVar1;
@@ -24726,7 +25492,7 @@ LAB_1802323f9:
   local_60 = (undefined ****)0x0;
   local_58 = 0;
   local_50 = (undefined ****)0x0;
-  ppppppuVar12 = (undefined ******)FUN_180232cb0(DAT_180d95ec0,param_3);
+  ppppppuVar12 = (undefined ******)string_concat_or_assign(DAT_180d95ec0,param_3);
   if (ppppppuVar12 != &local_70) {
     var_string_list_destroy_d(ppppppuVar12,ppppppuVar12[2]);
     *ppppppuVar12 = (undefined *****)ppppppuVar12;
@@ -24897,7 +25663,7 @@ LAB_18023278b:
       }
       puVar13 = (undefined8 *)FUN_180772760();
     }
-    puVar14 = (undefined8 *)FUN_180232cb0(puVar9,param_3);
+    puVar14 = (undefined8 *)string_concat_or_assign(puVar9,param_3);
     puVar13 = (undefined8 *)puVar14[2];
     puVar24 = puVar14;
     while (puVar16 = puVar24, puVar24 = puVar13, puVar24 != (undefined8 *)0x0) {
@@ -24932,7 +25698,7 @@ LAB_180232857:
     }
     if (puVar16 == puVar14) {
 LAB_180232897:
-      puVar16 = (undefined8 *)FUN_180232f70(puVar14,local_res20,0,puVar16,&local_70);
+      puVar16 = (undefined8 *)map_insert_node_str_60_180232f70(puVar14,local_res20,0,puVar16,&local_70);
       puVar16 = (undefined8 *)*puVar16;
     }
     else if (*(int *)(puVar16 + 6) != 0) {

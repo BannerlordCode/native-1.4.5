@@ -683,7 +683,7 @@ LAB_1804d5e94:
         FUN_18040f9b0(local_res18 + 0x2c88);
       }
     }
-    FUN_180243630(*(undefined8 *)(*(longlong *)(DAT_180d8dce8 + 8) + 8));
+    concurrent_task_base_init_180243630(*(undefined8 *)(*(longlong *)(DAT_180d8dce8 + 8) + 8));
     plVar10 = (longlong *)(DAT_180d91cf8 + 0x20);
     uStack_a8 = uStack_a8 & 0xffffffffffffff00;
     local_b0 = plVar10;
@@ -47520,7 +47520,7 @@ void FUN_18051ed10(longlong param_1,undefined8 param_2,undefined1 param_3,undefi
   if (param_1 != 0) {
     uVar2 = 0xfffffffffffffffe;
     uVar1 = FUN_180722ca0(&local_30);
-    uVar1 = FUN_180240380(DAT_180d91d60,uVar1);
+    uVar1 = unclassified_proc_180240380(DAT_180d91d60,uVar1);
     FUN_18035f8f0(param_1,uVar1,param_3,param_4,uVar2);
     local_30 = rglVarString::vftable;
     if (local_28 != 0) {

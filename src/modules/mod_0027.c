@@ -1,7 +1,17 @@
+// Module: mod_0027
+// Purpose: Shader and material pipeline setup, cache management, and variant enumeration.
+// Description: Contains routines that build shader/material names, write terrain shader headers,
+//              load and check shader cache state, read compressed cache packages, and apply
+//              material/cloth/particle shader flags. Also includes worker-thread dispatch helpers.
 /* Module 27: address range 0x180207100 .. 0x18020dba0 */
 /* 24 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
 #include "../TaleWorlds.Native.h"
 
+// Function: shader_make_name
+// Purpose: Build a composite shader/material name for a scene object.
+// Description: Combines two input name components (typically mesh and scene-object suffixes),
+//              then enumerates shader entries and emits transformed names into a smart-pointer
+//              output; used when registering shader/material variants for scene objects.
 /* shader_make_name @ 0x180207100 */
 
 void shader_make_name(undefined8 ******param_1,undefined8 ******param_2,undefined *******param_3,
@@ -726,6 +736,11 @@ LAB_180207be2:
 
 
 
+// Function: shader_write_terrain_header_data
+// Purpose: Emit terrain shader header data to a temporary output stream.
+// Description: Reads the shared terrain header source file, constructs a formatted output shader
+//              name, sets up a temp-output sink, and dispatches a background task to serialize
+//              the terrain header.
 /* shader_write_terrain_header_data @ 0x180208060 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -914,8 +929,8 @@ void shader_write_terrain_header_data(undefined8 param_1,longlong param_2,longlo
   uVar9 = crash_write_dump(DAT_180d9d9a8,0x68,8,DAT_180d0090c);
   FUN_18021b520(uVar9,plVar8);
   local_380[0] = uVar9;
-  FUN_180209320(plVar8);
-  FUN_180209320(&local_358);
+  shader_reset_string_fields(plVar8);
+  shader_reset_string_fields(&local_358);
   plVar8 = (longlong *)simple_task_construct(uVar7,local_380);
   if (plVar8 != (longlong *)0x0) {
     local_400 = (longlong **)plVar8;
@@ -979,6 +994,11 @@ void shader_write_terrain_header_data(undefined8 param_1,longlong param_2,longlo
 
 
 
+// Function: shader_get_cache_path
+// Purpose: Build the local shader-cache directory path and load persisted shader requests.
+// Description: Determines the platform API name, iterates SceneObj/ShaderCache folders, reads
+//              shader_requests.dat when present, and resolves every referenced shader resource
+//              into a compile-extensions instance.
 /* shader_get_cache_path @ 0x180208630 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -1548,7 +1568,10 @@ LAB_180208f35:
 
 
 
-// Thunk that invokes the shader subsystem cleanup routine in another module.
+// Function: shader_cleanup_thunk
+// Purpose: Forward-destructor thunk for the shader subsystem cleanup routine.
+// Description: Tail-calls FUN_18021ae00 to perform the actual cleanup; exists as a small
+//              address-matched wrapper used during exception unwinding.
 /* shader_cleanup_thunk @ 0x180209300 */
 
 void shader_cleanup_thunk(void)
@@ -1561,9 +1584,13 @@ void shader_cleanup_thunk(void)
 
 
 
-/* FUN_180209320 @ 0x180209320 */
+// Function: shader_reset_string_fields
+// Purpose: Release rglVarString fields embedded in a shader context object.
+// Description: Walks three fixed vtable/string slots at offsets 0x48, 0x28 and 0x8, frees any
+//              heap storage, and resets the slots back to the base string vtable.
+/* shader_reset_string_fields @ 0x180209320 */
 
-void FUN_180209320(longlong param_1)
+void shader_reset_string_fields(longlong param_1)
 
 {
   *(undefined8 *)(param_1 + 0x48) = rglVarString::vftable;
@@ -1593,7 +1620,10 @@ void FUN_180209320(longlong param_1)
 
 
 
-// Dispatches worker-thread tasks by spinning on a thread-context lock and invoking registered callbacks.
+// Function: shader_worker_thread_dispatch
+// Purpose: Dispatch worker-thread tasks until a shutdown flag is set.
+// Description: Repeatedly acquires the current thread-context lock and invokes the registered
+//              task callback for the shader manager; exits when the termination flag becomes non-zero.
 /* shader_worker_thread_dispatch @ 0x1802093e0 */
 
 void shader_worker_thread_dispatch(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -1647,7 +1677,10 @@ LAB_18020944f:
 
 
 
-// Blocks until a worker-thread termination flag clears, pumping the thread context lock each iteration.
+// Function: shader_worker_thread_wait_idle
+// Purpose: Block until the worker-thread termination flag clears.
+// Description: Spins, pumping the thread-context lock each iteration, until the manager's
+//              shutdown flag indicates the worker is idle.
 /* shader_worker_thread_wait_idle @ 0x1802094d0 */
 
 void shader_worker_thread_wait_idle(longlong param_1)
@@ -1670,6 +1703,10 @@ void shader_worker_thread_wait_idle(longlong param_1)
 
 
 
+// Function: shader_get_base_path_v2
+// Purpose: Determine the most recent modification time for shader base paths.
+// Description: Expands the $BASE/Shaders/Sources tree, enumerates shader source files and
+//              shader_configuration.h, and returns the latest file modification timestamp.
 /* shader_get_base_path_v2 @ 0x180209520 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -1887,9 +1924,14 @@ LAB_1802098a4:
 
 
 
-/* FUN_1802099c0 @ 0x1802099c0 */
+// Function: shader_build_variant_flag_masks_32
+// Purpose: Expand a list of 32-bit shader flags into every possible combined mask.
+// Description: Treats each entry in the input uint vector as an optional feature bit,
+//              enumerates the power set of those bits (OR-combined with a base mask), applies a
+//              global disable mask from context, and appends the resulting masks to an output vector.
+/* shader_build_variant_flag_masks_32 @ 0x1802099c0 */
 
-void FUN_1802099c0(undefined8 param_1,uint param_2,longlong *param_3,int *param_4,longlong param_5)
+void shader_build_variant_flag_masks_32(undefined8 param_1,uint param_2,longlong *param_3,int *param_4,longlong param_5)
 
 {
   uint uVar1;
@@ -1976,9 +2018,14 @@ LAB_180209adf:
 
 
 
-/* FUN_180209b80 @ 0x180209b80 */
+// Function: shader_build_variant_flag_masks_64
+// Purpose: Expand a list of 64-bit shader flags into every possible combined mask.
+// Description: Treats each entry in the input ulonglong vector as an optional feature bit,
+//              enumerates the power set of those bits (OR-combined with a base mask), then clears
+//              any bits disallowed by the platform/extension context mask.
+/* shader_build_variant_flag_masks_64 @ 0x180209b80 */
 
-void FUN_180209b80(undefined8 param_1,ulonglong param_2,longlong *param_3,longlong *param_4,
+void shader_build_variant_flag_masks_64(undefined8 param_1,ulonglong param_2,longlong *param_3,longlong *param_4,
                   undefined8 param_5)
 
 {
@@ -2071,6 +2118,11 @@ LAB_180209c5d:
 
 
 
+// Function: material_set_tableau_flags
+// Purpose: Apply tableau/render flag overrides to a material's shader variants.
+// Description: Takes shader and flag data, expands 32-bit feature combinations via
+//              shader_build_variant_flag_masks_32, and registers the resulting masks against the
+//              material for tableau rendering.
 /* material_set_tableau_flags @ 0x180209d40 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -2421,7 +2473,10 @@ LAB_18020a3a3:
 
 
 
-// Checks all shader resource variants (6 flag-bit combinations) against the cache; returns false if any miss.
+// Function: shader_check_all_variants_cached
+// Purpose: Verify that all requested shader variants exist in the compiled cache.
+// Description: For each enabled flag combination, copies the resource descriptor and calls
+//              shader_variant_is_cached; returns false as soon as any variant is missing.
 /* shader_check_all_variants_cached @ 0x18020a490 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -2457,7 +2512,7 @@ bool shader_check_all_variants_cached(undefined8 param_1,longlong param_2)
     local_30 = *(undefined4 *)(param_2 + 0xa8);
     local_2c = *(undefined1 *)(param_2 + 0xac);
     local_34 = 0;
-    cVar2 = FUN_18020a830(uVar1,local_d8);
+    cVar2 = shader_variant_is_cached(uVar1,local_d8);
     bVar5 = cVar2 != '\0';
     FUN_1801f9630(local_d8);
     if (!bVar5) {
@@ -2473,7 +2528,7 @@ bool shader_check_all_variants_cached(undefined8 param_1,longlong param_2)
     local_30 = *(undefined4 *)(param_2 + 0xa8);
     local_2c = *(undefined1 *)(param_2 + 0xac);
     local_34 = 3;
-    cVar2 = FUN_18020a830(uVar1,local_d8);
+    cVar2 = shader_variant_is_cached(uVar1,local_d8);
     bVar5 = cVar2 != '\0';
     FUN_1801f9630(local_d8);
   }
@@ -2487,7 +2542,7 @@ bool shader_check_all_variants_cached(undefined8 param_1,longlong param_2)
       local_30 = *(undefined4 *)(param_2 + 0xa8);
       local_2c = *(undefined1 *)(param_2 + 0xac);
       local_34 = 2;
-      cVar2 = FUN_18020a830(uVar1,local_d8);
+      cVar2 = shader_variant_is_cached(uVar1,local_d8);
       bVar5 = cVar2 != '\0';
       FUN_1801f9630(local_d8);
     }
@@ -2500,7 +2555,7 @@ bool shader_check_all_variants_cached(undefined8 param_1,longlong param_2)
         local_30 = *(undefined4 *)(param_2 + 0xa8);
         local_2c = *(undefined1 *)(param_2 + 0xac);
         local_34 = 5;
-        cVar2 = FUN_18020a830(uVar1,local_d8);
+        cVar2 = shader_variant_is_cached(uVar1,local_d8);
         bVar5 = cVar2 != '\0';
         FUN_1801f9630(local_d8);
       }
@@ -2513,7 +2568,7 @@ bool shader_check_all_variants_cached(undefined8 param_1,longlong param_2)
           local_30 = *(undefined4 *)(param_2 + 0xa8);
           local_2c = *(undefined1 *)(param_2 + 0xac);
           local_34 = 1;
-          cVar2 = FUN_18020a830(uVar1,local_d8);
+          cVar2 = shader_variant_is_cached(uVar1,local_d8);
           bVar5 = cVar2 != '\0';
           FUN_1801f9630(local_d8);
         }
@@ -2525,7 +2580,7 @@ bool shader_check_all_variants_cached(undefined8 param_1,longlong param_2)
           local_30 = *(undefined4 *)(param_2 + 0xa8);
           local_2c = *(undefined1 *)(param_2 + 0xac);
           local_34 = 4;
-          cVar2 = FUN_18020a830(uVar1,local_d8);
+          cVar2 = shader_variant_is_cached(uVar1,local_d8);
           bVar5 = cVar2 != '\0';
           FUN_1801f9630(local_d8);
         }
@@ -2538,11 +2593,15 @@ bool shader_check_all_variants_cached(undefined8 param_1,longlong param_2)
 
 
 
-/* FUN_18020a830 @ 0x18020a830 */
+// Function: shader_variant_is_cached
+// Purpose: Test whether a single shader variant is present in the disk cache.
+// Description: Hashes the shader name/resource identifier, acquires the manager's SRW lock, and
+//              searches the cache map; returns true if the variant is found.
+/* shader_variant_is_cached @ 0x18020a830 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-bool FUN_18020a830(longlong param_1,longlong *param_2)
+bool shader_variant_is_cached(longlong param_1,longlong *param_2)
 
 {
   char cVar1;
@@ -2621,7 +2680,10 @@ bool FUN_18020a830(longlong param_1,longlong *param_2)
 
 
 
-// Checks all shader resource variants (6 flag-bit combinations) against loaded state; returns false if any missing.
+// Function: shader_check_all_variants_loaded
+// Purpose: Verify that all requested shader variants are loaded in memory.
+// Description: For each enabled flag combination, calls shader_variant_is_loaded; returns false
+//              if any variant is not currently resident.
 /* shader_check_all_variants_loaded @ 0x18020aa20 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -2657,7 +2719,7 @@ bool shader_check_all_variants_loaded(undefined8 param_1,longlong param_2)
     local_30 = *(undefined4 *)(param_2 + 0xa8);
     local_2c = *(undefined1 *)(param_2 + 0xac);
     local_34 = 0;
-    cVar2 = FUN_18020adc0(uVar1,local_d8);
+    cVar2 = shader_variant_is_loaded(uVar1,local_d8);
     bVar5 = cVar2 != '\0';
     FUN_1801f9630(local_d8);
     if (!bVar5) {
@@ -2673,7 +2735,7 @@ bool shader_check_all_variants_loaded(undefined8 param_1,longlong param_2)
     local_30 = *(undefined4 *)(param_2 + 0xa8);
     local_2c = *(undefined1 *)(param_2 + 0xac);
     local_34 = 3;
-    cVar2 = FUN_18020adc0(uVar1,local_d8);
+    cVar2 = shader_variant_is_loaded(uVar1,local_d8);
     bVar5 = cVar2 != '\0';
     FUN_1801f9630(local_d8);
   }
@@ -2687,7 +2749,7 @@ bool shader_check_all_variants_loaded(undefined8 param_1,longlong param_2)
       local_30 = *(undefined4 *)(param_2 + 0xa8);
       local_2c = *(undefined1 *)(param_2 + 0xac);
       local_34 = 2;
-      cVar2 = FUN_18020adc0(uVar1,local_d8);
+      cVar2 = shader_variant_is_loaded(uVar1,local_d8);
       bVar5 = cVar2 != '\0';
       FUN_1801f9630(local_d8);
     }
@@ -2700,7 +2762,7 @@ bool shader_check_all_variants_loaded(undefined8 param_1,longlong param_2)
         local_30 = *(undefined4 *)(param_2 + 0xa8);
         local_2c = *(undefined1 *)(param_2 + 0xac);
         local_34 = 5;
-        cVar2 = FUN_18020adc0(uVar1,local_d8);
+        cVar2 = shader_variant_is_loaded(uVar1,local_d8);
         bVar5 = cVar2 != '\0';
         FUN_1801f9630(local_d8);
       }
@@ -2713,7 +2775,7 @@ bool shader_check_all_variants_loaded(undefined8 param_1,longlong param_2)
           local_30 = *(undefined4 *)(param_2 + 0xa8);
           local_2c = *(undefined1 *)(param_2 + 0xac);
           local_34 = 1;
-          cVar2 = FUN_18020adc0(uVar1,local_d8);
+          cVar2 = shader_variant_is_loaded(uVar1,local_d8);
           bVar5 = cVar2 != '\0';
           FUN_1801f9630(local_d8);
         }
@@ -2725,7 +2787,7 @@ bool shader_check_all_variants_loaded(undefined8 param_1,longlong param_2)
           local_30 = *(undefined4 *)(param_2 + 0xa8);
           local_2c = *(undefined1 *)(param_2 + 0xac);
           local_34 = 4;
-          cVar2 = FUN_18020adc0(uVar1,local_d8);
+          cVar2 = shader_variant_is_loaded(uVar1,local_d8);
           bVar5 = cVar2 != '\0';
           FUN_1801f9630(local_d8);
         }
@@ -2738,11 +2800,15 @@ bool shader_check_all_variants_loaded(undefined8 param_1,longlong param_2)
 
 
 
-/* FUN_18020adc0 @ 0x18020adc0 */
+// Function: shader_variant_is_loaded
+// Purpose: Test whether a single shader variant has been loaded.
+// Description: Hashes the shader identifier, acquires the appropriate SRW lock, and probes the
+//              loaded-variant map; returns true if the entry is found.
+/* shader_variant_is_loaded @ 0x18020adc0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-ulonglong FUN_18020adc0(longlong param_1,longlong *param_2)
+ulonglong shader_variant_is_loaded(longlong param_1,longlong *param_2)
 
 {
   char cVar1;
@@ -2826,6 +2892,10 @@ ulonglong FUN_18020adc0(longlong param_1,longlong *param_2)
 
 
 
+// Function: shader_read_compressed_cache_package
+// Purpose: Read a compressed shader cache package from disk.
+// Description: Opens the shader cache file under the platform path, decompresses the payload,
+//              and populates the in-memory shader cache entries for use by the renderer.
 /* shader_read_compressed_cache_package @ 0x18020afe0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -3443,6 +3513,10 @@ LAB_18020b5ee:
 
 
 
+// Function: shader_stage_from_name
+// Purpose: Map a shader stage name (vs/ps/hs/ds/gs/cs) from a short token.
+// Description: Builds a vector of candidate stage strings, locates the strongest match in the
+//              input name, and returns the best matching stage token through the output string.
 /* shader_stage_from_name @ 0x18020bc40 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -3609,9 +3683,13 @@ int shader_stage_from_name(undefined8 param_1,undefined8 param_2,undefined8 para
 
 
 
-/* FUN_18020c040 @ 0x18020c040 */
+// Function: shader_pipeline_cleanup_thunk
+// Purpose: Invoke the shared pipeline/resource-array cleanup routine.
+// Description: Unwind thunk that forwards to FUN_1802143f0 to destroy a vector of resource
+//              objects; used during exception cleanup for shader and pipeline containers.
+/* shader_pipeline_cleanup_thunk @ 0x18020c040 */
 
-void FUN_18020c040(void)
+void shader_pipeline_cleanup_thunk(void)
 
 {
   FUN_1802143f0();
@@ -3621,6 +3699,10 @@ void FUN_18020c040(void)
 
 
 
+// Function: material_set_cloth_simulation
+// Purpose: Configure cloth-simulation shader flags on a material.
+// Description: Reads the `use_mapped_cloth_simulation` shader flag, resolves the requested cloth
+//              simulation type, and applies the corresponding flag combination to each material slot.
 /* material_set_cloth_simulation @ 0x18020c060 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -3770,6 +3852,11 @@ LAB_18020c232:
 
 
 
+// Function: material_set_particle_flags
+// Purpose: Apply particle-related shader flag combinations to a material.
+// Description: Collects particle effect and particle-shading materials referenced by the source
+//              material, then builds and registers all 64-bit feature combinations via
+//              shader_build_variant_flag_masks_64.
 /* material_set_particle_flags @ 0x18020c340 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -3939,7 +4026,7 @@ void material_set_particle_flags(longlong *param_1,longlong *param_2,char param_
   lStack_100 = 0;
   local_f8 = 0;
   local_f0 = 3;
-  FUN_180240d80(DAT_180d91d60,&local_108);
+  copy_memory_180240d80(DAT_180d91d60,&local_108);
   iVar20 = 0;
   uVar27 = lStack_100 - (longlong)local_108 >> 3;
   puVar14 = local_108;
@@ -4390,6 +4477,10 @@ LAB_18020cd85:
 /* WARNING: Removing unreachable block (ram,0x00018020d29a) */
 /* WARNING: Removing unreachable block (ram,0x00018020d29c) */
 
+// Function: material_set_gpu_particle_flags
+// Purpose: Apply GPU-particle shader flag combinations to a material.
+// Description: Similar to material_set_particle_flags but focused on GPU particle shaders; parses
+//              feature flags and enumerates combinations via shader_build_variant_flag_masks_32.
 void material_set_gpu_particle_flags(longlong param_1,longlong param_2,ulonglong param_3,char param_4)
 
 {
@@ -4529,7 +4620,7 @@ void material_set_gpu_particle_flags(longlong param_1,longlong param_2,ulonglong
   local_158 = 0;
   local_150 = 3;
   local_1b8 = *(undefined8 **)(param_2 + 0x1e8);
-  FUN_1802099c0(0,uVar10,&local_168,local_128);
+  shader_build_variant_flag_masks_32(0,uVar10,&local_168,local_128);
   FUN_180213be0(&local_168);
   local_148 = (undefined *)0x0;
   lStack_140 = 0;
@@ -4659,9 +4750,14 @@ void material_set_gpu_particle_flags(longlong param_1,longlong param_2,ulonglong
 
 
 
-/* FUN_18020d4d0 @ 0x18020d4d0 */
+// Function: shader_mark_covered_variant_permutations
+// Purpose: Mark which shader variant permutations are already covered by existing entries.
+// Description: Walks a sorted tree of existing shader variants and writes a boolean coverage
+//              array for a range of permutation indices; used to identify already-compiled variants.
+//              The exact semantic meaning of the tree key remains partially inferred.
+/* shader_mark_covered_variant_permutations @ 0x18020d4d0 */
 
-void FUN_18020d4d0(longlong *param_1,int param_2,int param_3)
+void shader_mark_covered_variant_permutations(longlong *param_1,int param_2,int param_3)
 
 {
   undefined8 *puVar1;
@@ -4755,9 +4851,14 @@ LAB_18020d608:
 
 
 
-/* FUN_18020d690 @ 0x18020d690 */
+// Function: meta_mesh_collect_particle_shading_materials
+// Purpose: Build an index of meta-mesh materials that use particle shading.
+// Description: Enumerates all meta meshes, finds materials whose technique is named
+//              `particle_shading`, and inserts their names/IDs into a map used by the shader
+//              compile pipeline.
+/* meta_mesh_collect_particle_shading_materials @ 0x18020d690 */
 
-void FUN_18020d690(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
+void meta_mesh_collect_particle_shading_materials(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   byte bVar1;
@@ -5060,6 +5161,12 @@ LAB_18020da7a:
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: shader_set_compile_flags
+// Purpose: Build and register the full set of global shader compile flags.
+// Description: Collects feature flags for tiled culling, cloth simulation, skinning, GPU particles,
+//              postfx, etc., enumerates all relevant 32/64-bit combinations via
+//              shader_build_variant_flag_masks_32 and shader_build_variant_flag_masks_64, and
+//              registers them with the shader compile context.
 void shader_set_compile_flags(undefined8 param_1,undefined8 param_2)
 
 {
@@ -5212,7 +5319,7 @@ void shader_set_compile_flags(undefined8 param_1,undefined8 param_2)
   vector_push_back(&local_13b8,&local_1398);
   local_1238[0] = rglString_base::vftable;
   local_13f8 = local_13e0;
-  FUN_180209b80(param_1,0,&local_12e8,&local_13b8);
+  shader_build_variant_flag_masks_64(param_1,0,&local_12e8,&local_13b8);
   uVar9 = uVar6;
   if (local_12e0 - (longlong)local_12e8 >> 3 != 0) {
     do {
@@ -5261,7 +5368,7 @@ void shader_set_compile_flags(undefined8 param_1,undefined8 param_2)
   vector_push_back(&local_12e8,&local_13e8);
   vector_push_back(&local_12e8,&local_1388);
   local_13f8 = uVar2;
-  FUN_180209b80(param_1,0,&local_13b8,&local_12e8);
+  shader_build_variant_flag_masks_64(param_1,0,&local_13b8,&local_12e8);
   uVar2 = const_string32_init_from_cstr(local_12b0,"generate_mipmaps");
   puVar4 = (undefined8 *)resource_find_shader_warn(DAT_180d91db8,&local_1398,uVar2,1);
   local_13e0 = *puVar4;
@@ -5368,7 +5475,7 @@ void shader_set_compile_flags(undefined8 param_1,undefined8 param_2)
   local_13e8 = CONCAT44(local_13e8._4_4_,0x200);
   vector_push_uint(local_12b0,&local_13e8);
   local_13f8 = local_13e0;
-  FUN_1802099c0(param_1,0,&local_13b8,local_12b0);
+  shader_build_variant_flag_masks_32(param_1,0,&local_13b8,local_12b0);
   if (local_13b0 - local_13b8 >> 2 != 0) {
     local_13e8 = uVar7 | local_1378;
     local_13d8 = uVar7 | local_1398;
@@ -5439,7 +5546,7 @@ void shader_set_compile_flags(undefined8 param_1,undefined8 param_2)
   vector_push_back(&local_13b8,&local_13c8);
   rgl_string_base_dtor(local_12b0);
   local_13f8 = uVar2;
-  FUN_180209b80(param_1,0,local_1278,&local_13b8);
+  shader_build_variant_flag_masks_64(param_1,0,local_1278,&local_13b8);
   lVar10 = FUN_180213df0(local_1278);
   uVar9 = uVar7;
   uVar6 = uVar7;
@@ -5467,7 +5574,7 @@ void shader_set_compile_flags(undefined8 param_1,undefined8 param_2)
   uVar2 = smart_ptr_get(uVar2);
   refcounted_release(&local_13d8);
   local_13f8 = uVar2;
-  FUN_180209b80(param_1,0,&local_13b8,local_12b0);
+  shader_build_variant_flag_masks_64(param_1,0,&local_13b8,local_12b0);
   lVar10 = FUN_180213df0(&local_13b8);
   uVar9 = uVar7;
   uVar6 = uVar7;
@@ -5499,7 +5606,7 @@ void shader_set_compile_flags(undefined8 param_1,undefined8 param_2)
   vector_push_back(local_12b0,&local_13c8);
   rgl_string_base_dtor(&local_12e8);
   local_13f8 = uVar2;
-  FUN_180209b80(param_1,0,&local_13b8,local_12b0);
+  shader_build_variant_flag_masks_64(param_1,0,&local_13b8,local_12b0);
   lVar10 = FUN_180213df0(&local_13b8);
   uVar9 = uVar7;
   uVar6 = uVar7;
@@ -5535,7 +5642,7 @@ void shader_set_compile_flags(undefined8 param_1,undefined8 param_2)
   vector_push_back(local_12b0,&local_13c8);
   rgl_string_base_dtor(&local_12e8);
   local_13f8 = uVar2;
-  FUN_180209b80(param_1,0,&local_13b8,local_12b0);
+  shader_build_variant_flag_masks_64(param_1,0,&local_13b8,local_12b0);
   lVar10 = FUN_180213df0(&local_13b8);
   uVar9 = uVar7;
   uVar6 = uVar7;
@@ -5581,7 +5688,7 @@ void shader_set_compile_flags(undefined8 param_1,undefined8 param_2)
   uVar2 = smart_ptr_get(uVar2);
   refcounted_release(&local_13d8);
   local_13f8 = uVar2;
-  FUN_180209b80(param_1,0,&local_13b8,local_12b0);
+  shader_build_variant_flag_masks_64(param_1,0,&local_13b8,local_12b0);
   lVar10 = FUN_180213df0(&local_13b8);
   uVar9 = uVar7;
   uVar6 = uVar7;
@@ -5609,7 +5716,7 @@ void shader_set_compile_flags(undefined8 param_1,undefined8 param_2)
   uVar2 = smart_ptr_get(uVar2);
   refcounted_release(&local_13d8);
   local_13f8 = uVar2;
-  FUN_180209b80(param_1,0,&local_13b8,local_12b0);
+  shader_build_variant_flag_masks_64(param_1,0,&local_13b8,local_12b0);
   lVar10 = FUN_180213df0(&local_13b8);
   uVar9 = uVar7;
   uVar6 = uVar7;
@@ -5637,7 +5744,7 @@ void shader_set_compile_flags(undefined8 param_1,undefined8 param_2)
   uVar2 = smart_ptr_get(uVar2);
   refcounted_release(&local_13d8);
   local_13f8 = uVar2;
-  FUN_180209b80(param_1,0,&local_13b8,local_1278);
+  shader_build_variant_flag_masks_64(param_1,0,&local_13b8,local_1278);
   lVar10 = FUN_180213df0(&local_13b8);
   uVar9 = uVar7;
   uVar6 = uVar7;
@@ -5673,7 +5780,7 @@ void shader_set_compile_flags(undefined8 param_1,undefined8 param_2)
   vector_push_back(local_12b0,&local_13c8);
   rgl_string_base_dtor(local_1198);
   local_13f8 = uVar2;
-  FUN_180209b80(param_1,0,&local_13b8,local_12b0);
+  shader_build_variant_flag_masks_64(param_1,0,&local_13b8,local_12b0);
   lVar10 = FUN_180213df0(&local_13b8);
   uVar9 = uVar7;
   uVar6 = uVar7;
@@ -5701,7 +5808,7 @@ void shader_set_compile_flags(undefined8 param_1,undefined8 param_2)
   uVar2 = smart_ptr_get(uVar2);
   refcounted_release(&local_13d8);
   local_13f8 = uVar2;
-  FUN_180209b80(param_1,0,local_1278,local_1198);
+  shader_build_variant_flag_masks_64(param_1,0,local_1278,local_1198);
   lVar10 = FUN_180213df0(local_1278);
   uVar9 = uVar7;
   uVar6 = uVar7;

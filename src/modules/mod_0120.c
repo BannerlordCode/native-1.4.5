@@ -2471,7 +2471,7 @@ void Unwind_1809e2fc0(undefined8 param_1,longlong param_2)
 void Unwind_1809e2fd0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180232e90(*(undefined8 *)(param_2 + 0x78));
+  unclassified_proc(*(undefined8 *)(param_2 + 0x78));
   return;
 }
 

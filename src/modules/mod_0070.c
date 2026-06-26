@@ -4588,7 +4588,7 @@ void FUN_18068ec20(longlong *param_1,longlong *param_2,char param_3,undefined8 p
             fStack_164 = fVar20;
             fStack_160 = fVar25;
             fStack_15c = fStack_214;
-            FUN_18023ea70(plVar1,lVar7 + 0x4410,&local_178);
+            unclassified_proc_18023ea70(plVar1,lVar7 + 0x4410,&local_178);
             lVar16 = param_1[1];
             uVar17 = *(int *)(lVar16 + 0x918) << 0xd ^ *(uint *)(lVar16 + 0x918);
             uVar17 = uVar17 >> 0x11 ^ uVar17;
@@ -4610,7 +4610,7 @@ void FUN_18068ec20(longlong *param_1,longlong *param_2,char param_3,undefined8 p
             fStack_144 = fVar20;
             fStack_140 = fVar25;
             fStack_13c = fStack_204;
-            FUN_18023ea70(plVar1,lVar7 + 0x4410,&local_158);
+            unclassified_proc_18023ea70(plVar1,lVar7 + 0x4410,&local_158);
             lVar16 = param_1[1];
             uVar17 = *(int *)(lVar16 + 0x918) << 0xd ^ *(uint *)(lVar16 + 0x918);
             uVar17 = uVar17 >> 0x11 ^ uVar17;
@@ -4632,7 +4632,7 @@ void FUN_18068ec20(longlong *param_1,longlong *param_2,char param_3,undefined8 p
             fStack_124 = fVar20;
             fStack_120 = fVar25;
             fStack_11c = fStack_1f4;
-            FUN_18023ea70(plVar1,lVar7 + 0x4410,&local_138);
+            unclassified_proc_18023ea70(plVar1,lVar7 + 0x4410,&local_138);
           }
           iVar18 = iVar18 + 1;
           lVar19 = lVar19 + 8;

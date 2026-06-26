@@ -2638,7 +2638,7 @@ LAB_180175d77:
           }
           if (cVar26 != '\0') break;
           uVar15 = find_current_thread_context(DAT_180d8dce8);
-          FUN_180243320(uVar15);
+          dequeue_from_producer_180243320(uVar15);
         }
       }
       iVar11 = _Mtx_unlock(lVar16);
@@ -2797,10 +2797,10 @@ LAB_180175d77:
     ;
     break;
   case 0x24:
-    FUN_180239730(lVar16,*(undefined8 *)(param_1.QuadPart + 0xa0));
+    object_destructor(lVar16,*(undefined8 *)(param_1.QuadPart + 0xa0));
     break;
   case 0x25:
-    FUN_180239730(lVar16,*(undefined8 *)(*(longlong *)(param_1.QuadPart + 0xa0) + 0x18));
+    object_destructor(lVar16,*(undefined8 *)(*(longlong *)(param_1.QuadPart + 0xa0) + 0x18));
     *(undefined8 *)(*(longlong *)(param_1.QuadPart + 0xa0) + 0x18) = 0;
     LOCK();
     piVar1 = (int *)(*(longlong *)(param_1.QuadPart + 0xa0) + 0x14);
@@ -2808,10 +2808,10 @@ LAB_180175d77:
     UNLOCK();
     break;
   case 0x26:
-    FUN_18023af70(lVar16,*(undefined8 *)(param_1.QuadPart + 0xa0));
+    unclassified_proc_18023af70(lVar16,*(undefined8 *)(param_1.QuadPart + 0xa0));
     break;
   case 0x27:
-    FUN_18023af70(lVar16,*(undefined8 *)(*(longlong *)(param_1.QuadPart + 0xa0) + 0x18));
+    unclassified_proc_18023af70(lVar16,*(undefined8 *)(*(longlong *)(param_1.QuadPart + 0xa0) + 0x18));
     *(undefined8 *)(*(longlong *)(param_1.QuadPart + 0xa0) + 0x18) = 0;
     LOCK();
     piVar1 = (int *)(*(longlong *)(param_1.QuadPart + 0xa0) + 0x10);

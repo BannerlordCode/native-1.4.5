@@ -10308,8 +10308,8 @@ void FUN_1806525c0(longlong param_1)
   plVar1 = *(longlong **)(param_1 + 0x45f0);
   if (plVar1 != (longlong *)0x0) {
     if ((undefined **)*plVar1 == Anim_node_morph::vftable) {
-      FUN_18023d490(plVar1 + 10);
-      FUN_18023d490(plVar1 + 0x114);
+      paged_buffer_write_18023d490(plVar1 + 10);
+      paged_buffer_write_18023d490(plVar1 + 0x114);
       return;
     }
     (*(code *)((undefined **)*plVar1)[2])(plVar1);

@@ -1635,7 +1635,7 @@ undefined1 mono_loading_step_init(void)
   local_150 = 0;
   iVar9 = *(int *)(lVar5 + 0x380);
   if (iVar9 == 0) {
-    FUN_180248ac0();
+    copy_memory_180248ac0();
     uVar11 = crash_write_dump(DAT_180d9d9a8,0xe8,8,3);
     local_178 = &local_170;
     local_160 = &LAB_1801a46f0;

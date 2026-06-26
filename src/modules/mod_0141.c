@@ -2631,7 +2631,7 @@ void Unwind_180a00c80(undefined8 param_1,longlong param_2)
 void Unwind_180a00c90(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180232e90(*(undefined8 *)(param_2 + 0x40));
+  unclassified_proc(*(undefined8 *)(param_2 + 0x40));
   return;
 }
 
@@ -2679,7 +2679,7 @@ void Unwind_180a00cc0(undefined8 param_1,longlong param_2)
 void Unwind_180a00cd0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_180233390(*(longlong *)(param_2 + 0x78) + 0x20);
+  destroy_var_string_list_180233390(*(longlong *)(param_2 + 0x78) + 0x20);
   return;
 }
 

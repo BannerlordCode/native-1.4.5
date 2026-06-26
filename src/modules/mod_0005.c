@@ -5559,7 +5559,7 @@ longlong * resource_buffers_non_pooled_log(undefined8 param_1,longlong *param_2,
   local_78 = 0x1c;
   local_98 = param_2;
   strcpy_s(local_70,0x40,"Resource Buffers(non pooled)");
-  FUN_1802378d0();
+  unclassified_proc_1802378d0();
   local_88 = rglString_base::vftable;
   uVar2 = crash_write_dump(DAT_180d9d9a8,param_3,0x10,3);
   float_block_pool_alloc(uVar1,param_2);
@@ -10794,7 +10794,7 @@ void thread_pool_dtor(longlong param_1,undefined8 param_2,undefined8 param_3,und
       lVar5 = *(longlong *)(uVar8 + *plVar1);
       *(undefined1 *)(lVar5 + 0x58) = 0;
       concurrent_task_signal_cancel(lVar5 + 0x150);
-      FUN_180243e00(*(undefined8 *)(lVar5 + 8));
+      throw_cpp_error(*(undefined8 *)(lVar5 + 8));
       uVar7 = (int)uVar6 + 1;
       uVar6 = (ulonglong)uVar7;
       uVar8 = uVar8 + 8;
@@ -10809,7 +10809,7 @@ void thread_pool_dtor(longlong param_1,undefined8 param_2,undefined8 param_3,und
       lVar5 = *(longlong *)(uVar8 + *plVar2);
       *(undefined1 *)(lVar5 + 0x58) = 0;
       concurrent_task_signal_cancel(lVar5 + 0x150);
-      FUN_180243e00(*(undefined8 *)(lVar5 + 8));
+      throw_cpp_error(*(undefined8 *)(lVar5 + 8));
       uVar7 = (int)uVar6 + 1;
       uVar6 = (ulonglong)uVar7;
       uVar8 = uVar8 + 8;
@@ -10823,7 +10823,7 @@ void thread_pool_dtor(longlong param_1,undefined8 param_2,undefined8 param_3,und
       lVar5 = *(longlong *)(uVar8 + *(longlong *)(param_1 + 0x48));
       *(undefined1 *)(lVar5 + 0x58) = 0;
       concurrent_task_signal_cancel(lVar5 + 0x150);
-      FUN_180243e00(*(undefined8 *)(lVar5 + 8));
+      throw_cpp_error(*(undefined8 *)(lVar5 + 8));
       uVar7 = (int)uVar6 + 1;
       uVar6 = (ulonglong)uVar7;
       uVar8 = uVar8 + 8;
@@ -10838,7 +10838,7 @@ void thread_pool_dtor(longlong param_1,undefined8 param_2,undefined8 param_3,und
       lVar5 = *(longlong *)(uVar8 + *plVar3);
       *(undefined1 *)(lVar5 + 0x58) = 0;
       concurrent_task_signal_cancel(lVar5 + 0x150);
-      FUN_180243e00(*(undefined8 *)(lVar5 + 8));
+      throw_cpp_error(*(undefined8 *)(lVar5 + 8));
       uVar7 = (int)uVar6 + 1;
       uVar6 = (ulonglong)uVar7;
       uVar8 = uVar8 + 8;
@@ -10848,7 +10848,7 @@ void thread_pool_dtor(longlong param_1,undefined8 param_2,undefined8 param_3,und
   lVar5 = *(longlong *)(param_1 + 0x88);
   if (lVar5 != 0) {
     *(undefined1 *)(lVar5 + 0x10) = 0;
-    FUN_180243e00(*(undefined8 *)(lVar5 + 8));
+    throw_cpp_error(*(undefined8 *)(lVar5 + 8));
     if (*(longlong *)(param_1 + 0x88) != 0) {
       FUN_18074b280();
     }
@@ -11081,7 +11081,7 @@ void register_thread_names(void)
   local_188 = local_1a8;
   local_180 = lVar12;
   local_58 = lVar1;
-  uVar4 = FUN_1802428b0(uVar4,&local_160,0,0);
+  uVar4 = acquire_producer_1802428b0(uVar4,&local_160,0,0);
   *(undefined8 *)*plVar13 = uVar4;
   local_160 = rglString_base::vftable;
   puVar5 = (undefined8 *)crash_write_dump(DAT_180d9d9a8,0x208,8,3);
@@ -11094,7 +11094,7 @@ void register_thread_names(void)
   local_1a8 = (undefined8 *)(lVar7 + 0xa8);
   local_1a0 = lVar1;
   local_198 = lVar12;
-  FUN_1802428b0(puVar5,&local_138,1);
+  acquire_producer_1802428b0(puVar5,&local_138,1);
   *puVar5 = rglRender_thread::vftable;
   *(undefined8 **)(*plVar13 + 8) = puVar5;
   local_138 = rglString_base::vftable;
@@ -11127,7 +11127,7 @@ void register_thread_names(void)
       local_198 = local_180;
       local_1a0 = local_58;
       local_1a8 = local_188;
-      uVar4 = FUN_1802428b0(uVar4,&local_160,2,iVar14);
+      uVar4 = acquire_producer_1802428b0(uVar4,&local_160,2,iVar14);
       *(undefined8 *)(*plVar13 + lVar12 * 8) = uVar4;
       local_160 = rglString_base::vftable;
       iVar14 = iVar14 + 1;
@@ -11173,7 +11173,7 @@ void register_thread_names(void)
       puVar8 = (undefined8 *)crash_write_dump(DAT_180d9d9a8,0x208,8,3);
       local_1a8 = puVar5;
       local_188 = puVar8;
-      FUN_180242580(puVar8,&local_160,4,local_180);
+      acquire_producer(puVar8,&local_160,4,local_180);
       *puVar8 = rglBackground_worker_thread::vftable;
       *(undefined8 **)(*(longlong *)(lVar7 + 0x28) + uVar15 * 8) = puVar8;
       local_160 = rglString_base::vftable;
@@ -11187,7 +11187,7 @@ void register_thread_names(void)
   uVar15 = uVar11;
   if (plVar13[1] - *plVar13 >> 3 != 0) {
     do {
-      FUN_180242c50(*(undefined8 *)(*plVar13 + uVar10));
+      concurrent_task_set_state_180242c50(*(undefined8 *)(*plVar13 + uVar10));
       uVar9 = (int)uVar15 + 1;
       uVar10 = uVar10 + 8;
       uVar15 = (ulonglong)uVar9;
@@ -11197,7 +11197,7 @@ void register_thread_names(void)
   uVar15 = uVar11;
   if (plVar17[1] - *plVar17 >> 3 != 0) {
     do {
-      FUN_180242c50(*(undefined8 *)(*plVar17 + uVar10));
+      concurrent_task_set_state_180242c50(*(undefined8 *)(*plVar17 + uVar10));
       uVar9 = (int)uVar15 + 1;
       uVar10 = uVar10 + 8;
       uVar15 = (ulonglong)uVar9;
@@ -11206,7 +11206,7 @@ void register_thread_names(void)
   uVar10 = uVar11;
   if (*(longlong *)(lVar7 + 0x30) - *(longlong *)(lVar7 + 0x28) >> 3 != 0) {
     do {
-      FUN_180242c50(*(undefined8 *)(uVar11 + *(longlong *)(lVar7 + 0x28)));
+      concurrent_task_set_state_180242c50(*(undefined8 *)(uVar11 + *(longlong *)(lVar7 + 0x28)));
       uVar9 = (int)uVar10 + 1;
       uVar11 = uVar11 + 8;
       uVar10 = (ulonglong)uVar9;
@@ -11476,10 +11476,10 @@ undefined8 * rgl_persistent_bg_thread_create(longlong param_1,undefined8 param_2
   
   puVar1 = (undefined8 *)crash_write_dump(DAT_180d9d9a8,0x208,8,3);
   local_res8 = puVar1;
-  FUN_180242580(puVar1,param_2,3,param_1 + 0x310,param_1 + 0x98);
+  acquire_producer(puVar1,param_2,3,param_1 + 0x310,param_1 + 0x98);
   *puVar1 = rglPersistent_background_thread::vftable;
   local_res8 = puVar1;
-  FUN_180242c50(puVar1);
+  concurrent_task_set_state_180242c50(puVar1);
   vector_push_back(param_1 + 0x68,&local_res8);
   return puVar1;
 }
@@ -11514,7 +11514,7 @@ void thread_pool_unregister_thread(longlong param_1,longlong *param_2)
         lVar3 = plVar1[iVar5];
         *(undefined1 *)(lVar3 + 0x58) = 0;
         concurrent_task_signal_cancel(lVar3 + 0x150);
-        FUN_180243e00(*(undefined8 *)(lVar3 + 8));
+        throw_cpp_error(*(undefined8 *)(lVar3 + 8));
         pvVar2 = *(void **)(param_1 + 0x70);
         _Dst = (void *)(*(longlong *)(param_1 + 0x68) + (longlong)iVar5 * 8);
         _Src = (void *)((longlong)_Dst + 8);
@@ -11553,7 +11553,7 @@ void thread_exit_cleanup(longlong param_1)
   int iVar1;
   longlong lVar2;
   
-  FUN_180243630(*(undefined8 *)(*(longlong *)(param_1 + 8) + 8));
+  concurrent_task_base_init_180243630(*(undefined8 *)(*(longlong *)(param_1 + 8) + 8));
   lVar2 = DAT_180d91cf8 + 0x20;
   iVar1 = _Mtx_lock(lVar2);
   if (iVar1 != 0) {
@@ -11656,7 +11656,7 @@ void thread_wait_helping_queue(undefined8 param_1,longlong *param_2,char param_3
           cVar7 = (**(code **)(*plVar3 + 0x20))(plVar3,0);
         }
         else {
-          cVar7 = FUN_180243320();
+          cVar7 = dequeue_from_producer_180243320();
         }
         if (cVar7 == '\0') {
           plVar3 = *(longlong **)(uVar4 * 8 + *param_2);
@@ -13525,7 +13525,7 @@ void producer_base_destruct(undefined8 *param_1)
 void worker_thread_scalar_destruct(void)
 
 {
-  FUN_180242b60();
+  terminate_180242b60();
   return;
 }
 
@@ -13540,7 +13540,7 @@ void worker_thread_scalar_destruct(void)
 void * worker_thread_deleting_destruct(void *param_1,ulonglong param_2)
 
 {
-  FUN_180242b60();
+  terminate_180242b60();
   if ((param_2 & 1) != 0) {
     free(param_1);
   }

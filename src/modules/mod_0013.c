@@ -1,6 +1,23 @@
-/* Module 13: address range 0x1800dff30 .. 0x180108af0 */
-/* 250 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
+/*
+ * Module: mod_0013
+ * Purpose: Render-scene drawing setup, per-frame task profiling UI, and GPU
+ *          resource hand-off for the RGL/DirectX renderer.
+ *
+ * Context: Part of the TaleWorlds.Native renderer immediate submission path.
+ *          Functions here gather, sort, batch, and dispatch render items,
+ *          drive the task-system utilization overlay, and stage viewport
+ *          draw data for the present loop.
+ *
+ * Notes: Decompiled from Ghidra with callback/LAB helpers preserved. Many
+ *        small local helpers are addressed for disambiguation; names are
+ *        inferred from callers and structure rather than string literals.
+ */
+
 #include "../TaleWorlds.Native.h"
+
+// Function: profile_task_system_utilization
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* profile_task_system_utilization @ 0x1800dff30 */
 
@@ -156,10 +173,10 @@ LAB_1800e0048:
     local_b8 = rglString_base::vftable;
   }
   if (*(int *)(DAT_180d95ec8 + 0x60) == 1) {
-    FUN_1802333f0();
+    benchmark_fps_present();
   }
   else if (*(int *)(DAT_180d95ec8 + 0x60) == 2) {
-    FUN_180233f70();
+    benchmark_summary_present();
   }
   lVar19 = *(longlong *)(DAT_180d91dd0 + 0x1880) - *(longlong *)(DAT_180d91dd0 + 0x1878) >> 3;
   uVar20 = uVar21;
@@ -420,6 +437,10 @@ LAB_1800e05e5:
 
 
 
+// Function: render_item_less_compare
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* render_item_less_compare @ 0x1800e0910 */
 
 undefined8 render_item_less_compare(longlong param_1,longlong param_2)
@@ -449,6 +470,10 @@ undefined8 render_item_less_compare(longlong param_1,longlong param_2)
 
 
 
+// Function: compare_uint_greater
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* compare_uint_greater @ 0x1800e0940 */
 
 undefined4 compare_uint_greater(uint *param_1,uint *param_2)
@@ -459,6 +484,10 @@ undefined4 compare_uint_greater(uint *param_1,uint *param_2)
 
 
 
+
+// Function: gather_render_items_to_vector
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* gather_render_items_to_vector @ 0x1800e0950 */
 
@@ -551,6 +580,10 @@ LAB_1800e0a5c:
 
 
 
+
+// Function: render_sort_and_batch_draw_items
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* render_sort_and_batch_draw_items @ 0x1800e0af0 */
 
@@ -1595,6 +1628,10 @@ void render_sort_and_batch_draw_items(undefined8 *param_1,undefined8 *param_2,ch
 
 
 
+// Function: parallel_for_each_submit_wait
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* parallel_for_each_submit_wait @ 0x1800e26c0 */
 
 /* WARNING: Type propagation algorithm not settling */
@@ -1769,7 +1806,7 @@ LAB_1800e28dc:
       if (cVar19 == '\0') {
         bVar5 = true;
         uVar11 = find_current_thread_context(uVar6);
-        cVar19 = FUN_180243320(uVar11);
+        cVar19 = dequeue_from_producer_180243320(uVar11);
         if (cVar19 == '\0') {
           plVar8 = *(longlong **)(uVar15 * 8 + *plVar1);
           pcVar4 = *(code **)(*plVar8 + 0x88);
@@ -1790,6 +1827,10 @@ LAB_1800e28dc:
 
 
 
+
+// Function: find_cached_shader
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* find_cached_shader @ 0x1800e2ab0 */
 
@@ -1902,6 +1943,10 @@ find_cached_shader(undefined8 param_1,longlong param_2,undefined8 param_3,longlo
 
 
 
+
+// Function: resolve_material_shader_for_lod
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* resolve_material_shader_for_lod @ 0x1800e2cf0 */
 
@@ -2065,6 +2110,10 @@ LAB_1800e30fd:
 
 
 
+// Function: apply_pass_flags_and_resolve
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* apply_pass_flags_and_resolve @ 0x1800e3140 */
 
 undefined8
@@ -2114,6 +2163,10 @@ LAB_1800e31bd:
 
 
 
+
+// Function: render_get_main_map_area
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* render_get_main_map_area @ 0x1800e3240 */
 
@@ -2536,6 +2589,10 @@ LAB_1800e33e4:
 
 
 
+// Function: bind_render_targets_and_streams
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* bind_render_targets_and_streams @ 0x1800e3a50 */
 
 void bind_render_targets_and_streams(longlong param_1,longlong param_2,longlong param_3,longlong param_4)
@@ -2666,6 +2723,10 @@ LAB_1800e3d7a:
 
 
 
+// Function: reset_state_bind_default_targets
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* reset_state_bind_default_targets @ 0x1800e3eb0 */
 
 void reset_state_bind_default_targets(undefined8 param_1,longlong param_2)
@@ -2794,6 +2855,10 @@ void reset_state_bind_default_targets(undefined8 param_1,longlong param_2)
 
 
 
+
+// Function: render_set_gpu_skinning_flags
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* render_set_gpu_skinning_flags @ 0x1800e4250 */
 
@@ -3202,6 +3267,10 @@ undefined8 render_set_gpu_skinning_flags(void)
 
 
 
+// Function: bind_instance_resource_streams
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* bind_instance_resource_streams @ 0x1800e4ce0 */
 
 /* WARNING: Removing unreachable block (ram,0x0001800e4eaa) */
@@ -3305,6 +3374,10 @@ LAB_1800e4ffe:
 
 
 
+// Function: render_state_destruct
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* render_state_destruct @ 0x1800e5040 */
 
 void render_state_destruct(longlong *param_1)
@@ -3403,6 +3476,10 @@ void render_state_destruct(longlong *param_1)
 
 
 
+// Function: destruct_array_18
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* destruct_array_18 @ 0x1800e54c0 */
 
 void destruct_array_18(longlong param_1)
@@ -3414,6 +3491,10 @@ void destruct_array_18(longlong param_1)
 
 
 
+
+// Function: destruct_resource_holder
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* destruct_resource_holder @ 0x1800e5500 */
 
@@ -3443,6 +3524,10 @@ void destruct_resource_holder(longlong param_1)
 
 
 
+// Function: destruct_array_488
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* destruct_array_488 @ 0x1800e5590 */
 
 void destruct_array_488(void *param_1)
@@ -3454,6 +3539,10 @@ void destruct_array_488(void *param_1)
 
 
 
+
+// Function: destruct_array_248
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* destruct_array_248 @ 0x1800e55c0 */
 
@@ -3467,6 +3556,10 @@ void destruct_array_248(void *param_1)
 
 
 
+// Function: destruct_array_4808
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* destruct_array_4808 @ 0x1800e55f0 */
 
 void destruct_array_4808(void *param_1)
@@ -3478,6 +3571,10 @@ void destruct_array_4808(void *param_1)
 
 
 
+
+// Function: destruct_array_908
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* destruct_array_908 @ 0x1800e5620 */
 
@@ -3491,6 +3588,10 @@ void destruct_array_908(void *param_1)
 
 
 
+// Function: destruct_array_50
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* destruct_array_50 @ 0x1800e5650 */
 
 void destruct_array_50(void *param_1)
@@ -3503,6 +3604,10 @@ void destruct_array_50(void *param_1)
 
 
 
+// Function: destruct_array_98
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* destruct_array_98 @ 0x1800e5680 */
 
 void destruct_array_98(void *param_1)
@@ -3514,6 +3619,10 @@ void destruct_array_98(void *param_1)
 
 
 
+
+// Function: release_ngx_and_shader_resources
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* release_ngx_and_shader_resources @ 0x1800e56b0 */
 
@@ -3741,6 +3850,10 @@ ulonglong release_ngx_and_shader_resources(longlong param_1)
 
 
 
+
+// Function: render_state_construct
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* render_state_construct @ 0x1800e5b10 */
 
@@ -4766,6 +4879,10 @@ undefined8 * render_state_construct(undefined8 *param_1)
 
 
 
+// Function: node_priority_less
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* node_priority_less @ 0x1800e7290 */
 
 undefined4 node_priority_less(longlong param_1,longlong param_2)
@@ -4777,6 +4894,10 @@ undefined4 node_priority_less(longlong param_1,longlong param_2)
 
 
 
+
+// Function: collect_scene_nodes_for_draw
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* collect_scene_nodes_for_draw @ 0x1800e72a0 */
 
@@ -4883,6 +5004,10 @@ LAB_1800e7420:
 
 
 
+// Function: submit_render_thread_blocking
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* submit_render_thread_blocking @ 0x1800e74f0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -4917,6 +5042,10 @@ void submit_render_thread_blocking(void)
 
 
 
+
+// Function: alloc_frame_render_context
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* alloc_frame_render_context @ 0x1800e7590 */
 
@@ -4992,6 +5121,10 @@ longlong alloc_frame_render_context(void)
 
 
 
+
+// Function: thread_local_pool_cleanup
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* thread_local_pool_cleanup @ 0x1800e7730 */
 
@@ -5077,6 +5210,10 @@ void thread_local_pool_cleanup(void)
 
 
 
+// Function: slab_pool_acquire_slot_0
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* slab_pool_acquire_slot_0 @ 0x1800e7960 */
 
 longlong slab_pool_acquire_slot_0(void)
@@ -5145,6 +5282,10 @@ longlong slab_pool_acquire_slot_0(void)
 
 
 
+// Function: slab_pool_acquire_slot_1
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* slab_pool_acquire_slot_1 @ 0x1800e7aa0 */
 
 longlong slab_pool_acquire_slot_1(void)
@@ -5211,6 +5352,10 @@ longlong slab_pool_acquire_slot_1(void)
 
 
 
+
+// Function: slab_pool_acquire_slot_2
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* slab_pool_acquire_slot_2 @ 0x1800e7be0 */
 
@@ -5290,6 +5435,10 @@ longlong slab_pool_acquire_slot_2(void)
 
 
 
+// Function: render_texture_pool_swap
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* render_texture_pool_swap @ 0x1800e7d60 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -5348,6 +5497,10 @@ void render_texture_pool_swap(longlong param_1,longlong *param_2,undefined8 para
 
 
 
+// Function: depth_texture_pool_swap
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* depth_texture_pool_swap @ 0x1800e7eb0 */
 
 void depth_texture_pool_swap(float param_1,longlong *param_2,int *param_3)
@@ -5387,6 +5540,10 @@ void depth_texture_pool_swap(float param_1,longlong *param_2,int *param_3)
 
 
 
+
+// Function: render_target_pool_swap_fmt
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* render_target_pool_swap_fmt @ 0x1800e7fa0 */
 
@@ -5473,6 +5630,10 @@ void render_target_pool_swap_fmt(longlong param_1,longlong *param_2,undefined8 p
 
 
 
+
+// Function: render_sao_upsample_pass
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* render_sao_upsample_pass @ 0x1800e8150 */
 
@@ -5773,6 +5934,10 @@ LAB_1800e8a6d:
 
 
 
+// Function: render_handle_water_refraction
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* render_handle_water_refraction @ 0x1800e8aa0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -5886,6 +6051,10 @@ void render_handle_water_refraction(longlong param_1,longlong param_2,longlong p
 
 
 
+
+// Function: render_water_mesh_pass
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* render_water_mesh_pass @ 0x1800e8d90 */
 
@@ -6986,6 +7155,10 @@ LAB_1800e9c03:
 
 
 
+// Function: render_alpha_blended_and_gpu_particles
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* render_alpha_blended_and_gpu_particles @ 0x1800ea990 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -7432,6 +7605,10 @@ void render_alpha_blended_and_gpu_particles(longlong param_1,longlong param_2)
 
 
 
+// Function: render_update_camera_constants
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* render_update_camera_constants @ 0x1800eb890 */
 
 void render_update_camera_constants(undefined8 param_1,longlong param_2)
@@ -7564,6 +7741,10 @@ void render_update_camera_constants(undefined8 param_1,longlong param_2)
 
 
 
+
+// Function: render_update_view_constants
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* render_update_view_constants @ 0x1800ebb00 */
 
@@ -7699,6 +7880,10 @@ void render_update_view_constants(undefined8 param_1,longlong param_2)
 
 
 
+
+// Function: render_forward_mesh_list_pass
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* render_forward_mesh_list_pass @ 0x1800ebcd0 */
 
@@ -7870,6 +8055,10 @@ void render_forward_mesh_list_pass(longlong param_1,longlong param_2,char param_
 
 
 
+// Function: render_sao_upsample_blur
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* render_sao_upsample_blur @ 0x1800ec1b0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -7981,6 +8170,10 @@ void render_sao_upsample_blur(undefined8 param_1,longlong param_2)
 
 
 
+
+// Function: render_deferred_passes
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* render_deferred_passes @ 0x1800ec540 */
 
@@ -8466,6 +8659,10 @@ void render_deferred_passes(undefined8 param_1,longlong param_2)
 
 
 
+// Function: render_bind_gbuffer_targets
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* render_bind_gbuffer_targets @ 0x1800ed700 */
 
 void render_bind_gbuffer_targets(undefined8 param_1,longlong param_2)
@@ -8563,6 +8760,10 @@ void render_bind_gbuffer_targets(undefined8 param_1,longlong param_2)
 
 
 
+
+// Function: render_update_projection_constants
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* render_update_projection_constants @ 0x1800ed960 */
 
@@ -8883,6 +9084,10 @@ LAB_1800ee0c0:
 
 
 
+// Function: light_cull_pack_mesh_record
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* light_cull_pack_mesh_record @ 0x1800ee700 */
 
 void light_cull_pack_mesh_record(undefined8 param_1,longlong param_2,longlong param_3)
@@ -8999,6 +9204,10 @@ void light_cull_pack_mesh_record(undefined8 param_1,longlong param_2,longlong pa
 
 
 
+// Function: light_cull_pack_mesh_record_b
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* light_cull_pack_mesh_record_b @ 0x1800ee980 */
 
 void light_cull_pack_mesh_record_b(undefined8 param_1,longlong param_2,longlong param_3)
@@ -9094,6 +9303,10 @@ void light_cull_pack_mesh_record_b(undefined8 param_1,longlong param_2,longlong 
 
 
 
+
+// Function: render_deferred_fullscreen_light_pass
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* render_deferred_fullscreen_light_pass @ 0x1800eeb90 */
 
@@ -9768,6 +9981,10 @@ undefined8 render_deferred_fullscreen_light_pass(undefined8 param_1,longlong par
 
 
 
+// Function: render_state_desc_move_assign
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* render_state_desc_move_assign @ 0x1800f0050 */
 
 undefined8 *
@@ -9818,6 +10035,10 @@ render_state_desc_move_assign(undefined8 *param_1,undefined8 *param_2,undefined8
 
 
 
+
+// Function: render_contour_draw_pass
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* render_contour_draw_pass @ 0x1800f0100 */
 
@@ -9966,6 +10187,10 @@ void render_contour_draw_pass(undefined8 param_1,longlong param_2)
 
 
 
+// Function: render_contour_mask_pass
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* render_contour_mask_pass @ 0x1800f0520 */
 
 void render_contour_mask_pass(undefined8 param_1,longlong param_2,longlong param_3)
@@ -10047,6 +10272,10 @@ void render_contour_mask_pass(undefined8 param_1,longlong param_2,longlong param
 
 
 
+
+// Function: screenshot_build_layer_paths
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* screenshot_build_layer_paths @ 0x1800f0770 */
 
@@ -10709,6 +10938,10 @@ LAB_1800f145a:
 
 
 
+// Function: screenshot_build_filename
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* screenshot_build_filename @ 0x1800f1550 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -10786,6 +11019,10 @@ void screenshot_build_filename(longlong param_1,undefined8 param_2,longlong para
 
 
 
+
+// Function: render_save_render_target_to_cache
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* render_save_render_target_to_cache @ 0x1800f16f0 */
 
@@ -10961,6 +11198,10 @@ void render_save_render_target_to_cache(undefined8 param_1,longlong param_2)
 
 
 
+// Function: render_advance_frame_ring_buffers
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* render_advance_frame_ring_buffers @ 0x1800f1a90 */
 
 undefined8 render_advance_frame_ring_buffers(longlong param_1)
@@ -11116,6 +11357,11 @@ undefined8 render_advance_frame_ring_buffers(longlong param_1)
 
 
 
+
+// Function: gpu_device_lock_buffer_1802e0f30
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* gpu_device_lock_buffer_1802e0f30 @ 0x1800f1e30 */
 
@@ -11383,6 +11629,10 @@ LAB_1800f2481:
 
 
 
+// Function: render_depth_prepass_needed
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* render_depth_prepass_needed @ 0x1800f2550 */
 
 longlong render_depth_prepass_needed(longlong param_1,longlong param_2)
@@ -11410,6 +11660,10 @@ longlong render_depth_prepass_needed(longlong param_1,longlong param_2)
 
 
 
+
+// Function: render_combine_pointlight_shadows
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* render_combine_pointlight_shadows @ 0x1800f25c0 */
 
@@ -11612,6 +11866,10 @@ void render_combine_pointlight_shadows(undefined8 param_1,longlong param_2)
 
 
 
+// Function: render_get_vertex_buffer
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* render_get_vertex_buffer @ 0x1800f2b00 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -11656,7 +11914,7 @@ void render_get_vertex_buffer(undefined8 param_1,longlong *param_2,longlong **pa
       local_248 = 0x1010101;
       local_244 = 0x101;
       _eh_vector_constructor_iterator_(local_218,8,0x10,ptr_holder_init_null,refcounted_release);
-      FUN_18023b060();
+      log_gpu_lock_buffer_failure();
       plVar2 = local_208;
       local_278 = 0x30 - (longlong)local_208;
       local_268 = 0x48 - (longlong)local_208;
@@ -11712,11 +11970,11 @@ void render_get_vertex_buffer(undefined8 param_1,longlong *param_2,longlong **pa
         plVar2 = plVar2 + 8;
         lVar3 = lVar3 + -1;
       } while (lVar3 != 0);
-      FUN_18023b3d0();
+      unclassified_proc_18023b3d0();
       _eh_vector_destructor_iterator_(local_218,8,0x10,refcounted_release);
       goto LAB_1800f2e9e;
     }
-    FUN_180239730();
+    object_destructor();
   }
   local_240 = rglConstString<16>::vftable;
   local_238 = local_228;
@@ -11728,7 +11986,7 @@ void render_get_vertex_buffer(undefined8 param_1,longlong *param_2,longlong **pa
   if (local_288 != (longlong *)0x0) {
     (**(code **)(*local_288 + 0x28))();
   }
-  plVar2 = (longlong *)FUN_180239230();
+  plVar2 = (longlong *)object_constructor();
   param_3[3] = plVar2;
   local_240 = rglString_base::vftable;
 LAB_1800f2e9e:
@@ -11740,6 +11998,10 @@ LAB_1800f2e9e:
 
 
 
+
+// Function: render_get_index_buffer
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* render_get_index_buffer @ 0x1800f2ee0 */
 
@@ -11775,15 +12037,15 @@ void render_get_index_buffer(undefined8 param_1,longlong *param_2,longlong param
        ((bool)(*(byte *)(piVar2 + 1) & 1) == (*(int *)(lVar1 + 0x14) == 4))) {
       local_68 = (longlong *)0x0;
       local_78 = &local_48;
-      FUN_18023b570(*(byte *)(piVar2 + 1) & 1,*(undefined8 *)(param_3 + 0x18),&local_68);
+      handle_gpu_lock_buffer_failure(*(byte *)(piVar2 + 1) & 1,*(undefined8 *)(param_3 + 0x18),&local_68);
       plVar3 = local_68;
       memcpy((void *)local_68[2],*(void **)(*(longlong *)(*param_2 + 0x20) + 0x10),
              (longlong)*(int *)(*(longlong *)(*param_2 + 0x20) + 0x1c));
-      FUN_18023b6c0();
+      unclassified_proc_18023b6c0();
       (**(code **)(*plVar3 + 0x38))(plVar3);
       goto LAB_1800f302d;
     }
-    FUN_18023af70();
+    unclassified_proc_18023af70();
   }
   local_48 = rglConstString<16>::vftable;
   local_40 = local_30;
@@ -11795,7 +12057,7 @@ void render_get_index_buffer(undefined8 param_1,longlong *param_2,longlong param
   if (local_68 != (longlong *)0x0) {
     (**(code **)(*local_68 + 0x28))();
   }
-  uVar4 = FUN_18023ac10();
+  uVar4 = unclassified_proc_18023ac10();
   *(undefined8 *)(param_3 + 0x18) = uVar4;
   local_48 = rglString_base::vftable;
 LAB_1800f302d:
@@ -11807,6 +12069,10 @@ LAB_1800f302d:
 
 
 
+
+// Function: render_tiled_culling_pass
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* render_tiled_culling_pass @ 0x1800f3060 */
 
@@ -12227,6 +12493,10 @@ void render_tiled_culling_pass(undefined8 param_1,longlong param_2)
 
 
 
+
+// Function: texture_dxt1_compress
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* texture_dxt1_compress @ 0x1800f3e00 */
 
@@ -12700,6 +12970,11 @@ LAB_1800f45e3:
 
 
 
+// Function: FUN_1800f48e0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1800f48e0 @ 0x1800f48e0 */
 
 void FUN_1800f48e0(longlong param_1,undefined8 param_2,uint *param_3,int param_4)
@@ -12757,6 +13032,11 @@ void FUN_1800f48e0(longlong param_1,undefined8 param_2,uint *param_3,int param_4
 
 
 
+// Function: FUN_1800f4a20
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1800f4a20 @ 0x1800f4a20 */
 
 void FUN_1800f4a20(longlong param_1,undefined8 param_2,longlong param_3,int param_4)
@@ -12782,6 +13062,11 @@ void FUN_1800f4a20(longlong param_1,undefined8 param_2,longlong param_3,int para
 
 
 
+
+// Function: FUN_1800f4ad0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_1800f4ad0 @ 0x1800f4ad0 */
 
@@ -12874,6 +13159,11 @@ void FUN_1800f4ad0(longlong param_1,undefined8 param_2,uint *param_3,int param_4
 
 
 
+// Function: FUN_1800f4c50
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1800f4c50 @ 0x1800f4c50 */
 
 void FUN_1800f4c50(undefined8 param_1,undefined8 param_2,longlong *param_3)
@@ -12902,6 +13192,11 @@ void FUN_1800f4c50(undefined8 param_1,undefined8 param_2,longlong *param_3)
 
 
 
+
+// Function: FUN_1800f4cc0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_1800f4cc0 @ 0x1800f4cc0 */
 
@@ -13136,6 +13431,10 @@ LAB_1800f4f9a:
 
 
 
+
+// Function: render_gpu_skinning_pass
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* render_gpu_skinning_pass @ 0x1800f5190 */
 
@@ -13778,6 +14077,11 @@ void render_gpu_skinning_pass(longlong param_1,longlong param_2)
 
 
 
+// Function: FUN_1800f6350
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1800f6350 @ 0x1800f6350 */
 
 longlong FUN_1800f6350(longlong param_1)
@@ -13790,6 +14094,10 @@ longlong FUN_1800f6350(longlong param_1)
 
 
 
+
+// Function: render_calculate_diffuse_ambient
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* render_calculate_diffuse_ambient @ 0x1800f6360 */
 
@@ -14325,6 +14633,11 @@ LAB_1800f73d2:
 
 
 
+// Function: FUN_1800f7490
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1800f7490 @ 0x1800f7490 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -14372,6 +14685,11 @@ undefined4 * FUN_1800f7490(undefined4 *param_1)
 
 
 
+
+// Function: FUN_1800f7540
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_1800f7540 @ 0x1800f7540 */
 
@@ -14436,6 +14754,11 @@ void FUN_1800f7540(longlong param_1)
 
 
 
+// Function: FUN_1800f76d0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1800f76d0 @ 0x1800f76d0 */
 
 void FUN_1800f76d0(longlong *param_1)
@@ -14461,6 +14784,11 @@ void FUN_1800f76d0(longlong *param_1)
 
 
 
+
+// Function: FUN_1800f7730
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_1800f7730 @ 0x1800f7730 */
 
@@ -14488,6 +14816,11 @@ void FUN_1800f7730(longlong *param_1)
 
 
 
+// Function: FUN_1800f7790
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1800f7790 @ 0x1800f7790 */
 
 void FUN_1800f7790(longlong *param_1)
@@ -14514,6 +14847,11 @@ void FUN_1800f7790(longlong *param_1)
 
 
 
+// Function: FUN_1800f77f0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1800f77f0 @ 0x1800f77f0 */
 
 void FUN_1800f77f0(longlong *param_1)
@@ -14539,6 +14877,11 @@ void FUN_1800f77f0(longlong *param_1)
 
 
 
+
+// Function: FUN_1800f7850
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_1800f7850 @ 0x1800f7850 */
 
@@ -14598,6 +14941,11 @@ ulonglong FUN_1800f7850(longlong param_1)
 
 
 
+// Function: FUN_1800f7970
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1800f7970 @ 0x1800f7970 */
 
 void FUN_1800f7970(longlong *param_1)
@@ -14624,6 +14972,11 @@ void FUN_1800f7970(longlong *param_1)
 
 
 
+// Function: FUN_1800f79d0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1800f79d0 @ 0x1800f79d0 */
 
 void FUN_1800f79d0(longlong *param_1)
@@ -14649,6 +15002,11 @@ void FUN_1800f79d0(longlong *param_1)
 
 
 
+
+// Function: FUN_1800f7a30
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_1800f7a30 @ 0x1800f7a30 */
 
@@ -14714,6 +15072,11 @@ uint FUN_1800f7a30(uint *param_1,int param_2)
 
 
 
+// Function: FUN_1800f7b10
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1800f7b10 @ 0x1800f7b10 */
 
 uint FUN_1800f7b10(uint *param_1,int param_2)
@@ -14778,6 +15141,11 @@ uint FUN_1800f7b10(uint *param_1,int param_2)
 
 
 
+// Function: FUN_1800f7bf0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1800f7bf0 @ 0x1800f7bf0 */
 
 void FUN_1800f7bf0(longlong *param_1)
@@ -14792,6 +15160,11 @@ void FUN_1800f7bf0(longlong *param_1)
 
 
 
+
+// Function: FUN_1800f7d70
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_1800f7d70 @ 0x1800f7d70 */
 
@@ -14843,6 +15216,11 @@ undefined1 FUN_1800f7d70(longlong param_1,int param_2)
 
 
 
+// Function: FUN_1800f7e50
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1800f7e50 @ 0x1800f7e50 */
 
 void FUN_1800f7e50(longlong *param_1,ulonglong param_2)
@@ -14881,6 +15259,11 @@ void FUN_1800f7e50(longlong *param_1,ulonglong param_2)
 
 
 
+
+// Function: FUN_1800f7f00
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_1800f7f00 @ 0x1800f7f00 */
 
@@ -14921,7 +15304,7 @@ longlong * FUN_1800f7f00(undefined8 param_1,longlong *param_2,undefined8 param_3
   cVar4 = s_Resource_Buffers_non_pooled__180adfd38[0x1c];
   pcVar7[0x1c] = s_Resource_Buffers_non_pooled__180adfd38[0x1c];
   local_38 = 0x1c;
-  FUN_1802378d0(cVar4,param_4,&local_48);
+  unclassified_proc_1802378d0(cVar4,param_4,&local_48);
   local_48 = rglVarString::vftable;
   if (local_40 != (char *)0x0) {
     FUN_18074b280();
@@ -14939,6 +15322,11 @@ longlong * FUN_1800f7f00(undefined8 param_1,longlong *param_2,undefined8 param_3
 
 
 
+
+// Function: FUN_1800f8050
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_1800f8050 @ 0x1800f8050 */
 
@@ -15049,6 +15437,11 @@ void FUN_1800f8050(undefined8 param_1,longlong param_2)
 
 
 
+// Function: FUN_1800f8390
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1800f8390 @ 0x1800f8390 */
 
 /* WARNING: Type propagation algorithm not settling */
@@ -15157,6 +15550,11 @@ void FUN_1800f8390(undefined8 param_1,longlong param_2)
 
 
 
+
+// Function: FUN_1800f86d0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_1800f86d0 @ 0x1800f86d0 */
 
@@ -15427,6 +15825,11 @@ void FUN_1800f86d0(undefined8 param_1,undefined8 param_2,int param_3,int param_4
 
 
 
+// Function: FUN_1800f8cb0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1800f8cb0 @ 0x1800f8cb0 */
 
 void FUN_1800f8cb0(longlong param_1,uint param_2)
@@ -15447,6 +15850,11 @@ void FUN_1800f8cb0(longlong param_1,uint param_2)
 
 
 
+
+// Function: FUN_1800f8d40
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_1800f8d40 @ 0x1800f8d40 */
 
@@ -15495,6 +15903,11 @@ void FUN_1800f8d40(longlong param_1,uint param_2)
 
 
 
+// Function: FUN_1800f8e90
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1800f8e90 @ 0x1800f8e90 */
 
 void FUN_1800f8e90(longlong param_1,uint param_2)
@@ -15518,6 +15931,11 @@ void FUN_1800f8e90(longlong param_1,uint param_2)
 
 
 
+
+// Function: FUN_1800f8f30
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_1800f8f30 @ 0x1800f8f30 */
 
@@ -15623,6 +16041,11 @@ void FUN_1800f8f30(longlong param_1,uint param_2)
 
 
 
+// Function: FUN_1800f91c0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1800f91c0 @ 0x1800f91c0 */
 
 void FUN_1800f91c0(longlong param_1,uint param_2)
@@ -15640,6 +16063,11 @@ void FUN_1800f91c0(longlong param_1,uint param_2)
 
 
 
+
+// Function: FUN_1800f9220
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_1800f9220 @ 0x1800f9220 */
 
@@ -15772,6 +16200,11 @@ void FUN_1800f9220(longlong *param_1,undefined8 *param_2)
 
 
 
+// Function: FUN_1800f9430
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1800f9430 @ 0x1800f9430 */
 
 void FUN_1800f9430(longlong *param_1,undefined8 *param_2,undefined1 param_3)
@@ -15900,6 +16333,11 @@ void FUN_1800f9430(longlong *param_1,undefined8 *param_2,undefined1 param_3)
 
 
 
+// Function: FUN_1800f9660
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1800f9660 @ 0x1800f9660 */
 
 void FUN_1800f9660(longlong *param_1,longlong param_2)
@@ -15971,6 +16409,11 @@ void FUN_1800f9660(longlong *param_1,longlong param_2)
 
 
 
+
+// Function: FUN_1800f9840
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_1800f9840 @ 0x1800f9840 */
 
@@ -16071,6 +16514,11 @@ void FUN_1800f9840(undefined1 (*param_1) [16],longlong param_2)
 
 
 
+// Function: FUN_1800f9a00
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1800f9a00 @ 0x1800f9a00 */
 
 void FUN_1800f9a00(longlong *param_1,longlong param_2)
@@ -16140,6 +16588,11 @@ void FUN_1800f9a00(longlong *param_1,longlong param_2)
 
 
 
+
+// Function: FUN_1800f9b80
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_1800f9b80 @ 0x1800f9b80 */
 
@@ -16225,6 +16678,11 @@ void FUN_1800f9b80(longlong *param_1,longlong param_2)
 
 
 
+// Function: FUN_1800f9d10
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1800f9d10 @ 0x1800f9d10 */
 
 void FUN_1800f9d10(undefined8 *param_1,undefined8 *param_2)
@@ -16259,6 +16717,11 @@ void FUN_1800f9d10(undefined8 *param_1,undefined8 *param_2)
 
 
 
+
+// Function: FUN_1800f9db0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_1800f9db0 @ 0x1800f9db0 */
 
@@ -16331,6 +16794,11 @@ void FUN_1800f9db0(longlong *param_1,longlong param_2)
 
 
 
+// Function: FUN_1800f9f60
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1800f9f60 @ 0x1800f9f60 */
 
 void FUN_1800f9f60(int param_1,int param_2,undefined8 *param_3)
@@ -16346,6 +16814,11 @@ void FUN_1800f9f60(int param_1,int param_2,undefined8 *param_3)
 
 
 
+
+// Function: FUN_1800f9ff0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_1800f9ff0 @ 0x1800f9ff0 */
 
@@ -16403,6 +16876,11 @@ void FUN_1800f9ff0(longlong *param_1)
 
 
 
+// Function: FUN_1800fa180
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1800fa180 @ 0x1800fa180 */
 
 TypeDescriptor * FUN_1800fa180(TypeDescriptor *param_1,undefined8 *param_2,int param_3)
@@ -16426,6 +16904,10 @@ TypeDescriptor * FUN_1800fa180(TypeDescriptor *param_1,undefined8 *param_2,int p
 
 
 
+
+// Function: paged24_pair_qsort
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* paged24_pair_qsort @ 0x1800fa1c0 */
 
@@ -16614,6 +17096,10 @@ LAB_1800fa309:
 
 
 
+// Function: paged24_pair_insertion_sort
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* paged24_pair_insertion_sort @ 0x1800fa4f0 */
 
 void paged24_pair_insertion_sort(longlong *param_1,longlong param_2)
@@ -16690,6 +17176,10 @@ void paged24_pair_insertion_sort(longlong *param_1,longlong param_2)
 
 
 
+
+// Function: paged24_comp_qsort
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* paged24_comp_qsort @ 0x1800fa680 */
 
@@ -16820,6 +17310,10 @@ LAB_1800fa798:
 
 
 
+
+// Function: paged16_comp_qsort
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* paged16_comp_qsort @ 0x1800fa8c0 */
 
@@ -16982,6 +17476,10 @@ LAB_1800fa9e7:
 
 
 
+// Function: array8_comp_qsort
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* array8_comp_qsort @ 0x1800fabf0 */
 
 void array8_comp_qsort(undefined8 *param_1,undefined8 *param_2,longlong param_3)
@@ -17061,6 +17559,10 @@ LAB_1800faca1:
 
 
 
+
+// Function: paged16_objfield_qsort
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* paged16_objfield_qsort @ 0x1800fad70 */
 
@@ -17216,6 +17718,10 @@ LAB_1800faf5e:
 
 
 
+// Function: paged24_pair_heapsort
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* paged24_pair_heapsort @ 0x1800fb070 */
 
 void paged24_pair_heapsort(longlong *param_1,longlong *param_2,longlong param_3)
@@ -17360,6 +17866,10 @@ void paged24_pair_heapsort(longlong *param_1,longlong *param_2,longlong param_3)
 
 
 
+// Function: paged24_comp_heapsort
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* paged24_comp_heapsort @ 0x1800fb3b0 */
 
 void paged24_comp_heapsort(longlong *param_1,longlong *param_2,longlong param_3)
@@ -17498,6 +18008,10 @@ void paged24_comp_heapsort(longlong *param_1,longlong *param_2,longlong param_3)
 
 
 
+// Function: paged16_comp_heapsort
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* paged16_comp_heapsort @ 0x1800fb700 */
 
 void paged16_comp_heapsort(longlong *param_1,longlong *param_2,longlong param_3)
@@ -17622,6 +18136,10 @@ void paged16_comp_heapsort(longlong *param_1,longlong *param_2,longlong param_3)
 
 
 
+
+// Function: array8_heapsort
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* array8_heapsort @ 0x1800fb9f0 */
 
@@ -17761,6 +18279,10 @@ void array8_heapsort(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3
 
 
 
+
+// Function: paged16_objfield_heapsort
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* paged16_objfield_heapsort @ 0x1800fbca0 */
 
@@ -17909,6 +18431,10 @@ void paged16_objfield_heapsort(longlong *param_1,longlong *param_2,longlong para
 
 
 
+// Function: paged24_comp_partition
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* paged24_comp_partition @ 0x1800fbfb0 */
 
 longlong * paged24_comp_partition(longlong *param_1,longlong *param_2,longlong *param_3,longlong param_4)
@@ -17989,6 +18515,10 @@ longlong * paged24_comp_partition(longlong *param_1,longlong *param_2,longlong *
 
 
 
+
+// Function: paged16_objfield_partition
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* paged16_objfield_partition @ 0x1800fc150 */
 
@@ -18072,6 +18602,10 @@ longlong * paged16_objfield_partition(longlong *param_1,longlong *param_2,longlo
 
 
 
+
+// Function: paged24_pair_sift_down
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* paged24_pair_sift_down @ 0x1800fc2f0 */
 
@@ -18203,6 +18737,10 @@ void paged24_pair_sift_down(longlong *param_1,longlong param_2,longlong param_3,
 
 
 
+
+// Function: paged24_comp_sift_down
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* paged24_comp_sift_down @ 0x1800fc540 */
 
@@ -18339,6 +18877,10 @@ void paged24_comp_sift_down(longlong *param_1,longlong param_2,longlong param_3,
 
 
 
+// Function: paged16_comp_sift_down
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* paged16_comp_sift_down @ 0x1800fc790 */
 
 void paged16_comp_sift_down(longlong *param_1,longlong param_2,longlong param_3,longlong param_4,
@@ -18454,6 +18996,10 @@ void paged16_comp_sift_down(longlong *param_1,longlong param_2,longlong param_3,
 
 
 
+
+// Function: paged16_objfield_sift_down
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* paged16_objfield_sift_down @ 0x1800fc9a0 */
 
@@ -18580,6 +19126,10 @@ void paged16_objfield_sift_down(longlong *param_1,longlong param_2,longlong para
 
 
 
+// Function: clear_buffers_reset
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* clear_buffers_reset @ 0x1800fcbf0 */
 
 void clear_buffers_reset(longlong *param_1)
@@ -18613,6 +19163,10 @@ void clear_buffers_reset(longlong *param_1)
 
 
 
+// Function: clear_buffers_reset_thunk
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* clear_buffers_reset_thunk @ 0x1800fcc70 */
 
 void clear_buffers_reset_thunk(void)
@@ -18624,6 +19178,10 @@ void clear_buffers_reset_thunk(void)
 
 
 
+
+// Function: render_state_init
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* render_state_init @ 0x1800fcc90 */
 
@@ -18722,6 +19280,10 @@ undefined8 * render_state_init(undefined8 *param_1)
 
 
 
+// Function: parallel_for_task_execute
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* parallel_for_task_execute @ 0x1800fcec0 */
 
 void parallel_for_task_execute(longlong *param_1,int param_2)
@@ -18769,6 +19331,10 @@ void parallel_for_task_execute(longlong *param_1,int param_2)
 
 
 
+// Function: refarray_destroy
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* refarray_destroy @ 0x1800fcf60 */
 
 void refarray_destroy(longlong param_1)
@@ -18799,6 +19365,10 @@ void refarray_destroy(longlong param_1)
 
 
 
+// Function: refarray_alloc
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* refarray_alloc @ 0x1800fcfd0 */
 
 ulonglong * refarray_alloc(ulonglong param_1)
@@ -18825,6 +19395,10 @@ ulonglong * refarray_alloc(ulonglong param_1)
 
 
 
+
+// Function: task_set_continuation
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* task_set_continuation @ 0x1800fd040 */
 
@@ -18874,6 +19448,10 @@ void task_set_continuation(longlong param_1,undefined8 param_2,longlong *param_3
 
 
 
+// Function: concurrent_task_destruct
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* concurrent_task_destruct @ 0x1800fd130 */
 
 undefined8 *
@@ -18900,6 +19478,10 @@ concurrent_task_destruct(undefined8 *param_1,ulonglong param_2,undefined8 param_
 
 
 
+
+// Function: parallel_for_worker_loop
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* parallel_for_worker_loop @ 0x1800fd1c0 */
 
@@ -18934,6 +19516,10 @@ void parallel_for_worker_loop(longlong param_1)
 
 
 
+// Function: ftlobject_destruct
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* ftlobject_destruct @ 0x1800fd210 */
 
 undefined8 * ftlobject_destruct(undefined8 *param_1,ulonglong param_2)
@@ -18950,6 +19536,10 @@ undefined8 * ftlobject_destruct(undefined8 *param_1,ulonglong param_2)
 
 
 
+// Function: tagged_struct_init
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* tagged_struct_init @ 0x1800fd260 */
 
 undefined8 * tagged_struct_init(undefined8 *param_1)
@@ -18964,6 +19554,10 @@ undefined8 * tagged_struct_init(undefined8 *param_1)
 
 
 
+
+// Function: get_indexed_resource
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* get_indexed_resource @ 0x1800fd290 */
 
@@ -18987,6 +19581,10 @@ longlong get_indexed_resource(int *param_1,longlong param_2)
 
 
 
+// Function: select_technique_index
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* select_technique_index @ 0x1800fd2d0 */
 
 undefined8 select_technique_index(longlong param_1)
@@ -19003,6 +19601,10 @@ undefined8 select_technique_index(longlong param_1)
 
 
 
+
+// Function: check_render_path_active
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* check_render_path_active @ 0x1800fd300 */
 
@@ -19021,6 +19623,10 @@ undefined8 check_render_path_active(void)
 
 
 
+// Function: init_state_descriptor
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* init_state_descriptor @ 0x1800fd350 */
 
 undefined8 * init_state_descriptor(undefined8 *param_1)
@@ -19038,6 +19644,10 @@ undefined8 * init_state_descriptor(undefined8 *param_1)
 
 
 
+
+// Function: render_thread_simple_task_ctor
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* render_thread_simple_task_ctor @ 0x1800fd380 */
 
@@ -19074,6 +19684,10 @@ render_thread_simple_task_ctor(undefined8 *param_1,undefined8 *param_2,undefined
 
 
 
+
+// Function: string_pool_ctor
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* string_pool_ctor @ 0x1800fd440 */
 
@@ -19171,6 +19785,10 @@ longlong string_pool_ctor(longlong param_1)
 
 
 
+// Function: linked_string_list_dtor_cb
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* linked_string_list_dtor_cb @ 0x1800fd690 */
 
 void linked_string_list_dtor_cb(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -19182,6 +19800,10 @@ void linked_string_list_dtor_cb(longlong param_1,undefined8 param_2,undefined8 p
 
 
 
+
+// Function: linked_refcounted_list_dtor_cb
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* linked_refcounted_list_dtor_cb @ 0x1800fd6c0 */
 
@@ -19195,6 +19817,10 @@ void linked_refcounted_list_dtor_cb(longlong param_1,undefined8 param_2,undefine
 
 
 
+// Function: string_pool_dtor_wrapper
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* string_pool_dtor_wrapper @ 0x1800fd6f0 */
 
 void string_pool_dtor_wrapper(void)
@@ -19206,6 +19832,10 @@ void string_pool_dtor_wrapper(void)
 
 
 
+
+// Function: refcounted_vector_dtor_wrapper
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* refcounted_vector_dtor_wrapper @ 0x1800fd710 */
 
@@ -19219,6 +19849,11 @@ void refcounted_vector_dtor_wrapper(void)
 
 
 
+// Function: FUN_1800fd730
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1800fd730 @ 0x1800fd730 */
 
 void FUN_1800fd730(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -19231,6 +19866,11 @@ void FUN_1800fd730(longlong param_1,undefined8 param_2,undefined8 param_3,undefi
 
 
 
+// Function: FUN_1800fd760
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1800fd760 @ 0x1800fd760 */
 
 void FUN_1800fd760(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -19242,6 +19882,10 @@ void FUN_1800fd760(longlong param_1,undefined8 param_2,undefined8 param_3,undefi
 
 
 
+
+// Function: rgl_var_string_node_dtor
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* rgl_var_string_node_dtor @ 0x1800fd790 */
 
@@ -19270,6 +19914,10 @@ void rgl_var_string_node_dtor(longlong param_1,undefined8 param_2,undefined8 par
 
 
 
+// Function: linked_list_node_ctor
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* linked_list_node_ctor @ 0x1800fd820 */
 
 longlong linked_list_node_ctor(longlong param_1)
@@ -19288,6 +19936,11 @@ longlong linked_list_node_ctor(longlong param_1)
 
 
 
+// Function: FUN_1800fd860
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1800fd860 @ 0x1800fd860 */
 
 void FUN_1800fd860(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -19300,6 +19953,10 @@ void FUN_1800fd860(longlong param_1,undefined8 param_2,undefined8 param_3,undefi
 
 
 
+// Function: cloth_element_list_dtor_a
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* cloth_element_list_dtor_a @ 0x1800fd880 */
 
 void cloth_element_list_dtor_a(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -19311,6 +19968,10 @@ void cloth_element_list_dtor_a(longlong param_1,undefined8 param_2,undefined8 pa
 
 
 
+
+// Function: string_pool_dtor
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* string_pool_dtor @ 0x1800fd8a0 */
 
@@ -19355,6 +20016,10 @@ void string_pool_dtor(longlong *param_1)
 
 
 
+
+// Function: string_pool_clear
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* string_pool_clear @ 0x1800fd960 */
 
@@ -19421,6 +20086,10 @@ void string_pool_clear(longlong param_1)
 
 
 
+// Function: refcounted_vector_dtor
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* refcounted_vector_dtor @ 0x1800fda60 */
 
 void refcounted_vector_dtor(longlong *param_1)
@@ -19453,6 +20122,10 @@ void refcounted_vector_dtor(longlong *param_1)
 
 
 
+// Function: bind_callback_target
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* bind_callback_target @ 0x1800fdb00 */
 
 undefined8 * bind_callback_target(undefined8 *param_1,undefined8 param_2)
@@ -19469,6 +20142,10 @@ undefined8 * bind_callback_target(undefined8 *param_1,undefined8 param_2)
 
 
 
+
+// Function: linked_string_list_destroy
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* linked_string_list_destroy @ 0x1800fdb50 */
 
@@ -19500,6 +20177,10 @@ void linked_string_list_destroy(undefined8 param_1,undefined8 *param_2,undefined
 
 
 
+// Function: linked_refcounted_list_destroy
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* linked_refcounted_list_destroy @ 0x1800fdc00 */
 
 void linked_refcounted_list_destroy(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
@@ -19525,6 +20206,10 @@ void linked_refcounted_list_destroy(undefined8 param_1,undefined8 *param_2,undef
 
 
 
+
+// Function: string_pool_free_buffers
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* string_pool_free_buffers @ 0x1800fdc70 */
 
@@ -19559,6 +20244,10 @@ void string_pool_free_buffers(longlong *param_1)
 
 
 
+
+// Function: refcounted_vector_grow
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* refcounted_vector_grow @ 0x1800fdce0 */
 
@@ -19677,6 +20366,10 @@ void refcounted_vector_grow(longlong *param_1,ulonglong param_2,undefined8 param
 
 
 
+// Function: rgl_var_string_dtor
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* rgl_var_string_dtor @ 0x1800fdf00 */
 
 void rgl_var_string_dtor(longlong param_1)
@@ -19695,6 +20388,10 @@ void rgl_var_string_dtor(longlong param_1)
 
 
 
+// Function: refcounted_ptr_dtor
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* refcounted_ptr_dtor @ 0x1800fdf60 */
 
 void refcounted_ptr_dtor(longlong param_1)
@@ -19709,6 +20406,10 @@ void refcounted_ptr_dtor(longlong param_1)
 
 
 
+// Function: invoke_indirect
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* invoke_indirect @ 0x1800fdf90 */
 
 void invoke_indirect(undefined8 param_1,undefined8 *param_2)
@@ -19722,6 +20423,10 @@ void invoke_indirect(undefined8 param_1,undefined8 *param_2)
 
 
 
+
+// Function: scene_node_pose_init
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* scene_node_pose_init @ 0x1800fdfe0 */
 
@@ -19800,6 +20505,10 @@ undefined8 * scene_node_pose_init(undefined8 *param_1,undefined8 *param_2)
 
 
 
+// Function: scene_node_tree_build
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* scene_node_tree_build @ 0x1800fe110 */
 
 void scene_node_tree_build(longlong param_1,undefined8 param_2)
@@ -19834,6 +20543,10 @@ void scene_node_tree_build(longlong param_1,undefined8 param_2)
 
 
 
+
+// Function: mesh_scene_instance_create
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* mesh_scene_instance_create @ 0x1800fe1d0 */
 
@@ -19898,6 +20611,10 @@ void mesh_scene_instance_create(undefined8 param_1,longlong *param_2,undefined1 
 
 
 
+// Function: mesh_scene_instance_setup
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* mesh_scene_instance_setup @ 0x1800fe360 */
 
 void mesh_scene_instance_setup(undefined8 param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
@@ -19915,6 +20632,10 @@ void mesh_scene_instance_setup(undefined8 param_1,longlong *param_2,undefined8 p
 
 
 
+
+// Function: scale_matrix3x4_rows
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* scale_matrix3x4_rows @ 0x1800fe3a0 */
 
@@ -19945,6 +20666,10 @@ void scale_matrix3x4_rows(float *param_1,float *param_2)
 
 
 
+
+// Function: cloth_simulation_system_ctor
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* cloth_simulation_system_ctor @ 0x1800fe4a0 */
 
@@ -20083,6 +20808,10 @@ undefined4 * cloth_simulation_system_ctor(undefined4 *param_1)
 
 
 
+// Function: cloth_system_dtor
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* cloth_system_dtor @ 0x1800fe860 */
 
 void cloth_system_dtor(void)
@@ -20095,6 +20824,11 @@ void cloth_system_dtor(void)
 
 
 
+// Function: FUN_1800fe880
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1800fe880 @ 0x1800fe880 */
 
 void FUN_1800fe880(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -20106,6 +20840,10 @@ void FUN_1800fe880(longlong param_1,undefined8 param_2,undefined8 param_3,undefi
 
 
 
+
+// Function: cloth_resource_holder_dtor
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* cloth_resource_holder_dtor @ 0x1800fe8b0 */
 
@@ -20137,6 +20875,10 @@ void cloth_resource_holder_dtor(void *param_1)
 
 
 
+// Function: cloth_element_list_dtor_b
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* cloth_element_list_dtor_b @ 0x1800fe950 */
 
 void cloth_element_list_dtor_b(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -20148,6 +20890,10 @@ void cloth_element_list_dtor_b(longlong param_1,undefined8 param_2,undefined8 pa
 
 
 
+
+// Function: cloth_element_list_dtor_c
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* cloth_element_list_dtor_c @ 0x1800fe980 */
 
@@ -20161,6 +20907,11 @@ void cloth_element_list_dtor_c(longlong param_1,undefined8 param_2,undefined8 pa
 
 
 
+// Function: FUN_1800fe9b0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1800fe9b0 @ 0x1800fe9b0 */
 
 void FUN_1800fe9b0(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -20172,6 +20923,11 @@ void FUN_1800fe9b0(longlong param_1,undefined8 param_2,undefined8 param_3,undefi
 
 
 
+
+// Function: FUN_1800fe9e0
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* FUN_1800fe9e0 @ 0x1800fe9e0 */
 
@@ -20185,6 +20941,11 @@ void FUN_1800fe9e0(longlong param_1,undefined8 param_2,undefined8 param_3,undefi
 
 
 
+// Function: FUN_1800fea10
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_1800fea10 @ 0x1800fea10 */
 
 void FUN_1800fea10(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -20196,6 +20957,10 @@ void FUN_1800fea10(longlong param_1,undefined8 param_2,undefined8 param_3,undefi
 
 
 
+
+// Function: cloth_prepare_simulation
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* cloth_prepare_simulation @ 0x1800fea40 */
 
@@ -20788,6 +21553,10 @@ LAB_1800ff264:
 
 
 
+// Function: cloth_simulate
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* cloth_simulate @ 0x1800ff6a0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -21330,6 +22099,10 @@ LAB_1800fff80:
 
 
 
+// Function: cloth_parse_sim_info
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* cloth_parse_sim_info @ 0x180100510 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -21477,6 +22250,10 @@ void cloth_parse_sim_info(void)
 
 
 
+// Function: cloth_find_simulation_shader
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* cloth_find_simulation_shader @ 0x1801008f0 */
 
 /* WARNING: Removing unreachable block (ram,0x000180100a97) */
@@ -21581,6 +22358,10 @@ undefined8 cloth_find_simulation_shader(longlong param_1,byte param_2)
 
 
 
+
+// Function: cloth_body_load_materials
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* cloth_body_load_materials @ 0x180100ac0 */
 
@@ -22226,6 +23007,10 @@ LAB_180100e90:
 
 
 
+// Function: cloth_load_cooked_data
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* cloth_load_cooked_data @ 0x180101530 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -22587,6 +23372,10 @@ void cloth_load_cooked_data(longlong param_1)
 
 
 
+// Function: cloth_init_global_capsules
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* cloth_init_global_capsules @ 0x180101cc0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -22692,7 +23481,7 @@ void cloth_init_global_capsules(longlong param_1)
       local_188 = 0x1c;
       local_1e0 = plVar22;
       strcpy_s(local_180,0x40,"Resource Buffers(non pooled)");
-      FUN_1802378d0(extraout_XMM0_Da,iVar15,&local_198);
+      unclassified_proc_1802378d0(extraout_XMM0_Da,iVar15,&local_198);
       local_198 = rglString_base::vftable;
       lVar11 = crash_write_dump(DAT_180d9d9a8,iVar15,0x10,3);
       capsule_gpu_pool_acquire(uVar10,&local_1e0);
@@ -22848,6 +23637,10 @@ LAB_180102315:
 
 
 
+
+// Function: cloth_init_global_mapping
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* cloth_init_global_mapping @ 0x180102390 */
 
@@ -23013,6 +23806,10 @@ LAB_1801026e0:
 
 
 
+
+// Function: cloth_init_global_positions_normals
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* cloth_init_global_positions_normals @ 0x180102730 */
 
@@ -23306,6 +24103,10 @@ void cloth_init_global_positions_normals(longlong param_1)
 
 
 
+// Function: cloth_swap_frame_buffers
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* cloth_swap_frame_buffers @ 0x180102dc0 */
 
 void cloth_swap_frame_buffers(void)
@@ -23419,6 +24220,10 @@ void cloth_swap_frame_buffers(void)
 
 
 
+
+// Function: cloth_body_instance_create
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* cloth_body_instance_create @ 0x180103050 */
 
@@ -23909,6 +24714,10 @@ LAB_180103aa7:
 
 
 
+// Function: cloth_body_instance_release
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* cloth_body_instance_release @ 0x180103bf0 */
 
 /* WARNING: Removing unreachable block (ram,0x000180103c9d) */
@@ -23958,6 +24767,10 @@ void cloth_body_instance_release(undefined8 param_1,longlong param_2,undefined8 
 
 
 
+
+// Function: cloth_register_defaults
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* cloth_register_defaults @ 0x180103cf0 */
 
@@ -24049,6 +24862,10 @@ void cloth_register_defaults(void)
 
 
 
+
+// Function: object_pool_acquire_index
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* object_pool_acquire_index @ 0x180103fa0 */
 
@@ -24235,6 +25052,10 @@ LAB_1801043aa:
 
 
 
+// Function: pool_get_element_at
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* pool_get_element_at @ 0x1801043e0 */
 
 undefined8 pool_get_element_at(longlong param_1,int param_2)
@@ -24251,6 +25072,10 @@ undefined8 pool_get_element_at(longlong param_1,int param_2)
 
 
 
+// Function: srwlock_shared_guard_release
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* srwlock_shared_guard_release @ 0x180104440 */
 
 void srwlock_shared_guard_release(undefined8 *param_1)
@@ -24264,6 +25089,10 @@ void srwlock_shared_guard_release(undefined8 *param_1)
 
 
 
+
+// Function: pool_get_entry_16stride
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* pool_get_entry_16stride @ 0x180104470 */
 
@@ -24280,6 +25109,10 @@ longlong pool_get_entry_16stride(longlong param_1,int param_2)
 
 
 
+
+// Function: cloth_pool_entry_assign
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* cloth_pool_entry_assign @ 0x1801044d0 */
 
@@ -24310,6 +25143,10 @@ void cloth_pool_entry_assign(undefined1 *param_1,int param_2,longlong param_3,un
 
 
 
+
+// Function: cloth_body_def_assign
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* cloth_body_def_assign @ 0x1801045b0 */
 
@@ -24456,6 +25293,10 @@ longlong * cloth_body_def_assign(longlong *param_1,longlong *param_2)
 
 
 
+// Function: cloth_sim_entry_assign
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* cloth_sim_entry_assign @ 0x180104890 */
 
 void cloth_sim_entry_assign(longlong param_1,int param_2,longlong param_3,undefined8 param_4)
@@ -24486,6 +25327,10 @@ void cloth_sim_entry_assign(longlong param_1,int param_2,longlong param_3,undefi
 
 
 
+
+// Function: cloth_sim_bind_entry
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* cloth_sim_bind_entry @ 0x180104930 */
 
@@ -24525,6 +25370,10 @@ void cloth_sim_bind_entry(longlong param_1,int param_2,int param_3,undefined8 pa
 
 
 
+
+// Function: cloth_body_find_by_name
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* cloth_body_find_by_name @ 0x1801049e0 */
 
@@ -24640,6 +25489,10 @@ LAB_180104b3c:
 
 
 
+
+// Function: cloth_load_bodies
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* cloth_load_bodies @ 0x180104ba0 */
 
@@ -25480,6 +26333,10 @@ LAB_180104f35:
 
 
 
+// Function: cloth_pool_register_object
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* cloth_pool_register_object @ 0x180105a10 */
 
 undefined8 cloth_pool_register_object(undefined8 param_1,longlong *param_2,undefined8 param_3,longlong *param_4)
@@ -25547,6 +26404,10 @@ undefined8 cloth_pool_register_object(undefined8 param_1,longlong *param_2,undef
 
 
 
+
+// Function: cloth_body_parse_parameters
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* cloth_body_parse_parameters @ 0x180105b50 */
 
@@ -26048,6 +26909,10 @@ LAB_180106320:
 
 
 
+// Function: cloth_sim_params_init_defaults
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* cloth_sim_params_init_defaults @ 0x180106370 */
 
 undefined8 * cloth_sim_params_init_defaults(undefined8 *param_1)
@@ -26078,6 +26943,11 @@ undefined8 * cloth_sim_params_init_defaults(undefined8 *param_1)
 
 
 
+// Function: FUN_180106410
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
+
 /* FUN_180106410 @ 0x180106410 */
 
 void * FUN_180106410(void *param_1,ulonglong param_2)
@@ -26095,6 +26965,10 @@ void * FUN_180106410(void *param_1,ulonglong param_2)
 
 
 
+
+// Function: resource_deserialize_task_run
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* resource_deserialize_task_run @ 0x180106470 */
 
@@ -26156,6 +27030,10 @@ void resource_deserialize_task_run(longlong param_1)
 
 
 
+// Function: concurrent_task_destructor_2
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* concurrent_task_destructor_2 @ 0x180106630 */
 
 void * concurrent_task_destructor_2(void *param_1,ulonglong param_2)
@@ -26173,6 +27051,10 @@ void * concurrent_task_destructor_2(void *param_1,ulonglong param_2)
 
 
 
+
+// Function: resource_dump_task_run
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* resource_dump_task_run @ 0x180106690 */
 
@@ -26233,6 +27115,10 @@ void resource_dump_task_run(longlong param_1)
 
 
 
+
+// Function: pooled_array_resize
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* pooled_array_resize @ 0x180106850 */
 
@@ -26311,6 +27197,10 @@ void pooled_array_resize(uint *param_1,uint param_2,undefined8 param_3,undefined
 
 
 
+// Function: ptr_array10_clear
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* ptr_array10_clear @ 0x1801069a0 */
 
 void ptr_array10_clear(longlong *param_1)
@@ -26337,6 +27227,10 @@ void ptr_array10_clear(longlong *param_1)
 
 
 
+// Function: capsule_gpu_block_destructor
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* capsule_gpu_block_destructor @ 0x180106a00 */
 
 undefined8 * capsule_gpu_block_destructor(undefined8 *param_1,ulonglong param_2)
@@ -26353,6 +27247,10 @@ undefined8 * capsule_gpu_block_destructor(undefined8 *param_1,ulonglong param_2)
 
 
 
+
+// Function: cloth_entry_array_destroy
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* cloth_entry_array_destroy @ 0x180106a50 */
 
@@ -26375,6 +27273,10 @@ void cloth_entry_array_destroy(longlong *param_1)
 
 
 
+// Function: cloth_tree_release_wrapper
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* cloth_tree_release_wrapper @ 0x180106ac0 */
 
 void cloth_tree_release_wrapper(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -26386,6 +27288,10 @@ void cloth_tree_release_wrapper(longlong param_1,undefined8 param_2,undefined8 p
 
 
 
+
+// Function: cloth_tree_release_wrapper_2
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* cloth_tree_release_wrapper_2 @ 0x180106ae0 */
 
@@ -26399,6 +27305,10 @@ void cloth_tree_release_wrapper_2(longlong param_1,undefined8 param_2,undefined8
 
 
 
+// Function: cloth_tree_release_wrapper_3
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* cloth_tree_release_wrapper_3 @ 0x180106b00 */
 
 void cloth_tree_release_wrapper_3(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
@@ -26410,6 +27320,10 @@ void cloth_tree_release_wrapper_3(longlong param_1,undefined8 param_2,undefined8
 
 
 
+
+// Function: pooled_slots_init
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* pooled_slots_init @ 0x180106b20 */
 
@@ -26432,6 +27346,10 @@ void pooled_slots_init(longlong param_1,uint param_2,int param_3)
 
 
 
+
+// Function: vector_grow_30stride
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* vector_grow_30stride @ 0x180106b80 */
 
@@ -26552,6 +27470,10 @@ void vector_grow_30stride(longlong *param_1,ulonglong param_2)
 
 
 
+// Function: vector_grow_16stride
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* vector_grow_16stride @ 0x180106e10 */
 
 void vector_grow_16stride(longlong *param_1,ulonglong param_2)
@@ -26625,6 +27547,10 @@ void vector_grow_16stride(longlong *param_1,ulonglong param_2)
 
 
 
+// Function: cloth_tree_destroy
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* cloth_tree_destroy @ 0x180106f70 */
 
 void cloth_tree_destroy(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
@@ -26659,6 +27585,10 @@ void cloth_tree_destroy(undefined8 param_1,undefined8 *param_2,undefined8 param_
 
 
 
+// Function: cloth_tree_destroy_2
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* cloth_tree_destroy_2 @ 0x180107030 */
 
 void cloth_tree_destroy_2(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
@@ -26682,6 +27612,10 @@ void cloth_tree_destroy_2(undefined8 param_1,undefined8 *param_2,undefined8 para
 
 
 
+
+// Function: cloth_tree_clone
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* cloth_tree_clone @ 0x1801070b0 */
 
@@ -26738,6 +27672,10 @@ undefined8 * cloth_tree_clone(longlong param_1,longlong *param_2,undefined8 para
 
 
 
+// Function: cloth_tree_release_nodes
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* cloth_tree_release_nodes @ 0x180107200 */
 
 void cloth_tree_release_nodes(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
@@ -26761,6 +27699,11 @@ void cloth_tree_release_nodes(undefined8 param_1,undefined8 *param_2,undefined8 
 
 
 
+
+// Function: string_map_insert_1801a4520
+// Purpose: Module-local helper (uncertain semantics).
+// Description: Reverse-engineered helper function whose exact role is not fully inferred.
+//              The address suffix preserves the original entry point for future audit.
 
 /* string_map_insert_1801a4520 @ 0x180107280 */
 
@@ -26924,6 +27867,10 @@ LAB_1801074ee:
 
 
 
+// Function: string_map_insert_2
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* string_map_insert_2 @ 0x180107510 */
 
 undefined8 *
@@ -27086,6 +28033,10 @@ LAB_18010777e:
 
 
 
+// Function: string_map_node_create
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* string_map_node_create @ 0x1801077a0 */
 
 undefined8 * string_map_node_create(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
@@ -27107,6 +28058,10 @@ undefined8 * string_map_node_create(longlong param_1,longlong param_2,undefined8
 
 
 
+
+// Function: string_map_node_insert
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* string_map_node_insert @ 0x180107830 */
 
@@ -27154,6 +28109,10 @@ LAB_1801078a4:
 
 
 
+// Function: string_map_node_insert_2
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* string_map_node_insert_2 @ 0x180107910 */
 
 longlong *
@@ -27199,6 +28158,10 @@ LAB_180107985:
 
 
 
+
+// Function: vector_assign_range_128stride
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* vector_assign_range_128stride @ 0x180107a00 */
 
@@ -27260,6 +28223,10 @@ void vector_assign_range_128stride(longlong *param_1,longlong param_2,longlong p
 
 
 
+// Function: capsule_gpu_pool_acquire
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* capsule_gpu_pool_acquire @ 0x180107b90 */
 
 longlong * capsule_gpu_pool_acquire(longlong param_1,longlong *param_2)
@@ -27319,6 +28286,10 @@ longlong * capsule_gpu_pool_acquire(longlong param_1,longlong *param_2)
 
 
 
+// Function: refcounted_array_destroy_18
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* refcounted_array_destroy_18 @ 0x180107d10 */
 
 void refcounted_array_destroy_18(longlong param_1)
@@ -27342,6 +28313,10 @@ void refcounted_array_destroy_18(longlong param_1)
 
 
 
+// Function: refcounted_array_release
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* refcounted_array_release @ 0x180107d90 */
 
 void refcounted_array_release(longlong param_1)
@@ -27353,6 +28328,10 @@ void refcounted_array_release(longlong param_1)
 
 
 
+
+// Function: refcounted_array_destroy_18_b
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* refcounted_array_destroy_18_b @ 0x180107db0 */
 
@@ -27377,6 +28356,10 @@ void refcounted_array_destroy_18_b(longlong *param_1)
 
 
 
+// Function: lambda_rtti_query
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* lambda_rtti_query @ 0x180107e30 */
 
 TypeDescriptor * lambda_rtti_query(TypeDescriptor *param_1,undefined8 *param_2,int param_3)
@@ -27397,6 +28380,10 @@ TypeDescriptor * lambda_rtti_query(TypeDescriptor *param_1,undefined8 *param_2,i
 
 
 
+// Function: resource_dump_callback
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* resource_dump_callback @ 0x180107e70 */
 
 void resource_dump_callback(undefined8 param_1,undefined8 param_2,undefined8 param_3,longlong *param_4)
@@ -27413,6 +28400,10 @@ void resource_dump_callback(undefined8 param_1,undefined8 param_2,undefined8 par
 
 
 
+
+// Function: lambda_rtti_query_2
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* lambda_rtti_query_2 @ 0x180107ec0 */
 
@@ -27434,6 +28425,10 @@ TypeDescriptor * lambda_rtti_query_2(TypeDescriptor *param_1,undefined8 *param_2
 
 
 
+// Function: lambda_rtti_query_3
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* lambda_rtti_query_3 @ 0x180107f10 */
 
 TypeDescriptor * lambda_rtti_query_3(TypeDescriptor *param_1,undefined8 *param_2,int param_3)
@@ -27454,6 +28449,10 @@ TypeDescriptor * lambda_rtti_query_3(TypeDescriptor *param_1,undefined8 *param_2
 
 
 
+// Function: resource_deserialize_callback
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* resource_deserialize_callback @ 0x180107f50 */
 
 void resource_deserialize_callback(undefined8 param_1,undefined8 param_2,undefined8 param_3,longlong *param_4)
@@ -27466,6 +28465,10 @@ void resource_deserialize_callback(undefined8 param_1,undefined8 param_2,undefin
 
 
 
+
+// Function: lambda_rtti_query_4
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* lambda_rtti_query_4 @ 0x180107f80 */
 
@@ -27486,6 +28489,10 @@ TypeDescriptor * lambda_rtti_query_4(TypeDescriptor *param_1,undefined8 *param_2
 
 
 
+
+// Function: refcounted_array_destroy_18_c
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* refcounted_array_destroy_18_c @ 0x180107fc0 */
 
@@ -27509,6 +28516,10 @@ void refcounted_array_destroy_18_c(longlong *param_1)
 
 
 
+
+// Function: vector_move_elements_128
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* vector_move_elements_128 @ 0x180108030 */
 
@@ -27594,6 +28605,10 @@ longlong vector_move_elements_128(longlong param_1,longlong param_2,longlong par
 
 
 
+// Function: vector_copy_elements_128
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* vector_copy_elements_128 @ 0x180108180 */
 
 void * vector_copy_elements_128(longlong param_1,longlong param_2,void *param_3)
@@ -27655,6 +28670,10 @@ void * vector_copy_elements_128(longlong param_1,longlong param_2,void *param_3)
 
 
 
+// Function: element_copy_128stride
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* element_copy_128stride @ 0x180108280 */
 
 void * element_copy_128stride(void *param_1,void *param_2)
@@ -27697,6 +28716,10 @@ void * element_copy_128stride(void *param_1,void *param_2)
 
 
 
+// Function: sub_element_copy_58
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* sub_element_copy_58 @ 0x180108340 */
 
 undefined8 * sub_element_copy_58(undefined8 *param_1,undefined8 *param_2)
@@ -27711,6 +28734,10 @@ undefined8 * sub_element_copy_58(undefined8 *param_1,undefined8 *param_2)
 
 
 
+
+// Function: sub_element_copy_with_string
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* sub_element_copy_with_string @ 0x1801083a0 */
 
@@ -27811,6 +28838,10 @@ LAB_180108499:
 
 
 
+// Function: array_destroy_wrapper
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* array_destroy_wrapper @ 0x1801085a0 */
 
 void array_destroy_wrapper(void)
@@ -27823,6 +28854,10 @@ void array_destroy_wrapper(void)
 
 
 
+// Function: sub_array_destructor
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* sub_array_destructor @ 0x1801085c0 */
 
 void sub_array_destructor(longlong param_1)
@@ -27834,6 +28869,10 @@ void sub_array_destructor(longlong param_1)
 
 
 
+
+// Function: element_destructor_128
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* element_destructor_128 @ 0x180108600 */
 
@@ -27853,6 +28892,10 @@ void element_destructor_128(void *param_1)
 
 
 
+
+// Function: vector_destroy_and_free
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* vector_destroy_and_free @ 0x180108680 */
 
@@ -27875,6 +28918,10 @@ void vector_destroy_and_free(longlong *param_1)
 
 
 
+// Function: lock_guard_release_shared
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* lock_guard_release_shared @ 0x1801086f0 */
 
 void lock_guard_release_shared(undefined8 *param_1)
@@ -27888,6 +28935,10 @@ void lock_guard_release_shared(undefined8 *param_1)
 
 
 
+
+// Function: release_managed_ptr_array
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* release_managed_ptr_array @ 0x180108720 */
 
@@ -27967,6 +29018,10 @@ void release_managed_ptr_array(longlong *param_1)
 
 
 
+// Function: particle_emitter_gpu_state_init
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* particle_emitter_gpu_state_init @ 0x1801088b0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -28045,6 +29100,10 @@ undefined1 * particle_emitter_gpu_state_init(undefined1 *param_1)
 
 
 
+// Function: get_emitter_resource_ref
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
+
 /* get_emitter_resource_ref @ 0x180108aa0 */
 
 longlong * get_emitter_resource_ref(longlong param_1,longlong *param_2)
@@ -28062,6 +29121,10 @@ longlong * get_emitter_resource_ref(longlong param_1,longlong *param_2)
 
 
 
+
+// Function: set_emitter_resource_ref
+// Purpose: Performs its named operation within this module.
+// Description: Reverse-engineered helper; see function body for details.
 
 /* set_emitter_resource_ref @ 0x180108af0 */
 

@@ -75,7 +75,7 @@ void FUN_18048a0d0(longlong param_1,undefined4 *param_2)
   uVar2 = *(undefined8 *)(param_1 + 0x80);
   cVar1 = *(char *)(param_1 + 0x70);
   uVar3 = fmod_event_instance_get_3d_attributes(uVar2,&local_48);
-  FUN_18024dca0(uVar3,&DAT_180a6d643);
+  format_fmod_error_string(uVar3,&DAT_180a6d643);
   if (cVar1 == '\0') {
     local_48 = *param_2;
     local_44 = param_2[2];
@@ -87,7 +87,7 @@ void FUN_18048a0d0(longlong param_1,undefined4 *param_2)
     local_40 = *(undefined4 *)(DAT_180d91d00 + 0x1bc);
   }
   uVar3 = fmod_event_instance_set_3d_attributes_2(uVar2,&local_48);
-  FUN_18024dca0(uVar3,&DAT_180a6d643);
+  format_fmod_error_string(uVar3,&DAT_180a6d643);
   return;
 }
 
@@ -116,7 +116,7 @@ void FUN_18048a1b0(longlong param_1,undefined4 *param_2)
   local_18 = DAT_180cfa388 ^ (ulonglong)auStack_68;
   uVar1 = *(undefined8 *)(param_1 + 0x80);
   uVar2 = fmod_event_instance_get_3d_attributes(uVar1,local_48);
-  FUN_18024dca0(uVar2,&DAT_180a6d643);
+  format_fmod_error_string(uVar2,&DAT_180a6d643);
   local_30 = *param_2;
   local_2c = param_2[2];
   local_28 = param_2[1];
@@ -124,7 +124,7 @@ void FUN_18048a1b0(longlong param_1,undefined4 *param_2)
   local_24 = 0;
   local_1c = 0;
   uVar2 = fmod_event_instance_set_3d_attributes_2(uVar1,local_48);
-  FUN_18024dca0(uVar2,&DAT_180a6d643);
+  format_fmod_error_string(uVar2,&DAT_180a6d643);
   return;
 }
 
@@ -150,12 +150,12 @@ void FUN_18048a270(longlong param_1,undefined4 *param_2)
   local_18 = DAT_180cfa388 ^ (ulonglong)auStack_68;
   uVar1 = *(undefined8 *)(param_1 + 0x80);
   uVar2 = fmod_event_instance_get_3d_attributes(uVar1,local_48);
-  FUN_18024dca0(uVar2,&DAT_180a6d643);
+  format_fmod_error_string(uVar2,&DAT_180a6d643);
   local_3c = *param_2;
   local_38 = param_2[2];
   local_34 = param_2[1];
   uVar2 = fmod_event_instance_set_3d_attributes_2(uVar1,local_48);
-  FUN_18024dca0(uVar2,&DAT_180a6d643);
+  format_fmod_error_string(uVar2,&DAT_180a6d643);
   return;
 }
 
@@ -319,7 +319,7 @@ undefined4 * FUN_18048a530(undefined4 *param_1,undefined8 param_2)
   
   local_18 = DAT_180cfa388 ^ (ulonglong)auStack_68;
   uVar1 = fmod_event_instance_get_3d_attributes(param_2,&local_48);
-  FUN_18024dca0(uVar1,&DAT_180a6d643);
+  format_fmod_error_string(uVar1,&DAT_180a6d643);
   *param_1 = local_48;
   param_1[2] = local_44;
   param_1[1] = local_40;
@@ -349,7 +349,7 @@ void FUN_18048a5b0(undefined8 param_1,undefined4 *param_2,undefined4 *param_3)
   
   local_28 = DAT_180cfa388 ^ (ulonglong)auStack_78;
   uVar1 = fmod_event_instance_get_3d_attributes(param_1,&local_58);
-  FUN_18024dca0(uVar1,&DAT_180a6d643);
+  format_fmod_error_string(uVar1,&DAT_180a6d643);
   local_58 = *param_2;
   local_54 = param_2[2];
   local_50 = param_2[1];
@@ -357,7 +357,7 @@ void FUN_18048a5b0(undefined8 param_1,undefined4 *param_2,undefined4 *param_3)
   local_48 = param_3[2];
   local_44 = param_3[1];
   uVar1 = fmod_event_instance_set_3d_attributes_2(param_1,&local_58);
-  FUN_18024dca0(uVar1,&DAT_180a6d643);
+  format_fmod_error_string(uVar1,&DAT_180a6d643);
   return;
 }
 
@@ -407,7 +407,7 @@ void FUN_18048a6e0(longlong param_1)
   undefined4 uVar1;
   
   uVar1 = fmod_event_instance_key_off_2(*(undefined8 *)(param_1 + 0x80));
-  FUN_18024dca0(uVar1,&DAT_180a6d643);
+  format_fmod_error_string(uVar1,&DAT_180a6d643);
   return;
 }
 

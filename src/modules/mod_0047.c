@@ -954,7 +954,7 @@ longlong * render_resource_buffer_init(undefined8 param_1,longlong *param_2,int 
   local_78 = 0x1c;
   local_98 = param_2;
   strcpy_s(local_70,0x40,"Resource Buffers(non pooled)");
-  FUN_1802378d0();
+  unclassified_proc_1802378d0();
   local_88 = rglString_base::vftable;
   uVar2 = crash_write_dump(DAT_180d9d9a8,param_3,0x10,3);
   FUN_18039f3f0(uVar1,param_2);

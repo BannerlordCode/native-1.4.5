@@ -1,22 +1,17 @@
-/* Module 26: address range 0x1801fee30 .. 0x180203b60 */
-/* 25 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
+// Module: mod_0026
+// Purpose: Register and query shader/post-processing material flags and macros.
+// Description: Contains helpers for registering shader keywords, testing material
+// shader flags (self-illumination, water surface, skybox, alpha-test, albedo,
+// postfx), building and parsing shader identifiers, caching shader flags, and
+// maintaining deferred shader object lists.
 #include "../TaleWorlds.Native.h"
 
-/* FUN_1801fee30 @ 0x1801fee30 */
+// Function: shader_register_flag_thunk
+// Purpose: Forward a flag registration call to the internal helper.
+// Description: Thunk that calls FUN_18021ba00 using the object pointer at
+// param_1 plus a default sentinel argument.
 
-void FUN_1801fee30(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
-
-{
-  FUN_18021ba00(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
-  return;
-}
-
-
-
-
-/* FUN_1801fee60 @ 0x1801fee60 */
-
-void FUN_1801fee60(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void shader_register_flag_thunk(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   FUN_18021ba00(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
@@ -26,7 +21,25 @@ void FUN_1801fee60(longlong param_1,undefined8 param_2,undefined8 param_3,undefi
 
 
 
-/* shader_register_materials @ 0x1801fee90 */
+// Function: shader_register_flag_thunk_2
+// Purpose: Forward a flag registration call to the internal helper.
+// Description: Identical to shader_register_flag_thunk; compiler-generated
+// duplicate entry point.
+
+void shader_register_flag_thunk_2(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+
+{
+  FUN_18021ba00(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
+  return;
+}
+
+
+
+
+// Function: shader_register_materials
+// Purpose: Register all shader flags required by a material.
+// Description: Copies material technique definitions and emits per-technique
+// shader keyword strings based on material state.
 
 /* WARNING: Type propagation algorithm not settling */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -1008,9 +1021,13 @@ LAB_1801ff538:
 
 
 
-/* FUN_180200690 @ 0x180200690 */
+// Function: shader_register_standard_flags
+// Purpose: Append a standard set of boolean shader keyword strings to a vector.
+// Description: Adds keyword strings such as use_virtual_texturing,
+// use_tableau_blending, particle_shading, use_tesselation, use_decals and
+// skybox to the output vector using conditional callbacks.
 
-void FUN_180200690(undefined8 param_1,longlong param_2,char param_3,char param_4,char param_5)
+void shader_register_standard_flags(undefined8 param_1,longlong param_2,char param_3,char param_4,char param_5)
 
 {
   undefined4 uVar1;
@@ -1080,7 +1097,7 @@ void FUN_180200690(undefined8 param_1,longlong param_2,char param_3,char param_4
       pcVar5[0x14] = s_use_tableau_blending_180af0bb0[0x14];
       local_60 = 0x14;
       if (*(ulonglong *)(param_2 + 8) < *(ulonglong *)(param_2 + 0x10)) {
-        FUN_18021f0b0(*(ulonglong *)(param_2 + 8),&local_70,FUN_180200ff0);
+        FUN_18021f0b0(*(ulonglong *)(param_2 + 8),&local_70,material_check_self_illumination);
         *(longlong *)(param_2 + 8) = *(longlong *)(param_2 + 8) + 0x30;
       }
       else {
@@ -1449,11 +1466,16 @@ void FUN_180200690(undefined8 param_1,longlong param_2,char param_3,char param_4
 
 
 
-/* FUN_180200ff0 @ 0x180200ff0 */
+// Function: material_check_self_illumination
+// Purpose: Return whether self-illumination should be considered active for the
+// material.
+// Description: Parses the "self_illumination" shader flag and returns 1 if the
+// material has no self-illumination data or the flag is not present in the
+// material mask.
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-undefined8 FUN_180200ff0(longlong param_1)
+undefined8 material_check_self_illumination(longlong param_1)
 
 {
   longlong lVar1;
@@ -1488,7 +1510,10 @@ undefined8 FUN_180200ff0(longlong param_1)
 
 
 
-/* material_set_self_illum_and_pbr @ 0x1802010d0 */
+// Function: material_set_self_illum_and_pbr
+// Purpose: Test if material uses self-illumination or PBR unified LOD.
+// Description: Returns true if the material has a self-illumination texture and
+// flag, or if the shader name contains "pbr_unified_lod".
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -1535,7 +1560,10 @@ undefined1 material_set_self_illum_and_pbr(longlong param_1)
 
 
 
-/* material_set_particle_shading @ 0x1802011f0 */
+// Function: material_set_particle_shading
+// Purpose: Decide if particle shading keyword applies.
+// Description: Returns true when the shader technique name contains
+// "particle_shading".
 
 bool material_set_particle_shading(longlong param_1)
 
@@ -1555,7 +1583,10 @@ bool material_set_particle_shading(longlong param_1)
 
 
 
-/* material_set_water_surface @ 0x180201230 */
+// Function: material_set_water_surface
+// Purpose: Decide if water-surface keyword applies.
+// Description: Returns true when the shader name contains "water_surface" or
+// "water_surface_macro".
 
 undefined8 material_set_water_surface(longlong param_1)
 
@@ -1586,7 +1617,10 @@ undefined8 material_set_water_surface(longlong param_1)
 
 
 
-/* material_set_water_surface_flags @ 0x1802012b0 */
+// Function: material_set_water_surface_flags
+// Purpose: Decide if any water-surface variant keyword applies.
+// Description: Returns true when the shader name contains "water_surface",
+// "water_surface_macro", or "water_surface_worldmap".
 
 undefined8 material_set_water_surface_flags(longlong param_1)
 
@@ -1625,7 +1659,10 @@ undefined8 material_set_water_surface_flags(longlong param_1)
 
 
 
-/* material_set_water_surface_flags_2 @ 0x180201360 */
+// Function: material_set_water_surface_flags_2
+// Purpose: Strict match for water-surface shader flags.
+// Description: Compares the shader name directly against "water_surface", then
+// falls back to macro/worldmap substring checks.
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -1700,7 +1737,10 @@ LAB_18020142f:
 
 
 
-/* material_set_water_surface_worldmap @ 0x1802014b0 */
+// Function: material_set_water_surface_worldmap
+// Purpose: Decide if worldmap water-surface keyword applies.
+// Description: Returns true when the shader name contains
+// "water_surface_worldmap".
 
 bool material_set_water_surface_worldmap(longlong param_1)
 
@@ -1720,7 +1760,9 @@ bool material_set_water_surface_worldmap(longlong param_1)
 
 
 
-/* material_set_skybox @ 0x1802014f0 */
+// Function: material_set_skybox
+// Purpose: Decide if skybox keyword applies.
+// Description: Returns true when the shader technique name contains "skybox".
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -1763,9 +1805,12 @@ bool material_set_skybox(longlong param_1)
 
 
 
-/* FUN_1802015d0 @ 0x1802015d0 */
+// Function: shader_cache_store_string
+// Purpose: Intern a shader cache string value for a material key.
+// Description: Builds a lookup key from param_2 and copies the resulting string
+// into param_3.
 
-void FUN_1802015d0(longlong param_1,ulonglong *param_2,undefined8 param_3)
+void shader_cache_store_string(longlong param_1,ulonglong *param_2,undefined8 param_3)
 
 {
   longlong local_28 [4];
@@ -1778,9 +1823,12 @@ void FUN_1802015d0(longlong param_1,ulonglong *param_2,undefined8 param_3)
 
 
 
-/* FUN_180201610 @ 0x180201610 */
+// Function: shader_cache_find_string
+// Purpose: Look up an existing shader cache string.
+// Description: Searches the hash table at param_1 using the two-qword key in
+// param_2 and, if found, copies the value to param_3.
 
-undefined8 FUN_180201610(longlong param_1,ulonglong *param_2,undefined8 param_3)
+undefined8 shader_cache_find_string(longlong param_1,ulonglong *param_2,undefined8 param_3)
 
 {
   longlong lVar1;
@@ -1807,9 +1855,13 @@ LAB_18020165d:
 
 
 
-/* FUN_180201690 @ 0x180201690 */
+// Function: shader_cache_get_or_build
+// Purpose: Build or retrieve the shader macro set for a shader cache entry.
+// Description: Constructs a unique shader identifier string, looks it up in the
+// cache map, then calls the virtual builder to generate shader macros under a
+// mutex.
 
-void FUN_180201690(longlong *param_1,longlong *param_2)
+void shader_cache_get_or_build(longlong *param_1,longlong *param_2)
 
 {
   byte bVar1;
@@ -1860,7 +1912,7 @@ void FUN_180201690(longlong *param_1,longlong *param_2)
     (*(code *)rglVarString::vftable[2])(&local_78,&DAT_180af0bcc);
     lVar8 = param_2[1];
     plVar20 = param_2;
-    lVar11 = FUN_180201eb0(lVar8,&local_58,*param_2 + 0x10,*(undefined2 *)((longlong)param_2 + 0x14)
+    lVar11 = shader_build_identifier_string(lVar8,&local_58,*param_2 + 0x10,*(undefined2 *)((longlong)param_2 + 0x14)
                            ,(int)param_2[2],lVar8,param_2);
     uVar18 = local_68;
     uVar19 = (undefined4)((ulonglong)lVar8 >> 0x20);
@@ -2102,9 +2154,12 @@ LAB_180201ca6:
 
 
 
-/* FUN_180201d10 @ 0x180201d10 */
+// Function: shader_deferred_request_push
+// Purpose: Queue a pointer to a deferred shader object.
+// Description: Locks the container, adds param_2 to an internal vector with
+// reference counting, and releases old storage.
 
-void FUN_180201d10(longlong param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
+void shader_deferred_request_push(longlong param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   longlong *plVar1;
@@ -2182,10 +2237,13 @@ LAB_180201e79:
 
 
 
-/* FUN_180201eb0 @ 0x180201eb0 */
+// Function: shader_build_identifier_string
+// Purpose: Compose a textual shader technique identifier.
+// Description: Builds a dot-separated identifier from technique name, target
+// name, pass index and other numeric suffixes.
 
 longlong *
-FUN_180201eb0(undefined8 param_1,longlong *param_2,longlong param_3,undefined4 param_4,
+shader_build_identifier_string(undefined8 param_1,longlong *param_2,longlong param_3,undefined4 param_4,
              undefined4 param_5,undefined8 param_6,longlong param_7)
 
 {
@@ -2248,10 +2306,13 @@ FUN_180201eb0(undefined8 param_1,longlong *param_2,longlong param_3,undefined4 p
 
 
 
-/* FUN_180202090 @ 0x180202090 */
+// Function: shader_parse_identifier
+// Purpose: Parse a shader technique identifier into numeric fields.
+// Description: Splits the input string by dots and reads the technique type,
+// pass indices and other components.
 
 undefined8
-FUN_180202090(longlong param_1,undefined4 *param_2,longlong *param_3,undefined8 param_4,
+shader_parse_identifier(longlong param_1,undefined4 *param_2,longlong *param_3,undefined8 param_4,
              undefined4 *param_5,undefined2 *param_6,undefined4 *param_7,undefined8 *param_8)
 
 {
@@ -2378,7 +2439,10 @@ FUN_180202090(longlong param_1,undefined4 *param_2,longlong *param_3,undefined8 
 
 
 
-/* material_set_alpha_test_flags @ 0x1802023b0 */
+// Function: material_set_alpha_test_flags
+// Purpose: Register alpha-test shader flag variants.
+// Description: Iterates over diffuse/normal bake shaders and emits alpha-test,
+// detailnormalmap and albedo_multiplier_projection flag combinations.
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -2734,7 +2798,10 @@ LAB_180202952:
 
 
 
-/* material_set_albedo_flags @ 0x180202b90 */
+// Function: material_set_albedo_flags
+// Purpose: Register albedo shader flags for billboard/terrain materials.
+// Description: Looks up the flora_billboard_gbuffer shader and emits flag
+// combinations for alpha_test, albedo_multiplier_projection, etc.
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
@@ -2916,9 +2983,12 @@ void material_set_albedo_flags(undefined8 param_1,undefined8 param_2)
 
 
 
-/* FUN_180202ff0 @ 0x180202ff0 */
+// Function: shader_flag_cache_update
+// Purpose: Rebuild the per-material shader flag cache.
+// Description: Collects shader names, matches them against a material prefix,
+// then updates sorted flag trees and removes stale entries.
 
-void FUN_180202ff0(longlong *param_1)
+void shader_flag_cache_update(longlong *param_1)
 
 {
   PSRWLOCK SRWLock;
@@ -3484,9 +3554,12 @@ LAB_180203817:
 
 
 
-/* FUN_180203ab0 @ 0x180203ab0 */
+// Function: postfx_flag_register_thunk
+// Purpose: Forward a postfx flag registration call.
+// Description: Thunk that calls FUN_18021ba70 with the object data member at
+// offset 0x10 and a default sentinel.
 
-void FUN_180203ab0(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void postfx_flag_register_thunk(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   FUN_18021ba70(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
@@ -3496,9 +3569,12 @@ void FUN_180203ab0(longlong param_1,undefined8 param_2,undefined8 param_3,undefi
 
 
 
-/* FUN_180203ae0 @ 0x180203ae0 */
+// Function: varstring_destructor
+// Purpose: Destroy a variable-length string object.
+// Description: Sets the vftable to rglVarString, releases the internal buffer,
+// resets the string length, then restores the base vftable.
 
-void FUN_180203ae0(longlong param_1)
+void varstring_destructor(longlong param_1)
 
 {
   *(undefined8 *)(param_1 + 8) = rglVarString::vftable;
@@ -3514,9 +3590,12 @@ void FUN_180203ae0(longlong param_1)
 
 
 
-/* FUN_180203b30 @ 0x180203b30 */
+// Function: postfx_flag_register_thunk_2
+// Purpose: Forward a postfx flag registration call.
+// Description: Identical to postfx_flag_register_thunk; compiler-generated
+// duplicate entry point.
 
-void FUN_180203b30(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void postfx_flag_register_thunk_2(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   FUN_18021ba70(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
@@ -3526,7 +3605,10 @@ void FUN_180203b30(longlong param_1,undefined8 param_2,undefined8 param_3,undefi
 
 
 
-/* postfx_set_flags @ 0x180203b60 */
+// Function: postfx_set_flags
+// Purpose: Register post-processing shader flags.
+// Description: Builds a large set of postfx-related shader keywords (motion
+// blur, dof, sunshafts, ssr, hdr, etc.) and emits flag entries for each.
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 

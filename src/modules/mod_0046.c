@@ -5183,7 +5183,7 @@ LAB_1803eb6c2:
     uVar5 = *(undefined4 *)(lVar11 + 0x1c);
   }
   else {
-    lVar11 = FUN_18024f180(DAT_180d91d00,param_1 + 0xa0,0);
+    lVar11 = set_sound_event_callback(DAT_180d91d00,param_1 + 0xa0,0);
     if (lVar11 != 0) {
       lVar15 = FUN_180724280();
       uVar17 = *(uint *)(lVar15 + 0x10);
@@ -5997,7 +5997,7 @@ bool sound_event_set_path(longlong param_1,undefined8 param_2,undefined1 param_3
     piVar9 = (int *)(local_58 + 0x10);
     do {
       if (*piVar9 != 0) {
-        uVar7 = FUN_18024f180(DAT_180d91d00,param_1 + 0xa0,1,param_4,uVar11);
+        uVar7 = set_sound_event_callback(DAT_180d91d00,param_1 + 0xa0,1,param_4,uVar11);
         if ((bVar1) && (cVar6 = sound_event_validate_slots(param_1,uVar7), cVar6 != '\0')) {
           bVar1 = true;
         }
@@ -28464,7 +28464,7 @@ LAB_18040b581:
       local_a0[0] = '\0';
       local_a8 = 0x1c;
       strcpy_s(local_a0,0x40,"Resource Buffers(non pooled)");
-      FUN_1802378d0(extraout_XMM0_Qa_02,iVar11,&local_b8);
+      unclassified_proc_1802378d0(extraout_XMM0_Qa_02,iVar11,&local_b8);
       local_b8 = rglString_base::vftable;
       lVar9 = crash_write_dump(DAT_180d9d9a8,iVar11,0x10,3);
       FUN_18040dd50(uVar24,&local_508);

@@ -1867,7 +1867,7 @@ void FUN_1804b60f0(undefined8 param_1,undefined8 param_2,undefined8 param_3,unde
   undefined4 local_18;
   
   uVar1 = FUN_180722ca0(&local_30,param_3,param_3,param_4,0xfffffffffffffffe);
-  uVar1 = FUN_180240380(DAT_180d91d60,uVar1);
+  uVar1 = unclassified_proc_180240380(DAT_180d91d60,uVar1);
   local_30 = rglVarString::vftable;
   if (local_28 != 0) {
     FUN_18074b280();
@@ -4947,7 +4947,7 @@ void FUN_1804bacf0(UINT param_1)
 {
   HANDLE hProcess;
   
-  FUN_180243630(*(undefined8 *)(DAT_180d91db0 + 400));
+  concurrent_task_base_init_180243630(*(undefined8 *)(DAT_180d91db0 + 400));
   if (DAT_180d9da28 != 0) {
     (**(code **)(DAT_180d9da28 + 0x108))();
   }
@@ -8479,7 +8479,7 @@ void FUN_1804bf800(longlong param_1)
   longlong local_18 [3];
   
   if (*(int *)(param_1 + 0x268) == 0) {
-    FUN_1802404a0(param_1,local_18,param_1);
+    var_string_move_range_1802404a0(param_1,local_18,param_1);
                     /* WARNING: Could not recover jumptable at 0x0001804bf837. Too many branches */
                     /* WARNING: Treating indirect jump as call */
     (**(code **)(*DAT_180d9da28 + 0x70))(DAT_180d9da28,local_18[0] + 0x2b0);
@@ -8557,9 +8557,9 @@ FUN_1804bf9b0(undefined8 *param_1,longlong param_2,undefined8 param_3,undefined1
   local_50 = 0xfffffffffffffffe;
   uVar6 = FUN_180722ca0(&local_48,param_3);
   local_res10 = (longlong **)0x0;
-  lVar1 = FUN_180248990(uVar6,&local_48);
+  lVar1 = unclassified_proc_180248990(uVar6,&local_48);
   if (lVar1 == 0) {
-    lVar1 = FUN_180240380(DAT_180d91d60,&local_48);
+    lVar1 = unclassified_proc_180240380(DAT_180d91d60,&local_48);
     if (lVar1 != 0) {
       if (param_2 != 0) {
         local_res8 = (longlong **)CONCAT71(local_res8._1_7_,*(undefined1 *)(lVar1 + 0x30d));
@@ -8600,7 +8600,7 @@ FUN_1804bf9b0(undefined8 *param_1,longlong param_2,undefined8 param_3,undefined1
     }
     local_res8 = (longlong **)0x0;
     local_res10 = (longlong **)ppplVar3;
-    FUN_180248740(lVar1,ppplVar3);
+    destroy_physx_callback_tree_180248740(lVar1,ppplVar3);
     if (param_2 != 0) {
       local_60 = &local_res8;
       local_res8 = (longlong **)ppplVar3;
@@ -8683,9 +8683,9 @@ FUN_1804bfcc0(undefined8 *param_1,undefined8 param_2,undefined8 param_3,undefine
   local_50 = 0xfffffffffffffffe;
   uVar5 = FUN_180722ca0(&local_48,param_3);
   local_res10 = (longlong **)0x0;
-  lVar1 = FUN_180248990(uVar5,&local_48);
+  lVar1 = unclassified_proc_180248990(uVar5,&local_48);
   if (lVar1 == 0) {
-    lVar1 = FUN_180240380(DAT_180d91d60,&local_48);
+    lVar1 = unclassified_proc_180240380(DAT_180d91d60,&local_48);
     if (lVar1 != 0) {
       local_res8 = (longlong **)CONCAT71(local_res8._1_7_,*(undefined1 *)(lVar1 + 0x30d));
       puVar4 = (undefined8 *)scene_create_attach_object(param_2,&local_60,&local_res8,lVar1,param_5,1,param_8);
@@ -8707,7 +8707,7 @@ FUN_1804bfcc0(undefined8 *param_1,undefined8 param_2,undefined8 param_3,undefine
     }
     local_res8 = (longlong **)0x0;
     local_res10 = (longlong **)ppplVar3;
-    FUN_180248740(lVar1,ppplVar3);
+    destroy_physx_callback_tree_180248740(lVar1,ppplVar3);
     FUN_180345880(ppplVar3,param_5,1);
     if (param_6 != '\0') {
       FUN_18034b780(ppplVar3,param_7);

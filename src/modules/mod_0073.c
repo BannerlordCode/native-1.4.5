@@ -3562,7 +3562,7 @@ FUN_1806f47c0(undefined8 *param_1,longlong param_2,undefined8 param_3,undefined1
     FUN_180722ca0(&local_30,param_3,param_3,param_4,0xfffffffffffffffe);
     lVar1 = *(longlong *)(param_2 + 0x880);
     uVar2 = *(undefined8 *)(*(longlong *)(lVar1 + 0x8b8) + 0x298);
-    uVar4 = FUN_180240380(DAT_180d91d60,&local_30);
+    uVar4 = unclassified_proc_180240380(DAT_180d91d60,&local_30);
     plVar5 = (longlong *)FUN_18035f8f0(uVar2,uVar4,param_4);
     FUN_1805ab790(*(undefined8 *)(lVar1 + 0x940),lVar1);
     if (plVar5 == (longlong *)0x0) {
@@ -7540,7 +7540,7 @@ FUN_1806fa510(undefined4 *param_1,longlong param_2,undefined8 param_3,undefined1
   
   FUN_180722ca0(&local_30,param_3,param_3,param_4,0xfffffffffffffffe);
   uVar1 = *(undefined8 *)(*(longlong *)(param_2 + 0x8b8) + 0x298);
-  uVar3 = FUN_180240380(DAT_180d91d60,&local_30);
+  uVar3 = unclassified_proc_180240380(DAT_180d91d60,&local_30);
   plVar4 = (longlong *)FUN_18035f8f0(uVar1,uVar3,param_4);
   FUN_1805ab790(*(undefined8 *)(param_2 + 0x940),param_2);
   if (plVar4 == (longlong *)0x0) {

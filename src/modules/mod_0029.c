@@ -1,10 +1,19 @@
-/* Module 29: address range 0x180232bd0 .. 0x180251fe0 */
-/* 250 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
+/*
+ * Module: mod_0029.c
+ * Purpose: Benchmark, graphics settings, prefab/entity serialization, skinned decals, and FMOD sound manager wrappers
+ *
+ * Context: Auto-split from TaleWorlds.Native.c (Ghidra decompilation).
+ * Notes: Contains a mix of benchmark UI, graphics settings, prefab serialization,
+ *        skinned decal loading, GPU morph registration, and FMOD sound manager wrappers.
+ */
 #include "../TaleWorlds.Native.h"
 
-/* FUN_180232bd0 @ 0x180232bd0 */
+// Function: string_init_assign
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x180232bd0. Inferred rename for mod_0029 function.
+/* string_init_assign @ 0x180232bd0 */
 
-void FUN_180232bd0(longlong param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
+void string_init_assign(longlong param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 uVar1;
@@ -26,9 +35,12 @@ void FUN_180232bd0(longlong param_1,undefined8 *param_2,undefined8 param_3,undef
 
 
 
-/* FUN_180232c40 @ 0x180232c40 */
+// Function: string_init_default
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x180232c40. Inferred rename for mod_0029 function.
+/* string_init_default @ 0x180232c40 */
 
-undefined8 * FUN_180232c40(undefined8 *param_1)
+undefined8 * string_init_default(undefined8 *param_1)
 
 {
   *param_1 = rglString_base::vftable;
@@ -52,9 +64,12 @@ undefined8 * FUN_180232c40(undefined8 *param_1)
 
 
 
-/* FUN_180232cb0 @ 0x180232cb0 */
+// Function: string_concat_or_assign
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x180232cb0. Inferred rename for mod_0029 function.
+/* string_concat_or_assign @ 0x180232cb0 */
 
-longlong * FUN_180232cb0(longlong *param_1,longlong param_2,undefined8 param_3,ulonglong param_4)
+longlong * string_concat_or_assign(longlong *param_1,longlong param_2,undefined8 param_3,ulonglong param_4)
 
 {
   byte bVar1;
@@ -143,7 +158,7 @@ LAB_180232e47:
 LAB_180232e4a:
       plVar4 = (longlong *)0x0;
       if (plVar5 != (longlong *)0x0) {
-        FUN_180233290(param_1,&local_res8,plVar5,param_4,param_2);
+        set_struct_field_20(param_1,&local_res8,plVar5,param_4,param_2);
         goto LAB_180232e7b;
       }
     }
@@ -181,7 +196,7 @@ LAB_180232e4a:
     }
   }
 LAB_180232e68:
-  plVar5 = (longlong *)FUN_1802330c0(param_1,local_18,plVar4,param_2);
+  plVar5 = (longlong *)unclassified_proc_1802330c0(param_1,local_18,plVar4,param_2);
   local_res8 = *plVar5;
 LAB_180232e7b:
   return (longlong *)(local_res8 + 0x40);
@@ -190,21 +205,27 @@ LAB_180232e7b:
 
 
 
-/* FUN_180232e90 @ 0x180232e90 */
+// Function: unclassified_proc
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180232e90. Inferred rename for mod_0029 function.
+/* unclassified_proc @ 0x180232e90 */
 
-void FUN_180232e90(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void unclassified_proc(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-  FUN_180232eb0(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
+  destroy_var_string_list(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
   return;
 }
 
 
 
 
-/* FUN_180232eb0 @ 0x180232eb0 */
+// Function: destroy_var_string_list
+// Purpose: derived from primary external callee
+// Description: Address 0x180232eb0. Inferred rename for mod_0029 function.
+/* destroy_var_string_list @ 0x180232eb0 */
 
-void FUN_180232eb0(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
+void destroy_var_string_list(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 *puVar1;
@@ -213,7 +234,7 @@ void FUN_180232eb0(undefined8 param_1,undefined8 *param_2,undefined8 param_3,und
   if (param_2 != (undefined8 *)0x0) {
     uVar2 = 0xfffffffffffffffe;
     do {
-      FUN_180232eb0(param_1,*param_2,param_3,param_4,uVar2);
+      destroy_var_string_list(param_1,*param_2,param_3,param_4,uVar2);
       puVar1 = (undefined8 *)param_2[1];
       var_string_list_destroy_d(param_2 + 8,param_2[10]);
       param_2[4] = rglVarString::vftable;
@@ -233,10 +254,13 @@ void FUN_180232eb0(undefined8 param_1,undefined8 *param_2,undefined8 param_3,und
 
 
 
-/* FUN_180232f70 @ 0x180232f70 */
+// Function: map_insert_node_str_60_180232f70
+// Purpose: derived from primary external callee
+// Description: Address 0x180232f70. Inferred rename for mod_0029 function.
+/* map_insert_node_str_60_180232f70 @ 0x180232f70 */
 
 undefined8 *
-FUN_180232f70(longlong *param_1,undefined8 *param_2,undefined8 param_3,longlong *param_4,
+map_insert_node_str_60_180232f70(longlong *param_1,undefined8 *param_2,undefined8 param_3,longlong *param_4,
              longlong param_5)
 
 {
@@ -308,9 +332,12 @@ LAB_180233084:
 
 
 
-/* FUN_1802330c0 @ 0x1802330c0 */
+// Function: unclassified_proc_1802330c0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x1802330c0. Inferred rename for mod_0029 function.
+/* unclassified_proc_1802330c0 @ 0x1802330c0 */
 
-longlong * FUN_1802330c0(undefined8 *param_1,longlong *param_2,undefined8 param_3,longlong param_4)
+longlong * unclassified_proc_1802330c0(undefined8 *param_1,longlong *param_2,undefined8 param_3,longlong param_4)
 
 {
   byte bVar1;
@@ -421,10 +448,13 @@ LAB_1802331f0:
 
 
 
-/* FUN_180233290 @ 0x180233290 */
+// Function: set_struct_field_20
+// Purpose: derived from structural pattern
+// Description: Address 0x180233290. Inferred rename for mod_0029 function.
+/* set_struct_field_20 @ 0x180233290 */
 
 longlong *
-FUN_180233290(longlong param_1,longlong *param_2,longlong param_3,undefined8 param_4,
+set_struct_field_20(longlong param_1,longlong *param_2,longlong param_3,undefined8 param_4,
              longlong param_5)
 
 {
@@ -475,9 +505,12 @@ LAB_180233305:
 
 
 
-/* FUN_180233390 @ 0x180233390 */
+// Function: destroy_var_string_list_180233390
+// Purpose: derived from primary external callee
+// Description: Address 0x180233390. Inferred rename for mod_0029 function.
+/* destroy_var_string_list_180233390 @ 0x180233390 */
 
-void FUN_180233390(undefined8 *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void destroy_var_string_list_180233390(undefined8 *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   var_string_list_destroy_d(param_1 + 4,param_1[6],param_3,param_4,0xfffffffffffffffe);
@@ -494,11 +527,14 @@ void FUN_180233390(undefined8 *param_1,undefined8 param_2,undefined8 param_3,und
 
 
 
-/* FUN_1802333f0 @ 0x1802333f0 */
+// Function: benchmark_fps_present
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x1802333f0. Inferred rename for mod_0029 function.
+/* benchmark_fps_present @ 0x1802333f0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_1802333f0(longlong param_1)
+void benchmark_fps_present(longlong param_1)
 
 {
   float fVar1;
@@ -922,11 +958,14 @@ void FUN_1802333f0(longlong param_1)
 
 
 
-/* FUN_180233f70 @ 0x180233f70 */
+// Function: benchmark_summary_present
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x180233f70. Inferred rename for mod_0029 function.
+/* benchmark_summary_present @ 0x180233f70 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180233f70(longlong param_1)
+void benchmark_summary_present(longlong param_1)
 
 {
   float fVar1;
@@ -1150,13 +1189,16 @@ void FUN_180233f70(longlong param_1)
 
 
 
-/* FUN_180234720 @ 0x180234720 */
+// Function: graphics_settings_ui
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x180234720. Inferred rename for mod_0029 function.
+/* graphics_settings_ui @ 0x180234720 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Removing unreachable block (ram,0x000180234e22) */
 /* WARNING: Removing unreachable block (ram,0x000180234e28) */
 
-void FUN_180234720(undefined8 param_1,int param_2,undefined ***param_3)
+void graphics_settings_ui(undefined8 param_1,int param_2,undefined ***param_3)
 
 {
   float fVar1;
@@ -1301,7 +1343,7 @@ void FUN_180234720(undefined8 param_1,int param_2,undefined ***param_3)
         uVar20 = (int)uVar22 + 1;
         uVar22 = (ulonglong)uVar20;
       }
-      FUN_180236cf0(ppuVar16,ppuVar29,(longlong)(int)(uVar20 - 1) * 2,local_1d8);
+      unclassified_proc_180236cf0(ppuVar16,ppuVar29,(longlong)(int)(uVar20 - 1) * 2,local_1d8);
       if (lVar26 < 0x1d) {
         insertion_sort_float(ppuVar16,ppuVar29);
       }
@@ -1376,7 +1418,7 @@ void FUN_180234720(undefined8 param_1,int param_2,undefined ***param_3)
         uVar21 = (int)uVar22 + 1;
         uVar22 = (ulonglong)uVar21;
       }
-      FUN_180236cf0(ppuVar29,ppuVar16,(longlong)(int)(uVar21 - 1) * 2,local_1d8);
+      unclassified_proc_180236cf0(ppuVar29,ppuVar16,(longlong)(int)(uVar21 - 1) * 2,local_1d8);
       ppuVar25 = ppuVar29;
       if (lVar26 < 0x1d) {
         while (ppuVar25 = (undefined **)((longlong)ppuVar25 + 4), ppuVar25 != ppuVar16) {
@@ -1506,7 +1548,7 @@ void FUN_180234720(undefined8 param_1,int param_2,undefined ***param_3)
         memcpy(local_1f0 + local_1e8,ppuVar29,(longlong)((int)lVar26 + 2));
         local_1e8 = uVar20;
       }
-      iVar9 = FUN_180237880();
+      iVar9 = unclassified_proc_180237880();
       pcVar27 = "Very Low";
       if (iVar9 == 0) {
         pcVar31 = "Very Low";
@@ -1527,7 +1569,7 @@ void FUN_180234720(undefined8 param_1,int param_2,undefined ***param_3)
         }
       }
       FUN_180723470(&local_1f8,"\nAntialiasing Technique, %s\n",pcVar31);
-      iVar9 = FUN_180237830();
+      iVar9 = unclassified_proc_180237830();
       if (iVar9 == 0) {
         pcVar31 = "Very Low";
       }
@@ -1547,7 +1589,7 @@ void FUN_180234720(undefined8 param_1,int param_2,undefined ***param_3)
         }
       }
       FUN_180723470(&local_1f8,"Character Detail, %s\n",pcVar31);
-      iVar9 = FUN_1802377e0();
+      iVar9 = unclassified_proc_1802377e0();
       if (iVar9 == 0) {
         pcVar31 = "Very Low";
       }
@@ -1608,7 +1650,7 @@ void FUN_180234720(undefined8 param_1,int param_2,undefined ***param_3)
         }
       }
       FUN_180723470(&local_1f8,"Enable Flora Sway, %s\n",pcVar31);
-      iVar9 = FUN_180237790();
+      iVar9 = unclassified_proc_180237790();
       if (iVar9 == 0) {
         pcVar31 = "Very Low";
       }
@@ -1659,7 +1701,7 @@ void FUN_180234720(undefined8 param_1,int param_2,undefined ***param_3)
         }
       }
       FUN_180723470(&local_1f8,"Foliage Quality, %s\n",pcVar31);
-      iVar9 = FUN_180237750();
+      iVar9 = unclassified_proc_180237750();
       if (iVar9 == 0) {
         pcVar31 = "Very Low";
       }
@@ -1679,7 +1721,7 @@ void FUN_180234720(undefined8 param_1,int param_2,undefined ***param_3)
         }
       }
       FUN_180723470(&local_1f8,"Lighting Quality, %s\n",pcVar31);
-      iVar9 = FUN_180237700();
+      iVar9 = unclassified_proc_180237700();
       if (iVar9 == 0) {
         pcVar31 = "Very Low";
       }
@@ -1719,7 +1761,7 @@ void FUN_180234720(undefined8 param_1,int param_2,undefined ***param_3)
         }
       }
       FUN_180723470(&local_1f8,"Occlusion Technique, %s\n",pcVar31);
-      iVar9 = FUN_1802376c0();
+      iVar9 = unclassified_proc_1802376c0();
       if (iVar9 == 0) {
         pcVar31 = "Very Low";
       }
@@ -1739,7 +1781,7 @@ void FUN_180234720(undefined8 param_1,int param_2,undefined ***param_3)
         }
       }
       FUN_180723470(&local_1f8,"Particle Detail, %s\n",pcVar31);
-      iVar9 = FUN_180237680();
+      iVar9 = unclassified_proc_180237680();
       if (iVar9 == 0) {
         pcVar31 = "Very Low";
       }
@@ -1971,7 +2013,7 @@ LAB_1802352f8:
         pcVar31 = "Very High";
       }
       FUN_180723470(&local_1f8,"Postfx Vignette, %s\n",pcVar31);
-      iVar9 = FUN_180237640();
+      iVar9 = unclassified_proc_180237640();
       if (iVar9 == 0) {
         pcVar31 = "Very Low";
       }
@@ -2013,7 +2055,7 @@ LAB_1802356dd:
         }
       }
       FUN_180723470(&local_1f8,"Shadow map Filtering, %s\n",pcVar31);
-      iVar9 = FUN_1802375f0();
+      iVar9 = unclassified_proc_1802375f0();
       if (iVar9 == 0) {
         pcVar31 = "Very Low";
       }
@@ -2053,7 +2095,7 @@ LAB_1802356dd:
         }
       }
       FUN_180723470(&local_1f8,"Shadow map Type, %s\n",pcVar31);
-      iVar9 = FUN_1802375b0();
+      iVar9 = unclassified_proc_1802375b0();
       if (iVar9 == 0) {
         pcVar31 = "Very Low";
       }
@@ -2093,7 +2135,7 @@ LAB_1802356dd:
         }
       }
       FUN_180723470(&local_1f8,"Tesselation, %s\n",pcVar31);
-      iVar9 = FUN_180237560();
+      iVar9 = unclassified_proc_180237560();
       if (iVar9 == 0) {
         pcVar31 = "Very Low";
       }
@@ -2113,7 +2155,7 @@ LAB_1802356dd:
         }
       }
       FUN_180723470(&local_1f8,"Texture Budget, %s\n",pcVar31);
-      iVar9 = FUN_180237510();
+      iVar9 = unclassified_proc_180237510();
       if (iVar9 == 0) {
         pcVar31 = "Very Low";
       }
@@ -2133,7 +2175,7 @@ LAB_1802356dd:
         }
       }
       FUN_180723470(&local_1f8,"Texture Filtering, %s\n",pcVar31);
-      iVar9 = FUN_1802374e0();
+      iVar9 = unclassified_proc_1802374e0();
       if (iVar9 == 0) {
         pcVar31 = "Very Low";
       }
@@ -2153,7 +2195,7 @@ LAB_1802356dd:
         }
       }
       FUN_180723470(&local_1f8,"Texture Quality, %s\n",pcVar31);
-      iVar9 = FUN_1802374b0();
+      iVar9 = unclassified_proc_1802374b0();
       if (iVar9 != 0) {
         if (iVar9 == 1) {
           pcVar27 = "Low";
@@ -2450,7 +2492,7 @@ LAB_180235ed8:
     FUN_180722f70(DAT_180d95ec8,param_3);
   }
   else if (param_2 == 4) {
-    FUN_180236750(DAT_180d95ec8);
+    benchmark_select_scenario(DAT_180d95ec8);
     *(undefined4 *)(lVar28 + 0xdc) = 1;
   }
 LAB_1802361ff:
@@ -2518,7 +2560,7 @@ LAB_180236026:
 LAB_180236180:
   param_3 = local_128;
   if (DAT_180d8dce0 != '\0') {
-    FUN_180236270(lVar28);
+    insertion_sort_float_180236270(lVar28);
   }
 LAB_18023619c:
   *(undefined8 *)(lVar28 + 0x70) = *(undefined8 *)(lVar28 + 0x68);
@@ -2536,9 +2578,12 @@ LAB_18023619c:
 
 
 
-/* FUN_180236270 @ 0x180236270 */
+// Function: insertion_sort_float_180236270
+// Purpose: derived from primary external callee
+// Description: Address 0x180236270. Inferred rename for mod_0029 function.
+/* insertion_sort_float_180236270 @ 0x180236270 */
 
-void FUN_180236270(longlong param_1)
+void insertion_sort_float_180236270(longlong param_1)
 
 {
   float fVar1;
@@ -2588,7 +2633,7 @@ void FUN_180236270(longlong param_1)
       uVar20 = (int)uVar27 + 1;
       uVar27 = (ulonglong)uVar20;
     }
-    FUN_180236e10(pfVar4,pfVar25,(longlong)(int)(uVar20 - 1) * 2,0);
+    unclassified_proc_180236e10(pfVar4,pfVar25,(longlong)(int)(uVar20 - 1) * 2,0);
     if (lVar24 < 0x1d) {
       insertion_sort_float(pfVar4,pfVar25);
     }
@@ -2617,7 +2662,7 @@ void FUN_180236270(longlong param_1)
       uVar21 = (int)uVar27 + 1;
       uVar27 = (ulonglong)uVar21;
     }
-    FUN_180236e10(pfVar4,pfVar25,(longlong)(int)(uVar21 - 1) * 2,0);
+    unclassified_proc_180236e10(pfVar4,pfVar25,(longlong)(int)(uVar21 - 1) * 2,0);
     if (lVar24 < 0x1d) {
       insertion_sort_float(pfVar4,pfVar25);
     }
@@ -2739,9 +2784,12 @@ void FUN_180236270(longlong param_1)
 
 
 
-/* FUN_180236750 @ 0x180236750 */
+// Function: benchmark_select_scenario
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x180236750. Inferred rename for mod_0029 function.
+/* benchmark_select_scenario @ 0x180236750 */
 
-void FUN_180236750(longlong param_1)
+void benchmark_select_scenario(longlong param_1)
 
 {
   undefined8 uVar1;
@@ -3055,74 +3103,12 @@ void FUN_180236750(longlong param_1)
 
 
 
-/* FUN_180236cf0 @ 0x180236cf0 */
+// Function: unclassified_proc_180236cf0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180236cf0. Inferred rename for mod_0029 function.
+/* unclassified_proc_180236cf0 @ 0x180236cf0 */
 
-void FUN_180236cf0(float *param_1,float *param_2,longlong param_3,undefined1 param_4)
-
-{
-  float fVar1;
-  float fVar2;
-  ulonglong uVar3;
-  longlong lVar4;
-  float *pfVar5;
-  float *pfVar6;
-  float fVar7;
-  float fVar8;
-  
-  uVar3 = (longlong)param_2 - (longlong)param_1;
-  while ((0x70 < (longlong)(uVar3 & 0xfffffffffffffffc) && (0 < param_3))) {
-    lVar4 = (longlong)param_2 - (longlong)param_1 >> 2;
-    if (lVar4 < 0) {
-      lVar4 = lVar4 + 1;
-    }
-    fVar7 = *param_1;
-    fVar1 = param_2[-1];
-    fVar2 = param_1[lVar4 >> 1];
-    fVar8 = fVar7;
-    if (fVar7 < fVar2) {
-      fVar8 = fVar2;
-      fVar2 = fVar7;
-    }
-    pfVar5 = param_2;
-    pfVar6 = param_1;
-    if ((fVar1 <= fVar8) && (fVar8 = fVar2, fVar2 < fVar1)) {
-      fVar8 = fVar1;
-    }
-    while( true ) {
-      while (fVar7 < fVar8) {
-        fVar7 = pfVar6[1];
-        pfVar6 = pfVar6 + 1;
-      }
-      pfVar5 = pfVar5 + -1;
-      fVar1 = *pfVar5;
-      while (fVar8 < fVar1) {
-        pfVar5 = pfVar5 + -1;
-        fVar1 = *pfVar5;
-      }
-      if (pfVar5 <= pfVar6) break;
-      fVar1 = *pfVar6;
-      *pfVar6 = *pfVar5;
-      *pfVar5 = fVar1;
-      fVar7 = pfVar6[1];
-      pfVar6 = pfVar6 + 1;
-    }
-    param_3 = param_3 + -1;
-    FUN_180236cf0(pfVar6,param_2,param_3,param_4);
-    uVar3 = (longlong)pfVar6 - (longlong)param_1;
-    param_2 = pfVar6;
-  }
-  if (param_3 == 0) {
-    FUN_180236f30(param_1,param_2,param_2,param_4);
-  }
-  return;
-}
-
-
-
-
-/* FUN_180236e10 @ 0x180236e10 */
-
-void FUN_180236e10(float *param_1,float *param_2,longlong param_3,undefined1 param_4)
+void unclassified_proc_180236cf0(float *param_1,float *param_2,longlong param_3,undefined1 param_4)
 
 {
   float fVar1;
@@ -3172,12 +3158,12 @@ void FUN_180236e10(float *param_1,float *param_2,longlong param_3,undefined1 par
       pfVar6 = pfVar6 + 1;
     }
     param_3 = param_3 + -1;
-    FUN_180236e10(pfVar6,param_2,param_3,param_4);
+    unclassified_proc_180236cf0(pfVar6,param_2,param_3,param_4);
     uVar3 = (longlong)pfVar6 - (longlong)param_1;
     param_2 = pfVar6;
   }
   if (param_3 == 0) {
-    FUN_1802371f0(param_1,param_2,param_2,param_4);
+    unclassified_proc_180236f30(param_1,param_2,param_2,param_4);
   }
   return;
 }
@@ -3185,9 +3171,80 @@ void FUN_180236e10(float *param_1,float *param_2,longlong param_3,undefined1 par
 
 
 
-/* FUN_180236f30 @ 0x180236f30 */
+// Function: unclassified_proc_180236e10
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180236e10. Inferred rename for mod_0029 function.
+/* unclassified_proc_180236e10 @ 0x180236e10 */
 
-void FUN_180236f30(float *param_1,float *param_2,float *param_3)
+void unclassified_proc_180236e10(float *param_1,float *param_2,longlong param_3,undefined1 param_4)
+
+{
+  float fVar1;
+  float fVar2;
+  ulonglong uVar3;
+  longlong lVar4;
+  float *pfVar5;
+  float *pfVar6;
+  float fVar7;
+  float fVar8;
+  
+  uVar3 = (longlong)param_2 - (longlong)param_1;
+  while ((0x70 < (longlong)(uVar3 & 0xfffffffffffffffc) && (0 < param_3))) {
+    lVar4 = (longlong)param_2 - (longlong)param_1 >> 2;
+    if (lVar4 < 0) {
+      lVar4 = lVar4 + 1;
+    }
+    fVar7 = *param_1;
+    fVar1 = param_2[-1];
+    fVar2 = param_1[lVar4 >> 1];
+    fVar8 = fVar7;
+    if (fVar7 < fVar2) {
+      fVar8 = fVar2;
+      fVar2 = fVar7;
+    }
+    pfVar5 = param_2;
+    pfVar6 = param_1;
+    if ((fVar1 <= fVar8) && (fVar8 = fVar2, fVar2 < fVar1)) {
+      fVar8 = fVar1;
+    }
+    while( true ) {
+      while (fVar7 < fVar8) {
+        fVar7 = pfVar6[1];
+        pfVar6 = pfVar6 + 1;
+      }
+      pfVar5 = pfVar5 + -1;
+      fVar1 = *pfVar5;
+      while (fVar8 < fVar1) {
+        pfVar5 = pfVar5 + -1;
+        fVar1 = *pfVar5;
+      }
+      if (pfVar5 <= pfVar6) break;
+      fVar1 = *pfVar6;
+      *pfVar6 = *pfVar5;
+      *pfVar5 = fVar1;
+      fVar7 = pfVar6[1];
+      pfVar6 = pfVar6 + 1;
+    }
+    param_3 = param_3 + -1;
+    unclassified_proc_180236e10(pfVar6,param_2,param_3,param_4);
+    uVar3 = (longlong)pfVar6 - (longlong)param_1;
+    param_2 = pfVar6;
+  }
+  if (param_3 == 0) {
+    unclassified_proc_1802371f0(param_1,param_2,param_2,param_4);
+  }
+  return;
+}
+
+
+
+
+// Function: unclassified_proc_180236f30
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180236f30. Inferred rename for mod_0029 function.
+/* unclassified_proc_180236f30 @ 0x180236f30 */
+
+void unclassified_proc_180236f30(float *param_1,float *param_2,float *param_3)
 
 {
   float fVar1;
@@ -3320,9 +3377,12 @@ void FUN_180236f30(float *param_1,float *param_2,float *param_3)
 
 
 
-/* FUN_1802371f0 @ 0x1802371f0 */
+// Function: unclassified_proc_1802371f0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x1802371f0. Inferred rename for mod_0029 function.
+/* unclassified_proc_1802371f0 @ 0x1802371f0 */
 
-void FUN_1802371f0(float *param_1,float *param_2,float *param_3)
+void unclassified_proc_1802371f0(float *param_1,float *param_2,float *param_3)
 
 {
   float fVar1;
@@ -3455,9 +3515,12 @@ void FUN_1802371f0(float *param_1,float *param_2,float *param_3)
 
 
 
-/* FUN_1802374b0 @ 0x1802374b0 */
+// Function: unclassified_proc_1802374b0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x1802374b0. Inferred rename for mod_0029 function.
+/* unclassified_proc_1802374b0 @ 0x1802374b0 */
 
-undefined8 FUN_1802374b0(void)
+undefined8 unclassified_proc_1802374b0(void)
 
 {
   int iVar1;
@@ -3480,9 +3543,12 @@ undefined8 FUN_1802374b0(void)
 
 
 
-/* FUN_1802374e0 @ 0x1802374e0 */
+// Function: unclassified_proc_1802374e0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x1802374e0. Inferred rename for mod_0029 function.
+/* unclassified_proc_1802374e0 @ 0x1802374e0 */
 
-undefined8 FUN_1802374e0(void)
+undefined8 unclassified_proc_1802374e0(void)
 
 {
   int iVar1;
@@ -3505,9 +3571,12 @@ undefined8 FUN_1802374e0(void)
 
 
 
-/* FUN_180237510 @ 0x180237510 */
+// Function: unclassified_proc_180237510
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180237510. Inferred rename for mod_0029 function.
+/* unclassified_proc_180237510 @ 0x180237510 */
 
-undefined8 FUN_180237510(void)
+undefined8 unclassified_proc_180237510(void)
 
 {
   int iVar1;
@@ -3536,9 +3605,12 @@ undefined8 FUN_180237510(void)
 
 
 
-/* FUN_180237560 @ 0x180237560 */
+// Function: unclassified_proc_180237560
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180237560. Inferred rename for mod_0029 function.
+/* unclassified_proc_180237560 @ 0x180237560 */
 
-undefined8 FUN_180237560(void)
+undefined8 unclassified_proc_180237560(void)
 
 {
   int iVar1;
@@ -3564,9 +3636,12 @@ undefined8 FUN_180237560(void)
 
 
 
-/* FUN_1802375b0 @ 0x1802375b0 */
+// Function: unclassified_proc_1802375b0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x1802375b0. Inferred rename for mod_0029 function.
+/* unclassified_proc_1802375b0 @ 0x1802375b0 */
 
-undefined8 FUN_1802375b0(void)
+undefined8 unclassified_proc_1802375b0(void)
 
 {
   int iVar1;
@@ -3589,9 +3664,12 @@ undefined8 FUN_1802375b0(void)
 
 
 
-/* FUN_1802375f0 @ 0x1802375f0 */
+// Function: unclassified_proc_1802375f0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x1802375f0. Inferred rename for mod_0029 function.
+/* unclassified_proc_1802375f0 @ 0x1802375f0 */
 
-undefined8 FUN_1802375f0(void)
+undefined8 unclassified_proc_1802375f0(void)
 
 {
   int iVar1;
@@ -3617,9 +3695,12 @@ undefined8 FUN_1802375f0(void)
 
 
 
-/* FUN_180237640 @ 0x180237640 */
+// Function: unclassified_proc_180237640
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180237640. Inferred rename for mod_0029 function.
+/* unclassified_proc_180237640 @ 0x180237640 */
 
-undefined8 FUN_180237640(void)
+undefined8 unclassified_proc_180237640(void)
 
 {
   int iVar1;
@@ -3642,9 +3723,12 @@ undefined8 FUN_180237640(void)
 
 
 
-/* FUN_180237680 @ 0x180237680 */
+// Function: unclassified_proc_180237680
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180237680. Inferred rename for mod_0029 function.
+/* unclassified_proc_180237680 @ 0x180237680 */
 
-undefined8 FUN_180237680(void)
+undefined8 unclassified_proc_180237680(void)
 
 {
   int iVar1;
@@ -3667,9 +3751,12 @@ undefined8 FUN_180237680(void)
 
 
 
-/* FUN_1802376c0 @ 0x1802376c0 */
+// Function: unclassified_proc_1802376c0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x1802376c0. Inferred rename for mod_0029 function.
+/* unclassified_proc_1802376c0 @ 0x1802376c0 */
 
-undefined8 FUN_1802376c0(void)
+undefined8 unclassified_proc_1802376c0(void)
 
 {
   int iVar1;
@@ -3692,9 +3779,12 @@ undefined8 FUN_1802376c0(void)
 
 
 
-/* FUN_180237700 @ 0x180237700 */
+// Function: unclassified_proc_180237700
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180237700. Inferred rename for mod_0029 function.
+/* unclassified_proc_180237700 @ 0x180237700 */
 
-undefined8 FUN_180237700(void)
+undefined8 unclassified_proc_180237700(void)
 
 {
   int iVar1;
@@ -3723,9 +3813,12 @@ undefined8 FUN_180237700(void)
 
 
 
-/* FUN_180237750 @ 0x180237750 */
+// Function: unclassified_proc_180237750
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180237750. Inferred rename for mod_0029 function.
+/* unclassified_proc_180237750 @ 0x180237750 */
 
-undefined8 FUN_180237750(void)
+undefined8 unclassified_proc_180237750(void)
 
 {
   int iVar1;
@@ -3748,9 +3841,12 @@ undefined8 FUN_180237750(void)
 
 
 
-/* FUN_180237790 @ 0x180237790 */
+// Function: unclassified_proc_180237790
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180237790. Inferred rename for mod_0029 function.
+/* unclassified_proc_180237790 @ 0x180237790 */
 
-undefined8 FUN_180237790(void)
+undefined8 unclassified_proc_180237790(void)
 
 {
   int iVar1;
@@ -3779,9 +3875,12 @@ undefined8 FUN_180237790(void)
 
 
 
-/* FUN_1802377e0 @ 0x1802377e0 */
+// Function: unclassified_proc_1802377e0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x1802377e0. Inferred rename for mod_0029 function.
+/* unclassified_proc_1802377e0 @ 0x1802377e0 */
 
-undefined8 FUN_1802377e0(void)
+undefined8 unclassified_proc_1802377e0(void)
 
 {
   int iVar1;
@@ -3810,9 +3909,12 @@ undefined8 FUN_1802377e0(void)
 
 
 
-/* FUN_180237830 @ 0x180237830 */
+// Function: unclassified_proc_180237830
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180237830. Inferred rename for mod_0029 function.
+/* unclassified_proc_180237830 @ 0x180237830 */
 
-undefined8 FUN_180237830(void)
+undefined8 unclassified_proc_180237830(void)
 
 {
   int iVar1;
@@ -3841,9 +3943,12 @@ undefined8 FUN_180237830(void)
 
 
 
-/* FUN_180237880 @ 0x180237880 */
+// Function: unclassified_proc_180237880
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180237880. Inferred rename for mod_0029 function.
+/* unclassified_proc_180237880 @ 0x180237880 */
 
-undefined8 FUN_180237880(void)
+undefined8 unclassified_proc_180237880(void)
 
 {
   int iVar1;
@@ -3872,11 +3977,14 @@ undefined8 FUN_180237880(void)
 
 
 
-/* FUN_1802378d0 @ 0x1802378d0 */
+// Function: unclassified_proc_1802378d0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x1802378d0. Inferred rename for mod_0029 function.
+/* unclassified_proc_1802378d0 @ 0x1802378d0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_1802378d0(undefined8 param_1,int param_2,longlong param_3)
+void unclassified_proc_1802378d0(undefined8 param_1,int param_2,longlong param_3)
 
 {
   byte bVar1;
@@ -3981,7 +4089,7 @@ LAB_180237a2c:
       pcVar11 = *(char **)(param_3 + 8);
     }
     strcpy_s(local_80,0x40,pcVar11);
-    piVar5 = (int *)FUN_180237d60(puVar9,&local_98);
+    piVar5 = (int *)unclassified_proc_180237d60(puVar9,&local_98);
     *piVar5 = param_2;
   }
   else {
@@ -3994,7 +4102,7 @@ LAB_180237a2c:
       pcVar11 = *(char **)(param_3 + 8);
     }
     strcpy_s(local_80,0x40,pcVar11);
-    piVar5 = (int *)FUN_180237d60(puVar9,&local_98);
+    piVar5 = (int *)unclassified_proc_180237d60(puVar9,&local_98);
     iVar10 = *piVar5;
     local_f8 = rglConstString<64>::vftable;
     local_f0 = local_e0;
@@ -4005,7 +4113,7 @@ LAB_180237a2c:
       pcVar11 = *(char **)(param_3 + 8);
     }
     strcpy_s((char *)local_e0,0x40,pcVar11);
-    piVar5 = (int *)FUN_180237d60(puVar9,&local_f8);
+    piVar5 = (int *)unclassified_proc_180237d60(puVar9,&local_f8);
     *piVar5 = iVar10 + param_2;
   }
   return;
@@ -4014,11 +4122,14 @@ LAB_180237a2c:
 
 
 
-/* FUN_180237b90 @ 0x180237b90 */
+// Function: format_double_2f
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x180237b90. Inferred rename for mod_0029 function.
+/* format_double_2f @ 0x180237b90 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined8 * FUN_180237b90(undefined8 *param_1,double param_2,undefined8 param_3,undefined8 param_4)
+undefined8 * format_double_2f(undefined8 *param_1,double param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined4 uVar1;
@@ -4080,9 +4191,12 @@ undefined8 * FUN_180237b90(undefined8 *param_1,double param_2,undefined8 param_3
 
 
 
-/* FUN_180237d60 @ 0x180237d60 */
+// Function: unclassified_proc_180237d60
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180237d60. Inferred rename for mod_0029 function.
+/* unclassified_proc_180237d60 @ 0x180237d60 */
 
-undefined8 * FUN_180237d60(undefined8 *param_1,longlong param_2)
+undefined8 * unclassified_proc_180237d60(undefined8 *param_1,longlong param_2)
 
 {
   byte bVar1;
@@ -4152,17 +4266,20 @@ LAB_180237e27:
       if ((int)(bVar1 - uVar5) < 1) goto LAB_180237e27;
     }
   }
-  plVar4 = (longlong *)FUN_180237e60(param_1,local_res8,lVar9,puVar10,param_2);
+  plVar4 = (longlong *)construct_conststring64(param_1,local_res8,lVar9,puVar10,param_2);
   return (undefined8 *)(*plVar4 + 0x78);
 }
 
 
 
 
-/* FUN_180237e60 @ 0x180237e60 */
+// Function: construct_conststring64
+// Purpose: derived from primary external callee
+// Description: Address 0x180237e60. Inferred rename for mod_0029 function.
+/* construct_conststring64 @ 0x180237e60 */
 
 undefined8 *
-FUN_180237e60(longlong *param_1,undefined8 *param_2,undefined8 param_3,longlong *param_4,
+construct_conststring64(longlong *param_1,undefined8 *param_2,undefined8 param_3,longlong *param_4,
              longlong param_5)
 
 {
@@ -4196,7 +4313,7 @@ LAB_180237f67:
       uVar9 = (ulonglong)plVar8 & 0xffffffffffffff00;
 LAB_180237f6a:
       if (plVar5 != (longlong *)0x0) {
-        FUN_1802380f0(param_1,param_2,plVar5,uVar9,param_5);
+        construct_conststring64_1802380f0(param_1,param_2,plVar5,uVar9,param_5);
         return param_2;
       }
     }
@@ -4321,10 +4438,13 @@ LAB_1802380ca:
 
 
 
-/* FUN_1802380f0 @ 0x1802380f0 */
+// Function: construct_conststring64_1802380f0
+// Purpose: derived from primary external callee
+// Description: Address 0x1802380f0. Inferred rename for mod_0029 function.
+/* construct_conststring64_1802380f0 @ 0x1802380f0 */
 
 longlong *
-FUN_1802380f0(longlong param_1,longlong *param_2,longlong param_3,undefined8 param_4,
+construct_conststring64_1802380f0(longlong param_1,longlong *param_2,longlong param_3,undefined8 param_4,
              longlong param_5)
 
 {
@@ -4367,11 +4487,14 @@ LAB_180238164:
 
 
 
-/* FUN_1802381d0 @ 0x1802381d0 */
+// Function: async_io_dequeue_completed_1802381d0
+// Purpose: derived from primary external callee
+// Description: Address 0x1802381d0. Inferred rename for mod_0029 function.
+/* async_io_dequeue_completed_1802381d0 @ 0x1802381d0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-longlong * FUN_1802381d0(void)
+longlong * async_io_dequeue_completed_1802381d0(void)
 
 {
   uint uVar1;
@@ -4402,7 +4525,7 @@ longlong * FUN_1802381d0(void)
     DAT_180da0998 = plVar9;
     local_res20 = lVar14;
     if (cVar8 == '\0') {
-      FUN_1802384b0(DAT_180da0990,plVar9,(longlong)plVar9 - (longlong)DAT_180da0990 >> 4,local_res10
+      copy_memory(DAT_180da0990,plVar9,(longlong)plVar9 - (longlong)DAT_180da0990 >> 4,local_res10
                    );
       plVar9 = (longlong *)(ulonglong)DAT_180da09b0;
       iVar15 = (int)((longlong)DAT_180da0998 - (longlong)DAT_180da0990 >> 4) + -1;
@@ -4509,9 +4632,12 @@ LAB_180238276:
 
 
 
-/* FUN_1802384b0 @ 0x1802384b0 */
+// Function: copy_memory
+// Purpose: derived from structural pattern
+// Description: Address 0x1802384b0. Inferred rename for mod_0029 function.
+/* copy_memory @ 0x1802384b0 */
 
-void FUN_1802384b0(undefined1 (*param_1) [16],undefined1 (*param_2) [16],longlong param_3,
+void copy_memory(undefined1 (*param_1) [16],undefined1 (*param_2) [16],longlong param_3,
                   undefined1 param_4)
 
 {
@@ -4575,7 +4701,7 @@ LAB_180238576:
     }
     if (param_3 < 1) {
       if (0x20 < lVar3) {
-        FUN_1802389c0(param_1,param_2,param_4);
+        unclassified_proc_1802389c0(param_1,param_2,param_4);
         if ((longlong)param_2 - (longlong)param_1 >> 4 < 2) {
           return;
         }
@@ -4585,25 +4711,25 @@ LAB_180238576:
           uVar2 = *(undefined8 *)(*param_1 + 8);
           *(undefined8 *)*param_2 = *(undefined8 *)*param_1;
           *(undefined8 *)(*param_2 + 8) = uVar2;
-          FUN_180238b30(param_1,0,(longlong)param_2 - (longlong)param_1 >> 4,local_38,param_4);
+          unclassified_proc_180238b30(param_1,0,(longlong)param_2 - (longlong)param_1 >> 4,local_38,param_4);
           param_2 = param_2 + -1;
         } while (1 < (longlong)param_2 + (0x10 - (longlong)param_1) >> 4);
         return;
       }
       goto LAB_180238576;
     }
-    FUN_1802386e0(local_38,param_1,param_2,param_4);
+    unclassified_proc_1802386e0(local_38,param_1,param_2,param_4);
     pauVar6 = (undefined1 (*) [16])local_38._0_8_;
     uVar2 = local_38._8_8_;
     param_3 = (param_3 >> 1) + (param_3 >> 2);
     if ((longlong)(local_38._0_8_ - (longlong)param_1 & 0xfffffffffffffff0U) <
         (longlong)((longlong)param_2 - local_38._8_8_ & 0xfffffffffffffff0U)) {
-      FUN_1802384b0(param_1,local_38._0_8_,param_3,param_4);
+      copy_memory(param_1,local_38._0_8_,param_3,param_4);
       pauVar6 = param_2;
       param_1 = (undefined1 (*) [16])uVar2;
     }
     else {
-      FUN_1802384b0(local_38._8_8_,param_2,param_3,param_4);
+      copy_memory(local_38._8_8_,param_2,param_3,param_4);
     }
     lVar3 = (longlong)pauVar6 - (longlong)param_1;
     param_2 = pauVar6;
@@ -4613,9 +4739,12 @@ LAB_180238576:
 
 
 
-/* FUN_1802386e0 @ 0x1802386e0 */
+// Function: unclassified_proc_1802386e0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x1802386e0. Inferred rename for mod_0029 function.
+/* unclassified_proc_1802386e0 @ 0x1802386e0 */
 
-undefined8 * FUN_1802386e0(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3)
+undefined8 * unclassified_proc_1802386e0(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3)
 
 {
   int iVar1;
@@ -4637,16 +4766,16 @@ undefined8 * FUN_1802386e0(undefined8 *param_1,undefined8 *param_2,undefined8 *p
   puVar10 = param_2 + ((longlong)param_3 - (longlong)param_2 >> 5) * 2;
   lVar13 = (longlong)param_3 + (-0x10 - (longlong)param_2) >> 4;
   if (lVar13 < 0x29) {
-    FUN_180238c40(param_2,puVar10,param_3 + -2);
+    unclassified_proc_180238c40(param_2,puVar10,param_3 + -2);
   }
   else {
     lVar14 = lVar13 + 1 >> 3;
     lVar13 = lVar14 * 0x10;
-    FUN_180238c40(param_2,param_2 + lVar14 * 2,param_2 + lVar14 * 4);
-    FUN_180238c40((longlong)puVar10 - lVar13,puVar10,lVar13 + (longlong)puVar10);
+    unclassified_proc_180238c40(param_2,param_2 + lVar14 * 2,param_2 + lVar14 * 4);
+    unclassified_proc_180238c40((longlong)puVar10 - lVar13,puVar10,lVar13 + (longlong)puVar10);
     lVar13 = (longlong)param_3 + (-0x10 - lVar13);
-    FUN_180238c40(param_3 + lVar14 * -4 + -2,lVar13,param_3 + -2);
-    FUN_180238c40(param_2 + lVar14 * 2,puVar10,lVar13);
+    unclassified_proc_180238c40(param_3 + lVar14 * -4 + -2,lVar13,param_3 + -2);
+    unclassified_proc_180238c40(param_2 + lVar14 * 2,puVar10,lVar13);
   }
   puVar8 = puVar10 + 2;
   if (param_2 < puVar10) {
@@ -4830,9 +4959,12 @@ joined_r0x00018023889e:
 
 
 
-/* FUN_1802389c0 @ 0x1802389c0 */
+// Function: unclassified_proc_1802389c0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x1802389c0. Inferred rename for mod_0029 function.
+/* unclassified_proc_1802389c0 @ 0x1802389c0 */
 
-void FUN_1802389c0(longlong param_1,longlong param_2)
+void unclassified_proc_1802389c0(longlong param_1,longlong param_2)
 
 {
   undefined8 *puVar1;
@@ -4921,9 +5053,12 @@ void FUN_1802389c0(longlong param_1,longlong param_2)
 
 
 
-/* FUN_180238b30 @ 0x180238b30 */
+// Function: unclassified_proc_180238b30
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180238b30. Inferred rename for mod_0029 function.
+/* unclassified_proc_180238b30 @ 0x180238b30 */
 
-void FUN_180238b30(longlong param_1,longlong param_2,ulonglong param_3,undefined8 *param_4)
+void unclassified_proc_180238b30(longlong param_1,longlong param_2,ulonglong param_3,undefined8 *param_4)
 
 {
   longlong lVar1;
@@ -4988,9 +5123,12 @@ void FUN_180238b30(longlong param_1,longlong param_2,ulonglong param_3,undefined
 
 
 
-/* FUN_180238c40 @ 0x180238c40 */
+// Function: unclassified_proc_180238c40
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180238c40. Inferred rename for mod_0029 function.
+/* unclassified_proc_180238c40 @ 0x180238c40 */
 
-void FUN_180238c40(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3)
+void unclassified_proc_180238c40(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3)
 
 {
   bool bVar1;
@@ -5050,9 +5188,12 @@ void FUN_180238c40(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3)
 
 
 
-/* FUN_180238cc0 @ 0x180238cc0 */
+// Function: unclassified_proc_180238cc0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180238cc0. Inferred rename for mod_0029 function.
+/* unclassified_proc_180238cc0 @ 0x180238cc0 */
 
-undefined8 * FUN_180238cc0(undefined8 *param_1,undefined8 *param_2)
+undefined8 * unclassified_proc_180238cc0(undefined8 *param_1,undefined8 *param_2)
 
 {
   longlong *plVar1;
@@ -5096,9 +5237,12 @@ undefined8 * FUN_180238cc0(undefined8 *param_1,undefined8 *param_2)
 
 
 
-/* FUN_180238da0 @ 0x180238da0 */
+// Function: unclassified_proc_180238da0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180238da0. Inferred rename for mod_0029 function.
+/* unclassified_proc_180238da0 @ 0x180238da0 */
 
-void FUN_180238da0(int param_1)
+void unclassified_proc_180238da0(int param_1)
 
 {
                     /* WARNING: Could not recover jumptable at 0x000180238db4. Too many branches */
@@ -5111,10 +5255,13 @@ void FUN_180238da0(int param_1)
 
 
 
-/* FUN_180238e10 @ 0x180238e10 */
+// Function: acquire_gpu_buffer
+// Purpose: derived from primary external callee
+// Description: Address 0x180238e10. Inferred rename for mod_0029 function.
+/* acquire_gpu_buffer @ 0x180238e10 */
 
 undefined8 *
-FUN_180238e10(longlong param_1,undefined8 *param_2,int param_3,char param_4,undefined4 param_5,
+acquire_gpu_buffer(longlong param_1,undefined8 *param_2,int param_3,char param_4,undefined4 param_5,
              char param_6)
 
 {
@@ -5140,9 +5287,9 @@ FUN_180238e10(longlong param_1,undefined8 *param_2,int param_3,char param_4,unde
   local_60 = 0xfffffffffffffffe;
   plVar7 = (longlong *)0x0;
   if (param_4 == '\x01') {
-    FUN_18023a6a0(param_3);
+    unclassified_proc_18023a6a0(param_3);
     if (1 < param_3 - 0xeU) {
-      uVar2 = FUN_18023a5f0(param_3);
+      uVar2 = unclassified_proc_18023a5f0(param_3);
       FUN_180261d70(uVar2);
     }
     gpu_buffer_pool_acquire();
@@ -5184,16 +5331,16 @@ LAB_180238ff9:
     local_70 = local_80;
     if (param_6 != '\0') {
       iVar5 = iVar9;
-      uVar2 = FUN_18023a950(param_5,param_5,param_3);
-      FUN_18023a7a0(param_1,&local_58,uVar2,param_3);
+      uVar2 = unclassified_proc_18023a950(param_5,param_5,param_3);
+      acquire_gpu_buffer_18023a7a0(param_1,&local_58,uVar2,param_3);
       puVar3 = (undefined8 *)FUN_18036da40(local_58,&local_68,param_5);
       uVar1 = *puVar3;
       if ((ulonglong)plVar10[1] < (ulonglong)plVar10[2]) {
         plVar10[1] = plVar10[1] + 0x18;
-        FUN_180238cc0();
+        unclassified_proc_180238cc0();
       }
       else {
-        FUN_18023bb00(plVar10,&local_58);
+        linked_hashmap_dtor_18023bb00(plVar10,&local_58);
       }
       linked_hashmap_dtor(&local_58);
       local_70 = uVar1;
@@ -5214,9 +5361,12 @@ LAB_1802390b9:
 
 
 
-/* FUN_180239100 @ 0x180239100 */
+// Function: copy_memory_180239100
+// Purpose: derived from structural pattern
+// Description: Address 0x180239100. Inferred rename for mod_0029 function.
+/* copy_memory_180239100 @ 0x180239100 */
 
-void FUN_180239100(longlong param_1,int *param_2)
+void copy_memory_180239100(longlong param_1,int *param_2)
 
 {
   int iVar1;
@@ -5276,18 +5426,21 @@ LAB_18023918a:
   plVar4[2] = (longlong)(_Dst + lVar5 * 2);
   plVar4[1] = (longlong)(puVar7 + 2);
 LAB_180239217:
-  FUN_18023c100(param_2);
+  unclassified_proc_18023c100(param_2);
   return;
 }
 
 
 
 
-/* FUN_180239230 @ 0x180239230 */
+// Function: object_constructor
+// Purpose: derived from structural pattern
+// Description: Address 0x180239230. Inferred rename for mod_0029 function.
+/* object_constructor @ 0x180239230 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void * FUN_180239230(undefined8 param_1,longlong *param_2,longlong param_3)
+void * object_constructor(undefined8 param_1,longlong *param_2,longlong param_3)
 
 {
   byte bVar1;
@@ -5340,7 +5493,7 @@ void * FUN_180239230(undefined8 param_1,longlong *param_2,longlong param_3)
   pvVar7 = (void *)crash_write_dump(DAT_180d9d9a8,0x2c0,8,0x20);
   lVar13 = 0x18;
   local_1d0 = pvVar7;
-  _eh_vector_constructor_iterator_(pvVar7,0x18,0x10,FUN_18023c0c0,call_held_object_release);
+  _eh_vector_constructor_iterator_(pvVar7,0x18,0x10,unclassified_proc_18023c0c0,call_held_object_release);
   *(undefined8 *)((longlong)pvVar7 + 0x184) = 0xffffffffffffffff;
   *(undefined8 *)((longlong)pvVar7 + 0x18c) = 0xffffffffffffffff;
   *(undefined2 *)((longlong)pvVar7 + 0x180) = 0x902;
@@ -5406,8 +5559,8 @@ void * FUN_180239230(undefined8 param_1,longlong *param_2,longlong param_3)
       default:
         uVar11 = 0x10;
       }
-      FUN_180238e10(lVar6,local_1b0,uVar11,cVar2);
-      FUN_18023b880(pvVar7,local_1b0,iVar15,piVar9[0x40]);
+      acquire_gpu_buffer(lVar6,local_1b0,uVar11,cVar2);
+      set_struct_field_2a8(pvVar7,local_1b0,iVar15,piVar9[0x40]);
       if (*(longlong *)(lVar13 + *local_1c0) == 0) {
         local_e8 = rglConstString<128>::vftable;
         local_e0 = local_d0;
@@ -5465,7 +5618,7 @@ void * FUN_180239230(undefined8 param_1,longlong *param_2,longlong param_3)
                   *(undefined4 *)(lVar6 + 0x18));
     if ((char)local_1d0 != '\0') {
       uVar10 = (ulonglong)pvVar7 % (ulonglong)local_1d0._4_4_;
-      FUN_18023bf50(lVar6,local_1d0._4_4_);
+      set_struct_field_10(lVar6,local_1d0._4_4_);
     }
     puVar8[1] = *(undefined8 *)(*(longlong *)(lVar6 + 8) + uVar10 * 8);
     *(undefined8 **)(*(longlong *)(lVar6 + 8) + uVar10 * 8) = puVar8;
@@ -5481,9 +5634,12 @@ LAB_1802396bb:
 
 
 
-/* FUN_180239730 @ 0x180239730 */
+// Function: object_destructor
+// Purpose: derived from structural pattern
+// Description: Address 0x180239730. Inferred rename for mod_0029 function.
+/* object_destructor @ 0x180239730 */
 
-void FUN_180239730(undefined8 param_1,void *param_2)
+void object_destructor(undefined8 param_1,void *param_2)
 
 {
   longlong *plVar1;
@@ -5527,7 +5683,7 @@ void FUN_180239730(undefined8 param_1,void *param_2)
   if (param_2 != (void *)0x0) {
     if (0 < *(int *)((longlong)param_2 + 0x188)) {
       do {
-        FUN_180239100(lVar7,(void *)((longlong)param_2 + (longlong)(int)plVar5 * 0x18));
+        copy_memory_180239100(lVar7,(void *)((longlong)param_2 + (longlong)(int)plVar5 * 0x18));
         uVar4 = (int)plVar5 + 1;
         plVar5 = (longlong *)(ulonglong)uVar4;
         lVar7 = DAT_180d95ed8;
@@ -5542,9 +5698,12 @@ void FUN_180239730(undefined8 param_1,void *param_2)
 
 
 
-/* FUN_180239860 @ 0x180239860 */
+// Function: linked_hashmap_dtor_180239860
+// Purpose: derived from primary external callee
+// Description: Address 0x180239860. Inferred rename for mod_0029 function.
+/* linked_hashmap_dtor_180239860 @ 0x180239860 */
 
-void FUN_180239860(longlong param_1)
+void linked_hashmap_dtor_180239860(longlong param_1)
 
 {
   int iVar1;
@@ -5634,7 +5793,7 @@ void FUN_180239860(longlong param_1)
   iVar19 = 0;
   if (*(int *)(param_1 + 0x60) != -1) {
     *(undefined4 *)(param_1 + 0x60) = 0xffffffff;
-    FUN_18023aa00(param_1,1);
+    set_struct_field_90(param_1,1);
     local_1f0 = 0;
     do {
       iVar16 = 0;
@@ -5660,14 +5819,14 @@ void FUN_180239860(longlong param_1)
         local_1d8 = lVar10;
         local_108 = lVar13;
         lStack_100 = lVar10;
-        uVar7 = FUN_18023a950(lVar9,0,iVar19);
-        FUN_18023a7a0(param_1,&local_178,uVar7,iVar19);
+        uVar7 = unclassified_proc_18023a950(lVar9,0,iVar19);
+        acquire_gpu_buffer_18023a7a0(param_1,&local_178,uVar7,iVar19);
         if ((ulonglong)plVar18[1] < (ulonglong)plVar18[2]) {
-          FUN_180238cc0();
+          unclassified_proc_180238cc0();
           plVar18[1] = plVar18[1] + 0x18;
         }
         else {
-          FUN_18023bb00(plVar18,&local_178);
+          linked_hashmap_dtor_18023bb00(plVar18,&local_178);
         }
         iVar16 = 0;
         lVar9 = lVar13;
@@ -5702,7 +5861,7 @@ void FUN_180239860(longlong param_1)
                       iVar1 = puVar12[-0x40];
                       in_stack_fffffffffffffdb0 = in_stack_fffffffffffffdb0 & 0xffffff00;
                       local_1d0 = puVar12;
-                      FUN_180238e10(param_1,&local_218,iVar19,0,*(undefined4 *)(lVar13 + 0x184),
+                      acquire_gpu_buffer(param_1,&local_218,iVar19,0,*(undefined4 *)(lVar13 + 0x184),
                                     in_stack_fffffffffffffdb0,1);
                       if (local_210 == -1) {
                         iVar4 = (int)(((longlong)puStack_1b0 - (longlong)puVar14) / 0x18);
@@ -5714,11 +5873,11 @@ LAB_180239b11:
                           if (((int *)*puVar8 == (int *)0x0) ||
                              (*(int *)*puVar8 < piVar15[-2] * iVar1)) goto LAB_180239b24;
                           if ((ulonglong)plVar18[1] < (ulonglong)plVar18[2]) {
-                            FUN_180238cc0();
+                            unclassified_proc_180238cc0();
                             plVar18[1] = plVar18[1] + 0x18;
                           }
                           else {
-                            FUN_18023bb00(plVar18,puVar14 + (longlong)iVar17 * 3);
+                            linked_hashmap_dtor_18023bb00(plVar18,puVar14 + (longlong)iVar17 * 3);
                           }
                           puVar3 = *(undefined4 **)
                                     (*(longlong *)(local_1f0 * 0x20 + 0x4a8 + param_1) + -0x18);
@@ -5737,7 +5896,7 @@ LAB_180239b11:
                           *(undefined8 **)(puVar3 + 2) = puVar8;
                           *(undefined8 **)(puVar3 + 4) = puVar8;
                           puVar8 = (undefined8 *)
-                                   FUN_180238e10(param_1,local_b0,iVar19,0,
+                                   acquire_gpu_buffer(param_1,local_b0,iVar19,0,
                                                  *(undefined4 *)(local_130 + 0x184),
                                                  in_stack_fffffffffffffdb0 & 0xffffff00,1);
                           local_218 = *puVar8;
@@ -5760,7 +5919,7 @@ LAB_180239b11:
 LAB_180239c4a:
                         if (local_210 == -1) {
                           puVar8 = (undefined8 *)
-                                   FUN_180238e10(param_1,local_98,iVar19,0,
+                                   acquire_gpu_buffer(param_1,local_98,iVar19,0,
                                                  *(undefined4 *)(lVar13 + 0x184),1,1);
                           local_218 = *puVar8;
                           local_210 = *(int *)(puVar8 + 1);
@@ -5785,8 +5944,8 @@ LAB_180239c4a:
                                 (*(longlong **)(DAT_180d91cf8 + 0x1cd8),local_208,
                                  *(undefined8 *)(piVar15 + 1),piVar15[-3] * iVar1,
                                  (int)local_218 * iVar1,in_stack_fffffffffffffdb0);
-                      FUN_18023c100(lVar13 + (longlong)local_res18 * 0x18);
-                      FUN_18023b880(lVar13,&local_218,local_res18,*puVar12,iVar1);
+                      unclassified_proc_18023c100(lVar13 + (longlong)local_res18 * 0x18);
+                      set_struct_field_2a8(lVar13,&local_218,local_res18,*puVar12,iVar1);
                       if (local_208 != (longlong *)0x0) {
                         (**(code **)(*local_208 + 0x38))();
                       }
@@ -5813,11 +5972,11 @@ LAB_180239c4a:
             puVar14 = puStack_1b0;
             lVar13 = local_1c8;
             if (puStack_1b0 < local_1a8) {
-              FUN_180238cc0(puStack_1b0);
+              unclassified_proc_180238cc0(puStack_1b0);
               puStack_1b0 = puVar14 + 3;
             }
             else {
-              FUN_18023bb00(&local_1b8,local_1c8);
+              linked_hashmap_dtor_18023bb00(&local_1b8,local_1c8);
             }
             iVar16 = iVar16 + 1;
             lVar13 = lVar13 + 0x18;
@@ -5898,14 +6057,14 @@ LAB_180239c4a:
         local_1d8 = lVar10;
         local_e8 = lVar13;
         lStack_e0 = lVar10;
-        uVar7 = FUN_18023a950(lVar11,0,iVar19);
-        FUN_18023a7a0(param_1,&local_160,uVar7,iVar19);
+        uVar7 = unclassified_proc_18023a950(lVar11,0,iVar19);
+        acquire_gpu_buffer_18023a7a0(param_1,&local_160,uVar7,iVar19);
         if ((ulonglong)plVar18[1] < (ulonglong)plVar18[2]) {
-          FUN_180238cc0();
+          unclassified_proc_180238cc0();
           plVar18[1] = plVar18[1] + 0x18;
         }
         else {
-          FUN_18023bb00(plVar18,&local_160);
+          linked_hashmap_dtor_18023bb00(plVar18,&local_160);
         }
         if (0 < (int)lVar9) {
           do {
@@ -5926,7 +6085,7 @@ LAB_180239c4a:
                 if (((puVar12[5] == iVar19) && (puVar12[2] != -1)) && (puVar12[4] == iVar16)) {
                   iVar1 = (*(byte *)(puVar12 + 1) & 1) * 2 + 2;
                   in_stack_fffffffffffffdb0 = in_stack_fffffffffffffdb0 & 0xffffff00;
-                  FUN_180238e10(param_1,&local_238,iVar19,0,*puVar12,in_stack_fffffffffffffdb0,1);
+                  acquire_gpu_buffer(param_1,&local_238,iVar19,0,*puVar12,in_stack_fffffffffffffdb0,1);
                   if (local_230 == -1) {
                     iVar4 = (int)(((longlong)puStack_190 - (longlong)local_198) / 0x18);
                     iVar17 = 0;
@@ -5937,11 +6096,11 @@ LAB_18023a0f0:
                       if (((int *)*puVar8 == (int *)0x0) || (*(int *)*puVar8 < puVar12[3] * iVar1))
                       goto LAB_18023a103;
                       if ((ulonglong)plVar18[1] < (ulonglong)plVar18[2]) {
-                        FUN_180238cc0();
+                        unclassified_proc_180238cc0();
                         plVar18[1] = plVar18[1] + 0x18;
                       }
                       else {
-                        FUN_18023bb00(plVar18,local_198 + (longlong)iVar17 * 3);
+                        linked_hashmap_dtor_18023bb00(plVar18,local_198 + (longlong)iVar17 * 3);
                       }
                       puVar3 = *(undefined4 **)
                                 (*(longlong *)(local_1f0 * 0x20 + 0x4a8 + param_1) + -0x18);
@@ -5958,7 +6117,7 @@ LAB_18023a0f0:
                       *(undefined8 **)(puVar3 + 2) = puVar8;
                       *(undefined8 **)(puVar3 + 4) = puVar8;
                       puVar8 = (undefined8 *)
-                               FUN_180238e10(param_1,local_80,iVar19,0,*puVar12,
+                               acquire_gpu_buffer(param_1,local_80,iVar19,0,*puVar12,
                                              in_stack_fffffffffffffdb0 & 0xffffff00,1);
                       local_238 = *puVar8;
                       local_230 = *(int *)(puVar8 + 1);
@@ -5979,7 +6138,7 @@ LAB_18023a0f0:
                     }
 LAB_18023a22d:
                     if (local_230 == -1) {
-                      puVar8 = (undefined8 *)FUN_180238e10(param_1,local_68,iVar19,0,*puVar12,1,1);
+                      puVar8 = (undefined8 *)acquire_gpu_buffer(param_1,local_68,iVar19,0,*puVar12,1,1);
                       local_238 = *puVar8;
                       local_230 = *(int *)(puVar8 + 1);
                       local_22c = *(undefined4 *)((longlong)puVar8 + 0xc);
@@ -6039,11 +6198,11 @@ LAB_18023a22d:
             }
             puVar14 = puStack_190;
             if (puStack_190 < local_188) {
-              FUN_180238cc0(puStack_190);
+              unclassified_proc_180238cc0(puStack_190);
               puStack_190 = puVar14 + 3;
             }
             else {
-              FUN_18023bb00(&local_198,lVar13);
+              linked_hashmap_dtor_18023bb00(&local_198,lVar13);
             }
             iVar16 = iVar16 + 1;
             lVar13 = lVar13 + 0x18;
@@ -6129,9 +6288,12 @@ LAB_180239b24:
 
 
 
-/* FUN_18023a520 @ 0x18023a520 */
+// Function: unclassified_proc_18023a520
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18023a520. Inferred rename for mod_0029 function.
+/* unclassified_proc_18023a520 @ 0x18023a520 */
 
-undefined8 * FUN_18023a520(undefined8 *param_1,undefined8 *param_2)
+undefined8 * unclassified_proc_18023a520(undefined8 *param_1,undefined8 *param_2)
 
 {
   undefined8 uVar1;
@@ -6153,9 +6315,12 @@ undefined8 * FUN_18023a520(undefined8 *param_1,undefined8 *param_2)
 
 
 
-/* FUN_18023a580 @ 0x18023a580 */
+// Function: unclassified_proc_18023a580
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18023a580. Inferred rename for mod_0029 function.
+/* unclassified_proc_18023a580 @ 0x18023a580 */
 
-undefined8 * FUN_18023a580(undefined8 *param_1,undefined8 *param_2)
+undefined8 * unclassified_proc_18023a580(undefined8 *param_1,undefined8 *param_2)
 
 {
   longlong *plVar1;
@@ -6179,9 +6344,12 @@ undefined8 * FUN_18023a580(undefined8 *param_1,undefined8 *param_2)
 
 
 
-/* FUN_18023a5f0 @ 0x18023a5f0 */
+// Function: unclassified_proc_18023a5f0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18023a5f0. Inferred rename for mod_0029 function.
+/* unclassified_proc_18023a5f0 @ 0x18023a5f0 */
 
-undefined8 FUN_18023a5f0(undefined4 param_1)
+undefined8 unclassified_proc_18023a5f0(undefined4 param_1)
 
 {
   switch(param_1) {
@@ -6221,55 +6389,58 @@ undefined8 FUN_18023a5f0(undefined4 param_1)
 
 
 
-/* FUN_18023a6a0 @ 0x18023a6a0 */
+// Function: unclassified_proc_18023a6a0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18023a6a0. Inferred rename for mod_0029 function.
+/* unclassified_proc_18023a6a0 @ 0x18023a6a0 */
 
-undefined8 FUN_18023a6a0(undefined4 param_1)
+undefined8 unclassified_proc_18023a6a0(undefined4 param_1)
 
 {
   undefined8 uVar1;
   
   switch(param_1) {
   case 0:
-    uVar1 = FUN_180238da0(0);
+    uVar1 = unclassified_proc_180238da0(0);
     return uVar1;
   case 1:
-    uVar1 = FUN_180238da0(1);
+    uVar1 = unclassified_proc_180238da0(1);
     return uVar1;
   case 2:
-    uVar1 = FUN_180238da0(2);
+    uVar1 = unclassified_proc_180238da0(2);
     return uVar1;
   case 3:
-    uVar1 = FUN_180238da0(3);
+    uVar1 = unclassified_proc_180238da0(3);
     return uVar1;
   case 4:
-    uVar1 = FUN_180238da0(4);
+    uVar1 = unclassified_proc_180238da0(4);
     return uVar1;
   case 5:
-    uVar1 = FUN_180238da0(5);
+    uVar1 = unclassified_proc_180238da0(5);
     return uVar1;
   case 6:
-    uVar1 = FUN_180238da0(6);
+    uVar1 = unclassified_proc_180238da0(6);
     return uVar1;
   case 7:
-    uVar1 = FUN_180238da0(7);
+    uVar1 = unclassified_proc_180238da0(7);
     return uVar1;
   case 8:
-    uVar1 = FUN_180238da0(8);
+    uVar1 = unclassified_proc_180238da0(8);
     return uVar1;
   case 9:
-    uVar1 = FUN_180238da0(9);
+    uVar1 = unclassified_proc_180238da0(9);
     return uVar1;
   case 10:
-    uVar1 = FUN_180238da0(10);
+    uVar1 = unclassified_proc_180238da0(10);
     return uVar1;
   case 0xb:
-    uVar1 = FUN_180238da0(0xc);
+    uVar1 = unclassified_proc_180238da0(0xc);
     return uVar1;
   case 0xc:
-    uVar1 = FUN_180238da0(0xb);
+    uVar1 = unclassified_proc_180238da0(0xb);
     return uVar1;
   case 0xd:
-    uVar1 = FUN_180238da0(0xd);
+    uVar1 = unclassified_proc_180238da0(0xd);
     return uVar1;
   case 0xe:
     return 2;
@@ -6283,9 +6454,12 @@ undefined8 FUN_18023a6a0(undefined4 param_1)
 
 
 
-/* FUN_18023a7a0 @ 0x18023a7a0 */
+// Function: acquire_gpu_buffer_18023a7a0
+// Purpose: derived from primary external callee
+// Description: Address 0x18023a7a0. Inferred rename for mod_0029 function.
+/* acquire_gpu_buffer_18023a7a0 @ 0x18023a7a0 */
 
-undefined8 * FUN_18023a7a0(longlong param_1,undefined8 *param_2,undefined4 param_3,int param_4)
+undefined8 * acquire_gpu_buffer_18023a7a0(longlong param_1,undefined8 *param_2,undefined4 param_3,int param_4)
 
 {
   undefined8 uVar1;
@@ -6310,7 +6484,7 @@ undefined8 * FUN_18023a7a0(longlong param_1,undefined8 *param_2,undefined4 param
   }
   else {
     uVar7 = 0x401;
-    uVar2 = FUN_18023a5f0(param_4);
+    uVar2 = unclassified_proc_18023a5f0(param_4);
     uVar2 = FUN_180261d70(uVar2);
   }
   param_2[1] = 0;
@@ -6331,7 +6505,7 @@ undefined8 * FUN_18023a7a0(longlong param_1,undefined8 *param_2,undefined4 param
   *param_2 = plVar4;
   uVar8 = 1;
   uVar6 = *(undefined4 *)*param_2;
-  uVar3 = FUN_18023a6a0(param_4);
+  uVar3 = unclassified_proc_18023a6a0(param_4);
   puVar5 = (undefined8 *)
            gpu_buffer_pool_acquire(&PTR_vftable_180d01660,&local_50,*(undefined4 *)(param_1 + 0x298),
                          &PTR_vftable_180d01660 + (longlong)param_4 * 0x13,uVar7 | 4,0,uVar2,uVar3,
@@ -6352,9 +6526,12 @@ undefined8 * FUN_18023a7a0(longlong param_1,undefined8 *param_2,undefined4 param
 
 
 
-/* FUN_18023a950 @ 0x18023a950 */
+// Function: unclassified_proc_18023a950
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18023a950. Inferred rename for mod_0029 function.
+/* unclassified_proc_18023a950 @ 0x18023a950 */
 
-uint FUN_18023a950(undefined8 param_1,int param_2,undefined4 param_3)
+uint unclassified_proc_18023a950(undefined8 param_1,int param_2,undefined4 param_3)
 
 {
   uint uVar1;
@@ -6398,9 +6575,12 @@ uint FUN_18023a950(undefined8 param_1,int param_2,undefined4 param_3)
 
 
 
-/* FUN_18023aa00 @ 0x18023aa00 */
+// Function: set_struct_field_90
+// Purpose: derived from structural pattern
+// Description: Address 0x18023aa00. Inferred rename for mod_0029 function.
+/* set_struct_field_90 @ 0x18023aa00 */
 
-void FUN_18023aa00(longlong param_1,char param_2,undefined8 param_3,undefined8 param_4)
+void set_struct_field_90(longlong param_1,char param_2,undefined8 param_3,undefined8 param_4)
 
 {
   longlong *plVar1;
@@ -6505,11 +6685,14 @@ void FUN_18023aa00(longlong param_1,char param_2,undefined8 param_3,undefined8 p
 
 
 
-/* FUN_18023ac10 @ 0x18023ac10 */
+// Function: unclassified_proc_18023ac10
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18023ac10. Inferred rename for mod_0029 function.
+/* unclassified_proc_18023ac10 @ 0x18023ac10 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-int * FUN_18023ac10(undefined8 param_1,longlong *param_2,longlong param_3)
+int * unclassified_proc_18023ac10(undefined8 param_1,longlong *param_2,longlong param_3)
 
 {
   int *piVar1;
@@ -6567,7 +6750,7 @@ int * FUN_18023ac10(undefined8 param_1,longlong *param_2,longlong param_3)
   local_158 = iVar4;
   local_118 = piVar8;
   local_110 = piVar1;
-  puVar9 = (undefined8 *)FUN_180238e10(lVar7,local_108,(iVar3 == 4) + '\x0e',cVar2);
+  puVar9 = (undefined8 *)acquire_gpu_buffer(lVar7,local_108,(iVar3 == 4) + '\x0e',cVar2);
   *(undefined8 *)piVar1 = *puVar9;
   piVar8[4] = *(int *)(puVar9 + 1);
   piVar8[5] = *(int *)((longlong)puVar9 + 0xc);
@@ -6626,7 +6809,7 @@ int * FUN_18023ac10(undefined8 param_1,longlong *param_2,longlong param_3)
                   *(undefined4 *)(lVar7 + 0x48));
     if ((char)local_130 != '\0') {
       uVar10 = (ulonglong)piVar8 % (ulonglong)local_130._4_4_;
-      FUN_18023bf50(lVar7 + 0x30,local_130._4_4_);
+      set_struct_field_10(lVar7 + 0x30,local_130._4_4_);
     }
     puVar9[1] = *(undefined8 *)(*(longlong *)(lVar7 + 0x38) + uVar10 * 8);
     *(undefined8 **)(*(longlong *)(lVar7 + 0x38) + uVar10 * 8) = puVar9;
@@ -6642,9 +6825,12 @@ LAB_18023af2d:
 
 
 
-/* FUN_18023af70 @ 0x18023af70 */
+// Function: unclassified_proc_18023af70
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18023af70. Inferred rename for mod_0029 function.
+/* unclassified_proc_18023af70 @ 0x18023af70 */
 
-void FUN_18023af70(undefined8 param_1,ulonglong param_2)
+void unclassified_proc_18023af70(undefined8 param_1,ulonglong param_2)
 
 {
   ulonglong *puVar1;
@@ -6682,7 +6868,7 @@ void FUN_18023af70(undefined8 param_1,ulonglong param_2)
     }
   }
   if (param_2 != 0) {
-    FUN_180239100(DAT_180d95ed8,param_2 + 8);
+    copy_memory_180239100(DAT_180d95ed8,param_2 + 8);
     if (*(longlong **)(param_2 + 0x18) != (longlong *)0x0) {
       (**(code **)(**(longlong **)(param_2 + 0x18) + 0x38))();
     }
@@ -6694,11 +6880,14 @@ void FUN_18023af70(undefined8 param_1,ulonglong param_2)
 
 
 
-/* FUN_18023b060 @ 0x18023b060 */
+// Function: log_gpu_lock_buffer_failure
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x18023b060. Inferred rename for mod_0029 function.
+/* log_gpu_lock_buffer_failure @ 0x18023b060 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_18023b060(undefined8 param_1,longlong param_2,char *param_3,longlong param_4,
+void log_gpu_lock_buffer_failure(undefined8 param_1,longlong param_2,char *param_3,longlong param_4,
                   undefined8 param_5,longlong param_6)
 
 {
@@ -6860,9 +7049,12 @@ void FUN_18023b060(undefined8 param_1,longlong param_2,char *param_3,longlong pa
 
 
 
-/* FUN_18023b3d0 @ 0x18023b3d0 */
+// Function: unclassified_proc_18023b3d0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18023b3d0. Inferred rename for mod_0029 function.
+/* unclassified_proc_18023b3d0 @ 0x18023b3d0 */
 
-void FUN_18023b3d0(undefined8 param_1,longlong param_2,longlong param_3)
+void unclassified_proc_18023b3d0(undefined8 param_1,longlong param_2,longlong param_3)
 
 {
   int iVar1;
@@ -6896,10 +7088,10 @@ void FUN_18023b3d0(undefined8 param_1,longlong param_2,longlong param_3)
         }
         else {
           iVar3 = puVar10[-0x40];
-          FUN_180238e10(DAT_180d95ed8,local_50,*puVar9,*(char *)(param_2 + 0x180),iVar1,1,1);
+          acquire_gpu_buffer(DAT_180d95ed8,local_50,*puVar9,*(char *)(param_2 + 0x180),iVar1,1,1);
           FUN_1802e1770(*(undefined8 *)(DAT_180d91cf8 + 0x1cd8),local_40,local_50[0] * iVar3,
                         *(undefined8 *)(*(longlong *)(param_3 + uVar7 * 8) + 0x10),iVar3 * iVar1,0);
-          FUN_18023b880(param_2,local_50,uVar8,*puVar10,iVar3);
+          set_struct_field_2a8(param_2,local_50,uVar8,*puVar10,iVar3);
           if (local_40 != (longlong *)0x0) {
             (**(code **)(*local_40 + 0x38))();
           }
@@ -6917,9 +7109,12 @@ void FUN_18023b3d0(undefined8 param_1,longlong param_2,longlong param_3)
 
 
 
-/* FUN_18023b570 @ 0x18023b570 */
+// Function: handle_gpu_lock_buffer_failure
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x18023b570. Inferred rename for mod_0029 function.
+/* handle_gpu_lock_buffer_failure @ 0x18023b570 */
 
-void FUN_18023b570(longlong *param_1,int *param_2,longlong *param_3,undefined8 param_4,
+void handle_gpu_lock_buffer_failure(longlong *param_1,int *param_2,longlong *param_3,undefined8 param_4,
                   longlong param_5)
 
 {
@@ -6971,9 +7166,12 @@ void FUN_18023b570(longlong *param_1,int *param_2,longlong *param_3,undefined8 p
 
 
 
-/* FUN_18023b6c0 @ 0x18023b6c0 */
+// Function: unclassified_proc_18023b6c0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18023b6c0. Inferred rename for mod_0029 function.
+/* unclassified_proc_18023b6c0 @ 0x18023b6c0 */
 
-void FUN_18023b6c0(undefined8 param_1,int *param_2,longlong *param_3)
+void unclassified_proc_18023b6c0(undefined8 param_1,int *param_2,longlong *param_3)
 
 {
   int iVar1;
@@ -6993,11 +7191,11 @@ void FUN_18023b6c0(undefined8 param_1,int *param_2,longlong *param_3)
     (*pcVar4)(plVar3,*(undefined8 *)(lVar2 + 0x10),0);
   }
   else {
-    FUN_180239100(DAT_180d95ed8,param_2 + 2);
+    copy_memory_180239100(DAT_180d95ed8,param_2 + 2);
     iVar1 = (*(byte *)(param_2 + 1) & 1) * 2 + 2;
-    uVar5 = FUN_180238e10(uVar5,local_20,(*(byte *)(param_2 + 1) & 1) + 0xe,(char)param_2[8],
+    uVar5 = acquire_gpu_buffer(uVar5,local_20,(*(byte *)(param_2 + 1) & 1) + 0xe,(char)param_2[8],
                           *param_2,1,1);
-    FUN_18023a520(param_2 + 2,uVar5);
+    unclassified_proc_18023a520(param_2 + 2,uVar5);
     if (local_10 != (longlong *)0x0) {
       (**(code **)(*local_10 + 0x38))();
     }
@@ -7010,9 +7208,12 @@ void FUN_18023b6c0(undefined8 param_1,int *param_2,longlong *param_3)
 
 
 
-/* FUN_18023b7f0 @ 0x18023b7f0 */
+// Function: render_thread_run_blocking_18023b7f0
+// Purpose: derived from primary external callee
+// Description: Address 0x18023b7f0. Inferred rename for mod_0029 function.
+/* render_thread_run_blocking_18023b7f0 @ 0x18023b7f0 */
 
-void FUN_18023b7f0(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void render_thread_run_blocking_18023b7f0(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 uVar1;
@@ -7029,8 +7230,8 @@ void FUN_18023b7f0(undefined8 param_1,undefined8 param_2,undefined8 param_3,unde
   code *local_18;
   
   uVar1 = DAT_180d95ed8;
-  local_20 = FUN_18023be70;
-  local_18 = FUN_18023bce0;
+  local_20 = unclassified_proc_18023be70;
+  local_18 = unclassified_proc_18023bce0;
   local_30[0] = (undefined4 *)crash_write_dump(DAT_180d9d9a8,0x20,8,DAT_180d0090c,0xfffffffffffffffe);
   local_50 = (undefined4)param_2;
   uStack_4c = (undefined4)((ulonglong)param_2 >> 0x20);
@@ -7055,9 +7256,12 @@ void FUN_18023b7f0(undefined8 param_1,undefined8 param_2,undefined8 param_3,unde
 
 
 
-/* FUN_18023b880 @ 0x18023b880 */
+// Function: set_struct_field_2a8
+// Purpose: derived from structural pattern
+// Description: Address 0x18023b880. Inferred rename for mod_0029 function.
+/* set_struct_field_2a8 @ 0x18023b880 */
 
-void FUN_18023b880(longlong param_1,int *param_2,int param_3,int param_4,int param_5)
+void set_struct_field_2a8(longlong param_1,int *param_2,int param_3,int param_4,int param_5)
 
 {
   int iVar1;
@@ -7071,9 +7275,9 @@ void FUN_18023b880(longlong param_1,int *param_2,int param_3,int param_4,int par
   lVar7 = (longlong)param_4;
   lVar6 = param_1 + (longlong)param_3 * 0x18;
   if (*(int *)(param_1 + (longlong)param_3 * 0x18) != -1) {
-    FUN_180239100(DAT_180d95ed8,lVar6);
+    copy_memory_180239100(DAT_180d95ed8,lVar6);
   }
-  FUN_18023a580(lVar6,param_2);
+  unclassified_proc_18023a580(lVar6,param_2);
   lVar6 = DAT_180d91cf0;
   if (param_4 != -1) {
     lVar3 = *(longlong *)(param_2 + 4);
@@ -7095,7 +7299,7 @@ void FUN_18023b880(longlong param_1,int *param_2,int param_3,int param_4,int par
     *(int *)(param_1 + 0x2b4) = iVar2 * param_5;
     lVar6 = (longlong)param_2[2];
     *(undefined1 *)(param_1 + 0x19d) = 0;
-    bVar4 = FUN_18023c030(iVar1);
+    bVar4 = unclassified_proc_18023c030(iVar1);
     *(undefined1 *)(param_1 + 0x193) = uVar5;
     goto LAB_18023baa2;
   case 4:
@@ -7108,34 +7312,34 @@ void FUN_18023b880(longlong param_1,int *param_2,int param_3,int param_4,int par
     *(int *)(param_1 + 0x2b0) = iVar2 * param_5;
     lVar6 = (longlong)param_2[2] + 1;
     *(undefined1 *)(param_1 + 0x198) = 0;
-    bVar4 = FUN_18023c030(iVar1);
+    bVar4 = unclassified_proc_18023c030(iVar1);
     *(undefined1 *)(param_1 + 400) = uVar5;
     *(ulonglong *)(param_1 + 0x198) = *(ulonglong *)(param_1 + 0x198) | lVar6 << (bVar4 & 0x3f);
     break;
   case 8:
     lVar6 = (longlong)param_2[2] + 1;
     *(undefined1 *)(param_1 + 0x19b) = 0;
-    bVar4 = FUN_18023c030(iVar1);
+    bVar4 = unclassified_proc_18023c030(iVar1);
     *(undefined1 *)(param_1 + 0x194) = uVar5;
     *(ulonglong *)(param_1 + 0x198) = *(ulonglong *)(param_1 + 0x198) | lVar6 << (bVar4 & 0x3f);
     break;
   case 9:
     lVar6 = (longlong)param_2[2] + 1;
     *(undefined1 *)(param_1 + 0x19a) = 0;
-    bVar4 = FUN_18023c030(iVar1);
+    bVar4 = unclassified_proc_18023c030(iVar1);
     *(undefined1 *)(param_1 + 0x195) = uVar5;
     *(ulonglong *)(param_1 + 0x198) = *(ulonglong *)(param_1 + 0x198) | lVar6 << (bVar4 & 0x3f);
     break;
   case 10:
     lVar6 = (longlong)param_2[2];
     *(undefined1 *)(param_1 + 0x19c) = 0;
-    bVar4 = FUN_18023c030(iVar1);
+    bVar4 = unclassified_proc_18023c030(iVar1);
     *(undefined1 *)(param_1 + 0x191) = uVar5;
     goto LAB_18023baa2;
   case 0xb:
     lVar6 = (longlong)param_2[2];
     *(undefined1 *)(param_1 + 0x19e) = 0;
-    bVar4 = FUN_18023c030(iVar1);
+    bVar4 = unclassified_proc_18023c030(iVar1);
     *(undefined1 *)(param_1 + 0x192) = uVar5;
 LAB_18023baa2:
     *(ulonglong *)(param_1 + 0x198) = *(ulonglong *)(param_1 + 0x198) | lVar6 + 1 << (bVar4 & 0x3f);
@@ -7143,7 +7347,7 @@ LAB_18023baa2:
   case 0xc:
     lVar6 = (longlong)param_2[2] + 1;
     *(undefined1 *)(param_1 + 0x199) = 0;
-    bVar4 = FUN_18023c030(iVar1);
+    bVar4 = unclassified_proc_18023c030(iVar1);
     *(undefined1 *)(param_1 + 400) = uVar5;
     *(ulonglong *)(param_1 + 0x198) = *(ulonglong *)(param_1 + 0x198) | lVar6 << (bVar4 & 0x3f);
   }
@@ -7153,9 +7357,12 @@ LAB_18023baa2:
 
 
 
-/* FUN_18023bb00 @ 0x18023bb00 */
+// Function: linked_hashmap_dtor_18023bb00
+// Purpose: derived from primary external callee
+// Description: Address 0x18023bb00. Inferred rename for mod_0029 function.
+/* linked_hashmap_dtor_18023bb00 @ 0x18023bb00 */
 
-void FUN_18023bb00(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void linked_hashmap_dtor_18023bb00(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   longlong *plVar1;
@@ -7221,7 +7428,7 @@ LAB_18023bb83:
       puVar4 = puVar4 + 3;
     } while (lVar6 + (longlong)puVar4 != lVar5);
   }
-  FUN_180238cc0(puVar4,param_2);
+  unclassified_proc_180238cc0(puVar4,param_2);
   lVar5 = param_1[1];
   lVar6 = *param_1;
   if (lVar6 != lVar5) {
@@ -7243,9 +7450,12 @@ LAB_18023bb83:
 
 
 
-/* FUN_18023bce0 @ 0x18023bce0 */
+// Function: unclassified_proc_18023bce0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18023bce0. Inferred rename for mod_0029 function.
+/* unclassified_proc_18023bce0 @ 0x18023bce0 */
 
-void FUN_18023bce0(undefined8 *param_1)
+void unclassified_proc_18023bce0(undefined8 *param_1)
 
 {
   int *piVar1;
@@ -7272,7 +7482,7 @@ void FUN_18023bce0(undefined8 *param_1)
                  );
     local_res10 = (longlong)iVar2;
     if (0 < iVar2) {
-      iVar2 = FUN_18023a6a0(local_res8);
+      iVar2 = unclassified_proc_18023a6a0(local_res8);
       lVar10 = 0;
       do {
         piVar1 = *(int **)(lVar10 + *(longlong *)(lVar9 + param_1[3]));
@@ -7319,9 +7529,12 @@ void FUN_18023bce0(undefined8 *param_1)
 
 
 
-/* FUN_18023be70 @ 0x18023be70 */
+// Function: unclassified_proc_18023be70
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18023be70. Inferred rename for mod_0029 function.
+/* unclassified_proc_18023be70 @ 0x18023be70 */
 
-TypeDescriptor * FUN_18023be70(longlong *param_1,longlong *param_2,int param_3)
+TypeDescriptor * unclassified_proc_18023be70(longlong *param_1,longlong *param_2,int param_3)
 
 {
   undefined8 *puVar1;
@@ -7364,9 +7577,12 @@ TypeDescriptor * FUN_18023be70(longlong *param_1,longlong *param_2,int param_3)
 
 
 
-/* FUN_18023bf50 @ 0x18023bf50 */
+// Function: set_struct_field_10
+// Purpose: derived from structural pattern
+// Description: Address 0x18023bf50. Inferred rename for mod_0029 function.
+/* set_struct_field_10 @ 0x18023bf50 */
 
-void FUN_18023bf50(longlong param_1,ulonglong param_2)
+void set_struct_field_10(longlong param_1,ulonglong param_2)
 
 {
   size_t _Size;
@@ -7408,9 +7624,12 @@ void FUN_18023bf50(longlong param_1,ulonglong param_2)
 
 
 
-/* FUN_18023c030 @ 0x18023c030 */
+// Function: unclassified_proc_18023c030
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18023c030. Inferred rename for mod_0029 function.
+/* unclassified_proc_18023c030 @ 0x18023c030 */
 
-undefined8 FUN_18023c030(undefined4 param_1)
+undefined8 unclassified_proc_18023c030(undefined4 param_1)
 
 {
   switch(param_1) {
@@ -7437,9 +7656,12 @@ undefined8 FUN_18023c030(undefined4 param_1)
 
 
 
-/* FUN_18023c0b0 @ 0x18023c0b0 */
+// Function: unclassified_proc_18023c0b0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18023c0b0. Inferred rename for mod_0029 function.
+/* unclassified_proc_18023c0b0 @ 0x18023c0b0 */
 
-void FUN_18023c0b0(longlong *param_1)
+void unclassified_proc_18023c0b0(longlong *param_1)
 
 {
                     /* WARNING: Could not recover jumptable at 0x00018023c0b3. Too many branches */
@@ -7451,9 +7673,12 @@ void FUN_18023c0b0(longlong *param_1)
 
 
 
-/* FUN_18023c0c0 @ 0x18023c0c0 */
+// Function: unclassified_proc_18023c0c0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18023c0c0. Inferred rename for mod_0029 function.
+/* unclassified_proc_18023c0c0 @ 0x18023c0c0 */
 
-undefined8 * FUN_18023c0c0(undefined8 *param_1)
+undefined8 * unclassified_proc_18023c0c0(undefined8 *param_1)
 
 {
   *param_1 = 0xffffffffffffffff;
@@ -7466,9 +7691,12 @@ undefined8 * FUN_18023c0c0(undefined8 *param_1)
 
 
 
-/* FUN_18023c100 @ 0x18023c100 */
+// Function: unclassified_proc_18023c100
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18023c100. Inferred rename for mod_0029 function.
+/* unclassified_proc_18023c100 @ 0x18023c100 */
 
-void FUN_18023c100(undefined8 *param_1)
+void unclassified_proc_18023c100(undefined8 *param_1)
 
 {
   longlong *plVar1;
@@ -7487,9 +7715,12 @@ void FUN_18023c100(undefined8 *param_1)
 
 
 
-/* FUN_18023c160 @ 0x18023c160 */
+// Function: unclassified_proc_18023c160
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18023c160. Inferred rename for mod_0029 function.
+/* unclassified_proc_18023c160 @ 0x18023c160 */
 
-void FUN_18023c160(longlong *param_1)
+void unclassified_proc_18023c160(longlong *param_1)
 
 {
   uint *puVar1;
@@ -7528,13 +7759,16 @@ void FUN_18023c160(longlong *param_1)
 
 
 
-/* FUN_18023c210 @ 0x18023c210 */
+// Function: unclassified_proc_18023c210
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18023c210. Inferred rename for mod_0029 function.
+/* unclassified_proc_18023c210 @ 0x18023c210 */
 
 /* WARNING: Removing unreachable block (ram,0x00018023c270) */
 /* WARNING: Removing unreachable block (ram,0x00018023c28f) */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_18023c210(undefined8 param_1,longlong *param_2)
+void unclassified_proc_18023c210(undefined8 param_1,longlong *param_2)
 
 {
   uint *puVar1;
@@ -7605,7 +7839,7 @@ void FUN_18023c210(undefined8 param_1,longlong *param_2)
   uStack_5c = _UNK_180ae26a4;
   uStack_58 = _UNK_180ae26a8;
   uStack_54 = _UNK_180ae26ac;
-  FUN_18023d730(&local_a8);
+  append_copy_suffix(&local_a8);
   lVar5 = DAT_180d91da8;
   uVar7 = uVar6;
   uVar9 = uVar6;
@@ -7617,7 +7851,7 @@ void FUN_18023c210(undefined8 param_1,longlong *param_2)
       uVar9 = (ulonglong)uVar8;
     } while ((ulonglong)(longlong)(int)uVar8 < (ulonglong)(param_2[8] - param_2[7] >> 4));
   }
-  FUN_18023d9e0(param_1,&local_a8);
+  unclassified_proc_18023d9e0(param_1,&local_a8);
   if ((local_a8 != (longlong *)0x0) &&
      (iVar4 = (int)(local_a8[8] - local_a8[7] >> 4), lVar5 = (longlong)iVar4, 0 < iVar4)) {
     do {
@@ -7645,12 +7879,15 @@ void FUN_18023c210(undefined8 param_1,longlong *param_2)
 
 
 
-/* FUN_18023c420 @ 0x18023c420 */
+// Function: unclassified_proc_18023c420
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18023c420. Inferred rename for mod_0029 function.
+/* unclassified_proc_18023c420 @ 0x18023c420 */
 
 /* WARNING: Removing unreachable block (ram,0x00018023c48a) */
 /* WARNING: Removing unreachable block (ram,0x00018023c4a9) */
 
-void FUN_18023c420(undefined8 param_1,longlong *param_2,undefined8 param_3,longlong *param_4,
+void unclassified_proc_18023c420(undefined8 param_1,longlong *param_2,undefined8 param_3,longlong *param_4,
                   undefined8 *param_5)
 
 {
@@ -7728,7 +7965,7 @@ void FUN_18023c420(undefined8 param_1,longlong *param_2,undefined8 param_3,longl
   uStack_6c = *(undefined4 *)((longlong)param_5 + 0x34);
   uStack_68 = *(undefined4 *)(param_5 + 7);
   uStack_64 = *(undefined4 *)((longlong)param_5 + 0x3c);
-  FUN_18023d730(&local_b8);
+  append_copy_suffix(&local_b8);
   lVar5 = DAT_180d91da8;
   uVar7 = uVar6;
   uVar9 = uVar6;
@@ -7740,7 +7977,7 @@ void FUN_18023c420(undefined8 param_1,longlong *param_2,undefined8 param_3,longl
       uVar9 = (ulonglong)uVar8;
     } while ((ulonglong)(longlong)(int)uVar8 < (ulonglong)(param_2[8] - param_2[7] >> 4));
   }
-  FUN_18023d9e0(param_1,&local_b8);
+  unclassified_proc_18023d9e0(param_1,&local_b8);
   if ((local_b8 != (longlong *)0x0) &&
      (iVar4 = (int)(local_b8[8] - local_b8[7] >> 4), lVar5 = (longlong)iVar4, 0 < iVar4)) {
     do {
@@ -7768,9 +8005,12 @@ void FUN_18023c420(undefined8 param_1,longlong *param_2,undefined8 param_3,longl
 
 
 
-/* FUN_18023c650 @ 0x18023c650 */
+// Function: resource_find_morph_animation_warn_18023c650
+// Purpose: derived from primary external callee
+// Description: Address 0x18023c650. Inferred rename for mod_0029 function.
+/* resource_find_morph_animation_warn_18023c650 @ 0x18023c650 */
 
-void FUN_18023c650(undefined8 param_1,undefined8 param_2,undefined1 param_3)
+void resource_find_morph_animation_warn_18023c650(undefined8 param_1,undefined8 param_2,undefined1 param_3)
 
 {
   undefined8 uVar1;
@@ -7782,16 +8022,19 @@ void FUN_18023c650(undefined8 param_1,undefined8 param_2,undefined1 param_3)
   if (local_res20 != (longlong *)0x0) {
     (**(code **)(*local_res20 + 0x38))();
   }
-  FUN_18023c6c0(param_1,uVar1,param_3);
+  assign_refcounted_ptr(param_1,uVar1,param_3);
   return;
 }
 
 
 
 
-/* FUN_18023c6c0 @ 0x18023c6c0 */
+// Function: assign_refcounted_ptr
+// Purpose: derived from primary external callee
+// Description: Address 0x18023c6c0. Inferred rename for mod_0029 function.
+/* assign_refcounted_ptr @ 0x18023c6c0 */
 
-void FUN_18023c6c0(longlong param_1,longlong *param_2,undefined1 param_3,undefined8 param_4)
+void assign_refcounted_ptr(longlong param_1,longlong *param_2,undefined1 param_3,undefined8 param_4)
 
 {
   longlong *plVar1;
@@ -7819,9 +8062,12 @@ void FUN_18023c6c0(longlong param_1,longlong *param_2,undefined1 param_3,undefin
 
 
 
-/* FUN_18023c770 @ 0x18023c770 */
+// Function: unclassified_proc_18023c770
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18023c770. Inferred rename for mod_0029 function.
+/* unclassified_proc_18023c770 @ 0x18023c770 */
 
-void FUN_18023c770(longlong *param_1)
+void unclassified_proc_18023c770(longlong *param_1)
 
 {
   uint *puVar1;
@@ -7883,9 +8129,12 @@ void FUN_18023c770(longlong *param_1)
 
 
 
-/* FUN_18023c8d0 @ 0x18023c8d0 */
+// Function: set_struct_field_848
+// Purpose: derived from structural pattern
+// Description: Address 0x18023c8d0. Inferred rename for mod_0029 function.
+/* set_struct_field_848 @ 0x18023c8d0 */
 
-void FUN_18023c8d0(longlong param_1,float param_2)
+void set_struct_field_848(longlong param_1,float param_2)
 
 {
   longlong *plVar1;
@@ -7944,9 +8193,12 @@ void FUN_18023c8d0(longlong param_1,float param_2)
 
 
 
-/* FUN_18023c9e0 @ 0x18023c9e0 */
+// Function: register_gpu_morph_mesh
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x18023c9e0. Inferred rename for mod_0029 function.
+/* register_gpu_morph_mesh @ 0x18023c9e0 */
 
-void FUN_18023c9e0(longlong *param_1,ulonglong param_2,float *param_3,int param_4)
+void register_gpu_morph_mesh(longlong *param_1,ulonglong param_2,float *param_3,int param_4)
 
 {
   float fVar1;
@@ -8035,11 +8287,11 @@ void FUN_18023c9e0(longlong *param_1,ulonglong param_2,float *param_3,int param_
     uVar25 = uVar26;
     fVar30 = DAT_180b26e1c;
     if (param_1[7] != 0) {
-      FUN_18023d1e0();
+      unclassified_proc_18023d1e0();
       uVar25 = local_res10 & 0xffffffff;
     }
     if (param_1[4] != 0) {
-      FUN_18023d1e0(param_1,param_1[4],&local_res10,(longlong)param_1 + 0x44,
+      unclassified_proc_18023d1e0(param_1,param_1[4],&local_res10,(longlong)param_1 + 0x44,
                     *(undefined4 *)((longlong)param_1 + 0x2c));
       uVar25 = local_res10 & 0xffffffff;
     }
@@ -8323,9 +8575,12 @@ LAB_18023d00a:
 
 
 
-/* FUN_18023d1e0 @ 0x18023d1e0 */
+// Function: unclassified_proc_18023d1e0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18023d1e0. Inferred rename for mod_0029 function.
+/* unclassified_proc_18023d1e0 @ 0x18023d1e0 */
 
-void FUN_18023d1e0(longlong param_1,longlong param_2,int *param_3,longlong param_4,float param_5)
+void unclassified_proc_18023d1e0(longlong param_1,longlong param_2,int *param_3,longlong param_4,float param_5)
 
 {
   bool bVar1;
@@ -8471,9 +8726,12 @@ LAB_18023d3bf:
 
 
 
-/* FUN_18023d490 @ 0x18023d490 */
+// Function: paged_buffer_write_18023d490
+// Purpose: derived from primary external callee
+// Description: Address 0x18023d490. Inferred rename for mod_0029 function.
+/* paged_buffer_write_18023d490 @ 0x18023d490 */
 
-void FUN_18023d490(longlong *param_1)
+void paged_buffer_write_18023d490(longlong *param_1)
 
 {
   longlong lVar1;
@@ -8521,9 +8779,12 @@ void FUN_18023d490(longlong *param_1)
 
 
 
-/* FUN_18023d5b0 @ 0x18023d5b0 */
+// Function: set_struct_field_18
+// Purpose: derived from structural pattern
+// Description: Address 0x18023d5b0. Inferred rename for mod_0029 function.
+/* set_struct_field_18 @ 0x18023d5b0 */
 
-longlong FUN_18023d5b0(longlong param_1)
+longlong set_struct_field_18(longlong param_1)
 
 {
   *(undefined8 *)(param_1 + 0x18) = 0;
@@ -8539,9 +8800,12 @@ longlong FUN_18023d5b0(longlong param_1)
 
 
 
-/* FUN_18023d5f0 @ 0x18023d5f0 */
+// Function: unclassified_proc_18023d5f0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18023d5f0. Inferred rename for mod_0029 function.
+/* unclassified_proc_18023d5f0 @ 0x18023d5f0 */
 
-void FUN_18023d5f0(undefined8 *param_1,longlong param_2,undefined8 param_3)
+void unclassified_proc_18023d5f0(undefined8 *param_1,longlong param_2,undefined8 param_3)
 
 {
   undefined8 uVar1;
@@ -8597,9 +8861,12 @@ LAB_18023d6a9:
 
 
 
-/* FUN_18023d710 @ 0x18023d710 */
+// Function: destroy_physx_callback_tree
+// Purpose: derived from primary external callee
+// Description: Address 0x18023d710. Inferred rename for mod_0029 function.
+/* destroy_physx_callback_tree @ 0x18023d710 */
 
-void FUN_18023d710(void)
+void destroy_physx_callback_tree(void)
 
 {
   physx_callback_tree_destroy();
@@ -8609,9 +8876,12 @@ void FUN_18023d710(void)
 
 
 
-/* FUN_18023d730 @ 0x18023d730 */
+// Function: append_copy_suffix
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x18023d730. Inferred rename for mod_0029 function.
+/* append_copy_suffix @ 0x18023d730 */
 
-void FUN_18023d730(longlong *param_1)
+void append_copy_suffix(longlong *param_1)
 
 {
   int iVar1;
@@ -8720,9 +8990,12 @@ LAB_18023d8d5:
 
 
 
-/* FUN_18023d9e0 @ 0x18023d9e0 */
+// Function: unclassified_proc_18023d9e0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18023d9e0. Inferred rename for mod_0029 function.
+/* unclassified_proc_18023d9e0 @ 0x18023d9e0 */
 
-void FUN_18023d9e0(longlong *param_1,undefined8 param_2)
+void unclassified_proc_18023d9e0(longlong *param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -8735,7 +9008,7 @@ void FUN_18023d9e0(longlong *param_1,undefined8 param_2)
   uVar4 = param_1[1];
   if (uVar4 < (ulonglong)param_1[2]) {
     param_1[1] = uVar4 + 0x78;
-    FUN_18023db00(uVar4);
+    set_struct_field_e(uVar4);
     return;
   }
   lVar5 = *param_1;
@@ -8756,13 +9029,13 @@ void FUN_18023d9e0(longlong *param_1,undefined8 param_2)
   uVar4 = param_1[1];
   lVar5 = *param_1;
 LAB_18023da7c:
-  FUN_18023dc40(&local_res8,lVar5,uVar4,lVar1);
-  FUN_18023db00(local_res8,param_2);
+  copy_memory_18023dc40(&local_res8,lVar5,uVar4,lVar1);
+  set_struct_field_e(local_res8,param_2);
   lVar5 = param_1[1];
   lVar3 = *param_1;
   if (lVar3 != lVar5) {
     do {
-      FUN_18023c160(lVar3);
+      unclassified_proc_18023c160(lVar3);
       lVar3 = lVar3 + 0x78;
     } while (lVar3 != lVar5);
     lVar3 = *param_1;
@@ -8779,9 +9052,12 @@ LAB_18023da7c:
 
 
 
-/* FUN_18023db00 @ 0x18023db00 */
+// Function: set_struct_field_e
+// Purpose: derived from structural pattern
+// Description: Address 0x18023db00. Inferred rename for mod_0029 function.
+/* set_struct_field_e @ 0x18023db00 */
 
-longlong * FUN_18023db00(longlong *param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
+longlong * set_struct_field_e(longlong *param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   uint uVar1;
@@ -8854,9 +9130,12 @@ longlong * FUN_18023db00(longlong *param_1,longlong *param_2,undefined8 param_3,
 
 
 
-/* FUN_18023dc40 @ 0x18023dc40 */
+// Function: copy_memory_18023dc40
+// Purpose: derived from structural pattern
+// Description: Address 0x18023dc40. Inferred rename for mod_0029 function.
+/* copy_memory_18023dc40 @ 0x18023dc40 */
 
-longlong * FUN_18023dc40(longlong *param_1,longlong *param_2,longlong *param_3,longlong *param_4)
+longlong * copy_memory_18023dc40(longlong *param_1,longlong *param_2,longlong *param_3,longlong *param_4)
 
 {
   uint uVar1;
@@ -8938,9 +9217,12 @@ longlong * FUN_18023dc40(longlong *param_1,longlong *param_2,longlong *param_3,l
 
 
 
-/* FUN_18023ddc0 @ 0x18023ddc0 */
+// Function: load_skinned_decal_material
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x18023ddc0. Inferred rename for mod_0029 function.
+/* load_skinned_decal_material @ 0x18023ddc0 */
 
-void FUN_18023ddc0(undefined8 param_1,longlong param_2,int param_3)
+void load_skinned_decal_material(undefined8 param_1,longlong param_2,int param_3)
 
 {
   char cVar1;
@@ -9627,9 +9909,12 @@ LAB_18023ded3:
 
 
 
-/* FUN_18023ea70 @ 0x18023ea70 */
+// Function: unclassified_proc_18023ea70
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18023ea70. Inferred rename for mod_0029 function.
+/* unclassified_proc_18023ea70 @ 0x18023ea70 */
 
-void FUN_18023ea70(longlong param_1,longlong param_2,float *param_3)
+void unclassified_proc_18023ea70(longlong param_1,longlong param_2,float *param_3)
 
 {
   int *piVar1;
@@ -9690,11 +9975,14 @@ void FUN_18023ea70(longlong param_1,longlong param_2,float *param_3)
 
 
 
-/* FUN_18023eb50 @ 0x18023eb50 */
+// Function: unclassified_proc_18023eb50
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18023eb50. Inferred rename for mod_0029 function.
+/* unclassified_proc_18023eb50 @ 0x18023eb50 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_18023eb50(undefined8 param_1,longlong *param_2)
+void unclassified_proc_18023eb50(undefined8 param_1,longlong *param_2)
 
 {
   uint uVar1;
@@ -9737,8 +10025,8 @@ void FUN_18023eb50(undefined8 param_1,longlong *param_2)
   local_1b8 = local_198;
   uStack_1a8 = DAT_180d91d60;
   local_1a0 = local_148;
-  local_188 = FUN_1802421b0;
-  local_180 = FUN_1802420b0;
+  local_188 = unclassified_proc_1802421b0;
+  local_180 = unclassified_proc_1802420b0;
   local_1b0 = param_2;
   local_198[0] = (undefined4 *)crash_write_dump(DAT_180d9d9a8,0x18,8,DAT_180d0090c);
   *local_198[0] = (undefined4)local_1b0;
@@ -9751,7 +10039,7 @@ void FUN_18023eb50(undefined8 param_1,longlong *param_2)
   uVar4 = FUN_1801f1f90(local_1c0,0,param_2[1] - *param_2 >> 5,0x10);
   local_1b8 = local_178;
   local_168 = &LAB_180242070;
-  local_160 = FUN_180241f70;
+  local_160 = entity_scripts_parse_180241f70;
   local_178[0] = local_148;
   local_1c0 = local_178;
   local_1c8 = 0xffffffffffffffff;
@@ -9771,12 +10059,15 @@ void FUN_18023eb50(undefined8 param_1,longlong *param_2)
 
 
 
-/* FUN_18023ecf0 @ 0x18023ecf0 */
+// Function: load_prefab_entity
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x18023ecf0. Inferred rename for mod_0029 function.
+/* load_prefab_entity @ 0x18023ecf0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
 longlong *
-FUN_18023ecf0(undefined8 param_1,longlong param_2,longlong param_3,
+load_prefab_entity(undefined8 param_1,longlong param_2,longlong param_3,
              basic_ios<char,std::char_traits<char>_> *param_4,longlong *param_5)
 
 {
@@ -9892,7 +10183,7 @@ FUN_18023ecf0(undefined8 param_1,longlong param_2,longlong param_3,
   local_4b8 = (char *)0x0;
   local_4a8 = (longlong *)((ulonglong)local_4a8._4_4_ << 0x20);
   local_4c0 = rglString_base::vftable;
-  uVar10 = FUN_180241b50(ppuVar29,plVar8 + 4);
+  uVar10 = unclassified_proc_180241b50(ppuVar29,plVar8 + 4);
   vector_push_back(uVar10,&local_448);
   local_460 = 3;
   local_488 = &local_488;
@@ -10247,7 +10538,7 @@ LAB_18023f603:
     local_4e8[0] = 1;
   }
   *(undefined1 *)(local_450 + 9) = local_4e8[0];
-  plVar24 = (longlong *)FUN_180241b50(local_498,local_450 + 4);
+  plVar24 = (longlong *)unclassified_proc_180241b50(local_498,local_450 + 4);
   local_440 = plVar24;
   if (puVar30 != (undefined8 *)0x0) {
     pcVar11 = "game_entity";
@@ -10495,7 +10786,7 @@ LAB_18023f989:
         pbVar38 = pbVar20;
       }
       else {
-        FUN_180241d30(local_430,&local_4c0);
+        unclassified_proc_180241d30(local_430,&local_4c0);
         pbVar38 = local_4b0;
       }
       pcVar11 = "game_entity";
@@ -10545,12 +10836,15 @@ LAB_18023fb36:
 
 
 
-/* FUN_18023fbe0 @ 0x18023fbe0 */
+// Function: parse_prefab_version
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x18023fbe0. Inferred rename for mod_0029 function.
+/* parse_prefab_version @ 0x18023fbe0 */
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_18023fbe0(undefined8 *param_1,int param_2,int param_3)
+void parse_prefab_version(undefined8 *param_1,int param_2,int param_3)
 
 {
   longlong *plVar1;
@@ -10738,7 +11032,7 @@ LAB_18023fc6c:
   }
   local_3088 = 0;
   uVar12 = memory_pool_clear(&local_3068);
-  FUN_18023ffc0(uVar12,plVar1);
+  save_prefab_thumbnail(uVar12,plVar1);
   memory_pool_clear(&local_3068);
   return;
 }
@@ -10746,11 +11040,14 @@ LAB_18023fc6c:
 
 
 
-/* FUN_18023ffc0 @ 0x18023ffc0 */
+// Function: save_prefab_thumbnail
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x18023ffc0. Inferred rename for mod_0029 function.
+/* save_prefab_thumbnail @ 0x18023ffc0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_18023ffc0(undefined8 param_1,longlong *param_2)
+void save_prefab_thumbnail(undefined8 param_1,longlong *param_2)
 
 {
   char cVar1;
@@ -10928,9 +11225,12 @@ LAB_1802400cf:
 
 
 
-/* FUN_180240380 @ 0x180240380 */
+// Function: unclassified_proc_180240380
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180240380. Inferred rename for mod_0029 function.
+/* unclassified_proc_180240380 @ 0x180240380 */
 
-undefined8 FUN_180240380(longlong param_1,longlong param_2)
+undefined8 unclassified_proc_180240380(longlong param_1,longlong param_2)
 
 {
   longlong *plVar1;
@@ -10992,12 +11292,15 @@ LAB_18024044d:
 
 
 
-/* FUN_1802404a0 @ 0x1802404a0 */
+// Function: var_string_move_range_1802404a0
+// Purpose: derived from primary external callee
+// Description: Address 0x1802404a0. Inferred rename for mod_0029 function.
+/* var_string_move_range_1802404a0 @ 0x1802404a0 */
 
 /* WARNING: Removing unreachable block (ram,0x00018024094c) */
 /* WARNING: Removing unreachable block (ram,0x000180240955) */
 
-longlong * FUN_1802404a0(undefined8 param_1,longlong *param_2,longlong param_3)
+longlong * var_string_move_range_1802404a0(undefined8 param_1,longlong *param_2,longlong param_3)
 
 {
   byte *pbVar1;
@@ -11401,9 +11704,12 @@ LAB_180240adc:
 
 
 
-/* FUN_180240d80 @ 0x180240d80 */
+// Function: copy_memory_180240d80
+// Purpose: derived from structural pattern
+// Description: Address 0x180240d80. Inferred rename for mod_0029 function.
+/* copy_memory_180240d80 @ 0x180240d80 */
 
-void FUN_180240d80(longlong param_1,longlong *param_2)
+void copy_memory_180240d80(longlong param_1,longlong *param_2)
 
 {
   undefined8 uVar1;
@@ -11489,9 +11795,12 @@ LAB_180240e6b:
 
 
 
-/* FUN_180240f70 @ 0x180240f70 */
+// Function: vector_release_pointers_180240f70
+// Purpose: derived from primary external callee
+// Description: Address 0x180240f70. Inferred rename for mod_0029 function.
+/* vector_release_pointers_180240f70 @ 0x180240f70 */
 
-void FUN_180240f70(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void vector_release_pointers_180240f70(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   longlong *plVar1;
@@ -11520,7 +11829,7 @@ void FUN_180240f70(longlong param_1,undefined8 param_2,undefined8 param_3,undefi
           iVar4 = (int)(puVar2[6] - *plVar1 >> 3);
           if (0 < iVar4) {
             do {
-              FUN_1802417a0(*(undefined8 *)(*plVar1 + lVar8 * 8));
+              unclassified_proc_1802417a0(*(undefined8 *)(*plVar1 + lVar8 * 8));
               lVar8 = lVar8 + 1;
             } while (lVar8 < iVar4);
           }
@@ -11566,9 +11875,12 @@ void FUN_180240f70(longlong param_1,undefined8 param_2,undefined8 param_3,undefi
 
 
 
-/* FUN_180241140 @ 0x180241140 */
+// Function: find_module_index_by_name
+// Purpose: derived from primary external callee
+// Description: Address 0x180241140. Inferred rename for mod_0029 function.
+/* find_module_index_by_name @ 0x180241140 */
 
-void FUN_180241140(undefined8 param_1,undefined8 param_2,longlong param_3,longlong *param_4)
+void find_module_index_by_name(undefined8 param_1,undefined8 param_2,longlong param_3,longlong *param_4)
 
 {
   undefined8 *puVar1;
@@ -11813,7 +12125,7 @@ LAB_1802414d7:
   iVar25 = local_90;
   if ((ulonglong)(plVar21[1] - lVar13 >> 3) <= (ulonglong)(longlong)local_94) {
 LAB_1802415be:
-    FUN_18023fbe0(local_68,local_8c,iVar25);
+    parse_prefab_version(local_68,local_8c,iVar25);
     return;
   }
   goto LAB_1802412c0;
@@ -11822,9 +12134,12 @@ LAB_1802415be:
 
 
 
-/* FUN_1802415f0 @ 0x1802415f0 */
+// Function: unclassified_proc_1802415f0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x1802415f0. Inferred rename for mod_0029 function.
+/* unclassified_proc_1802415f0 @ 0x1802415f0 */
 
-void FUN_1802415f0(longlong param_1)
+void unclassified_proc_1802415f0(longlong param_1)
 
 {
   int iVar1;
@@ -11904,9 +12219,12 @@ void FUN_1802415f0(longlong param_1)
 
 
 
-/* FUN_1802417a0 @ 0x1802417a0 */
+// Function: unclassified_proc_1802417a0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x1802417a0. Inferred rename for mod_0029 function.
+/* unclassified_proc_1802417a0 @ 0x1802417a0 */
 
-void FUN_1802417a0(longlong param_1)
+void unclassified_proc_1802417a0(longlong param_1)
 
 {
   int iVar1;
@@ -11986,9 +12304,12 @@ void FUN_1802417a0(longlong param_1)
 
 
 
-/* FUN_180241950 @ 0x180241950 */
+// Function: copy_memory_180241950
+// Purpose: derived from structural pattern
+// Description: Address 0x180241950. Inferred rename for mod_0029 function.
+/* copy_memory_180241950 @ 0x180241950 */
 
-void FUN_180241950(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void copy_memory_180241950(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 uVar1;
@@ -12015,7 +12336,7 @@ void FUN_180241950(undefined8 param_1,undefined8 param_2,undefined8 param_3,unde
   lStack_50 = 0;
   local_48 = 0;
   local_40 = 3;
-  FUN_180240d80(DAT_180d91d60,&local_58,param_3,param_4,0,0xfffffffffffffffe);
+  copy_memory_180240d80(DAT_180d91d60,&local_58,param_3,param_4,0,0xfffffffffffffffe);
   iVar9 = 0;
   uVar4 = lStack_50 - (longlong)local_58 >> 3;
   puVar10 = local_58;
@@ -12085,9 +12406,12 @@ LAB_180241a48:
 
 
 
-/* FUN_180241b50 @ 0x180241b50 */
+// Function: unclassified_proc_180241b50
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180241b50. Inferred rename for mod_0029 function.
+/* unclassified_proc_180241b50 @ 0x180241b50 */
 
-undefined8 * FUN_180241b50(undefined8 *param_1,int *param_2,undefined8 *param_3)
+undefined8 * unclassified_proc_180241b50(undefined8 *param_1,int *param_2,undefined8 *param_3)
 
 {
   undefined8 *puVar1;
@@ -12113,17 +12437,20 @@ undefined8 * FUN_180241b50(undefined8 *param_1,int *param_2,undefined8 *param_3)
   if ((puVar3 != param_1) && (*(int *)(puVar3 + 4) <= *param_2)) {
     return puVar3 + 5;
   }
-  plVar2 = (longlong *)FUN_180241bc0(param_1,local_res8,param_3,puVar3,param_2);
+  plVar2 = (longlong *)unclassified_proc_180241bc0(param_1,local_res8,param_3,puVar3,param_2);
   return (undefined8 *)(*plVar2 + 0x28);
 }
 
 
 
 
-/* FUN_180241bc0 @ 0x180241bc0 */
+// Function: unclassified_proc_180241bc0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180241bc0. Inferred rename for mod_0029 function.
+/* unclassified_proc_180241bc0 @ 0x180241bc0 */
 
 undefined8 *
-FUN_180241bc0(longlong *param_1,undefined8 *param_2,undefined8 param_3,longlong *param_4,
+unclassified_proc_180241bc0(longlong *param_1,undefined8 *param_2,undefined8 param_3,longlong *param_4,
              int *param_5)
 
 {
@@ -12149,7 +12476,7 @@ LAB_180241c2f:
       param_4 = plVar3;
 LAB_180241c32:
       if (param_4 != (longlong *)0x0) {
-        FUN_180241ea0(param_1,param_2,param_4,uVar5,param_5);
+        set_struct_field_20_180241ea0(param_1,param_2,param_4,uVar5,param_5);
         return param_2;
       }
     }
@@ -12204,9 +12531,12 @@ LAB_180241d18:
 
 
 
-/* FUN_180241d30 @ 0x180241d30 */
+// Function: unclassified_proc_180241d30
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180241d30. Inferred rename for mod_0029 function.
+/* unclassified_proc_180241d30 @ 0x180241d30 */
 
-void FUN_180241d30(longlong *param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
+void unclassified_proc_180241d30(longlong *param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 *puVar1;
@@ -12281,10 +12611,13 @@ LAB_180241da1:
 
 
 
-/* FUN_180241ea0 @ 0x180241ea0 */
+// Function: set_struct_field_20_180241ea0
+// Purpose: derived from structural pattern
+// Description: Address 0x180241ea0. Inferred rename for mod_0029 function.
+/* set_struct_field_20_180241ea0 @ 0x180241ea0 */
 
 longlong *
-FUN_180241ea0(longlong param_1,longlong *param_2,longlong param_3,undefined8 param_4,int *param_5)
+set_struct_field_20_180241ea0(longlong param_1,longlong *param_2,longlong param_3,undefined8 param_4,int *param_5)
 
 {
   longlong lVar1;
@@ -12312,9 +12645,12 @@ FUN_180241ea0(longlong param_1,longlong *param_2,longlong param_3,undefined8 par
 
 
 
-/* FUN_180241f70 @ 0x180241f70 */
+// Function: entity_scripts_parse_180241f70
+// Purpose: derived from primary external callee
+// Description: Address 0x180241f70. Inferred rename for mod_0029 function.
+/* entity_scripts_parse_180241f70 @ 0x180241f70 */
 
-void FUN_180241f70(uint param_1,int param_2,longlong *param_3)
+void entity_scripts_parse_180241f70(uint param_1,int param_2,longlong *param_3)
 
 {
   longlong lVar1;
@@ -12355,9 +12691,12 @@ void FUN_180241f70(uint param_1,int param_2,longlong *param_3)
 
 
 
-/* FUN_1802420b0 @ 0x1802420b0 */
+// Function: unclassified_proc_1802420b0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x1802420b0. Inferred rename for mod_0029 function.
+/* unclassified_proc_1802420b0 @ 0x1802420b0 */
 
-void FUN_1802420b0(int param_1,int param_2,longlong *param_3)
+void unclassified_proc_1802420b0(int param_1,int param_2,longlong *param_3)
 
 {
   undefined8 *puVar1;
@@ -12407,9 +12746,12 @@ void FUN_1802420b0(int param_1,int param_2,longlong *param_3)
 
 
 
-/* FUN_1802421b0 @ 0x1802421b0 */
+// Function: unclassified_proc_1802421b0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x1802421b0. Inferred rename for mod_0029 function.
+/* unclassified_proc_1802421b0 @ 0x1802421b0 */
 
-TypeDescriptor * FUN_1802421b0(longlong *param_1,longlong *param_2,int param_3)
+TypeDescriptor * unclassified_proc_1802421b0(longlong *param_1,longlong *param_2,int param_3)
 
 {
   undefined8 *puVar1;
@@ -12450,11 +12792,14 @@ TypeDescriptor * FUN_1802421b0(longlong *param_1,longlong *param_2,int param_3)
 
 
 
-/* FUN_180242290 @ 0x180242290 */
+// Function: expand_base_path
+// Purpose: derived from primary external callee
+// Description: Address 0x180242290. Inferred rename for mod_0029 function.
+/* expand_base_path @ 0x180242290 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_180242290(undefined8 param_1,char *param_2)
+void expand_base_path(undefined8 param_1,char *param_2)
 
 {
   longlong lVar1;
@@ -12547,10 +12892,13 @@ void FUN_180242290(undefined8 param_1,char *param_2)
 
 
 
-/* FUN_180242580 @ 0x180242580 */
+// Function: acquire_producer
+// Purpose: derived from primary external callee
+// Description: Address 0x180242580. Inferred rename for mod_0029 function.
+/* acquire_producer @ 0x180242580 */
 
 undefined8 *
-FUN_180242580(undefined8 *param_1,longlong param_2,undefined8 param_3,longlong param_4,
+acquire_producer(undefined8 *param_1,longlong param_2,undefined8 param_3,longlong param_4,
              undefined8 param_5)
 
 {
@@ -12657,12 +13005,15 @@ FUN_180242580(undefined8 *param_1,longlong param_2,undefined8 param_3,longlong p
 
 
 
-/* FUN_180242810 @ 0x180242810 */
+// Function: release_resource
+// Purpose: derived from structural pattern
+// Description: Address 0x180242810. Inferred rename for mod_0029 function.
+/* release_resource @ 0x180242810 */
 
-void * FUN_180242810(void *param_1,ulonglong param_2)
+void * release_resource(void *param_1,ulonglong param_2)
 
 {
-  FUN_180242b60();
+  terminate_180242b60();
   if ((param_2 & 1) != 0) {
     free(param_1);
   }
@@ -12672,46 +13023,58 @@ void * FUN_180242810(void *param_1,ulonglong param_2)
 
 
 
-/* FUN_180242850 @ 0x180242850 */
+// Function: unclassified_proc_180242850
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180242850. Inferred rename for mod_0029 function.
+/* unclassified_proc_180242850 @ 0x180242850 */
 
-void FUN_180242850(void)
+void unclassified_proc_180242850(void)
 
 {
-  FUN_180243a50();
+  unclassified_proc_180243a50();
   return;
 }
 
 
 
 
-/* FUN_180242870 @ 0x180242870 */
+// Function: unclassified_proc_180242870
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180242870. Inferred rename for mod_0029 function.
+/* unclassified_proc_180242870 @ 0x180242870 */
 
-void FUN_180242870(void)
+void unclassified_proc_180242870(void)
 
 {
-  FUN_180243a50();
+  unclassified_proc_180243a50();
   return;
 }
 
 
 
 
-/* FUN_180242890 @ 0x180242890 */
+// Function: unclassified_proc_180242890
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180242890. Inferred rename for mod_0029 function.
+/* unclassified_proc_180242890 @ 0x180242890 */
 
-void FUN_180242890(void)
+void unclassified_proc_180242890(void)
 
 {
-  FUN_180243a50();
+  unclassified_proc_180243a50();
   return;
 }
 
 
 
 
-/* FUN_1802428b0 @ 0x1802428b0 */
+// Function: acquire_producer_1802428b0
+// Purpose: derived from primary external callee
+// Description: Address 0x1802428b0. Inferred rename for mod_0029 function.
+/* acquire_producer_1802428b0 @ 0x1802428b0 */
 
 undefined8 *
-FUN_1802428b0(undefined8 *param_1,longlong param_2,undefined8 param_3,int param_4,longlong param_5,
+acquire_producer_1802428b0(undefined8 *param_1,longlong param_2,undefined8 param_3,int param_4,longlong param_5,
              longlong *param_6,undefined8 param_7)
 
 {
@@ -12814,9 +13177,12 @@ FUN_1802428b0(undefined8 *param_1,longlong param_2,undefined8 param_3,int param_
 
 
 
-/* FUN_180242b60 @ 0x180242b60 */
+// Function: terminate_180242b60
+// Purpose: derived from primary external callee
+// Description: Address 0x180242b60. Inferred rename for mod_0029 function.
+/* terminate_180242b60 @ 0x180242b60 */
 
-void FUN_180242b60(undefined8 *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void terminate_180242b60(undefined8 *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   char cVar1;
@@ -12824,9 +13190,9 @@ void FUN_180242b60(undefined8 *param_1,undefined8 param_2,undefined8 param_3,und
   
   uVar2 = 0xfffffffffffffffe;
   *param_1 = rglWorker_thread::vftable;
-  cVar1 = FUN_180243080(param_1,1,param_3,param_4,0xfffffffffffffffe);
+  cVar1 = dequeue_dispatch_consumer_180243080(param_1,1,param_3,param_4,0xfffffffffffffffe);
   while (cVar1 != '\0') {
-    cVar1 = FUN_180243080(param_1,1,param_3,param_4,uVar2);
+    cVar1 = dequeue_dispatch_consumer_180243080(param_1,1,param_3,param_4,uVar2);
   }
   if (param_1[1] != 0) {
     if (*(int *)(param_1[1] + 8) != 0) {
@@ -12839,7 +13205,7 @@ void FUN_180242b60(undefined8 *param_1,undefined8 param_2,undefined8 param_3,und
   _Mtx_destroy_in_situ();
   _Cnd_destroy_in_situ(param_1 + 0x2a);
   _Mtx_destroy_in_situ();
-  FUN_180243a50();
+  unclassified_proc_180243a50();
   if (param_1[0xe] != 0) {
     *(undefined8 *)(param_1[0xe] + 0x10) = 0;
     *(undefined1 *)(param_1[0xe] + 8) = 1;
@@ -12851,9 +13217,12 @@ void FUN_180242b60(undefined8 *param_1,undefined8 param_2,undefined8 param_3,und
 
 
 
-/* FUN_180242c50 @ 0x180242c50 */
+// Function: concurrent_task_set_state_180242c50
+// Purpose: derived from primary external callee
+// Description: Address 0x180242c50. Inferred rename for mod_0029 function.
+/* concurrent_task_set_state_180242c50 @ 0x180242c50 */
 
-void FUN_180242c50(longlong param_1)
+void concurrent_task_set_state_180242c50(longlong param_1)
 
 {
   int iVar1;
@@ -12871,12 +13240,12 @@ void FUN_180242c50(longlong param_1)
   plVar4 = (longlong *)FUN_1809dc4f8(0x10);
   *plVar4 = param_1;
   plVar4[1] = (longlong)&LAB_180243bc8;
-  FUN_180243bd0(&local_40);
+  cnd_init(&local_40);
   local_40 = std::
              _LaunchPad<std::unique_ptr<std::tuple<void_(__cdecl_rglWorker_thread::*)(void)___ptr64,rglWorker_thread*___ptr64>,std::default_delete<std::tuple<void_(__cdecl_rglWorker_thread::*)(void)___ptr64,rglWorker_thread*___ptr64>_>_>_>
              ::vftable;
   local_20 = plVar4;
-  iVar1 = _Thrd_start(uVar3,FUN_180243da0,&local_40);
+  iVar1 = _Thrd_start(uVar3,cnd_do_broadcast_at_thread_exit_180243da0,&local_40);
   iVar2 = 1;
   if (iVar1 != 4) {
     iVar2 = iVar1;
@@ -12907,9 +13276,12 @@ void FUN_180242c50(longlong param_1)
 
 
 
-/* FUN_180242dc0 @ 0x180242dc0 */
+// Function: signal_task_cancel
+// Purpose: derived from primary external callee
+// Description: Address 0x180242dc0. Inferred rename for mod_0029 function.
+/* signal_task_cancel @ 0x180242dc0 */
 
-void FUN_180242dc0(longlong param_1,longlong *param_2)
+void signal_task_cancel(longlong param_1,longlong *param_2)
 
 {
   undefined8 *puVar1;
@@ -12942,9 +13314,12 @@ void FUN_180242dc0(longlong param_1,longlong *param_2)
 
 
 
-/* FUN_180242e90 @ 0x180242e90 */
+// Function: setthreadpriority
+// Purpose: derived from primary external callee
+// Description: Address 0x180242e90. Inferred rename for mod_0029 function.
+/* setthreadpriority @ 0x180242e90 */
 
-void FUN_180242e90(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void setthreadpriority(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   longlong lVar1;
@@ -12995,9 +13370,12 @@ void FUN_180242e90(longlong *param_1,undefined8 param_2,undefined8 param_3,undef
 
 
 
-/* FUN_180242f80 @ 0x180242f80 */
+// Function: unclassified_proc_180242f80
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180242f80. Inferred rename for mod_0029 function.
+/* unclassified_proc_180242f80 @ 0x180242f80 */
 
-void FUN_180242f80(longlong *param_1)
+void unclassified_proc_180242f80(longlong *param_1)
 
 {
   char cVar1;
@@ -13016,9 +13394,12 @@ void FUN_180242f80(longlong *param_1)
 
 
 
-/* FUN_180242fc0 @ 0x180242fc0 */
+// Function: dequeue_dispatch_consumer
+// Purpose: derived from primary external callee
+// Description: Address 0x180242fc0. Inferred rename for mod_0029 function.
+/* dequeue_dispatch_consumer @ 0x180242fc0 */
 
-undefined8 FUN_180242fc0(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+undefined8 dequeue_dispatch_consumer(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   longlong *plVar1;
@@ -13057,9 +13438,12 @@ LAB_18024304e:
 
 
 
-/* FUN_180243080 @ 0x180243080 */
+// Function: dequeue_dispatch_consumer_180243080
+// Purpose: derived from primary external callee
+// Description: Address 0x180243080. Inferred rename for mod_0029 function.
+/* dequeue_dispatch_consumer_180243080 @ 0x180243080 */
 
-undefined8 FUN_180243080(longlong param_1,char param_2)
+undefined8 dequeue_dispatch_consumer_180243080(longlong param_1,char param_2)
 
 {
   longlong lVar1;
@@ -13084,7 +13468,7 @@ undefined8 FUN_180243080(longlong param_1,char param_2)
   local_res18 = (longlong ***)0x0;
   if ((param_2 == '\0') || (*(int *)(param_1 + 0x140) < 1)) {
     pppplVar6 = (longlong ****)0x0;
-    cVar3 = FUN_180243320();
+    cVar3 = dequeue_from_producer_180243320();
     if (cVar3 != '\0') {
       uVar8 = 1;
       goto LAB_180243242;
@@ -13182,9 +13566,12 @@ LAB_180243242:
 
 
 
-/* FUN_180243320 @ 0x180243320 */
+// Function: dequeue_from_producer_180243320
+// Purpose: derived from primary external callee
+// Description: Address 0x180243320. Inferred rename for mod_0029 function.
+/* dequeue_from_producer_180243320 @ 0x180243320 */
 
-ulonglong FUN_180243320(longlong param_1)
+ulonglong dequeue_from_producer_180243320(longlong param_1)
 
 {
   ulonglong *puVar1;
@@ -13382,11 +13769,14 @@ LAB_180243606:
 
 
 
-/* FUN_180243630 @ 0x180243630 */
+// Function: concurrent_task_base_init_180243630
+// Purpose: derived from primary external callee
+// Description: Address 0x180243630. Inferred rename for mod_0029 function.
+/* concurrent_task_base_init_180243630 @ 0x180243630 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_180243630(undefined8 *param_1)
+void concurrent_task_base_init_180243630(undefined8 *param_1)
 
 {
   code *pcVar1;
@@ -13432,9 +13822,12 @@ void FUN_180243630(undefined8 *param_1)
 
 
 
-/* FUN_180243790 @ 0x180243790 */
+// Function: dequeue_dispatch_consumer_180243790
+// Purpose: derived from primary external callee
+// Description: Address 0x180243790. Inferred rename for mod_0029 function.
+/* dequeue_dispatch_consumer_180243790 @ 0x180243790 */
 
-undefined8 FUN_180243790(longlong param_1,char param_2)
+undefined8 dequeue_dispatch_consumer_180243790(longlong param_1,char param_2)
 
 {
   char cVar1;
@@ -13549,9 +13942,12 @@ LAB_180243a24:
 
 
 
-/* FUN_180243a50 @ 0x180243a50 */
+// Function: unclassified_proc_180243a50
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180243a50. Inferred rename for mod_0029 function.
+/* unclassified_proc_180243a50 @ 0x180243a50 */
 
-void FUN_180243a50(longlong *param_1)
+void unclassified_proc_180243a50(longlong *param_1)
 
 {
   longlong lVar1;
@@ -13597,9 +13993,12 @@ void FUN_180243a50(longlong *param_1)
 
 
 
-/* FUN_180243b20 @ 0x180243b20 */
+// Function: release_resource_180243b20
+// Purpose: derived from structural pattern
+// Description: Address 0x180243b20. Inferred rename for mod_0029 function.
+/* release_resource_180243b20 @ 0x180243b20 */
 
-void FUN_180243b20(undefined8 *param_1)
+void release_resource_180243b20(undefined8 *param_1)
 
 {
   if ((void *)*param_1 != (void *)0x0) {
@@ -13612,31 +14011,37 @@ void FUN_180243b20(undefined8 *param_1)
 
 
 
-/* FUN_180243b40 @ 0x180243b40 */
+// Function: release_resource_180243b40
+// Purpose: derived from structural pattern
+// Description: Address 0x180243b40. Inferred rename for mod_0029 function.
+/* release_resource_180243b40 @ 0x180243b40 */
 
-void FUN_180243b40(longlong param_1)
+void release_resource_180243b40(longlong param_1)
 
 {
   if (*(void **)(param_1 + 0x20) != (void *)0x0) {
     free(*(void **)(param_1 + 0x20));
   }
-  FUN_180243d30(param_1);
+  unclassified_proc_180243d30(param_1);
   return;
 }
 
 
 
 
-/* FUN_180243b80 @ 0x180243b80 */
+// Function: cnd_do_broadcast_at_thread_exit
+// Purpose: derived from primary external callee
+// Description: Address 0x180243b80. Inferred rename for mod_0029 function.
+/* cnd_do_broadcast_at_thread_exit @ 0x180243b80 */
 
-void FUN_180243b80(longlong param_1)
+void cnd_do_broadcast_at_thread_exit(longlong param_1)
 
 {
   undefined8 *_Memory;
   
   _Memory = *(undefined8 **)(param_1 + 0x20);
   *(undefined8 *)(param_1 + 0x20) = 0;
-  FUN_180243c70();
+  cnd_signal();
   (*(code *)_Memory[1])(*_Memory);
   _Cnd_do_broadcast_at_thread_exit();
   free(_Memory);
@@ -13646,9 +14051,12 @@ void FUN_180243b80(longlong param_1)
 
 
 
-/* FUN_180243bd0 @ 0x180243bd0 */
+// Function: cnd_init
+// Purpose: derived from primary external callee
+// Description: Address 0x180243bd0. Inferred rename for mod_0029 function.
+/* cnd_init @ 0x180243bd0 */
 
-longlong FUN_180243bd0(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+longlong cnd_init(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   int iVar1;
@@ -13674,9 +14082,12 @@ longlong FUN_180243bd0(longlong param_1,undefined8 param_2,undefined8 param_3,un
 
 
 
-/* FUN_180243c70 @ 0x180243c70 */
+// Function: cnd_signal
+// Purpose: derived from primary external callee
+// Description: Address 0x180243c70. Inferred rename for mod_0029 function.
+/* cnd_signal @ 0x180243c70 */
 
-void FUN_180243c70(longlong param_1)
+void cnd_signal(longlong param_1)
 
 {
   int iVar1;
@@ -13703,9 +14114,12 @@ void FUN_180243c70(longlong param_1)
 
 
 
-/* FUN_180243cd0 @ 0x180243cd0 */
+// Function: unclassified_proc_180243cd0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180243cd0. Inferred rename for mod_0029 function.
+/* unclassified_proc_180243cd0 @ 0x180243cd0 */
 
-void FUN_180243cd0(char *param_1)
+void unclassified_proc_180243cd0(char *param_1)
 
 {
   if (*param_1 != '\0') {
@@ -13717,9 +14131,12 @@ void FUN_180243cd0(char *param_1)
 
 
 
-/* FUN_180243d00 @ 0x180243d00 */
+// Function: unclassified_proc_180243d00
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180243d00. Inferred rename for mod_0029 function.
+/* unclassified_proc_180243d00 @ 0x180243d00 */
 
-void FUN_180243d00(char *param_1)
+void unclassified_proc_180243d00(char *param_1)
 
 {
   if (*param_1 != '\0') {
@@ -13731,9 +14148,12 @@ void FUN_180243d00(char *param_1)
 
 
 
-/* FUN_180243d30 @ 0x180243d30 */
+// Function: unclassified_proc_180243d30
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180243d30. Inferred rename for mod_0029 function.
+/* unclassified_proc_180243d30 @ 0x180243d30 */
 
-void FUN_180243d30(longlong param_1)
+void unclassified_proc_180243d30(longlong param_1)
 
 {
   undefined8 uVar1;
@@ -13754,16 +14174,19 @@ void FUN_180243d30(longlong param_1)
 
 
 
-/* FUN_180243da0 @ 0x180243da0 */
+// Function: cnd_do_broadcast_at_thread_exit_180243da0
+// Purpose: derived from primary external callee
+// Description: Address 0x180243da0. Inferred rename for mod_0029 function.
+/* cnd_do_broadcast_at_thread_exit_180243da0 @ 0x180243da0 */
 
-undefined8 FUN_180243da0(longlong param_1)
+undefined8 cnd_do_broadcast_at_thread_exit_180243da0(longlong param_1)
 
 {
   undefined8 *_Memory;
   
   _Memory = *(undefined8 **)(param_1 + 0x20);
   *(undefined8 *)(param_1 + 0x20) = 0;
-  FUN_180243c70();
+  cnd_signal();
   (*(code *)_Memory[1])(*_Memory);
   _Cnd_do_broadcast_at_thread_exit();
   free(_Memory);
@@ -13773,9 +14196,12 @@ undefined8 FUN_180243da0(longlong param_1)
 
 
 
-/* FUN_180243df0 @ 0x180243df0 */
+// Function: signal_task_cancel_180243df0
+// Purpose: derived from primary external callee
+// Description: Address 0x180243df0. Inferred rename for mod_0029 function.
+/* signal_task_cancel_180243df0 @ 0x180243df0 */
 
-void FUN_180243df0(longlong param_1)
+void signal_task_cancel_180243df0(longlong param_1)
 
 {
   concurrent_task_signal_cancel(*(undefined8 *)(param_1 + 200));
@@ -13785,9 +14211,12 @@ void FUN_180243df0(longlong param_1)
 
 
 
-/* FUN_180243e00 @ 0x180243e00 */
+// Function: throw_cpp_error
+// Purpose: derived from primary external callee
+// Description: Address 0x180243e00. Inferred rename for mod_0029 function.
+/* throw_cpp_error @ 0x180243e00 */
 
-void FUN_180243e00(undefined8 *param_1)
+void throw_cpp_error(undefined8 *param_1)
 
 {
   int iVar1;
@@ -13822,9 +14251,12 @@ void FUN_180243e00(undefined8 *param_1)
 
 
 
-/* FUN_180243e80 @ 0x180243e80 */
+// Function: unclassified_proc_180243e80
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180243e80. Inferred rename for mod_0029 function.
+/* unclassified_proc_180243e80 @ 0x180243e80 */
 
-void FUN_180243e80(longlong *param_1)
+void unclassified_proc_180243e80(longlong *param_1)
 
 {
   if (*param_1 != 0) {
@@ -13837,9 +14269,12 @@ void FUN_180243e80(longlong *param_1)
 
 
 
-/* FUN_180243ea0 @ 0x180243ea0 */
+// Function: unclassified_proc_180243ea0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180243ea0. Inferred rename for mod_0029 function.
+/* unclassified_proc_180243ea0 @ 0x180243ea0 */
 
-undefined8 FUN_180243ea0(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+undefined8 unclassified_proc_180243ea0(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   FUN_180722e70(param_2,param_1 + 8,param_3,param_4,0,0xfffffffffffffffe);
@@ -13849,9 +14284,12 @@ undefined8 FUN_180243ea0(longlong param_1,undefined8 param_2,undefined8 param_3,
 
 
 
-/* FUN_180243ee0 @ 0x180243ee0 */
+// Function: unclassified_proc_180243ee0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180243ee0. Inferred rename for mod_0029 function.
+/* unclassified_proc_180243ee0 @ 0x180243ee0 */
 
-ulonglong FUN_180243ee0(undefined8 param_1,ulonglong *param_2)
+ulonglong unclassified_proc_180243ee0(undefined8 param_1,ulonglong *param_2)
 
 {
   ulonglong *puVar1;
@@ -13876,9 +14314,12 @@ LAB_180243f3d:
 
 
 
-/* FUN_180243f80 @ 0x180243f80 */
+// Function: set_struct_field_c
+// Purpose: derived from structural pattern
+// Description: Address 0x180243f80. Inferred rename for mod_0029 function.
+/* set_struct_field_c @ 0x180243f80 */
 
-undefined4 * FUN_180243f80(undefined4 *param_1,undefined8 param_2,undefined4 param_3)
+undefined4 * set_struct_field_c(undefined4 *param_1,undefined8 param_2,undefined4 param_3)
 
 {
   undefined4 *puVar1;
@@ -13955,33 +14396,42 @@ undefined4 * FUN_180243f80(undefined4 *param_1,undefined8 param_2,undefined4 par
 
 
 
-/* FUN_1802440f0 @ 0x1802440f0 */
+// Function: unclassified_proc_1802440f0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x1802440f0. Inferred rename for mod_0029 function.
+/* unclassified_proc_1802440f0 @ 0x1802440f0 */
 
-void FUN_1802440f0(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void unclassified_proc_1802440f0(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-  FUN_18024b600(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
+  unclassified_proc_18024b600(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
   return;
 }
 
 
 
 
-/* FUN_180244120 @ 0x180244120 */
+// Function: unclassified_proc_180244120
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180244120. Inferred rename for mod_0029 function.
+/* unclassified_proc_180244120 @ 0x180244120 */
 
-void FUN_180244120(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void unclassified_proc_180244120(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-  FUN_18024b600(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
+  unclassified_proc_18024b600(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
   return;
 }
 
 
 
 
-/* FUN_180244150 @ 0x180244150 */
+// Function: destroy_physx_callback_tree_180244150
+// Purpose: derived from primary external callee
+// Description: Address 0x180244150. Inferred rename for mod_0029 function.
+/* destroy_physx_callback_tree_180244150 @ 0x180244150 */
 
-void FUN_180244150(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void destroy_physx_callback_tree_180244150(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 uVar1;
@@ -13990,8 +14440,8 @@ void FUN_180244150(longlong param_1,undefined8 param_2,undefined8 param_3,undefi
   physx_callback_tree_destroy();
   physx_callback_tree_destroy();
   physx_callback_tree_destroy();
-  FUN_18024b600(param_1 + 0x98,*(undefined8 *)(param_1 + 0xa8),param_3,param_4,uVar1);
-  FUN_18024b600(param_1 + 0x68,*(undefined8 *)(param_1 + 0x78));
+  unclassified_proc_18024b600(param_1 + 0x98,*(undefined8 *)(param_1 + 0xa8),param_3,param_4,uVar1);
+  unclassified_proc_18024b600(param_1 + 0x68,*(undefined8 *)(param_1 + 0x78));
   *(undefined8 *)(param_1 + 0x28) = rglVarString::vftable;
   if (*(longlong *)(param_1 + 0x30) != 0) {
     FUN_18074b280();
@@ -14012,9 +14462,12 @@ void FUN_180244150(longlong param_1,undefined8 param_2,undefined8 param_3,undefi
 
 
 
-/* FUN_180244240 @ 0x180244240 */
+// Function: resource_get_body_object_warn_180244240
+// Purpose: derived from primary external callee
+// Description: Address 0x180244240. Inferred rename for mod_0029 function.
+/* resource_get_body_object_warn_180244240 @ 0x180244240 */
 
-void FUN_180244240(undefined8 param_1,longlong param_2,int *param_3,undefined8 param_4)
+void resource_get_body_object_warn_180244240(undefined8 param_1,longlong param_2,int *param_3,undefined8 param_4)
 
 {
   int iVar1;
@@ -14075,7 +14528,7 @@ void FUN_180244240(undefined8 param_1,longlong param_2,int *param_3,undefined8 p
         break;
       case 0xc:
         uVar6 = 0;
-        lVar4 = FUN_180246bb0(param_1,0xd);
+        lVar4 = set_struct_field_58(param_1,0xd);
         if (lVar4 != 0) {
           uVar6 = *(undefined4 *)(lVar4 + 0xd8);
         }
@@ -14125,11 +14578,14 @@ void FUN_180244240(undefined8 param_1,longlong param_2,int *param_3,undefined8 p
 
 
 
-/* FUN_180244520 @ 0x180244520 */
+// Function: matrix_rotate_axis_1_180244520
+// Purpose: derived from primary external callee
+// Description: Address 0x180244520. Inferred rename for mod_0029 function.
+/* matrix_rotate_axis_1_180244520 @ 0x180244520 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180244520(undefined8 param_1,longlong param_2)
+void matrix_rotate_axis_1_180244520(undefined8 param_1,longlong param_2)
 
 {
   float fVar1;
@@ -14192,15 +14648,15 @@ void FUN_180244520(undefined8 param_1,longlong param_2)
   fVar4 = _UNK_180ae2684;
   fVar5 = _UNK_180ae2688;
   uVar10 = _UNK_180ae268c;
-  lVar2 = FUN_180246bb0(param_1,0);
+  lVar2 = set_struct_field_58(param_1,0);
   if (lVar2 != 0) {
     fVar13 = *(float *)(lVar2 + 0x38);
     fVar14 = *(float *)(lVar2 + 0x3c);
     fVar15 = *(float *)(lVar2 + 0x40);
     uVar6 = *(undefined4 *)(lVar2 + 0x44);
   }
-  lVar2 = FUN_180246bb0(param_1,2);
-  lVar3 = FUN_180246bb0(param_1,1);
+  lVar2 = set_struct_field_58(param_1,2);
+  lVar3 = set_struct_field_58(param_1,1);
   if (lVar2 == 0) {
     if (lVar3 != 0) {
       fVar16 = *(float *)(lVar3 + 0x90);
@@ -14258,7 +14714,7 @@ void FUN_180244520(undefined8 param_1,longlong param_2)
     fStack_120 = (float)uStack_d8;
     uStack_11c = uStack_d8._4_4_;
   }
-  lVar2 = FUN_180246bb0(param_1,3);
+  lVar2 = set_struct_field_58(param_1,3);
   if (lVar2 != 0) {
     fVar18 = *(float *)(lVar2 + 0x38);
     fVar5 = *(float *)(lVar2 + 0x3c);
@@ -14314,11 +14770,14 @@ void FUN_180244520(undefined8 param_1,longlong param_2)
 
 
 
-/* FUN_1802448c0 @ 0x1802448c0 */
+// Function: find_meta_mesh_or_warn
+// Purpose: derived from primary external callee
+// Description: Address 0x1802448c0. Inferred rename for mod_0029 function.
+/* find_meta_mesh_or_warn @ 0x1802448c0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_1802448c0(longlong param_1,longlong *param_2,undefined8 *param_3,undefined8 param_4,
+void find_meta_mesh_or_warn(longlong param_1,longlong *param_2,undefined8 *param_3,undefined8 param_4,
                   longlong *param_5,undefined4 param_6)
 
 {
@@ -14401,13 +14860,13 @@ void FUN_1802448c0(longlong param_1,longlong *param_2,undefined8 *param_3,undefi
   local_78 = param_5;
   local_70 = *(undefined8 *)(param_1 + 0x48);
   uStack_68 = *(undefined8 *)(param_1 + 0x50);
-  puVar7 = (undefined8 *)FUN_18024b160(param_3,&local_78);
+  puVar7 = (undefined8 *)unclassified_proc_18024b160(param_3,&local_78);
   *puVar7 = param_2;
   for (lVar8 = *(longlong *)(param_1 + 0xa0); lVar8 != param_1 + 0x98; lVar8 = FUN_180772760(lVar8))
   {
-    FUN_180244240(param_1,param_2,lVar8 + 0x28);
+    resource_get_body_object_warn_180244240(param_1,param_2,lVar8 + 0x28);
   }
-  uVar27 = FUN_180244520(param_1);
+  uVar27 = matrix_rotate_axis_1_180244520(param_1);
   lVar8 = param_1 + 0x100;
   lVar9 = *(longlong *)(param_1 + 0x108);
   while (lVar9 != lVar8) {
@@ -14416,17 +14875,17 @@ void FUN_1802448c0(longlong param_1,longlong *param_2,undefined8 *param_3,undefi
        (*(longlong *)(lVar2 + 0x60) == DAT_180a6f218)) {
 LAB_180244bb4:
       local_d0 = &local_78;
-      uVar13 = FUN_180243ea0(lVar2,&local_78);
+      uVar13 = unclassified_proc_180243ea0(lVar2,&local_78);
       local_138 = (longlong *)CONCAT44(local_138._4_4_,param_6);
       lVar12 = FUN_1803d63f0(param_2,uVar13,0,0);
-      lVar16 = FUN_18024a6b0();
+      lVar16 = unclassified_proc_18024a6b0();
       if (lVar16 != 0) {
-        FUN_180245bf0(lVar16);
+        find_meta_mesh_or_warn_180245bf0(lVar16);
       }
 LAB_180244af0:
       param_3 = local_128;
       if (lVar12 != 0) {
-        FUN_180245bf0(lVar2);
+        find_meta_mesh_or_warn_180245bf0(lVar2);
         param_3 = local_128;
       }
     }
@@ -14609,7 +15068,7 @@ LAB_180244ee4:
           }
 LAB_180244f32:
           if (iVar18 != 0) goto LAB_180244ffe;
-          lVar12 = FUN_180246bb0(lVar2,0x14);
+          lVar12 = set_struct_field_58(lVar2,0x14);
           plVar22 = (longlong *)0x0;
           if (lVar12 == 0) goto LAB_1802451c7;
           uVar13 = crash_write_dump(DAT_180d9d9a8,0x168,8,3);
@@ -14727,14 +15186,14 @@ LAB_180245052:
         }
       }
 LAB_1802451c7:
-      lVar12 = FUN_18024a6b0();
+      lVar12 = unclassified_proc_18024a6b0();
       param_3 = local_128;
       if (lVar12 != 0) {
-        FUN_180245f60(lVar12,plVar22,local_128,param_2);
+        find_material_or_warn(lVar12,plVar22,local_128,param_2);
       }
 LAB_1802451eb:
       if (plVar22 != (longlong *)0x0) {
-        FUN_180245f60(lVar2,plVar22,param_3,param_2);
+        find_material_or_warn(lVar2,plVar22,param_3,param_2);
       }
     }
     else {
@@ -14813,7 +15272,7 @@ LAB_180245201:
       }
       if (((*(longlong *)(lVar8 + 0x58) == DAT_180a6f210) &&
           (*(longlong *)(lVar8 + 0x60) == DAT_180a6f218)) ||
-         (cVar5 = FUN_180243ee0(uVar27,lVar8 + 0x58), puVar7 = local_128, cVar5 != '\0')) {
+         (cVar5 = unclassified_proc_180243ee0(uVar27,lVar8 + 0x58), puVar7 = local_128, cVar5 != '\0')) {
         uVar13 = crash_write_dump(DAT_180d9d9a8,0x280,0x10,3);
         plVar14 = (longlong *)FUN_18035a450(uVar13);
         local_b8 = plVar14;
@@ -14822,10 +15281,10 @@ LAB_180245201:
         }
         FUN_18035cff0(plVar14,param_2);
         uVar27 = FUN_18034b970(param_2,plVar14);
-        lVar8 = FUN_18024a6b0(uVar27,lVar8 + 0x58);
+        lVar8 = unclassified_proc_18024a6b0(uVar27,lVar8 + 0x58);
         puVar7 = local_128;
         if (lVar8 != 0) {
-          FUN_1802455f0(lVar8,plVar14,local_128,param_2);
+          resource_find_skeleton_model_warn_1802455f0(lVar8,plVar14,local_128,param_2);
         }
         if (plVar14 == (longlong *)0x0) {
           return;
@@ -14872,7 +15331,7 @@ LAB_180245201:
         plVar14 = (longlong *)puVar24[7];
       }
       if (plVar14 != (longlong *)0x0) {
-        FUN_1802455f0(*(undefined8 *)(param_1 + 0x160),plVar14,puVar7,param_2);
+        resource_find_skeleton_model_warn_1802455f0(*(undefined8 *)(param_1 + 0x160),plVar14,puVar7,param_2);
       }
       return;
     }
@@ -14891,12 +15350,12 @@ LAB_18024536c:
         (**(code **)(*plVar14 + 0x28))(plVar14);
         (**(code **)(*plVar14 + 0x38))(plVar14);
       }
-      lVar12 = FUN_18024a6b0();
+      lVar12 = unclassified_proc_18024a6b0();
       puVar21 = local_128;
       if (lVar12 != 0) {
         local_130 = local_11c;
         local_138 = param_2;
-        FUN_1802448c0(lVar12,plVar14,local_128,0);
+        find_meta_mesh_or_warn(lVar12,plVar14,local_128,0);
       }
       if (plVar14 != (longlong *)0x0) {
         (**(code **)(*plVar14 + 0x38))(plVar14);
@@ -14904,7 +15363,7 @@ LAB_18024540e:
         if (plVar14 != (longlong *)0x0) {
           local_130 = local_11c;
           local_138 = param_2;
-          FUN_1802448c0(lVar2,plVar14,puVar21,0);
+          find_meta_mesh_or_warn(lVar2,plVar14,puVar21,0);
         }
       }
     }
@@ -14976,11 +15435,14 @@ LAB_180245431:
 
 
 
-/* FUN_1802455f0 @ 0x1802455f0 */
+// Function: resource_find_skeleton_model_warn_1802455f0
+// Purpose: derived from primary external callee
+// Description: Address 0x1802455f0. Inferred rename for mod_0029 function.
+/* resource_find_skeleton_model_warn_1802455f0 @ 0x1802455f0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_1802455f0(longlong param_1,ulonglong param_2,undefined8 *param_3,ulonglong param_4)
+void resource_find_skeleton_model_warn_1802455f0(longlong param_1,ulonglong param_2,undefined8 *param_3,ulonglong param_4)
 
 {
   byte *pbVar1;
@@ -15040,7 +15502,7 @@ void FUN_1802455f0(longlong param_1,ulonglong param_2,undefined8 *param_3,ulongl
   uStack_50 = *(undefined8 *)(param_1 + 0x50);
   local_d8 = param_3;
   local_60 = param_4;
-  puVar6 = (ulonglong *)FUN_18024b160(param_3,&local_60);
+  puVar6 = (ulonglong *)unclassified_proc_18024b160(param_3,&local_60);
   *puVar6 = param_2;
   plVar7 = (longlong *)resource_find_skeleton_model_warn(extraout_XMM0_Da,&local_b0,param_1 + 0x28,1);
   lVar13 = *plVar7;
@@ -15179,7 +15641,7 @@ LAB_180245a4b:
             }
           }
           else if (iVar5 != 0) goto LAB_180245b6c;
-          if ((iVar17 == 0) && (lVar10 = FUN_180246bb0(lVar2,0x14), lVar10 != 0)) {
+          if ((iVar17 == 0) && (lVar10 = set_struct_field_58(lVar2,0x14), lVar10 != 0)) {
             uVar12 = crash_write_dump(DAT_180d9d9a8,0x168,8,3);
             plVar7 = (longlong *)FUN_1802f17e0(uVar12);
             uVar23 = extraout_XMM0_Da_00;
@@ -15207,14 +15669,14 @@ LAB_180245b69:
           }
         }
 LAB_180245b6c:
-        lVar10 = FUN_18024a6b0();
+        lVar10 = unclassified_proc_18024a6b0();
         puVar19 = local_d8;
         if (lVar10 != 0) {
-          FUN_180245f60(lVar10,plVar7,local_d8,param_2);
+          find_material_or_warn(lVar10,plVar7,local_d8,param_2);
         }
 LAB_180245b8f:
         if (plVar7 != (longlong *)0x0) {
-          FUN_180245f60(lVar2,plVar7,puVar19,param_2);
+          find_material_or_warn(lVar2,plVar7,puVar19,param_2);
         }
       }
       else {
@@ -15284,12 +15746,15 @@ LAB_180245ba5:
 
 
 
-/* FUN_180245bf0 @ 0x180245bf0 */
+// Function: find_meta_mesh_or_warn_180245bf0
+// Purpose: derived from primary external callee
+// Description: Address 0x180245bf0. Inferred rename for mod_0029 function.
+/* find_meta_mesh_or_warn_180245bf0 @ 0x180245bf0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_180245bf0(longlong param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
+void find_meta_mesh_or_warn_180245bf0(longlong param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined4 uVar1;
@@ -15342,7 +15807,7 @@ void FUN_180245bf0(longlong param_1,longlong *param_2,undefined8 param_3,undefin
   uStack_78 = *(undefined4 *)(param_1 + 0x50);
   uStack_74 = *(undefined4 *)(param_1 + 0x54);
   local_88 = param_4;
-  puVar8 = (undefined8 *)FUN_18024b160(param_3,&local_88);
+  puVar8 = (undefined8 *)unclassified_proc_18024b160(param_3,&local_88);
   *puVar8 = param_2;
   uVar5 = _UNK_180b281f8;
   uVar4 = _DAT_180b281f0;
@@ -15463,11 +15928,14 @@ void FUN_180245bf0(longlong param_1,longlong *param_2,undefined8 param_3,undefin
 
 
 
-/* FUN_180245f60 @ 0x180245f60 */
+// Function: find_material_or_warn
+// Purpose: derived from primary external callee
+// Description: Address 0x180245f60. Inferred rename for mod_0029 function.
+/* find_material_or_warn @ 0x180245f60 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_180245f60(longlong param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
+void find_material_or_warn(longlong param_1,longlong *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   code *pcVar1;
@@ -15493,12 +15961,12 @@ void FUN_180245f60(longlong param_1,longlong *param_2,undefined8 param_3,undefin
   uStack_40 = *(undefined4 *)(param_1 + 0x50);
   uStack_3c = *(undefined4 *)(param_1 + 0x54);
   local_50 = param_4;
-  puVar3 = (undefined8 *)FUN_18024b160(param_3,&local_50);
+  puVar3 = (undefined8 *)unclassified_proc_18024b160(param_3,&local_50);
   *puVar3 = param_2;
   iVar2 = (**(code **)(*param_2 + 0xa0))(param_2);
   if (iVar2 != 0) {
     if (iVar2 == 1) {
-      FUN_180246760(param_1,param_2);
+      unclassified_proc_180246760(param_1,param_2);
       return;
     }
     if (iVar2 != 3) {
@@ -15547,16 +16015,19 @@ void FUN_180245f60(longlong param_1,longlong *param_2,undefined8 param_3,undefin
     }
     param_2 = (longlong *)param_2[9];
   }
-  FUN_180246130(param_1,param_2);
+  load_default_mesh_or_log(param_1,param_2);
   return;
 }
 
 
 
 
-/* FUN_180246130 @ 0x180246130 */
+// Function: load_default_mesh_or_log
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x180246130. Inferred rename for mod_0029 function.
+/* load_default_mesh_or_log @ 0x180246130 */
 
-void FUN_180246130(longlong param_1,longlong *param_2)
+void load_default_mesh_or_log(longlong param_1,longlong *param_2)
 
 {
   longlong lVar1;
@@ -15835,9 +16306,12 @@ LAB_18024667d:
 
 
 
-/* FUN_180246760 @ 0x180246760 */
+// Function: unclassified_proc_180246760
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180246760. Inferred rename for mod_0029 function.
+/* unclassified_proc_180246760 @ 0x180246760 */
 
-void FUN_180246760(longlong param_1,longlong param_2)
+void unclassified_proc_180246760(longlong param_1,longlong param_2)
 
 {
   int iVar1;
@@ -16016,9 +16490,12 @@ void FUN_180246760(longlong param_1,longlong param_2)
 
 
 
-/* FUN_180246bb0 @ 0x180246bb0 */
+// Function: set_struct_field_58
+// Purpose: derived from structural pattern
+// Description: Address 0x180246bb0. Inferred rename for mod_0029 function.
+/* set_struct_field_58 @ 0x180246bb0 */
 
-undefined8 * FUN_180246bb0(longlong param_1,int param_2)
+undefined8 * set_struct_field_58(longlong param_1,int param_2)
 
 {
   undefined8 *puVar1;
@@ -16053,7 +16530,7 @@ LAB_180246c0d:
       return puVar4 + 5;
     }
     if (((*(longlong *)(param_1 + 0x58) == lVar2) && (*(longlong *)(param_1 + 0x60) == lVar3)) ||
-       (param_1 = FUN_18024a6b0(), param_1 == 0)) {
+       (param_1 = unclassified_proc_18024a6b0(), param_1 == 0)) {
       return (undefined8 *)0x0;
     }
   } while( true );
@@ -16062,9 +16539,12 @@ LAB_180246c0d:
 
 
 
-/* FUN_180246c60 @ 0x180246c60 */
+// Function: unclassified_proc_180246c60
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180246c60. Inferred rename for mod_0029 function.
+/* unclassified_proc_180246c60 @ 0x180246c60 */
 
-void FUN_180246c60(longlong param_1)
+void unclassified_proc_180246c60(longlong param_1)
 
 {
   ulonglong uVar1;
@@ -16077,7 +16557,7 @@ void FUN_180246c60(longlong param_1)
   uVar3 = uVar1;
   if (*(longlong *)(param_1 + 0x1e0) - *(longlong *)(param_1 + 0x1d8) >> 3 != 0) {
     do {
-      FUN_180246c60(*(undefined8 *)(*(longlong *)(param_1 + 0x1d8) + uVar1));
+      unclassified_proc_180246c60(*(undefined8 *)(*(longlong *)(param_1 + 0x1d8) + uVar1));
       uVar1 = uVar1 + 8;
       uVar2 = (int)uVar3 + 1;
       uVar3 = (ulonglong)uVar2;
@@ -16090,11 +16570,14 @@ void FUN_180246c60(longlong param_1)
 
 
 
-/* FUN_180246ce0 @ 0x180246ce0 */
+// Function: serialize_prefab_to_xml
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x180246ce0. Inferred rename for mod_0029 function.
+/* serialize_prefab_to_xml @ 0x180246ce0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_180246ce0(int *param_1,undefined8 *param_2)
+void serialize_prefab_to_xml(int *param_1,undefined8 *param_2)
 
 {
   char cVar1;
@@ -16718,9 +17201,9 @@ LAB_180247faa:
     for (lVar19 = *(longlong *)(lVar19 + 0x30); lVar19 != 0; lVar19 = *(longlong *)(lVar19 + 0x58))
     {
       uVar8 = crash_write_dump(DAT_180d9d9a8,0x170,8,3);
-      lVar9 = FUN_180243f80(uVar8);
+      lVar9 = set_struct_field_c(uVar8);
       *(int *)(lVar9 + 0x168) = piVar4[0x5a];
-      FUN_180246ce0(lVar9,lVar19);
+      serialize_prefab_to_xml(lVar9,lVar19);
       if (*piVar4 == 2) {
         local_1c8 = (undefined ***)0x0;
         uStack_1c0 = 0;
@@ -16757,7 +17240,7 @@ LAB_180247faa:
       uStack_50 = *(undefined4 *)(lVar9 + 0x50);
       uStack_4c = *(undefined4 *)(lVar9 + 0x54);
       local_48 = lVar9;
-      FUN_18024b4d0(piVar4 + 0x34,local_1a0,&local_58);
+      unclassified_proc_18024b4d0(piVar4 + 0x34,local_1a0,&local_58);
       param_2 = local_1f0;
     }
   }
@@ -16776,14 +17259,14 @@ LAB_1802484d1:
         for (lVar19 = string_linked_list_find_len(lVar19,"script",0); lVar19 != 0;
             lVar19 = *(longlong *)(lVar19 + 0x58)) {
           uVar8 = crash_write_dump(DAT_180d9d9a8,0x170,8,3);
-          lVar9 = FUN_180243f80(uVar8);
-          FUN_180246ce0(lVar9,lVar19);
+          lVar9 = set_struct_field_c(uVar8);
+          serialize_prefab_to_xml(lVar9,lVar19);
           local_58 = *(undefined4 *)(lVar9 + 0x48);
           uStack_54 = *(undefined4 *)(lVar9 + 0x4c);
           uStack_50 = *(undefined4 *)(lVar9 + 0x50);
           uStack_4c = *(undefined4 *)(lVar9 + 0x54);
           local_48 = lVar9;
-          FUN_18024b4d0(piVar4 + 0x40,local_1a0,&local_58);
+          unclassified_proc_18024b4d0(piVar4 + 0x40,local_1a0,&local_58);
         }
       }
       lVar19 = string_linked_list_find_len(param_2,"components",0);
@@ -16791,14 +17274,14 @@ LAB_1802484d1:
         for (lVar19 = *(longlong *)(lVar19 + 0x30); lVar19 != 0;
             lVar19 = *(longlong *)(lVar19 + 0x58)) {
           uVar8 = crash_write_dump(DAT_180d9d9a8,0x170,8,3);
-          lVar9 = FUN_180243f80(uVar8);
-          FUN_180246ce0(lVar9,lVar19);
+          lVar9 = set_struct_field_c(uVar8);
+          serialize_prefab_to_xml(lVar9,lVar19);
           local_58 = *(undefined4 *)(lVar9 + 0x48);
           uStack_54 = *(undefined4 *)(lVar9 + 0x4c);
           uStack_50 = *(undefined4 *)(lVar9 + 0x50);
           uStack_4c = *(undefined4 *)(lVar9 + 0x54);
           local_48 = lVar9;
-          FUN_18024b4d0(piVar4 + 0x4c,local_1a0,&local_58);
+          unclassified_proc_18024b4d0(piVar4 + 0x4c,local_1a0,&local_58);
         }
       }
       return;
@@ -16817,8 +17300,8 @@ LAB_1802484d1:
 LAB_180248494:
         uVar8 = crash_write_dump(DAT_180d9d9a8,0x170,8,
                               CONCAT71((int7)((ulonglong)(pcVar34 + -0x180af3fa8) >> 8),3));
-        uVar8 = FUN_180243f80(uVar8);
-        FUN_180246ce0(uVar8,puVar5);
+        uVar8 = set_struct_field_c(uVar8);
+        serialize_prefab_to_xml(uVar8,puVar5);
         *(undefined8 *)(piVar4 + 0x58) = uVar8;
         goto LAB_1802484d1;
       }
@@ -17153,13 +17636,13 @@ LAB_180247e4a:
 LAB_180247e4d:
           if (plVar10 != (longlong *)0x0) {
             local_298 = (int *)&local_278;
-            FUN_18024ba10(plVar24,&local_1b8,plVar10,uVar8);
+            set_struct_field_20_18024ba10(plVar24,&local_1b8,plVar10,uVar8);
             plVar10 = local_1b8;
             goto LAB_180247e8c;
           }
         }
       }
-      puVar11 = (undefined8 *)FUN_18024b8c0(plVar24,&local_58);
+      puVar11 = (undefined8 *)unclassified_proc_18024b8c0(plVar24,&local_58);
       plVar10 = (longlong *)*puVar11;
       local_1b8 = plVar10;
     }
@@ -17253,13 +17736,13 @@ LAB_18024825f:
         plVar10 = (longlong *)0x0;
         if (plVar24 != (longlong *)0x0) {
           local_298 = local_68;
-          FUN_18024bc60(plVar7,&local_1b0,plVar24,uVar8);
+          set_struct_field_20_18024bc60(plVar7,&local_1b0,plVar24,uVar8);
           plVar24 = local_1b0;
           goto LAB_18024829c;
         }
       }
     }
-    puVar11 = (undefined8 *)FUN_18024bb10(plVar7,local_1a0,plVar10,local_68);
+    puVar11 = (undefined8 *)unclassified_proc_18024bb10(plVar7,local_1a0,plVar10,local_68);
     plVar24 = (longlong *)*puVar11;
     local_1b0 = plVar24;
   }
@@ -17372,9 +17855,12 @@ LAB_1802476e0:
 
 
 
-/* FUN_1802486e0 @ 0x1802486e0 */
+// Function: set_struct_field_18_1802486e0
+// Purpose: derived from structural pattern
+// Description: Address 0x1802486e0. Inferred rename for mod_0029 function.
+/* set_struct_field_18_1802486e0 @ 0x1802486e0 */
 
-void FUN_1802486e0(longlong param_1)
+void set_struct_field_18_1802486e0(longlong param_1)
 
 {
   *(undefined8 *)(param_1 + 0x18) = rglVarString::vftable;
@@ -17390,9 +17876,12 @@ void FUN_1802486e0(longlong param_1)
 
 
 
-/* FUN_180248740 @ 0x180248740 */
+// Function: destroy_physx_callback_tree_180248740
+// Purpose: derived from primary external callee
+// Description: Address 0x180248740. Inferred rename for mod_0029 function.
+/* destroy_physx_callback_tree_180248740 @ 0x180248740 */
 
-void FUN_180248740(undefined8 param_1,undefined8 param_2)
+void destroy_physx_callback_tree_180248740(undefined8 param_1,undefined8 param_2)
 
 {
   undefined8 **local_38;
@@ -17409,8 +17898,8 @@ void FUN_180248740(undefined8 param_1,undefined8 param_2)
   local_20 = 0;
   local_18 = 0;
   FUN_180345110(param_2,1,1,1,1);
-  FUN_1802448c0(param_1,param_2,&local_38);
-  FUN_180246c60(param_2);
+  find_meta_mesh_or_warn(param_1,param_2,&local_38);
+  unclassified_proc_180246c60(param_2);
   physx_callback_tree_destroy(&local_38);
   return;
 }
@@ -17418,9 +17907,12 @@ void FUN_180248740(undefined8 param_1,undefined8 param_2)
 
 
 
-/* FUN_180248810 @ 0x180248810 */
+// Function: set_struct_field_18_180248810
+// Purpose: derived from structural pattern
+// Description: Address 0x180248810. Inferred rename for mod_0029 function.
+/* set_struct_field_18_180248810 @ 0x180248810 */
 
-longlong FUN_180248810(longlong param_1)
+longlong set_struct_field_18_180248810(longlong param_1)
 
 {
   longlong lVar1;
@@ -17472,33 +17964,42 @@ longlong FUN_180248810(longlong param_1)
 
 
 
-/* FUN_180248930 @ 0x180248930 */
+// Function: unclassified_proc_180248930
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180248930. Inferred rename for mod_0029 function.
+/* unclassified_proc_180248930 @ 0x180248930 */
 
-void FUN_180248930(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void unclassified_proc_180248930(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-  FUN_18024b6c0(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
+  unclassified_proc_18024b6c0(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
   return;
 }
 
 
 
 
-/* FUN_180248960 @ 0x180248960 */
+// Function: unclassified_proc_180248960
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180248960. Inferred rename for mod_0029 function.
+/* unclassified_proc_180248960 @ 0x180248960 */
 
-void FUN_180248960(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void unclassified_proc_180248960(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-  FUN_18024b6c0(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
+  unclassified_proc_18024b6c0(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
   return;
 }
 
 
 
 
-/* FUN_180248990 @ 0x180248990 */
+// Function: unclassified_proc_180248990
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180248990. Inferred rename for mod_0029 function.
+/* unclassified_proc_180248990 @ 0x180248990 */
 
-undefined8 FUN_180248990(void)
+undefined8 unclassified_proc_180248990(void)
 
 {
   byte bVar1;
@@ -17584,9 +18085,12 @@ LAB_180248a5a:
 
 
 
-/* FUN_180248ac0 @ 0x180248ac0 */
+// Function: copy_memory_180248ac0
+// Purpose: derived from structural pattern
+// Description: Address 0x180248ac0. Inferred rename for mod_0029 function.
+/* copy_memory_180248ac0 @ 0x180248ac0 */
 
-void FUN_180248ac0(void)
+void copy_memory_180248ac0(void)
 
 {
   longlong lVar1;
@@ -17750,7 +18254,7 @@ LAB_180248d2e:
           local_70 = CONCAT44(uVar3,(undefined4)local_70);
           local_78 = uVar8;
         }
-        FUN_180248f20(lVar1,&local_88,iVar13);
+        save_prefab_xml(lVar1,&local_88,iVar13);
       }
       else {
         local_60 = &local_a8;
@@ -17773,7 +18277,7 @@ LAB_180248d2e:
           local_90 = CONCAT44(uVar3,(undefined4)local_90);
           local_98 = uVar8;
         }
-        FUN_1802497c0(lVar1,&local_a8,iVar13);
+        load_nested_prefabs_packed_xml(lVar1,&local_a8,iVar13);
       }
       local_e8 = rglVarString::vftable;
       if (local_e0 != (undefined1 *)0x0) {
@@ -17798,11 +18302,14 @@ LAB_180248d2e:
 
 
 
-/* FUN_180248f20 @ 0x180248f20 */
+// Function: save_prefab_xml
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x180248f20. Inferred rename for mod_0029 function.
+/* save_prefab_xml @ 0x180248f20 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_180248f20(undefined8 param_1,undefined8 *param_2,undefined4 param_3)
+void save_prefab_xml(undefined8 param_1,undefined8 *param_2,undefined4 param_3)
 
 {
   byte *pbVar1;
@@ -17941,12 +18448,12 @@ LAB_1802490c1:
           local_150 = CONCAT44(piVar14[3],(undefined4)local_150);
         }
         uVar8 = crash_write_dump(DAT_180d9d9a8,0x170,8,3);
-        lVar9 = FUN_180243f80(uVar8);
+        lVar9 = set_struct_field_c(uVar8);
         *(undefined4 *)(lVar9 + 0x168) = local_144;
-        cVar5 = FUN_18024a480(extraout_XMM0_Da,lVar9,&local_168);
+        cVar5 = validate_prefab_entity(extraout_XMM0_Da,lVar9,&local_168);
         if (cVar5 != '\0') {
-          FUN_18024ae80(local_120,lVar9);
-          FUN_18024a740(local_120,lVar9,lVar9);
+          rehash_hashtable(local_120,lVar9);
+          log_nested_prefab_definition_error(local_120,lVar9,lVar9);
         }
         local_168 = rglVarString::vftable;
         if (local_160 != (undefined1 *)0x0) {
@@ -18047,10 +18554,10 @@ LAB_18024934b:
         }
         FUN_180723470(&local_168,"%s.xml",puVar7);
         uVar8 = crash_write_dump(DAT_180d9d9a8,0x170,8,3);
-        lVar9 = FUN_180243f80(uVar8);
+        lVar9 = set_struct_field_c(uVar8);
         *(undefined4 *)(lVar9 + 0x168) = local_144;
         local_110 = lVar9;
-        cVar5 = FUN_18024a480(extraout_XMM0_Da_00,lVar9,&local_168);
+        cVar5 = validate_prefab_entity(extraout_XMM0_Da_00,lVar9,&local_168);
         uVar20 = (uint)puVar21;
         if (cVar5 != '\0') {
           local_d8 = (undefined8 *)0x0;
@@ -18140,14 +18647,14 @@ LAB_18024959d:
                 if (iVar16 == 0) goto LAB_18024959d;
 LAB_18024959f:
                 uVar8 = crash_write_dump(DAT_180d9d9a8,0x170,8,3);
-                lVar9 = FUN_180243f80(uVar8);
-                FUN_18024a480(extraout_XMM0_Da_01,lVar9,&local_140);
+                lVar9 = set_struct_field_c(uVar8);
+                validate_prefab_entity(extraout_XMM0_Da_01,lVar9,&local_140);
                 local_58 = *(undefined4 *)(lVar9 + 0x48);
                 uStack_54 = *(undefined4 *)(lVar9 + 0x4c);
                 uStack_50 = *(undefined4 *)(lVar9 + 0x50);
                 uStack_4c = *(undefined4 *)(lVar9 + 0x54);
                 local_48 = lVar9;
-                FUN_18024b4d0(local_110 + 0xd0,local_68,&local_58);
+                unclassified_proc_18024b4d0(local_110 + 0xd0,local_68,&local_58);
                 _Dst = local_138;
               }
               local_140 = rglVarString::vftable;
@@ -18164,8 +18671,8 @@ LAB_18024959f:
             } while ((ulonglong)(longlong)(int)uVar20 < uVar24);
           }
           puVar23 = puStack_d0;
-          FUN_18024ae80(local_120,lVar9);
-          FUN_18024a740(local_120,lVar9,lVar9);
+          rehash_hashtable(local_120,lVar9);
+          log_nested_prefab_definition_error(local_120,lVar9,lVar9);
           puVar3 = local_d8;
           for (puVar13 = local_d8; puVar13 != puVar23; puVar13 = puVar13 + 4) {
             (**(code **)*puVar13)(puVar13,0);
@@ -18248,12 +18755,15 @@ LAB_18024959f:
 
 
 
-/* FUN_1802497c0 @ 0x1802497c0 */
+// Function: load_nested_prefabs_packed_xml
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x1802497c0. Inferred rename for mod_0029 function.
+/* load_nested_prefabs_packed_xml @ 0x1802497c0 */
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_1802497c0(undefined8 param_1,undefined8 *param_2,undefined4 param_3)
+void load_nested_prefabs_packed_xml(undefined8 param_1,undefined8 *param_2,undefined4 param_3)
 
 {
   byte *pbVar1;
@@ -18465,7 +18975,7 @@ LAB_180249b34:
               }
               uVar4 = crash_write_dump(DAT_180d9d9a8,0x170,8,3);
               cVar14 = '\0';
-              lVar15 = FUN_180243f80(uVar4);
+              lVar15 = set_struct_field_c(uVar4);
               *(undefined4 *)(lVar15 + 0x168) = uVar2;
               pcVar18 = "entity";
               cVar3 = s_entity_180af3f8c[0];
@@ -18487,9 +18997,9 @@ LAB_180249b34:
                   pcVar8 = pcVar8 + (longlong)pcVar7;
                   if (pcVar8 <= pcVar7) {
 LAB_180249bf0:
-                    FUN_180246ce0(lVar15,puVar16);
-                    FUN_18024ae80(param_1,lVar15);
-                    FUN_18024a740(param_1,lVar15,lVar15);
+                    serialize_prefab_to_xml(lVar15,puVar16);
+                    rehash_hashtable(param_1,lVar15);
+                    log_nested_prefab_definition_error(param_1,lVar15,lVar15);
                     break;
                   }
                   lVar11 = (longlong)"entity" - (longlong)pcVar7;
@@ -18772,7 +19282,7 @@ LAB_18024a016:
       local_31c0 = rglString_base::vftable;
       uVar4 = crash_write_dump(DAT_180d9d9a8,0x170,8,3);
       cVar14 = '\0';
-      lVar15 = FUN_180243f80(uVar4);
+      lVar15 = set_struct_field_c(uVar4);
       *(undefined4 *)(lVar15 + 0x168) = param_3;
       pcVar10 = "entity";
       cVar3 = s_entity_180af3f8c[0];
@@ -18794,7 +19304,7 @@ LAB_18024a016:
           pcVar7 = pcVar18 + (longlong)pcVar7;
           if (pcVar7 <= pcVar18) {
 LAB_18024a110:
-            FUN_180246ce0(lVar15,puVar17);
+            serialize_prefab_to_xml(lVar15,puVar17);
             break;
           }
           lVar11 = (longlong)"entity" - (longlong)pcVar18;
@@ -18833,8 +19343,8 @@ LAB_18024a110:
 joined_r0x00018024a1a8:
       do {
         if (pcVar7 == (char *)0x0) {
-          FUN_18024ae80(local_3138,lVar15);
-          FUN_18024a740(local_3138,lVar15,lVar15);
+          rehash_hashtable(local_3138,lVar15);
+          log_nested_prefab_definition_error(local_3138,lVar15,lVar15);
           puVar16 = (undefined8 *)puVar16[0xb];
           local_31e0 = rglVarString::vftable;
           if (local_31d8 != 0) {
@@ -18898,7 +19408,7 @@ LAB_18024a28d:
 LAB_18024a293:
           uVar4 = crash_write_dump(DAT_180d9d9a8,0x170,8,3);
           cVar14 = '\0';
-          lVar11 = FUN_180243f80(uVar4);
+          lVar11 = set_struct_field_c(uVar4);
           pcVar10 = "entity";
           cVar3 = s_entity_180af3f8c[0];
           while (cVar3 != cVar14) {
@@ -18919,13 +19429,13 @@ LAB_18024a293:
               pcVar8 = pcVar8 + (longlong)pcVar18;
               if (pcVar8 <= pcVar18) {
 LAB_18024a325:
-                FUN_180246ce0(lVar11,puVar17);
+                serialize_prefab_to_xml(lVar11,puVar17);
                 local_30f0 = *(undefined4 *)(lVar11 + 0x48);
                 uStack_30ec = *(undefined4 *)(lVar11 + 0x4c);
                 uStack_30e8 = *(undefined4 *)(lVar11 + 0x50);
                 uStack_30e4 = *(undefined4 *)(lVar11 + 0x54);
                 local_30e0 = lVar11;
-                FUN_18024b4d0(lVar15 + 0xd0,local_3100,&local_30f0);
+                unclassified_proc_18024b4d0(lVar15 + 0xd0,local_3100,&local_30f0);
                 break;
               }
               lVar13 = (longlong)"entity" - (longlong)pcVar18;
@@ -18985,12 +19495,15 @@ LAB_18024a409:
 
 
 
-/* FUN_18024a480 @ 0x18024a480 */
+// Function: validate_prefab_entity
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x18024a480. Inferred rename for mod_0029 function.
+/* validate_prefab_entity @ 0x18024a480 */
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-bool FUN_18024a480(undefined8 param_1,undefined8 param_2,longlong param_3)
+bool validate_prefab_entity(undefined8 param_1,undefined8 param_2,longlong param_3)
 
 {
   char cVar1;
@@ -19082,7 +19595,7 @@ LAB_18024a5d0:
               pcVar2 = pcVar3 + (longlong)pcVar2;
               if (pcVar2 <= pcVar3) {
 LAB_18024a681:
-                FUN_180246ce0(param_2,puVar6);
+                serialize_prefab_to_xml(param_2,puVar6);
                 bVar8 = puVar6 != (undefined8 *)0x0;
                 goto LAB_18024a619;
               }
@@ -19116,9 +19629,12 @@ LAB_18024a619:
 
 
 
-/* FUN_18024a6b0 @ 0x18024a6b0 */
+// Function: unclassified_proc_18024a6b0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18024a6b0. Inferred rename for mod_0029 function.
+/* unclassified_proc_18024a6b0 @ 0x18024a6b0 */
 
-ulonglong FUN_18024a6b0(undefined8 param_1,ulonglong *param_2)
+ulonglong unclassified_proc_18024a6b0(undefined8 param_1,ulonglong *param_2)
 
 {
   longlong lVar1;
@@ -19144,11 +19660,14 @@ LAB_18024a6fe:
 
 
 
-/* FUN_18024a740 @ 0x18024a740 */
+// Function: log_nested_prefab_definition_error
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x18024a740. Inferred rename for mod_0029 function.
+/* log_nested_prefab_definition_error @ 0x18024a740 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_18024a740(longlong param_1,longlong param_2,undefined8 param_3)
+void log_nested_prefab_definition_error(longlong param_1,longlong param_2,undefined8 param_3)
 
 {
   undefined1 auVar1 [16];
@@ -19268,7 +19787,7 @@ LAB_18024a7eb:
     }
     lVar7 = plVar14[2];
     if (lVar7 != 0) {
-      FUN_180244150(lVar7);
+      destroy_physx_callback_tree_180244150(lVar7);
       FUN_18074b280(lVar7);
     }
     lVar7 = plVar14[3];
@@ -19295,9 +19814,9 @@ LAB_18024a7eb:
   local_80 = *(undefined8 *)(param_2 + 0x48);
   uStack_78 = *(undefined8 *)(param_2 + 0x50);
   local_70 = param_2;
-  FUN_18024b380(param_1 + 0x60,&local_68,&local_80);
+  rehash_hashtable_18024b380(param_1 + 0x60,&local_68,&local_80);
   if (*(longlong *)(param_2 + 0x160) != 0) {
-    FUN_18024a740(param_1,*(longlong *)(param_2 + 0x160),uVar4);
+    log_nested_prefab_definition_error(param_1,*(longlong *)(param_2 + 0x160),uVar4);
   }
   lVar7 = *(longlong *)(param_2 + 0x108);
   if (lVar7 != param_2 + 0x100) {
@@ -19342,7 +19861,7 @@ LAB_18024aab6:
         }
         lVar8 = plVar13[2];
         if (lVar8 != 0) {
-          FUN_180244150(lVar8);
+          destroy_physx_callback_tree_180244150(lVar8);
           FUN_18074b280(lVar8);
         }
         lVar8 = plVar13[3];
@@ -19368,7 +19887,7 @@ LAB_18024aab6:
       local_80 = *(undefined8 *)(lVar11 + 0x48);
       uStack_78 = *(undefined8 *)(lVar11 + 0x50);
       local_70 = lVar11;
-      FUN_18024b380(param_1 + 0x60,&local_68,&local_80);
+      rehash_hashtable_18024b380(param_1 + 0x60,&local_68,&local_80);
       lVar7 = FUN_180772760(lVar7);
       param_2 = local_a0;
     } while (lVar7 != local_a0 + 0x100);
@@ -19448,7 +19967,7 @@ LAB_18024ad0c:
         }
         lVar8 = plVar13[2];
         if (lVar8 != 0) {
-          FUN_180244150(lVar8);
+          destroy_physx_callback_tree_180244150(lVar8);
           FUN_18074b280(lVar8);
         }
         lVar8 = plVar13[3];
@@ -19475,14 +19994,14 @@ LAB_18024ad0c:
       local_80 = *(undefined8 *)(lVar11 + 0x48);
       uStack_78 = *(undefined8 *)(lVar11 + 0x50);
       local_70 = lVar11;
-      FUN_18024b380(param_1 + 0x60,&local_68,&local_80);
+      rehash_hashtable_18024b380(param_1 + 0x60,&local_68,&local_80);
       lVar7 = FUN_180772760(lVar7);
     } while (lVar7 != param_2 + 0x130);
   }
   uVar4 = local_90;
   for (lVar7 = *(longlong *)(param_2 + 0xd8); lVar7 != param_2 + 0xd0; lVar7 = FUN_180772760(lVar7))
   {
-    FUN_18024a740(param_1,*(undefined8 *)(lVar7 + 0x30),uVar4);
+    log_nested_prefab_definition_error(param_1,*(undefined8 *)(lVar7 + 0x30),uVar4);
   }
   return;
 }
@@ -19490,9 +20009,12 @@ LAB_18024ad0c:
 
 
 
-/* FUN_18024ae80 @ 0x18024ae80 */
+// Function: rehash_hashtable
+// Purpose: derived from primary external callee
+// Description: Address 0x18024ae80. Inferred rename for mod_0029 function.
+/* rehash_hashtable @ 0x18024ae80 */
 
-void FUN_18024ae80(undefined8 *param_1,longlong param_2)
+void rehash_hashtable(undefined8 *param_1,longlong param_2)
 
 {
   byte bVar1;
@@ -19658,9 +20180,12 @@ LAB_18024b0f5:
 
 
 
-/* FUN_18024b160 @ 0x18024b160 */
+// Function: unclassified_proc_18024b160
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18024b160. Inferred rename for mod_0029 function.
+/* unclassified_proc_18024b160 @ 0x18024b160 */
 
-longlong * FUN_18024b160(longlong *param_1,ulonglong *param_2)
+longlong * unclassified_proc_18024b160(longlong *param_1,ulonglong *param_2)
 
 {
   undefined4 uVar1;
@@ -19749,7 +20274,7 @@ LAB_18024b2d2:
       }
     }
   }
-  puVar6 = (undefined8 *)FUN_18024b770(param_1,local_28);
+  puVar6 = (undefined8 *)unclassified_proc_18024b770(param_1,local_28);
   plVar7 = (longlong *)*puVar6;
 LAB_18024b24f:
   return plVar7 + 7;
@@ -19758,21 +20283,27 @@ LAB_18024b24f:
 
 
 
-/* FUN_18024b360 @ 0x18024b360 */
+// Function: unclassified_proc_18024b360
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18024b360. Inferred rename for mod_0029 function.
+/* unclassified_proc_18024b360 @ 0x18024b360 */
 
-void FUN_18024b360(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void unclassified_proc_18024b360(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-  FUN_18024b600(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
+  unclassified_proc_18024b600(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
   return;
 }
 
 
 
 
-/* FUN_18024b380 @ 0x18024b380 */
+// Function: rehash_hashtable_18024b380
+// Purpose: derived from primary external callee
+// Description: Address 0x18024b380. Inferred rename for mod_0029 function.
+/* rehash_hashtable_18024b380 @ 0x18024b380 */
 
-undefined8 * FUN_18024b380(longlong param_1,undefined8 *param_2,ulonglong *param_3)
+undefined8 * rehash_hashtable_18024b380(longlong param_1,undefined8 *param_2,ulonglong *param_3)
 
 {
   ulonglong uVar1;
@@ -19836,21 +20367,27 @@ LAB_18024b478:
 
 
 
-/* FUN_18024b4b0 @ 0x18024b4b0 */
+// Function: unclassified_proc_18024b4b0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18024b4b0. Inferred rename for mod_0029 function.
+/* unclassified_proc_18024b4b0 @ 0x18024b4b0 */
 
-void FUN_18024b4b0(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void unclassified_proc_18024b4b0(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
-  FUN_18024b6c0(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
+  unclassified_proc_18024b6c0(param_1,*(undefined8 *)(param_1 + 0x10),param_3,param_4,0xfffffffffffffffe);
   return;
 }
 
 
 
 
-/* FUN_18024b4d0 @ 0x18024b4d0 */
+// Function: unclassified_proc_18024b4d0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18024b4d0. Inferred rename for mod_0029 function.
+/* unclassified_proc_18024b4d0 @ 0x18024b4d0 */
 
-undefined8 * FUN_18024b4d0(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3)
+undefined8 * unclassified_proc_18024b4d0(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3)
 
 {
   undefined8 *puVar1;
@@ -19915,9 +20452,12 @@ LAB_18024b5d6:
 
 
 
-/* FUN_18024b600 @ 0x18024b600 */
+// Function: unclassified_proc_18024b600
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18024b600. Inferred rename for mod_0029 function.
+/* unclassified_proc_18024b600 @ 0x18024b600 */
 
-void FUN_18024b600(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
+void unclassified_proc_18024b600(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 *puVar1;
@@ -19926,7 +20466,7 @@ void FUN_18024b600(undefined8 param_1,undefined8 *param_2,undefined8 param_3,und
   if (param_2 != (undefined8 *)0x0) {
     uVar2 = 0xfffffffffffffffe;
     do {
-      FUN_18024b600(param_1,*param_2,param_3,param_4,uVar2);
+      unclassified_proc_18024b600(param_1,*param_2,param_3,param_4,uVar2);
       puVar1 = (undefined8 *)param_2[1];
       param_2[8] = rglVarString::vftable;
       if (param_2[9] != 0) {
@@ -19945,9 +20485,12 @@ void FUN_18024b600(undefined8 param_1,undefined8 *param_2,undefined8 param_3,und
 
 
 
-/* FUN_18024b6c0 @ 0x18024b6c0 */
+// Function: unclassified_proc_18024b6c0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18024b6c0. Inferred rename for mod_0029 function.
+/* unclassified_proc_18024b6c0 @ 0x18024b6c0 */
 
-void FUN_18024b6c0(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
+void unclassified_proc_18024b6c0(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 *puVar1;
@@ -19956,7 +20499,7 @@ void FUN_18024b6c0(undefined8 param_1,undefined8 *param_2,undefined8 param_3,und
   if (param_2 != (undefined8 *)0x0) {
     uVar2 = 0xfffffffffffffffe;
     do {
-      FUN_18024b6c0(param_1,*param_2,param_3,param_4,uVar2);
+      unclassified_proc_18024b6c0(param_1,*param_2,param_3,param_4,uVar2);
       puVar1 = (undefined8 *)param_2[1];
       param_2[6] = rglVarString::vftable;
       if (param_2[7] != 0) {
@@ -19975,10 +20518,13 @@ void FUN_18024b6c0(undefined8 param_1,undefined8 *param_2,undefined8 param_3,und
 
 
 
-/* FUN_18024b770 @ 0x18024b770 */
+// Function: unclassified_proc_18024b770
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18024b770. Inferred rename for mod_0029 function.
+/* unclassified_proc_18024b770 @ 0x18024b770 */
 
 longlong *
-FUN_18024b770(undefined8 *param_1,longlong *param_2,undefined8 param_3,ulonglong *param_4)
+unclassified_proc_18024b770(undefined8 *param_1,longlong *param_2,undefined8 param_3,ulonglong *param_4)
 
 {
   ulonglong uVar1;
@@ -20048,9 +20594,12 @@ LAB_18024b820:
 
 
 
-/* FUN_18024b8c0 @ 0x18024b8c0 */
+// Function: unclassified_proc_18024b8c0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18024b8c0. Inferred rename for mod_0029 function.
+/* unclassified_proc_18024b8c0 @ 0x18024b8c0 */
 
-longlong * FUN_18024b8c0(undefined8 *param_1,longlong *param_2,undefined8 param_3,uint *param_4)
+longlong * unclassified_proc_18024b8c0(undefined8 *param_1,longlong *param_2,undefined8 param_3,uint *param_4)
 
 {
   uint uVar1;
@@ -20116,10 +20665,13 @@ LAB_18024b941:
 
 
 
-/* FUN_18024ba10 @ 0x18024ba10 */
+// Function: set_struct_field_20_18024ba10
+// Purpose: derived from structural pattern
+// Description: Address 0x18024ba10. Inferred rename for mod_0029 function.
+/* set_struct_field_20_18024ba10 @ 0x18024ba10 */
 
 longlong *
-FUN_18024ba10(longlong param_1,longlong *param_2,longlong param_3,undefined8 param_4,uint *param_5)
+set_struct_field_20_18024ba10(longlong param_1,longlong *param_2,longlong param_3,undefined8 param_4,uint *param_5)
 
 {
   undefined8 *puVar1;
@@ -20153,9 +20705,12 @@ FUN_18024ba10(longlong param_1,longlong *param_2,longlong param_3,undefined8 par
 
 
 
-/* FUN_18024bb10 @ 0x18024bb10 */
+// Function: unclassified_proc_18024bb10
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18024bb10. Inferred rename for mod_0029 function.
+/* unclassified_proc_18024bb10 @ 0x18024bb10 */
 
-longlong * FUN_18024bb10(undefined8 *param_1,longlong *param_2,undefined8 param_3,int *param_4)
+longlong * unclassified_proc_18024bb10(undefined8 *param_1,longlong *param_2,undefined8 param_3,int *param_4)
 
 {
   bool bVar1;
@@ -20221,10 +20776,13 @@ LAB_18024bb91:
 
 
 
-/* FUN_18024bc60 @ 0x18024bc60 */
+// Function: set_struct_field_20_18024bc60
+// Purpose: derived from structural pattern
+// Description: Address 0x18024bc60. Inferred rename for mod_0029 function.
+/* set_struct_field_20_18024bc60 @ 0x18024bc60 */
 
 longlong *
-FUN_18024bc60(longlong param_1,longlong *param_2,longlong param_3,undefined8 param_4,int *param_5)
+set_struct_field_20_18024bc60(longlong param_1,longlong *param_2,longlong param_3,undefined8 param_4,int *param_5)
 
 {
   undefined8 *puVar1;
@@ -20258,9 +20816,12 @@ FUN_18024bc60(longlong param_1,longlong *param_2,longlong param_3,undefined8 par
 
 
 
-/* FUN_18024bd60 @ 0x18024bd60 */
+// Function: set_struct_field_20_18024bd60
+// Purpose: derived from structural pattern
+// Description: Address 0x18024bd60. Inferred rename for mod_0029 function.
+/* set_struct_field_20_18024bd60 @ 0x18024bd60 */
 
-void FUN_18024bd60(longlong param_1)
+void set_struct_field_20_18024bd60(longlong param_1)
 
 {
   *(undefined8 *)(param_1 + 0x20) = rglVarString::vftable;
@@ -20276,9 +20837,12 @@ void FUN_18024bd60(longlong param_1)
 
 
 
-/* FUN_18024bdc0 @ 0x18024bdc0 */
+// Function: set_struct_field_10_18024bdc0
+// Purpose: derived from structural pattern
+// Description: Address 0x18024bdc0. Inferred rename for mod_0029 function.
+/* set_struct_field_10_18024bdc0 @ 0x18024bdc0 */
 
-void FUN_18024bdc0(longlong param_1)
+void set_struct_field_10_18024bdc0(longlong param_1)
 
 {
   *(undefined8 *)(param_1 + 0x10) = rglVarString::vftable;
@@ -20294,9 +20858,12 @@ void FUN_18024bdc0(longlong param_1)
 
 
 
-/* FUN_18024be20 @ 0x18024be20 */
+// Function: get_struct_field_48
+// Purpose: derived from structural pattern
+// Description: Address 0x18024be20. Inferred rename for mod_0029 function.
+/* get_struct_field_48 @ 0x18024be20 */
 
-undefined8 FUN_18024be20(longlong param_1)
+undefined8 get_struct_field_48(longlong param_1)
 
 {
   return *(undefined8 *)(param_1 + 0x48);
@@ -20305,9 +20872,12 @@ undefined8 FUN_18024be20(longlong param_1)
 
 
 
-/* FUN_18024be30 @ 0x18024be30 */
+// Function: unclassified_proc_18024be30
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18024be30. Inferred rename for mod_0029 function.
+/* unclassified_proc_18024be30 @ 0x18024be30 */
 
-longlong FUN_18024be30(longlong param_1,longlong param_2)
+longlong unclassified_proc_18024be30(longlong param_1,longlong param_2)
 
 {
   byte bVar1;
@@ -20346,12 +20916,15 @@ longlong FUN_18024be30(longlong param_1,longlong param_2)
 
 
 
-/* FUN_18024bf30 @ 0x18024bf30 */
+// Function: parse_module_sounds_xml
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x18024bf30. Inferred rename for mod_0029 function.
+/* parse_module_sounds_xml @ 0x18024bf30 */
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_18024bf30(undefined8 param_1)
+void parse_module_sounds_xml(undefined8 param_1)
 
 {
   undefined8 *puVar1;
@@ -21541,9 +22114,12 @@ LAB_18024d79a:
 
 
 
-/* FUN_18024d940 @ 0x18024d940 */
+// Function: set_struct_field_38
+// Purpose: derived from structural pattern
+// Description: Address 0x18024d940. Inferred rename for mod_0029 function.
+/* set_struct_field_38 @ 0x18024d940 */
 
-void FUN_18024d940(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void set_struct_field_38(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   longlong *plVar1;
@@ -21631,9 +22207,12 @@ void FUN_18024d940(longlong param_1,undefined8 param_2,undefined8 param_3,undefi
 
 
 
-/* FUN_18024db40 @ 0x18024db40 */
+// Function: unclassified_proc_18024db40
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18024db40. Inferred rename for mod_0029 function.
+/* unclassified_proc_18024db40 @ 0x18024db40 */
 
-void FUN_18024db40(undefined8 *param_1)
+void unclassified_proc_18024db40(undefined8 *param_1)
 
 {
   FUN_18004ac30();
@@ -21650,9 +22229,12 @@ void FUN_18024db40(undefined8 *param_1)
 
 
 
-/* FUN_18024dba0 @ 0x18024dba0 */
+// Function: init_sound_descriptor
+// Purpose: derived from primary external callee
+// Description: Address 0x18024dba0. Inferred rename for mod_0029 function.
+/* init_sound_descriptor @ 0x18024dba0 */
 
-undefined8 * FUN_18024dba0(undefined8 *param_1)
+undefined8 * init_sound_descriptor(undefined8 *param_1)
 
 {
   *param_1 = ftlObject::vftable;
@@ -21671,9 +22253,12 @@ undefined8 * FUN_18024dba0(undefined8 *param_1)
 
 
 
-/* FUN_18024dc30 @ 0x18024dc30 */
+// Function: rglsound_event_delete_log_18024dc30
+// Purpose: derived from primary external callee
+// Description: Address 0x18024dc30. Inferred rename for mod_0029 function.
+/* rglsound_event_delete_log_18024dc30 @ 0x18024dc30 */
 
-void * FUN_18024dc30(void *param_1,uint param_2,undefined8 param_3,undefined8 param_4)
+void * rglsound_event_delete_log_18024dc30(void *param_1,uint param_2,undefined8 param_3,undefined8 param_4)
 
 {
   if (*(code **)((longlong)param_1 + 0xa8) != (code *)0x0) {
@@ -21690,9 +22275,12 @@ void * FUN_18024dc30(void *param_1,uint param_2,undefined8 param_3,undefined8 pa
 
 
 
-/* FUN_18024dca0 @ 0x18024dca0 */
+// Function: format_fmod_error_string
+// Purpose: derived from primary external callee
+// Description: Address 0x18024dca0. Inferred rename for mod_0029 function.
+/* format_fmod_error_string @ 0x18024dca0 */
 
-void FUN_18024dca0(int param_1,void *param_2)
+void format_fmod_error_string(int param_1,void *param_2)
 
 {
   undefined4 uVar1;
@@ -21883,9 +22471,12 @@ LAB_18024e094:
 
 
 
-/* FUN_18024e150 @ 0x18024e150 */
+// Function: unclassified_proc_18024e150
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18024e150. Inferred rename for mod_0029 function.
+/* unclassified_proc_18024e150 @ 0x18024e150 */
 
-undefined8 FUN_18024e150(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4)
+undefined8 unclassified_proc_18024e150(undefined8 param_1,int param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined **local_30;
@@ -21905,9 +22496,12 @@ undefined8 FUN_18024e150(undefined8 param_1,int param_2,undefined8 param_3,undef
 
 
 
-/* FUN_18024e1e0 @ 0x18024e1e0 */
+// Function: unclassified_proc_18024e1e0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18024e1e0. Inferred rename for mod_0029 function.
+/* unclassified_proc_18024e1e0 @ 0x18024e1e0 */
 
-void FUN_18024e1e0(undefined8 param_1,undefined4 param_2)
+void unclassified_proc_18024e1e0(undefined8 param_1,undefined4 param_2)
 
 {
   crash_handle_exception(DAT_180d9d9a8,param_1,param_2,0x10,7);
@@ -21917,9 +22511,12 @@ void FUN_18024e1e0(undefined8 param_1,undefined4 param_2)
 
 
 
-/* FUN_18024e210 @ 0x18024e210 */
+// Function: create_video_encoder
+// Purpose: derived from primary external callee
+// Description: Address 0x18024e210. Inferred rename for mod_0029 function.
+/* create_video_encoder @ 0x18024e210 */
 
-undefined8 * FUN_18024e210(undefined8 *param_1)
+undefined8 * create_video_encoder(undefined8 *param_1)
 
 {
   undefined8 *puVar1;
@@ -21970,12 +22567,15 @@ undefined8 * FUN_18024e210(undefined8 *param_1)
 
 
 
-/* FUN_18024e380 @ 0x18024e380 */
+// Function: release_resource_18024e380
+// Purpose: derived from structural pattern
+// Description: Address 0x18024e380. Inferred rename for mod_0029 function.
+/* release_resource_18024e380 @ 0x18024e380 */
 
-void * FUN_18024e380(void *param_1,ulonglong param_2)
+void * release_resource_18024e380(void *param_1,ulonglong param_2)
 
 {
-  FUN_18024e3c0();
+  destroy_sound_manager();
   if ((param_2 & 1) != 0) {
     free(param_1);
   }
@@ -21985,9 +22585,12 @@ void * FUN_18024e380(void *param_1,ulonglong param_2)
 
 
 
-/* FUN_18024e3c0 @ 0x18024e3c0 */
+// Function: destroy_sound_manager
+// Purpose: derived from primary external callee
+// Description: Address 0x18024e3c0. Inferred rename for mod_0029 function.
+/* destroy_sound_manager @ 0x18024e3c0 */
 
-void FUN_18024e3c0(longlong param_1)
+void destroy_sound_manager(longlong param_1)
 
 {
   if (*(longlong **)(param_1 + 0x428) != (longlong *)0x0) {
@@ -22011,9 +22614,12 @@ void FUN_18024e3c0(longlong param_1)
 
 
 
-/* FUN_18024e4a0 @ 0x18024e4a0 */
+// Function: unclassified_proc_18024e4a0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18024e4a0. Inferred rename for mod_0029 function.
+/* unclassified_proc_18024e4a0 @ 0x18024e4a0 */
 
-void FUN_18024e4a0(void)
+void unclassified_proc_18024e4a0(void)
 
 {
   FUN_180254460();
@@ -22023,9 +22629,12 @@ void FUN_18024e4a0(void)
 
 
 
-/* FUN_18024e4c0 @ 0x18024e4c0 */
+// Function: init_sound_manager
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x18024e4c0. Inferred rename for mod_0029 function.
+/* init_sound_manager @ 0x18024e4c0 */
 
-void FUN_18024e4c0(longlong *param_1,longlong param_2,int param_3)
+void init_sound_manager(longlong *param_1,longlong param_2,int param_3)
 
 {
   longlong *plVar1;
@@ -22057,7 +22666,7 @@ void FUN_18024e4c0(longlong *param_1,longlong param_2,int param_3)
   local_b8 = 0xfffffffffffffffe;
   *(bool *)(param_1 + 0x41) = *(int *)(DAT_180d91da8 + 0x1ce0) != 0;
   uVar11 = 0xffffffff;
-  FUN_1808119c0(0,0,&LAB_18024e1c0,FUN_18024e1e0,pool_allocator_free,0xffffffff);
+  FUN_1808119c0(0,0,&LAB_18024e1c0,unclassified_proc_18024e1e0,pool_allocator_free,0xffffffff);
   plVar1 = param_1 + 0x6c;
   studio(plVar1,0x20227);
   lVar6 = 0;
@@ -22081,7 +22690,7 @@ void FUN_18024e4c0(longlong *param_1,longlong param_2,int param_3)
   local_90 = 0x100;
   local_98 = 0x100;
   FUN_180814b20(*plVar5,local_a8);
-  fmod_system_set_callback(*plVar5,FUN_18024e150,8);
+  fmod_system_set_callback(*plVar5,unclassified_proc_18024e150,8);
   FUN_1808152e0(0,0,0,0);
   if (param_2 != 0) {
     fmod_system_set_output(*plVar5,5);
@@ -22104,7 +22713,7 @@ void FUN_18024e4c0(longlong *param_1,longlong param_2,int param_3)
   }
   _Dst = (void *)crash_write_dump(DAT_180d9d9a8,0x98,8,3);
   memset(_Dst,0,0x98);
-  lVar3 = FUN_18024e930(_Dst);
+  lVar3 = set_struct_field_d(_Dst);
   param_1[0x72] = lVar3;
   FUN_180488830(lVar3);
   plVar9 = param_1 + 0x7b;
@@ -22176,9 +22785,12 @@ void FUN_18024e4c0(longlong *param_1,longlong param_2,int param_3)
 
 
 
-/* FUN_18024e930 @ 0x18024e930 */
+// Function: set_struct_field_d
+// Purpose: derived from structural pattern
+// Description: Address 0x18024e930. Inferred rename for mod_0029 function.
+/* set_struct_field_d @ 0x18024e930 */
 
-undefined8 * FUN_18024e930(undefined8 *param_1)
+undefined8 * set_struct_field_d(undefined8 *param_1)
 
 {
   *param_1 = 0;
@@ -22206,9 +22818,12 @@ undefined8 * FUN_18024e930(undefined8 *param_1)
 
 
 
-/* FUN_18024e9e0 @ 0x18024e9e0 */
+// Function: unclassified_proc_18024e9e0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18024e9e0. Inferred rename for mod_0029 function.
+/* unclassified_proc_18024e9e0 @ 0x18024e9e0 */
 
-void FUN_18024e9e0(longlong param_1)
+void unclassified_proc_18024e9e0(longlong param_1)
 
 {
   FUN_180254cc0();
@@ -22222,9 +22837,12 @@ void FUN_18024e9e0(longlong param_1)
 
 
 
-/* FUN_18024ea20 @ 0x18024ea20 */
+// Function: unclassified_proc_18024ea20
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18024ea20. Inferred rename for mod_0029 function.
+/* unclassified_proc_18024ea20 @ 0x18024ea20 */
 
-void FUN_18024ea20(void)
+void unclassified_proc_18024ea20(void)
 
 {
   FUN_180254040();
@@ -22234,9 +22852,12 @@ void FUN_18024ea20(void)
 
 
 
-/* FUN_18024ea40 @ 0x18024ea40 */
+// Function: unclassified_proc_18024ea40
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18024ea40. Inferred rename for mod_0029 function.
+/* unclassified_proc_18024ea40 @ 0x18024ea40 */
 
-void FUN_18024ea40(void)
+void unclassified_proc_18024ea40(void)
 
 {
   FUN_180254400();
@@ -22246,9 +22867,12 @@ void FUN_18024ea40(void)
 
 
 
-/* FUN_18024ea60 @ 0x18024ea60 */
+// Function: unclassified_proc_18024ea60
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18024ea60. Inferred rename for mod_0029 function.
+/* unclassified_proc_18024ea60 @ 0x18024ea60 */
 
-void FUN_18024ea60(longlong param_1)
+void unclassified_proc_18024ea60(longlong param_1)
 
 {
   FUN_180254cc0();
@@ -22262,9 +22886,12 @@ void FUN_18024ea60(longlong param_1)
 
 
 
-/* FUN_18024eaa0 @ 0x18024eaa0 */
+// Function: unclassified_proc_18024eaa0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18024eaa0. Inferred rename for mod_0029 function.
+/* unclassified_proc_18024eaa0 @ 0x18024eaa0 */
 
-void FUN_18024eaa0(void)
+void unclassified_proc_18024eaa0(void)
 
 {
   FUN_180254040();
@@ -22274,9 +22901,12 @@ void FUN_18024eaa0(void)
 
 
 
-/* FUN_18024eac0 @ 0x18024eac0 */
+// Function: fmod_system_get_num_drivers_18024eac0
+// Purpose: derived from primary external callee
+// Description: Address 0x18024eac0. Inferred rename for mod_0029 function.
+/* fmod_system_get_num_drivers_18024eac0 @ 0x18024eac0 */
 
-undefined4 FUN_18024eac0(longlong param_1)
+undefined4 fmod_system_get_num_drivers_18024eac0(longlong param_1)
 
 {
   undefined4 local_res8 [8];
@@ -22288,9 +22918,12 @@ undefined4 FUN_18024eac0(longlong param_1)
 
 
 
-/* FUN_18024eae0 @ 0x18024eae0 */
+// Function: get_audio_driver
+// Purpose: derived from primary external callee
+// Description: Address 0x18024eae0. Inferred rename for mod_0029 function.
+/* get_audio_driver @ 0x18024eae0 */
 
-undefined4 FUN_18024eae0(longlong param_1)
+undefined4 get_audio_driver(longlong param_1)
 
 {
   undefined4 local_res8 [8];
@@ -22302,11 +22935,14 @@ undefined4 FUN_18024eae0(longlong param_1)
 
 
 
-/* FUN_18024eb00 @ 0x18024eb00 */
+// Function: get_audio_driver_info
+// Purpose: derived from primary external callee
+// Description: Address 0x18024eb00. Inferred rename for mod_0029 function.
+/* get_audio_driver_info @ 0x18024eb00 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-undefined8 * FUN_18024eb00(longlong param_1,undefined8 *param_2,int param_3)
+undefined8 * get_audio_driver_info(longlong param_1,undefined8 *param_2,int param_3)
 
 {
   char cVar1;
@@ -22519,9 +23155,12 @@ LAB_18024ed3c:
 
 
 
-/* FUN_18024ef20 @ 0x18024ef20 */
+// Function: get_audio_driver_18024ef20
+// Purpose: derived from primary external callee
+// Description: Address 0x18024ef20. Inferred rename for mod_0029 function.
+/* get_audio_driver_18024ef20 @ 0x18024ef20 */
 
-void FUN_18024ef20(longlong param_1)
+void get_audio_driver_18024ef20(longlong param_1)
 
 {
   undefined1 local_res8 [32];
@@ -22534,11 +23173,14 @@ void FUN_18024ef20(longlong param_1)
 
 
 
-/* FUN_18024ef50 @ 0x18024ef50 */
+// Function: copy_sound_preset
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x18024ef50. Inferred rename for mod_0029 function.
+/* copy_sound_preset @ 0x18024ef50 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_18024ef50(longlong *param_1)
+void copy_sound_preset(longlong *param_1)
 
 {
   code *pcVar1;
@@ -22565,9 +23207,12 @@ void FUN_18024ef50(longlong *param_1)
 
 
 
-/* FUN_18024f010 @ 0x18024f010 */
+// Function: unload_all_sound_events
+// Purpose: derived from primary external callee
+// Description: Address 0x18024f010. Inferred rename for mod_0029 function.
+/* unload_all_sound_events @ 0x18024f010 */
 
-void FUN_18024f010(longlong param_1)
+void unload_all_sound_events(longlong param_1)
 
 {
   int iVar1;
@@ -22603,9 +23248,12 @@ void FUN_18024f010(longlong param_1)
 
 
 
-/* FUN_18024f120 @ 0x18024f120 */
+// Function: unclassified_proc_18024f120
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18024f120. Inferred rename for mod_0029 function.
+/* unclassified_proc_18024f120 @ 0x18024f120 */
 
-longlong FUN_18024f120(void)
+longlong unclassified_proc_18024f120(void)
 
 {
   int local_res10 [2];
@@ -22618,9 +23266,12 @@ longlong FUN_18024f120(void)
 
 
 
-/* FUN_18024f150 @ 0x18024f150 */
+// Function: unclassified_proc_18024f150
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18024f150. Inferred rename for mod_0029 function.
+/* unclassified_proc_18024f150 @ 0x18024f150 */
 
-longlong FUN_18024f150(void)
+longlong unclassified_proc_18024f150(void)
 
 {
   int local_res10 [2];
@@ -22633,11 +23284,14 @@ longlong FUN_18024f150(void)
 
 
 
-/* FUN_18024f180 @ 0x18024f180 */
+// Function: set_sound_event_callback
+// Purpose: derived from primary external callee
+// Description: Address 0x18024f180. Inferred rename for mod_0029 function.
+/* set_sound_event_callback @ 0x18024f180 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-undefined8 FUN_18024f180(longlong param_1,longlong param_2,char param_3)
+undefined8 set_sound_event_callback(longlong param_1,longlong param_2,char param_3)
 
 {
   uint uVar1;
@@ -22769,14 +23423,14 @@ LAB_18024f38a:
   if (*(undefined1 **)(param_2 + 8) != (undefined1 *)0x0) {
     puVar11 = *(undefined1 **)(param_2 + 8);
   }
-  FUN_18024dca0(uVar9,puVar11);
+  format_fmod_error_string(uVar9,puVar11);
   if (cVar6 != '\0') {
     uVar9 = fmod_event_description_set_callback(local_90,&LAB_18024e130,0xffffffff);
     puVar11 = &DAT_180a6d643;
     if (*(undefined1 **)(param_2 + 8) != (undefined1 *)0x0) {
       puVar11 = *(undefined1 **)(param_2 + 8);
     }
-    FUN_18024dca0(uVar9,puVar11);
+    format_fmod_error_string(uVar9,puVar11);
   }
   return local_90;
 }
@@ -22784,11 +23438,14 @@ LAB_18024f38a:
 
 
 
-/* FUN_18024f4c0 @ 0x18024f4c0 */
+// Function: set_sound_event_callback_18024f4c0
+// Purpose: derived from primary external callee
+// Description: Address 0x18024f4c0. Inferred rename for mod_0029 function.
+/* set_sound_event_callback_18024f4c0 @ 0x18024f4c0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-longlong FUN_18024f4c0(longlong param_1,int param_2,char param_3)
+longlong set_sound_event_callback_18024f4c0(longlong param_1,int param_2,char param_3)
 
 {
   undefined4 *puVar1;
@@ -22872,10 +23529,10 @@ LAB_18024f65d:
   uStack_50 = puVar1[2];
   uStack_4c = puVar1[3];
   uVar6 = fmod_system_get_event_by_id_2(*(undefined8 *)(param_1 + 0x360),&local_58,local_68);
-  FUN_18024dca0(uVar6,&DAT_180a6d643);
+  format_fmod_error_string(uVar6,&DAT_180a6d643);
   if ((local_68[0] != 0) && (param_3 != '\0')) {
     uVar6 = fmod_event_description_set_callback(local_68[0],&LAB_18024e130,0xffffffff);
-    FUN_18024dca0(uVar6,&DAT_180a6d643);
+    format_fmod_error_string(uVar6,&DAT_180a6d643);
   }
   return local_68[0];
 }
@@ -22883,9 +23540,12 @@ LAB_18024f65d:
 
 
 
-/* FUN_18024f700 @ 0x18024f700 */
+// Function: get_struct_field_390
+// Purpose: derived from structural pattern
+// Description: Address 0x18024f700. Inferred rename for mod_0029 function.
+/* get_struct_field_390 @ 0x18024f700 */
 
-longlong FUN_18024f700(longlong param_1)
+longlong get_struct_field_390(longlong param_1)
 
 {
   return *(longlong *)(param_1 + 0x390) + 0x50;
@@ -22894,9 +23554,12 @@ longlong FUN_18024f700(longlong param_1)
 
 
 
-/* FUN_18024f710 @ 0x18024f710 */
+// Function: unclassified_proc_18024f710
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x18024f710. Inferred rename for mod_0029 function.
+/* unclassified_proc_18024f710 @ 0x18024f710 */
 
-longlong FUN_18024f710(longlong param_1,int param_2)
+longlong unclassified_proc_18024f710(longlong param_1,int param_2)
 
 {
   return *(longlong *)(*(longlong *)(param_1 + 0x390) + 0x70) + ((longlong)param_2 * 5 + 4) * 8;
@@ -22905,9 +23568,12 @@ longlong FUN_18024f710(longlong param_1,int param_2)
 
 
 
-/* FUN_18024f730 @ 0x18024f730 */
+// Function: get_sound_event_by_index
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x18024f730. Inferred rename for mod_0029 function.
+/* get_sound_event_by_index @ 0x18024f730 */
 
-undefined8 FUN_18024f730(longlong param_1,longlong param_2)
+undefined8 get_sound_event_by_index(longlong param_1,longlong param_2)
 
 {
   undefined4 uVar1;
@@ -22978,13 +23644,13 @@ LAB_18024f8c8:
     FUN_18074b280(pcVar7);
   }
 LAB_18024f930:
-  uVar9 = FUN_18024f180(param_1,param_2,0);
+  uVar9 = set_sound_event_callback(param_1,param_2,0);
   iVar6 = FUN_18091cb80(uVar9,&local_res8);
   puVar11 = &DAT_180a6d643;
   if (*(undefined1 **)(param_2 + 8) != (undefined1 *)0x0) {
     puVar11 = *(undefined1 **)(param_2 + 8);
   }
-  FUN_18024dca0(iVar6,puVar11);
+  format_fmod_error_string(iVar6,puVar11);
   if (iVar6 != 0) {
     log_message_masked(DAT_180d91db0,0,0,3,"Failed: getEvent %d\n",local_res8,uVar12);
     return 0;
@@ -22995,9 +23661,12 @@ LAB_18024f930:
 
 
 
-/* FUN_18024f9c0 @ 0x18024f9c0 */
+// Function: get_sound_event_by_system_id
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x18024f9c0. Inferred rename for mod_0029 function.
+/* get_sound_event_by_system_id @ 0x18024f9c0 */
 
-undefined8 FUN_18024f9c0(longlong param_1,undefined4 param_2)
+undefined8 get_sound_event_by_system_id(longlong param_1,undefined4 param_2)
 
 {
   undefined4 uVar1;
@@ -23074,9 +23743,9 @@ LAB_18024fb1d:
   local_48 = local_48 & 0xffffffff00000000;
   local_60 = rglString_base::vftable;
 LAB_18024fb83:
-  uVar7 = FUN_18024f4c0(param_1,param_2,0);
+  uVar7 = set_sound_event_callback_18024f4c0(param_1,param_2,0);
   iVar3 = FUN_18091cb80(uVar7,&local_res8);
-  FUN_18024dca0(iVar3,&DAT_180a6d643);
+  format_fmod_error_string(iVar3,&DAT_180a6d643);
   uVar7 = local_res8;
   if (iVar3 != 0) {
     log_message_masked(DAT_180d91db0,0,0x1000000000000,3,"Failed: getEventBySystemID %d\n",local_res8);
@@ -23092,11 +23761,14 @@ LAB_18024fb83:
 
 
 
-/* FUN_18024fc20 @ 0x18024fc20 */
+// Function: load_sound_event_system
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x18024fc20. Inferred rename for mod_0029 function.
+/* load_sound_event_system @ 0x18024fc20 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_18024fc20(longlong param_1,undefined8 param_2)
+void load_sound_event_system(longlong param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -23141,7 +23813,7 @@ void FUN_18024fc20(longlong param_1,undefined8 param_2)
   if (local_288 != (char *)0x0) {
     pcVar5 = local_288;
   }
-  FUN_18024dca0(iVar2,pcVar5);
+  format_fmod_error_string(iVar2,pcVar5);
   if (iVar2 != 0) {
     pcVar5 = "";
     if (local_288 != (char *)0x0) {
@@ -23176,9 +23848,9 @@ LAB_18024fd6f:
     if (local_288 != (char *)0x0) {
       pcVar5 = local_288;
     }
-    FUN_18024dca0(uVar3,pcVar5);
+    format_fmod_error_string(uVar3,pcVar5);
     uVar3 = fmod_system_flush_sample_loading(*(undefined8 *)(param_1 + 0x360));
-    FUN_18024dca0(uVar3,&DAT_180a6d643);
+    format_fmod_error_string(uVar3,&DAT_180a6d643);
   }
   puVar9 = *(undefined8 **)(param_1 + 0x378);
   if (puVar9 < *(undefined8 **)(param_1 + 0x380)) {
@@ -23230,11 +23902,14 @@ LAB_18024fe74:
 
 
 
-/* FUN_18024fef0 @ 0x18024fef0 */
+// Function: set_sound_manager_listener_position
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x18024fef0. Inferred rename for mod_0029 function.
+/* set_sound_manager_listener_position @ 0x18024fef0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_18024fef0(longlong param_1,undefined8 *param_2,undefined4 *param_3)
+void set_sound_manager_listener_position(longlong param_1,undefined8 *param_2,undefined4 *param_3)
 
 {
   undefined4 uVar1;
@@ -23303,9 +23978,12 @@ void FUN_18024fef0(longlong param_1,undefined8 *param_2,undefined4 *param_3)
 
 
 
-/* FUN_180250040 @ 0x180250040 */
+// Function: release_sound_event_instance
+// Purpose: derived from primary external callee
+// Description: Address 0x180250040. Inferred rename for mod_0029 function.
+/* release_sound_event_instance @ 0x180250040 */
 
-void FUN_180250040(longlong param_1,int param_2)
+void release_sound_event_instance(longlong param_1,int param_2)
 
 {
   longlong *plVar1;
@@ -23366,9 +24044,12 @@ LAB_18025009b:
 
 
 
-/* FUN_180250150 @ 0x180250150 */
+// Function: unclassified_proc_180250150
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180250150. Inferred rename for mod_0029 function.
+/* unclassified_proc_180250150 @ 0x180250150 */
 
-bool FUN_180250150(longlong param_1,int param_2)
+bool unclassified_proc_180250150(longlong param_1,int param_2)
 
 {
   longlong lVar1;
@@ -23401,9 +24082,12 @@ LAB_180250188:
 
 
 
-/* FUN_1802501c0 @ 0x1802501c0 */
+// Function: set_global_sound_parameter
+// Purpose: derived from primary external callee
+// Description: Address 0x1802501c0. Inferred rename for mod_0029 function.
+/* set_global_sound_parameter @ 0x1802501c0 */
 
-void FUN_1802501c0(longlong param_1,longlong param_2,undefined8 param_3)
+void set_global_sound_parameter(longlong param_1,longlong param_2,undefined8 param_3)
 
 {
   undefined1 *puVar1;
@@ -23419,11 +24103,14 @@ void FUN_1802501c0(longlong param_1,longlong param_2,undefined8 param_3)
 
 
 
-/* FUN_1802501f0 @ 0x1802501f0 */
+// Function: log_fmod_cpu_usages
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x1802501f0. Inferred rename for mod_0029 function.
+/* log_fmod_cpu_usages @ 0x1802501f0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_1802501f0(longlong param_1)
+void log_fmod_cpu_usages(longlong param_1)
 
 {
   undefined1 auStack_a8 [32];
@@ -23505,11 +24192,14 @@ void FUN_1802501f0(longlong param_1)
 
 
 
-/* FUN_1802505d0 @ 0x1802505d0 */
+// Function: update_sound_manager
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x1802505d0. Inferred rename for mod_0029 function.
+/* update_sound_manager @ 0x1802505d0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_1802505d0(longlong *param_1)
+void update_sound_manager(longlong *param_1)
 
 {
   longlong lVar1;
@@ -23589,7 +24279,7 @@ void FUN_1802505d0(longlong *param_1)
       vsnprintf_format_buffer(local_114,&DAT_180af4c40);
       local_f0 = 1;
       local_ec = 1;
-      local_c8 = FUN_1802508f0;
+      local_c8 = unclassified_proc_1802508f0;
       local_160 = (longlong *)0x0;
       fmod_system_create_dsp(param_1[0x6d],local_118,&local_160);
       fmod_channelcontrol_add_dsp(local_158,0xffffffff,local_160);
@@ -23626,7 +24316,7 @@ void FUN_1802505d0(longlong *param_1)
     if (uVar12 != 0) {
       do {
         uVar6 = fmod_event_instance_release_2(*puVar9);
-        FUN_18024dca0(uVar6,&DAT_180a6d643);
+        format_fmod_error_string(uVar6,&DAT_180a6d643);
         iVar10 = iVar10 + 1;
         puVar9 = puVar9 + 1;
       } while ((ulonglong)(longlong)iVar10 < uVar12);
@@ -23641,7 +24331,7 @@ void FUN_1802505d0(longlong *param_1)
   }
   if ((char)param_1[0x41] == '\0') {
     uVar6 = FUN_180927b50(param_1[0x6c]);
-    FUN_18024dca0(uVar6,"event_system->update failed!");
+    format_fmod_error_string(uVar6,"event_system->update failed!");
   }
   return;
 }
@@ -23649,10 +24339,13 @@ void FUN_1802505d0(longlong *param_1)
 
 
 
-/* FUN_1802508f0 @ 0x1802508f0 */
+// Function: unclassified_proc_1802508f0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x1802508f0. Inferred rename for mod_0029 function.
+/* unclassified_proc_1802508f0 @ 0x1802508f0 */
 
 undefined8
-FUN_1802508f0(undefined8 param_1,int param_2,longlong param_3,longlong param_4,int param_5)
+unclassified_proc_1802508f0(undefined8 param_1,int param_2,longlong param_3,longlong param_4,int param_5)
 
 {
   float *pfVar1;
@@ -23750,56 +24443,68 @@ FUN_1802508f0(undefined8 param_1,int param_2,longlong param_3,longlong param_4,i
 
 
 
-/* FUN_180250a70 @ 0x180250a70 */
+// Function: get_fmod_software_format
+// Purpose: derived from primary external callee
+// Description: Address 0x180250a70. Inferred rename for mod_0029 function.
+/* get_fmod_software_format @ 0x180250a70 */
 
-undefined4 FUN_180250a70(longlong param_1)
+undefined4 get_fmod_software_format(longlong param_1)
 
 {
   undefined4 uVar1;
   undefined4 local_res8 [8];
   
   uVar1 = fmod_system_get_software_format(*(undefined8 *)(param_1 + 0x368),local_res8,0,0);
-  FUN_18024dca0(uVar1,&DAT_180a6d643);
+  format_fmod_error_string(uVar1,&DAT_180a6d643);
   return local_res8[0];
 }
 
 
 
 
-/* FUN_180250ab0 @ 0x180250ab0 */
+// Function: get_fmod_dsp_buffer_size
+// Purpose: derived from primary external callee
+// Description: Address 0x180250ab0. Inferred rename for mod_0029 function.
+/* get_fmod_dsp_buffer_size @ 0x180250ab0 */
 
-undefined4 FUN_180250ab0(longlong param_1)
+undefined4 get_fmod_dsp_buffer_size(longlong param_1)
 
 {
   undefined4 uVar1;
   undefined4 local_res8 [8];
   
   uVar1 = fmod_system_get_dsp_buffer_size(*(undefined8 *)(param_1 + 0x368),local_res8,0);
-  FUN_18024dca0(uVar1,&DAT_180a6d643);
+  format_fmod_error_string(uVar1,&DAT_180a6d643);
   return local_res8[0];
 }
 
 
 
 
-/* FUN_180250ae0 @ 0x180250ae0 */
+// Function: set_fmod_dsp_buffer_size
+// Purpose: derived from primary external callee
+// Description: Address 0x180250ae0. Inferred rename for mod_0029 function.
+/* set_fmod_dsp_buffer_size @ 0x180250ae0 */
 
-void FUN_180250ae0(longlong param_1)
+void set_fmod_dsp_buffer_size(longlong param_1)
 
 {
   undefined4 uVar1;
   
   uVar1 = fmod_system_set_dsp_buffer_size(*(undefined8 *)(param_1 + 0x368));
-  FUN_18024dca0(uVar1,&DAT_180a6d643);
+  format_fmod_error_string(uVar1,&DAT_180a6d643);
   return;
 }
 
 
 
 
-/* FUN_180250b10 @ 0x180250b10 */
+// Function: get_channels_playing
+// Purpose: derived from primary external callee
+// Description: Address 0x180250b10. Inferred rename for mod_0029 function.
+/* get_channels_playing @ 0x180250b10 */
 
-undefined4 FUN_180250b10(longlong param_1)
+undefined4 get_channels_playing(longlong param_1)
 
 {
   undefined4 local_res8 [2];
@@ -23812,11 +24517,14 @@ undefined4 FUN_180250b10(longlong param_1)
 
 
 
-/* FUN_180250b40 @ 0x180250b40 */
+// Function: fmod_event_instance_get_3d_attributes_180250b40
+// Purpose: derived from primary external callee
+// Description: Address 0x180250b40. Inferred rename for mod_0029 function.
+/* fmod_event_instance_get_3d_attributes_180250b40 @ 0x180250b40 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-undefined8 FUN_180250b40(longlong param_1,int param_2,longlong param_3,longlong param_4)
+undefined8 fmod_event_instance_get_3d_attributes_180250b40(longlong param_1,int param_2,longlong param_3,longlong param_4)
 
 {
   longlong lVar1;
@@ -23854,7 +24562,7 @@ undefined8 FUN_180250b40(longlong param_1,int param_2,longlong param_3,longlong 
     fmod_event_description_get_user_data(local_190,&local_198);
     if ((local_198 != 0) && (-1 < *(int *)(local_198 + 8))) {
       uVar3 = fmod_event_instance_get_3d_attributes(param_3,local_88);
-      FUN_18024dca0(uVar3,&DAT_180a6d643);
+      format_fmod_error_string(uVar3,&DAT_180a6d643);
       uStack_180 = local_84;
       uStack_17c = DAT_180b27598;
       (**(code **)(param_1 + 0x308))
@@ -23866,7 +24574,7 @@ undefined8 FUN_180250b40(longlong param_1,int param_2,longlong param_3,longlong 
     local_190 = (longlong *)0x0;
     local_198 = param_3;
     uVar3 = fmod_event_instance_get_user_data(param_3,&local_190);
-    FUN_18024dca0(uVar3,&DAT_180a6d643);
+    format_fmod_error_string(uVar3,&DAT_180a6d643);
     fmod_event_instance_set_user_data(param_3,0);
     if ((local_190 == (longlong *)0x0) || (lVar1 = *local_190, lVar1 == 0)) {
       local_188 = param_1 + 0x60;
@@ -23902,7 +24610,7 @@ undefined8 FUN_180250b40(longlong param_1,int param_2,longlong param_3,longlong 
   else if (param_2 == 0x80) {
     local_190 = (longlong *)0x0;
     uVar3 = fmod_event_instance_get_user_data(param_3,&local_190);
-    FUN_18024dca0(uVar3);
+    format_fmod_error_string(uVar3);
     if (((local_190 != (longlong *)0x0) && (lVar1 = *local_190, lVar1 != 0)) &&
        (*(int *)(lVar1 + 0x10) != 0)) {
       local_198 = 0;
@@ -23925,7 +24633,7 @@ undefined8 FUN_180250b40(longlong param_1,int param_2,longlong param_3,longlong 
         if (*(undefined1 **)(lVar1 + 0x20) != (undefined1 *)0x0) {
           puVar6 = *(undefined1 **)(lVar1 + 0x20);
         }
-        FUN_18024dca0(uVar3,puVar6);
+        format_fmod_error_string(uVar3,puVar6);
         *(longlong *)(param_4 + 8) = local_198;
       }
       else {
@@ -23941,7 +24649,7 @@ undefined8 FUN_180250b40(longlong param_1,int param_2,longlong param_3,longlong 
           uVar3 = fmod_system_create_sound(*(undefined8 *)(param_1 + 0x368),*(undefined8 *)(lVar1 + 0x38),
                                 0x1800,&local_168);
         }
-        FUN_18024dca0(uVar3,&DAT_180a6d643);
+        format_fmod_error_string(uVar3,&DAT_180a6d643);
         *(longlong *)(param_4 + 8) = local_198;
       }
     }
@@ -23955,15 +24663,18 @@ undefined8 FUN_180250b40(longlong param_1,int param_2,longlong param_3,longlong 
 
 
 
-/* FUN_180250ee0 @ 0x180250ee0 */
+// Function: get_sound_event_length
+// Purpose: derived from primary external callee
+// Description: Address 0x180250ee0. Inferred rename for mod_0029 function.
+/* get_sound_event_length @ 0x180250ee0 */
 
-float FUN_180250ee0(undefined8 param_1,undefined8 param_2)
+float get_sound_event_length(undefined8 param_1,undefined8 param_2)
 
 {
   longlong lVar1;
   int local_res18 [4];
   
-  lVar1 = FUN_18024f4c0(param_1,param_2,0);
+  lVar1 = set_sound_event_callback_18024f4c0(param_1,param_2,0);
   if (lVar1 != 0) {
     local_res18[0] = -1;
     fmod_event_description_get_length(lVar1,local_res18);
@@ -23975,9 +24686,12 @@ float FUN_180250ee0(undefined8 param_1,undefined8 param_2)
 
 
 
-/* FUN_180250f30 @ 0x180250f30 */
+// Function: sound_event_is_quad_by_name
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x180250f30. Inferred rename for mod_0029 function.
+/* sound_event_is_quad_by_name @ 0x180250f30 */
 
-undefined8 FUN_180250f30(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+undefined8 sound_event_is_quad_by_name(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   code *pcVar1;
@@ -24001,7 +24715,7 @@ undefined8 FUN_180250f30(longlong *param_1,undefined8 param_2,undefined8 param_3
   local_28 = 0;
   local_18 = 0;
   local_30 = rglString_base::vftable;
-  lVar4 = FUN_18024f4c0(param_1,uVar2,0,param_4,uVar5);
+  lVar4 = set_sound_event_callback_18024f4c0(param_1,uVar2,0,param_4,uVar5);
   if (lVar4 != 0) {
     iVar3 = fmod_event_description_get_user_property(lVar4,"isQuad",&local_30);
     if ((iVar3 == 0) && (local_20 != 0)) {
@@ -24014,9 +24728,12 @@ undefined8 FUN_180250f30(longlong *param_1,undefined8 param_2,undefined8 param_3
 
 
 
-/* FUN_180250ff0 @ 0x180250ff0 */
+// Function: sound_event_is_quad
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x180250ff0. Inferred rename for mod_0029 function.
+/* sound_event_is_quad @ 0x180250ff0 */
 
-uint FUN_180250ff0(undefined8 param_1,undefined8 param_2)
+uint sound_event_is_quad(undefined8 param_1,undefined8 param_2)
 
 {
   uint uVar1;
@@ -24024,7 +24741,7 @@ uint FUN_180250ff0(undefined8 param_1,undefined8 param_2)
   undefined1 local_28 [16];
   int local_18;
   
-  lVar2 = FUN_18024f4c0(param_1,param_2,0);
+  lVar2 = set_sound_event_callback_18024f4c0(param_1,param_2,0);
   uVar1 = (uint)lVar2;
   if (lVar2 != 0) {
     uVar1 = fmod_event_description_get_user_property(lVar2,"isQuad",local_28);
@@ -24038,10 +24755,13 @@ uint FUN_180250ff0(undefined8 param_1,undefined8 param_2)
 
 
 
-/* FUN_180251030 @ 0x180251030 */
+// Function: create_rgl_sound_event
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x180251030. Inferred rename for mod_0029 function.
+/* create_rgl_sound_event @ 0x180251030 */
 
 longlong *
-FUN_180251030(longlong param_1,longlong *param_2,int *param_3,undefined4 param_4,longlong param_5)
+create_rgl_sound_event(longlong param_1,longlong *param_2,int *param_3,undefined4 param_4,longlong param_5)
 
 {
   undefined4 uVar1;
@@ -24110,7 +24830,7 @@ FUN_180251030(longlong param_1,longlong *param_2,int *param_3,undefined4 param_4
     return param_2;
   }
   if (*param_3 != 1) {
-    lVar7 = FUN_18024f180(param_1,param_3 + 2,1);
+    lVar7 = set_sound_event_callback(param_1,param_3 + 2,1);
     if (param_5 == 0) goto LAB_18025180c;
     if (lVar7 != 0) goto LAB_180251815;
     local_148 = rglVarString::vftable;
@@ -24241,7 +24961,7 @@ LAB_1802516fc:
     }
     goto LAB_18025142c;
   }
-  lVar7 = FUN_18024f4c0(param_1,param_3[10]);
+  lVar7 = set_sound_event_callback_18024f4c0(param_1,param_3[10]);
   if (param_5 == 0) {
 LAB_18025180c:
     if (lVar7 != 0) {
@@ -24425,9 +25145,12 @@ LAB_18025142c:
 
 
 
-/* FUN_180251990 @ 0x180251990 */
+// Function: release_sound_event_instance_180251990
+// Purpose: derived from primary external callee
+// Description: Address 0x180251990. Inferred rename for mod_0029 function.
+/* release_sound_event_instance_180251990 @ 0x180251990 */
 
-void FUN_180251990(longlong param_1)
+void release_sound_event_instance_180251990(longlong param_1)
 
 {
   undefined8 *puVar1;
@@ -24459,7 +25182,7 @@ void FUN_180251990(longlong param_1)
   if (uVar6 != 0) {
     do {
       uVar4 = fmod_event_instance_release_2(*puVar5);
-      FUN_18024dca0(uVar4,&DAT_180a6d643);
+      format_fmod_error_string(uVar4,&DAT_180a6d643);
       iVar7 = iVar7 + 1;
       puVar5 = puVar5 + 1;
     } while ((ulonglong)(longlong)iVar7 < uVar6);
@@ -24473,9 +25196,12 @@ void FUN_180251990(longlong param_1)
 
 
 
-/* FUN_180251ab0 @ 0x180251ab0 */
+// Function: audio_event_index_find_180251ab0
+// Purpose: derived from primary external callee
+// Description: Address 0x180251ab0. Inferred rename for mod_0029 function.
+/* audio_event_index_find_180251ab0 @ 0x180251ab0 */
 
-undefined4 FUN_180251ab0(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+undefined4 audio_event_index_find_180251ab0(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   int iVar1;
@@ -24484,7 +25210,7 @@ undefined4 FUN_180251ab0(longlong param_1,undefined8 param_2,undefined8 param_3,
   undefined8 uVar4;
   
   uVar4 = 0xfffffffffffffffe;
-  lVar3 = FUN_18024be30(*(undefined8 *)(param_1 + 0x1f0));
+  lVar3 = unclassified_proc_18024be30(*(undefined8 *)(param_1 + 0x1f0));
   if (lVar3 != 0) {
     return *(undefined4 *)(lVar3 + 0x54);
   }
@@ -24503,9 +25229,12 @@ undefined4 FUN_180251ab0(longlong param_1,undefined8 param_2,undefined8 param_3,
 
 
 
-/* FUN_180251b50 @ 0x180251b50 */
+// Function: audio_parameter_index_find_180251b50
+// Purpose: derived from primary external callee
+// Description: Address 0x180251b50. Inferred rename for mod_0029 function.
+/* audio_parameter_index_find_180251b50 @ 0x180251b50 */
 
-void FUN_180251b50(longlong param_1)
+void audio_parameter_index_find_180251b50(longlong param_1)
 
 {
   audio_parameter_index_find(*(undefined8 *)(param_1 + 0x390));
@@ -24515,9 +25244,12 @@ void FUN_180251b50(longlong param_1)
 
 
 
-/* FUN_180251b60 @ 0x180251b60 */
+// Function: unload_all_sound_events_180251b60
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x180251b60. Inferred rename for mod_0029 function.
+/* unload_all_sound_events_180251b60 @ 0x180251b60 */
 
-void FUN_180251b60(longlong param_1)
+void unload_all_sound_events_180251b60(longlong param_1)
 
 {
   int iVar1;
@@ -24536,9 +25268,12 @@ void FUN_180251b60(longlong param_1)
 
 
 
-/* FUN_180251bd0 @ 0x180251bd0 */
+// Function: unclassified_proc_180251bd0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180251bd0. Inferred rename for mod_0029 function.
+/* unclassified_proc_180251bd0 @ 0x180251bd0 */
 
-int FUN_180251bd0(longlong param_1)
+int unclassified_proc_180251bd0(longlong param_1)
 
 {
   return (int)((*(longlong *)(*(longlong *)(param_1 + 0x390) + 0x58) -
@@ -24549,9 +25284,12 @@ int FUN_180251bd0(longlong param_1)
 
 
 
-/* FUN_180251c10 @ 0x180251c10 */
+// Function: unclassified_proc_180251c10
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180251c10. Inferred rename for mod_0029 function.
+/* unclassified_proc_180251c10 @ 0x180251c10 */
 
-longlong FUN_180251c10(longlong param_1)
+longlong unclassified_proc_180251c10(longlong param_1)
 
 {
   return (*(longlong *)(*(longlong *)(param_1 + 0x390) + 0x78) -
@@ -24561,9 +25299,12 @@ longlong FUN_180251c10(longlong param_1)
 
 
 
-/* FUN_180251c40 @ 0x180251c40 */
+// Function: unclassified_proc_180251c40
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180251c40. Inferred rename for mod_0029 function.
+/* unclassified_proc_180251c40 @ 0x180251c40 */
 
-void FUN_180251c40(longlong *param_1)
+void unclassified_proc_180251c40(longlong *param_1)
 
 {
   (**(code **)(*param_1 + 0x70))();
@@ -24573,9 +25314,12 @@ void FUN_180251c40(longlong *param_1)
 
 
 
-/* FUN_180251c70 @ 0x180251c70 */
+// Function: start_oneshot_sound_event
+// Purpose: manual assignment from distinctive string/callee evidence
+// Description: Address 0x180251c70. Inferred rename for mod_0029 function.
+/* start_oneshot_sound_event @ 0x180251c70 */
 
-ulonglong FUN_180251c70(longlong param_1,longlong param_2,undefined8 param_3,undefined4 *param_4,
+ulonglong start_oneshot_sound_event(longlong param_1,longlong param_2,undefined8 param_3,undefined4 *param_4,
                        undefined8 param_5)
 
 {
@@ -24592,11 +25336,11 @@ ulonglong FUN_180251c70(longlong param_1,longlong param_2,undefined8 param_3,und
     if ((*(longlong *)(param_1 + 0x18) != 0) && (0 < *(int *)(param_2 + 0x10))) {
       (**(code **)(param_1 + 0x20))(param_2,param_3,param_5,param_1 + 8);
     }
-    lVar2 = FUN_18024f180(param_1,param_2,0);
+    lVar2 = set_sound_event_callback(param_1,param_2,0);
     if (lVar2 != 0) {
       FUN_180923390(lVar2,local_res8);
       uVar1 = FUN_18091cb80(lVar2,local_28);
-      FUN_18024dca0(uVar1,&DAT_180a6d643);
+      format_fmod_error_string(uVar1,&DAT_180a6d643);
       if (local_28[0] != 0) {
         FUN_18048a5b0(local_28[0],param_3,&DAT_180ae2660);
         FUN_180252380();
@@ -24619,9 +25363,12 @@ ulonglong FUN_180251c70(longlong param_1,longlong param_2,undefined8 param_3,und
 
 
 
-/* FUN_180251dc0 @ 0x180251dc0 */
+// Function: unclassified_proc_180251dc0
+// Purpose: opaque function; uncertainty name per NAMING_GUIDE
+// Description: Address 0x180251dc0. Inferred rename for mod_0029 function.
+/* unclassified_proc_180251dc0 @ 0x180251dc0 */
 
-void FUN_180251dc0(longlong *param_1)
+void unclassified_proc_180251dc0(longlong *param_1)
 
 {
   (**(code **)(*param_1 + 0x60))();
@@ -24631,10 +25378,13 @@ void FUN_180251dc0(longlong *param_1)
 
 
 
-/* FUN_180251df0 @ 0x180251df0 */
+// Function: fmod_event_instance_set_pitch_2_180251df0
+// Purpose: derived from primary external callee
+// Description: Address 0x180251df0. Inferred rename for mod_0029 function.
+/* fmod_event_instance_set_pitch_2_180251df0 @ 0x180251df0 */
 
 undefined8
-FUN_180251df0(longlong param_1,int param_2,undefined8 param_3,undefined4 *param_4,undefined8 param_5
+fmod_event_instance_set_pitch_2_180251df0(longlong param_1,int param_2,undefined8 param_3,undefined4 *param_4,undefined8 param_5
              )
 
 {
@@ -24664,9 +25414,9 @@ FUN_180251df0(longlong param_1,int param_2,undefined8 param_3,undefined4 *param_
           std::_Throw_C_error(iVar2);
         }
       }
-      uVar4 = FUN_18024f4c0(param_1,param_2,0);
+      uVar4 = set_sound_event_callback_18024f4c0(param_1,param_2,0);
       uVar3 = FUN_18091cb80(uVar4,&local_res8);
-      FUN_18024dca0(uVar3,&DAT_180a6d643);
+      format_fmod_error_string(uVar3,&DAT_180a6d643);
       plVar1 = local_res8;
       FUN_18048a5b0(local_res8,param_3,&DAT_180ae2660);
       FUN_180252380();
@@ -24696,16 +25446,19 @@ FUN_180251df0(longlong param_1,int param_2,undefined8 param_3,undefined4 *param_
 
 
 
-/* FUN_180251fa0 @ 0x180251fa0 */
+// Function: get_sound_event_min_max_distance
+// Purpose: derived from primary external callee
+// Description: Address 0x180251fa0. Inferred rename for mod_0029 function.
+/* get_sound_event_min_max_distance @ 0x180251fa0 */
 
-undefined4 FUN_180251fa0(undefined8 param_1,undefined8 param_2)
+undefined4 get_sound_event_min_max_distance(undefined8 param_1,undefined8 param_2)
 
 {
   longlong lVar1;
   undefined4 local_res18 [2];
   undefined1 local_res20 [8];
   
-  lVar1 = FUN_18024f180(param_1,param_2,0);
+  lVar1 = set_sound_event_callback(param_1,param_2,0);
   if (lVar1 != 0) {
     fmod_event_description_get_min_max_distance(lVar1,local_res20,local_res18);
     return local_res18[0];
@@ -24716,16 +25469,19 @@ undefined4 FUN_180251fa0(undefined8 param_1,undefined8 param_2)
 
 
 
-/* FUN_180251fe0 @ 0x180251fe0 */
+// Function: get_sound_event_min_max_distance_180251fe0
+// Purpose: derived from primary external callee
+// Description: Address 0x180251fe0. Inferred rename for mod_0029 function.
+/* get_sound_event_min_max_distance_180251fe0 @ 0x180251fe0 */
 
-undefined4 FUN_180251fe0(undefined8 param_1,undefined8 param_2)
+undefined4 get_sound_event_min_max_distance_180251fe0(undefined8 param_1,undefined8 param_2)
 
 {
   longlong lVar1;
   undefined4 local_res18 [2];
   undefined1 local_res20 [8];
   
-  lVar1 = FUN_18024f4c0(param_1,param_2,0);
+  lVar1 = set_sound_event_callback_18024f4c0(param_1,param_2,0);
   if (lVar1 != 0) {
     fmod_event_description_get_min_max_distance(lVar1,local_res20,local_res18);
     return local_res18[0];

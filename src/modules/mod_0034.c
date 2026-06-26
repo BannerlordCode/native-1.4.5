@@ -11424,7 +11424,7 @@ void FUN_1802b78d0(longlong *param_1,longlong param_2,float *param_3,float *para
       fStack_134 = fStack_244;
       fStack_130 = fStack_240;
       uStack_12c = DAT_180b26a90;
-      FUN_18023ea70(param_1 + 0x61,param_2,&local_138);
+      unclassified_proc_18023ea70(param_1 + 0x61,param_2,&local_138);
     }
   }
   return;

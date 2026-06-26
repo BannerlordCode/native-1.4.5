@@ -2525,7 +2525,7 @@ void FUN_180522bc0(void)
       plVar4 = plVar4 + 1;
     } while (plVar4 != *(longlong **)(lVar5 + 0xa8));
   }
-  FUN_180243630(*(undefined8 *)(*(longlong *)(DAT_180d8dce8 + 8) + 8));
+  concurrent_task_base_init_180243630(*(undefined8 *)(*(longlong *)(DAT_180d8dce8 + 8) + 8));
   lVar5 = DAT_180d91cf8 + 0x20;
   iVar3 = _Mtx_lock(lVar5);
   if (iVar3 != 0) {
@@ -3190,7 +3190,7 @@ void FUN_180523c00(void)
   undefined1 local_30 [40];
   
   FUN_180722ca0(local_30);
-  FUN_180234720();
+  graphics_settings_ui();
   return;
 }
 
@@ -5722,8 +5722,8 @@ undefined4 FUN_1805276a0(void)
   
   uVar1 = DAT_180d95ed8;
   local_res20 = local_30;
-  local_20 = FUN_18023be70;
-  local_18 = FUN_18023bce0;
+  local_20 = unclassified_proc_18023be70;
+  local_18 = unclassified_proc_18023bce0;
   local_30[0] = (longlong *)crash_write_dump(DAT_180d9d9a8,0x20,8,DAT_180d0090c,0xfffffffffffffffe);
   *local_30[0] = (longlong)local_res8;
   local_30[0][1] = (longlong)local_res10;
@@ -6349,7 +6349,7 @@ void prt_probe_visibility_data_buffers(longlong param_1)
   local_e0[0] = '\0';
   local_e8 = 0x1c;
   strcpy_s(local_e0,0x40,"Resource Buffers(non pooled)");
-  FUN_1802378d0(extraout_XMM0_Da,iVar6,&local_f8);
+  unclassified_proc_1802378d0(extraout_XMM0_Da,iVar6,&local_f8);
   local_f8 = rglString_base::vftable;
   lVar4 = crash_write_dump(DAT_180d9d9a8,iVar6,0x10,3);
   FUN_18052b720(uVar1,&local_120);
@@ -8370,7 +8370,7 @@ longlong * resource_buffers_non_pooled(undefined8 param_1,longlong *param_2,int 
   local_78 = 0x1c;
   local_98 = param_2;
   strcpy_s(local_70,0x40,"Resource Buffers(non pooled)");
-  FUN_1802378d0();
+  unclassified_proc_1802378d0();
   local_88 = rglString_base::vftable;
   uVar2 = crash_write_dump(DAT_180d9d9a8,param_3,0x10,0x21);
   FUN_18052b8a0(uVar1,param_2);
@@ -8414,7 +8414,7 @@ longlong * resource_buffers_non_pooled_2(undefined8 param_1,longlong *param_2,in
   local_78 = 0x1c;
   local_98 = param_2;
   strcpy_s(local_70,0x40,"Resource Buffers(non pooled)");
-  FUN_1802378d0();
+  unclassified_proc_1802378d0();
   local_88 = rglString_base::vftable;
   uVar2 = crash_write_dump(DAT_180d9d9a8,param_3,0x10,0x21);
   FUN_18040dd50(uVar1,param_2);

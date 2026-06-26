@@ -1,10 +1,22 @@
-/* Module 25: address range 0x1801e6a50 .. 0x1801fb880 */
-/* 189 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
+/*
+ * Module: mod_0025
+ * Purpose: RGL scene graph, physics-shape, and shader-compilation/cache helpers.
+ *
+ * Context: TaleWorlds.Native.dll address range 0x1801e6a50 .. 0x1801fb880;
+ *          contains 189 functions, 111 of which were still FUN_<hex> before this pass.
+ *
+ * Notes: Names and comments were inferred from string literals, callees, vftable
+ *        assignments, and structural patterns. Functions with insufficient evidence
+ *        received address-suffixed fallback names per src/NAMING_GUIDE.md.
+ */
 #include "../TaleWorlds.Native.h"
 
-/* FUN_1801e6a50 @ 0x1801e6a50 */
+// Function: insertion_sort_varstring_asc
+// Purpose: Insertion sort variant for rgl variable-length strings.
+// Description: Sorts an array of rglVarString records (or associated integer keys) using insertion sort with the configured direction/key style.
+/* insertion_sort_varstring_asc @ 0x1801e6a50 */
 
-void FUN_1801e6a50(int *param_1,int *param_2)
+void insertion_sort_varstring_asc(int *param_1,int *param_2)
 
 {
   byte bVar1;
@@ -70,9 +82,12 @@ void FUN_1801e6a50(int *param_1,int *param_2)
 
 
 
-/* FUN_1801e6bd0 @ 0x1801e6bd0 */
+// Function: insertion_sort_varstring_key_asc
+// Purpose: Insertion sort variant for rgl variable-length strings.
+// Description: Sorts an array of rglVarString records (or associated integer keys) using insertion sort with the configured direction/key style.
+/* insertion_sort_varstring_key_asc @ 0x1801e6bd0 */
 
-void FUN_1801e6bd0(longlong *param_1,longlong *param_2)
+void insertion_sort_varstring_key_asc(longlong *param_1,longlong *param_2)
 
 {
   longlong *plVar1;
@@ -139,9 +154,12 @@ void FUN_1801e6bd0(longlong *param_1,longlong *param_2)
 
 
 
-/* FUN_1801e6d70 @ 0x1801e6d70 */
+// Function: insertion_sort_varstring_asc_1801e6d70
+// Purpose: Insertion sort variant for rgl variable-length strings.
+// Description: Sorts an array of rglVarString records (or associated integer keys) using insertion sort with the configured direction/key style.
+/* insertion_sort_varstring_asc_1801e6d70 @ 0x1801e6d70 */
 
-void FUN_1801e6d70(int *param_1,int *param_2)
+void insertion_sort_varstring_asc_1801e6d70(int *param_1,int *param_2)
 
 {
   byte bVar1;
@@ -207,9 +225,12 @@ void FUN_1801e6d70(int *param_1,int *param_2)
 
 
 
-/* FUN_1801e6ef0 @ 0x1801e6ef0 */
+// Function: insertion_sort_varstring_key_asc_1801e6ef0
+// Purpose: Insertion sort variant for rgl variable-length strings.
+// Description: Sorts an array of rglVarString records (or associated integer keys) using insertion sort with the configured direction/key style.
+/* insertion_sort_varstring_key_asc_1801e6ef0 @ 0x1801e6ef0 */
 
-void FUN_1801e6ef0(ulonglong *param_1,ulonglong *param_2)
+void insertion_sort_varstring_key_asc_1801e6ef0(ulonglong *param_1,ulonglong *param_2)
 
 {
   ulonglong *puVar1;
@@ -279,9 +300,12 @@ void FUN_1801e6ef0(ulonglong *param_1,ulonglong *param_2)
 
 
 
-/* FUN_1801e70b0 @ 0x1801e70b0 */
+// Function: insertion_sort_varstring_asc_1801e70b0
+// Purpose: Insertion sort variant for rgl variable-length strings.
+// Description: Sorts an array of rglVarString records (or associated integer keys) using insertion sort with the configured direction/key style.
+/* insertion_sort_varstring_asc_1801e70b0 @ 0x1801e70b0 */
 
-void FUN_1801e70b0(int *param_1,int *param_2)
+void insertion_sort_varstring_asc_1801e70b0(int *param_1,int *param_2)
 
 {
   byte bVar1;
@@ -353,9 +377,12 @@ LAB_1801e7110:
 
 
 
-/* FUN_1801e7240 @ 0x1801e7240 */
+// Function: insertion_sort_varstring_key_desc
+// Purpose: Insertion sort variant for rgl variable-length strings.
+// Description: Sorts an array of rglVarString records (or associated integer keys) using insertion sort with the configured direction/key style.
+/* insertion_sort_varstring_key_desc @ 0x1801e7240 */
 
-void FUN_1801e7240(ulonglong *param_1,ulonglong *param_2)
+void insertion_sort_varstring_key_desc(ulonglong *param_1,ulonglong *param_2)
 
 {
   ulonglong *puVar1;
@@ -427,9 +454,12 @@ void FUN_1801e7240(ulonglong *param_1,ulonglong *param_2)
 
 
 
-/* FUN_1801e7400 @ 0x1801e7400 */
+// Function: insertion_sort_varstring_desc_1801e7400
+// Purpose: Insertion sort variant for rgl variable-length strings.
+// Description: Sorts an array of rglVarString records (or associated integer keys) using insertion sort with the configured direction/key style.
+/* insertion_sort_varstring_desc_1801e7400 @ 0x1801e7400 */
 
-void FUN_1801e7400(int *param_1,int *param_2)
+void insertion_sort_varstring_desc_1801e7400(int *param_1,int *param_2)
 
 {
   byte bVar1;
@@ -503,9 +533,12 @@ LAB_1801e7460:
 
 
 
-/* FUN_1801e7590 @ 0x1801e7590 */
+// Function: insertion_sort_varstring_int_asc_1801e7590
+// Purpose: Insertion sort variant for rgl variable-length strings.
+// Description: Sorts an array of rglVarString records (or associated integer keys) using insertion sort with the configured direction/key style.
+/* insertion_sort_varstring_int_asc_1801e7590 @ 0x1801e7590 */
 
-void FUN_1801e7590(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
+void insertion_sort_varstring_int_asc_1801e7590(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
 
 {
   longlong lVar1;
@@ -558,9 +591,12 @@ void FUN_1801e7590(longlong param_1,longlong param_2,undefined8 param_3,undefine
 
 
 
-/* FUN_1801e7700 @ 0x1801e7700 */
+// Function: insertion_sort_varstring_int_asc
+// Purpose: Insertion sort variant for rgl variable-length strings.
+// Description: Sorts an array of rglVarString records (or associated integer keys) using insertion sort with the configured direction/key style.
+/* insertion_sort_varstring_int_asc @ 0x1801e7700 */
 
-void FUN_1801e7700(undefined4 *param_1,undefined4 *param_2,undefined8 param_3,undefined8 param_4)
+void insertion_sort_varstring_int_asc(undefined4 *param_1,undefined4 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   int iVar1;
@@ -618,9 +654,12 @@ void FUN_1801e7700(undefined4 *param_1,undefined4 *param_2,undefined8 param_3,un
 
 
 
-/* FUN_1801e7860 @ 0x1801e7860 */
+// Function: insertion_sort_varstring_int_desc_1801e7860
+// Purpose: Insertion sort variant for rgl variable-length strings.
+// Description: Sorts an array of rglVarString records (or associated integer keys) using insertion sort with the configured direction/key style.
+/* insertion_sort_varstring_int_desc_1801e7860 @ 0x1801e7860 */
 
-void FUN_1801e7860(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
+void insertion_sort_varstring_int_desc_1801e7860(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
 
 {
   longlong lVar1;
@@ -673,9 +712,12 @@ void FUN_1801e7860(longlong param_1,longlong param_2,undefined8 param_3,undefine
 
 
 
-/* FUN_1801e79d0 @ 0x1801e79d0 */
+// Function: insertion_sort_varstring_int_desc
+// Purpose: Insertion sort variant for rgl variable-length strings.
+// Description: Sorts an array of rglVarString records (or associated integer keys) using insertion sort with the configured direction/key style.
+/* insertion_sort_varstring_int_desc @ 0x1801e79d0 */
 
-void FUN_1801e79d0(undefined4 *param_1,undefined4 *param_2,undefined8 param_3,undefined8 param_4)
+void insertion_sort_varstring_int_desc(undefined4 *param_1,undefined4 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   int iVar1;
@@ -733,9 +775,12 @@ void FUN_1801e79d0(undefined4 *param_1,undefined4 *param_2,undefined8 param_3,un
 
 
 
-/* FUN_1801e7b30 @ 0x1801e7b30 */
+// Function: scene_resolve_entity_and_iterate_1801e7b30
+// Purpose: Scene-graph helper.
+// Description: Performs scene-object bookkeeping, dispatch, or lifecycle work as implied by the suffix.
+/* scene_resolve_entity_and_iterate_1801e7b30 @ 0x1801e7b30 */
 
-void FUN_1801e7b30(longlong param_1,longlong *param_2)
+void scene_resolve_entity_and_iterate_1801e7b30(longlong param_1,longlong *param_2)
 
 {
   byte *pbVar1;
@@ -811,9 +856,12 @@ LAB_1801e7bbe:
 
 
 
-/* FUN_1801e7c60 @ 0x1801e7c60 */
+// Function: unclassified_data_proc_1801e7c60
+// Purpose: Uncertain helper with generic data/control flow.
+// Description: No distinctive strings, callees, or side effects identify the exact purpose; the address-suffixed name records the location for later investigation.
+/* unclassified_data_proc_1801e7c60 @ 0x1801e7c60 */
 
-void FUN_1801e7c60(int param_1,int param_2,longlong *param_3)
+void unclassified_data_proc_1801e7c60(int param_1,int param_2,longlong *param_3)
 
 {
   longlong lVar1;
@@ -827,9 +875,12 @@ void FUN_1801e7c60(int param_1,int param_2,longlong *param_3)
 
 
 
-/* FUN_1801e7cf0 @ 0x1801e7cf0 */
+// Function: unclassified_emit_loop_1801e7cf0
+// Purpose: Uncertain helper with generic data/control flow.
+// Description: No distinctive strings, callees, or side effects identify the exact purpose; the address-suffixed name records the location for later investigation.
+/* unclassified_emit_loop_1801e7cf0 @ 0x1801e7cf0 */
 
-void FUN_1801e7cf0(int param_1,int param_2,longlong *param_3)
+void unclassified_emit_loop_1801e7cf0(int param_1,int param_2,longlong *param_3)
 
 {
   undefined8 uVar1;
@@ -852,9 +903,12 @@ void FUN_1801e7cf0(int param_1,int param_2,longlong *param_3)
 
 
 
-/* FUN_1801e7dc0 @ 0x1801e7dc0 */
+// Function: scene_render_state_setup_1801e7dc0
+// Purpose: Scene-graph helper.
+// Description: Performs scene-object bookkeeping, dispatch, or lifecycle work as implied by the suffix.
+/* scene_render_state_setup_1801e7dc0 @ 0x1801e7dc0 */
 
-void FUN_1801e7dc0(longlong *param_1)
+void scene_render_state_setup_1801e7dc0(longlong *param_1)
 
 {
   longlong lVar1;
@@ -917,7 +971,7 @@ void FUN_1801e7dc0(longlong *param_1)
     *(undefined4 *)((longlong)local_80[0] + 0x24) = local_40._4_4_;
     *(undefined4 *)(local_80[0] + 5) = (undefined4)uStack_38;
     *(undefined4 *)((longlong)local_80[0] + 0x2c) = uStack_38._4_4_;
-    FUN_1801f1f90((undefined4)local_40,0,0x5a40,0x200,0xffffffffffffffff,local_80);
+    parallel_for_dispatch_1801f1f90((undefined4)local_40,0,0x5a40,0x200,0xffffffffffffffff,local_80);
   }
   return;
 }
@@ -925,9 +979,12 @@ void FUN_1801e7dc0(longlong *param_1)
 
 
 
-/* FUN_1801e8020 @ 0x1801e8020 */
+// Function: object_clear_linked_lists_1801e8020
+// Purpose: Generic object helper.
+// Description: Clears or mutates object linked lists/fields.
+/* object_clear_linked_lists_1801e8020 @ 0x1801e8020 */
 
-void FUN_1801e8020(int param_1,int param_2,undefined8 *param_3)
+void object_clear_linked_lists_1801e8020(int param_1,int param_2,undefined8 *param_3)
 
 {
   ulonglong uVar1;
@@ -963,9 +1020,12 @@ void FUN_1801e8020(int param_1,int param_2,undefined8 *param_3)
 
 
 
-/* FUN_1801e80f0 @ 0x1801e80f0 */
+// Function: unclassified_data_proc_1801e80f0
+// Purpose: Uncertain helper with generic data/control flow.
+// Description: No distinctive strings, callees, or side effects identify the exact purpose; the address-suffixed name records the location for later investigation.
+/* unclassified_data_proc_1801e80f0 @ 0x1801e80f0 */
 
-void FUN_1801e80f0(int param_1,int param_2,undefined8 *param_3)
+void unclassified_data_proc_1801e80f0(int param_1,int param_2,undefined8 *param_3)
 
 {
   longlong lVar1;
@@ -979,9 +1039,12 @@ void FUN_1801e80f0(int param_1,int param_2,undefined8 *param_3)
 
 
 
-/* FUN_1801e8180 @ 0x1801e8180 */
+// Function: scene_clear_object_batch_1801e8180
+// Purpose: Scene-graph helper.
+// Description: Performs scene-object bookkeeping, dispatch, or lifecycle work as implied by the suffix.
+/* scene_clear_object_batch_1801e8180 @ 0x1801e8180 */
 
-void FUN_1801e8180(int param_1,int param_2,undefined8 *param_3)
+void scene_clear_object_batch_1801e8180(int param_1,int param_2,undefined8 *param_3)
 
 {
   longlong lVar1;
@@ -1004,9 +1067,12 @@ void FUN_1801e8180(int param_1,int param_2,undefined8 *param_3)
 
 
 
-/* FUN_1801e8230 @ 0x1801e8230 */
+// Function: scene_init_object_batch_1801e8230
+// Purpose: Scene-graph helper.
+// Description: Performs scene-object bookkeeping, dispatch, or lifecycle work as implied by the suffix.
+/* scene_init_object_batch_1801e8230 @ 0x1801e8230 */
 
-void FUN_1801e8230(int param_1,int param_2,longlong *param_3)
+void scene_init_object_batch_1801e8230(int param_1,int param_2,longlong *param_3)
 
 {
   longlong lVar1;
@@ -1062,7 +1128,7 @@ void FUN_1801e8230(int param_1,int param_2,longlong *param_3)
       *(undefined4 *)((longlong)local_90[0] + 0x24) = local_50._4_4_;
       *(undefined4 *)(local_90[0] + 5) = (undefined4)uStack_48;
       *(undefined4 *)((longlong)local_90[0] + 0x2c) = uStack_48._4_4_;
-      FUN_1801f1f90((undefined4)local_50,0,(int)((lVar1 - lVar2) / 0xbc),0x80,0xffffffffffffffff,
+      parallel_for_dispatch_1801f1f90((undefined4)local_50,0,(int)((lVar1 - lVar2) / 0xbc),0x80,0xffffffffffffffff,
                     local_90);
       lVar4 = lVar4 + 8;
       lVar3 = lVar3 + -1;
@@ -1074,9 +1140,12 @@ void FUN_1801e8230(int param_1,int param_2,longlong *param_3)
 
 
 
-/* FUN_1801e8430 @ 0x1801e8430 */
+// Function: polymorphic_clone_dispatch_24_1801e8430
+// Purpose: Polymorphic clone dispatch thunk.
+// Description: Jumps to the concrete copy-constructor/destructor matching the object size/vftable signature.
+/* polymorphic_clone_dispatch_24_1801e8430 @ 0x1801e8430 */
 
-TypeDescriptor * FUN_1801e8430(longlong *param_1,longlong *param_2,int param_3)
+TypeDescriptor * polymorphic_clone_dispatch_24_1801e8430(longlong *param_1,longlong *param_2,int param_3)
 
 {
   undefined8 *puVar1;
@@ -1117,9 +1186,12 @@ TypeDescriptor * FUN_1801e8430(longlong *param_1,longlong *param_2,int param_3)
 
 
 
-/* FUN_1801e8550 @ 0x1801e8550 */
+// Function: scene_navmesh_load_callback_1801e8550
+// Purpose: Scene-graph helper.
+// Description: Performs scene-object bookkeeping, dispatch, or lifecycle work as implied by the suffix.
+/* scene_navmesh_load_callback_1801e8550 @ 0x1801e8550 */
 
-void FUN_1801e8550(longlong *param_1)
+void scene_navmesh_load_callback_1801e8550(longlong *param_1)
 
 {
   longlong lVar1;
@@ -1135,9 +1207,12 @@ void FUN_1801e8550(longlong *param_1)
 
 
 
-/* FUN_1801e8620 @ 0x1801e8620 */
+// Function: scene_render_thread_init_1801e8620
+// Purpose: Scene-graph helper.
+// Description: Performs scene-object bookkeeping, dispatch, or lifecycle work as implied by the suffix.
+/* scene_render_thread_init_1801e8620 @ 0x1801e8620 */
 
-void FUN_1801e8620(longlong *param_1)
+void scene_render_thread_init_1801e8620(longlong *param_1)
 
 {
   longlong *plVar1;
@@ -1173,9 +1248,12 @@ void FUN_1801e8620(longlong *param_1)
 
 
 
-/* FUN_1801e8780 @ 0x1801e8780 */
+// Function: scene_attach_entities_batch_1801e8780
+// Purpose: Scene-graph helper.
+// Description: Performs scene-object bookkeeping, dispatch, or lifecycle work as implied by the suffix.
+/* scene_attach_entities_batch_1801e8780 @ 0x1801e8780 */
 
-void FUN_1801e8780(longlong *param_1)
+void scene_attach_entities_batch_1801e8780(longlong *param_1)
 
 {
   undefined8 *puVar1;
@@ -1202,9 +1280,12 @@ void FUN_1801e8780(longlong *param_1)
 
 
 
-/* FUN_1801e8870 @ 0x1801e8870 */
+// Function: polymorphic_clone_dispatch_24_b_1801e8870
+// Purpose: Polymorphic clone dispatch thunk.
+// Description: Jumps to the concrete copy-constructor/destructor matching the object size/vftable signature.
+/* polymorphic_clone_dispatch_24_b_1801e8870 @ 0x1801e8870 */
 
-TypeDescriptor * FUN_1801e8870(longlong *param_1,longlong *param_2,int param_3)
+TypeDescriptor * polymorphic_clone_dispatch_24_b_1801e8870(longlong *param_1,longlong *param_2,int param_3)
 
 {
   undefined8 *puVar1;
@@ -1245,9 +1326,12 @@ TypeDescriptor * FUN_1801e8870(longlong *param_1,longlong *param_2,int param_3)
 
 
 
-/* FUN_1801e8960 @ 0x1801e8960 */
+// Function: polymorphic_clone_dispatch_40_1801e8960
+// Purpose: Polymorphic clone dispatch thunk.
+// Description: Jumps to the concrete copy-constructor/destructor matching the object size/vftable signature.
+/* polymorphic_clone_dispatch_40_1801e8960 @ 0x1801e8960 */
 
-TypeDescriptor * FUN_1801e8960(longlong *param_1,longlong *param_2,int param_3)
+TypeDescriptor * polymorphic_clone_dispatch_40_1801e8960(longlong *param_1,longlong *param_2,int param_3)
 
 {
   undefined8 *puVar1;
@@ -1291,9 +1375,12 @@ TypeDescriptor * FUN_1801e8960(longlong *param_1,longlong *param_2,int param_3)
 
 
 
-/* FUN_1801e8a80 @ 0x1801e8a80 */
+// Function: polymorphic_clone_dispatch_small_1801e8a80
+// Purpose: Polymorphic clone dispatch thunk.
+// Description: Jumps to the concrete copy-constructor/destructor matching the object size/vftable signature.
+/* polymorphic_clone_dispatch_small_1801e8a80 @ 0x1801e8a80 */
 
-TypeDescriptor * FUN_1801e8a80(TypeDescriptor *param_1,undefined8 *param_2,int param_3)
+TypeDescriptor * polymorphic_clone_dispatch_small_1801e8a80(TypeDescriptor *param_1,undefined8 *param_2,int param_3)
 
 {
   if (param_3 == 3) {
@@ -1311,9 +1398,12 @@ TypeDescriptor * FUN_1801e8a80(TypeDescriptor *param_1,undefined8 *param_2,int p
 
 
 
-/* FUN_1801e8b70 @ 0x1801e8b70 */
+// Function: scene_callback_dispatch_1801e8b70
+// Purpose: Scene-graph helper.
+// Description: Performs scene-object bookkeeping, dispatch, or lifecycle work as implied by the suffix.
+/* scene_callback_dispatch_1801e8b70 @ 0x1801e8b70 */
 
-void FUN_1801e8b70(longlong *param_1)
+void scene_callback_dispatch_1801e8b70(longlong *param_1)
 
 {
   longlong lVar1;
@@ -1343,9 +1433,12 @@ void FUN_1801e8b70(longlong *param_1)
 
 
 
-/* FUN_1801e8c40 @ 0x1801e8c40 */
+// Function: scene_render_pass_dispatch_1801e8c40
+// Purpose: Scene-graph helper.
+// Description: Performs scene-object bookkeeping, dispatch, or lifecycle work as implied by the suffix.
+/* scene_render_pass_dispatch_1801e8c40 @ 0x1801e8c40 */
 
-void FUN_1801e8c40(int param_1,int param_2,undefined8 *param_3)
+void scene_render_pass_dispatch_1801e8c40(int param_1,int param_2,undefined8 *param_3)
 
 {
   longlong *plVar1;
@@ -1361,9 +1454,12 @@ void FUN_1801e8c40(int param_1,int param_2,undefined8 *param_3)
 
 
 
-/* FUN_1801e8d90 @ 0x1801e8d90 */
+// Function: vector_construct_rgl_conststring128_1801e8d90
+// Purpose: Vector constructor.
+// Description: Constructs a std::vector-like container for the element type indicated by the name.
+/* vector_construct_rgl_conststring128_1801e8d90 @ 0x1801e8d90 */
 
-void FUN_1801e8d90(longlong *param_1,longlong *param_2,longlong *param_3,undefined8 param_4)
+void vector_construct_rgl_conststring128_1801e8d90(longlong *param_1,longlong *param_2,longlong *param_3,undefined8 param_4)
 
 {
   int *piVar1;
@@ -1476,9 +1572,12 @@ void FUN_1801e8d90(longlong *param_1,longlong *param_2,longlong *param_3,undefin
 
 
 
-/* FUN_1801e9000 @ 0x1801e9000 */
+// Function: introsort_varstring_int_28
+// Purpose: Introsort variant for rgl variable-length strings.
+// Description: Recursive introsort entry point with the depth/width style encoded in the name.
+/* introsort_varstring_int_28 @ 0x1801e9000 */
 
-void FUN_1801e9000(ulonglong param_1,ulonglong param_2,longlong param_3,undefined1 param_4)
+void introsort_varstring_int_28(ulonglong param_1,ulonglong param_2,longlong param_3,undefined1 param_4)
 
 {
   int iVar1;
@@ -1576,7 +1675,7 @@ LAB_1801e90b4:
     local_50 = 0;
     local_68 = rglString_base::vftable;
     param_3 = param_3 + -1;
-    FUN_1801e9000(uVar6,param_2,param_3,param_4);
+    introsort_varstring_int_28(uVar6,param_2,param_3,param_4);
     lVar5 = uVar6 - param_1;
     param_2 = uVar6;
   } while( true );
@@ -1585,9 +1684,12 @@ LAB_1801e90b4:
 
 
 
-/* FUN_1801e9250 @ 0x1801e9250 */
+// Function: introsort_varstring_int_30
+// Purpose: Introsort variant for rgl variable-length strings.
+// Description: Recursive introsort entry point with the depth/width style encoded in the name.
+/* introsort_varstring_int_30 @ 0x1801e9250 */
 
-void FUN_1801e9250(ulonglong param_1,ulonglong param_2,longlong param_3,undefined1 param_4)
+void introsort_varstring_int_30(ulonglong param_1,ulonglong param_2,longlong param_3,undefined1 param_4)
 
 {
   byte bVar1;
@@ -1750,7 +1852,7 @@ LAB_1801e9497:
     local_48 = 0;
     local_60 = rglString_base::vftable;
     param_3 = param_3 + -1;
-    FUN_1801e9250(uVar8,param_2,param_3,param_4);
+    introsort_varstring_int_30(uVar8,param_2,param_3,param_4);
     lVar4 = uVar8 - param_1;
     param_2 = uVar8;
   } while( true );
@@ -1759,6 +1861,9 @@ LAB_1801e9497:
 
 
 
+// Function: introsort_varstring_string
+// Purpose: Introsort variant for rgl variable-length strings.
+// Description: Recursive introsort entry point with the depth/width/key style encoded in the name.
 /* introsort_varstring_string @ 0x1801e9580 */
 
 void introsort_varstring_string(ulonglong param_1,ulonglong param_2,longlong param_3,undefined1 param_4)
@@ -1926,6 +2031,9 @@ LAB_1801e97d7:
 
 
 
+// Function: introsort_varstring_key_asc
+// Purpose: Introsort variant for rgl variable-length strings.
+// Description: Recursive introsort entry point with the depth/width/key style encoded in the name.
 /* introsort_varstring_key_asc @ 0x1801e98c0 */
 
 void introsort_varstring_key_asc(ulonglong param_1,ulonglong param_2,longlong param_3,undefined1 param_4)
@@ -2126,6 +2234,9 @@ LAB_1801e9ae7:
 
 
 
+// Function: introsort_varstring_key_desc
+// Purpose: Introsort variant for rgl variable-length strings.
+// Description: Recursive introsort entry point with the depth/width/key style encoded in the name.
 /* introsort_varstring_key_desc @ 0x1801e9c70 */
 
 void introsort_varstring_key_desc(ulonglong param_1,ulonglong param_2,longlong param_3,undefined1 param_4)
@@ -2327,6 +2438,9 @@ LAB_1801e9e97:
 
 
 
+// Function: introsort_varstring_int_desc
+// Purpose: Introsort variant for rgl variable-length strings.
+// Description: Recursive introsort entry point with the depth/width/key style encoded in the name.
 /* introsort_varstring_int_desc @ 0x1801ea020 */
 
 void introsort_varstring_int_desc(ulonglong param_1,ulonglong param_2,longlong param_3,undefined1 param_4)
@@ -2421,6 +2535,9 @@ LAB_1801ea0cd:
 
 
 
+// Function: introsort_varstring_int_asc
+// Purpose: Introsort variant for rgl variable-length strings.
+// Description: Recursive introsort entry point with the depth/width/key style encoded in the name.
 /* introsort_varstring_int_asc @ 0x1801ea210 */
 
 void introsort_varstring_int_asc(ulonglong param_1,ulonglong param_2,longlong param_3,undefined1 param_4)
@@ -2515,6 +2632,9 @@ LAB_1801ea2bd:
 
 
 
+// Function: spatial_range_query_test
+// Purpose: Spatial or bounds helper.
+// Description: Performs the range query, bounds reset/construction, or spatial partitioning operation described by the name.
 /* spatial_range_query_test @ 0x1801ea400 */
 
 bool spatial_range_query_test(float param_1,longlong param_2,longlong param_3,float param_4)
@@ -2551,6 +2671,9 @@ LAB_1801ea498:
 
 
 
+// Function: spatial_range_query_test_b
+// Purpose: Spatial or bounds helper.
+// Description: Performs the range query, bounds reset/construction, or spatial partitioning operation described by the name.
 /* spatial_range_query_test_b @ 0x1801ea4d0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -2589,6 +2712,9 @@ LAB_1801ea568:
 
 
 
+// Function: hashtable_insert_rehash
+// Purpose: Hash-table helper.
+// Description: Rehashing, insertion, destruction, or iterator helper for the in-memory hash table used by this module.
 /* hashtable_insert_rehash @ 0x1801ea5a0 */
 
 longlong *
@@ -2674,6 +2800,9 @@ hashtable_insert_rehash(longlong param_1,longlong *param_2,ulonglong param_3,ulo
 
 
 
+// Function: object_release_members
+// Purpose: Generic object helper.
+// Description: Clears, releases, copies, or mutates object linked lists/fields.
 /* object_release_members @ 0x1801ea770 */
 
 void object_release_members(longlong *param_1)
@@ -2698,6 +2827,9 @@ void object_release_members(longlong *param_1)
 
 
 
+// Function: polymorphic_clone_dispatch
+// Purpose: Helper for the operation described by the name.
+// Description: See the function suffix and body for details; named from observed strings/callees or structural patterns.
 /* polymorphic_clone_dispatch @ 0x1801ea820 */
 
 TypeDescriptor * polymorphic_clone_dispatch(longlong *param_1,longlong *param_2,int param_3)
@@ -2752,6 +2884,9 @@ TypeDescriptor * polymorphic_clone_dispatch(longlong *param_1,longlong *param_2,
 
 
 
+// Function: polymorphic_clone_dispatch_b
+// Purpose: Polymorphic clone dispatch thunk.
+// Description: Jumps to the concrete copy-constructor/destructor matching the object size/vftable signature.
 /* polymorphic_clone_dispatch_b @ 0x1801ea920 */
 
 TypeDescriptor * polymorphic_clone_dispatch_b(longlong *param_1,longlong *param_2,int param_3)
@@ -2806,6 +2941,9 @@ TypeDescriptor * polymorphic_clone_dispatch_b(longlong *param_1,longlong *param_
 
 
 
+// Function: vector_move_construct_range
+// Purpose: Vector container helper.
+// Description: Constructs, resizes, moves, or destroys a std::vector-like container for the element type indicated by the name.
 /* vector_move_construct_range @ 0x1801eaa10 */
 
 undefined8 *
@@ -2903,6 +3041,9 @@ vector_move_construct_range(undefined8 *param_1,undefined4 *param_2,undefined4 *
 
 
 
+// Function: partial_sort_int_28
+// Purpose: Partial sort variant for the recorded element type.
+// Description: Rearranges the range so the first N elements are the smallest/largest according to the comparator encoded in the name.
 /* partial_sort_int_28 @ 0x1801eabd0 */
 
 void partial_sort_int_28(longlong param_1,longlong *param_2,longlong *param_3,undefined1 param_4)
@@ -2995,6 +3136,9 @@ void partial_sort_int_28(longlong param_1,longlong *param_2,longlong *param_3,un
 
 
 
+// Function: partial_sort_string_30
+// Purpose: Partial sort variant for the recorded element type.
+// Description: Rearranges the range so the first N elements are the smallest/largest according to the comparator encoded in the name.
 /* partial_sort_string_30 @ 0x1801eaf40 */
 
 void partial_sort_string_30(longlong param_1,longlong *param_2,longlong *param_3,undefined1 param_4)
@@ -3117,6 +3261,9 @@ void partial_sort_string_30(longlong param_1,longlong *param_2,longlong *param_3
 
 
 
+// Function: partial_sort_string_30_b
+// Purpose: Partial sort variant for the recorded element type.
+// Description: Rearranges the range so the first N elements are the smallest/largest according to the comparator encoded in the name.
 /* partial_sort_string_30_b @ 0x1801eb350 */
 
 void partial_sort_string_30_b(longlong param_1,longlong *param_2,longlong *param_3,undefined1 param_4)
@@ -3239,6 +3386,9 @@ void partial_sort_string_30_b(longlong param_1,longlong *param_2,longlong *param
 
 
 
+// Function: partial_sort_key_30
+// Purpose: Partial sort variant for the recorded element type.
+// Description: Rearranges the range so the first N elements are the smallest/largest according to the comparator encoded in the name.
 /* partial_sort_key_30 @ 0x1801eb760 */
 
 void partial_sort_key_30(longlong param_1,longlong *param_2,longlong *param_3,undefined1 param_4)
@@ -3366,6 +3516,9 @@ LAB_1801eb92a:
 
 
 
+// Function: partial_sort_key_30_b
+// Purpose: Partial sort variant for the recorded element type.
+// Description: Rearranges the range so the first N elements are the smallest/largest according to the comparator encoded in the name.
 /* partial_sort_key_30_b @ 0x1801ebb70 */
 
 void partial_sort_key_30_b(longlong param_1,longlong *param_2,longlong *param_3,undefined1 param_4)
@@ -3493,6 +3646,9 @@ LAB_1801ebd3a:
 
 
 
+// Function: partial_sort_int_30
+// Purpose: Partial sort variant for the recorded element type.
+// Description: Rearranges the range so the first N elements are the smallest/largest according to the comparator encoded in the name.
 /* partial_sort_int_30 @ 0x1801ebf80 */
 
 void partial_sort_int_30(longlong param_1,longlong *param_2,longlong *param_3,undefined1 param_4)
@@ -3594,6 +3750,9 @@ void partial_sort_int_30(longlong param_1,longlong *param_2,longlong *param_3,un
 
 
 
+// Function: partial_sort_int_30_b
+// Purpose: Partial sort variant for the recorded element type.
+// Description: Rearranges the range so the first N elements are the smallest/largest according to the comparator encoded in the name.
 /* partial_sort_int_30_b @ 0x1801ec340 */
 
 void partial_sort_int_30_b(longlong param_1,longlong *param_2,longlong *param_3,undefined1 param_4)
@@ -3695,9 +3854,12 @@ void partial_sort_int_30_b(longlong param_1,longlong *param_2,longlong *param_3,
 
 
 
-/* FUN_1801ec700 @ 0x1801ec700 */
+// Function: hashtable_rehash_b
+// Purpose: Hash-table helper.
+// Description: Rehashing or iterator helper for the in-memory hash table used by this module.
+/* hashtable_rehash_b @ 0x1801ec700 */
 
-void FUN_1801ec700(longlong param_1,ulonglong param_2)
+void hashtable_rehash_b(longlong param_1,ulonglong param_2)
 
 {
   ulonglong uVar1;
@@ -3730,6 +3892,9 @@ void FUN_1801ec700(longlong param_1,ulonglong param_2)
 
 
 
+// Function: heap_adjust_int_28
+// Purpose: Heap adjustment/pop helper.
+// Description: Sifts or pops elements from a binary heap of the element type encoded in the name.
 /* heap_adjust_int_28 @ 0x1801ec780 */
 
 void heap_adjust_int_28(longlong param_1,longlong param_2,longlong param_3,longlong param_4,
@@ -3779,6 +3944,9 @@ void heap_adjust_int_28(longlong param_1,longlong param_2,longlong param_3,longl
 
 
 
+// Function: heap_adjust_int_30
+// Purpose: Heap adjustment/pop helper.
+// Description: Sifts or pops elements from a binary heap of the element type encoded in the name.
 /* heap_adjust_int_30 @ 0x1801ec8b0 */
 
 void heap_adjust_int_30(longlong param_1,longlong param_2,longlong param_3,longlong param_4,
@@ -3834,6 +4002,9 @@ void heap_adjust_int_30(longlong param_1,longlong param_2,longlong param_3,longl
 
 
 
+// Function: heap_adjust_int_30_b
+// Purpose: Heap adjustment/pop helper.
+// Description: Sifts or pops elements from a binary heap of the element type encoded in the name.
 /* heap_adjust_int_30_b @ 0x1801eca00 */
 
 void heap_adjust_int_30_b(longlong param_1,longlong param_2,longlong param_3,longlong param_4,
@@ -3889,6 +4060,9 @@ void heap_adjust_int_30_b(longlong param_1,longlong param_2,longlong param_3,lon
 
 
 
+// Function: object_copy_construct
+// Purpose: Generic object helper.
+// Description: Clears, releases, copies, or mutates object linked lists/fields.
 /* object_copy_construct @ 0x1801ecb50 */
 
 undefined8 *
@@ -4121,6 +4295,9 @@ object_copy_construct(undefined8 *param_1,undefined8 *param_2,undefined8 param_3
 
 
 
+// Function: heap_adjust_string_30
+// Purpose: Heap adjustment/pop helper.
+// Description: Sifts or pops elements from a binary heap of the element type encoded in the name.
 /* heap_adjust_string_30 @ 0x1801ed040 */
 
 void heap_adjust_string_30(longlong param_1,longlong param_2,longlong param_3,longlong param_4,
@@ -4207,6 +4384,9 @@ void heap_adjust_string_30(longlong param_1,longlong param_2,longlong param_3,lo
 
 
 
+// Function: heap_adjust_string_30_b
+// Purpose: Heap adjustment/pop helper.
+// Description: Sifts or pops elements from a binary heap of the element type encoded in the name.
 /* heap_adjust_string_30_b @ 0x1801ed210 */
 
 void heap_adjust_string_30_b(longlong param_1,longlong param_2,longlong param_3,longlong param_4,
@@ -4293,6 +4473,9 @@ void heap_adjust_string_30_b(longlong param_1,longlong param_2,longlong param_3,
 
 
 
+// Function: heap_pop_varstring_desc
+// Purpose: Heap adjustment/pop helper.
+// Description: Sifts or pops elements from a binary heap of the element type encoded in the name.
 /* heap_pop_varstring_desc @ 0x1801ed3e0 */
 
 void heap_pop_varstring_desc(longlong param_1,longlong param_2,longlong param_3,longlong param_4,
@@ -4388,6 +4571,9 @@ LAB_1801ed467:
 
 
 
+// Function: heap_pop_varstring_asc
+// Purpose: Heap adjustment/pop helper.
+// Description: Sifts or pops elements from a binary heap of the element type encoded in the name.
 /* heap_pop_varstring_asc @ 0x1801ed5c0 */
 
 void heap_pop_varstring_asc(longlong param_1,longlong param_2,longlong param_3,longlong param_4,
@@ -4483,6 +4669,9 @@ LAB_1801ed647:
 
 
 
+// Function: weather_is_dirty
+// Purpose: Weather state helper.
+// Description: Reads or mutates the global weather dirty/vtable state as implied by the suffix.
 /* weather_is_dirty @ 0x1801ed7a0 */
 
 undefined1 weather_is_dirty(longlong param_1)
@@ -4497,6 +4686,9 @@ undefined1 weather_is_dirty(longlong param_1)
 
 
 
+// Function: weather_mark_dirty
+// Purpose: Weather state helper.
+// Description: Reads or mutates the global weather dirty/vtable state as implied by the suffix.
 /* weather_mark_dirty @ 0x1801ed7c0 */
 
 void weather_mark_dirty(longlong param_1)
@@ -4509,6 +4701,9 @@ void weather_mark_dirty(longlong param_1)
 
 
 
+// Function: weather_scalar_deleting_destructor
+// Purpose: Weather state helper.
+// Description: Reads or mutates the global weather dirty/vtable state as implied by the suffix.
 /* weather_scalar_deleting_destructor @ 0x1801ed7d0 */
 
 undefined8 * weather_scalar_deleting_destructor(undefined8 *param_1,ulonglong param_2)
@@ -4524,12 +4719,15 @@ undefined8 * weather_scalar_deleting_destructor(undefined8 *param_1,ulonglong pa
 
 
 
-/* FUN_1801ed800 @ 0x1801ed800 */
+// Function: physics_world_deleting_destructor
+// Purpose: Physics helper.
+// Description: Constructor, destructor, or vftable setup for the PhysX-backed physics world, body, shape, or constraint objects.
+/* physics_world_deleting_destructor @ 0x1801ed800 */
 
-void * FUN_1801ed800(void *param_1,ulonglong param_2)
+void * physics_world_deleting_destructor(void *param_1,ulonglong param_2)
 
 {
-  FUN_1801f2580();
+  physics_world_destructor();
   if ((param_2 & 1) != 0) {
     free(param_1);
   }
@@ -4539,6 +4737,9 @@ void * FUN_1801ed800(void *param_1,ulonglong param_2)
 
 
 
+// Function: physics_constraint_deleting_destructor
+// Purpose: Physics helper.
+// Description: Constructor, destructor, filter, or vftable setup for the PhysX-backed physics world, body, shape, or constraint objects.
 /* physics_constraint_deleting_destructor @ 0x1801ed840 */
 
 undefined8 * physics_constraint_deleting_destructor(undefined8 *param_1,ulonglong param_2)
@@ -4554,6 +4755,9 @@ undefined8 * physics_constraint_deleting_destructor(undefined8 *param_1,ulonglon
 
 
 
+// Function: hashtable_destructor
+// Purpose: Hash-table helper.
+// Description: Rehashing, insertion, destruction, or iterator helper for the in-memory hash table used by this module.
 /* hashtable_destructor @ 0x1801ed870 */
 
 void hashtable_destructor(longlong param_1)
@@ -4570,6 +4774,9 @@ void hashtable_destructor(longlong param_1)
 
 
 
+// Function: tree_node_recursive_destructor
+// Purpose: Helper for the operation described by the name.
+// Description: See the function suffix and body for details; named from observed strings/callees or structural patterns.
 /* tree_node_recursive_destructor @ 0x1801ed8c0 */
 
 void tree_node_recursive_destructor(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
@@ -4597,6 +4804,9 @@ void tree_node_recursive_destructor(undefined8 param_1,undefined8 *param_2,undef
 
 
 
+// Function: frustum_sphere_cull_test
+// Purpose: Math/utility helper.
+// Description: Performs the linear-algebra, geometric-cull, or bulk-copy operation described by the name.
 /* frustum_sphere_cull_test @ 0x1801ed950 */
 
 void frustum_sphere_cull_test(longlong param_1,float *param_2,uint param_3)
@@ -4625,6 +4835,9 @@ void frustum_sphere_cull_test(longlong param_1,float *param_2,uint param_3)
 
 
 
+// Function: weather_set_vtable
+// Purpose: Weather state helper.
+// Description: Reads or mutates the global weather dirty/vtable state as implied by the suffix.
 /* weather_set_vtable @ 0x1801ed9c0 */
 
 void weather_set_vtable(undefined8 *param_1)
@@ -4637,6 +4850,9 @@ void weather_set_vtable(undefined8 *param_1)
 
 
 
+// Function: refcounted_ptr_copy_assign
+// Purpose: Reference-counted pointer helper.
+// Description: Constructs, copies, releases, or destroys a reference-counted owner/members object.
 /* refcounted_ptr_copy_assign @ 0x1801ed9d0 */
 
 undefined4 * refcounted_ptr_copy_assign(undefined4 *param_1,undefined4 *param_2)
@@ -4662,6 +4878,9 @@ undefined4 * refcounted_ptr_copy_assign(undefined4 *param_1,undefined4 *param_2)
 
 
 
+// Function: triangle_box_overlap_test
+// Purpose: Math/utility helper.
+// Description: Performs the linear-algebra, geometric-cull, or bulk-copy operation described by the name.
 /* triangle_box_overlap_test @ 0x1801eda40 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -4745,6 +4964,9 @@ undefined8 triangle_box_overlap_test(float *param_1)
 
 
 
+// Function: vec2_normalize
+// Purpose: Math/utility helper.
+// Description: Performs the linear-algebra, geometric-cull, or bulk-copy operation described by the name.
 /* vec2_normalize @ 0x1801edd80 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -4775,6 +4997,9 @@ undefined8 vec2_normalize(float *param_1)
 
 
 
+// Function: refcounted_owner_construct
+// Purpose: Reference-counted pointer helper.
+// Description: Constructs, copies, releases, or destroys a reference-counted owner/members object.
 /* refcounted_owner_construct @ 0x1801ede20 */
 
 void * refcounted_owner_construct(void *param_1)
@@ -4792,6 +5017,9 @@ void * refcounted_owner_construct(void *param_1)
 
 
 
+// Function: refcounted_owner_destruct
+// Purpose: Reference-counted pointer helper.
+// Description: Constructs, copies, releases, or destroys a reference-counted owner/members object.
 /* refcounted_owner_destruct @ 0x1801edea0 */
 
 void refcounted_owner_destruct(void *param_1)
@@ -4814,6 +5042,9 @@ void refcounted_owner_destruct(void *param_1)
 
 
 
+// Function: lazy_init_cached_descriptor
+// Purpose: Lazy initialization helper.
+// Description: Allocates or initializes a cached descriptor/table on first use.
 /* lazy_init_cached_descriptor @ 0x1801edf20 */
 
 void lazy_init_cached_descriptor(longlong param_1)
@@ -4843,6 +5074,9 @@ void lazy_init_cached_descriptor(longlong param_1)
 
 
 
+// Function: refcounted_members_release
+// Purpose: Reference-counted pointer helper.
+// Description: Constructs, copies, releases, or destroys a reference-counted owner/members object.
 /* refcounted_members_release @ 0x1801edfa0 */
 
 void refcounted_members_release(longlong param_1)
@@ -4866,9 +5100,12 @@ void refcounted_members_release(longlong param_1)
 
 
 
-/* FUN_1801ee000 @ 0x1801ee000 */
+// Function: vector_push_back_8byte
+// Purpose: Helper for the operation described by the name.
+// Description: See the function suffix and body for details; named from observed strings/callees or structural patterns.
+/* vector_push_back_8byte @ 0x1801ee000 */
 
-void FUN_1801ee000(longlong *param_1,undefined8 param_2)
+void vector_push_back_8byte(longlong *param_1,undefined8 param_2)
 
 {
   longlong lVar1;
@@ -4918,6 +5155,9 @@ LAB_1801ee08d:
 
 
 
+// Function: uniform_grid_init
+// Purpose: Uniform grid helper.
+// Description: Maintains the spatial uniform grid and its linked-element lists.
 /* uniform_grid_init @ 0x1801ee0f0 */
 
 void uniform_grid_init(longlong *param_1,longlong *param_2,longlong *param_3,byte param_4,byte param_5)
@@ -4966,6 +5206,9 @@ void uniform_grid_init(longlong *param_1,longlong *param_2,longlong *param_3,byt
 
 
 
+// Function: find_active_node_range
+// Purpose: Spatial or bounds helper.
+// Description: Performs the range query, bounds reset/construction, or spatial partitioning operation described by the name.
 /* find_active_node_range @ 0x1801ee210 */
 
 void find_active_node_range(longlong param_1)
@@ -5004,6 +5247,9 @@ void find_active_node_range(longlong param_1)
 
 
 
+// Function: default_struct_init
+// Purpose: Spatial or bounds helper.
+// Description: Performs the range query, bounds reset/construction, or spatial partitioning operation described by the name.
 /* default_struct_init @ 0x1801ee290 */
 
 undefined8 * default_struct_init(undefined8 *param_1)
@@ -5023,6 +5269,9 @@ undefined8 * default_struct_init(undefined8 *param_1)
 
 
 
+// Function: quad_tree_atlas_deleting_destructor
+// Purpose: Spatial or bounds helper.
+// Description: Performs the range query, bounds reset/construction, or spatial partitioning operation described by the name.
 /* quad_tree_atlas_deleting_destructor @ 0x1801ee2c0 */
 
 undefined8 *
@@ -5066,6 +5315,9 @@ quad_tree_atlas_deleting_destructor(undefined8 *param_1,ulonglong param_2,undefi
 
 
 
+// Function: bounds_reset
+// Purpose: Spatial or bounds helper.
+// Description: Performs the range query, bounds reset/construction, or spatial partitioning operation described by the name.
 /* bounds_reset @ 0x1801ee3a0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -5088,6 +5340,9 @@ void bounds_reset(longlong param_1)
 
 
 
+// Function: bounds_constructor
+// Purpose: Spatial or bounds helper.
+// Description: Performs the range query, bounds reset/construction, or spatial partitioning operation described by the name.
 /* bounds_constructor @ 0x1801ee3c0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -5112,6 +5367,9 @@ longlong bounds_constructor(longlong param_1)
 
 
 
+// Function: hashtable_begin
+// Purpose: Hash-table helper.
+// Description: Rehashing, insertion, destruction, or iterator helper for the in-memory hash table used by this module.
 /* hashtable_begin @ 0x1801ee3e0 */
 
 longlong * hashtable_begin(longlong param_1,longlong *param_2)
@@ -5164,6 +5422,9 @@ longlong * hashtable_begin(longlong param_1,longlong *param_2)
 
 
 
+// Function: set_index_invalidate_cache
+// Purpose: Spatial or bounds helper.
+// Description: Performs the range query, bounds reset/construction, or spatial partitioning operation described by the name.
 /* set_index_invalidate_cache @ 0x1801ee4c0 */
 
 void set_index_invalidate_cache(longlong param_1,int param_2)
@@ -5190,6 +5451,9 @@ void set_index_invalidate_cache(longlong param_1,int param_2)
 
 
 
+// Function: physics_filter_callback_constructor
+// Purpose: Physics helper.
+// Description: Constructor, destructor, filter, or vftable setup for the PhysX-backed physics world, body, shape, or constraint objects.
 /* physics_filter_callback_constructor @ 0x1801ee530 */
 
 undefined8 * physics_filter_callback_constructor(undefined8 *param_1,uint param_2)
@@ -5206,6 +5470,9 @@ undefined8 * physics_filter_callback_constructor(undefined8 *param_1,uint param_
 
 
 
+// Function: physics_collision_filter_test
+// Purpose: Physics helper.
+// Description: Constructor, destructor, filter, or vftable setup for the PhysX-backed physics world, body, shape, or constraint objects.
 /* physics_collision_filter_test @ 0x1801ee560 */
 
 undefined8 physics_collision_filter_test(longlong param_1,longlong param_2,uint param_3)
@@ -5240,6 +5507,9 @@ undefined8 physics_collision_filter_test(longlong param_1,longlong param_2,uint 
 
 
 
+// Function: physics_contact_filter_test
+// Purpose: Physics helper.
+// Description: Constructor, destructor, filter, or vftable setup for the PhysX-backed physics world, body, shape, or constraint objects.
 /* physics_contact_filter_test @ 0x1801ee5c0 */
 
 undefined8
@@ -5260,6 +5530,9 @@ physics_contact_filter_test(longlong param_1,longlong param_2,undefined8 param_3
 
 
 
+// Function: lazy_alloc_256_entry_table
+// Purpose: Lazy initialization helper.
+// Description: Allocates or initializes a cached descriptor/table on first use.
 /* lazy_alloc_256_entry_table @ 0x1801ee600 */
 
 void * lazy_alloc_256_entry_table(longlong param_1)
@@ -5288,6 +5561,9 @@ void * lazy_alloc_256_entry_table(longlong param_1)
 
 
 
+// Function: vector_0x28_destructor
+// Purpose: Vector container helper.
+// Description: Constructs, resizes, moves, or destroys a std::vector-like container for the element type indicated by the name.
 /* vector_0x28_destructor @ 0x1801ee690 */
 
 void vector_0x28_destructor(longlong *param_1)
@@ -5309,6 +5585,9 @@ void vector_0x28_destructor(longlong *param_1)
 
 
 
+// Function: vector_0x28_destructor_thunk
+// Purpose: Vector container helper.
+// Description: Constructs, resizes, moves, or destroys a std::vector-like container for the element type indicated by the name.
 /* vector_0x28_destructor_thunk @ 0x1801ee700 */
 
 void vector_0x28_destructor_thunk(void)
@@ -5321,6 +5600,9 @@ void vector_0x28_destructor_thunk(void)
 
 
 
+// Function: scene_graph_build_links
+// Purpose: Scene-graph helper.
+// Description: Performs scene-object bookkeeping, dispatch, or lifecycle work as implied by the suffix.
 /* scene_graph_build_links @ 0x1801ee720 */
 
 void scene_graph_build_links(longlong *param_1)
@@ -5407,6 +5689,9 @@ LAB_1801ee807:
 
 
 
+// Function: scene_graph_dfs_order
+// Purpose: Scene-graph helper.
+// Description: Performs scene-object bookkeeping, dispatch, or lifecycle work as implied by the suffix.
 /* scene_graph_dfs_order @ 0x1801ee8d0 */
 
 void scene_graph_dfs_order(longlong *param_1,undefined8 *param_2,int param_3)
@@ -5482,6 +5767,9 @@ LAB_1801ee9d8:
 
 
 
+// Function: scene_graph_assign_layer
+// Purpose: Scene-graph helper.
+// Description: Performs scene-object bookkeeping, dispatch, or lifecycle work as implied by the suffix.
 /* scene_graph_assign_layer @ 0x1801eea40 */
 
 void scene_graph_assign_layer(undefined8 *param_1,longlong param_2,undefined4 param_3,int param_4)
@@ -5525,6 +5813,9 @@ void scene_graph_assign_layer(undefined8 *param_1,longlong param_2,undefined4 pa
 
 
 
+// Function: vector_0x28_resize
+// Purpose: Vector container helper.
+// Description: Constructs, resizes, moves, or destroys a std::vector-like container for the element type indicated by the name.
 /* vector_0x28_resize @ 0x1801eeb20 */
 
 void vector_0x28_resize(longlong *param_1,ulonglong param_2)
@@ -5641,6 +5932,9 @@ void vector_0x28_resize(longlong *param_1,ulonglong param_2)
 
 
 
+// Function: vector_0x20_destructor
+// Purpose: Vector container helper.
+// Description: Constructs, resizes, moves, or destroys a std::vector-like container for the element type indicated by the name.
 /* vector_0x20_destructor @ 0x1801eed90 */
 
 void vector_0x20_destructor(longlong *param_1)
@@ -5662,6 +5956,9 @@ void vector_0x20_destructor(longlong *param_1)
 
 
 
+// Function: vector_0x20_destructor_thunk
+// Purpose: Vector container helper.
+// Description: Constructs, resizes, moves, or destroys a std::vector-like container for the element type indicated by the name.
 /* vector_0x20_destructor_thunk @ 0x1801eee00 */
 
 void vector_0x20_destructor_thunk(void)
@@ -5674,6 +5971,9 @@ void vector_0x20_destructor_thunk(void)
 
 
 
+// Function: vector_0x20_resize
+// Purpose: Vector container helper.
+// Description: Constructs, resizes, moves, or destroys a std::vector-like container for the element type indicated by the name.
 /* vector_0x20_resize @ 0x1801eee20 */
 
 void vector_0x20_resize(longlong *param_1,ulonglong param_2,undefined8 param_3,undefined8 param_4)
@@ -5784,6 +6084,9 @@ void vector_0x20_resize(longlong *param_1,ulonglong param_2,undefined8 param_3,u
 
 
 
+// Function: std_function_manager
+// Purpose: Helper for the operation described by the name.
+// Description: See the function suffix and body for details; named from observed strings/callees or structural patterns.
 /* std_function_manager @ 0x1801ef030 */
 
 TypeDescriptor * std_function_manager(TypeDescriptor *param_1,undefined8 *param_2,int param_3)
@@ -5808,13 +6111,16 @@ TypeDescriptor * std_function_manager(TypeDescriptor *param_1,undefined8 *param_
 
 
 
-/* FUN_1801ef070 @ 0x1801ef070 */
+// Function: scene_graph_dispatch_layer_jobs
+// Purpose: Scene-graph helper.
+// Description: Performs scene-object bookkeeping, dispatch, or lifecycle work as implied by the suffix.
+/* scene_graph_dispatch_layer_jobs @ 0x1801ef070 */
 
 /* WARNING: Removing unreachable block (ram,0x0001801ef380) */
 /* WARNING: Removing unreachable block (ram,0x0001801ef388) */
 /* WARNING: Removing unreachable block (ram,0x0001801ef38e) */
 
-void FUN_1801ef070(undefined8 *param_1)
+void scene_graph_dispatch_layer_jobs(undefined8 *param_1)
 
 {
   longlong lVar1;
@@ -5968,9 +6274,12 @@ LAB_1801ef1a6:
 
 
 
-/* FUN_1801ef3e0 @ 0x1801ef3e0 */
+// Function: scene_graph_build_parallel_layers
+// Purpose: Scene-graph helper.
+// Description: Performs scene-object bookkeeping, dispatch, or lifecycle work as implied by the suffix.
+/* scene_graph_build_parallel_layers @ 0x1801ef3e0 */
 
-void FUN_1801ef3e0(longlong *param_1)
+void scene_graph_build_parallel_layers(longlong *param_1)
 
 {
   bool bVar1;
@@ -6404,9 +6713,12 @@ LAB_1801efb50:
 
 
 
-/* FUN_1801efd70 @ 0x1801efd70 */
+// Function: scene_graph_add_edge
+// Purpose: Scene-graph helper.
+// Description: Performs scene-object bookkeeping, dispatch, or lifecycle work as implied by the suffix.
+/* scene_graph_add_edge @ 0x1801efd70 */
 
-void FUN_1801efd70(undefined8 *param_1,longlong param_2,longlong param_3)
+void scene_graph_add_edge(undefined8 *param_1,longlong param_2,longlong param_3)
 
 {
   longlong *plVar1;
@@ -6440,9 +6752,12 @@ void FUN_1801efd70(undefined8 *param_1,longlong param_2,longlong param_3)
 
 
 
-/* FUN_1801efe60 @ 0x1801efe60 */
+// Function: scene_node_grid_init_16
+// Purpose: Scene-graph helper.
+// Description: Performs scene-object bookkeeping, dispatch, or lifecycle work as implied by the suffix.
+/* scene_node_grid_init_16 @ 0x1801efe60 */
 
-longlong * FUN_1801efe60(longlong *param_1)
+longlong * scene_node_grid_init_16(longlong *param_1)
 
 {
   longlong lVar1;
@@ -6463,7 +6778,7 @@ longlong * FUN_1801efe60(longlong *param_1)
           (param_1[2] - *param_1);
   if ((ulonglong)((lVar2 >> 6) - (lVar2 >> 0x3f)) < 0x10) {
     lVar1 = crash_write_memory_dump_core(DAT_180d9d9a8,0x780,(char)param_1[3]);
-    FUN_1801f0140(&local_res18,*param_1,param_1[1],lVar1);
+    scene_node_grid_move_construct_range(&local_res18,*param_1,param_1[1],lVar1);
     lVar2 = param_1[1];
     lVar3 = *param_1;
     if (lVar3 != lVar2) {
@@ -6495,9 +6810,12 @@ longlong * FUN_1801efe60(longlong *param_1)
 
 
 
-/* FUN_1801effb0 @ 0x1801effb0 */
+// Function: scene_node_grid_destructor
+// Purpose: Scene-graph helper.
+// Description: Performs scene-object bookkeeping, dispatch, or lifecycle work as implied by the suffix.
+/* scene_node_grid_destructor @ 0x1801effb0 */
 
-void FUN_1801effb0(longlong *param_1)
+void scene_node_grid_destructor(longlong *param_1)
 
 {
   longlong lVar1;
@@ -6524,36 +6842,45 @@ void FUN_1801effb0(longlong *param_1)
 
 
 
-/* FUN_1801f0050 @ 0x1801f0050 */
+// Function: mod_0025_static_destructor_1801f0050
+// Purpose: Static cleanup destructor for module 25.
+// Description: Called during process teardown to unregister/release module-local global objects registered via static initializers.
+/* mod_0025_static_destructor_1801f0050 @ 0x1801f0050 */
 
-void FUN_1801f0050(void)
+void mod_0025_static_destructor_1801f0050(void)
 
 {
-  FUN_1801effb0();
+  scene_node_grid_destructor();
   return;
 }
 
 
 
 
-/* FUN_1801f0070 @ 0x1801f0070 */
+// Function: scene_node_grid_owner_destruct
+// Purpose: Scene-graph helper.
+// Description: Performs scene-object bookkeeping, dispatch, or lifecycle work as implied by the suffix.
+/* scene_node_grid_owner_destruct @ 0x1801f0070 */
 
-void FUN_1801f0070(longlong param_1)
+void scene_node_grid_owner_destruct(longlong param_1)
 
 {
   if (*(longlong *)(param_1 + 0x20) != 0) {
     FUN_18074b280();
   }
-  FUN_1801effb0(param_1);
+  scene_node_grid_destructor(param_1);
   return;
 }
 
 
 
 
-/* FUN_1801f00b0 @ 0x1801f00b0 */
+// Function: scene_node_grid_destruct_each
+// Purpose: Scene-graph helper.
+// Description: Performs scene-object bookkeeping, dispatch, or lifecycle work as implied by the suffix.
+/* scene_node_grid_destruct_each @ 0x1801f00b0 */
 
-void FUN_1801f00b0(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void scene_node_grid_destruct_each(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   longlong lVar1;
@@ -6576,21 +6903,27 @@ void FUN_1801f00b0(longlong *param_1,undefined8 param_2,undefined8 param_3,undef
 
 
 
-/* FUN_1801f0120 @ 0x1801f0120 */
+// Function: mod_0025_static_destructor_1801f0120
+// Purpose: Static cleanup destructor for module 25.
+// Description: Called during process teardown to unregister/release module-local global objects registered via static initializers.
+/* mod_0025_static_destructor_1801f0120 @ 0x1801f0120 */
 
-void FUN_1801f0120(void)
+void mod_0025_static_destructor_1801f0120(void)
 
 {
-  FUN_1801f00b0();
+  scene_node_grid_destruct_each();
   return;
 }
 
 
 
 
-/* FUN_1801f0140 @ 0x1801f0140 */
+// Function: scene_node_grid_move_construct_range
+// Purpose: Scene-graph helper.
+// Description: Performs scene-object bookkeeping, dispatch, or lifecycle work as implied by the suffix.
+/* scene_node_grid_move_construct_range @ 0x1801f0140 */
 
-longlong * FUN_1801f0140(longlong *param_1,undefined4 *param_2,undefined4 *param_3,longlong param_4)
+longlong * scene_node_grid_move_construct_range(longlong *param_1,undefined4 *param_2,undefined4 *param_3,longlong param_4)
 
 {
   undefined8 *puVar1;
@@ -6676,9 +7009,12 @@ longlong * FUN_1801f0140(longlong *param_1,undefined4 *param_2,undefined4 *param
 
 
 
-/* FUN_1801f02d0 @ 0x1801f02d0 */
+// Function: scene_node_grid_grow
+// Purpose: Scene-graph helper.
+// Description: Performs scene-object bookkeeping, dispatch, or lifecycle work as implied by the suffix.
+/* scene_node_grid_grow @ 0x1801f02d0 */
 
-void FUN_1801f02d0(longlong *param_1)
+void scene_node_grid_grow(longlong *param_1)
 
 {
   undefined8 *puVar1;
@@ -6709,7 +7045,7 @@ void FUN_1801f02d0(longlong *param_1)
   lVar4 = param_1[1];
   lVar7 = *param_1;
 LAB_1801f034a:
-  FUN_1801f0140(&local_res8,lVar7,lVar4,lVar3);
+  scene_node_grid_move_construct_range(&local_res8,lVar7,lVar4,lVar3);
   *local_res8 = 0xffffffffffffffff;
   local_res8[1] = 0;
   local_res8[2] = 0;
@@ -6762,10 +7098,13 @@ LAB_1801f034a:
 
 
 
-/* FUN_1801f0490 @ 0x1801f0490 */
+// Function: scene_node_grid_copy_construct_1801f0490
+// Purpose: Scene-graph helper.
+// Description: Performs scene-object bookkeeping, dispatch, or lifecycle work as implied by the suffix.
+/* scene_node_grid_copy_construct_1801f0490 @ 0x1801f0490 */
 
 undefined8 *
-FUN_1801f0490(undefined8 *param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
+scene_node_grid_copy_construct_1801f0490(undefined8 *param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 uVar1;
@@ -6791,9 +7130,12 @@ FUN_1801f0490(undefined8 *param_1,undefined8 *param_2,undefined8 param_3,undefin
 
 
 
-/* FUN_1801f0540 @ 0x1801f0540 */
+// Function: scene_node_grid_element_destroy
+// Purpose: Scene-graph helper.
+// Description: Performs scene-object bookkeeping, dispatch, or lifecycle work as implied by the suffix.
+/* scene_node_grid_element_destroy @ 0x1801f0540 */
 
-void FUN_1801f0540(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void scene_node_grid_element_destroy(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   if (*(code **)(param_1 + 0x18) != (code *)0x0) {
@@ -6805,9 +7147,12 @@ void FUN_1801f0540(longlong param_1,undefined8 param_2,undefined8 param_3,undefi
 
 
 
-/* FUN_1801f0580 @ 0x1801f0580 */
+// Function: scene_node_grid_push_back
+// Purpose: Scene-graph helper.
+// Description: Performs scene-object bookkeeping, dispatch, or lifecycle work as implied by the suffix.
+/* scene_node_grid_push_back @ 0x1801f0580 */
 
-void FUN_1801f0580(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void scene_node_grid_push_back(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 *puVar1;
@@ -6863,7 +7208,7 @@ LAB_1801f060e:
       puVar4 = puVar4 + 7;
     } while (puVar1 != puVar7);
   }
-  FUN_1801f0490(puVar5,param_2);
+  scene_node_grid_copy_construct_1801f0490(puVar5,param_2);
   lVar9 = param_1[1];
   lVar6 = *param_1;
   if (lVar6 != lVar9) {
@@ -6887,9 +7232,12 @@ LAB_1801f060e:
 
 
 
-/* FUN_1801f0750 @ 0x1801f0750 */
+// Function: scene_node_grid_insert_node
+// Purpose: Scene-graph helper.
+// Description: Performs scene-object bookkeeping, dispatch, or lifecycle work as implied by the suffix.
+/* scene_node_grid_insert_node @ 0x1801f0750 */
 
-void FUN_1801f0750(longlong *param_1,undefined8 param_2,undefined1 *param_3,undefined8 param_4)
+void scene_node_grid_insert_node(longlong *param_1,undefined8 param_2,undefined1 *param_3,undefined8 param_4)
 
 {
   undefined8 *puVar1;
@@ -6939,7 +7287,7 @@ void FUN_1801f0750(longlong *param_1,undefined8 param_2,undefined1 *param_3,unde
     param_1[1] = param_1[1] + 0x78;
   }
   else {
-    FUN_1801f02d0(param_1);
+    scene_node_grid_grow(param_1);
   }
   lVar2 = param_1[1];
   *(longlong *)(lVar2 + -0x78) = lVar5;
@@ -6949,10 +7297,10 @@ void FUN_1801f0750(longlong *param_1,undefined8 param_2,undefined1 *param_3,unde
   local_28 = lVar5;
   if (uVar3 < (ulonglong)param_1[10]) {
     param_1[9] = uVar3 + 0x38;
-    FUN_1801f0490(uVar3);
+    scene_node_grid_copy_construct_1801f0490(uVar3);
   }
   else {
-    FUN_1801f0580(param_1 + 8,&local_50);
+    scene_node_grid_push_back(param_1 + 8,&local_50);
   }
   if (local_38 != (code *)0x0) {
     (*local_38)(local_48,0,0);
@@ -6966,9 +7314,12 @@ void FUN_1801f0750(longlong *param_1,undefined8 param_2,undefined1 *param_3,unde
 
 
 
-/* FUN_1801f0930 @ 0x1801f0930 */
+// Function: physics_filter_callback_init_1801f0930
+// Purpose: Physics helper.
+// Description: Constructor, destructor, or vftable setup for the PhysX-backed physics world, body, shape, or constraint objects.
+/* physics_filter_callback_init_1801f0930 @ 0x1801f0930 */
 
-undefined8 * FUN_1801f0930(undefined8 *param_1,undefined4 param_2,undefined4 param_3,uint param_4)
+undefined8 * physics_filter_callback_init_1801f0930(undefined8 *param_1,undefined4 param_2,undefined4 param_3,uint param_4)
 
 {
   *(undefined4 *)(param_1 + 2) = param_2;
@@ -6983,9 +7334,12 @@ undefined8 * FUN_1801f0930(undefined8 *param_1,undefined4 param_2,undefined4 par
 
 
 
-/* FUN_1801f0960 @ 0x1801f0960 */
+// Function: bounds_update_if_changed_1801f0960
+// Purpose: Helper for the operation described by the name.
+// Description: See the function suffix and body for details; named from observed strings/callees or structural patterns.
+/* bounds_update_if_changed_1801f0960 @ 0x1801f0960 */
 
-void FUN_1801f0960(longlong param_1)
+void bounds_update_if_changed_1801f0960(longlong param_1)
 
 {
   if (*(short *)(param_1 + 0x2da) != *(short *)(param_1 + 0x2de)) {
@@ -7003,9 +7357,12 @@ void FUN_1801f0960(longlong param_1)
 
 
 
-/* FUN_1801f09c0 @ 0x1801f09c0 */
+// Function: matrix4_transform_by_inverse
+// Purpose: Math/utility helper.
+// Description: Performs the linear-algebra or bulk-copy operation described by the name.
+/* matrix4_transform_by_inverse @ 0x1801f09c0 */
 
-undefined8 * FUN_1801f09c0(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3)
+undefined8 * matrix4_transform_by_inverse(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3)
 
 {
   undefined8 uVar1;
@@ -7075,16 +7432,19 @@ undefined8 * FUN_1801f09c0(undefined8 *param_1,undefined8 *param_2,undefined8 *p
 
 
 
-/* FUN_1801f0af0 @ 0x1801f0af0 */
+// Function: uniform_grid_destructor_1801f0af0
+// Purpose: Uniform grid helper.
+// Description: Maintains the spatial uniform grid and its linked-element lists.
+/* uniform_grid_destructor_1801f0af0 @ 0x1801f0af0 */
 
-void FUN_1801f0af0(longlong *param_1)
+void uniform_grid_destructor_1801f0af0(longlong *param_1)
 
 {
   int iVar1;
   int iVar2;
   int iVar3;
   
-  FUN_1801f0be0();
+  uniform_grid_clear_links();
   iVar3 = 0;
   if (0 < (int)param_1[4]) {
     do {
@@ -7116,9 +7476,12 @@ void FUN_1801f0af0(longlong *param_1)
 
 
 
-/* FUN_1801f0be0 @ 0x1801f0be0 */
+// Function: uniform_grid_clear_links
+// Purpose: Uniform grid helper.
+// Description: Maintains the spatial uniform grid and its linked-element lists.
+/* uniform_grid_clear_links @ 0x1801f0be0 */
 
-void FUN_1801f0be0(longlong *param_1)
+void uniform_grid_clear_links(longlong *param_1)
 
 {
   int iVar1;
@@ -7150,9 +7513,12 @@ void FUN_1801f0be0(longlong *param_1)
 
 
 
-/* FUN_1801f0c40 @ 0x1801f0c40 */
+// Function: uniform_grid_visit_each
+// Purpose: Uniform grid helper.
+// Description: Maintains the spatial uniform grid and its linked-element lists.
+/* uniform_grid_visit_each @ 0x1801f0c40 */
 
-void FUN_1801f0c40(longlong *param_1)
+void uniform_grid_visit_each(longlong *param_1)
 
 {
   ulonglong uVar1;
@@ -7175,9 +7541,12 @@ void FUN_1801f0c40(longlong *param_1)
 
 
 
-/* FUN_1801f0cb0 @ 0x1801f0cb0 */
+// Function: matrix3_transform_vector
+// Purpose: Math/utility helper.
+// Description: Performs the linear-algebra or bulk-copy operation described by the name.
+/* matrix3_transform_vector @ 0x1801f0cb0 */
 
-float * FUN_1801f0cb0(float *param_1,float *param_2,float *param_3)
+float * matrix3_transform_vector(float *param_1,float *param_2,float *param_3)
 
 {
   float fVar1;
@@ -7216,9 +7585,12 @@ float * FUN_1801f0cb0(float *param_1,float *param_2,float *param_3)
 
 
 
-/* FUN_1801f0df0 @ 0x1801f0df0 */
+// Function: matrix3_transform_vector_translate
+// Purpose: Math/utility helper.
+// Description: Performs the linear-algebra or bulk-copy operation described by the name.
+/* matrix3_transform_vector_translate @ 0x1801f0df0 */
 
-float * FUN_1801f0df0(longlong param_1,float *param_2)
+float * matrix3_transform_vector_translate(longlong param_1,float *param_2)
 
 {
   float fVar1;
@@ -7228,7 +7600,7 @@ float * FUN_1801f0df0(longlong param_1,float *param_2)
   float *pfVar5;
   undefined1 local_18 [24];
   
-  pfVar5 = (float *)FUN_1801f0cb0(param_1,local_18);
+  pfVar5 = (float *)matrix3_transform_vector(param_1,local_18);
   fVar1 = *(float *)(param_1 + 0x14);
   param_2[3] = 3.4028235e+38;
   fVar2 = pfVar5[1];
@@ -7243,9 +7615,12 @@ float * FUN_1801f0df0(longlong param_1,float *param_2)
 
 
 
-/* FUN_1801f0e40 @ 0x1801f0e40 */
+// Function: matrix4_inverse_transform_point
+// Purpose: Math/utility helper.
+// Description: Performs the linear-algebra or bulk-copy operation described by the name.
+/* matrix4_inverse_transform_point @ 0x1801f0e40 */
 
-float * FUN_1801f0e40(undefined4 *param_1,float *param_2,float *param_3)
+float * matrix4_inverse_transform_point(undefined4 *param_1,float *param_2,float *param_3)
 
 {
   float fVar1;
@@ -7314,9 +7689,12 @@ float * FUN_1801f0e40(undefined4 *param_1,float *param_2,float *param_3)
 
 
 
-/* FUN_1801f0fe0 @ 0x1801f0fe0 */
+// Function: matrix_identity_set_4x3_1801f0fe0
+// Purpose: Math/utility helper.
+// Description: Performs the linear-algebra or bulk-copy operation described by the name.
+/* matrix_identity_set_4x3_1801f0fe0 @ 0x1801f0fe0 */
 
-undefined8 * FUN_1801f0fe0(longlong param_1,undefined8 *param_2)
+undefined8 * matrix_identity_set_4x3_1801f0fe0(longlong param_1,undefined8 *param_2)
 
 {
   undefined8 uVar1;
@@ -7343,11 +7721,14 @@ undefined8 * FUN_1801f0fe0(longlong param_1,undefined8 *param_2)
 
 
 
-/* FUN_1801f1030 @ 0x1801f1030 */
+// Function: spinlock_acquire_read_32_1801f1030
+// Purpose: Synchronization primitive helper.
+// Description: Acquires a small spin-lock/reader-lock with the variant encoded in the name.
+/* spinlock_acquire_read_32_1801f1030 @ 0x1801f1030 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-undefined8 * FUN_1801f1030(uint *param_1,undefined8 *param_2)
+undefined8 * spinlock_acquire_read_32_1801f1030(uint *param_1,undefined8 *param_2)
 
 {
   uint uVar1;
@@ -7375,9 +7756,12 @@ undefined8 * FUN_1801f1030(uint *param_1,undefined8 *param_2)
 
 
 
-/* FUN_1801f1080 @ 0x1801f1080 */
+// Function: copy_4qwords_1801f1080
+// Purpose: Math/utility helper.
+// Description: Performs the linear-algebra or bulk-copy operation described by the name.
+/* copy_4qwords_1801f1080 @ 0x1801f1080 */
 
-undefined8 * FUN_1801f1080(undefined8 *param_1,undefined8 *param_2)
+undefined8 * copy_4qwords_1801f1080(undefined8 *param_1,undefined8 *param_2)
 
 {
   undefined8 uVar1;
@@ -7394,11 +7778,14 @@ undefined8 * FUN_1801f1080(undefined8 *param_1,undefined8 *param_2)
 
 
 
-/* FUN_1801f10a0 @ 0x1801f10a0 */
+// Function: spinlock_acquire_read_32_indexed_1801f10a0
+// Purpose: Synchronization primitive helper.
+// Description: Acquires a small spin-lock/reader-lock with the variant encoded in the name.
+/* spinlock_acquire_read_32_indexed_1801f10a0 @ 0x1801f10a0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-undefined8 * FUN_1801f10a0(longlong param_1,undefined8 *param_2,char param_3)
+undefined8 * spinlock_acquire_read_32_indexed_1801f10a0(longlong param_1,undefined8 *param_2,char param_3)
 
 {
   uint uVar1;
@@ -7428,9 +7815,12 @@ undefined8 * FUN_1801f10a0(longlong param_1,undefined8 *param_2,char param_3)
 
 
 
-/* FUN_1801f1100 @ 0x1801f1100 */
+// Function: color_pack_signed_1801f1100
+// Purpose: Math/utility helper.
+// Description: Performs the linear-algebra or bulk-copy operation described by the name.
+/* color_pack_signed_1801f1100 @ 0x1801f1100 */
 
-uint * FUN_1801f1100(uint *param_1,uint *param_2)
+uint * color_pack_signed_1801f1100(uint *param_1,uint *param_2)
 
 {
   uint uVar1;
@@ -7446,9 +7836,12 @@ uint * FUN_1801f1100(uint *param_1,uint *param_2)
 
 
 
-/* FUN_1801f1130 @ 0x1801f1130 */
+// Function: matrix3_column_lengths
+// Purpose: Math/utility helper.
+// Description: Performs the linear-algebra or bulk-copy operation described by the name.
+/* matrix3_column_lengths @ 0x1801f1130 */
 
-float * FUN_1801f1130(float *param_1,float *param_2)
+float * matrix3_column_lengths(float *param_1,float *param_2)
 
 {
   float fVar1;
@@ -7474,9 +7867,12 @@ float * FUN_1801f1130(float *param_1,float *param_2)
 
 
 
-/* FUN_1801f11d0 @ 0x1801f11d0 */
+// Function: matrix3_to_euler_angles
+// Purpose: Math/utility helper.
+// Description: Performs the linear-algebra or bulk-copy operation described by the name.
+/* matrix3_to_euler_angles @ 0x1801f11d0 */
 
-void FUN_1801f11d0(float *param_1,float *param_2)
+void matrix3_to_euler_angles(float *param_1,float *param_2)
 
 {
   float fVar1;
@@ -7515,9 +7911,12 @@ void FUN_1801f11d0(float *param_1,float *param_2)
 
 
 
-/* FUN_1801f1330 @ 0x1801f1330 */
+// Function: oro_task_deleting_destructor
+// Purpose: Helper for the operation described by the name.
+// Description: See the function suffix and body for details; named from observed strings/callees or structural patterns.
+/* oro_task_deleting_destructor @ 0x1801f1330 */
 
-undefined8 * FUN_1801f1330(undefined8 *param_1,ulonglong param_2)
+undefined8 * oro_task_deleting_destructor(undefined8 *param_1,ulonglong param_2)
 
 {
   *param_1 = rglOro_task::vftable;
@@ -7531,9 +7930,12 @@ undefined8 * FUN_1801f1330(undefined8 *param_1,ulonglong param_2)
 
 
 
-/* FUN_1801f1380 @ 0x1801f1380 */
+// Function: vector_assign_subvector_each
+// Purpose: Helper for the operation described by the name.
+// Description: See the function suffix and body for details; named from observed strings/callees or structural patterns.
+/* vector_assign_subvector_each @ 0x1801f1380 */
 
-void FUN_1801f1380(longlong *param_1,longlong *param_2)
+void vector_assign_subvector_each(longlong *param_1,longlong *param_2)
 
 {
   undefined8 *puVar1;
@@ -7588,9 +7990,12 @@ void FUN_1801f1380(longlong *param_1,longlong *param_2)
 
 
 
-/* FUN_1801f14d0 @ 0x1801f14d0 */
+// Function: scene_state_copy_construct_1801f14d0
+// Purpose: Scene-graph helper.
+// Description: Performs scene-object bookkeeping, dispatch, or lifecycle work as implied by the suffix.
+/* scene_state_copy_construct_1801f14d0 @ 0x1801f14d0 */
 
-undefined8 * FUN_1801f14d0(undefined8 *param_1,undefined8 *param_2)
+undefined8 * scene_state_copy_construct_1801f14d0(undefined8 *param_1,undefined8 *param_2)
 
 {
   longlong *plVar1;
@@ -8054,9 +8459,12 @@ undefined8 * FUN_1801f14d0(undefined8 *param_1,undefined8 *param_2)
 
 
 
-/* FUN_1801f1c30 @ 0x1801f1c30 */
+// Function: hashtable_iter_seek_begin
+// Purpose: Hash-table helper.
+// Description: Rehashing or iterator helper for the in-memory hash table used by this module.
+/* hashtable_iter_seek_begin @ 0x1801f1c30 */
 
-undefined8 * FUN_1801f1c30(longlong *param_1,undefined8 *param_2)
+undefined8 * hashtable_iter_seek_begin(longlong *param_1,undefined8 *param_2)
 
 {
   longlong lVar1;
@@ -8107,9 +8515,12 @@ undefined8 * FUN_1801f1c30(longlong *param_1,undefined8 *param_2)
 
 
 
-/* FUN_1801f1d10 @ 0x1801f1d10 */
+// Function: hashtable_iter_value
+// Purpose: Hash-table helper.
+// Description: Rehashing or iterator helper for the in-memory hash table used by this module.
+/* hashtable_iter_value @ 0x1801f1d10 */
 
-undefined8 FUN_1801f1d10(longlong param_1)
+undefined8 hashtable_iter_value(longlong param_1)
 
 {
   if (*(int *)(param_1 + 0x30) == -1) {
@@ -8121,9 +8532,12 @@ undefined8 FUN_1801f1d10(longlong param_1)
 
 
 
-/* FUN_1801f1d30 @ 0x1801f1d30 */
+// Function: ring_buffer_average_push
+// Purpose: Ring buffer helper.
+// Description: Pushes a new sample into the ring buffer and may maintain a running average.
+/* ring_buffer_average_push @ 0x1801f1d30 */
 
-float * FUN_1801f1d30(int *param_1,undefined4 param_2)
+float * ring_buffer_average_push(int *param_1,undefined4 param_2)
 
 {
   uint uVar1;
@@ -8160,9 +8574,12 @@ float * FUN_1801f1d30(int *param_1,undefined4 param_2)
 
 
 
-/* FUN_1801f1db0 @ 0x1801f1db0 */
+// Function: scene_remove_entity_and_release_1801f1db0
+// Purpose: Scene-graph helper.
+// Description: Performs scene-object bookkeeping, dispatch, or lifecycle work as implied by the suffix.
+/* scene_remove_entity_and_release_1801f1db0 @ 0x1801f1db0 */
 
-void FUN_1801f1db0(undefined8 param_1,longlong *param_2,undefined4 param_3,undefined8 param_4)
+void scene_remove_entity_and_release_1801f1db0(undefined8 param_1,longlong *param_2,undefined4 param_3,undefined8 param_4)
 
 {
   rglscene_remove_entity(param_1,*param_2,param_3,param_4,param_3);
@@ -8178,11 +8595,14 @@ void FUN_1801f1db0(undefined8 param_1,longlong *param_2,undefined4 param_3,undef
 
 
 
-/* FUN_1801f1df0 @ 0x1801f1df0 */
+// Function: vec3_normalize_inplace_1801f1df0
+// Purpose: Math/utility helper.
+// Description: Performs the linear-algebra or bulk-copy operation described by the name.
+/* vec3_normalize_inplace_1801f1df0 @ 0x1801f1df0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined8 FUN_1801f1df0(float *param_1)
+undefined8 vec3_normalize_inplace_1801f1df0(float *param_1)
 
 {
   float fVar1;
@@ -8215,9 +8635,12 @@ undefined8 FUN_1801f1df0(float *param_1)
 
 
 
-/* FUN_1801f1eb0 @ 0x1801f1eb0 */
+// Function: vec3_project_to_sphere_1801f1eb0
+// Purpose: Math/utility helper.
+// Description: Performs the linear-algebra or bulk-copy operation described by the name.
+/* vec3_project_to_sphere_1801f1eb0 @ 0x1801f1eb0 */
 
-void FUN_1801f1eb0(float *param_1)
+void vec3_project_to_sphere_1801f1eb0(float *param_1)
 
 {
   float fVar1;
@@ -8250,9 +8673,12 @@ void FUN_1801f1eb0(float *param_1)
 
 
 
-/* FUN_1801f1f60 @ 0x1801f1f60 */
+// Function: varstring_field_release_1801f1f60
+// Purpose: Variable-length string helper.
+// Description: Constructs, releases, or assigns rglVarString fields as described.
+/* varstring_field_release_1801f1f60 @ 0x1801f1f60 */
 
-void FUN_1801f1f60(longlong param_1)
+void varstring_field_release_1801f1f60(longlong param_1)
 
 {
   if (*(longlong *)(param_1 + 8) != 0) {
@@ -8265,9 +8691,12 @@ void FUN_1801f1f60(longlong param_1)
 
 
 
-/* FUN_1801f1f90 @ 0x1801f1f90 */
+// Function: parallel_for_dispatch_1801f1f90
+// Purpose: Parallel-for dispatch helper.
+// Description: Splits work across worker threads using the engine parallel job system.
+/* parallel_for_dispatch_1801f1f90 @ 0x1801f1f90 */
 
-void FUN_1801f1f90(undefined8 param_1,int param_2,int param_3,int param_4,longlong param_5,
+void parallel_for_dispatch_1801f1f90(undefined8 param_1,int param_2,int param_3,int param_4,longlong param_5,
                   longlong *param_6)
 
 {
@@ -8527,9 +8956,12 @@ void FUN_1801f1f90(undefined8 param_1,int param_2,int param_3,int param_4,longlo
 
 
 
-/* FUN_1801f2550 @ 0x1801f2550 */
+// Function: physics_shape_deleting_destructor_1801f2550
+// Purpose: Physics helper.
+// Description: Constructor, destructor, or vftable setup for the PhysX-backed physics world, body, shape, or constraint objects.
+/* physics_shape_deleting_destructor_1801f2550 @ 0x1801f2550 */
 
-undefined8 * FUN_1801f2550(undefined8 *param_1,ulonglong param_2)
+undefined8 * physics_shape_deleting_destructor_1801f2550(undefined8 *param_1,ulonglong param_2)
 
 {
   *param_1 = rglPhysics_engine_shape::vftable;
@@ -8542,9 +8974,12 @@ undefined8 * FUN_1801f2550(undefined8 *param_1,ulonglong param_2)
 
 
 
-/* FUN_1801f2580 @ 0x1801f2580 */
+// Function: physics_world_destructor
+// Purpose: Physics helper.
+// Description: Constructor, destructor, or vftable setup for the PhysX-backed physics world, body, shape, or constraint objects.
+/* physics_world_destructor @ 0x1801f2580 */
 
-void FUN_1801f2580(undefined8 *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void physics_world_destructor(undefined8 *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 uVar1;
@@ -8583,10 +9018,13 @@ void FUN_1801f2580(undefined8 *param_1,undefined8 param_2,undefined8 param_3,und
 
 
 
-/* FUN_1801f2690 @ 0x1801f2690 */
+// Function: physics_world_construct_1801f2690
+// Purpose: Physics helper.
+// Description: Constructor, destructor, or vftable setup for the PhysX-backed physics world, body, shape, or constraint objects.
+/* physics_world_construct_1801f2690 @ 0x1801f2690 */
 
 undefined8 *
-FUN_1801f2690(undefined8 *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+physics_world_construct_1801f2690(undefined8 *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   *param_1 = rglPhysics_engine_world::vftable;
@@ -8642,9 +9080,12 @@ FUN_1801f2690(undefined8 *param_1,undefined8 param_2,undefined8 param_3,undefine
 
 
 
-/* FUN_1801f2820 @ 0x1801f2820 */
+// Function: physics_constraint_vtable_set
+// Purpose: Physics helper.
+// Description: Constructor, destructor, or vftable setup for the PhysX-backed physics world, body, shape, or constraint objects.
+/* physics_constraint_vtable_set @ 0x1801f2820 */
 
-void FUN_1801f2820(undefined8 *param_1)
+void physics_constraint_vtable_set(undefined8 *param_1)
 
 {
   *param_1 = rglPhysics_engine_constraint::vftable;
@@ -8654,9 +9095,12 @@ void FUN_1801f2820(undefined8 *param_1)
 
 
 
-/* FUN_1801f2830 @ 0x1801f2830 */
+// Function: physics_body_vtable_set
+// Purpose: Physics helper.
+// Description: Constructor, destructor, or vftable setup for the PhysX-backed physics world, body, shape, or constraint objects.
+/* physics_body_vtable_set @ 0x1801f2830 */
 
-void FUN_1801f2830(undefined8 *param_1)
+void physics_body_vtable_set(undefined8 *param_1)
 
 {
   *param_1 = rglPhysics_engine_body::vftable;
@@ -8668,9 +9112,12 @@ void FUN_1801f2830(undefined8 *param_1)
 
 
 
-/* FUN_1801f2870 @ 0x1801f2870 */
+// Function: physics_body_deleting_destructor
+// Purpose: Physics helper.
+// Description: Constructor, destructor, or vftable setup for the PhysX-backed physics world, body, shape, or constraint objects.
+/* physics_body_deleting_destructor @ 0x1801f2870 */
 
-undefined8 * FUN_1801f2870(undefined8 *param_1,ulonglong param_2)
+undefined8 * physics_body_deleting_destructor(undefined8 *param_1,ulonglong param_2)
 
 {
   *param_1 = rglPhysics_engine_body::vftable;
@@ -8685,9 +9132,12 @@ undefined8 * FUN_1801f2870(undefined8 *param_1,ulonglong param_2)
 
 
 
-/* FUN_1801f28c0 @ 0x1801f28c0 */
+// Function: object_set_field_at_0x30_1801f28c0
+// Purpose: Generic object helper.
+// Description: Clears or mutates object linked lists/fields.
+/* object_set_field_at_0x30_1801f28c0 @ 0x1801f28c0 */
 
-void FUN_1801f28c0(longlong param_1,undefined8 param_2)
+void object_set_field_at_0x30_1801f28c0(longlong param_1,undefined8 param_2)
 
 {
   *(undefined8 *)(param_1 + 0x30) = param_2;
@@ -8697,9 +9147,12 @@ void FUN_1801f28c0(longlong param_1,undefined8 param_2)
 
 
 
-/* FUN_1801f28d0 @ 0x1801f28d0 */
+// Function: physics_shape_vtable_set
+// Purpose: Physics helper.
+// Description: Constructor, destructor, or vftable setup for the PhysX-backed physics world, body, shape, or constraint objects.
+/* physics_shape_vtable_set @ 0x1801f28d0 */
 
-void FUN_1801f28d0(undefined8 *param_1)
+void physics_shape_vtable_set(undefined8 *param_1)
 
 {
   *param_1 = rglPhysics_engine_shape::vftable;
@@ -8709,9 +9162,12 @@ void FUN_1801f28d0(undefined8 *param_1)
 
 
 
-/* FUN_1801f28e0 @ 0x1801f28e0 */
+// Function: rglvarstring_construct_b
+// Purpose: RGL variable-length string helper.
+// Description: Constructs or sets up an rglVarString object.
+/* rglvarstring_construct_b @ 0x1801f28e0 */
 
-undefined8 * FUN_1801f28e0(undefined8 *param_1)
+undefined8 * rglvarstring_construct_b(undefined8 *param_1)
 
 {
   *param_1 = rglString_base::vftable;
@@ -8730,12 +9186,15 @@ undefined8 * FUN_1801f28e0(undefined8 *param_1)
 
 
 
-/* FUN_1801f2940 @ 0x1801f2940 */
+// Function: varstring_array4_construct
+// Purpose: Variable-length string helper.
+// Description: Constructs, releases, or assigns rglVarString fields as described.
+/* varstring_array4_construct @ 0x1801f2940 */
 
-void * FUN_1801f2940(void *param_1)
+void * varstring_array4_construct(void *param_1)
 
 {
-  _eh_vector_constructor_iterator_(param_1,0x30,4,FUN_1801f28e0,varstring_destroy);
+  _eh_vector_constructor_iterator_(param_1,0x30,4,rglvarstring_construct_b,varstring_destroy);
   *(undefined4 *)((longlong)param_1 + 0xc0) = 0;
   return param_1;
 }
@@ -8743,9 +9202,12 @@ void * FUN_1801f2940(void *param_1)
 
 
 
-/* FUN_1801f2990 @ 0x1801f2990 */
+// Function: large_object_init_1801f2990
+// Purpose: Large object helper.
+// Description: Constructor or destructor for a large object whose layout is visible in the body but not fully identified.
+/* large_object_init_1801f2990 @ 0x1801f2990 */
 
-undefined8 * FUN_1801f2990(undefined8 *param_1)
+undefined8 * large_object_init_1801f2990(undefined8 *param_1)
 
 {
   longlong *plVar1;
@@ -8859,9 +9321,12 @@ undefined8 * FUN_1801f2990(undefined8 *param_1)
 
 
 
-/* FUN_1801f2c10 @ 0x1801f2c10 */
+// Function: unclassified_stub_1801f2c10
+// Purpose: Uncertain helper with generic data/control flow.
+// Description: No distinctive strings, callees, or side effects identify the exact purpose; the address-suffixed name records the location for later investigation.
+/* unclassified_stub_1801f2c10 @ 0x1801f2c10 */
 
-void FUN_1801f2c10(void)
+void unclassified_stub_1801f2c10(void)
 
 {
   FUN_180214100();
@@ -8871,16 +9336,19 @@ void FUN_1801f2c10(void)
 
 
 
-/* FUN_1801f2c30 @ 0x1801f2c30 */
+// Function: large_object_destructor_1801f2c30
+// Purpose: Large object helper.
+// Description: Constructor or destructor for a large object whose layout is visible in the body but not fully identified.
+/* large_object_destructor_1801f2c30 @ 0x1801f2c30 */
 
-void FUN_1801f2c30(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+void large_object_destructor_1801f2c30(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
   longlong *plVar1;
   undefined8 uVar2;
   
   uVar2 = 0xfffffffffffffffe;
-  FUN_1801f9ee0();
+  shader_effect_cache_clear();
   plVar1 = *(longlong **)(param_1 + 0x50);
   *(undefined8 *)(param_1 + 0x50) = 0;
   if (plVar1 != (longlong *)0x0) {
@@ -8911,6 +9379,9 @@ void FUN_1801f2c30(longlong param_1,undefined8 param_2,undefined8 param_3,undefi
 
 
 
+// Function: shader_compile_all
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, material metadata parsing, or resource descriptor work as indicated by the suffix.
 /* shader_compile_all @ 0x1801f2d50 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -8972,7 +9443,7 @@ void shader_compile_all(undefined8 param_1,undefined8 param_2)
   local_c8 = 0;
   local_d8 = 0;
   local_d0 = 0;
-  FUN_1801f57d0(&local_e0);
+  shader_get_core_shaders_path(&local_e0);
   iVar15 = local_d0 + 0x12;
   FUN_180722b50(&local_e0,iVar15);
   uVar5 = s_shader_mapping_bin_180af0270._12_4_;
@@ -9092,13 +9563,13 @@ LAB_1801f2edf:
     local_110 = local_110 & 0xffffffff00000000;
     local_128 = rglString_base::vftable;
   }
-  cVar8 = FUN_1801f4fc0(param_2);
+  cVar8 = shader_mapping_check_version(param_2);
   if ((bVar2) || (uVar10 = extraout_XMM0_Da_00, cVar8 == '\0')) {
     local_128 = rglVarString::vftable;
     local_110 = 0;
     local_120 = 0;
     local_118 = 0;
-    FUN_1801f57d0(&local_128,param_2);
+    shader_get_core_shaders_path(&local_128,param_2);
     local_148 = rglVarString::vftable;
     local_130 = 0;
     local_140 = (char *)0x0;
@@ -9189,9 +9660,12 @@ LAB_1801f2edf:
 
 
 
-/* FUN_1801f3410 @ 0x1801f3410 */
+// Function: shader_compile_add_terrain_shader_requests
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, or resource descriptor work as indicated by the suffix.
+/* shader_compile_add_terrain_shader_requests @ 0x1801f3410 */
 
-void FUN_1801f3410(ulonglong param_1,undefined8 param_2)
+void shader_compile_add_terrain_shader_requests(ulonglong param_1,undefined8 param_2)
 
 {
   undefined4 uVar1;
@@ -9944,6 +10418,9 @@ void FUN_1801f3410(ulonglong param_1,undefined8 param_2)
 
 
 
+// Function: shader_platform_name
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, material metadata parsing, or resource descriptor work as indicated by the suffix.
 /* shader_platform_name @ 0x1801f44e0 */
 
 void shader_platform_name(undefined8 **param_1,longlong param_2)
@@ -10010,7 +10487,7 @@ LAB_1801f4576:
   uVar9 = 1;
 LAB_1801f45aa:
   thread_exit_cleanup(DAT_180d8dce8);
-  FUN_1801f9de0(puVar1);
+  shader_compile_prepare(puVar1);
   uVar4 = crash_write_dump(DAT_180d9d9a8,0x580,8,3);
   plVar5 = (longlong *)sndbs_temp_output_setup(uVar4,param_2);
   *puVar1 = plVar5;
@@ -10076,9 +10553,12 @@ LAB_1801f45aa:
 
 
 
-/* FUN_1801f47b0 @ 0x1801f47b0 */
+// Function: unknown_string_struct_destruct_1801f47b0
+// Purpose: Helper of uncertain purpose.
+// Description: Body is too generic to pin down the semantic role; named with an address suffix as a safe fallback per src/NAMING_GUIDE.md.
+/* unknown_string_struct_destruct_1801f47b0 @ 0x1801f47b0 */
 
-void FUN_1801f47b0(longlong param_1)
+void unknown_string_struct_destruct_1801f47b0(longlong param_1)
 
 {
   *(undefined8 *)(param_1 + 0x10) = rglVarString::vftable;
@@ -10094,11 +10574,14 @@ void FUN_1801f47b0(longlong param_1)
 
 
 
-/* FUN_1801f4800 @ 0x1801f4800 */
+// Function: shader_load_mapping_file
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, or resource descriptor work as indicated by the suffix.
+/* shader_load_mapping_file @ 0x1801f4800 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-void FUN_1801f4800(undefined8 param_1,longlong param_2)
+void shader_load_mapping_file(undefined8 param_1,longlong param_2)
 
 {
   char cVar1;
@@ -10172,7 +10655,7 @@ void FUN_1801f4800(undefined8 param_1,longlong param_2)
     local_f0 = 0;
     local_100 = (undefined1 *)0x0;
     local_f8 = 0;
-    FUN_1801f57d0(&local_108,param_2);
+    shader_get_core_shaders_path(&local_108,param_2);
     iVar11 = local_f8 + 0x12;
     FUN_180722b50(&local_108,iVar11);
     uVar5 = s_shader_mapping_bin_180af0270._12_4_;
@@ -10325,6 +10808,9 @@ void FUN_1801f4800(undefined8 param_1,longlong param_2)
 
 
 
+// Function: shader_cache_check_version
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, material metadata parsing, or resource descriptor work as indicated by the suffix.
 /* shader_cache_check_version @ 0x1801f4ca0 */
 
 /* WARNING: Switch with 1 destination removed at 0x0001801f4ec5 : 7 cases all go to same destination
@@ -10457,11 +10943,14 @@ LAB_1801f4f1e:
 
 
 
-/* FUN_1801f4fc0 @ 0x1801f4fc0 */
+// Function: shader_mapping_check_version
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, or resource descriptor work as indicated by the suffix.
+/* shader_mapping_check_version @ 0x1801f4fc0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-char FUN_1801f4fc0(longlong param_1)
+char shader_mapping_check_version(longlong param_1)
 
 {
   char *pcVar1;
@@ -10506,7 +10995,7 @@ char FUN_1801f4fc0(longlong param_1)
   local_b0 = 0;
   local_c0 = (undefined1 *)0x0;
   local_b8 = 0;
-  FUN_1801f57d0(&local_c8,param_1);
+  shader_get_core_shaders_path(&local_c8,param_1);
   iVar9 = local_b8 + 0x12;
   FUN_180722b50(&local_c8,iVar9);
   puVar10 = local_c0;
@@ -10620,6 +11109,9 @@ LAB_1801f527b:
 
 
 
+// Function: shader_write_mapping_file
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, material metadata parsing, or resource descriptor work as indicated by the suffix.
 /* shader_write_mapping_file @ 0x1801f5300 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -10672,7 +11164,7 @@ void shader_write_mapping_file(void)
   local_98 = 0;
   local_a8 = (void *)0x0;
   local_a0 = 0;
-  FUN_1801f57d0(&local_b0);
+  shader_get_core_shaders_path(&local_b0);
   uVar4 = local_a0;
   local_d8 = rglVarString::vftable;
   local_c0 = 0;
@@ -10798,6 +11290,9 @@ LAB_1801f548a:
 
 
 
+// Function: shader_get_base_path
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, material metadata parsing, or resource descriptor work as indicated by the suffix.
 /* shader_get_base_path @ 0x1801f5660 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -10867,9 +11362,12 @@ void shader_get_base_path(longlong *param_1,longlong param_2)
 
 
 
-/* FUN_1801f57d0 @ 0x1801f57d0 */
+// Function: shader_get_core_shaders_path
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, or resource descriptor work as indicated by the suffix.
+/* shader_get_core_shaders_path @ 0x1801f57d0 */
 
-void FUN_1801f57d0(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
+void shader_get_core_shaders_path(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 uVar1;
@@ -10913,9 +11411,12 @@ void FUN_1801f57d0(longlong param_1,longlong param_2,undefined8 param_3,undefine
 
 
 
-/* FUN_1801f58a0 @ 0x1801f58a0 */
+// Function: shader_cache_entry_add
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, or resource descriptor work as indicated by the suffix.
+/* shader_cache_entry_add @ 0x1801f58a0 */
 
-void FUN_1801f58a0(undefined8 param_1,longlong param_2,undefined8 param_3,undefined4 param_4,
+void shader_cache_entry_add(undefined8 param_1,longlong param_2,undefined8 param_3,undefined4 param_4,
                   longlong param_5)
 
 {
@@ -10992,9 +11493,12 @@ void FUN_1801f58a0(undefined8 param_1,longlong param_2,undefined8 param_3,undefi
 
 
 
-/* FUN_1801f5a80 @ 0x1801f5a80 */
+// Function: shader_cache_entry_destruct
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, or resource descriptor work as indicated by the suffix.
+/* shader_cache_entry_destruct @ 0x1801f5a80 */
 
-void FUN_1801f5a80(undefined8 *param_1)
+void shader_cache_entry_destruct(undefined8 *param_1)
 
 {
   param_1[6] = rglVarString::vftable;
@@ -11017,6 +11521,9 @@ void FUN_1801f5a80(undefined8 *param_1)
 
 
 
+// Function: shader_get_platform_api_name
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, material metadata parsing, or resource descriptor work as indicated by the suffix.
 /* shader_get_platform_api_name @ 0x1801f5b10 */
 
 char * shader_get_platform_api_name(undefined8 param_1,longlong param_2,longlong param_3)
@@ -11068,9 +11575,12 @@ char * shader_get_platform_api_name(undefined8 param_1,longlong param_2,longlong
 
 
 
-/* FUN_1801f5c90 @ 0x1801f5c90 */
+// Function: shader_mapping_global_add
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, or resource descriptor work as indicated by the suffix.
+/* shader_mapping_global_add @ 0x1801f5c90 */
 
-void FUN_1801f5c90(undefined8 param_1,undefined8 *param_2,undefined4 param_3)
+void shader_mapping_global_add(undefined8 param_1,undefined8 *param_2,undefined4 param_3)
 
 {
   longlong lVar1;
@@ -11114,9 +11624,12 @@ void FUN_1801f5c90(undefined8 param_1,undefined8 *param_2,undefined4 param_3)
 
 
 
-/* FUN_1801f5d70 @ 0x1801f5d70 */
+// Function: shader_mapping_platform_add
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, or resource descriptor work as indicated by the suffix.
+/* shader_mapping_platform_add @ 0x1801f5d70 */
 
-void FUN_1801f5d70(undefined8 param_1,undefined8 *param_2,undefined4 param_3,longlong *param_4)
+void shader_mapping_platform_add(undefined8 param_1,undefined8 *param_2,undefined4 param_3,longlong *param_4)
 
 {
   longlong lVar1;
@@ -11165,9 +11678,12 @@ void FUN_1801f5d70(undefined8 param_1,undefined8 *param_2,undefined4 param_3,lon
 
 
 
-/* FUN_1801f5e80 @ 0x1801f5e80 */
+// Function: shader_mapping_platform_add_1801f5e80
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, or resource descriptor work as indicated by the suffix.
+/* shader_mapping_platform_add_1801f5e80 @ 0x1801f5e80 */
 
-void FUN_1801f5e80(undefined8 param_1,undefined8 *param_2,undefined4 param_3,longlong param_4)
+void shader_mapping_platform_add_1801f5e80(undefined8 param_1,undefined8 *param_2,undefined4 param_3,longlong param_4)
 
 {
   longlong lVar1;
@@ -11265,6 +11781,9 @@ LAB_1801f600f:
 
 
 
+// Function: shader_write_cache_file
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, material metadata parsing, or resource descriptor work as indicated by the suffix.
 /* shader_write_cache_file @ 0x1801f6080 */
 
 /* WARNING: Removing unreachable block (ram,0x0001801f6288) */
@@ -11750,10 +12269,13 @@ LAB_1801f6bd9:
 
 
 
-/* FUN_1801f6dd0 @ 0x1801f6dd0 */
+// Function: shader_stage_source_path_build
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, or resource descriptor work as indicated by the suffix.
+/* shader_stage_source_path_build @ 0x1801f6dd0 */
 
 undefined8 *
-FUN_1801f6dd0(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined4 param_4,
+shader_stage_source_path_build(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined4 param_4,
              char param_5)
 
 {
@@ -11769,7 +12291,7 @@ FUN_1801f6dd0(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefine
   param_2[1] = 0;
   *(undefined4 *)(param_2 + 2) = 0;
   if (param_5 != '\0') {
-    FUN_1801f57d0(param_2,0,param_3,param_4,1,0xfffffffffffffffe);
+    shader_get_core_shaders_path(param_2,0,param_3,param_4,1,0xfffffffffffffffe);
   }
   FUN_180723470(param_2,&DAT_180adebe8,param_4);
   switch((int)param_3) {
@@ -11833,9 +12355,12 @@ switchD_1801f6e66_default:
 
 
 
-/* FUN_1801f6fe0 @ 0x1801f6fe0 */
+// Function: shader_assembly_file_load
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, or resource descriptor work as indicated by the suffix.
+/* shader_assembly_file_load @ 0x1801f6fe0 */
 
-void * FUN_1801f6fe0(undefined8 param_1,longlong param_2,int *param_3)
+void * shader_assembly_file_load(undefined8 param_1,longlong param_2,int *param_3)
 
 {
   int iVar1;
@@ -11988,9 +12513,12 @@ void * FUN_1801f6fe0(undefined8 param_1,longlong param_2,int *param_3)
 
 
 
-/* FUN_1801f7330 @ 0x1801f7330 */
+// Function: shader_cache_sack_read_block
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, or resource descriptor work as indicated by the suffix.
+/* shader_cache_sack_read_block @ 0x1801f7330 */
 
-ulonglong FUN_1801f7330(ulonglong param_1,longlong param_2,undefined8 param_3,longlong param_4)
+ulonglong shader_cache_sack_read_block(ulonglong param_1,longlong param_2,undefined8 param_3,longlong param_4)
 
 {
   undefined4 uVar1;
@@ -12133,10 +12661,13 @@ LAB_1801f748f:
 
 
 
-/* FUN_1801f7610 @ 0x1801f7610 */
+// Function: shader_mapping_id_lookup
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, or resource descriptor work as indicated by the suffix.
+/* shader_mapping_id_lookup @ 0x1801f7610 */
 
 undefined4 *
-FUN_1801f7610(longlong param_1,undefined4 *param_2,undefined8 param_3,undefined8 param_4)
+shader_mapping_id_lookup(longlong param_1,undefined4 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
   longlong *plVar1;
@@ -12194,6 +12725,9 @@ LAB_1801f7720:
 
 
 
+// Function: shader_load_root
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, material metadata parsing, or resource descriptor work as indicated by the suffix.
 /* shader_load_root @ 0x1801f7780 */
 
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
@@ -12269,7 +12803,7 @@ void shader_load_root(undefined8 param_1,longlong *param_2)
   local_3100 = 0;
   local_3110 = 0;
   local_3108 = 0;
-  FUN_1801f57d0(&local_3118,param_2[4]);
+  shader_get_core_shaders_path(&local_3118,param_2[4]);
   iVar5 = local_3108 + 0xf;
   FUN_180722b50(&local_3118,iVar5);
   uVar3 = s_MissingEffects__180af0578._12_4_;
@@ -12474,6 +13008,9 @@ LAB_1801f7aae:
 
 
 
+// Function: shader_parse_material_metadata
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, material metadata parsing, or resource descriptor work as indicated by the suffix.
 /* shader_parse_material_metadata @ 0x1801f7d10 */
 
 void shader_parse_material_metadata(undefined8 param_1,longlong param_2,longlong param_3,undefined8 *param_4,
@@ -12691,7 +13228,7 @@ void shader_parse_material_metadata(undefined8 param_1,longlong param_2,longlong
   local_48 = 0;
   local_58 = (undefined1 *)0x0;
   if (*(ushort *)((longlong)param_4 + 0x14) < 0xc) {
-    FUN_1801f8270();
+    shader_vdecl_name_get();
   }
   else {
     (*(code *)rglVarString::vftable[2])(&local_60,"VDECL_REGULAR");
@@ -12722,9 +13259,12 @@ void shader_parse_material_metadata(undefined8 param_1,longlong param_2,longlong
 
 
 
-/* FUN_1801f8270 @ 0x1801f8270 */
+// Function: shader_vdecl_name_get
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, or resource descriptor work as indicated by the suffix.
+/* shader_vdecl_name_get @ 0x1801f8270 */
 
-void FUN_1801f8270(longlong *param_1,int param_2)
+void shader_vdecl_name_get(longlong *param_1,int param_2)
 
 {
                     /* WARNING: Could not recover jumptable at 0x0001801f828c. Too many branches */
@@ -12738,9 +13278,12 @@ void FUN_1801f8270(longlong *param_1,int param_2)
 
 
 
-/* FUN_1801f8340 @ 0x1801f8340 */
+// Function: shader_compile_cache_reset
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, or resource descriptor work as indicated by the suffix.
+/* shader_compile_cache_reset @ 0x1801f8340 */
 
-undefined8 FUN_1801f8340(void)
+undefined8 shader_compile_cache_reset(void)
 
 {
   uint uVar1;
@@ -13018,10 +13561,13 @@ LAB_1801f8543:
 
 
 
-/* FUN_1801f89c0 @ 0x1801f89c0 */
+// Function: shader_instance_find_or_create
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, or resource descriptor work as indicated by the suffix.
+/* shader_instance_find_or_create @ 0x1801f89c0 */
 
 undefined8
-FUN_1801f89c0(undefined8 param_1,undefined8 param_2,longlong param_3,undefined8 param_4,
+shader_instance_find_or_create(undefined8 param_1,undefined8 param_2,longlong param_3,undefined8 param_4,
              longlong *param_5,undefined4 *param_6)
 
 {
@@ -13042,7 +13588,7 @@ FUN_1801f89c0(undefined8 param_1,undefined8 param_2,longlong param_3,undefined8 
   local_res18[0] = param_3;
   plVar3 = param_5;
   puVar4 = param_6;
-  FUN_1801f8b60();
+  shader_profile_name_parse();
   lVar1 = *param_5;
   if (lVar1 == 0) {
     uVar5 = 0;
@@ -13082,9 +13628,12 @@ FUN_1801f89c0(undefined8 param_1,undefined8 param_2,longlong param_3,undefined8 
 
 
 
-/* FUN_1801f8b60 @ 0x1801f8b60 */
+// Function: shader_profile_name_parse
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, or resource descriptor work as indicated by the suffix.
+/* shader_profile_name_parse @ 0x1801f8b60 */
 
-void FUN_1801f8b60(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined4 *param_4,
+void shader_profile_name_parse(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined4 *param_4,
                   longlong *param_5,undefined8 *param_6)
 
 {
@@ -13221,6 +13770,9 @@ void FUN_1801f8b60(undefined8 param_1,undefined8 param_2,undefined8 param_3,unde
 
 
 
+// Function: shader_compile_entry_points
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, material metadata parsing, or resource descriptor work as indicated by the suffix.
 /* shader_compile_entry_points @ 0x1801f8e70 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -13382,7 +13934,7 @@ void shader_compile_entry_points(undefined8 param_1,longlong *param_2,longlong *
     local_494 = 0;
     FUN_180220290(param_2);
     FUN_180214460(param_2,local_538);
-    FUN_1801f9630(local_538);
+    shader_resource_desc_destruct(local_538);
     uVar9 = *(uint *)(param_3 + 0x15);
   }
   if ((uVar9 & 4) != 0) {
@@ -13397,7 +13949,7 @@ void shader_compile_entry_points(undefined8 param_1,longlong *param_2,longlong *
     local_3e4 = 3;
     FUN_180220200(param_2);
     FUN_180214fd0(param_2,local_488);
-    FUN_1801f9630(local_488);
+    shader_resource_desc_destruct(local_488);
     uVar9 = *(uint *)(param_3 + 0x15);
   }
   if ((uVar9 & 2) != 0) {
@@ -13412,7 +13964,7 @@ void shader_compile_entry_points(undefined8 param_1,longlong *param_2,longlong *
     local_334 = 2;
     FUN_180220170(param_2);
     FUN_1802166b0(param_2,local_3d8);
-    FUN_1801f9630(local_3d8);
+    shader_resource_desc_destruct(local_3d8);
     uVar9 = *(uint *)(param_3 + 0x15);
   }
   if ((uVar9 & 8) != 0) {
@@ -13427,7 +13979,7 @@ void shader_compile_entry_points(undefined8 param_1,longlong *param_2,longlong *
     local_284 = 5;
     FUN_1802200e0(param_2);
     FUN_180215b40(param_2,local_328);
-    FUN_1801f9630(local_328);
+    shader_resource_desc_destruct(local_328);
     uVar9 = *(uint *)(param_3 + 0x15);
   }
   if ((uVar9 & 0x10) != 0) {
@@ -13442,7 +13994,7 @@ void shader_compile_entry_points(undefined8 param_1,longlong *param_2,longlong *
     local_1d4 = 1;
     FUN_180220050(param_2);
     FUN_180217220(param_2,local_278);
-    FUN_1801f9630(local_278);
+    shader_resource_desc_destruct(local_278);
     uVar9 = *(uint *)(param_3 + 0x15);
   }
   if ((uVar9 & 0x20) != 0) {
@@ -13457,7 +14009,7 @@ void shader_compile_entry_points(undefined8 param_1,longlong *param_2,longlong *
     local_124 = 4;
     FUN_18021ffc0(param_2);
     FUN_180219ed0(param_2,local_1c8);
-    FUN_1801f9630(local_1c8);
+    shader_resource_desc_destruct(local_1c8);
   }
   if ((*(char *)(DAT_180d91cf0 + 0xe8) == '\0') && (*(char *)(DAT_180d95e90 + 9) == '\0')) {
     if ((*(byte *)((longlong)param_2 + 0x39) & 1) == 0) {
@@ -13487,16 +14039,19 @@ void shader_compile_entry_points(undefined8 param_1,longlong *param_2,longlong *
   local_558 = local_558 & 0xffffffff00000000;
   local_568 = (undefined4 *)0x0;
   local_570 = rglString_base::vftable;
-  FUN_1801f9630(param_3);
+  shader_resource_desc_destruct(param_3);
   return;
 }
 
 
 
 
-/* FUN_1801f9630 @ 0x1801f9630 */
+// Function: shader_resource_desc_destruct
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, or resource descriptor work as indicated by the suffix.
+/* shader_resource_desc_destruct @ 0x1801f9630 */
 
-void FUN_1801f9630(longlong param_1)
+void shader_resource_desc_destruct(longlong param_1)
 
 {
   *(undefined8 *)(param_1 + 0x80) = rglVarString::vftable;
@@ -13520,9 +14075,12 @@ void FUN_1801f9630(longlong param_1)
 
 
 
-/* FUN_1801f96d0 @ 0x1801f96d0 */
+// Function: shader_resource_desc_copy
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, or resource descriptor work as indicated by the suffix.
+/* shader_resource_desc_copy @ 0x1801f96d0 */
 
-longlong FUN_1801f96d0(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
+longlong shader_resource_desc_copy(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
 
 {
   undefined8 uVar1;
@@ -13541,6 +14099,9 @@ longlong FUN_1801f96d0(longlong param_1,longlong param_2,undefined8 param_3,unde
 
 
 
+// Function: shader_compile_vs_ps
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, material metadata parsing, or resource descriptor work as indicated by the suffix.
 /* shader_compile_vs_ps @ 0x1801f9760 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -13804,9 +14365,12 @@ LAB_1801f99b2:
 
 
 
-/* FUN_1801f9de0 @ 0x1801f9de0 */
+// Function: shader_compile_prepare
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, or resource descriptor work as indicated by the suffix.
+/* shader_compile_prepare @ 0x1801f9de0 */
 
-undefined8 FUN_1801f9de0(longlong param_1)
+undefined8 shader_compile_prepare(longlong param_1)
 
 {
   undefined8 uVar1;
@@ -13831,7 +14395,7 @@ undefined8 FUN_1801f9de0(longlong param_1)
   lVar5 = DAT_180d91db8 + 0xac0;
   *(undefined1 *)(param_1 + 0x310) = 1;
   FUN_1802f0770(lVar5);
-  FUN_1801f8340();
+  shader_compile_cache_reset();
   lVar5 = DAT_180d91dd0;
   uVar6 = 0;
   uVar4 = 0;
@@ -13852,9 +14416,12 @@ undefined8 FUN_1801f9de0(longlong param_1)
 
 
 
-/* FUN_1801f9ee0 @ 0x1801f9ee0 */
+// Function: shader_effect_cache_clear
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, or resource descriptor work as indicated by the suffix.
+/* shader_effect_cache_clear @ 0x1801f9ee0 */
 
-void FUN_1801f9ee0(void)
+void shader_effect_cache_clear(void)
 
 {
   longlong *plVar1;
@@ -13935,6 +14502,9 @@ switchD_1801f9fc8_default:
 
 
 
+// Function: shader_debug_print_flags
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, material metadata parsing, or resource descriptor work as indicated by the suffix.
 /* shader_debug_print_flags @ 0x1801fa070 */
 
 /* WARNING: Removing unreachable block (ram,0x0001801fa6c4) */
@@ -14444,6 +15014,9 @@ LAB_1801fa66f:
 
 
 
+// Function: shader_debug_print_material
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, material metadata parsing, or resource descriptor work as indicated by the suffix.
 /* shader_debug_print_material @ 0x1801fab10 */
 
 /* WARNING: Removing unreachable block (ram,0x0001801fb070) */
@@ -15043,6 +15616,9 @@ LAB_1801fb1ab:
 
 
 
+// Function: shader_compile_start
+// Purpose: Shader pipeline helper.
+// Description: Performs shader compilation, cache management, mapping registration, material metadata parsing, or resource descriptor work as indicated by the suffix.
 /* shader_compile_start @ 0x1801fb880 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
@@ -15969,7 +16545,7 @@ LAB_1801fc335:
   local_7f0[2] = 0;
   local_7d8 = 3;
   if (local_870 == '\0') {
-    FUN_1801f3410(0,local_7f0);
+    shader_compile_add_terrain_shader_requests(0,local_7f0);
   }
   local_898 = (undefined ***)0x0;
   local_890 = 0;

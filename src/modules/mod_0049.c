@@ -12590,7 +12590,7 @@ LAB_18044a354:
             puVar10 = (undefined1 *)puVar14[1];
           }
           (*(code *)rglVarString::vftable[2])(&local_68,puVar10);
-          lVar9 = FUN_180240380(param_3,&local_68);
+          lVar9 = unclassified_proc_180240380(param_3,&local_68);
           if (lVar9 == 0) {
             puVar10 = &DAT_180a6d643;
             if (*(undefined1 **)(*(longlong *)(param_1 + 0x30) + 0x7a8) != (undefined1 *)0x0) {
@@ -18144,7 +18144,7 @@ longlong * prt_resource_buffer_init(undefined8 param_1,longlong *param_2,int par
   local_78 = 0x1c;
   local_98 = param_2;
   strcpy_s(local_70,0x40,"Resource Buffers(non pooled)");
-  FUN_1802378d0();
+  unclassified_proc_1802378d0();
   local_88 = rglString_base::vftable;
   uVar2 = crash_write_dump(DAT_180d9d9a8,param_3,0x10,0x21);
   FUN_180451970(uVar1,param_2);

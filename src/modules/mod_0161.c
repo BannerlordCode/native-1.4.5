@@ -859,7 +859,7 @@ void Unwind_180a1c7b0(undefined8 param_1,longlong param_2)
 void Unwind_180a1c7c0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18024e9e0(*(longlong *)(param_2 + 0x40) + 0x20);
+  unclassified_proc_18024e9e0(*(longlong *)(param_2 + 0x40) + 0x20);
   return;
 }
 
@@ -871,7 +871,7 @@ void Unwind_180a1c7c0(undefined8 param_1,longlong param_2)
 void Unwind_180a1c7d0(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18024ea60(*(undefined8 *)(param_2 + 0x48));
+  unclassified_proc_18024ea60(*(undefined8 *)(param_2 + 0x48));
   return;
 }
 
@@ -2963,7 +2963,7 @@ void Unwind_180a1d8e0(undefined8 param_1,longlong param_2)
 
 {
   _eh_vector_destructor_iterator_
-            ((void *)(*(longlong *)(param_2 + 0x98) + 0x70),0x30,6,FUN_18023d710);
+            ((void *)(*(longlong *)(param_2 + 0x98) + 0x70),0x30,6,destroy_physx_callback_tree);
   return;
 }
 
@@ -2975,7 +2975,7 @@ void Unwind_180a1d8e0(undefined8 param_1,longlong param_2)
 void Unwind_180a1d920(undefined8 param_1,longlong param_2)
 
 {
-  FUN_18023d710(*(longlong *)(param_2 + 0x70) + 0x28);
+  destroy_physx_callback_tree(*(longlong *)(param_2 + 0x70) + 0x28);
   return;
 }
 

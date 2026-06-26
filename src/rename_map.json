@@ -26818,5 +26818,1255 @@
     "from": "FUN_1809dd8fc",
     "to": "stl_throw_bad_array_new_length",
     "confidence": "high"
+  },
+  {
+    "from": "FUN_180232bd0",
+    "to": "string_init_assign",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180232c40",
+    "to": "string_init_default",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180232cb0",
+    "to": "string_concat_or_assign",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180232e90",
+    "to": "unclassified_proc",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180232eb0",
+    "to": "destroy_var_string_list",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180232f70",
+    "to": "map_insert_node_str_60_180232f70",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1802330c0",
+    "to": "unclassified_proc_1802330c0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180233290",
+    "to": "set_struct_field_20",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180233390",
+    "to": "destroy_var_string_list_180233390",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1802333f0",
+    "to": "benchmark_fps_present",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180233f70",
+    "to": "benchmark_summary_present",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180234720",
+    "to": "graphics_settings_ui",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180236270",
+    "to": "insertion_sort_float_180236270",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180236750",
+    "to": "benchmark_select_scenario",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180236cf0",
+    "to": "unclassified_proc_180236cf0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180236e10",
+    "to": "unclassified_proc_180236e10",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180236f30",
+    "to": "unclassified_proc_180236f30",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1802371f0",
+    "to": "unclassified_proc_1802371f0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1802374b0",
+    "to": "unclassified_proc_1802374b0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1802374e0",
+    "to": "unclassified_proc_1802374e0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180237510",
+    "to": "unclassified_proc_180237510",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180237560",
+    "to": "unclassified_proc_180237560",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1802375b0",
+    "to": "unclassified_proc_1802375b0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1802375f0",
+    "to": "unclassified_proc_1802375f0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180237640",
+    "to": "unclassified_proc_180237640",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180237680",
+    "to": "unclassified_proc_180237680",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1802376c0",
+    "to": "unclassified_proc_1802376c0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180237700",
+    "to": "unclassified_proc_180237700",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180237750",
+    "to": "unclassified_proc_180237750",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180237790",
+    "to": "unclassified_proc_180237790",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1802377e0",
+    "to": "unclassified_proc_1802377e0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180237830",
+    "to": "unclassified_proc_180237830",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180237880",
+    "to": "unclassified_proc_180237880",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1802378d0",
+    "to": "unclassified_proc_1802378d0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180237b90",
+    "to": "format_double_2f",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180237d60",
+    "to": "unclassified_proc_180237d60",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180237e60",
+    "to": "construct_conststring64",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1802380f0",
+    "to": "construct_conststring64_1802380f0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1802381d0",
+    "to": "async_io_dequeue_completed_1802381d0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1802384b0",
+    "to": "copy_memory",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1802386e0",
+    "to": "unclassified_proc_1802386e0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1802389c0",
+    "to": "unclassified_proc_1802389c0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180238b30",
+    "to": "unclassified_proc_180238b30",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180238c40",
+    "to": "unclassified_proc_180238c40",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180238cc0",
+    "to": "unclassified_proc_180238cc0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180238da0",
+    "to": "unclassified_proc_180238da0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180238e10",
+    "to": "acquire_gpu_buffer",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180239100",
+    "to": "copy_memory_180239100",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180239230",
+    "to": "object_constructor",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180239730",
+    "to": "object_destructor",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180239860",
+    "to": "linked_hashmap_dtor_180239860",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023a520",
+    "to": "unclassified_proc_18023a520",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023a580",
+    "to": "unclassified_proc_18023a580",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023a5f0",
+    "to": "unclassified_proc_18023a5f0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023a6a0",
+    "to": "unclassified_proc_18023a6a0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023a7a0",
+    "to": "acquire_gpu_buffer_18023a7a0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023a950",
+    "to": "unclassified_proc_18023a950",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023aa00",
+    "to": "set_struct_field_90",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023ac10",
+    "to": "unclassified_proc_18023ac10",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023af70",
+    "to": "unclassified_proc_18023af70",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023b060",
+    "to": "log_gpu_lock_buffer_failure",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023b3d0",
+    "to": "unclassified_proc_18023b3d0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023b570",
+    "to": "handle_gpu_lock_buffer_failure",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023b6c0",
+    "to": "unclassified_proc_18023b6c0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023b7f0",
+    "to": "render_thread_run_blocking_18023b7f0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023b880",
+    "to": "set_struct_field_2a8",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023bb00",
+    "to": "linked_hashmap_dtor_18023bb00",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023bce0",
+    "to": "unclassified_proc_18023bce0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023be70",
+    "to": "unclassified_proc_18023be70",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023bf50",
+    "to": "set_struct_field_10",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023c030",
+    "to": "unclassified_proc_18023c030",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023c0b0",
+    "to": "unclassified_proc_18023c0b0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023c0c0",
+    "to": "unclassified_proc_18023c0c0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023c100",
+    "to": "unclassified_proc_18023c100",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023c160",
+    "to": "unclassified_proc_18023c160",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023c210",
+    "to": "unclassified_proc_18023c210",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023c420",
+    "to": "unclassified_proc_18023c420",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023c650",
+    "to": "resource_find_morph_animation_warn_18023c650",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023c6c0",
+    "to": "assign_refcounted_ptr",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023c770",
+    "to": "unclassified_proc_18023c770",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023c8d0",
+    "to": "set_struct_field_848",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023c9e0",
+    "to": "register_gpu_morph_mesh",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023d1e0",
+    "to": "unclassified_proc_18023d1e0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023d490",
+    "to": "paged_buffer_write_18023d490",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023d5b0",
+    "to": "set_struct_field_18",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023d5f0",
+    "to": "unclassified_proc_18023d5f0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023d710",
+    "to": "destroy_physx_callback_tree",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023d730",
+    "to": "append_copy_suffix",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023d9e0",
+    "to": "unclassified_proc_18023d9e0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023db00",
+    "to": "set_struct_field_e",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023dc40",
+    "to": "copy_memory_18023dc40",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023ddc0",
+    "to": "load_skinned_decal_material",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023ea70",
+    "to": "unclassified_proc_18023ea70",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023eb50",
+    "to": "unclassified_proc_18023eb50",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023ecf0",
+    "to": "load_prefab_entity",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023fbe0",
+    "to": "parse_prefab_version",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18023ffc0",
+    "to": "save_prefab_thumbnail",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180240380",
+    "to": "unclassified_proc_180240380",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1802404a0",
+    "to": "var_string_move_range_1802404a0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180240d80",
+    "to": "copy_memory_180240d80",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180240f70",
+    "to": "vector_release_pointers_180240f70",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180241140",
+    "to": "find_module_index_by_name",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1802415f0",
+    "to": "unclassified_proc_1802415f0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1802417a0",
+    "to": "unclassified_proc_1802417a0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180241950",
+    "to": "copy_memory_180241950",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180241b50",
+    "to": "unclassified_proc_180241b50",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180241bc0",
+    "to": "unclassified_proc_180241bc0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180241d30",
+    "to": "unclassified_proc_180241d30",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180241ea0",
+    "to": "set_struct_field_20_180241ea0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180241f70",
+    "to": "entity_scripts_parse_180241f70",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1802420b0",
+    "to": "unclassified_proc_1802420b0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1802421b0",
+    "to": "unclassified_proc_1802421b0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180242290",
+    "to": "expand_base_path",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180242580",
+    "to": "acquire_producer",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180242810",
+    "to": "release_resource",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180242850",
+    "to": "unclassified_proc_180242850",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180242870",
+    "to": "unclassified_proc_180242870",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180242890",
+    "to": "unclassified_proc_180242890",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1802428b0",
+    "to": "acquire_producer_1802428b0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180242b60",
+    "to": "terminate_180242b60",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180242c50",
+    "to": "concurrent_task_set_state_180242c50",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180242dc0",
+    "to": "signal_task_cancel",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180242e90",
+    "to": "setthreadpriority",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180242f80",
+    "to": "unclassified_proc_180242f80",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180242fc0",
+    "to": "dequeue_dispatch_consumer",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180243080",
+    "to": "dequeue_dispatch_consumer_180243080",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180243320",
+    "to": "dequeue_from_producer_180243320",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180243630",
+    "to": "concurrent_task_base_init_180243630",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180243790",
+    "to": "dequeue_dispatch_consumer_180243790",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180243a50",
+    "to": "unclassified_proc_180243a50",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180243b20",
+    "to": "release_resource_180243b20",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180243b40",
+    "to": "release_resource_180243b40",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180243b80",
+    "to": "cnd_do_broadcast_at_thread_exit",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180243bd0",
+    "to": "cnd_init",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180243c70",
+    "to": "cnd_signal",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180243cd0",
+    "to": "unclassified_proc_180243cd0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180243d00",
+    "to": "unclassified_proc_180243d00",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180243d30",
+    "to": "unclassified_proc_180243d30",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180243da0",
+    "to": "cnd_do_broadcast_at_thread_exit_180243da0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180243df0",
+    "to": "signal_task_cancel_180243df0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180243e00",
+    "to": "throw_cpp_error",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180243e80",
+    "to": "unclassified_proc_180243e80",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180243ea0",
+    "to": "unclassified_proc_180243ea0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180243ee0",
+    "to": "unclassified_proc_180243ee0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180243f80",
+    "to": "set_struct_field_c",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1802440f0",
+    "to": "unclassified_proc_1802440f0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180244120",
+    "to": "unclassified_proc_180244120",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180244150",
+    "to": "destroy_physx_callback_tree_180244150",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180244240",
+    "to": "resource_get_body_object_warn_180244240",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180244520",
+    "to": "matrix_rotate_axis_1_180244520",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1802448c0",
+    "to": "find_meta_mesh_or_warn",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1802455f0",
+    "to": "resource_find_skeleton_model_warn_1802455f0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180245bf0",
+    "to": "find_meta_mesh_or_warn_180245bf0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180245f60",
+    "to": "find_material_or_warn",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180246130",
+    "to": "load_default_mesh_or_log",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180246760",
+    "to": "unclassified_proc_180246760",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180246bb0",
+    "to": "set_struct_field_58",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180246c60",
+    "to": "unclassified_proc_180246c60",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180246ce0",
+    "to": "serialize_prefab_to_xml",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1802486e0",
+    "to": "set_struct_field_18_1802486e0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180248740",
+    "to": "destroy_physx_callback_tree_180248740",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180248810",
+    "to": "set_struct_field_18_180248810",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180248930",
+    "to": "unclassified_proc_180248930",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180248960",
+    "to": "unclassified_proc_180248960",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180248990",
+    "to": "unclassified_proc_180248990",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180248ac0",
+    "to": "copy_memory_180248ac0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180248f20",
+    "to": "save_prefab_xml",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1802497c0",
+    "to": "load_nested_prefabs_packed_xml",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024a480",
+    "to": "validate_prefab_entity",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024a6b0",
+    "to": "unclassified_proc_18024a6b0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024a740",
+    "to": "log_nested_prefab_definition_error",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024ae80",
+    "to": "rehash_hashtable",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024b160",
+    "to": "unclassified_proc_18024b160",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024b360",
+    "to": "unclassified_proc_18024b360",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024b380",
+    "to": "rehash_hashtable_18024b380",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024b4b0",
+    "to": "unclassified_proc_18024b4b0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024b4d0",
+    "to": "unclassified_proc_18024b4d0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024b600",
+    "to": "unclassified_proc_18024b600",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024b6c0",
+    "to": "unclassified_proc_18024b6c0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024b770",
+    "to": "unclassified_proc_18024b770",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024b8c0",
+    "to": "unclassified_proc_18024b8c0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024ba10",
+    "to": "set_struct_field_20_18024ba10",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024bb10",
+    "to": "unclassified_proc_18024bb10",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024bc60",
+    "to": "set_struct_field_20_18024bc60",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024bd60",
+    "to": "set_struct_field_20_18024bd60",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024bdc0",
+    "to": "set_struct_field_10_18024bdc0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024be20",
+    "to": "get_struct_field_48",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024be30",
+    "to": "unclassified_proc_18024be30",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024bf30",
+    "to": "parse_module_sounds_xml",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024d940",
+    "to": "set_struct_field_38",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024db40",
+    "to": "unclassified_proc_18024db40",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024dba0",
+    "to": "init_sound_descriptor",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024dc30",
+    "to": "rglsound_event_delete_log_18024dc30",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024dca0",
+    "to": "format_fmod_error_string",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024e150",
+    "to": "unclassified_proc_18024e150",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024e1e0",
+    "to": "unclassified_proc_18024e1e0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024e210",
+    "to": "create_video_encoder",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024e380",
+    "to": "release_resource_18024e380",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024e3c0",
+    "to": "destroy_sound_manager",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024e4a0",
+    "to": "unclassified_proc_18024e4a0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024e4c0",
+    "to": "init_sound_manager",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024e930",
+    "to": "set_struct_field_d",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024e9e0",
+    "to": "unclassified_proc_18024e9e0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024ea20",
+    "to": "unclassified_proc_18024ea20",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024ea40",
+    "to": "unclassified_proc_18024ea40",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024ea60",
+    "to": "unclassified_proc_18024ea60",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024eaa0",
+    "to": "unclassified_proc_18024eaa0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024eac0",
+    "to": "fmod_system_get_num_drivers_18024eac0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024eae0",
+    "to": "get_audio_driver",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024eb00",
+    "to": "get_audio_driver_info",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024ef20",
+    "to": "get_audio_driver_18024ef20",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024ef50",
+    "to": "copy_sound_preset",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024f010",
+    "to": "unload_all_sound_events",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024f120",
+    "to": "unclassified_proc_18024f120",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024f150",
+    "to": "unclassified_proc_18024f150",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024f180",
+    "to": "set_sound_event_callback",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024f4c0",
+    "to": "set_sound_event_callback_18024f4c0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024f700",
+    "to": "get_struct_field_390",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024f710",
+    "to": "unclassified_proc_18024f710",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024f730",
+    "to": "get_sound_event_by_index",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024f9c0",
+    "to": "get_sound_event_by_system_id",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024fc20",
+    "to": "load_sound_event_system",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_18024fef0",
+    "to": "set_sound_manager_listener_position",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180250040",
+    "to": "release_sound_event_instance",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180250150",
+    "to": "unclassified_proc_180250150",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1802501c0",
+    "to": "set_global_sound_parameter",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1802501f0",
+    "to": "log_fmod_cpu_usages",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1802505d0",
+    "to": "update_sound_manager",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_1802508f0",
+    "to": "unclassified_proc_1802508f0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180250a70",
+    "to": "get_fmod_software_format",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180250ab0",
+    "to": "get_fmod_dsp_buffer_size",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180250ae0",
+    "to": "set_fmod_dsp_buffer_size",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180250b10",
+    "to": "get_channels_playing",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180250b40",
+    "to": "fmod_event_instance_get_3d_attributes_180250b40",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180250ee0",
+    "to": "get_sound_event_length",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180250f30",
+    "to": "sound_event_is_quad_by_name",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180250ff0",
+    "to": "sound_event_is_quad",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180251030",
+    "to": "create_rgl_sound_event",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180251990",
+    "to": "release_sound_event_instance_180251990",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180251ab0",
+    "to": "audio_event_index_find_180251ab0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180251b50",
+    "to": "audio_parameter_index_find_180251b50",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180251b60",
+    "to": "unload_all_sound_events_180251b60",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180251bd0",
+    "to": "unclassified_proc_180251bd0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180251c10",
+    "to": "unclassified_proc_180251c10",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180251c40",
+    "to": "unclassified_proc_180251c40",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180251c70",
+    "to": "start_oneshot_sound_event",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180251dc0",
+    "to": "unclassified_proc_180251dc0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180251df0",
+    "to": "fmod_event_instance_set_pitch_2_180251df0",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180251fa0",
+    "to": "get_sound_event_min_max_distance",
+    "confidence": "low"
+  },
+  {
+    "from": "FUN_180251fe0",
+    "to": "get_sound_event_min_max_distance_180251fe0",
+    "confidence": "low"
   }
 ]

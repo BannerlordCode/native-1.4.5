@@ -376,7 +376,7 @@ LAB_180066cce:
     (**(code **)(*plVar15 + 0x28))(plVar15);
   }
   (*pcVar2)(puVar1,&local_238);
-  FUN_180243630(plVar3[0x32]);
+  concurrent_task_base_init_180243630(plVar3[0x32]);
   if (plVar15 != (longlong *)0x0) {
     (**(code **)(*plVar15 + 0x38))(plVar15);
   }
@@ -485,7 +485,7 @@ void logger_reopen_log_file(longlong *param_1)
     (**(code **)(*plVar7 + 0x28))(plVar7);
   }
   (*pcVar2)(puVar1,&local_res8);
-  FUN_180243630(*(undefined8 *)(lVar3 + 400));
+  concurrent_task_base_init_180243630(*(undefined8 *)(lVar3 + 400));
   if (plVar6 != (longlong *)0x0) {
     (**(code **)(*plVar6 + 0x38))(plVar6);
   }
@@ -564,7 +564,7 @@ void logger_close_log_file(longlong *param_1)
     (**(code **)(*plVar7 + 0x28))(plVar7);
   }
   (*pcVar2)(puVar1,&local_res8);
-  FUN_180243630(*(undefined8 *)(lVar3 + 400));
+  concurrent_task_base_init_180243630(*(undefined8 *)(lVar3 + 400));
   if (plVar6 != (longlong *)0x0) {
     (**(code **)(*plVar6 + 0x38))(plVar6);
   }
@@ -788,7 +788,7 @@ void logger_flush(longlong *param_1)
       (**(code **)(*plVar5 + 0x28))(plVar5);
     }
     (*pcVar2)(puVar1,&local_res8);
-    FUN_180243630(*(undefined8 *)(lVar3 + 400));
+    concurrent_task_base_init_180243630(*(undefined8 *)(lVar3 + 400));
     if (plVar5 != (longlong *)0x0) {
       (**(code **)(*plVar5 + 0x38))(plVar5);
     }
@@ -6321,10 +6321,10 @@ undefined8 * io_completion_port_handler(undefined8 *param_1)
   plVar4 = (longlong *)crash_write_dump(DAT_180d9d9a8,0x208,8,3);
   local_98 = lVar6 + 0x98;
   local_88 = plVar4;
-  FUN_180242580(plVar4,&local_58,3,lVar6 + 0x310);
+  acquire_producer(plVar4,&local_58,3,lVar6 + 0x310);
   *plVar4 = (longlong)rglPersistent_background_thread::vftable;
   local_88 = plVar4;
-  FUN_180242c50(plVar4);
+  concurrent_task_set_state_180242c50(plVar4);
   vector_push_back(lVar6 + 0x68,&local_88);
   local_58 = rglString_base::vftable;
   plVar5 = (longlong *)crash_write_dump(DAT_180d9d9a8,0x38,8,3);
@@ -8673,7 +8673,7 @@ LAB_180071a42:
   uVar8 = crash_write_dump(DAT_180d9d9a8,0x2050,8,3);
   DAT_180d91d58 = FUN_1802206d0(uVar8);
   uVar8 = crash_write_dump(DAT_180d9d9a8,0x100,8,3);
-  DAT_180d95ee8 = FUN_180248810(uVar8);
+  DAT_180d95ee8 = set_struct_field_18_180248810(uVar8);
   if (local_220 == 0) {
     pFVar12 = (FILE *)crash_write_dump(DAT_180d9d9a8,600,8,3);
     local_res10 = pFVar12;
@@ -8683,7 +8683,7 @@ LAB_180071a42:
   }
   else if (local_220 == 1) {
     uVar8 = crash_write_dump(DAT_180d9d9a8,0x478,8,3);
-    DAT_180d91d00 = (FILE *)FUN_18024e210(uVar8);
+    DAT_180d91d00 = (FILE *)create_video_encoder(uVar8);
   }
   else if (local_220 == 2) {
     pFVar12 = (FILE *)crash_write_dump(DAT_180d9d9a8,0x260,8,3);

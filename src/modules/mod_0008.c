@@ -1,11 +1,25 @@
-/* Module 8: address range 0x1800957d0 .. 0x1800ae910 */
-/* 250 functions. Auto-split from TaleWorlds.Native.c (Ghidra decompilation). */
+/*
+ * Module: mod_0008
+ * Purpose: Fixed/string helpers, std::function control-block copy thunks,
+ *          particle/skeleton asset metadata, and 4x4 matrix math.
+ *
+ * Context: Address range 0x1800957d0 .. 0x1800ae910 of TaleWorlds.Native.dll,
+ *          split from the original Ghidra decompilation.
+ *
+ * Notes: Two small std::function control-block copy routines differ only by
+ *        the lambda RTTI descriptor they return. The matrix inverse at
+ *        0x18009e080 is an alternate implementation to the one earlier in the
+ *        address space.
+ */
 #include "../TaleWorlds.Native.h"
 
 /* fixed_string_assign_warn @ 0x1800957d0 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: fixed_string_assign_warn
+// Purpose: Performs fixed string assign warn.
+// Description: Implementation of fixed_string_assign_warn; see body for parameter and behavior details.
 void fixed_string_assign_warn(undefined8 param_1,longlong param_2,longlong *param_3,longlong *param_4,
                   undefined1 *param_5,undefined1 *param_6)
 
@@ -176,6 +190,9 @@ void fixed_string_assign_warn(undefined8 param_1,longlong param_2,longlong *para
 
 /* resource_dispatch_destruct @ 0x180095bd0 */
 
+// Function: resource_dispatch_destruct
+// Purpose: Performs resource dispatch destruct.
+// Description: Implementation of resource_dispatch_destruct; see body for parameter and behavior details.
 void resource_dispatch_destruct(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -193,6 +210,9 @@ void resource_dispatch_destruct(longlong param_1,undefined8 param_2,undefined8 p
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
 undefined8
+// Function: asset_read_file_range
+// Purpose: Performs asset read file range.
+// Description: Implementation of asset_read_file_range; see body for parameter and behavior details.
 asset_read_file_range(undefined8 param_1,undefined ***param_2,LARGE_INTEGER *param_3,longlong *param_4,
              longlong param_5)
 
@@ -370,6 +390,9 @@ asset_read_file_range(undefined8 param_1,undefined ***param_2,LARGE_INTEGER *par
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: asset_add_package_item
+// Purpose: Performs asset add package item.
+// Description: Implementation of asset_add_package_item; see body for parameter and behavior details.
 void asset_add_package_item(longlong param_1,longlong *param_2)
 
 {
@@ -719,6 +742,9 @@ LAB_180096463:
 
 /* asset_collect_sort_dependencies @ 0x1800966d0 */
 
+// Function: asset_collect_sort_dependencies
+// Purpose: Performs asset collect sort dependencies.
+// Description: Implementation of asset_collect_sort_dependencies; see body for parameter and behavior details.
 void asset_collect_sort_dependencies(longlong param_1,longlong *param_2)
 
 {
@@ -1018,6 +1044,9 @@ LAB_180096ade:
 
 /* asset_sort_items_by_name @ 0x180096c40 */
 
+// Function: asset_sort_items_by_name
+// Purpose: Performs asset sort items by name.
+// Description: Implementation of asset_sort_items_by_name; see body for parameter and behavior details.
 void asset_sort_items_by_name(undefined8 param_1,longlong *param_2)
 
 {
@@ -1085,6 +1114,9 @@ void asset_sort_items_by_name(undefined8 param_1,longlong *param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
+// Function: singleton_get_instance
+// Purpose: Performs singleton get instance.
+// Description: Implementation of singleton_get_instance; see body for parameter and behavior details.
 undefined8 * singleton_get_instance(void)
 
 {
@@ -1110,6 +1142,9 @@ undefined8 * singleton_get_instance(void)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
+// Function: singleton_list_reset
+// Purpose: Performs singleton list reset.
+// Description: Implementation of singleton_list_reset; see body for parameter and behavior details.
 void singleton_list_reset(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -1130,6 +1165,9 @@ void singleton_list_reset(undefined8 param_1,undefined8 param_2,undefined8 param
 
 /* fixed_string_assign_warn_2 @ 0x180096e60 */
 
+// Function: fixed_string_assign_warn_2
+// Purpose: Performs fixed string assign warn 2.
+// Description: Implementation of fixed_string_assign_warn_2; see body for parameter and behavior details.
 void fixed_string_assign_warn_2(longlong param_1,longlong param_2)
 
 {
@@ -1167,6 +1205,9 @@ void fixed_string_assign_warn_2(longlong param_1,longlong param_2)
 
 /* singleton_free @ 0x180096f00 */
 
+// Function: singleton_free
+// Purpose: Performs singleton free.
+// Description: Implementation of singleton_free; see body for parameter and behavior details.
 void singleton_free(void)
 
 {
@@ -1179,6 +1220,9 @@ void singleton_free(void)
 
 /* singleton_node_construct @ 0x180096f30 */
 
+// Function: singleton_node_construct
+// Purpose: Performs singleton node construct.
+// Description: Implementation of singleton_node_construct; see body for parameter and behavior details.
 void singleton_node_construct(void)
 
 {
@@ -1197,6 +1241,9 @@ void singleton_node_construct(void)
 
 /* singleton_list_clear @ 0x180096f70 */
 
+// Function: singleton_list_clear
+// Purpose: Performs singleton list clear.
+// Description: Implementation of singleton_list_clear; see body for parameter and behavior details.
 void singleton_list_clear(undefined8 param_1,longlong *param_2)
 
 {
@@ -1219,6 +1266,9 @@ void singleton_list_clear(undefined8 param_1,longlong *param_2)
 
 /* linked_list_node_splice @ 0x180096fd0 */
 
+// Function: linked_list_node_splice
+// Purpose: Performs linked list node splice.
+// Description: Implementation of linked_list_node_splice; see body for parameter and behavior details.
 void linked_list_node_splice(longlong *param_1,longlong *param_2)
 
 {
@@ -1255,6 +1305,9 @@ void linked_list_node_splice(longlong *param_1,longlong *param_2)
 
 /* linked_list_node_splice_2 @ 0x180097030 */
 
+// Function: linked_list_node_splice_2
+// Purpose: Performs linked list node splice 2.
+// Description: Implementation of linked_list_node_splice_2; see body for parameter and behavior details.
 void linked_list_node_splice_2(longlong *param_1,longlong param_2)
 
 {
@@ -1291,6 +1344,9 @@ void linked_list_node_splice_2(longlong *param_1,longlong param_2)
 
 /* memory_free @ 0x180097090 */
 
+// Function: memory_free
+// Purpose: Performs memory free.
+// Description: Implementation of memory_free; see body for parameter and behavior details.
 void memory_free(undefined8 param_1,void *param_2)
 
 {
@@ -1303,6 +1359,9 @@ void memory_free(undefined8 param_1,void *param_2)
 
 /* const_string_512_init_from_string @ 0x1800970a0 */
 
+// Function: const_string_512_init_from_string
+// Purpose: Performs const string 512 init from string.
+// Description: Implementation of const_string_512_init_from_string; see body for parameter and behavior details.
 undefined8 * const_string_512_init_from_string(undefined8 *param_1,longlong param_2)
 
 {
@@ -1329,6 +1388,9 @@ undefined8 * const_string_512_init_from_string(undefined8 *param_1,longlong para
 
 /* rglstring_array_clear @ 0x180097120 */
 
+// Function: rglstring_array_clear
+// Purpose: Performs rglstring array clear.
+// Description: Implementation of rglstring_array_clear; see body for parameter and behavior details.
 void rglstring_array_clear(longlong *param_1)
 
 {
@@ -1350,6 +1412,9 @@ void rglstring_array_clear(longlong *param_1)
 
 /* guid_tree_find @ 0x180097180 */
 
+// Function: guid_tree_find
+// Purpose: Performs guid tree find.
+// Description: Implementation of guid_tree_find; see body for parameter and behavior details.
 undefined8 * guid_tree_find(undefined8 *param_1,undefined8 *param_2,void *param_3)
 
 {
@@ -1386,6 +1451,9 @@ undefined8 * guid_tree_find(undefined8 *param_1,undefined8 *param_2,void *param_
 
 /* string_tree_find @ 0x180097220 */
 
+// Function: string_tree_find
+// Purpose: Performs string tree find.
+// Description: Implementation of string_tree_find; see body for parameter and behavior details.
 undefined8 * string_tree_find(undefined8 *param_1,undefined8 *param_2,longlong param_3)
 
 {
@@ -1463,6 +1531,9 @@ LAB_1800972eb:
 
 /* guid_tree_insert_wrapper @ 0x180097320 */
 
+// Function: guid_tree_insert_wrapper
+// Purpose: Performs guid tree insert wrapper.
+// Description: Implementation of guid_tree_insert_wrapper; see body for parameter and behavior details.
 void guid_tree_insert_wrapper(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -1475,6 +1546,9 @@ void guid_tree_insert_wrapper(longlong param_1,undefined8 param_2,undefined8 par
 
 /* guid_tree_find_2 @ 0x180097340 */
 
+// Function: guid_tree_find_2
+// Purpose: Performs guid tree find 2.
+// Description: Implementation of guid_tree_find_2; see body for parameter and behavior details.
 undefined8 * guid_tree_find_2(undefined8 *param_1,undefined8 *param_2,void *param_3)
 
 {
@@ -1511,6 +1585,9 @@ undefined8 * guid_tree_find_2(undefined8 *param_1,undefined8 *param_2,void *para
 
 /* guid_tree_find_or_insert @ 0x1800973e0 */
 
+// Function: guid_tree_find_or_insert
+// Purpose: Performs guid tree find or insert.
+// Description: Implementation of guid_tree_find_or_insert; see body for parameter and behavior details.
 undefined8 * guid_tree_find_or_insert(undefined8 *param_1,void *param_2)
 
 {
@@ -1544,6 +1621,9 @@ undefined8 * guid_tree_find_or_insert(undefined8 *param_1,void *param_2)
 
 /* guid_tree_insert @ 0x180097490 */
 
+// Function: guid_tree_insert
+// Purpose: Performs guid tree insert.
+// Description: Implementation of guid_tree_insert; see body for parameter and behavior details.
 undefined8 * guid_tree_insert(undefined8 *param_1,undefined8 *param_2,ulonglong *param_3)
 
 {
@@ -1607,6 +1687,9 @@ LAB_18009755d:
 
 /* map_tree_destroy_nodes @ 0x180097590 */
 
+// Function: map_tree_destroy_nodes
+// Purpose: Performs map tree destroy nodes.
+// Description: Implementation of map_tree_destroy_nodes; see body for parameter and behavior details.
 void map_tree_destroy_nodes(undefined8 param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -1634,6 +1717,9 @@ void map_tree_destroy_nodes(undefined8 param_1,undefined8 *param_2,undefined8 pa
 /* map_find_or_insert_large @ 0x180097640 */
 
 undefined8 *
+// Function: map_find_or_insert_large
+// Purpose: Performs map find or insert large.
+// Description: Implementation of map_find_or_insert_large; see body for parameter and behavior details.
 map_find_or_insert_large(longlong *param_1,undefined8 *param_2,undefined8 param_3,longlong *param_4,
              void *param_5)
 
@@ -1707,6 +1793,9 @@ LAB_180097777:
 /* map_find_or_insert_small @ 0x180097790 */
 
 undefined8 *
+// Function: map_find_or_insert_small
+// Purpose: Performs map find or insert small.
+// Description: Implementation of map_find_or_insert_small; see body for parameter and behavior details.
 map_find_or_insert_small(longlong *param_1,undefined8 *param_2,undefined8 param_3,longlong *param_4,
              undefined4 *param_5)
 
@@ -1796,6 +1885,9 @@ LAB_180097917:
 
 /* vector_resize_elems @ 0x180097930 */
 
+// Function: vector_resize_elems
+// Purpose: Performs vector resize elems.
+// Description: Implementation of vector_resize_elems; see body for parameter and behavior details.
 void vector_resize_elems(longlong *param_1,ulonglong param_2)
 
 {
@@ -1854,6 +1946,9 @@ void vector_resize_elems(longlong *param_1,ulonglong param_2)
 
 /* vector_realloc_string_elems @ 0x180097ac0 */
 
+// Function: vector_realloc_string_elems
+// Purpose: Performs vector realloc string elems.
+// Description: Implementation of vector_realloc_string_elems; see body for parameter and behavior details.
 void vector_realloc_string_elems(longlong *param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -1954,6 +2049,9 @@ LAB_180097b60:
 /* map_node_create_large @ 0x180097d20 */
 
 longlong *
+// Function: map_node_create_large
+// Purpose: Performs map node create large.
+// Description: Implementation of map_node_create_large; see body for parameter and behavior details.
 map_node_create_large(longlong param_1,longlong *param_2,longlong param_3,char param_4,undefined8 *param_5)
 
 {
@@ -2014,6 +2112,9 @@ LAB_180097d7b:
 /* map_node_create_small @ 0x180097e70 */
 
 longlong *
+// Function: map_node_create_small
+// Purpose: Performs map node create small.
+// Description: Implementation of map_node_create_small; see body for parameter and behavior details.
 map_node_create_small(longlong param_1,longlong *param_2,longlong param_3,char param_4,undefined4 *param_5)
 
 {
@@ -2053,6 +2154,9 @@ LAB_180097ebf:
 
 /* vector_insert_tree_range @ 0x180097f20 */
 
+// Function: vector_insert_tree_range
+// Purpose: Performs vector insert tree range.
+// Description: Implementation of vector_insert_tree_range; see body for parameter and behavior details.
 void vector_insert_tree_range(longlong *param_1,undefined8 *param_2,longlong *param_3,longlong *param_4)
 
 {
@@ -2216,6 +2320,9 @@ void vector_insert_tree_range(longlong *param_1,undefined8 *param_2,longlong *pa
 
 /* insertion_sort_pairs @ 0x1800981e0 */
 
+// Function: insertion_sort_pairs
+// Purpose: Performs insertion sort pairs.
+// Description: Implementation of insertion_sort_pairs; see body for parameter and behavior details.
 void insertion_sort_pairs(longlong *param_1,longlong *param_2)
 
 {
@@ -2280,6 +2387,9 @@ void insertion_sort_pairs(longlong *param_1,longlong *param_2)
 
 /* insertion_sort_ptrs @ 0x1800982d0 */
 
+// Function: insertion_sort_ptrs
+// Purpose: Performs insertion sort ptrs.
+// Description: Implementation of insertion_sort_ptrs; see body for parameter and behavior details.
 void insertion_sort_ptrs(longlong *param_1,longlong *param_2)
 
 {
@@ -2328,6 +2438,9 @@ void insertion_sort_ptrs(longlong *param_1,longlong *param_2)
 
 /* struct_pair_field_destroy @ 0x1800983c0 */
 
+// Function: struct_pair_field_destroy
+// Purpose: Performs struct pair field destroy.
+// Description: Implementation of struct_pair_field_destroy; see body for parameter and behavior details.
 void struct_pair_field_destroy(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -2345,6 +2458,9 @@ void struct_pair_field_destroy(longlong param_1,undefined8 param_2,undefined8 pa
 
 /* buffer_stream_write @ 0x180098410 */
 
+// Function: buffer_stream_write
+// Purpose: Performs buffer stream write.
+// Description: Implementation of buffer_stream_write; see body for parameter and behavior details.
 void buffer_stream_write(longlong *param_1,undefined8 param_2,longlong *param_3)
 
 {
@@ -2371,6 +2487,9 @@ void buffer_stream_write(longlong *param_1,undefined8 param_2,longlong *param_3)
 
 /* function_control_target_op @ 0x180098480 */
 
+// Function: function_control_target_op
+// Purpose: Performs function control target op.
+// Description: Implementation of function_control_target_op; see body for parameter and behavior details.
 TypeDescriptor * function_control_target_op(longlong *param_1,longlong *param_2,int param_3,undefined8 param_4)
 
 {
@@ -2412,6 +2531,9 @@ TypeDescriptor * function_control_target_op(longlong *param_1,longlong *param_2,
 
 /* function_invoke_checked @ 0x1800985a0 */
 
+// Function: function_invoke_checked
+// Purpose: Performs function invoke checked.
+// Description: Implementation of function_invoke_checked; see body for parameter and behavior details.
 ulonglong function_invoke_checked(undefined8 param_1,undefined8 *param_2)
 
 {
@@ -2437,6 +2559,9 @@ ulonglong function_invoke_checked(undefined8 param_1,undefined8 *param_2)
 
 /* function_control_copy_pair @ 0x180098600 */
 
+// Function: function_control_copy_pair
+// Purpose: Performs function control copy pair.
+// Description: Implementation of function_control_copy_pair; see body for parameter and behavior details.
 TypeDescriptor * function_control_copy_pair(TypeDescriptor *param_1,undefined8 *param_2,int param_3)
 
 {
@@ -2459,9 +2584,16 @@ TypeDescriptor * function_control_copy_pair(TypeDescriptor *param_1,undefined8 *
 
 
 
-/* FUN_180098680 @ 0x180098680 */
+// Function: function_control_copy_lambda_a
+// Purpose: std::function control-block copy/move/dispatch helper (lambda A).
+// Description: Implements the control-block behavior for one captured-lambda
+//              type: returns its RTTI descriptor when param_3 == 3, copies
+//              vftable/spare into param_1 for param_3 == 1 or 2, and returns
+//              param_1 for param_3 == 4. The exact lambda identity is embedded
+//              in the RTTI descriptor name only.
+/* function_control_copy_lambda_a @ 0x180098680 */
 
-TypeDescriptor * FUN_180098680(TypeDescriptor *param_1,undefined8 *param_2,int param_3)
+TypeDescriptor * function_control_copy_lambda_a(TypeDescriptor *param_1,undefined8 *param_2,int param_3)
 
 {
   void *pvVar1;
@@ -2483,9 +2615,14 @@ TypeDescriptor * FUN_180098680(TypeDescriptor *param_1,undefined8 *param_2,int p
 
 
 
-/* FUN_1800986d0 @ 0x1800986d0 */
+// Function: function_control_copy_lambda_b
+// Purpose: std::function control-block copy/move/dispatch helper (lambda B).
+// Description: Implements the control-block behavior for a second captured-lambda
+//              type. Logic mirrors function_control_copy_lambda_a; only the
+//              returned RTTI descriptor differs.
+/* function_control_copy_lambda_b @ 0x1800986d0 */
 
-TypeDescriptor * FUN_1800986d0(TypeDescriptor *param_1,undefined8 *param_2,int param_3)
+TypeDescriptor * function_control_copy_lambda_b(TypeDescriptor *param_1,undefined8 *param_2,int param_3)
 
 {
   void *pvVar1;
@@ -2509,6 +2646,9 @@ TypeDescriptor * FUN_1800986d0(TypeDescriptor *param_1,undefined8 *param_2,int p
 
 /* function_control_copy_vtable @ 0x180098720 */
 
+// Function: function_control_copy_vtable
+// Purpose: Performs function control copy vtable.
+// Description: Implementation of function_control_copy_vtable; see body for parameter and behavior details.
 TypeDescriptor * function_control_copy_vtable(TypeDescriptor *param_1,undefined8 *param_2,int param_3)
 
 {
@@ -2530,6 +2670,9 @@ TypeDescriptor * function_control_copy_vtable(TypeDescriptor *param_1,undefined8
 /* function_copy_callable @ 0x180098760 */
 
 undefined8 *
+// Function: function_copy_callable
+// Purpose: Performs function copy callable.
+// Description: Implementation of function_copy_callable; see body for parameter and behavior details.
 function_copy_callable(undefined8 *param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -2557,6 +2700,9 @@ function_copy_callable(undefined8 *param_1,undefined8 *param_2,undefined8 param_
 
 /* var_string_destroy @ 0x180098800 */
 
+// Function: var_string_destroy
+// Purpose: Performs var string destroy.
+// Description: Implementation of var_string_destroy; see body for parameter and behavior details.
 void var_string_destroy(undefined8 param_1,longlong param_2)
 
 {
@@ -2578,6 +2724,9 @@ void var_string_destroy(undefined8 param_1,longlong param_2)
 
 /* tree_flatten_to_array @ 0x180098870 */
 
+// Function: tree_flatten_to_array
+// Purpose: Performs tree flatten to array.
+// Description: Implementation of tree_flatten_to_array; see body for parameter and behavior details.
 undefined8 * tree_flatten_to_array(longlong *param_1,longlong *param_2,undefined8 *param_3)
 
 {
@@ -2600,6 +2749,9 @@ undefined8 * tree_flatten_to_array(longlong *param_1,longlong *param_2,undefined
 
 /* introsort_pairs @ 0x1800988c0 */
 
+// Function: introsort_pairs
+// Purpose: Performs introsort pairs.
+// Description: Implementation of introsort_pairs; see body for parameter and behavior details.
 void introsort_pairs(longlong *param_1,longlong *param_2,longlong param_3,undefined1 param_4)
 
 {
@@ -2735,6 +2887,9 @@ LAB_180098940:
 
 /* introsort_ptrs @ 0x180098b40 */
 
+// Function: introsort_ptrs
+// Purpose: Performs introsort ptrs.
+// Description: Implementation of introsort_ptrs; see body for parameter and behavior details.
 void introsort_ptrs(longlong *param_1,longlong *param_2,longlong param_3,undefined1 param_4)
 
 {
@@ -2907,6 +3062,9 @@ LAB_180098d37:
 
 /* map_head_init_with_key @ 0x180098e50 */
 
+// Function: map_head_init_with_key
+// Purpose: Performs map head init with key.
+// Description: Implementation of map_head_init_with_key; see body for parameter and behavior details.
 void map_head_init_with_key(undefined8 param_1,undefined8 param_2,longlong *param_3)
 
 {
@@ -2934,6 +3092,9 @@ void map_head_init_with_key(undefined8 param_1,undefined8 param_2,longlong *para
 /* map_checked_lookup @ 0x180098ec0 */
 
 undefined8 *
+// Function: map_checked_lookup
+// Purpose: Performs map checked lookup.
+// Description: Implementation of map_checked_lookup; see body for parameter and behavior details.
 map_checked_lookup(longlong *param_1,undefined8 *param_2,longlong *param_3,void *param_4,
              undefined8 param_5)
 
@@ -3043,6 +3204,9 @@ map_checked_lookup(longlong *param_1,undefined8 *param_2,longlong *param_3,void 
 
 /* tree_head_node_alloc @ 0x1800991b0 */
 
+// Function: tree_head_node_alloc
+// Purpose: Performs tree head node alloc.
+// Description: Implementation of tree_head_node_alloc; see body for parameter and behavior details.
 void tree_head_node_alloc(undefined8 *param_1)
 
 {
@@ -3061,6 +3225,9 @@ void tree_head_node_alloc(undefined8 *param_1)
 /* stl_throw_container_too_long @ 0x1800991f0 */
 
 undefined8 *
+// Function: stl_throw_container_too_long
+// Purpose: Performs stl throw container too long.
+// Description: Implementation of stl_throw_container_too_long; see body for parameter and behavior details.
 stl_throw_container_too_long(longlong *param_1,undefined8 *param_2,char param_3,undefined8 *param_4,
              undefined8 param_5,longlong *param_6)
 
@@ -3199,6 +3366,9 @@ LAB_1800993e9:
 /* map_insert_or_find @ 0x180099420 */
 
 undefined8 *
+// Function: map_insert_or_find
+// Purpose: Performs map insert or find.
+// Description: Implementation of map_insert_or_find; see body for parameter and behavior details.
 map_insert_or_find(longlong *param_1,undefined8 *param_2,char param_3,void *param_4,void *param_5)
 
 {
@@ -3281,6 +3451,9 @@ map_insert_or_find(longlong *param_1,undefined8 *param_2,char param_3,void *para
 
 /* sort_median_of_three @ 0x1800995f0 */
 
+// Function: sort_median_of_three
+// Purpose: Performs sort median of three.
+// Description: Implementation of sort_median_of_three; see body for parameter and behavior details.
 longlong * sort_median_of_three(longlong *param_1,longlong *param_2,longlong *param_3)
 
 {
@@ -3430,6 +3603,9 @@ longlong * sort_median_of_three(longlong *param_1,longlong *param_2,longlong *pa
 
 /* heap_sift_down_ptrs @ 0x1800997f0 */
 
+// Function: heap_sift_down_ptrs
+// Purpose: Performs heap sift down ptrs.
+// Description: Implementation of heap_sift_down_ptrs; see body for parameter and behavior details.
 void heap_sift_down_ptrs(longlong param_1,longlong param_2,longlong param_3,longlong param_4,
                   longlong *param_5)
 
@@ -3518,6 +3694,9 @@ LAB_180099919:
 
 /* heap_sift_down_pairs @ 0x180099940 */
 
+// Function: heap_sift_down_pairs
+// Purpose: Performs heap sift down pairs.
+// Description: Implementation of heap_sift_down_pairs; see body for parameter and behavior details.
 void heap_sift_down_pairs(longlong param_1,longlong param_2,longlong param_3,longlong param_4,
                   longlong *param_5)
 
@@ -3615,9 +3794,15 @@ void heap_sift_down_pairs(longlong param_1,longlong param_2,longlong param_3,lon
 
 
 
-/* FUN_180099af0 @ 0x180099af0 */
+// Function: rgl_string_base_destroy
+// Purpose: Destroys an rglString_base-compatible object and optionally frees it.
+// Description: Sets the vftable back to rglString_base, then calls free on the
+//              object pointer if the low bit of param_2 is set. Returns the
+//              original pointer. This is a distinct entry point from the
+//              string_base_destroy routine used elsewhere.
+/* rgl_string_base_destroy @ 0x180099af0 */
 
-undefined8 * FUN_180099af0(undefined8 *param_1,ulonglong param_2)
+undefined8 * rgl_string_base_destroy(undefined8 *param_1,ulonglong param_2)
 
 {
   *param_1 = rglString_base::vftable;
@@ -3632,6 +3817,9 @@ undefined8 * FUN_180099af0(undefined8 *param_1,ulonglong param_2)
 
 /* fixed_string_assign_warn_3 @ 0x180099b30 */
 
+// Function: fixed_string_assign_warn_3
+// Purpose: Performs fixed string assign warn 3.
+// Description: Implementation of fixed_string_assign_warn_3; see body for parameter and behavior details.
 void fixed_string_assign_warn_3(longlong param_1,char *param_2)
 
 {
@@ -3664,6 +3852,9 @@ void fixed_string_assign_warn_3(longlong param_1,char *param_2)
 
 /* fixed_string_assign_buffer @ 0x180099bb0 */
 
+// Function: fixed_string_assign_buffer
+// Purpose: Performs fixed string assign buffer.
+// Description: Implementation of fixed_string_assign_buffer; see body for parameter and behavior details.
 void fixed_string_assign_buffer(longlong param_1,void *param_2,int param_3)
 
 {
@@ -3681,11 +3872,21 @@ void fixed_string_assign_buffer(longlong param_1,void *param_2,int param_3)
 
 
 
-/* FUN_180099c10 @ 0x180099c10 */
+// Function: const_string_512_replace_substring
+// Purpose: Replaces the first occurrence of a substring in a 512-byte const string.
+// Description: Searches param_1's string for param_2. If found, builds a new
+//              520-byte local buffer containing the text before the match,
+//              the replacement text (param_3), and the text after the match,
+//              then copies the result back into the object's string buffer.
+//              Returns true if a replacement occurred, false otherwise.
+/* const_string_512_replace_substring @ 0x180099c10 */
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
-bool FUN_180099c10(longlong param_1,char *param_2,void *param_3)
+// Function: const_string_512_replace_substring
+// Purpose: Performs const string 512 replace substring.
+// Description: Implementation of const_string_512_replace_substring; see body for parameter and behavior details.
+bool const_string_512_replace_substring(longlong param_1,char *param_2,void *param_3)
 
 {
   char *pcVar1;
@@ -3744,6 +3945,9 @@ bool FUN_180099c10(longlong param_1,char *param_2,void *param_3)
 
 /* particle_asset_info_get @ 0x180099d80 */
 
+// Function: particle_asset_info_get
+// Purpose: Performs particle asset info get.
+// Description: Implementation of particle_asset_info_get; see body for parameter and behavior details.
 undefined8 * particle_asset_info_get(void)
 
 {
@@ -3755,6 +3959,9 @@ undefined8 * particle_asset_info_get(void)
 
 /* asset_type_name_particle @ 0x180099d90 */
 
+// Function: asset_type_name_particle
+// Purpose: Performs asset type name particle.
+// Description: Implementation of asset_type_name_particle; see body for parameter and behavior details.
 char * asset_type_name_particle(void)
 
 {
@@ -3766,6 +3973,9 @@ char * asset_type_name_particle(void)
 
 /* asset_particle_item_create @ 0x180099da0 */
 
+// Function: asset_particle_item_create
+// Purpose: Performs asset particle item create.
+// Description: Implementation of asset_particle_item_create; see body for parameter and behavior details.
 undefined8 * asset_particle_item_create(undefined8 param_1,undefined4 param_2)
 
 {
@@ -3783,6 +3993,9 @@ undefined8 * asset_particle_item_create(undefined8 param_1,undefined4 param_2)
 
 /* skeleton_anim_asset_info_get @ 0x180099e10 */
 
+// Function: skeleton_anim_asset_info_get
+// Purpose: Performs skeleton anim asset info get.
+// Description: Implementation of skeleton_anim_asset_info_get; see body for parameter and behavior details.
 undefined * skeleton_anim_asset_info_get(void)
 
 {
@@ -3794,6 +4007,9 @@ undefined * skeleton_anim_asset_info_get(void)
 
 /* asset_type_name_skeleton_animation @ 0x180099e20 */
 
+// Function: asset_type_name_skeleton_animation
+// Purpose: Performs asset type name skeleton animation.
+// Description: Implementation of asset_type_name_skeleton_animation; see body for parameter and behavior details.
 char * asset_type_name_skeleton_animation(void)
 
 {
@@ -3805,6 +4021,9 @@ char * asset_type_name_skeleton_animation(void)
 
 /* asset_item_is_empty @ 0x180099e30 */
 
+// Function: asset_item_is_empty
+// Purpose: Performs asset item is empty.
+// Description: Implementation of asset_item_is_empty; see body for parameter and behavior details.
 undefined8 asset_item_is_empty(longlong param_1)
 
 {
@@ -3817,6 +4036,9 @@ undefined8 asset_item_is_empty(longlong param_1)
 
 /* asset_skeleton_anim_item_create @ 0x180099e40 */
 
+// Function: asset_skeleton_anim_item_create
+// Purpose: Performs asset skeleton anim item create.
+// Description: Implementation of asset_skeleton_anim_item_create; see body for parameter and behavior details.
 undefined8 * asset_skeleton_anim_item_create(undefined8 param_1,undefined4 param_2)
 
 {
@@ -3834,6 +4056,9 @@ undefined8 * asset_skeleton_anim_item_create(undefined8 param_1,undefined4 param
 
 /* render_get_message_line_manager_mesh @ 0x180099eb0 */
 
+// Function: render_get_message_line_manager_mesh
+// Purpose: Performs render get message line manager mesh.
+// Description: Implementation of render_get_message_line_manager_mesh; see body for parameter and behavior details.
 undefined8 * render_get_message_line_manager_mesh(undefined8 *param_1)
 
 {
@@ -3911,6 +4136,9 @@ undefined8 * render_get_message_line_manager_mesh(undefined8 *param_1)
 
 /* message_line_mesh_destroy @ 0x18009a100 */
 
+// Function: message_line_mesh_destroy
+// Purpose: Performs message line mesh destroy.
+// Description: Implementation of message_line_mesh_destroy; see body for parameter and behavior details.
 void message_line_mesh_destroy(longlong param_1)
 
 {
@@ -3927,6 +4155,9 @@ void message_line_mesh_destroy(longlong param_1)
 
 /* matte_mesh_destroy @ 0x18009a1a0 */
 
+// Function: matte_mesh_destroy
+// Purpose: Performs matte mesh destroy.
+// Description: Implementation of matte_mesh_destroy; see body for parameter and behavior details.
 void matte_mesh_destroy(longlong *param_1)
 
 {
@@ -3956,6 +4187,9 @@ void matte_mesh_destroy(longlong *param_1)
 
 /* overlay_array_destroy @ 0x18009a270 */
 
+// Function: overlay_array_destroy
+// Purpose: Performs overlay array destroy.
+// Description: Implementation of overlay_array_destroy; see body for parameter and behavior details.
 void overlay_array_destroy(longlong param_1)
 
 {
@@ -3968,6 +4202,9 @@ void overlay_array_destroy(longlong param_1)
 
 /* message_line_manager_reset @ 0x18009a2a0 */
 
+// Function: message_line_manager_reset
+// Purpose: Performs message line manager reset.
+// Description: Implementation of message_line_manager_reset; see body for parameter and behavior details.
 void message_line_manager_reset(undefined8 *param_1)
 
 {
@@ -4006,6 +4243,9 @@ void message_line_manager_reset(undefined8 *param_1)
 
 /* message_line_fade_update @ 0x18009a370 */
 
+// Function: message_line_fade_update
+// Purpose: Performs message line fade update.
+// Description: Implementation of message_line_fade_update; see body for parameter and behavior details.
 void message_line_fade_update(float *param_1,float param_2)
 
 {
@@ -4068,6 +4308,9 @@ void message_line_fade_update(float *param_1,float param_2)
 /* WARNING: Removing unreachable block (ram,0x00018009a72d) */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
+// Function: message_line_render_draw
+// Purpose: Performs message line render draw.
+// Description: Implementation of message_line_render_draw; see body for parameter and behavior details.
 void message_line_render_draw(float *param_1,undefined8 param_2,undefined4 *param_3)
 
 {
@@ -4237,6 +4480,9 @@ void message_line_render_draw(float *param_1,undefined8 param_2,undefined4 *para
 
 /* matte_mesh_release_resources @ 0x18009a910 */
 
+// Function: matte_mesh_release_resources
+// Purpose: Performs matte mesh release resources.
+// Description: Implementation of matte_mesh_release_resources; see body for parameter and behavior details.
 void matte_mesh_release_resources(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -4280,6 +4526,9 @@ void matte_mesh_release_resources(longlong param_1,undefined8 param_2,undefined8
 
 /* render_get_matte_mesh @ 0x18009aa10 */
 
+// Function: render_get_matte_mesh
+// Purpose: Performs render get matte mesh.
+// Description: Implementation of render_get_matte_mesh; see body for parameter and behavior details.
 longlong * render_get_matte_mesh(longlong *param_1)
 
 {
@@ -4342,6 +4591,9 @@ longlong * render_get_matte_mesh(longlong *param_1)
 /* render_overlay_manager_init @ 0x18009abd0 */
 
 undefined8 *
+// Function: render_overlay_manager_init
+// Purpose: Performs render overlay manager init.
+// Description: Implementation of render_overlay_manager_init; see body for parameter and behavior details.
 render_overlay_manager_init(undefined8 *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -4409,6 +4661,9 @@ render_overlay_manager_init(undefined8 *param_1,undefined8 param_2,undefined8 pa
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: snapshot_handle_game_minimized
+// Purpose: Performs snapshot handle game minimized.
+// Description: Implementation of snapshot_handle_game_minimized; see body for parameter and behavior details.
 void snapshot_handle_game_minimized(void)
 
 {
@@ -4544,6 +4799,9 @@ LAB_18009aff3:
 
 /* input_warn_cursor_already_locked @ 0x18009b1d0 */
 
+// Function: input_warn_cursor_already_locked
+// Purpose: Performs input warn cursor already locked.
+// Description: Implementation of input_warn_cursor_already_locked; see body for parameter and behavior details.
 void input_warn_cursor_already_locked(void)
 
 {
@@ -4576,6 +4834,9 @@ void input_warn_cursor_already_locked(void)
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
+// Function: render_get_cur_frame_root_render_context
+// Purpose: Performs render get cur frame root render context.
+// Description: Implementation of render_get_cur_frame_root_render_context; see body for parameter and behavior details.
 void render_get_cur_frame_root_render_context(void)
 
 {
@@ -4862,6 +5123,9 @@ void render_get_cur_frame_root_render_context(void)
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
+// Function: render_setup_overlay_temp_buffer
+// Purpose: Performs render setup overlay temp buffer.
+// Description: Implementation of render_setup_overlay_temp_buffer; see body for parameter and behavior details.
 void render_setup_overlay_temp_buffer(ulonglong param_1)
 
 {
@@ -5524,6 +5788,9 @@ void render_setup_overlay_temp_buffer(ulonglong param_1)
 
 /* render_set_resolution @ 0x18009c620 */
 
+// Function: render_set_resolution
+// Purpose: Performs render set resolution.
+// Description: Implementation of render_set_resolution; see body for parameter and behavior details.
 void render_set_resolution(undefined8 param_1,int param_2,int param_3)
 
 {
@@ -5580,6 +5847,9 @@ void render_set_resolution(undefined8 param_1,int param_2,int param_3)
 
 /* render_set_fullscreen_flag @ 0x18009c740 */
 
+// Function: render_set_fullscreen_flag
+// Purpose: Performs render set fullscreen flag.
+// Description: Implementation of render_set_fullscreen_flag; see body for parameter and behavior details.
 void render_set_fullscreen_flag(longlong param_1,char param_2)
 
 {
@@ -5603,6 +5873,9 @@ void render_set_fullscreen_flag(longlong param_1,char param_2)
 
 /* project_world_to_screen @ 0x18009c7a0 */
 
+// Function: project_world_to_screen
+// Purpose: Performs project world to screen.
+// Description: Implementation of project_world_to_screen; see body for parameter and behavior details.
 float project_world_to_screen(float *param_1,float *param_2,float *param_3,float *param_4,int param_5,
                    int param_6,float *param_7)
 
@@ -5640,6 +5913,9 @@ float project_world_to_screen(float *param_1,float *param_2,float *param_3,float
 
 /* reset_entities_frame_flag @ 0x18009c920 */
 
+// Function: reset_entities_frame_flag
+// Purpose: Performs reset entities frame flag.
+// Description: Implementation of reset_entities_frame_flag; see body for parameter and behavior details.
 void reset_entities_frame_flag(void)
 
 {
@@ -5671,6 +5947,9 @@ void reset_entities_frame_flag(void)
 
 /* gather_visible_renderables @ 0x18009c9b0 */
 
+// Function: gather_visible_renderables
+// Purpose: Performs gather visible renderables.
+// Description: Implementation of gather_visible_renderables; see body for parameter and behavior details.
 void gather_visible_renderables(longlong param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -6247,6 +6526,9 @@ LAB_18009d35d:
 
 /* get_entity_at_index @ 0x18009d5a0 */
 
+// Function: get_entity_at_index
+// Purpose: Performs get entity at index.
+// Description: Implementation of get_entity_at_index; see body for parameter and behavior details.
 longlong * get_entity_at_index(undefined8 param_1,longlong *param_2,ulonglong param_3)
 
 {
@@ -6272,6 +6554,9 @@ longlong * get_entity_at_index(undefined8 param_1,longlong *param_2,ulonglong pa
 
 /* enqueue_pointer_warp @ 0x18009d610 */
 
+// Function: enqueue_pointer_warp
+// Purpose: Performs enqueue pointer warp.
+// Description: Implementation of enqueue_pointer_warp; see body for parameter and behavior details.
 void enqueue_pointer_warp(undefined8 param_1,int param_2,int param_3)
 
 {
@@ -6332,6 +6617,9 @@ void enqueue_pointer_warp(undefined8 param_1,int param_2,int param_3)
 
 /* set_speed_factor @ 0x18009d790 */
 
+// Function: set_speed_factor
+// Purpose: Performs set speed factor.
+// Description: Implementation of set_speed_factor; see body for parameter and behavior details.
 void set_speed_factor(undefined8 param_1,float param_2)
 
 {
@@ -6348,6 +6636,9 @@ void set_speed_factor(undefined8 param_1,float param_2)
 
 /* show_global_loading_screen @ 0x18009d7f0 */
 
+// Function: show_global_loading_screen
+// Purpose: Performs show global loading screen.
+// Description: Implementation of show_global_loading_screen; see body for parameter and behavior details.
 void show_global_loading_screen(void)
 
 {
@@ -6424,6 +6715,9 @@ void show_global_loading_screen(void)
 
 /* hide_global_loading_screen @ 0x18009d980 */
 
+// Function: hide_global_loading_screen
+// Purpose: Performs hide global loading screen.
+// Description: Implementation of hide_global_loading_screen; see body for parameter and behavior details.
 void hide_global_loading_screen(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -6465,6 +6759,9 @@ void hide_global_loading_screen(undefined8 param_1,undefined8 param_2,undefined8
 
 /* compute_viewport_aspect @ 0x18009da50 */
 
+// Function: compute_viewport_aspect
+// Purpose: Performs compute viewport aspect.
+// Description: Implementation of compute_viewport_aspect; see body for parameter and behavior details.
 void compute_viewport_aspect(longlong param_1)
 
 {
@@ -6510,6 +6807,9 @@ void compute_viewport_aspect(longlong param_1)
 
 /* render_item_vector_push @ 0x18009db50 */
 
+// Function: render_item_vector_push
+// Purpose: Performs render item vector push.
+// Description: Implementation of render_item_vector_push; see body for parameter and behavior details.
 void render_item_vector_push(longlong *param_1,undefined8 *param_2)
 
 {
@@ -6610,6 +6910,9 @@ LAB_18009dc16:
 
 /* render_item_string_vector_push @ 0x18009dcf0 */
 
+// Function: render_item_string_vector_push
+// Purpose: Performs render item string vector push.
+// Description: Implementation of render_item_string_vector_push; see body for parameter and behavior details.
 void render_item_string_vector_push(longlong *param_1,undefined8 param_2)
 
 {
@@ -6706,6 +7009,9 @@ LAB_18009dd7b:
 
 /* render_item_move_construct @ 0x18009df70 */
 
+// Function: render_item_move_construct
+// Purpose: Performs render item move construct.
+// Description: Implementation of render_item_move_construct; see body for parameter and behavior details.
 undefined1 * render_item_move_construct(undefined1 *param_1,undefined1 *param_2)
 
 {
@@ -6742,6 +7048,9 @@ undefined1 * render_item_move_construct(undefined1 *param_1,undefined1 *param_2)
 /* render_item_copy_construct @ 0x18009e010 */
 
 undefined1 *
+// Function: render_item_copy_construct
+// Purpose: Performs render item copy construct.
+// Description: Implementation of render_item_copy_construct; see body for parameter and behavior details.
 render_item_copy_construct(undefined1 *param_1,undefined1 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -6768,9 +7077,15 @@ render_item_copy_construct(undefined1 *param_1,undefined1 *param_2,undefined8 pa
 
 
 
-/* FUN_18009e080 @ 0x18009e080 */
+// Function: matrix4_inverse_alt
+// Purpose: Computes the inverse of a 4x4 matrix (alternate implementation).
+// Description: Given a column-major 4x4 matrix in param_1, writes its inverse
+//              into param_2. Computes cofactors/transposed adjugate, then
+//              divides by the determinant if non-zero. This entry point is a
+//              duplicate of the matrix inverse logic found at 0x18008d850.
+/* matrix4_inverse_alt @ 0x18009e080 */
 
-void FUN_18009e080(float *param_1,float *param_2)
+void matrix4_inverse_alt(float *param_1,float *param_2)
 
 {
   float fVar1;
@@ -6877,6 +7192,9 @@ void FUN_18009e080(float *param_1,float *param_2)
 
 /* matrix4_multiply @ 0x18009e630 */
 
+// Function: matrix4_multiply
+// Purpose: Performs matrix4 multiply.
+// Description: Implementation of matrix4_multiply; see body for parameter and behavior details.
 float * matrix4_multiply(float *param_1,float *param_2,float *param_3)
 
 {
@@ -6961,6 +7279,9 @@ float * matrix4_multiply(float *param_1,float *param_2,float *param_3)
 
 /* unpack_color_xyz @ 0x18009ea40 */
 
+// Function: unpack_color_xyz
+// Purpose: Performs unpack color xyz.
+// Description: Implementation of unpack_color_xyz; see body for parameter and behavior details.
 uint * unpack_color_xyz(longlong param_1,uint *param_2)
 
 {
@@ -6985,6 +7306,9 @@ uint * unpack_color_xyz(longlong param_1,uint *param_2)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: set_object_name
+// Purpose: Performs set object name.
+// Description: Implementation of set_object_name; see body for parameter and behavior details.
 void set_object_name(longlong param_1,char *param_2)
 
 {
@@ -7028,6 +7352,9 @@ void set_object_name(longlong param_1,char *param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
+// Function: camera_init_defaults
+// Purpose: Performs camera init defaults.
+// Description: Implementation of camera_init_defaults; see body for parameter and behavior details.
 longlong camera_init_defaults(longlong param_1)
 
 {
@@ -7083,6 +7410,9 @@ longlong camera_init_defaults(longlong param_1)
 
 /* set_renderable_material @ 0x18009ec60 */
 
+// Function: set_renderable_material
+// Purpose: Performs set renderable material.
+// Description: Implementation of set_renderable_material; see body for parameter and behavior details.
 void set_renderable_material(longlong param_1,longlong param_2)
 
 {
@@ -7105,6 +7435,9 @@ void set_renderable_material(longlong param_1,longlong param_2)
 
 /* mesh_operation_wrapper @ 0x18009ec90 */
 
+// Function: mesh_operation_wrapper
+// Purpose: Performs mesh operation wrapper.
+// Description: Implementation of mesh_operation_wrapper; see body for parameter and behavior details.
 void mesh_operation_wrapper(longlong *param_1,undefined8 param_2)
 
 {
@@ -7170,6 +7503,9 @@ void mesh_operation_wrapper(longlong *param_1,undefined8 param_2)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: find_mesh_resource
+// Purpose: Performs find mesh resource.
+// Description: Implementation of find_mesh_resource; see body for parameter and behavior details.
 undefined8 find_mesh_resource(undefined8 param_1,undefined8 param_2,char *param_3)
 
 {
@@ -7213,6 +7549,9 @@ undefined8 find_mesh_resource(undefined8 param_1,undefined8 param_2,char *param_
 
 /* set_color_rgba @ 0x18009eed0 */
 
+// Function: set_color_rgba
+// Purpose: Performs set color rgba.
+// Description: Implementation of set_color_rgba; see body for parameter and behavior details.
 void set_color_rgba(longlong param_1,uint param_2)
 
 {
@@ -7237,6 +7576,9 @@ void set_color_rgba(longlong param_1,uint param_2)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: find_material_resource
+// Purpose: Performs find material resource.
+// Description: Implementation of find_material_resource; see body for parameter and behavior details.
 undefined8 find_material_resource(undefined8 param_1,undefined8 param_2,char *param_3,undefined1 param_4)
 
 {
@@ -7278,6 +7620,9 @@ undefined8 find_material_resource(undefined8 param_1,undefined8 param_2,char *pa
 
 /* mesh_merger_check_skinning_wrapper @ 0x18009f050 */
 
+// Function: mesh_merger_check_skinning_wrapper
+// Purpose: Performs mesh merger check skinning wrapper.
+// Description: Implementation of mesh_merger_check_skinning_wrapper; see body for parameter and behavior details.
 void mesh_merger_check_skinning_wrapper(longlong *param_1,undefined8 param_2,undefined8 param_3)
 
 {
@@ -7347,6 +7692,9 @@ void mesh_merger_check_skinning_wrapper(longlong *param_1,undefined8 param_2,und
 
 /* clear_object_vector @ 0x18009f1d0 */
 
+// Function: clear_object_vector
+// Purpose: Performs clear object vector.
+// Description: Implementation of clear_object_vector; see body for parameter and behavior details.
 longlong clear_object_vector(longlong param_1,longlong param_2)
 
 {
@@ -7388,6 +7736,9 @@ longlong clear_object_vector(longlong param_1,longlong param_2)
 
 /* init_pair_zero @ 0x18009f290 */
 
+// Function: init_pair_zero
+// Purpose: Performs init pair zero.
+// Description: Implementation of init_pair_zero; see body for parameter and behavior details.
 undefined8 * init_pair_zero(undefined8 *param_1)
 
 {
@@ -7401,6 +7752,9 @@ undefined8 * init_pair_zero(undefined8 *param_1)
 
 /* imgui_draw_list_init @ 0x18009f2a0 */
 
+// Function: imgui_draw_list_init
+// Purpose: Performs imgui draw list init.
+// Description: Implementation of imgui_draw_list_init; see body for parameter and behavior details.
 undefined8 * imgui_draw_list_init(undefined8 *param_1,undefined8 param_2)
 
 {
@@ -7437,6 +7791,9 @@ undefined8 * imgui_draw_list_init(undefined8 *param_1,undefined8 param_2)
 
 /* release_two_members @ 0x18009f370 */
 
+// Function: release_two_members
+// Purpose: Performs release two members.
+// Description: Implementation of release_two_members; see body for parameter and behavior details.
 void release_two_members(longlong param_1)
 
 {
@@ -7460,6 +7817,9 @@ void release_two_members(longlong param_1)
 
 /* profile_get_average @ 0x18009f3d0 */
 
+// Function: profile_get_average
+// Purpose: Performs profile get average.
+// Description: Implementation of profile_get_average; see body for parameter and behavior details.
 float profile_get_average(void)
 
 {
@@ -7620,6 +7980,9 @@ LAB_18009f5da:
 
 /* profile_get_max @ 0x18009f670 */
 
+// Function: profile_get_max
+// Purpose: Performs profile get max.
+// Description: Implementation of profile_get_max; see body for parameter and behavior details.
 float profile_get_max(void)
 
 {
@@ -7783,6 +8146,9 @@ LAB_18009f87a:
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
+// Function: profile_overlay_init
+// Purpose: Performs profile overlay init.
+// Description: Implementation of profile_overlay_init; see body for parameter and behavior details.
 void profile_overlay_init(undefined8 param_1,int param_2,int param_3)
 
 {
@@ -7903,6 +8269,9 @@ void profile_overlay_init(undefined8 param_1,int param_2,int param_3)
 
 /* profile_record_timing @ 0x18009fc70 */
 
+// Function: profile_record_timing
+// Purpose: Performs profile record timing.
+// Description: Implementation of profile_record_timing; see body for parameter and behavior details.
 void profile_record_timing(undefined8 param_1,longlong param_2,longlong param_3,char param_4)
 
 {
@@ -7999,6 +8368,9 @@ void profile_record_timing(undefined8 param_1,longlong param_2,longlong param_3,
 
 /* profile_clear_entry @ 0x18009ff10 */
 
+// Function: profile_clear_entry
+// Purpose: Performs profile clear entry.
+// Description: Implementation of profile_clear_entry; see body for parameter and behavior details.
 void profile_clear_entry(void)
 
 {
@@ -8127,6 +8499,9 @@ LAB_18009ffea:
 
 /* profile_update_timing @ 0x1800a0110 */
 
+// Function: profile_update_timing
+// Purpose: Performs profile update timing.
+// Description: Implementation of profile_update_timing; see body for parameter and behavior details.
 void profile_update_timing(undefined8 param_1,longlong param_2,undefined8 *param_3)
 
 {
@@ -8553,6 +8928,9 @@ LAB_1800a09d4:
 
 /* profile_entry_value_less @ 0x1800a0a20 */
 
+// Function: profile_entry_value_less
+// Purpose: Performs profile entry value less.
+// Description: Implementation of profile_entry_value_less; see body for parameter and behavior details.
 bool profile_entry_value_less(longlong *param_1,longlong param_2,longlong param_3)
 
 {
@@ -8594,6 +8972,9 @@ bool profile_entry_value_less(longlong *param_1,longlong param_2,longlong param_
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
+// Function: profile_render_ui
+// Purpose: Performs profile render ui.
+// Description: Implementation of profile_render_ui; see body for parameter and behavior details.
 void profile_render_ui(undefined8 param_1,longlong param_2,longlong param_3,char param_4)
 
 {
@@ -9387,6 +9768,9 @@ LAB_1800a1c91:
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: profile_save_stutter_info_xml
+// Purpose: Performs profile save stutter info xml.
+// Description: Implementation of profile_save_stutter_info_xml; see body for parameter and behavior details.
 void profile_save_stutter_info_xml(longlong param_1,undefined ***param_2,undefined ***param_3)
 
 {
@@ -9941,6 +10325,9 @@ LAB_1800a230a:
 
 /* profile_int_value_less @ 0x1800a28d0 */
 
+// Function: profile_int_value_less
+// Purpose: Performs profile int value less.
+// Description: Implementation of profile_int_value_less; see body for parameter and behavior details.
 undefined8 profile_int_value_less(longlong *param_1,int param_2,int param_3)
 
 {
@@ -9993,6 +10380,9 @@ LAB_1800a2950:
 
 /* render_state_snapshot_clone @ 0x1800a2970 */
 
+// Function: render_state_snapshot_clone
+// Purpose: Performs render state snapshot clone.
+// Description: Implementation of render_state_snapshot_clone; see body for parameter and behavior details.
 void render_state_snapshot_clone(undefined1 *param_1)
 
 {
@@ -10050,6 +10440,9 @@ void render_state_snapshot_clone(undefined1 *param_1)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: imgui_render
+// Purpose: Performs imgui render.
+// Description: Implementation of imgui_render; see body for parameter and behavior details.
 void imgui_render(longlong *param_1,int param_2,int param_3,undefined8 param_4)
 
 {
@@ -10308,6 +10701,9 @@ void imgui_render(longlong *param_1,int param_2,int param_3,undefined8 param_4)
 /* WARNING: Removing unreachable block (ram,0x0001800a3310) */
 /* WARNING: Removing unreachable block (ram,0x0001800a33a9) */
 
+// Function: imgui_set_show_flags
+// Purpose: Performs imgui set show flags.
+// Description: Implementation of imgui_set_show_flags; see body for parameter and behavior details.
 void imgui_set_show_flags(longlong param_1)
 
 {
@@ -10483,6 +10879,9 @@ void imgui_set_show_flags(longlong param_1)
 /* WARNING: Removing unreachable block (ram,0x0001800a3be3) */
 /* WARNING: Removing unreachable block (ram,0x0001800a3ab6) */
 
+// Function: imgui_render_draw_lists
+// Purpose: Performs imgui render draw lists.
+// Description: Implementation of imgui_render_draw_lists; see body for parameter and behavior details.
 void imgui_render_draw_lists(longlong param_1,longlong param_2)
 
 {
@@ -10606,9 +11005,9 @@ void imgui_render_draw_lists(longlong param_1,longlong param_2)
         local_278 = (longlong *)0x10000010001;
         _eh_vector_constructor_iterator_(local_238,8,0x10,ptr_holder_init_null,refcounted_release);
         local_2b0 = (longlong *)0x0;
-        FUN_18023b060(local_1b8,*(undefined8 *)(*(longlong *)(param_1 + 0x10) + 0x18),&local_278,
+        log_gpu_lock_buffer_failure(local_1b8,*(undefined8 *)(*(longlong *)(param_1 + 0x10) + 0x18),&local_278,
                       local_238);
-        FUN_18023b570(&local_268,*(undefined8 *)(*(longlong *)(param_1 + 0x18) + 0x18));
+        handle_gpu_lock_buffer_failure(&local_268,*(undefined8 *)(*(longlong *)(param_1 + 0x18) + 0x18));
         plVar19 = local_2b0;
         puVar27 = *(undefined4 **)(local_238[*(int *)(DAT_180d91cf8 + 0x8c)] + 0x10);
         puVar29 = *(undefined4 **)(local_238[*(int *)(DAT_180d91cf8 + 0x80)] + 0x10);
@@ -10691,9 +11090,9 @@ void imgui_render_draw_lists(longlong param_1,longlong param_2)
             param_1 = local_298;
           } while (local_2c8 < *(int *)(local_2a8 + 0x10));
         }
-        uVar37 = FUN_18023b3d0(local_2b8,*(undefined8 *)(*(longlong *)(param_1 + 0x10) + 0x18),
+        uVar37 = unclassified_proc_18023b3d0(local_2b8,*(undefined8 *)(*(longlong *)(param_1 + 0x10) + 0x18),
                                local_238);
-        FUN_18023b6c0(uVar37,*(undefined8 *)(*(longlong *)(param_1 + 0x18) + 0x18),&local_2b0);
+        unclassified_proc_18023b6c0(uVar37,*(undefined8 *)(*(longlong *)(param_1 + 0x18) + 0x18),&local_2b0);
         lVar17 = *(longlong *)(DAT_180d91cf8 + 0x1cd8);
         lVar23 = *(longlong *)(DAT_180d91cf8 + 0x1ca8);
         plVar21 = *(longlong **)(lVar17 + 0x8420);
@@ -10928,6 +11327,9 @@ void imgui_render_draw_lists(longlong param_1,longlong param_2)
 
 /* array_destructor_invoke @ 0x1800a3f60 */
 
+// Function: array_destructor_invoke
+// Purpose: Performs array destructor invoke.
+// Description: Implementation of array_destructor_invoke; see body for parameter and behavior details.
 void array_destructor_invoke(void *param_1)
 
 {
@@ -10943,6 +11345,9 @@ void array_destructor_invoke(void *param_1)
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
+// Function: imgui_update_ortho_projection
+// Purpose: Performs imgui update ortho projection.
+// Description: Implementation of imgui_update_ortho_projection; see body for parameter and behavior details.
 void imgui_update_ortho_projection(longlong param_1,float param_2,float param_3)
 
 {
@@ -11134,6 +11539,9 @@ void imgui_update_ortho_projection(longlong param_1,float param_2,float param_3)
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 undefined1 *
+// Function: imgui_get_resource_path
+// Purpose: Performs imgui get resource path.
+// Description: Implementation of imgui_get_resource_path; see body for parameter and behavior details.
 imgui_get_resource_path(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -11169,6 +11577,9 @@ imgui_get_resource_path(undefined8 param_1,undefined8 param_2,undefined8 param_3
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 undefined1
+// Function: imgui_texture_preview_widget
+// Purpose: Performs imgui texture preview widget.
+// Description: Implementation of imgui_texture_preview_widget; see body for parameter and behavior details.
 imgui_texture_preview_widget(undefined8 param_1,longlong param_2,undefined1 *param_3,undefined8 *param_4)
 
 {
@@ -11226,6 +11637,9 @@ imgui_texture_preview_widget(undefined8 param_1,longlong param_2,undefined1 *par
 /* WARNING: Function: _alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: xml_begin_document
+// Purpose: Performs xml begin document.
+// Description: Implementation of xml_begin_document; see body for parameter and behavior details.
 void xml_begin_document(undefined8 param_1,undefined8 param_2,undefined8 *param_3,longlong param_4,
                   undefined8 param_5)
 
@@ -11371,6 +11785,9 @@ void xml_begin_document(undefined8 param_1,undefined8 param_2,undefined8 *param_
 
 /* xml_write_scope_element @ 0x1800a46d0 */
 
+// Function: xml_write_scope_element
+// Purpose: Performs xml write scope element.
+// Description: Implementation of xml_write_scope_element; see body for parameter and behavior details.
 void xml_write_scope_element(undefined8 param_1,undefined8 param_2,longlong param_3,longlong param_4,
                   longlong param_5)
 
@@ -11530,6 +11947,9 @@ void xml_write_scope_element(undefined8 param_1,undefined8 param_2,longlong para
 
 /* profile_build_scope_tree @ 0x1800a49d0 */
 
+// Function: profile_build_scope_tree
+// Purpose: Performs profile build scope tree.
+// Description: Implementation of profile_build_scope_tree; see body for parameter and behavior details.
 void profile_build_scope_tree(undefined8 param_1,undefined8 *param_2,longlong param_3,longlong *param_4,
                   int param_5)
 
@@ -11876,6 +12296,9 @@ LAB_1800a4f66:
 
 /* profiler_data_construct @ 0x1800a5060 */
 
+// Function: profiler_data_construct
+// Purpose: Performs profiler data construct.
+// Description: Implementation of profiler_data_construct; see body for parameter and behavior details.
 longlong profiler_data_construct(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -11940,6 +12363,9 @@ longlong profiler_data_construct(longlong param_1,undefined8 param_2,undefined8 
 
 /* profile_scope_average_time @ 0x1800a51a0 */
 
+// Function: profile_scope_average_time
+// Purpose: Performs profile scope average time.
+// Description: Implementation of profile_scope_average_time; see body for parameter and behavior details.
 float profile_scope_average_time(longlong param_1,longlong param_2)
 
 {
@@ -11980,6 +12406,9 @@ float profile_scope_average_time(longlong param_1,longlong param_2)
 
 /* render_quality_flags_snapshot @ 0x1800a5250 */
 
+// Function: render_quality_flags_snapshot
+// Purpose: Performs render quality flags snapshot.
+// Description: Implementation of render_quality_flags_snapshot; see body for parameter and behavior details.
 void render_quality_flags_snapshot(undefined8 *param_1)
 
 {
@@ -12162,6 +12591,9 @@ void render_quality_flags_snapshot(undefined8 *param_1)
 
 /* render_apply_feature_flags @ 0x1800a5570 */
 
+// Function: render_apply_feature_flags
+// Purpose: Performs render apply feature flags.
+// Description: Implementation of render_apply_feature_flags; see body for parameter and behavior details.
 void render_apply_feature_flags(undefined4 *param_1)
 
 {
@@ -12246,6 +12678,9 @@ void render_apply_feature_flags(undefined4 *param_1)
 
 /* string_map_find_or_insert @ 0x1800a56f0 */
 
+// Function: string_map_find_or_insert
+// Purpose: Performs string map find or insert.
+// Description: Implementation of string_map_find_or_insert; see body for parameter and behavior details.
 undefined8 * string_map_find_or_insert(undefined8 *param_1,longlong param_2)
 
 {
@@ -12325,6 +12760,9 @@ LAB_1800a57b7:
 
 /* string_map_find_or_insert_b @ 0x1800a57f0 */
 
+// Function: string_map_find_or_insert_b
+// Purpose: Performs string map find or insert b.
+// Description: Implementation of string_map_find_or_insert_b; see body for parameter and behavior details.
 undefined8 * string_map_find_or_insert_b(undefined8 *param_1,longlong param_2)
 
 {
@@ -12404,6 +12842,9 @@ LAB_1800a58b7:
 
 /* string_map_emplace_hint @ 0x1800a58f0 */
 
+// Function: string_map_emplace_hint
+// Purpose: Performs string map emplace hint.
+// Description: Implementation of string_map_emplace_hint; see body for parameter and behavior details.
 longlong * string_map_emplace_hint(longlong *param_1,longlong param_2,undefined8 param_3,ulonglong param_4)
 
 {
@@ -12542,6 +12983,9 @@ LAB_1800a5abb:
 
 /* string_map_emplace_hint_b @ 0x1800a5ad0 */
 
+// Function: string_map_emplace_hint_b
+// Purpose: Performs string map emplace hint b.
+// Description: Implementation of string_map_emplace_hint_b; see body for parameter and behavior details.
 longlong * string_map_emplace_hint_b(longlong *param_1,longlong param_2,undefined8 param_3,ulonglong param_4)
 
 {
@@ -12680,6 +13124,9 @@ LAB_1800a5c9b:
 
 /* string_map_find_or_insert_c @ 0x1800a5cb0 */
 
+// Function: string_map_find_or_insert_c
+// Purpose: Performs string map find or insert c.
+// Description: Implementation of string_map_find_or_insert_c; see body for parameter and behavior details.
 undefined8 * string_map_find_or_insert_c(undefined8 *param_1,longlong param_2)
 
 {
@@ -12759,6 +13206,9 @@ LAB_1800a5d77:
 
 /* string_map_find_or_insert_d @ 0x1800a5db0 */
 
+// Function: string_map_find_or_insert_d
+// Purpose: Performs string map find or insert d.
+// Description: Implementation of string_map_find_or_insert_d; see body for parameter and behavior details.
 undefined8 * string_map_find_or_insert_d(undefined8 *param_1,longlong param_2)
 
 {
@@ -12838,6 +13288,9 @@ LAB_1800a5e77:
 
 /* map_int_find_or_insert @ 0x1800a5eb0 */
 
+// Function: map_int_find_or_insert
+// Purpose: Performs map int find or insert.
+// Description: Implementation of map_int_find_or_insert; see body for parameter and behavior details.
 longlong map_int_find_or_insert(undefined8 *param_1,int *param_2,undefined8 *param_3)
 
 {
@@ -12873,6 +13326,9 @@ longlong map_int_find_or_insert(undefined8 *param_1,int *param_2,undefined8 *par
 
 /* string_pair_construct @ 0x1800a5f20 */
 
+// Function: string_pair_construct
+// Purpose: Performs string pair construct.
+// Description: Implementation of string_pair_construct; see body for parameter and behavior details.
 longlong string_pair_construct(longlong param_1,undefined8 param_2,undefined8 param_3)
 
 {
@@ -12886,6 +13342,9 @@ longlong string_pair_construct(longlong param_1,undefined8 param_2,undefined8 pa
 
 /* gpu_buffer_create_non_pooled @ 0x1800a5f70 */
 
+// Function: gpu_buffer_create_non_pooled
+// Purpose: Performs gpu buffer create non pooled.
+// Description: Implementation of gpu_buffer_create_non_pooled; see body for parameter and behavior details.
 longlong * gpu_buffer_create_non_pooled(undefined8 param_1,longlong *param_2,undefined8 param_3,undefined4 param_4)
 
 {
@@ -12923,7 +13382,7 @@ longlong * gpu_buffer_create_non_pooled(undefined8 param_1,longlong *param_2,und
   cVar4 = s_Resource_Buffers_non_pooled__180adfd38[0x1c];
   pcVar7[0x1c] = s_Resource_Buffers_non_pooled__180adfd38[0x1c];
   local_38 = 0x1c;
-  FUN_1802378d0(cVar4,param_4,&local_48);
+  unclassified_proc_1802378d0(cVar4,param_4,&local_48);
   local_48 = rglVarString::vftable;
   if (local_40 != (char *)0x0) {
     FUN_18074b280();
@@ -12945,6 +13404,9 @@ longlong * gpu_buffer_create_non_pooled(undefined8 param_1,longlong *param_2,und
 /* string_map_insert_node @ 0x1800a60c0 */
 
 undefined8 *
+// Function: string_map_insert_node
+// Purpose: Performs string map insert node.
+// Description: Implementation of string_map_insert_node; see body for parameter and behavior details.
 string_map_insert_node(longlong *param_1,undefined8 *param_2,undefined8 param_3,longlong *param_4,
              longlong param_5)
 
@@ -13107,6 +13569,9 @@ LAB_1800a632a:
 /* string_map_insert_node_b @ 0x1800a6350 */
 
 undefined8 *
+// Function: string_map_insert_node_b
+// Purpose: Performs string map insert node b.
+// Description: Implementation of string_map_insert_node_b; see body for parameter and behavior details.
 string_map_insert_node_b(longlong *param_1,undefined8 *param_2,undefined8 param_3,longlong *param_4,
              longlong param_5)
 
@@ -13182,6 +13647,9 @@ LAB_1800a6464:
 /* map_insert_hint_str_48 @ 0x1800a64a0 */
 
 undefined8 *
+// Function: map_insert_hint_str_48
+// Purpose: Performs map insert hint str 48.
+// Description: Implementation of map_insert_hint_str_48; see body for parameter and behavior details.
 map_insert_hint_str_48(longlong *param_1,undefined8 *param_2,undefined8 param_3,longlong *param_4,
              longlong param_5)
 
@@ -13344,6 +13812,9 @@ LAB_1800a6707:
 /* map_insert_hint_str_1c0 @ 0x1800a6730 */
 
 undefined8 *
+// Function: map_insert_hint_str_1c0
+// Purpose: Performs map insert hint str 1c0.
+// Description: Implementation of map_insert_hint_str_1c0; see body for parameter and behavior details.
 map_insert_hint_str_1c0(longlong *param_1,undefined8 *param_2,undefined8 param_3,longlong *param_4,
              longlong param_5)
 
@@ -13506,6 +13977,9 @@ LAB_1800a699d:
 /* map_insert_hint_int_28 @ 0x1800a69c0 */
 
 undefined8 *
+// Function: map_insert_hint_int_28
+// Purpose: Performs map insert hint int 28.
+// Description: Implementation of map_insert_hint_int_28; see body for parameter and behavior details.
 map_insert_hint_int_28(longlong *param_1,undefined8 *param_2,undefined8 param_3,longlong *param_4,
              int *param_5)
 
@@ -13586,6 +14060,9 @@ LAB_1800a6af7:
 
 /* sort_int_by_score @ 0x1800a6b10 */
 
+// Function: sort_int_by_score
+// Purpose: Performs sort int by score.
+// Description: Implementation of sort_int_by_score; see body for parameter and behavior details.
 void sort_int_by_score(int *param_1,int *param_2,undefined8 *param_3)
 
 {
@@ -13678,6 +14155,9 @@ LAB_1800a6c3a:
 /* map_insert_node_str_48a @ 0x1800a6c70 */
 
 longlong *
+// Function: map_insert_node_str_48a
+// Purpose: Performs map insert node str 48a.
+// Description: Implementation of map_insert_node_str_48a; see body for parameter and behavior details.
 map_insert_node_str_48a(longlong param_1,longlong *param_2,longlong param_3,undefined8 param_4,
              longlong param_5)
 
@@ -13723,6 +14203,9 @@ LAB_1800a6ce4:
 
 /* map_emplace_str_70 @ 0x1800a6d50 */
 
+// Function: map_emplace_str_70
+// Purpose: Performs map emplace str 70.
+// Description: Implementation of map_emplace_str_70; see body for parameter and behavior details.
 longlong * map_emplace_str_70(undefined8 *param_1,longlong *param_2,undefined8 param_3,longlong param_4)
 
 {
@@ -13837,6 +14320,9 @@ LAB_1800a6e80:
 /* map_insert_node_str_70 @ 0x1800a6f20 */
 
 longlong *
+// Function: map_insert_node_str_70
+// Purpose: Performs map insert node str 70.
+// Description: Implementation of map_insert_node_str_70; see body for parameter and behavior details.
 map_insert_node_str_70(longlong param_1,longlong *param_2,longlong param_3,undefined8 param_4,
              longlong param_5)
 
@@ -13890,6 +14376,9 @@ LAB_1800a6f95:
 
 /* map_emplace_str_60 @ 0x1800a7020 */
 
+// Function: map_emplace_str_60
+// Purpose: Performs map emplace str 60.
+// Description: Implementation of map_emplace_str_60; see body for parameter and behavior details.
 longlong * map_emplace_str_60(undefined8 *param_1,longlong *param_2,undefined8 param_3,longlong param_4)
 
 {
@@ -13999,6 +14488,9 @@ LAB_1800a7150:
 /* map_insert_node_str_60 @ 0x1800a71f0 */
 
 longlong *
+// Function: map_insert_node_str_60
+// Purpose: Performs map insert node str 60.
+// Description: Implementation of map_insert_node_str_60; see body for parameter and behavior details.
 map_insert_node_str_60(longlong param_1,longlong *param_2,longlong param_3,undefined8 param_4,
              longlong param_5)
 
@@ -14048,6 +14540,9 @@ LAB_1800a7265:
 /* map_insert_node_str_48b @ 0x1800a72f0 */
 
 longlong *
+// Function: map_insert_node_str_48b
+// Purpose: Performs map insert node str 48b.
+// Description: Implementation of map_insert_node_str_48b; see body for parameter and behavior details.
 map_insert_node_str_48b(longlong param_1,longlong *param_2,longlong param_3,undefined8 param_4,
              longlong param_5)
 
@@ -14094,6 +14589,9 @@ LAB_1800a7365:
 /* map_insert_node_str_1c0 @ 0x1800a73d0 */
 
 longlong *
+// Function: map_insert_node_str_1c0
+// Purpose: Performs map insert node str 1c0.
+// Description: Implementation of map_insert_node_str_1c0; see body for parameter and behavior details.
 map_insert_node_str_1c0(longlong param_1,longlong *param_2,longlong param_3,undefined8 param_4,
              longlong param_5)
 
@@ -14140,6 +14638,9 @@ LAB_1800a7445:
 /* map_insert_node_int_28 @ 0x1800a74b0 */
 
 longlong *
+// Function: map_insert_node_int_28
+// Purpose: Performs map insert node int 28.
+// Description: Implementation of map_insert_node_int_28; see body for parameter and behavior details.
 map_insert_node_int_28(longlong param_1,longlong *param_2,longlong param_3,char param_4,int *param_5)
 
 {
@@ -14166,6 +14667,9 @@ map_insert_node_int_28(longlong param_1,longlong *param_2,longlong param_3,char 
 
 /* insertion_sort_ptr_by_score @ 0x1800a7550 */
 
+// Function: insertion_sort_ptr_by_score
+// Purpose: Performs insertion sort ptr by score.
+// Description: Implementation of insertion_sort_ptr_by_score; see body for parameter and behavior details.
 void insertion_sort_ptr_by_score(longlong *param_1,longlong *param_2,longlong param_3)
 
 {
@@ -14240,6 +14744,9 @@ void insertion_sort_ptr_by_score(longlong *param_1,longlong *param_2,longlong pa
 
 /* insertion_sort_int_by_score @ 0x1800a76a0 */
 
+// Function: insertion_sort_int_by_score
+// Purpose: Performs insertion sort int by score.
+// Description: Implementation of insertion_sort_int_by_score; see body for parameter and behavior details.
 void insertion_sort_int_by_score(int *param_1,int *param_2,undefined8 *param_3)
 
 {
@@ -14312,6 +14819,9 @@ LAB_1800a7768:
 
 /* introsort_ptr_by_score @ 0x1800a77b0 */
 
+// Function: introsort_ptr_by_score
+// Purpose: Performs introsort ptr by score.
+// Description: Implementation of introsort_ptr_by_score; see body for parameter and behavior details.
 void introsort_ptr_by_score(undefined8 *param_1,longlong param_2,longlong param_3,undefined8 param_4)
 
 {
@@ -14376,6 +14886,9 @@ LAB_1800a787c:
 
 /* introsort_int_by_score @ 0x1800a7900 */
 
+// Function: introsort_int_by_score
+// Purpose: Performs introsort int by score.
+// Description: Implementation of introsort_int_by_score; see body for parameter and behavior details.
 void introsort_int_by_score(undefined4 *param_1,longlong param_2,longlong param_3,undefined8 param_4)
 
 {
@@ -14440,6 +14953,9 @@ LAB_1800a79c5:
 
 /* introsort_ptr_by_double @ 0x1800a7a40 */
 
+// Function: introsort_ptr_by_double
+// Purpose: Performs introsort ptr by double.
+// Description: Implementation of introsort_ptr_by_double; see body for parameter and behavior details.
 void introsort_ptr_by_double(longlong *param_1,longlong *param_2,longlong param_3,undefined1 param_4)
 
 {
@@ -14517,6 +15033,9 @@ void introsort_ptr_by_double(longlong *param_1,longlong *param_2,longlong param_
 
 /* introsort_float @ 0x1800a7ba0 */
 
+// Function: introsort_float
+// Purpose: Performs introsort float.
+// Description: Implementation of introsort_float; see body for parameter and behavior details.
 void introsort_float(float *param_1,float *param_2,longlong param_3)
 
 {
@@ -14583,6 +15102,9 @@ void introsort_float(float *param_1,float *param_2,longlong param_3)
 
 /* insertion_sort_float @ 0x1800a7cb0 */
 
+// Function: insertion_sort_float
+// Purpose: Performs insertion sort float.
+// Description: Implementation of insertion_sort_float; see body for parameter and behavior details.
 void insertion_sort_float(float *param_1,float *param_2)
 
 {
@@ -14616,6 +15138,9 @@ void insertion_sort_float(float *param_1,float *param_2)
 
 /* heapsort_ptr_by_score @ 0x1800a7d00 */
 
+// Function: heapsort_ptr_by_score
+// Purpose: Performs heapsort ptr by score.
+// Description: Implementation of heapsort_ptr_by_score; see body for parameter and behavior details.
 void heapsort_ptr_by_score(longlong *param_1,longlong *param_2,longlong *param_3,longlong param_4)
 
 {
@@ -14709,6 +15234,9 @@ void heapsort_ptr_by_score(longlong *param_1,longlong *param_2,longlong *param_3
 
 /* heapsort_int_by_score @ 0x1800a7f00 */
 
+// Function: heapsort_int_by_score
+// Purpose: Performs heapsort int by score.
+// Description: Implementation of heapsort_int_by_score; see body for parameter and behavior details.
 void heapsort_int_by_score(int *param_1,int *param_2,int *param_3,undefined8 *param_4)
 
 {
@@ -14804,6 +15332,9 @@ LAB_1800a8029:
 
 /* heapsort_ptr_by_double @ 0x1800a80e0 */
 
+// Function: heapsort_ptr_by_double
+// Purpose: Performs heapsort ptr by double.
+// Description: Implementation of heapsort_ptr_by_double; see body for parameter and behavior details.
 void heapsort_ptr_by_double(longlong *param_1,longlong *param_2,longlong *param_3)
 
 {
@@ -14952,6 +15483,9 @@ void heapsort_ptr_by_double(longlong *param_1,longlong *param_2,longlong *param_
 
 /* heapsort_float @ 0x1800a83a0 */
 
+// Function: heapsort_float
+// Purpose: Performs heapsort float.
+// Description: Implementation of heapsort_float; see body for parameter and behavior details.
 void heapsort_float(float *param_1,float *param_2,float *param_3)
 
 {
@@ -15087,6 +15621,9 @@ void heapsort_float(float *param_1,float *param_2,float *param_3)
 
 /* partition_ptr_by_score @ 0x1800a8640 */
 
+// Function: partition_ptr_by_score
+// Purpose: Performs partition ptr by score.
+// Description: Implementation of partition_ptr_by_score; see body for parameter and behavior details.
 longlong * partition_ptr_by_score(longlong *param_1,longlong *param_2,longlong *param_3,longlong param_4)
 
 {
@@ -15181,6 +15718,9 @@ longlong * partition_ptr_by_score(longlong *param_1,longlong *param_2,longlong *
 
 /* partition_int_by_score @ 0x1800a87b0 */
 
+// Function: partition_int_by_score
+// Purpose: Performs partition int by score.
+// Description: Implementation of partition_int_by_score; see body for parameter and behavior details.
 int * partition_int_by_score(int *param_1,int *param_2,int *param_3,undefined8 *param_4)
 
 {
@@ -15291,6 +15831,9 @@ LAB_1800a88cf:
 
 /* sift_down_ptr_by_score @ 0x1800a8910 */
 
+// Function: sift_down_ptr_by_score
+// Purpose: Performs sift down ptr by score.
+// Description: Implementation of sift_down_ptr_by_score; see body for parameter and behavior details.
 void sift_down_ptr_by_score(longlong param_1,longlong param_2,longlong param_3,longlong param_4,
                   longlong *param_5,longlong param_6)
 
@@ -15408,6 +15951,9 @@ void sift_down_ptr_by_score(longlong param_1,longlong param_2,longlong param_3,l
 
 /* sift_down_int_by_score @ 0x1800a8b10 */
 
+// Function: sift_down_int_by_score
+// Purpose: Performs sift down int by score.
+// Description: Implementation of sift_down_int_by_score; see body for parameter and behavior details.
 void sift_down_int_by_score(longlong param_1,longlong param_2,longlong param_3,longlong param_4,int *param_5,
                   undefined8 *param_6)
 
@@ -15539,6 +16085,9 @@ LAB_1800a8c9c:
 /* resource_desc_copy @ 0x1800a8cf0 */
 
 undefined8 *
+// Function: resource_desc_copy
+// Purpose: Performs resource desc copy.
+// Description: Implementation of resource_desc_copy; see body for parameter and behavior details.
 resource_desc_copy(undefined8 *param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -15584,6 +16133,9 @@ resource_desc_copy(undefined8 *param_1,undefined8 *param_2,undefined8 param_3,un
 
 /* resource_desc_destruct @ 0x1800a8d70 */
 
+// Function: resource_desc_destruct
+// Purpose: Performs resource desc destruct.
+// Description: Implementation of resource_desc_destruct; see body for parameter and behavior details.
 void resource_desc_destruct(longlong param_1)
 
 {
@@ -15610,6 +16162,9 @@ void resource_desc_destruct(longlong param_1)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: find_shader_warn
+// Purpose: Performs find shader warn.
+// Description: Implementation of find_shader_warn; see body for parameter and behavior details.
 undefined8 find_shader_warn(undefined8 param_1,undefined8 param_2,char *param_3)
 
 {
@@ -15652,6 +16207,9 @@ undefined8 find_shader_warn(undefined8 param_1,undefined8 param_2,char *param_3)
 /* pod_init_3field @ 0x1800a8ef0 */
 
 undefined8 *
+// Function: pod_init_3field
+// Purpose: Performs pod init 3field.
+// Description: Implementation of pod_init_3field; see body for parameter and behavior details.
 pod_init_3field(undefined8 *param_1,undefined8 param_2,undefined4 param_3,undefined2 param_4)
 
 {
@@ -15666,6 +16224,9 @@ pod_init_3field(undefined8 *param_1,undefined8 param_2,undefined4 param_3,undefi
 
 /* resource_obj_copy @ 0x1800a8f00 */
 
+// Function: resource_obj_copy
+// Purpose: Performs resource obj copy.
+// Description: Implementation of resource_obj_copy; see body for parameter and behavior details.
 undefined4 * resource_obj_copy(undefined4 *param_1,undefined4 *param_2)
 
 {
@@ -15699,6 +16260,9 @@ undefined4 * resource_obj_copy(undefined4 *param_1,undefined4 *param_2)
 
 /* resource_obj_destruct @ 0x1800a8fa0 */
 
+// Function: resource_obj_destruct
+// Purpose: Performs resource obj destruct.
+// Description: Implementation of resource_obj_destruct; see body for parameter and behavior details.
 void resource_obj_destruct(longlong param_1)
 
 {
@@ -15713,6 +16277,9 @@ void resource_obj_destruct(longlong param_1)
 
 /* resource_obj_init @ 0x1800a8fd0 */
 
+// Function: resource_obj_init
+// Purpose: Performs resource obj init.
+// Description: Implementation of resource_obj_init; see body for parameter and behavior details.
 undefined8 * resource_obj_init(undefined8 *param_1)
 
 {
@@ -15742,6 +16309,9 @@ undefined8 * resource_obj_init(undefined8 *param_1)
 /* basic_filebuf_ctor @ 0x1800a9050 */
 
 basic_streambuf<char,std::char_traits<char>_> *
+// Function: basic_filebuf_ctor
+// Purpose: Performs basic filebuf ctor.
+// Description: Implementation of basic_filebuf_ctor; see body for parameter and behavior details.
 basic_filebuf_ctor(basic_streambuf<char,std::char_traits<char>_> *param_1)
 
 {
@@ -15763,6 +16333,9 @@ basic_filebuf_ctor(basic_streambuf<char,std::char_traits<char>_> *param_1)
 /* basic_filebuf_open_wide @ 0x1800a90b0 */
 
 basic_streambuf<char,std::char_traits<char>_> *
+// Function: basic_filebuf_open_wide
+// Purpose: Performs basic filebuf open wide.
+// Description: Implementation of basic_filebuf_open_wide; see body for parameter and behavior details.
 basic_filebuf_open_wide(basic_streambuf<char,std::char_traits<char>_> *param_1,wchar_t *param_2,int param_3)
 
 {
@@ -15804,6 +16377,9 @@ basic_filebuf_open_wide(basic_streambuf<char,std::char_traits<char>_> *param_1,w
 
 /* basic_ofstream_deleting_destructor @ 0x1800a9190 */
 
+// Function: basic_ofstream_deleting_destructor
+// Purpose: Performs basic ofstream deleting destructor.
+// Description: Implementation of basic_ofstream_deleting_destructor; see body for parameter and behavior details.
 void * basic_ofstream_deleting_destructor(longlong param_1,ulonglong param_2)
 
 {
@@ -15822,6 +16398,9 @@ void * basic_ofstream_deleting_destructor(longlong param_1,ulonglong param_2)
 
 /* basic_ofstream_dtor_thunk @ 0x1800a91cc */
 
+// Function: basic_ofstream_dtor_thunk
+// Purpose: Performs basic ofstream dtor thunk.
+// Description: Implementation of basic_ofstream_dtor_thunk; see body for parameter and behavior details.
 void basic_ofstream_dtor_thunk(longlong param_1)
 
 {
@@ -15834,6 +16413,9 @@ void basic_ofstream_dtor_thunk(longlong param_1)
 
 /* basic_filebuf_deleting_destructor @ 0x1800a91e0 */
 
+// Function: basic_filebuf_deleting_destructor
+// Purpose: Performs basic filebuf deleting destructor.
+// Description: Implementation of basic_filebuf_deleting_destructor; see body for parameter and behavior details.
 void * basic_filebuf_deleting_destructor(void *param_1,ulonglong param_2)
 
 {
@@ -15849,6 +16431,9 @@ void * basic_filebuf_deleting_destructor(void *param_1,ulonglong param_2)
 
 /* basic_filebuf_lock @ 0x1800a9220 */
 
+// Function: basic_filebuf_lock
+// Purpose: Performs basic filebuf lock.
+// Description: Implementation of basic_filebuf_lock; see body for parameter and behavior details.
 void basic_filebuf_lock(longlong param_1)
 
 {
@@ -15866,6 +16451,9 @@ void basic_filebuf_lock(longlong param_1)
 
 /* basic_filebuf_unlock @ 0x1800a9240 */
 
+// Function: basic_filebuf_unlock
+// Purpose: Performs basic filebuf unlock.
+// Description: Implementation of basic_filebuf_unlock; see body for parameter and behavior details.
 void basic_filebuf_unlock(longlong param_1)
 
 {
@@ -15883,6 +16471,9 @@ void basic_filebuf_unlock(longlong param_1)
 
 /* basic_filebuf_pbackfail @ 0x1800a9260 */
 
+// Function: basic_filebuf_pbackfail
+// Purpose: Performs basic filebuf pbackfail.
+// Description: Implementation of basic_filebuf_pbackfail; see body for parameter and behavior details.
 uint basic_filebuf_pbackfail(longlong param_1,uint param_2)
 
 {
@@ -15929,6 +16520,9 @@ uint basic_filebuf_pbackfail(longlong param_1,uint param_2)
 
 /* basic_filebuf_uflow @ 0x1800a9350 */
 
+// Function: basic_filebuf_uflow
+// Purpose: Performs basic filebuf uflow.
+// Description: Implementation of basic_filebuf_uflow; see body for parameter and behavior details.
 ulonglong basic_filebuf_uflow(longlong param_1)
 
 {
@@ -15985,6 +16579,9 @@ ulonglong basic_filebuf_uflow(longlong param_1)
 
 /* string_push_back_char @ 0x1800a9450 */
 
+// Function: string_push_back_char
+// Purpose: Performs string push back char.
+// Description: Implementation of string_push_back_char; see body for parameter and behavior details.
 void string_push_back_char(undefined8 *param_1,undefined1 param_2)
 
 {
@@ -16051,6 +16648,9 @@ void string_push_back_char(undefined8 *param_1,undefined1 param_2)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: basic_filebuf_underflow
+// Purpose: Performs basic filebuf underflow.
+// Description: Implementation of basic_filebuf_underflow; see body for parameter and behavior details.
 uint basic_filebuf_underflow(basic_streambuf<char,std::char_traits<char>_> *param_1)
 
 {
@@ -16192,6 +16792,9 @@ code_r0x0001800a9720:
 
 /* basic_filebuf_xsgetn @ 0x1800a9860 */
 
+// Function: basic_filebuf_xsgetn
+// Purpose: Performs basic filebuf xsgetn.
+// Description: Implementation of basic_filebuf_xsgetn; see body for parameter and behavior details.
 longlong basic_filebuf_xsgetn(basic_streambuf<char,std::char_traits<char>_> *param_1,char *param_2,
                       size_t param_3)
 
@@ -16250,6 +16853,9 @@ longlong basic_filebuf_xsgetn(basic_streambuf<char,std::char_traits<char>_> *par
 
 /* basic_filebuf_xsputn @ 0x1800a9970 */
 
+// Function: basic_filebuf_xsputn
+// Purpose: Performs basic filebuf xsputn.
+// Description: Implementation of basic_filebuf_xsputn; see body for parameter and behavior details.
 longlong basic_filebuf_xsputn(basic_streambuf<char,std::char_traits<char>_> *param_1,char *param_2,
                       size_t param_3)
 
@@ -16297,6 +16903,9 @@ longlong basic_filebuf_xsputn(basic_streambuf<char,std::char_traits<char>_> *par
 
 /* basic_filebuf_seekoff @ 0x1800a9a50 */
 
+// Function: basic_filebuf_seekoff
+// Purpose: Performs basic filebuf seekoff.
+// Description: Implementation of basic_filebuf_seekoff; see body for parameter and behavior details.
 fpos_t * basic_filebuf_seekoff(basic_filebuf<char,std::char_traits<char>_> *param_1,fpos_t *param_2,
                       longlong param_3,int param_4)
 
@@ -16332,6 +16941,9 @@ fpos_t * basic_filebuf_seekoff(basic_filebuf<char,std::char_traits<char>_> *para
 
 /* basic_filebuf_seekpos @ 0x1800a9b30 */
 
+// Function: basic_filebuf_seekpos
+// Purpose: Performs basic filebuf seekpos.
+// Description: Implementation of basic_filebuf_seekpos; see body for parameter and behavior details.
 longlong * basic_filebuf_seekpos(longlong param_1,longlong *param_2,longlong *param_3)
 
 {
@@ -16375,6 +16987,9 @@ longlong * basic_filebuf_seekpos(longlong param_1,longlong *param_2,longlong *pa
 
 /* basic_filebuf_setbuf @ 0x1800a9c10 */
 
+// Function: basic_filebuf_setbuf
+// Purpose: Performs basic filebuf setbuf.
+// Description: Implementation of basic_filebuf_setbuf; see body for parameter and behavior details.
 longlong basic_filebuf_setbuf(longlong param_1,char *param_2,size_t param_3)
 
 {
@@ -16401,6 +17016,9 @@ longlong basic_filebuf_setbuf(longlong param_1,char *param_2,size_t param_3)
 
 /* basic_filebuf_sync @ 0x1800a9c70 */
 
+// Function: basic_filebuf_sync
+// Purpose: Performs basic filebuf sync.
+// Description: Implementation of basic_filebuf_sync; see body for parameter and behavior details.
 undefined8 basic_filebuf_sync(longlong param_1)
 
 {
@@ -16423,6 +17041,9 @@ undefined8 basic_filebuf_sync(longlong param_1)
 
 /* cpp_throw_bad_cast @ 0x1800a9cc0 */
 
+// Function: cpp_throw_bad_cast
+// Purpose: Performs cpp throw bad cast.
+// Description: Implementation of cpp_throw_bad_cast; see body for parameter and behavior details.
 undefined8 * cpp_throw_bad_cast(undefined8 *param_1)
 
 {
@@ -16438,6 +17059,9 @@ undefined8 * cpp_throw_bad_cast(undefined8 *param_1)
 
 /* bad_cast_destructor @ 0x1800a9d00 */
 
+// Function: bad_cast_destructor
+// Purpose: Performs bad cast destructor.
+// Description: Implementation of bad_cast_destructor; see body for parameter and behavior details.
 void bad_cast_destructor(undefined8 *param_1)
 
 {
@@ -16451,6 +17075,9 @@ void bad_cast_destructor(undefined8 *param_1)
 
 /* bad_cast_deleting_destructor @ 0x1800a9d30 */
 
+// Function: bad_cast_deleting_destructor
+// Purpose: Performs bad cast deleting destructor.
+// Description: Implementation of bad_cast_deleting_destructor; see body for parameter and behavior details.
 undefined8 * bad_cast_deleting_destructor(undefined8 *param_1,ulonglong param_2)
 
 {
@@ -16467,6 +17094,9 @@ undefined8 * bad_cast_deleting_destructor(undefined8 *param_1,ulonglong param_2)
 
 /* bad_cast_copy_ctor @ 0x1800a9d90 */
 
+// Function: bad_cast_copy_ctor
+// Purpose: Performs bad cast copy ctor.
+// Description: Implementation of bad_cast_copy_ctor; see body for parameter and behavior details.
 undefined8 * bad_cast_copy_ctor(undefined8 *param_1,longlong param_2)
 
 {
@@ -16483,6 +17113,9 @@ undefined8 * bad_cast_copy_ctor(undefined8 *param_1,longlong param_2)
 
 /* locale_facet_release @ 0x1800a9de0 */
 
+// Function: locale_facet_release
+// Purpose: Performs locale facet release.
+// Description: Implementation of locale_facet_release; see body for parameter and behavior details.
 void locale_facet_release(longlong *param_1)
 
 {
@@ -16503,6 +17136,9 @@ void locale_facet_release(longlong *param_1)
 
 /* use_facet_codecvt @ 0x1800a9e00 */
 
+// Function: use_facet_codecvt
+// Purpose: Performs use facet codecvt.
+// Description: Implementation of use_facet_codecvt; see body for parameter and behavior details.
 _Facet_base * use_facet_codecvt(locale *param_1)
 
 {
@@ -16563,6 +17199,9 @@ LAB_1800a9ec6:
 
 /* basic_filebuf_imbue @ 0x1800a9f00 */
 
+// Function: basic_filebuf_imbue
+// Purpose: Performs basic filebuf imbue.
+// Description: Implementation of basic_filebuf_imbue; see body for parameter and behavior details.
 void basic_filebuf_imbue(basic_streambuf<char,std::char_traits<char>_> *param_1,undefined8 param_2)
 
 {
@@ -16587,6 +17226,9 @@ void basic_filebuf_imbue(basic_streambuf<char,std::char_traits<char>_> *param_1,
 
 /* locale_facet_holder_destroy @ 0x1800a9f50 */
 
+// Function: locale_facet_holder_destroy
+// Purpose: Performs locale facet holder destroy.
+// Description: Implementation of locale_facet_holder_destroy; see body for parameter and behavior details.
 void locale_facet_holder_destroy(longlong param_1)
 
 {
@@ -16609,6 +17251,9 @@ void locale_facet_holder_destroy(longlong param_1)
 
 /* basic_filebuf_destructor @ 0x1800a9f90 */
 
+// Function: basic_filebuf_destructor
+// Purpose: Performs basic filebuf destructor.
+// Description: Implementation of basic_filebuf_destructor; see body for parameter and behavior details.
 void basic_filebuf_destructor(basic_streambuf<char,std::char_traits<char>_> *param_1)
 
 {
@@ -16640,6 +17285,9 @@ void basic_filebuf_destructor(basic_streambuf<char,std::char_traits<char>_> *par
 
 /* basic_ofstream_destructor @ 0x1800aa010 */
 
+// Function: basic_ofstream_destructor
+// Purpose: Performs basic ofstream destructor.
+// Description: Implementation of basic_ofstream_destructor; see body for parameter and behavior details.
 void basic_ofstream_destructor(longlong *param_1)
 
 {
@@ -16665,6 +17313,9 @@ void basic_ofstream_destructor(longlong *param_1)
 
 /* WARNING: Removing unreachable block (ram,0x0001800aa26d) */
 
+// Function: xml_serialize_element
+// Purpose: Performs xml serialize element.
+// Description: Implementation of xml_serialize_element; see body for parameter and behavior details.
 void xml_serialize_element(longlong *param_1,longlong *param_2,undefined8 *param_3,uint param_4,uint param_5
                   )
 
@@ -16912,6 +17563,9 @@ joined_r0x0001800aa43b:
 /* xml_serialize_cdata @ 0x1800aa470 */
 
 longlong *
+// Function: xml_serialize_cdata
+// Purpose: Performs xml serialize cdata.
+// Description: Implementation of xml_serialize_cdata; see body for parameter and behavior details.
 xml_serialize_cdata(longlong *param_1,longlong *param_2,longlong param_3,byte param_4,uint param_5)
 
 {
@@ -17028,6 +17682,9 @@ xml_serialize_cdata(longlong *param_1,longlong *param_2,longlong param_3,byte pa
 
 /* xml_find_attribute @ 0x1800aa6d0 */
 
+// Function: xml_find_attribute
+// Purpose: Performs xml find attribute.
+// Description: Implementation of xml_find_attribute; see body for parameter and behavior details.
 undefined8 * xml_find_attribute(longlong param_1,char *param_2)
 
 {
@@ -17083,6 +17740,9 @@ undefined8 * xml_find_attribute(longlong param_1,char *param_2)
 /* xml_escape_text @ 0x1800aa780 */
 
 longlong *
+// Function: xml_escape_text
+// Purpose: Performs xml escape text.
+// Description: Implementation of xml_escape_text; see body for parameter and behavior details.
 xml_escape_text(longlong *param_1,char *param_2,char *param_3,char param_4,longlong *param_5)
 
 {
@@ -17195,6 +17855,9 @@ LAB_1800aa97e:
 
 /* xml_serialize_attributes @ 0x1800aa9d0 */
 
+// Function: xml_serialize_attributes
+// Purpose: Performs xml serialize attributes.
+// Description: Implementation of xml_serialize_attributes; see body for parameter and behavior details.
 longlong * xml_serialize_attributes(longlong *param_1,longlong *param_2,longlong param_3)
 
 {
@@ -17364,6 +18027,9 @@ LAB_1800aab04:
 /* xml_serialize_comment @ 0x1800aac50 */
 
 longlong *
+// Function: xml_serialize_comment
+// Purpose: Performs xml serialize comment.
+// Description: Implementation of xml_serialize_comment; see body for parameter and behavior details.
 xml_serialize_comment(longlong *param_1,longlong *param_2,longlong param_3,byte param_4,uint param_5)
 
 {
@@ -17461,6 +18127,9 @@ xml_serialize_comment(longlong *param_1,longlong *param_2,longlong param_3,byte 
 /* xml_serialize_doctype @ 0x1800aae30 */
 
 longlong *
+// Function: xml_serialize_doctype
+// Purpose: Performs xml serialize doctype.
+// Description: Implementation of xml_serialize_doctype; see body for parameter and behavior details.
 xml_serialize_doctype(longlong *param_1,longlong *param_2,longlong param_3,byte param_4,uint param_5)
 
 {
@@ -17571,6 +18240,9 @@ xml_serialize_doctype(longlong *param_1,longlong *param_2,longlong param_3,byte 
 
 /* xml_node_get_content @ 0x1800ab060 */
 
+// Function: xml_node_get_content
+// Purpose: Performs xml node get content.
+// Description: Implementation of xml_node_get_content; see body for parameter and behavior details.
 undefined1 * xml_node_get_content(longlong param_1)
 
 {
@@ -17588,6 +18260,9 @@ undefined1 * xml_node_get_content(longlong param_1)
 
 /* xml_serialize_processing_instruction @ 0x1800ab080 */
 
+// Function: xml_serialize_processing_instruction
+// Purpose: Performs xml serialize processing instruction.
+// Description: Implementation of xml_serialize_processing_instruction; see body for parameter and behavior details.
 void xml_serialize_processing_instruction(longlong *param_1,longlong *param_2,undefined8 *param_3,byte param_4,uint param_5
                   )
 
@@ -17701,6 +18376,9 @@ void xml_serialize_processing_instruction(longlong *param_1,longlong *param_2,un
 
 /* ostream_put_char @ 0x1800ab280 */
 
+// Function: ostream_put_char
+// Purpose: Performs ostream put char.
+// Description: Implementation of ostream_put_char; see body for parameter and behavior details.
 longlong * ostream_put_char(longlong *param_1,char param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -17788,6 +18466,9 @@ LAB_1800ab33c:
 
 /* ostream_sentry_ctor @ 0x1800ab440 */
 
+// Function: ostream_sentry_ctor
+// Purpose: Performs ostream sentry ctor.
+// Description: Implementation of ostream_sentry_ctor; see body for parameter and behavior details.
 undefined8 * ostream_sentry_ctor(undefined8 *param_1,basic_ostream<char,std::char_traits<char>_> *param_2)
 
 {
@@ -17824,6 +18505,9 @@ undefined8 * ostream_sentry_ctor(undefined8 *param_1,basic_ostream<char,std::cha
 
 /* ostream_sentry_unlock @ 0x1800ab4f0 */
 
+// Function: ostream_sentry_unlock
+// Purpose: Performs ostream sentry unlock.
+// Description: Implementation of ostream_sentry_unlock; see body for parameter and behavior details.
 void ostream_sentry_unlock(longlong *param_1)
 
 {
@@ -17848,6 +18532,9 @@ void ostream_sentry_unlock(longlong *param_1)
 
 /* ostream_sentry_dtor @ 0x1800ab550 */
 
+// Function: ostream_sentry_dtor
+// Purpose: Performs ostream sentry dtor.
+// Description: Implementation of ostream_sentry_dtor; see body for parameter and behavior details.
 void ostream_sentry_dtor(undefined8 *param_1)
 
 {
@@ -17867,6 +18554,9 @@ void ostream_sentry_dtor(undefined8 *param_1)
 
 /* ostream_put_cstr @ 0x1800ab590 */
 
+// Function: ostream_put_cstr
+// Purpose: Performs ostream put cstr.
+// Description: Implementation of ostream_put_cstr; see body for parameter and behavior details.
 longlong * ostream_put_cstr(longlong *param_1,char *param_2,undefined8 param_3,undefined8 param_4)
 
 {
@@ -17954,6 +18644,9 @@ LAB_1800ab693:
 /* xml_node_serialize @ 0x1800ab740 */
 
 longlong *
+// Function: xml_node_serialize
+// Purpose: Performs xml node serialize.
+// Description: Implementation of xml_node_serialize; see body for parameter and behavior details.
 xml_node_serialize(longlong *param_1,longlong *param_2,longlong param_3,ulonglong param_4,uint param_5)
 
 {
@@ -18155,6 +18848,9 @@ std::basic_filebuf<char,std::char_traits<char>_>::_Reset_back
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: basic_filebuf_overflow
+// Purpose: Performs basic filebuf overflow.
+// Description: Implementation of basic_filebuf_overflow; see body for parameter and behavior details.
 int basic_filebuf_overflow(basic_streambuf<char,std::char_traits<char>_> *param_1,int param_2)
 
 {
@@ -18240,6 +18936,9 @@ int basic_filebuf_overflow(basic_streambuf<char,std::char_traits<char>_> *param_
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: basic_filebuf_sync_flush
+// Purpose: Performs basic filebuf sync flush.
+// Description: Implementation of basic_filebuf_sync_flush; see body for parameter and behavior details.
 bool basic_filebuf_sync_flush(longlong param_1)
 
 {
@@ -18283,6 +18982,9 @@ bool basic_filebuf_sync_flush(longlong param_1)
 
 /* basic_filebuf_attach_file @ 0x1800abd50 */
 
+// Function: basic_filebuf_attach_file
+// Purpose: Performs basic filebuf attach file.
+// Description: Implementation of basic_filebuf_attach_file; see body for parameter and behavior details.
 void basic_filebuf_attach_file(basic_streambuf<char,std::char_traits<char>_> *param_1,longlong param_2,
                   int param_3)
 
@@ -18318,6 +19020,9 @@ void basic_filebuf_attach_file(basic_streambuf<char,std::char_traits<char>_> *pa
 /* basic_filebuf_close @ 0x1800abdf0 */
 
 basic_streambuf<char,std::char_traits<char>_> *
+// Function: basic_filebuf_close
+// Purpose: Performs basic filebuf close.
+// Description: Implementation of basic_filebuf_close; see body for parameter and behavior details.
 basic_filebuf_close(basic_streambuf<char,std::char_traits<char>_> *param_1)
 
 {
@@ -18353,6 +19058,9 @@ basic_filebuf_close(basic_streambuf<char,std::char_traits<char>_> *param_1)
 
 /* exception_dtor @ 0x1800abe70 */
 
+// Function: exception_dtor
+// Purpose: Performs exception dtor.
+// Description: Implementation of exception_dtor; see body for parameter and behavior details.
 void exception_dtor(undefined8 *param_1)
 
 {
@@ -18366,6 +19074,9 @@ void exception_dtor(undefined8 *param_1)
 
 /* exception_scalar_deleting_dtor @ 0x1800abea0 */
 
+// Function: exception_scalar_deleting_dtor
+// Purpose: Performs exception scalar deleting dtor.
+// Description: Implementation of exception_scalar_deleting_dtor; see body for parameter and behavior details.
 undefined8 * exception_scalar_deleting_dtor(undefined8 *param_1,ulonglong param_2)
 
 {
@@ -18382,6 +19093,9 @@ undefined8 * exception_scalar_deleting_dtor(undefined8 *param_1,ulonglong param_
 
 /* cpp_handle_unknown_exception @ 0x1800abef0 */
 
+// Function: cpp_handle_unknown_exception
+// Purpose: Performs cpp handle unknown exception.
+// Description: Implementation of cpp_handle_unknown_exception; see body for parameter and behavior details.
 char * cpp_handle_unknown_exception(longlong param_1)
 
 {
@@ -18399,6 +19113,9 @@ char * cpp_handle_unknown_exception(longlong param_1)
 
 /* exception_copy_ctor @ 0x1800abf10 */
 
+// Function: exception_copy_ctor
+// Purpose: Performs exception copy ctor.
+// Description: Implementation of exception_copy_ctor; see body for parameter and behavior details.
 undefined8 * exception_copy_ctor(undefined8 *param_1,longlong param_2)
 
 {
@@ -18416,6 +19133,9 @@ undefined8 * exception_copy_ctor(undefined8 *param_1,longlong param_2)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: xml_write_file_error
+// Purpose: Performs xml write file error.
+// Description: Implementation of xml_write_file_error; see body for parameter and behavior details.
 void xml_write_file_error(undefined8 param_1,char *param_2)
 
 {
@@ -18508,6 +19228,9 @@ void xml_write_file_error(undefined8 param_1,char *param_2)
 
 /* intrusive_list_push_back @ 0x1800ac210 */
 
+// Function: intrusive_list_push_back
+// Purpose: Performs intrusive list push back.
+// Description: Implementation of intrusive_list_push_back; see body for parameter and behavior details.
 void intrusive_list_push_back(longlong param_1,longlong param_2)
 
 {
@@ -18532,6 +19255,9 @@ void intrusive_list_push_back(longlong param_1,longlong param_2)
 
 /* varstring_pair_ctor @ 0x1800ac250 */
 
+// Function: varstring_pair_ctor
+// Purpose: Performs varstring pair ctor.
+// Description: Implementation of varstring_pair_ctor; see body for parameter and behavior details.
 undefined8 * varstring_pair_ctor(undefined8 *param_1)
 
 {
@@ -18563,6 +19289,9 @@ undefined8 * varstring_pair_ctor(undefined8 *param_1)
 
 /* fixed_string_equals_cstr @ 0x1800ac2e0 */
 
+// Function: fixed_string_equals_cstr
+// Purpose: Performs fixed string equals cstr.
+// Description: Implementation of fixed_string_equals_cstr; see body for parameter and behavior details.
 longlong fixed_string_equals_cstr(longlong param_1,longlong param_2)
 
 {
@@ -18605,6 +19334,9 @@ LAB_1800ac334:
 
 /* gpu_device_d3d11_dtor @ 0x1800ac340 */
 
+// Function: gpu_device_d3d11_dtor
+// Purpose: Performs gpu device d3d11 dtor.
+// Description: Implementation of gpu_device_d3d11_dtor; see body for parameter and behavior details.
 undefined8 * gpu_device_d3d11_dtor(undefined8 *param_1)
 
 {
@@ -18659,6 +19391,9 @@ undefined8 * gpu_device_d3d11_dtor(undefined8 *param_1)
 
 /* gpu_device_d3d11_scalar_dtor @ 0x1800ac490 */
 
+// Function: gpu_device_d3d11_scalar_dtor
+// Purpose: Performs gpu device d3d11 scalar dtor.
+// Description: Implementation of gpu_device_d3d11_scalar_dtor; see body for parameter and behavior details.
 void * gpu_device_d3d11_scalar_dtor(void *param_1,ulonglong param_2)
 
 {
@@ -18680,6 +19415,9 @@ void * gpu_device_d3d11_scalar_dtor(void *param_1,ulonglong param_2)
 
 /* gpu_device_d3d11_destroy_members @ 0x1800ac510 */
 
+// Function: gpu_device_d3d11_destroy_members
+// Purpose: Performs gpu device d3d11 destroy members.
+// Description: Implementation of gpu_device_d3d11_destroy_members; see body for parameter and behavior details.
 void gpu_device_d3d11_destroy_members(longlong param_1)
 
 {
@@ -18735,6 +19473,9 @@ void gpu_device_d3d11_destroy_members(longlong param_1)
 
 /* clear_adapter_desc_list @ 0x1800ac660 */
 
+// Function: clear_adapter_desc_list
+// Purpose: Performs clear adapter desc list.
+// Description: Implementation of clear_adapter_desc_list; see body for parameter and behavior details.
 void clear_adapter_desc_list(void)
 
 {
@@ -18749,6 +19490,9 @@ void clear_adapter_desc_list(void)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: d3d11_create_dxgi_factory_warn
+// Purpose: Performs d3d11 create dxgi factory warn.
+// Description: Implementation of d3d11_create_dxgi_factory_warn; see body for parameter and behavior details.
 void d3d11_create_dxgi_factory_warn(longlong param_1)
 
 {
@@ -18949,6 +19693,9 @@ LAB_1800ac942:
 /* WARNING: Removing unreachable block (ram,0x0001800ad4bb) */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
+// Function: aftermath_initialize
+// Purpose: Performs aftermath initialize.
+// Description: Implementation of aftermath_initialize; see body for parameter and behavior details.
 void aftermath_initialize(longlong param_1)
 
 {
@@ -19298,6 +20045,9 @@ LAB_1800ace91:
 
 /* gpu_device_present @ 0x1800ad530 */
 
+// Function: gpu_device_present
+// Purpose: Performs gpu device present.
+// Description: Implementation of gpu_device_present; see body for parameter and behavior details.
 bool gpu_device_present(longlong param_1,undefined8 *param_2,undefined4 param_3,undefined4 param_4)
 
 {
@@ -19335,6 +20085,9 @@ bool gpu_device_present(longlong param_1,undefined8 *param_2,undefined4 param_3,
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: gpu_device_create_swapchain
+// Purpose: Performs gpu device create swapchain.
+// Description: Implementation of gpu_device_create_swapchain; see body for parameter and behavior details.
 void gpu_device_create_swapchain(longlong param_1,undefined4 param_2,undefined4 param_3)
 
 {
@@ -19434,6 +20187,9 @@ LAB_1800ad7ab:
 
 /* init_resource_descriptor @ 0x1800ad7f0 */
 
+// Function: init_resource_descriptor
+// Purpose: Performs init resource descriptor.
+// Description: Implementation of init_resource_descriptor; see body for parameter and behavior details.
 undefined8 * init_resource_descriptor(undefined8 param_1,undefined8 *param_2)
 
 {
@@ -19449,6 +20205,9 @@ undefined8 * init_resource_descriptor(undefined8 param_1,undefined8 *param_2)
 
 /* d3d11_warn_device_ref_count @ 0x1800ad830 */
 
+// Function: d3d11_warn_device_ref_count
+// Purpose: Performs d3d11 warn device ref count.
+// Description: Implementation of d3d11_warn_device_ref_count; see body for parameter and behavior details.
 void d3d11_warn_device_ref_count(longlong param_1)
 
 {
@@ -19610,6 +20369,9 @@ void d3d11_warn_device_ref_count(longlong param_1)
 
 /* gpu_device_recreate_sampler_states @ 0x1800adba0 */
 
+// Function: gpu_device_recreate_sampler_states
+// Purpose: Performs gpu device recreate sampler states.
+// Description: Implementation of gpu_device_recreate_sampler_states; see body for parameter and behavior details.
 void gpu_device_recreate_sampler_states(longlong param_1)
 
 {
@@ -19709,6 +20471,9 @@ LAB_1800add38:
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: d3d11_handle_device_removed
+// Purpose: Performs d3d11 handle device removed.
+// Description: Implementation of d3d11_handle_device_removed; see body for parameter and behavior details.
 void d3d11_handle_device_removed(longlong param_1,int param_2,int param_3,char param_4)
 
 {
@@ -19962,6 +20727,9 @@ void d3d11_handle_device_removed(longlong param_1,int param_2,int param_3,char p
 
 /* d3d11_handle_device_removed_2 @ 0x1800ae450 */
 
+// Function: d3d11_handle_device_removed_2
+// Purpose: Performs d3d11 handle device removed 2.
+// Description: Implementation of d3d11_handle_device_removed_2; see body for parameter and behavior details.
 undefined8 d3d11_handle_device_removed_2(longlong param_1,undefined8 *param_2)
 
 {
@@ -19972,7 +20740,7 @@ undefined8 d3d11_handle_device_removed_2(longlong param_1,undefined8 *param_2)
   undefined8 uVar5;
   int local_res8 [2];
   
-  FUN_180239860(DAT_180d95ed8);
+  linked_hashmap_dtor_180239860(DAT_180d95ed8);
   iVar1 = *(int *)(DAT_180d91da8 + 0x1f80);
   if (0 < *(int *)(param_1 + 0x1d5c)) {
     iVar1 = 1;
@@ -20012,6 +20780,9 @@ undefined8 d3d11_handle_device_removed_2(longlong param_1,undefined8 *param_2)
 
 /* get_texture_size_limits @ 0x1800ae540 */
 
+// Function: get_texture_size_limits
+// Purpose: Performs get texture size limits.
+// Description: Implementation of get_texture_size_limits; see body for parameter and behavior details.
 undefined4 * get_texture_size_limits(undefined8 param_1,undefined4 *param_2)
 
 {
@@ -20028,6 +20799,9 @@ undefined4 * get_texture_size_limits(undefined8 param_1,undefined4 *param_2)
 
 /* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
 
+// Function: gpu_device_create_gpu_buffer
+// Purpose: Performs gpu device create gpu buffer.
+// Description: Implementation of gpu_device_create_gpu_buffer; see body for parameter and behavior details.
 ulonglong gpu_device_create_gpu_buffer(longlong param_1,uint param_2,int param_3,int param_4,uint param_5,
                        undefined4 param_6,longlong param_7,longlong param_8)
 
@@ -20225,6 +20999,9 @@ ulonglong gpu_device_create_gpu_buffer(longlong param_1,uint param_2,int param_3
 
 /* gpu_device_is_ready @ 0x1800ae910 */
 
+// Function: gpu_device_is_ready
+// Purpose: Performs gpu device is ready.
+// Description: Implementation of gpu_device_is_ready; see body for parameter and behavior details.
 bool gpu_device_is_ready(longlong param_1)
 
 {
